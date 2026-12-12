@@ -1,13 +1,52 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CompletedConversationsTracker.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CompletedConversationsTracker.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 3 functions matched (33.33%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] CompletedConversationsTracker::vfunc_00 (0x004A17C0, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Clears every bit in the completed-conversations bit set at +0x0C.
+// ============================================================================
+// bin: pc
+// va: 0x004A17C0
+// what: Clears every bit in the completed-conversations bit set at +0x0C.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+#include <string.h>
+struct Class_004A17C0_Bits { unsigned count; unsigned words[1]; };
+class CompletedConversationsTracker {
+public:
+    virtual void vfunc_00();
+    char pad[8];
+    Class_004A17C0_Bits* m_0C;
+};
+void CompletedConversationsTracker::vfunc_00()
+{
+    Class_004A17C0_Bits* b = m_0C;
+    unsigned n = (b->count + 31) >> 5;
+    for (unsigned i = 0; i < n; i++) b->words[i] = 0;
+}
+
+// ============================================================================
+// [VERIFIED] CompletedConversationsTracker::vfunc_01 (0x004A17E0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Copies the stored number of bytes (+8) from the source given into the buffer at +0xC.
+// ============================================================================
+// bin: pc
+// va: 0x004A17E0
+// what: Copies the stored number of bytes (+8) from the source given into the buffer at +0xC.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+#include <string.h>
+class CompletedConversationsTracker { public: virtual void vfunc_00(); virtual void vfunc_01(const void* src); int m_04; unsigned m_08; void* m_0C; };
+void CompletedConversationsTracker::vfunc_01(const void* src) { memcpy(m_0C, src, m_08); }
 
 // ============================================================================
 // [VERIFIED] CompletedConversationsTracker::vfunc_02 (0x004A1810, 33 B)
