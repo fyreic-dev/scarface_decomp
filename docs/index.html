@@ -188,7 +188,10 @@
     .bucket .val { text-align: right; font-variant-numeric: tabular-nums; }
     .leaders { list-style: none; }
     .leaders li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-    .leaders .who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .leaders .who { overflow: hidden; min-width: 0; }
+    .leaders .nm { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .leaders .fns { display: block; font-size: 0.82em; color: var(--grey); font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .leaders .n { white-space: nowrap; }
     .leaders .n { color: var(--red); font-variant-numeric: tabular-nums; }
 
     /* ---------- matched over time ---------- */

@@ -30,6 +30,24 @@ def test_aliases_add_up_under_one_name(tmp_path):
     assert contributors.count(entries, table, unattributed="?")["?"] == 1
 
 
+def test_bytes_per_person_add_up_under_one_name(tmp_path):
+    f = tmp_path / "aliases.json"
+    f.write_text(json.dumps({"aliases": {"Bob (typo)": "Bob"}}), encoding="utf-8")
+    table = contributors.aliases(f)
+    entries = [{"verified_by": "Bob", "size": 400}, {"verified_by": "Bob (typo)", "size": "20"},
+               {"verified_by": "Ann", "size": 10}, {"verified_by": "Ann", "size": None}, {"size": 99}]
+    assert contributors.bytes_by(entries, table) == {"Bob": 420, "Ann": 10}
+
+
+def test_progress_lists_people_by_bytes_most_first():
+    reg = {"entries": {f"pc:0x{i:08X}": {"bin": "pc", "va": f"0x{i:08X}", "size": size, "verified_by": who,
+                                         "code": "void f() {}"}
+                       for i, (who, size) in enumerate([("Many", 10)] * 5 + [("Long", 400)], start=0x401000)}}
+    prog = RO.progress_summary(reg, None, None)
+    assert list(prog["contributor_bytes"]) == ["Long", "Many"]
+    assert list(prog["contributors"]) == ["Many", "Long"]
+
+
 def test_alias_loop_and_bad_file_are_harmless(tmp_path):
     assert contributors.canonical("A", {"A": "B", "B": "A"}) in ("A", "B")
     bad = tmp_path / "bad.json"

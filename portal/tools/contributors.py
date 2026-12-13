@@ -46,3 +46,18 @@ def count(entries: Iterable[dict], table: Optional[Dict[str, str]] = None,
         elif unattributed:
             c[unattributed] += 1
     return c
+
+
+def bytes_by(entries: Iterable[dict], table: Optional[Dict[str, str]] = None) -> Counter:
+    """Bytes of machine code matched per person: the sum of each match's size. A long function counts for more
+    than a short one, so this says more about the work than the number of functions does."""
+    table = aliases() if table is None else table
+    c: Counter = Counter()
+    for e in entries:
+        who = e.get("verified_by")
+        if who:
+            try:
+                c[canonical(who, table)] += int(e.get("size") or 0)
+            except (TypeError, ValueError):
+                pass
+    return c
