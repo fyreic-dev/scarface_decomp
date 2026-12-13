@@ -3,6 +3,7 @@
 # START_PORTAL.bat and start_portal.sh install them as ready-made wheels only (--only-binary), so installing
 # runs no package's own setup code. To update: change a number, run the tests, commit.
 capstone==5.0.9                                   # required: function sizing, disassembly, hard-coded address check
+pefile==2024.8.26                                 # needed for whole-program checks (--flags "... /GL": tools/ltcg_verify.py)
 argon2-cffi==25.1.0                               # recommended: contributor PIN hashing (falls back to PBKDF2 without it)
 argon2-cffi-bindings==25.1.0 ; python_version < "3.10"
 argon2-cffi-bindings==26.1.0 ; python_version >= "3.10"
