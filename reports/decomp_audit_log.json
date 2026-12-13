@@ -1,5 +1,29 @@
 [
   {
+    "time": "2026-12-12 23:27:34",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "31 function(s) submitted by xRostro",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
+    "time": "2026-12-12 23:26:14",
+    "user": "xRostro",
+    "action": "VERIFIED",
+    "symbol": "2 look-alike(s) of sub_00529BE0",
+    "va": "PC 0x00529BE0",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-12 23:26:12",
+    "user": "xRostro",
+    "action": "VERIFIED",
+    "symbol": "1 look-alike(s) of sub_00540C50",
+    "va": "PC 0x00540C50",
+    "bytes": "same code, own addresses"
+  },
+  {
     "time": "2026-12-12 21:49:29",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1974,29 +1998,5 @@
     "symbol": "sub_006F3350",
     "va": "PC 0x006F3350",
     "bytes": "21/21 B"
-  },
-  {
-    "time": "2026-12-11 20:17:54",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_006EE830",
-    "va": "PC 0x006EE830",
-    "bytes": "22/22 B"
-  },
-  {
-    "time": "2026-12-11 20:17:52",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "pure3d::GeometryLoader::vfunc_06",
-    "va": "PC 0x0069C7B0",
-    "bytes": "1218/1218 B"
-  },
-  {
-    "time": "2026-12-11 20:17:50",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "pure3d::PolySkinLoader::vfunc_06",
-    "va": "PC 0x006954F0",
-    "bytes": "1370/1370 B"
   }
 ]

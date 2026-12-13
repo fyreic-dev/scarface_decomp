@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 19,101 of 23,819 functions matched (80.19%). NOT COMPLETE YET.
-// The 4,718 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 19,135 of 23,819 functions matched (80.34%). NOT COMPLETE YET.
+// The 4,684 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -92767,9 +92767,198 @@ void Cls::sub_0045A7F0(int a) {
     }
 }
 
-// [TODO] 0x0045A890 sub_0045A890 (128 B)
-// [TODO] 0x0045A910 sub_0045A910 (160 B)
-// [TODO] 0x0045A9B0 sub_0045A9B0 (160 B)
+// ============================================================================
+// [VERIFIED] sub_0045A890 (0x0045A890, 128 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Walks one of the renderer's lists of entries, setting up the device for each one and drawing it.
+// ============================================================================
+// sub_0045A890 (PC 0x0045A890, 128 bytes)
+// Same as sub_0045A770 with the list's first entry at +0x33C of the display list.
+struct VT_0045A890 {
+    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+    virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+    virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11();
+    virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15();
+    virtual void d16();
+    virtual void v17(int a);
+    virtual void v18(int a);
+    virtual void v19(int a, int b);
+};
+
+struct Obj_0045FB30 {
+    void sub_0045FB30(int a, int b, int c);
+};
+
+struct Obj_00683340 {
+    void sub_00683340();
+};
+
+extern "C" char* DAT_008111D0;
+extern "C" char* DAT_008111CC;
+extern "C" VT_0045A890** DAT_00831688;
+
+struct Class_0045A890 {
+    void sub_0045A890(int a1);
+};
+
+void Class_0045A890::sub_0045A890(int a1)
+{
+    char* obj30 = *(char**)((char*)this + 0x30);
+    char* g = DAT_008111D0;
+    char* edx = *(char**)(g + 0x1c);
+    char* esi = *(char**)(obj30 + 0x33c);
+    int loc;
+    *(unsigned char*)&loc = *(unsigned char*)(edx + 0x42);
+    if (esi != 0) {
+        do {
+            char* edi = *(char**)(esi + 0x50);
+            (*DAT_00831688)->v17(0);
+            (*DAT_00831688)->v19(0, (int)(esi + 8));
+            char* p5c = *(char**)(esi + 0x5c);
+            ((Obj_0045FB30*)DAT_008111CC)->sub_0045FB30(*(int*)(p5c + 8), 0, loc);
+            ((Obj_00683340*)edi)->sub_00683340();
+            (*DAT_00831688)->v18(0);
+            esi = *(char**)esi;
+        } while (esi != 0);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0045A910 (0x0045A910, 160 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Walks one of the renderer's lists of entries, setting each one's value on the device, drawing it and resetting the value.
+// ============================================================================
+// sub_0045A910 (PC 0x0045A910, 160 bytes)
+// Same as sub_0045A7F0 with the list's first entry at +0x354 of the display list.
+struct Dev {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13();
+    virtual void v14(float);
+    virtual void v15(); virtual void v16();
+    virtual void v17(int);
+    virtual void v18(int);
+    virtual void v19(int, void*);
+};
+struct Getter {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual float v20();
+};
+struct Sink { Dev* d; };
+struct Cls2 { void sub_00683340(); };
+struct Pair { int pad[2]; int f8; };
+struct Node {
+    Node* next;
+    int pad1[1];
+    char f8[0x48];
+    Sink* f50;
+    Getter* f54;
+    int pad2;
+    Pair* f5c;
+};
+struct Owner { char pad[0x354]; Node* head; };
+struct P1 { char pad[0x42]; char b42; };
+struct P0 { char pad[0x1c]; P1* f1c; };
+struct Cls3 { void sub_0045FB30(int, int, char); };
+struct Cls {
+    char pad[0x30];
+    Owner* f30;
+    void sub_0045A910(int a);
+};
+
+extern "C" P0* DAT_008111D0;
+extern "C" Cls3* DAT_008111CC;
+extern "C" Dev** DAT_00831688;
+
+void Cls::sub_0045A910(int a) {
+    Node* n = f30->head;
+    char c = DAT_008111D0->f1c->b42;
+    for (; n; n = n->next) {
+        Sink* s = n->f50;
+        float t = n->f54->v20();
+        s->d->v14(t);
+        (*DAT_00831688)->v17(0);
+        (*DAT_00831688)->v19(0, n->f8);
+        DAT_008111CC->sub_0045FB30(n->f5c->f8, 0, c);
+        ((Cls2*)s)->sub_00683340();
+        (*DAT_00831688)->v18(0);
+        s->d->v14(0);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0045A9B0 (0x0045A9B0, 160 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Walks one of the renderer's lists of entries, setting each one's value on the device, drawing it and resetting the value.
+// ============================================================================
+// sub_0045A9B0 (PC 0x0045A9B0, 160 bytes)
+// Same as sub_0045A7F0 with the list's first entry at +0x348 of the display list.
+struct Dev {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13();
+    virtual void v14(float);
+    virtual void v15(); virtual void v16();
+    virtual void v17(int);
+    virtual void v18(int);
+    virtual void v19(int, void*);
+};
+struct Getter {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual float v20();
+};
+struct Sink { Dev* d; };
+struct Cls2 { void sub_00683340(); };
+struct Pair { int pad[2]; int f8; };
+struct Node {
+    Node* next;
+    int pad1[1];
+    char f8[0x48];
+    Sink* f50;
+    Getter* f54;
+    int pad2;
+    Pair* f5c;
+};
+struct Owner { char pad[0x348]; Node* head; };
+struct P1 { char pad[0x42]; char b42; };
+struct P0 { char pad[0x1c]; P1* f1c; };
+struct Cls3 { void sub_0045FB30(int, int, char); };
+struct Cls {
+    char pad[0x30];
+    Owner* f30;
+    void sub_0045A9B0(int a);
+};
+
+extern "C" P0* DAT_008111D0;
+extern "C" Cls3* DAT_008111CC;
+extern "C" Dev** DAT_00831688;
+
+void Cls::sub_0045A9B0(int a) {
+    Node* n = f30->head;
+    char c = DAT_008111D0->f1c->b42;
+    for (; n; n = n->next) {
+        Sink* s = n->f50;
+        float t = n->f54->v20();
+        s->d->v14(t);
+        (*DAT_00831688)->v17(0);
+        (*DAT_00831688)->v19(0, n->f8);
+        DAT_008111CC->sub_0045FB30(n->f5c->f8, 0, c);
+        ((Cls2*)s)->sub_00683340();
+        (*DAT_00831688)->v18(0);
+        s->d->v14(0);
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_0045AA50 (0x0045AA50, 198 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -165769,7 +165958,57 @@ L_B8:
     ;
 }
 
-// [TODO] 0x004BDF80 sub_004BDF80 (87 B)
+// ============================================================================
+// [VERIFIED] sub_004BDF80 (0x004BDF80, 87 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Destroys a list that gets its memory from an allocator: empties it, frees its storage and lets go of the allocator.
+// ============================================================================
+// Same machine code as sub_00448800 (PC 0x00448800), which was matched first.
+// sub_004BDF80 (PC 0x004BDF80, 87 bytes)
+// Destructor of a vector-like container (begin / end / capacity) that owns
+// a reference to a polymorphic allocator. The body resets end to begin and
+// frees the storage; the allocator reference member then releases itself.
+
+struct Allocator
+{
+    virtual void vfunc_00();
+    virtual void Release();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void Free(void* ptr);
+};
+
+struct AllocatorRef
+{
+    Allocator* m_Allocator;
+
+    ~AllocatorRef()
+    {
+        m_Allocator->Release();
+    }
+};
+
+class Vector_sub_004BDF80
+{
+public:
+    ~Vector_sub_004BDF80();
+
+    void* m_Begin;          // +0x00
+    void* m_End;            // +0x04
+    void* m_Capacity;       // +0x08
+    AllocatorRef m_Alloc;   // +0x0C
+};
+
+Vector_sub_004BDF80::~Vector_sub_004BDF80()
+{
+    m_End = m_Begin;
+    if (m_Begin)
+    {
+        m_Alloc.m_Allocator->Free(m_Begin);
+    }
+}
+
 // [TODO] 0x004BDFE0 sub_004BDFE0 (125 B)
 // [TODO] 0x004BE060 sub_004BE060 (564 B)
 // ============================================================================
@@ -173854,7 +174093,43 @@ float Class_004C62A0::sub_004C62A0(float a1, float a2)
     return (DAT_00763FFC - r) * m_10 + r * m_14;
 }
 
-// [TODO] 0x004C6330 sub_004C6330 (135 B)
+// ============================================================================
+// [VERIFIED] sub_004C6330 (0x004C6330, 135 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Maps a value along a piecewise curve between stored thresholds, returning zero below the start.
+// ============================================================================
+// sub_004C6330 (PC 0x004C6330, 135 bytes)
+// Same as sub_004C62A0 with its curve's thresholds and levels 0x18 bytes further in (+0x1C..+0x2C).
+extern "C" float DAT_0072F994;
+extern "C" float DAT_00763FFC;
+
+class Class_004C6330
+{
+public:
+    float sub_004C6330(float a1, float a2);
+    char m_pad00[0x1C];
+    float m_1c;
+    char m_pad20[4];
+    float m_24;
+    float m_28;
+    float m_2c;
+};
+
+float Class_004C6330::sub_004C6330(float a1, float a2)
+{
+    volatile unsigned int keep;
+    unsigned int bits = *(unsigned int*)&a1;
+    unsigned int ab = bits & 0x7fffffff;
+    a1 = *(float*)&ab;
+    float x = a1;
+    keep = bits;
+    if (x < m_1c) return DAT_0072F994;
+    if (x < m_24) return (x - m_1c) / (m_24 - m_1c) * m_28;
+    float r = (x - m_24) / (a2 - m_24);
+    if (!(r < DAT_00763FFC)) r = DAT_00763FFC;
+    return (DAT_00763FFC - r) * m_28 + r * m_2c;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004C63C0 (0x004C63C0, 58 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -191900,9 +192175,59 @@ void __cdecl sub_004E0A20(void)
     DAT_00822944 = 0;
 }
 
-// [TODO] 0x004E0A60 sub_004E0A60 (144 B)
+// ============================================================================
+// [VERIFIED] sub_004E0A60 (0x004E0A60, 144 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Sorts a heap of 16-byte records into order with a compare function (standard library sort_heap).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004E0A60.cpp --va 0x004E0A60 --bin pc --match '?$sort_heap@'
+// sub_004E0A60 (PC 0x004E0A60, 144 bytes)
+// std::sort_heap for 16-byte records ordered by a compare function, like 0x00425150; used by
+// the sort loop 0x004E0BB0.
+
+#include <algorithm>
+
+// A 16-byte record; its fields are not known yet.
+struct Record_004E0BB0
+{
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+    int m_Field0C;
+};
+
+// The compare function the caller passes: true when the first record goes before the second.
+typedef bool (__cdecl *CompareFn_004E0BB0)(const Record_004E0BB0 &, const Record_004E0BB0 &);
+
+template void std::sort_heap<Record_004E0BB0 *, CompareFn_004E0BB0>(Record_004E0BB0 *, Record_004E0BB0 *, CompareFn_004E0BB0);
+
 // [TODO] 0x004E0AF0 sub_004E0AF0 (191 B)
-// [TODO] 0x004E0BB0 sub_004E0BB0 (238 B)
+// ============================================================================
+// [VERIFIED] sub_004E0BB0 (0x004E0BB0, 238 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 3 external relocation(s) unchecked
+// What it does: Sorts an array of 16-byte records with a compare function (the standard library's sort loop).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004E0BB0.cpp --va 0x004E0BB0 --bin pc --match '?$_Sort@'
+// sub_004E0BB0 (PC 0x004E0BB0, 237 bytes)
+// std::_Sort (the introsort loop of std::sort) for 16-byte records ordered by a compare function,
+// like 0x00436E80. Its sort_heap is 0x004E0A60 and its make_heap 0x004E04C0.
+
+#include <algorithm>
+
+// A 16-byte record; its fields are not known yet.
+struct Record_004E0BB0
+{
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+    int m_Field0C;
+};
+
+// The compare function the caller passes: true when the first record goes before the second.
+typedef bool (__cdecl *CompareFn_004E0BB0)(const Record_004E0BB0 &, const Record_004E0BB0 &);
+
+template void std::_Sort<Record_004E0BB0 *, int, CompareFn_004E0BB0>(Record_004E0BB0 *, Record_004E0BB0 *, int, CompareFn_004E0BB0);
+
 // ============================================================================
 // [VERIFIED] sub_004E0CA0 (0x004E0CA0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -211113,7 +211438,56 @@ void Class_004F8550::sub_004F8550(int a1, int a2)
     sub_004F7FA0(a1, a2);
 }
 
-// [TODO] 0x004F8590 sub_004F8590 (87 B)
+// ============================================================================
+// [VERIFIED] sub_004F8590 (0x004F8590, 87 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Destroys a list that gets its memory from an allocator: empties it, frees its storage and lets go of the allocator.
+// ============================================================================
+// Same machine code as sub_004BDF80 and sub_00448800.
+// Destructor of a vector-like container (begin / end / capacity) that owns
+// a reference to a polymorphic allocator. The body resets end to begin and
+// frees the storage; the allocator reference member then releases itself.
+
+struct Allocator
+{
+    virtual void vfunc_00();
+    virtual void Release();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void Free(void* ptr);
+};
+
+struct AllocatorRef
+{
+    Allocator* m_Allocator;
+
+    ~AllocatorRef()
+    {
+        m_Allocator->Release();
+    }
+};
+
+class Vector_sub_004F8590
+{
+public:
+    ~Vector_sub_004F8590();
+
+    void* m_Begin;          // +0x00
+    void* m_End;            // +0x04
+    void* m_Capacity;       // +0x08
+    AllocatorRef m_Alloc;   // +0x0C
+};
+
+Vector_sub_004F8590::~Vector_sub_004F8590()
+{
+    m_End = m_Begin;
+    if (m_Begin)
+    {
+        m_Alloc.m_Allocator->Free(m_Begin);
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_004F85F0 = AITask_CodeAbstract::~AITask_CodeAbstract (0x004F85F0, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -216451,7 +216825,56 @@ L_34:
     ;
 }
 
-// [TODO] 0x00501360 sub_00501360 (87 B)
+// ============================================================================
+// [VERIFIED] sub_00501360 (0x00501360, 87 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Destroys a list that gets its memory from an allocator: empties it, frees its storage and lets go of the allocator.
+// ============================================================================
+// Same machine code as sub_004BDF80 and sub_00448800.
+// Destructor of a vector-like container (begin / end / capacity) that owns
+// a reference to a polymorphic allocator. The body resets end to begin and
+// frees the storage; the allocator reference member then releases itself.
+
+struct Allocator
+{
+    virtual void vfunc_00();
+    virtual void Release();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void Free(void* ptr);
+};
+
+struct AllocatorRef
+{
+    Allocator* m_Allocator;
+
+    ~AllocatorRef()
+    {
+        m_Allocator->Release();
+    }
+};
+
+class Vector_sub_00501360
+{
+public:
+    ~Vector_sub_00501360();
+
+    void* m_Begin;          // +0x00
+    void* m_End;            // +0x04
+    void* m_Capacity;       // +0x08
+    AllocatorRef m_Alloc;   // +0x0C
+};
+
+Vector_sub_00501360::~Vector_sub_00501360()
+{
+    m_End = m_Begin;
+    if (m_Begin)
+    {
+        m_Alloc.m_Allocator->Free(m_Begin);
+    }
+}
+
 // [TODO] 0x005013C0 sub_005013C0 (491 B)
 // ============================================================================
 // [VERIFIED] sub_005015B0 (0x005015B0, 215 B)
@@ -229337,7 +229760,32 @@ void sub_00515370(Pair*first,Pair*last) {
 // [TODO] 0x005153C0 sub_005153C0 (760 B)
 // [TODO] 0x005156C0 sub_005156C0 (136 B)
 // [TODO] 0x00515750 sub_00515750 (79 B)
-// [TODO] 0x005157A0 sub_005157A0 (202 B)
+// ============================================================================
+// [VERIFIED] sub_005157A0 (0x005157A0, 202 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 2 external relocation(s) unchecked
+// What it does: Sorts an array of 8-byte records by their float key (the standard library's sort loop).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005157A0.cpp --va 0x005157A0 --bin pc --match '?$_Sort@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// sub_005157A0 (PC 0x005157A0, 202 bytes)
+// std::_Sort (the introsort loop of std::sort), like 0x00425210, for 8-byte records whose
+// float key is their second field.
+
+#include <algorithm>
+
+// An 8-byte record sorted by the float at +4; the first field is not known yet.
+struct Record_005157A0
+{
+    int m_Field00;
+    float m_Key;
+};
+
+inline bool operator<(const Record_005157A0 &left, const Record_005157A0 &right)
+{
+    return left.m_Key < right.m_Key;
+}
+
+template void std::_Sort<Record_005157A0 *, int>(Record_005157A0 *, Record_005157A0 *, int);
+
 // [TODO] 0x00515870 sub_00515870 (828 B)
 // ============================================================================
 // [VERIFIED] AITask_BasicInVehicle::vfunc_40 (0x00515BB0, 101 B)
@@ -252235,9 +252683,83 @@ Class_0052BA90* Owner_00529590::sub_00529590(int a1, int a2)
 }
 
 // [TODO] 0x00529600 sub_00529600 (153 B)
-// [TODO] 0x005296A0 sub_005296A0 (105 B)
-// [TODO] 0x00529710 sub_00529710 (95 B)
-// [TODO] 0x00529770 sub_00529770 (95 B)
+// ============================================================================
+// [VERIFIED] sub_005296A0 (0x005296A0, 105 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Makes one 24-byte object from three arguments; 0 when there is no memory.
+// ============================================================================
+// sub_005296A0 (PC 0x005296A0)
+// Like sub_00529590: makes one 0x18-byte object built from three arguments; 0 when there is no memory.
+class Class_0052BB50
+{
+public:
+    Class_0052BB50(int a1, int a2, int a3);
+    char m_pad00[0x18];
+};
+
+class Owner_005296A0
+{
+public:
+    Class_0052BB50* sub_005296A0(int a1, int a2, int a3);
+};
+
+Class_0052BB50* Owner_005296A0::sub_005296A0(int a1, int a2, int a3)
+{
+    return new Class_0052BB50(a1, a2, a3);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00529710 (0x00529710, 95 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00529BE0 (PC 0x00529BE0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_00529710 (PC 0x00529710)
+// Like sub_00529590: makes one 0x10-byte object built from one argument; 0 when there is no memory.
+class Class_0052B860
+{
+public:
+    Class_0052B860(int a1);
+    char m_pad00[0x10];
+};
+
+class Owner_00529710
+{
+public:
+    Class_0052B860* sub_00529710(int a1);
+};
+
+Class_0052B860* Owner_00529710::sub_00529710(int a1)
+{
+    return new Class_0052B860(a1);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00529770 (0x00529770, 95 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00529BE0 (PC 0x00529BE0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_00529770 (PC 0x00529770)
+// Like sub_00529590: makes one 0x10-byte object built from one argument; 0 when there is no memory.
+class Class_0052B900
+{
+public:
+    Class_0052B900(int a1);
+    char m_pad00[0x10];
+};
+
+class Owner_00529770
+{
+public:
+    Class_0052B900* sub_00529770(int a1);
+};
+
+Class_0052B900* Owner_00529770::sub_00529770(int a1)
+{
+    return new Class_0052B900(a1);
+}
+
 // ============================================================================
 // [VERIFIED] sub_005297D0 (0x005297D0, 108 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -252414,7 +252936,31 @@ void* Class_00529AE0::sub_00529AE0(int a1, int a2)
 }
 
 // [TODO] 0x00529B50 sub_00529B50 (135 B)
-// [TODO] 0x00529BE0 sub_00529BE0 (95 B)
+// ============================================================================
+// [VERIFIED] sub_00529BE0 (0x00529BE0, 95 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Makes one 16-byte object from one argument; 0 when there is no memory.
+// ============================================================================
+// sub_00529BE0 (PC 0x00529BE0)
+// Like sub_00529590: makes one 0x10-byte object built from one argument; 0 when there is no memory.
+class Class_0052C950
+{
+public:
+    Class_0052C950(int a1);
+    char m_pad00[0x10];
+};
+
+class Owner_00529BE0
+{
+public:
+    Class_0052C950* sub_00529BE0(int a1);
+};
+
+Class_0052C950* Owner_00529BE0::sub_00529BE0(int a1)
+{
+    return new Class_0052C950(a1);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00529C40 (0x00529C40, 41 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -252661,7 +253207,31 @@ Class_0052CA60* Owner_00529FD0::sub_00529FD0(int a1, int a2)
     return new Class_0052CA60(a1, a2);
 }
 
-// [TODO] 0x0052A040 sub_0052A040 (105 B)
+// ============================================================================
+// [VERIFIED] sub_0052A040 (0x0052A040, 105 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Makes one 20-byte object from three arguments; 0 when there is no memory.
+// ============================================================================
+// sub_0052A040 (PC 0x0052A040)
+// Like sub_00529590: makes one 0x14-byte object built from three arguments; 0 when there is no memory.
+class Class_0052CB00
+{
+public:
+    Class_0052CB00(int a1, int a2, int a3);
+    char m_pad00[0x14];
+};
+
+class Owner_0052A040
+{
+public:
+    Class_0052CB00* sub_0052A040(int a1, int a2, int a3);
+};
+
+Class_0052CB00* Owner_0052A040::sub_0052A040(int a1, int a2, int a3)
+{
+    return new Class_0052CB00(a1, a2, a3);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0052A0B0 (0x0052A0B0, 100 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -254297,7 +254867,47 @@ AIActionOrConditional* AIActionOrConditional::vfunc_00(int a1)
     return this;
 }
 
-// [TODO] 0x0052BE70 sub_0052BE70 (87 B)
+// ============================================================================
+// [VERIFIED] sub_0052BE70 = AIActionOrConditional::~AIActionOrConditional (0x0052BE70, 87 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Destroys an "or" condition in the AI's action tree: releases the object it holds, then runs the base destructor.
+// ============================================================================
+// AIActionOrConditional::~AIActionOrConditional (PC 0x0052BE70, 87 bytes)
+// Same shape as sub_0052BEF0: releases the object held at +0x14, clears the
+// pointer, then runs the base class's destructor (0x0052B2B0).
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+// The base class, named for its destructor, 0x0052B2B0.
+class Class_0052B2B0
+{
+public:
+    ~Class_0052B2B0();
+};
+
+class AIActionOrConditional : public Class_0052B2B0
+{
+public:
+    ~AIActionOrConditional();
+    char m_pad00[0x14];
+    int m_Field14; // +0x14
+};
+
+AIActionOrConditional::~AIActionOrConditional()
+{
+    int t1;
+
+    t1 = m_Field14;
+    if (m_Field14) {
+        ((Object*)t1)->vfunc_01();
+    }
+    m_Field14 = 0;
+}
+
 // ============================================================================
 // [VERIFIED] AIActionStrengthenInvariant::vfunc_00 (0x0052BED0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -254388,7 +254998,56 @@ extern "C" int __fastcall sub_0052BF50(Self*self,int unused,int index){
  return e->next;
 }
 
-// [TODO] 0x0052BF70 sub_0052BF70 (87 B)
+// ============================================================================
+// [VERIFIED] sub_0052BF70 (0x0052BF70, 87 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Destroys a list that gets its memory from an allocator: empties it, frees its storage and lets go of the allocator.
+// ============================================================================
+// Same machine code as sub_004BDF80 and sub_00448800.
+// Destructor of a vector-like container (begin / end / capacity) that owns
+// a reference to a polymorphic allocator. The body resets end to begin and
+// frees the storage; the allocator reference member then releases itself.
+
+struct Allocator
+{
+    virtual void vfunc_00();
+    virtual void Release();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void Free(void* ptr);
+};
+
+struct AllocatorRef
+{
+    Allocator* m_Allocator;
+
+    ~AllocatorRef()
+    {
+        m_Allocator->Release();
+    }
+};
+
+class Vector_sub_0052BF70
+{
+public:
+    ~Vector_sub_0052BF70();
+
+    void* m_Begin;          // +0x00
+    void* m_End;            // +0x04
+    void* m_Capacity;       // +0x08
+    AllocatorRef m_Alloc;   // +0x0C
+};
+
+Vector_sub_0052BF70::~Vector_sub_0052BF70()
+{
+    m_End = m_Begin;
+    if (m_Begin)
+    {
+        m_Alloc.m_Allocator->Free(m_Begin);
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_0052BFD0 (0x0052BFD0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -259525,7 +260184,56 @@ AITask_CarDangerTask::AITask_CarDangerTask()
 {
 }
 
-// [TODO] 0x0052F9B0 sub_0052F9B0 (109 B)
+// ============================================================================
+// [VERIFIED] sub_0052F9B0 = AITask_CarDangerTask::AITask_CarDangerTask (0x0052F9B0, 109 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Makes the base AI task for a character reacting to danger from a car.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0052F9B0.cpp --va 0x0052F9B0 --bin pc --match '??0AITask_CarDangerTask@@'
+// AITask_CarDangerTask::AITask_CarDangerTask (PC 0x0052F9B0, 109 bytes)
+// The game's class information gives its bases: AIStructuredActionTask (built by 0x00536E80,
+// torn down by 0x005162B0) and AIStimulusResponder at +0x54. Written like the matched
+// AISimpleAnimAndDialogueReaction constructor (0x00536930).
+
+class __declspec(novtable) Class_005162B0     // AIStructuredActionTask, named for its destructor's address
+{
+public:
+    Class_005162B0(int a1, int a2) { sub_00536E80(a1, a2); }
+    void sub_00536E80(int, int);
+    ~Class_005162B0();
+    virtual void vfunc_00();
+    char m_pad04[0x54 - 0x04];
+};
+
+class AIStimulusResponder
+{
+public:
+    virtual void vfunc_00();
+};
+
+class Field58
+{
+public:
+    void sub_00401250();
+    char m_pad[0x8];
+};
+
+class AITask_CarDangerTask : public Class_005162B0, public AIStimulusResponder
+{
+public:
+    AITask_CarDangerTask(int a1, int a2);
+    virtual void vfunc_00();
+    Field58 m_Field58;              // +0x58
+    int m_Field60;                  // +0x60
+};
+
+AITask_CarDangerTask::AITask_CarDangerTask(int a1, int a2)
+    : Class_005162B0(a1, a2)
+{
+    m_Field58.sub_00401250();
+    m_Field60 = 0;
+}
+
 // ============================================================================
 // [VERIFIED] AITask_CarDangerTask::vfunc_01 (0x0052FA20, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -259608,7 +260316,66 @@ AITask_AvoidIncomingCar* AITask_AvoidIncomingCar::vfunc_01(int a1)
     return this;
 }
 
-// [TODO] 0x0052FB20 sub_0052FB20 (92 B)
+// ============================================================================
+// [VERIFIED] sub_0052FB20 = AITask_AvoidIncomingCar::~AITask_AvoidIncomingCar (0x0052FB20, 92 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Tears down the "avoid an incoming car" AI task: its own part, then the base task parts.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0052FB20.cpp --va 0x0052FB20 --bin pc --match '??1AITask_AvoidIncomingCar@@'
+// AITask_AvoidIncomingCar::~AITask_AvoidIncomingCar (PC 0x0052FB20)
+// Like AITask_Patrol::~AITask_Patrol (0x00514E00), one class further down: AITask_AvoidIncomingCar
+// derives from AITask_CarDangerTask (destructor 0x0052F960). The game's code stores no virtual
+// table here, so neither class declares a destructor: these are the ones the compiler makes.
+
+class Class_00445550          // ScriptObject, named for its destructor's address
+{
+public:
+    virtual ~Class_00445550();
+    char m_pad04[0x38 - 0x04];
+};
+
+class Class_0062AE50 : public Class_00445550
+{
+};
+
+class Class_004F8590
+{
+public:
+    ~Class_004F8590();
+    char m_pad[0x24];
+};
+
+class Class_004F85F0 : public Class_0062AE50     // AITask_CodeAbstract, named for its destructor's address
+{
+public:
+    Class_004F8590 m_Field38;       // +0x38
+};
+
+class Class_0052F960 : public Class_004F85F0     // AITask_CarDangerTask, named for its destructor's address
+{
+public:
+    char m_pad5C[0x68 - 0x5C];
+};
+
+class Class_00529090
+{
+public:
+    ~Class_00529090();
+    char m_pad[0x10];
+};
+
+class AITask_AvoidIncomingCar : public Class_0052F960
+{
+public:
+    char m_pad68[0x70 - 0x68];
+    Class_00529090 m_Field70;       // +0x70
+};
+
+void DestroyAvoidIncomingCar(AITask_AvoidIncomingCar* task)
+{
+    task->AITask_AvoidIncomingCar::~AITask_AvoidIncomingCar();
+}
+
 // [TODO] 0x0052FB80 sub_0052FB80 (139 B)
 // ============================================================================
 // [VERIFIED] AITask_NearlyHitByCar::vfunc_00 (0x0052FC10, 6 B)
@@ -259662,7 +260429,65 @@ AITask_NearlyHitByCar* AITask_NearlyHitByCar::vfunc_01(int a1)
     return this;
 }
 
-// [TODO] 0x0052FC40 sub_0052FC40 (92 B)
+// ============================================================================
+// [VERIFIED] sub_0052FC40 = AITask_NearlyHitByCar::~AITask_NearlyHitByCar (0x0052FC40, 92 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Tears down the "nearly hit by a car" AI task: its own part, then the base task parts.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0052FC40.cpp --va 0x0052FC40 --bin pc --match '??1AITask_NearlyHitByCar@@'
+// AITask_NearlyHitByCar::~AITask_NearlyHitByCar (PC 0x0052FC40)
+// Like AITask_AvoidIncomingCar's destructor (0x0052FB20), with its own part at +0x68. Neither it nor
+// AITask_CarDangerTask (destructor 0x0052F960) declares a destructor: the game's code stores no
+// virtual table, so these are the ones the compiler makes.
+
+class Class_00445550          // ScriptObject, named for its destructor's address
+{
+public:
+    virtual ~Class_00445550();
+    char m_pad04[0x38 - 0x04];
+};
+
+class Class_0062AE50 : public Class_00445550
+{
+};
+
+class Class_004F8590
+{
+public:
+    ~Class_004F8590();
+    char m_pad[0x24];
+};
+
+class Class_004F85F0 : public Class_0062AE50     // AITask_CodeAbstract, named for its destructor's address
+{
+public:
+    Class_004F8590 m_Field38;       // +0x38
+};
+
+class Class_0052F960 : public Class_004F85F0     // AITask_CarDangerTask, named for its destructor's address
+{
+public:
+    char m_pad5C[0x68 - 0x5C];
+};
+
+class Class_00529090
+{
+public:
+    ~Class_00529090();
+    char m_pad[0x10];
+};
+
+class AITask_NearlyHitByCar : public Class_0052F960
+{
+public:
+    Class_00529090 m_Field68;       // +0x68
+};
+
+void DestroyNearlyHitByCar(AITask_NearlyHitByCar* task)
+{
+    task->AITask_NearlyHitByCar::~AITask_NearlyHitByCar();
+}
+
 // ============================================================================
 // [VERIFIED] AITask_BumpReflex::vfunc_49 (0x0052FCA0, 22 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -262084,7 +262909,56 @@ extern "C" int __fastcall sub_00531440(char* value, int unused)
 
 // [TODO] 0x005314B0 AITask_RunToAssistCorpse::vfunc_48 (355 B)
 // [TODO] 0x00531620 AITask_RunToAssistCorpse::vfunc_50 (76 B)
-// [TODO] 0x00531670 sub_00531670 (87 B)
+// ============================================================================
+// [VERIFIED] sub_00531670 (0x00531670, 87 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Destroys a list that gets its memory from an allocator: empties it, frees its storage and lets go of the allocator.
+// ============================================================================
+// Same machine code as sub_004BDF80 and sub_00448800.
+// Destructor of a vector-like container (begin / end / capacity) that owns
+// a reference to a polymorphic allocator. The body resets end to begin and
+// frees the storage; the allocator reference member then releases itself.
+
+struct Allocator
+{
+    virtual void vfunc_00();
+    virtual void Release();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void Free(void* ptr);
+};
+
+struct AllocatorRef
+{
+    Allocator* m_Allocator;
+
+    ~AllocatorRef()
+    {
+        m_Allocator->Release();
+    }
+};
+
+class Vector_sub_00531670
+{
+public:
+    ~Vector_sub_00531670();
+
+    void* m_Begin;          // +0x00
+    void* m_End;            // +0x04
+    void* m_Capacity;       // +0x08
+    AllocatorRef m_Alloc;   // +0x0C
+};
+
+Vector_sub_00531670::~Vector_sub_00531670()
+{
+    m_End = m_Begin;
+    if (m_Begin)
+    {
+        m_Alloc.m_Allocator->Free(m_Begin);
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_005316D0 (0x005316D0, 157 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -280057,7 +280931,101 @@ void AICommandSequencer::Wait_AimingAtMe(unsigned int a1, const char* a2)
     }
 }
 
-// [TODO] 0x00540C50 sub_00540C50 (272 B)
+// ============================================================================
+// [VERIFIED] sub_00540C50 (0x00540C50, 272 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Adds a wait condition about a named character to the AI command being built, in the next free wait slot.
+// ============================================================================
+// sub_00540C50 (PC 0x00540C50, 272 bytes)
+// Same as AICommandSequencer::Wait_AimingAtMe (0x00540B40), creating its own kind of wait
+// (constructor 0x00547040).
+extern "C" int (__cdecl* DAT_0072F1F0)(const char*);
+
+struct ScriptObject
+{
+    char m_pad00[0x10];
+    int m_Id; // +0x10
+};
+
+ScriptObject* __cdecl sub_00444540(const char* name, int a2);   // finds a script object by name
+
+// The id a script names an object by: the number itself, or the id of the object with that name.
+__forceinline int ObjectId(const char* name)
+{
+    if (name == 0) {
+        return 0;
+    }
+    int id = DAT_0072F1F0(name);
+    if (id == 0) {
+        ScriptObject* object = sub_00444540(name, id);
+        if (object) {
+            id = object->m_Id;
+        }
+    }
+    return id;
+}
+
+extern "C" int DAT_00824D10;
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00547040
+{
+public:
+    Class_00547040(unsigned int, int);
+    char m_pad00[0x18];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void sub_00540C50(unsigned int a1, const char* a2);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::sub_00540C50(unsigned int a1, const char* a2)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_WaitCount < 40) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Waits[m_WaitCount];
+            if (c->m_FirstWait == -1) {
+                c->m_FirstWait = m_WaitCount;
+            }
+            m_WaitCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00547040(a1, ObjectId(a2));
+            }
+        }
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_00540D60 = AICommandSequencer::Wait_DistanceFromObject (0x00540D60, 282 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -280577,8 +281545,198 @@ void AICommandSequencer::Wait_ScriptField(unsigned int a1, const char* a2, const
     }
 }
 
-// [TODO] 0x00541300 sub_00541300 (272 B)
-// [TODO] 0x00541410 sub_00541410 (272 B)
+// ============================================================================
+// [VERIFIED] sub_00541300 (0x00541300, 272 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Adds a "wait until a character is seen" condition to the AI command being built, in the next free wait slot.
+// ============================================================================
+// sub_00541300 (PC 0x00541300, 272 bytes)
+// Same as AICommandSequencer::Wait_AimingAtMe (0x00540B40), creating a Wait_SeeCharacter wait
+// (AICommandWaits::Wait_SeeCharacter, constructor 0x005474F0, 0x10 bytes).
+extern "C" int (__cdecl* DAT_0072F1F0)(const char*);
+
+struct ScriptObject
+{
+    char m_pad00[0x10];
+    int m_Id; // +0x10
+};
+
+ScriptObject* __cdecl sub_00444540(const char* name, int a2);   // finds a script object by name
+
+// The id a script names an object by: the number itself, or the id of the object with that name.
+__forceinline int ObjectId(const char* name)
+{
+    if (name == 0) {
+        return 0;
+    }
+    int id = DAT_0072F1F0(name);
+    if (id == 0) {
+        ScriptObject* object = sub_00444540(name, id);
+        if (object) {
+            id = object->m_Id;
+        }
+    }
+    return id;
+}
+
+extern "C" int DAT_00824D10;
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+// AICommandWaits::Wait_SeeCharacter, named for its constructor's address.
+class Class_005474F0
+{
+public:
+    Class_005474F0(unsigned int, int);
+    char m_pad00[0x10];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void sub_00541300(unsigned int a1, const char* a2);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::sub_00541300(unsigned int a1, const char* a2)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_WaitCount < 40) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Waits[m_WaitCount];
+            if (c->m_FirstWait == -1) {
+                c->m_FirstWait = m_WaitCount;
+            }
+            m_WaitCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_005474F0(a1, ObjectId(a2));
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00541410 (0x00541410, 272 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00540C50 (PC 0x00540C50), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_00541410 (PC 0x00541410, 272 bytes)
+// Same as AICommandSequencer::Wait_AimingAtMe (0x00540B40), creating its own kind of wait
+// (constructor 0x00547540).
+extern "C" int (__cdecl* DAT_0072F1F0)(const char*);
+
+struct ScriptObject
+{
+    char m_pad00[0x10];
+    int m_Id; // +0x10
+};
+
+ScriptObject* __cdecl sub_00444540(const char* name, int a2);   // finds a script object by name
+
+// The id a script names an object by: the number itself, or the id of the object with that name.
+__forceinline int ObjectId(const char* name)
+{
+    if (name == 0) {
+        return 0;
+    }
+    int id = DAT_0072F1F0(name);
+    if (id == 0) {
+        ScriptObject* object = sub_00444540(name, id);
+        if (object) {
+            id = object->m_Id;
+        }
+    }
+    return id;
+}
+
+extern "C" int DAT_00824D10;
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00547540
+{
+public:
+    Class_00547540(unsigned int, int);
+    char m_pad00[0x18];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void sub_00541410(unsigned int a1, const char* a2);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::sub_00541410(unsigned int a1, const char* a2)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_WaitCount < 40) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Waits[m_WaitCount];
+            if (c->m_FirstWait == -1) {
+                c->m_FirstWait = m_WaitCount;
+            }
+            m_WaitCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00547540(a1, ObjectId(a2));
+            }
+        }
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_00541520 (0x00541520, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -297966,7 +299124,56 @@ void CarAIBehavior::sub_00551370(const Class_00437770& time)
 // [TODO] 0x005523F0 sub_005523F0 (770 B)
 // [TODO] 0x00552700 sub_00552700 (1431 B)
 // [TODO] 0x00552CA0 sub_00552CA0 (1826 B)
-// [TODO] 0x005533D0 sub_005533D0 (87 B)
+// ============================================================================
+// [VERIFIED] sub_005533D0 (0x005533D0, 87 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Destroys a list that gets its memory from an allocator: empties it, frees its storage and lets go of the allocator.
+// ============================================================================
+// Same machine code as sub_004BDF80 and sub_00448800.
+// Destructor of a vector-like container (begin / end / capacity) that owns
+// a reference to a polymorphic allocator. The body resets end to begin and
+// frees the storage; the allocator reference member then releases itself.
+
+struct Allocator
+{
+    virtual void vfunc_00();
+    virtual void Release();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void Free(void* ptr);
+};
+
+struct AllocatorRef
+{
+    Allocator* m_Allocator;
+
+    ~AllocatorRef()
+    {
+        m_Allocator->Release();
+    }
+};
+
+class Vector_sub_005533D0
+{
+public:
+    ~Vector_sub_005533D0();
+
+    void* m_Begin;          // +0x00
+    void* m_End;            // +0x04
+    void* m_Capacity;       // +0x08
+    AllocatorRef m_Alloc;   // +0x0C
+};
+
+Vector_sub_005533D0::~Vector_sub_005533D0()
+{
+    m_End = m_Begin;
+    if (m_Begin)
+    {
+        m_Alloc.m_Allocator->Free(m_Begin);
+    }
+}
+
 // ============================================================================
 // [VERIFIED] CarAIBehavior::vfunc_01 (0x00553430, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -400431,7 +401638,68 @@ bool VehicleSelectionHUD::vfunc_45(int a1)
     return false;
 }
 
-// [TODO] 0x005B3EB0 VehicleSelectionHUD::vfunc_00 (96 B)
+// ============================================================================
+// [VERIFIED] VehicleSelectionHUD::vfunc_00 (0x005B3EB0, 96 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When the vehicle selection screen's checks pass, plays its effect, updates its progress values and notifies the screen it belongs to.
+// ============================================================================
+// VehicleSelectionHUD::vfunc_00 (PC 0x005B3EB0, 96 bytes)
+// Same shape as sub_005B3F10, with its own helper (0x0043BBB0) and virtual slot 2.
+extern "C" char DAT_0074FDA4[];
+
+struct Unk_005B3EB0_4 {
+    bool sub_0043AED0();
+    void sub_0043BBB0(int, int);
+};
+
+struct Unk_005B3EB0_3 {
+    void sub_005C4D90(int);
+};
+
+struct Unk_005B3EB0_2 {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02(int, int);
+    int sub_005DBF70();
+    char pad_04[0x24];  /* off 0x4 */
+    int unk28;          /* off 0x28 */
+    char pad_2C[0xc];   /* off 0x2C */
+    volatile int unk38; /* off 0x38 */
+};
+
+struct Unk_005B3EB0 {
+    char pad_00[0x4];  /* off 0x0 */
+    void *field_04;    /* off 0x4 */
+    char pad_08[0x14]; /* off 0x8 */
+    int field_1C;      /* off 0x1C */
+};
+
+/* The 0x68-byte object that ends right before self. Its field at 0x5C
+   is the pointer at self - 0xC. */
+struct Unk_005B3EB0_prev {
+    char pad_00[0x5C]; /* off 0x0 */
+    void *field_5C;    /* off 0x5C */
+    char pad_60[0x8];  /* off 0x60 */
+    void sub_005B1A50();
+};
+
+extern "C" void __fastcall sub_005B3EB0(void *self, int unused) {
+    Unk_005B3EB0 *obj = (Unk_005B3EB0 *)self;
+    Unk_005B3EB0_2 *big = (Unk_005B3EB0_2 *)obj->field_04;
+    if (big == 0)
+        return;
+    if (big->sub_005DBF70() == 0)
+        return;
+    if (!((Unk_005B3EB0_4 *)(&((Unk_005B3EB0_prev *)self)[-1])->field_5C)->sub_0043AED0())
+        return;
+    ((Unk_005B3EB0_4 *)(&((Unk_005B3EB0_prev *)self)[-1])->field_5C)->sub_0043BBB0(0xff, 0xf);
+    ((Unk_005B3EB0_2 *)obj->field_04)->vfunc_02(0, (int)DAT_0074FDA4);
+    Unk_005B3EB0_2 *b3 = (Unk_005B3EB0_2 *)obj->field_04;
+    obj->field_1C = b3->unk38;
+    ((Unk_005B3EB0_3 *)&obj->pad_08)->sub_005C4D90(b3->unk38 + b3->unk28);
+    (&((Unk_005B3EB0_prev *)self)[-1])->sub_005B1A50();
+}
+
 // ============================================================================
 // [VERIFIED] VehicleSelectionHUD::vfunc_01 (0x005B3F10, 96 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -407659,7 +408927,101 @@ Class_005BD870::~Class_005BD870()
     }
 }
 
-// [TODO] 0x005BD8E0 HUDTapePlayer::HUDTapePlayerMenuItem::vfunc_02 (107 B)
+// ============================================================================
+// [VERIFIED] HUDTapePlayer::HUDTapePlayerMenuItem::vfunc_02 (0x005BD8E0, 107 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Un-highlights a menu item on the tape player screen: fades it back and sets its text to the normal colour.
+// ============================================================================
+// HUDTapePlayer::HUDTapePlayerMenuItem::vfunc_02 (PC 0x005BD8E0, 107 bytes)
+// Same as ExoticsHUD2::ExoticsHUDMenuItem::sub_0059F190 (un-highlighting a menu item), with the
+// second text at +0x38.
+
+struct Colour3
+{
+    unsigned char m_Field00;
+    unsigned char m_Field01;
+    unsigned char m_Field02;
+    unsigned char m_Field03;
+};
+extern Colour3 DAT_007D5998;
+
+class MenuText
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29(unsigned char alpha);
+    virtual void vfunc_30();
+    virtual void vfunc_31(unsigned char a, unsigned char b, unsigned char c);
+};
+extern float DAT_00753B34;     // 200.0
+extern float DAT_00753B38;     // 75.0
+extern float DAT_00753B3C;     // 300.0
+
+class MenuFader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02(int a1);
+    void sub_005DB220(float a1, float a2, float a3, int a4);
+};
+
+namespace HUDTapePlayer
+{
+    class HUDTapePlayerMenuItem
+    {
+    public:
+        void sub_005BD8E0();
+        char m_pad00[0x0C];
+        MenuFader m_Fader;          // +0x0C
+        char m_pad10[0x30 - 0x10];
+        MenuText* m_Field30;        // +0x30
+        MenuText* m_Field34;        // +0x34
+        MenuText* m_Field38;        // +0x38
+    };
+}
+
+void HUDTapePlayer::HUDTapePlayerMenuItem::sub_005BD8E0()
+{
+    MenuFader* fader = &m_Fader;
+    fader->sub_005DB220(DAT_00753B34, DAT_00753B38, DAT_00753B3C, 0);
+    fader->vfunc_02(1);
+    if (m_Field30) {
+        m_Field30->vfunc_31(DAT_007D5998.m_Field02, DAT_007D5998.m_Field01, DAT_007D5998.m_Field00);
+        m_Field30->vfunc_29(0);
+    }
+    if (m_Field38)
+        m_Field38->vfunc_29(0);
+}
+
 // ============================================================================
 // [VERIFIED] StreetWeaponHUD::vfunc_63 (0x005BD950, 96 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -408524,7 +409886,78 @@ void* PimpYourMansionHUD::vfunc_00()
     return DAT_008285B4;
 }
 
-// [TODO] 0x005BDCE0 sub_005BDCE0 (148 B)
+// ============================================================================
+// [VERIFIED] sub_005BDCE0 (0x005BDCE0, 148 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Tears down the "Pimp Your Mansion" screen: deletes the two elements and the name it holds, then the HUD element.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005BDCE0.cpp --va 0x005BDCE0 --bin pc --match '??1PimpYourMansionHUD@@'
+// PimpYourMansionHUD::~PimpYourMansionHUD (PC 0x005BDCE0, 148 bytes)
+// Like PauseMenuPage::~PauseMenuPage (0x005E1EF0). The game's class information gives its bases:
+// HUDElement2, then SubscriberInterface (+0x64) and GenericScrollerInterface (+0x68).
+
+void __cdecl OperatorDelete(void* object);
+
+// HUDElement2, named for its destructor's address.
+class Class_005A4720
+{
+public:
+    virtual ~Class_005A4720();
+    char m_pad04[0x64 - 0x04];
+};
+
+class SubscriberInterface
+{
+public:
+    virtual void vfunc_00();
+};
+
+class GenericScrollerInterface
+{
+public:
+    virtual void vfunc_00();
+};
+
+// A name key, named for its destructor's address.
+class Class_005E1BB0
+{
+public:
+    ~Class_005E1BB0();
+    static void operator delete(void* object) { OperatorDelete(object); }
+    int m_Key;
+};
+
+class OwnedObject
+{
+public:
+    virtual ~OwnedObject();
+};
+
+class PimpYourMansionHUD : public Class_005A4720, public SubscriberInterface, public GenericScrollerInterface
+{
+public:
+    virtual ~PimpYourMansionHUD();
+    OwnedObject* m_Field6C;
+    Class_005E1BB0* m_Field70;
+    OwnedObject* m_Field74;
+};
+
+PimpYourMansionHUD::~PimpYourMansionHUD()
+{
+    if (m_Field6C) {
+        delete m_Field6C;
+        m_Field6C = 0;
+    }
+    if (m_Field70) {
+        delete m_Field70;
+        m_Field70 = 0;
+    }
+    if (m_Field74) {
+        delete m_Field74;
+        m_Field74 = 0;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] PimpYourMansionHUD::vfunc_01 (0x005BDD80, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -411270,7 +412703,68 @@ void __cdecl sub_005C0020(Object* object)
     object->sub_005A5020();
 }
 
-// [TODO] 0x005C0030 sub_005C0030 (115 B)
+// ============================================================================
+// [VERIFIED] sub_005C0030 (0x005C0030, 115 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Builds the script class record for the cash-laundering HUD and adds it to the list of classes scripts can use.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005C0030.cpp --va 0x005C0030 --bin pc --match '??0?$ConcreteClassRep@'
+// ConcreteClassRep<LaunderCashHUD>::ConcreteClassRep (PC 0x005C0030, 115 bytes)
+// Same shape as ConcreteClassRep<CollisionBehaviourTypeGroup> (0x0041F8F0). The class is the one
+// whose virtual table this constructor stores (0x007526A8).
+
+class AbstractClassRep;
+void __cdecl sub_00495680(AbstractClassRep* rep);
+
+// The record's field list (+0x04 to +0x13).
+struct Class_0041F8F0_List
+{
+    Class_0041F8F0_List()
+    {
+        m_Field00 = 0;
+        m_Field04 = 4;
+        m_Field08 = 0;
+        m_Field0A = 0;
+        m_Field0C = 8;
+        m_Field0E = 0;
+    }
+    int m_Field00;              // +0x00
+    int m_Field04;              // +0x04
+    unsigned short m_Field08;   // +0x08
+    unsigned short m_Field0A;   // +0x0A
+    unsigned short m_Field0C;   // +0x0C
+    unsigned short m_Field0E;   // +0x0E
+};
+
+class AbstractClassRep
+{
+public:
+    AbstractClassRep() { m_Field24 = 0; }
+    virtual ~AbstractClassRep();            // 0x00558290: this constructor's unwind function goes there
+    Class_0041F8F0_List m_Field04;  // +0x04
+    const char* m_Field14;          // +0x14  the class's name
+    AbstractClassRep* m_Field18;    // +0x18
+    char m_pad1C[0x8];
+    int m_Field24;                  // +0x24
+};
+
+template <class T> class ConcreteClassRep : public AbstractClassRep
+{
+public:
+    ConcreteClassRep(const char* name, int a2, int a3, int a4);
+    unsigned char m_Field28;        // +0x28
+};
+
+class LaunderCashHUD;
+
+template <> ConcreteClassRep<LaunderCashHUD>::ConcreteClassRep(const char* name, int a2, int a3, int a4)
+{
+    m_Field14 = name;
+    m_Field18 = 0;
+    m_Field28 = 9;
+    sub_00495680(this);
+}
+
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<LaunderCashHUD>::vfunc_01 (0x005C00B0, 45 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -463770,7 +465264,52 @@ void* PauseMenuPageRewards::vfunc_00()
     return DAT_0082AAF4;
 }
 
-// [TODO] 0x005E4820 sub_005E4820 (101 B)
+// ============================================================================
+// [VERIFIED] sub_005E4820 = PauseMenuPageRewards::~PauseMenuPageRewards (0x005E4820, 101 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Tears down the pause menu's rewards page, deleting the object it owns.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005E4820.cpp --va 0x005E4820 --bin pc --match '??1PauseMenuPageRewards@@'
+// PauseMenuPageRewards::~PauseMenuPageRewards (PC 0x005E4820, 101 bytes)
+// Same shape as LaunderCashHUD::~LaunderCashHUD (0x005A4790): deletes the object it owns at +0x7C,
+// then runs its base PauseMenuPage's destructor (0x005E1EF0).
+
+// PauseMenuPage, named for its destructor's address.
+class Class_005E1EF0
+{
+public:
+    virtual ~Class_005E1EF0();
+    char m_pad04[0x64 - 0x04];
+};
+
+class SubscriberInterface
+{
+public:
+    virtual void vfunc_00();
+};
+
+class OwnedObject
+{
+public:
+    virtual ~OwnedObject();
+};
+
+class PauseMenuPageRewards : public Class_005E1EF0, public SubscriberInterface
+{
+public:
+    virtual ~PauseMenuPageRewards();
+    char m_pad68[0x14];
+    OwnedObject* m_Field7C;    // +0x7C
+};
+
+PauseMenuPageRewards::~PauseMenuPageRewards()
+{
+    if (m_Field7C) {
+        delete m_Field7C;
+        m_Field7C = 0;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] PauseMenuPageRewards::vfunc_45 (0x005E4890, 49 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -497847,7 +499386,36 @@ Class_00602AC0* Class_00602AC0::sub_00602AC0()
 }
 
 // [TODO] 0x00602AE0 SubzoneTrafficTriggerLoader::vfunc_06 (255 B)
-// [TODO] 0x00602BE0 sub_00602BE0 (97 B)
+// ============================================================================
+// [VERIFIED] sub_00602BE0 (0x00602BE0, 97 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Tears down two lists of three items each held by an object.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00602BE0.cpp --va 0x00602BE0 --bin pc --match '??1Class_00602BE0@@'
+// sub_00602BE0 (PC 0x00602BE0)
+// Like Class_004CFCF0's destructor: destroys two arrays of three 16-byte members (destructor
+// 0x0055C110), the one at +0x38 first, then the one at +0x08.
+
+class Class_0055C110
+{
+public:
+    ~Class_0055C110();
+    char m_pad[0x10];
+};
+
+class Class_00602BE0
+{
+public:
+    ~Class_00602BE0();
+    char m_pad00[0x08];
+    Class_0055C110 m_First[3];          // +0x08
+    Class_0055C110 m_Second[3];         // +0x38
+};
+
+Class_00602BE0::~Class_00602BE0()
+{
+}
+
 // ============================================================================
 // [VERIFIED] sub_00602C50 (0x00602C50, 64 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -582947,7 +584515,68 @@ void __cdecl SetGroundVisible(void* object, int argc, const char** argv)
 
 }
 
-// [TODO] 0x00643310 sub_00643310 (115 B)
+// ============================================================================
+// [VERIFIED] sub_00643310 = ConcreteClassRep<GroundObject>::ConcreteClassRep (0x00643310, 115 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Builds the script class record for ground objects and adds it to the list of classes scripts can use.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00643310.cpp --va 0x00643310 --bin pc --match '??0?$ConcreteClassRep@'
+// ConcreteClassRep<GroundObject>::ConcreteClassRep (PC 0x00643310, 115 bytes)
+// Same shape as ConcreteClassRep<CollisionBehaviourTypeGroup> (0x0041F8F0). The class is the one
+// whose virtual table this constructor stores (0x00766018).
+
+class AbstractClassRep;
+void __cdecl sub_00495680(AbstractClassRep* rep);
+
+// The record's field list (+0x04 to +0x13).
+struct Class_0041F8F0_List
+{
+    Class_0041F8F0_List()
+    {
+        m_Field00 = 0;
+        m_Field04 = 4;
+        m_Field08 = 0;
+        m_Field0A = 0;
+        m_Field0C = 8;
+        m_Field0E = 0;
+    }
+    int m_Field00;              // +0x00
+    int m_Field04;              // +0x04
+    unsigned short m_Field08;   // +0x08
+    unsigned short m_Field0A;   // +0x0A
+    unsigned short m_Field0C;   // +0x0C
+    unsigned short m_Field0E;   // +0x0E
+};
+
+class AbstractClassRep
+{
+public:
+    AbstractClassRep() { m_Field24 = 0; }
+    virtual ~AbstractClassRep();            // 0x00558290: this constructor's unwind function goes there
+    Class_0041F8F0_List m_Field04;  // +0x04
+    const char* m_Field14;          // +0x14  the class's name
+    AbstractClassRep* m_Field18;    // +0x18
+    char m_pad1C[0x8];
+    int m_Field24;                  // +0x24
+};
+
+template <class T> class ConcreteClassRep : public AbstractClassRep
+{
+public:
+    ConcreteClassRep(const char* name, int a2, int a3, int a4);
+    unsigned char m_Field28;        // +0x28
+};
+
+class GroundObject;
+
+template <> ConcreteClassRep<GroundObject>::ConcreteClassRep(const char* name, int a2, int a3, int a4)
+{
+    m_Field14 = name;
+    m_Field18 = 0;
+    m_Field28 = 9;
+    sub_00495680(this);
+}
+
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<GroundObject>::vfunc_01 (0x00643390, 45 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -693721,8 +695350,60 @@ int __cdecl sub_006D0610(int a1, int a2, int a3)
 }
 
 // [TODO] 0x006D0650 sub_006D0650 (67 B)
-// [TODO] 0x006D06A0 sub_006D06A0 (93 B)
-// [TODO] 0x006D0700 sub_006D0700 (201 B)
+// ============================================================================
+// [VERIFIED] sub_006D06A0 (0x006D06A0, 93 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Allocates an array of n 64-byte entries if none exists yet, fills it, and reports whether it succeeded.
+// ============================================================================
+// sub_006D06A0 (PC 0x006D06A0, 93 bytes)
+// Same as sub_0068F110 for 64-byte entries; fills them with sub_006D0610.
+extern "C" void* __cdecl OperatorNew(unsigned int);
+extern "C" void __cdecl sub_006D0610(void* p, unsigned int n, int b);
+
+struct Elem_006D06A0 {
+    int m_Fields[16];
+};
+
+class Class_006D06A0 {
+public:
+    bool sub_006D06A0(unsigned int n, int b);
+    Elem_006D06A0* m_00;
+    Elem_006D06A0* m_04;
+};
+
+bool Class_006D06A0::sub_006D06A0(unsigned int n, int b)
+{
+    if (m_00) {
+        return false;
+    }
+    if (n > 0) {
+        Elem_006D06A0* p = (Elem_006D06A0*)OperatorNew(n * 64);
+        m_00 = p;
+        if (p) {
+            m_04 = (Elem_006D06A0*)((char*)p + n * 64);
+            sub_006D0610(p, n, b);
+            return true;
+        }
+    }
+    m_00 = 0;
+    m_04 = 0;
+    return false;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006D0700 (0x006D0700, 201 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sorts an array of 16-bit values (the standard library's sort loop).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006D0700.cpp --va 0x006D0700 --bin pc --match '?$_Sort@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// sub_006D0700 (PC 0x006D0700, 201 bytes)
+// std::_Sort (the introsort loop of std::sort), like 0x00425210, for 16-bit values.
+// Its insertion sort is 0x006D0400.
+
+#include <algorithm>
+
+template void std::_Sort<unsigned short *, int>(unsigned short *, unsigned short *, int);
+
 // ============================================================================
 // [VERIFIED] sub_006D07D0 (0x006D07D0, 131 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
