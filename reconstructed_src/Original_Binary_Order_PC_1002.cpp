@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 17,813 of 23,819 functions matched (74.78%). NOT COMPLETE YET.
-// The 6,006 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 17,873 of 23,819 functions matched (75.04%). NOT COMPLETE YET.
+// The 5,946 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -50971,7 +50971,21 @@ Inner_00434D20 *Class_00434D20::sub_00434D20(Inner_00434D20 *a1) {
     return a1;
 }
 
-// [TODO] 0x00434D50 sub_00434D50 (35 B)
+// ============================================================================
+// [VERIFIED] sub_00434D50 (0x00434D50, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns a copy of the member at +0x138.
+// ============================================================================
+// bin: pc
+// va: 0x00434D50
+// what: Returns a copy of the member at +0x138.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_00668370 { public: Class_00668370(const Class_00668370& o); ~Class_00668370(); int m_00; };
+class Class_00434D50 { public: Class_00668370 sub_00434D50(); char pad[0x138]; Class_00668370 m_138; };
+Class_00668370 Class_00434D50::sub_00434D50() { return m_138; }
+
 // ============================================================================
 // [VERIFIED] sub_00434D80 (0x00434D80, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -66984,7 +66998,23 @@ float Class_00440FA0::sub_00440FA0()
     return m_Field18 + m_Field10;
 }
 
-// [TODO] 0x00440FB0 sub_00440FB0 (46 B)
+// ============================================================================
+// [VERIFIED] sub_00440FB0 (0x00440FB0, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Marks the manager started, stores the game clock at +0x30 of 0x0080AC04 as a float at +0x14, and runs 0x0043FF70 on the object at +4.
+// ============================================================================
+// bin: pc
+// va: 0x00440FB0
+// what: Marks the manager started, stores the game clock at +0x30 of 0x0080AC04 as a float at +0x14, and runs 0x0043FF70 on the object at +4.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_0043FF70 { public: void sub_0043FF70(); };
+struct Class_00440FB0_G { char pad[0x30]; unsigned m_30; };
+extern "C" Class_00440FB0_G* DAT_0080AC04;
+class Class_00440FB0 { public: void sub_00440FB0(); int m_00; Class_0043FF70* m_04; char pad[0xC]; float m_14; char p2[0x10]; bool m_28; };
+void Class_00440FB0::sub_00440FB0() { m_28 = true; m_14 = (float)DAT_0080AC04->m_30; if (m_04) m_04->sub_0043FF70(); }
+
 // ============================================================================
 // [VERIFIED] sub_00440FE0 (0x00440FE0, 41 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -73457,7 +73487,21 @@ L_1E:
 // [TODO] 0x00445090 sub_00445090 (267 B)
 // [TODO] 0x004451A0 sub_004451A0 (267 B)
 // [TODO] 0x004452B0 sub_004452B0 (277 B)
-// [TODO] 0x004453D0 sub_004453D0 (51 B)
+// ============================================================================
+// [VERIFIED] sub_004453D0 (0x004453D0, 51 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Adds the entry for the name given (interned with 0x00498B10) with a2 and the text (or an empty string) through 0x00444EA0.
+// ============================================================================
+// bin: pc
+// va: 0x004453D0
+// what: Adds the entry for the name given (interned with 0x00498B10) with a2 and the text (or an empty string) through 0x00444EA0.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+namespace _StringTable { int __cdecl insert(const char* str, int flag); };
+class Class_004453D0 { public: bool sub_004453D0(const char* name, int a2, const char* text); void sub_00444EA0(int id, int a2, const char* text); };
+bool Class_004453D0::sub_004453D0(const char* name, int a2, const char* text) { if (!text) text = ""; sub_00444EA0(_StringTable::insert(name, 0), a2, text); return true; }
+
 // ============================================================================
 // [VERIFIED] sub_00445410 (0x00445410, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -79425,8 +79469,36 @@ void Class_004485B0::sub_004485B0()
     m_Field00->vfunc_01();
 }
 
-// [TODO] 0x004485C0 sub_004485C0 (52 B)
-// [TODO] 0x00448600 sub_00448600 (53 B)
+// ============================================================================
+// [VERIFIED] sub_004485C0 (0x004485C0, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Finds the entry with the id given (+0x14) in the list at +0x00; leaves the position in the iterator given and says whether it was found.
+// ============================================================================
+// bin: pc
+// va: 0x004485C0
+// what: Finds the entry with the id given (+0x14) in the list at +0x00; leaves the position in the iterator given and says whether it was found.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+struct Class_004485C0_E { char pad[0x14]; int m_14; };
+class Class_004485C0 { public: bool sub_004485C0(int id, Class_004485C0_E**& it); Class_004485C0_E** m_Begin; Class_004485C0_E** m_End; };
+bool Class_004485C0::sub_004485C0(int id, Class_004485C0_E**& it) { for (it = m_Begin; it != m_End; ++it) if ((*it)->m_14 == id) return true; return false; }
+
+// ============================================================================
+// [VERIFIED] sub_00448600 (0x00448600, 53 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Finds the entry with the id given (+0x14) in the list at +0x10; leaves the position in the iterator given and says whether it was found.
+// ============================================================================
+// bin: pc
+// va: 0x00448600
+// what: Finds the entry with the id given (+0x14) in the list at +0x10; leaves the position in the iterator given and says whether it was found.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+struct Class_00448600_E { char pad[0x14]; int m_14; };
+class Class_00448600 { public: bool sub_00448600(int id, Class_00448600_E**& it); char pad[0x10]; Class_00448600_E** m_Begin; Class_00448600_E** m_End; };
+bool Class_00448600::sub_00448600(int id, Class_00448600_E**& it) { for (it = m_Begin; it != m_End; ++it) if ((*it)->m_14 == id) return true; return false; }
+
 // ============================================================================
 // [VERIFIED] sub_00448640 (0x00448640, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -85070,7 +85142,23 @@ L_1D:
     ;
 }
 
-// [TODO] 0x00458EC0 sub_00458EC0 (51 B)
+// ============================================================================
+// [VERIFIED] sub_00458EC0 (0x00458EC0, 51 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets flag bit 0 at +0x1C; when 0x008108A0 exists and bit 1 is set but bit 0 is not, hands itself to it (0x00458A20) and clears bit 1.
+// ============================================================================
+// bin: pc
+// va: 0x00458EC0
+// what: Sets flag bit 0 at +0x1C; when 0x008108A0 exists and bit 1 is set but bit 0 is not, hands itself to it (0x00458A20) and clears bit 1.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_00458EC0;
+class Class_00458A20 { public: void sub_00458A20(Class_00458EC0* o); };
+extern "C" Class_00458A20* DAT_008108A0;
+class Class_00458EC0 { public: void sub_00458EC0(bool on); char pad[0x1C]; unsigned char m_b0 : 1; unsigned char m_b1 : 1; };
+void Class_00458EC0::sub_00458EC0(bool on) { m_b0 = on; if (DAT_008108A0 && m_b1 && !m_b0) { DAT_008108A0->sub_00458A20(this); m_b1 = 0; } }
+
 // [TODO] 0x00458F00 sub_00458F00 (121 B)
 // ============================================================================
 // [VERIFIED] sub_00458F80 = pure3d::ShadowGenerator::~ShadowGenerator (0x00458F80, 67 B)
@@ -89904,7 +89992,21 @@ L_2A:
     ;
 }
 
-// [TODO] 0x004623A0 sub_004623A0 (40 B)
+// ============================================================================
+// [VERIFIED] sub_004623A0 (0x004623A0, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: The scale at +0x78 of the matching model given, divided by 1000, or 0 when it does not match.
+// ============================================================================
+// bin: pc
+// va: 0x004623A0
+// what: The scale at +0x78 of the matching model given, divided by 1000, or 0 when it does not match.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+struct Class_004623A0_M { char pad[0x64]; int m_64; char pad2[0x10]; float m_78; };
+struct Class_004623A0_A { int m_00; Class_004623A0_M* m_04; int m_08; };
+float __cdecl sub_004623A0(Class_004623A0_A* a) { Class_004623A0_M* m = (a && a->m_04 && a->m_04->m_64 == a->m_08) ? a->m_04 : 0; if (!m) return 0.0f; return m->m_78 * 0.001f; }
+
 // ============================================================================
 // [VERIFIED] sub_004623D0 (0x004623D0, 111 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -100840,7 +100942,21 @@ extern "C" void __fastcall sub_004740C0(void* self, int unused, int a1) {
 }
 
 // [TODO] 0x004740F0 renderer::DecalRenderable::vfunc_10 (1352 B)
-// [TODO] 0x00474640 sub_00474640 (52 B)
+// ============================================================================
+// [VERIFIED] sub_00474640 (0x00474640, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copy-constructs n elements of 0x30 bytes from src into dst (through 0x00474050) and returns the end of dst.
+// ============================================================================
+// bin: pc
+// va: 0x00474640
+// what: Copy-constructs n elements of 0x30 bytes from src into dst (through 0x00474050) and returns the end of dst.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+struct Class_00474640_T { char b[0x30]; };
+extern "C" void __cdecl sub_00474050(Class_00474640_T* dst, const Class_00474640_T* src);
+Class_00474640_T* __cdecl sub_00474640(const Class_00474640_T* src, unsigned n, Class_00474640_T* dst) { for (; n; --n, ++src, ++dst) sub_00474050(dst, src); return dst; }
+
 // ============================================================================
 // [VERIFIED] sub_00474680 (0x00474680, 49 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -105948,7 +106064,20 @@ int __cdecl sub_0047C900(short index)
     return DAT_008118D8[index];
 }
 
-// [TODO] 0x0047C920 sub_0047C920 (39 B)
+// ============================================================================
+// [VERIFIED] sub_0047C920 (0x0047C920, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the index of the value given in the 256-entry table at 0x008118D8, or -1.
+// ============================================================================
+// bin: pc
+// va: 0x0047C920
+// what: Returns the index of the value given in the 256-entry table at 0x008118D8, or -1.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+extern "C" int DAT_008118D8[256];
+short __cdecl sub_0047C920(int v) { short i = 0; for (int* p = DAT_008118D8; p < DAT_008118D8 + 256; p++, i++) if (v == *p) return i; return -1; }
+
 // [TODO] 0x0047C950 sub_0047C950 (162 B)
 // ============================================================================
 // [VERIFIED] sub_0047CA00 (0x0047CA00, 35 B)
@@ -107229,7 +107358,21 @@ void __cdecl sub_0047EE40(unsigned short a1)
 }
 
 // [TODO] 0x0047EE90 sub_0047EE90 (82 B)
-// [TODO] 0x0047EEF0 sub_0047EEF0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_0047EEF0 (0x0047EEF0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies the text given into the buffer at +0x14 when it is not empty.
+// ============================================================================
+// bin: pc
+// va: 0x0047EEF0
+// what: Copies the text given into the buffer at +0x14 when it is not empty.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+#include <string.h>
+class Class_0047EEF0 { public: void sub_0047EEF0(const char* s); char pad[0x14]; char m_14[32]; };
+void Class_0047EEF0::sub_0047EEF0(const char* s) { if (s && *s) strcpy(m_14, s); }
+
 // ============================================================================
 // [VERIFIED] sub_0047EF20 (0x0047EF20, 19 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -120398,7 +120541,21 @@ int List::sub_0048D180(float v) {
 }
 
 // [TODO] 0x0048D1E0 sub_0048D1E0 (65 B)
-// [TODO] 0x0048D230 sub_0048D230 (47 B)
+// ============================================================================
+// [VERIFIED] sub_0048D230 (0x0048D230, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Appends the node given at the end of the list that starts at +4.
+// ============================================================================
+// bin: pc
+// va: 0x0048D230
+// what: Appends the node given at the end of the list that starts at +4.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+struct Class_0048D230_N { int m_00; Class_0048D230_N* m_Next; };
+class Class_0048D230 { public: void sub_0048D230(Class_0048D230_N* n); int m_00; Class_0048D230_N* m_Next; };
+void Class_0048D230::sub_0048D230(Class_0048D230_N* n) { Class_0048D230_N* p = (Class_0048D230_N*)this; while (p->m_Next) p = p->m_Next; p->m_Next = n; }
+
 // [TODO] 0x0048D260 sub_0048D260 (108 B)
 // ============================================================================
 // [VERIFIED] BreakStmtNode::vfunc_00 (0x0048D2D0, 59 B)
@@ -127425,7 +127582,24 @@ void __cdecl sub_00495C50(int a1, int a2, int a3)
     sub_004918E0((int)DAT_0073A688);
 }
 
-// [TODO] 0x00495C80 sub_00495C80 (17 B)
+// ============================================================================
+// [VERIFIED] sub_00495C80 = TypeResourceId_getData (0x00495C80, 17 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Console get function for the 2-byte resource-id type: turns the id at the pointer given into its text.
+// ============================================================================
+// bin: pc
+// va: 0x00495C80
+// what: Console get function for the 2-byte resource-id type: turns the id at the pointer given into its text.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+extern "C" const char* __cdecl sub_0047E7A0(unsigned short id);
+const char* __cdecl TypeResourceId_getData(void* dptr, void* tbl, int flag)
+{
+    unsigned short id = *(unsigned short*)dptr;
+    return sub_0047E7A0(id);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00495CA0 = TypeResourceId_setData (0x00495CA0, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -128472,7 +128646,20 @@ Stream* Stream::vfunc_00(int a1)
 }
 
 // [TODO] 0x00498940 MemStream::vfunc_08 (82 B)
-// [TODO] 0x004989A0 MemStream::vfunc_07 (52 B)
+// ============================================================================
+// [VERIFIED] MemStream::vfunc_07 (0x004989A0, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Reads a string: a length byte, then that many characters, then terminates it.
+// ============================================================================
+// bin: pc
+// va: 0x004989A0
+// what: Reads a string: a length byte, then that many characters, then terminates it.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class MemStream { public: virtual void vfunc_00(); virtual bool vfunc_01(unsigned size, void* buf); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void vfunc_07(char* s); };
+void MemStream::vfunc_07(char* s) { unsigned char len; vfunc_01(1, &len); vfunc_01(len, s); s[len] = 0; }
+
 // ============================================================================
 // [VERIFIED] sub_004989E0 (0x004989E0, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -131081,7 +131268,22 @@ void __cdecl sub_0049AFD0(int a1, int a2)
     ((Object*)*(int*)(a1 + 4))->sub_004A57F0(a2);
 }
 
-// [TODO] 0x0049AFF0 sub_0049AFF0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_0049AFF0 (0x0049AFF0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: True when the object at +0x4C of the part at +4 exists and its kind at +0x24 is 3 or 4.
+// ============================================================================
+// bin: pc
+// va: 0x0049AFF0
+// what: True when the object at +0x4C of the part at +4 exists and its kind at +0x24 is 3 or 4.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+struct Class_0049AFF0_C { char pad[0x24]; int m_24; };
+struct Class_0049AFF0_B { char pad[0x4C]; Class_0049AFF0_C* m_4C; };
+struct Class_0049AFF0_A { int m_00; Class_0049AFF0_B* m_04; };
+bool __cdecl sub_0049AFF0(Class_0049AFF0_A* a) { Class_0049AFF0_B* b = a->m_04; if (b->m_4C && (b->m_4C->m_24 == 3 || b->m_4C->m_24 == 4)) return true; return false; }
+
 // ============================================================================
 // [VERIFIED] sub_0049B020 (0x0049B020, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -133383,7 +133585,21 @@ void CompletedConversationsTracker::vfunc_00()
     }
 }
 
-// [TODO] 0x004A17E0 CompletedConversationsTracker::vfunc_01 (33 B)
+// ============================================================================
+// [VERIFIED] CompletedConversationsTracker::vfunc_01 (0x004A17E0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Copies the stored number of bytes (+8) from the source given into the buffer at +0xC.
+// ============================================================================
+// bin: pc
+// va: 0x004A17E0
+// what: Copies the stored number of bytes (+8) from the source given into the buffer at +0xC.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+#include <string.h>
+class CompletedConversationsTracker { public: virtual void vfunc_00(); virtual void vfunc_01(const void* src); int m_04; unsigned m_08; void* m_0C; };
+void CompletedConversationsTracker::vfunc_01(const void* src) { memcpy(m_0C, src, m_08); }
+
 // ============================================================================
 // [VERIFIED] CompletedConversationsTracker::vfunc_02 (0x004A1810, 33 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -133796,7 +134012,23 @@ Object* __cdecl sub_004A2C20(void)
 // [TODO] 0x004A2D00 sub_004A2D00 (73 B)
 // [TODO] 0x004A2D50 sub_004A2D50 (40 B)
 // [TODO] 0x004A2D80 sub_004A2D80 (59 B)
-// [TODO] 0x004A2DC0 sub_004A2DC0 (46 B)
+// ============================================================================
+// [VERIFIED] sub_004A2DC0 (0x004A2DC0, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets or clears bit i in the bit set at +0xC of the object 0x004A2C20 returns.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004A2DC0.cpp --va 0x004A2DC0 --bin pc --match '?sub_004A2DC0@'
+// bin: pc
+// va: 0x004A2DC0
+// what: Sets or clears bit i in the bit set at +0xC of the object 0x004A2C20 returns.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+struct Class_004A2DC0_B { unsigned m_Count; unsigned m_Words[1]; void Set(unsigned i, bool on) { if (on) m_Words[i >> 5] |= 1 << (i & 31); else m_Words[i >> 5] &= ~(1 << (i & 31)); } };
+struct Class_004A2DC0_O { char pad[0xC]; Class_004A2DC0_B* m_0C; };
+extern "C" Class_004A2DC0_O* __cdecl sub_004A2C20();
+void __cdecl sub_004A2DC0(unsigned i, bool on) { sub_004A2C20()->m_0C->Set(i, on); }
+
 // ============================================================================
 // [VERIFIED] sub_004A2DF0 (0x004A2DF0, 40 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -136659,7 +136891,21 @@ SoundLoadSequence* SoundLoadSequence::vfunc_03(int a1)
 // [TODO] 0x004A75E0 sub_004A75E0 (318 B)
 // [TODO] 0x004A7720 sub_004A7720 (329 B)
 // [TODO] 0x004A7870 sub_004A7870 (66 B)
-// [TODO] 0x004A78C0 sub_004A78C0 (52 B)
+// ============================================================================
+// [VERIFIED] sub_004A78C0 (0x004A78C0, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copy-constructs n elements of 0xC bytes from src into dst (through 0x004A7870) and returns the end of dst.
+// ============================================================================
+// bin: pc
+// va: 0x004A78C0
+// what: Copy-constructs n elements of 0xC bytes from src into dst (through 0x004A7870) and returns the end of dst.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+struct Class_004A78C0_T { char b[0xC]; };
+extern "C" void __cdecl sub_004A7870(Class_004A78C0_T* dst, const Class_004A78C0_T* src);
+Class_004A78C0_T* __cdecl sub_004A78C0(const Class_004A78C0_T* src, unsigned n, Class_004A78C0_T* dst) { for (; n; --n, ++src, ++dst) sub_004A7870(dst, src); return dst; }
+
 // ============================================================================
 // [VERIFIED] om::MetaAttribBase::vfunc_00 (0x004A7900, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -139252,7 +139498,20 @@ Class_004AC020* Class_004AC020::sub_004AC020()
     return this;
 }
 
-// [TODO] 0x004AC050 sub_004AC050 (26 B)
+// ============================================================================
+// [VERIFIED] sub_004AC050 (0x004AC050, 26 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Keeps the value at +0x1C above the one at +0x18: when it is not, sets it to +0x18 plus 0.1.
+// ============================================================================
+// bin: pc
+// va: 0x004AC050
+// what: Keeps the value at +0x1C above the one at +0x18: when it is not, sets it to +0x18 plus 0.1.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_004AC050 { public: void sub_004AC050(); char pad[0x18]; float m_18; float m_1C; };
+void Class_004AC050::sub_004AC050() { if (m_1C <= m_18) m_1C = m_18 + 0.1f; }
+
 // [TODO] 0x004AC070 sub_004AC070 (37 B)
 // ============================================================================
 // [VERIFIED] sub_004AC0A0 = BaseLookUp::BaseLookUp (0x004AC0A0, 16 B)
@@ -142077,7 +142336,20 @@ extern "C" unsigned char __fastcall sub_004AD810(Self* self, int unused)
 }
 
 // [TODO] 0x004AD880 sub_004AD880 (78 B)
-// [TODO] 0x004AD8D0 sub_004AD8D0 (43 B)
+// ============================================================================
+// [VERIFIED] sub_004AD8D0 (0x004AD8D0, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When +0xD8 is set, calls 0x004ACEE0 with whether both flag bits 6 and 7 at +0x150 are set.
+// ============================================================================
+// bin: pc
+// va: 0x004AD8D0
+// what: When +0xD8 is set, calls 0x004ACEE0 with whether both flag bits 6 and 7 at +0x150 are set.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_004AD8D0 { public: void sub_004AD8D0(); void sub_004ACEE0(bool b); char pad[0xD8]; int m_D8; char pad2[0x74]; unsigned char m_150; };
+void Class_004AD8D0::sub_004AD8D0() { if (m_D8) { bool b = (m_150 & 0x40) && (m_150 & 0x80); sub_004ACEE0(b); } }
+
 // [TODO] 0x004AD900 sub_004AD900 (182 B)
 // ============================================================================
 // [VERIFIED] sub_004AD9C0 (0x004AD9C0, 67 B)
@@ -142525,7 +142797,21 @@ void Class_004AED70::sub_004AED70(bool a1)
 }
 
 // [TODO] 0x004AEDB0 StatePropEngine::vfunc_00 (63 B)
-// [TODO] 0x004AEDF0 sub_004AEDF0 (41 B)
+// ============================================================================
+// [VERIFIED] sub_004AEDF0 (0x004AEDF0, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: The level in bits 22-25 of the word at +0x10 of the object given, divided by 15; 1 when it is 0.
+// ============================================================================
+// bin: pc
+// va: 0x004AEDF0
+// what: The level in bits 22-25 of the word at +0x10 of the object given, divided by 15; 1 when it is 0.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+struct Class_004AEDF0_O { char pad[0x10]; unsigned m_lo : 22; unsigned m_Level : 4; };
+class Class_004AEDF0 { public: float sub_004AEDF0(Class_004AEDF0_O* o); };
+float Class_004AEDF0::sub_004AEDF0(Class_004AEDF0_O* o) { if (o->m_Level == 0) return 1.0f; int k = o->m_Level; return k * 0.06666667f; }
+
 // ============================================================================
 // [VERIFIED] sub_004AEE20 (0x004AEE20, 34 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -142806,7 +143092,22 @@ Class_004AF050* Class_004AF050::sub_004AF050()
 
 // [TODO] 0x004AF0B0 sub_004AF0B0 (68 B)
 // [TODO] 0x004AF100 sub_004AF100 (317 B)
-// [TODO] 0x004AF240 sub_004AF240 (52 B)
+// ============================================================================
+// [VERIFIED] sub_004AF240 (0x004AF240, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor: stores the value given at +0 and sets the two ranges at +4 and +0xA to -1, 0, 0x3FF.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004AF240.cpp --va 0x004AF240 --bin pc --match '??0Class_004AF240@@'
+// bin: pc
+// va: 0x004AF240
+// what: Constructor: stores the value given at +0 and sets the two ranges at +4 and +0xA to -1, 0, 0x3FF.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+struct Class_004AF240_R { short a, b, c; Class_004AF240_R() : a(-1), b(0), c(0x3FF) {} };
+class Class_004AF240 { public: Class_004AF240(int v); int m_00; Class_004AF240_R m_04[2]; };
+Class_004AF240::Class_004AF240(int v) : m_00(v) {}
+
 // ============================================================================
 // [VERIFIED] sub_004AF280 (0x004AF280, 118 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -144299,7 +144600,23 @@ void Class_004B3FC0::sub_004B3FC0()
 }
 
 // [TODO] 0x004B4070 StatePropDragBehaviour::vfunc_04 (196 B)
-// [TODO] 0x004B4140 sub_004B4140 (35 B)
+// ============================================================================
+// [VERIFIED] sub_004B4140 = PropAttachToObjectBehaviour::PropAttachToObjectBehaviour (0x004B4140, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor: runs the base constructor 0x004AC9F0, stores the argument at +4, sets the vtable and clears +8 and +0xC.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004B4140.cpp --va 0x004B4140 --bin pc --match '??0Class_004B4140@@'
+// bin: pc
+// va: 0x004B4140
+// what: Constructor: runs the base constructor 0x004AC9F0, stores the argument at +4, sets the vtable and clears +8 and +0xC.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_004AC9F0 { public: Class_004AC9F0(); virtual void vfunc_00(); };
+struct Class_004B4140_P { int a, b; Class_004B4140_P() : a(0), b(0) {} };
+class Class_004B4140 : public Class_004AC9F0 { public: Class_004B4140(int a1); virtual void vfunc_00(); int m_04; Class_004B4140_P m_08; };
+Class_004B4140::Class_004B4140(int a1) : m_04(a1) {}
+
 // ============================================================================
 // [VERIFIED] PropAttachToObjectBehaviour::vfunc_01 (0x004B4170, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -152260,7 +152577,20 @@ const char* __cdecl VectorMultiply(void* object, int argc, const char** argv)
 }
 
 // [TODO] 0x004BF700 sub_004BF700 (100 B)
-// [TODO] 0x004BF770 sub_004BF770 (38 B)
+// ============================================================================
+// [VERIFIED] sub_004BF770 = VectorNormalize (0x004BF770, 38 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the vector given, normalised.
+// ============================================================================
+// bin: pc
+// va: 0x004BF770
+// what: Returns the vector given, normalised.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+namespace math { struct Vector { float x, y, z; float NormalizeSafe(); }; }
+math::Vector __cdecl sub_004BF770(math::Vector v) { v.NormalizeSafe(); return v; }
+
 // ============================================================================
 // [VERIFIED] sub_004BF7A0 = Script::VectorGetX (0x004BF7A0, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -157313,7 +157643,20 @@ void Class_004C4F30::sub_004C4F30()
     m_CosAngle = (float)cos(m_AngleDeg * 0.017453292f);
 }
 
-// [TODO] 0x004C4F40 sub_004C4F40 (49 B)
+// ============================================================================
+// [VERIFIED] sub_004C4F40 (0x004C4F40, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Converts the four angles at +0x1C, +0x24, +0x28 and +0x30 from degrees to radians into +0x18, +0x20, +0x2C and +0x34.
+// ============================================================================
+// bin: pc
+// va: 0x004C4F40
+// what: Converts the four angles at +0x1C, +0x24, +0x28 and +0x30 from degrees to radians into +0x18, +0x20, +0x2C and +0x34.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_004C4F40 { public: void sub_004C4F40(); char pad[0x18]; float m_18, m_1C, m_20, m_24, m_28, m_2C, m_30, m_34; };
+void Class_004C4F40::sub_004C4F40() { m_18 = m_1C * 0.017453292f; m_20 = m_24 * 0.017453292f; m_2C = m_28 * 0.017453292f; m_34 = m_30 * 0.017453292f; }
+
 // [TODO] 0x004C4F80 sub_004C4F80 (353 B)
 // ============================================================================
 // [VERIFIED] sub_004C50F0 (0x004C50F0, 24 B)
@@ -161037,7 +161380,20 @@ Class_004CC680* Class_004CC680::sub_004CC680()
     return this;
 }
 
-// [TODO] 0x004CC6B0 sub_004CC6B0 (36 B)
+// ============================================================================
+// [VERIFIED] sub_004CC6B0 (0x004CC6B0, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Converts the speeds at +4 and +0xC from km/h to m/s into +0 and +8, and the angle at +0x20 from degrees to radians into +0x1C.
+// ============================================================================
+// bin: pc
+// va: 0x004CC6B0
+// what: Converts the speeds at +4 and +0xC from km/h to m/s into +0 and +8, and the angle at +0x20 from degrees to radians into +0x1C.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_004CC6B0 { public: void sub_004CC6B0(); float m_00, m_04, m_08, m_0C; char pad[0xC]; float m_1C, m_20; };
+void Class_004CC6B0::sub_004CC6B0() { m_00 = m_04 * 0.27777779f; m_08 = m_0C * 0.27777779f; m_1C = m_20 * 0.017453292f; }
+
 // ============================================================================
 // [VERIFIED] sub_004CC6E0 (0x004CC6E0, 40 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -161267,7 +161623,23 @@ void Class_004CC800::sub_004CC800()
     m_Field10 = m_Field14 * DAT_0072F3C8;
 }
 
-// [TODO] 0x004CC830 sub_004CC830 (30 B)
+// ============================================================================
+// [VERIFIED] sub_004CC830 (0x004CC830, 30 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor: sets the up vector (0, 1, 0) at +0 and the identity rotation (0, 0, 0, 1) at +0xC.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004CC830.cpp --va 0x004CC830 --bin pc --match '??0Class_004CC830@@'
+// bin: pc
+// va: 0x004CC830
+// what: Constructor: sets the up vector (0, 1, 0) at +0 and the identity rotation (0, 0, 0, 1) at +0xC.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+struct Class_004CC830_V { float x, y, z; Class_004CC830_V(float a, float b, float c) : x(a), y(b), z(c) {} };
+struct Class_004CC830_Q { float x, y, z, w; Class_004CC830_Q() : x(0.0f), y(0.0f), z(0.0f), w(1.0f) {} };
+class Class_004CC830 { public: Class_004CC830(); Class_004CC830_V m_Up; Class_004CC830_Q m_Rot; };
+Class_004CC830::Class_004CC830() : m_Up(0.0f, 1.0f, 0.0f) {}
+
 // ============================================================================
 // [VERIFIED] sub_004CC850 (0x004CC850, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -162414,7 +162786,20 @@ int Class_004CCEC0::sub_004CCEC0(int a1, int a2)
 // [TODO] 0x004CD010 sub_004CD010 (178 B)
 // [TODO] 0x004CD0D0 sub_004CD0D0 (106 B)
 // [TODO] 0x004CD140 sub_004CD140 (228 B)
-// [TODO] 0x004CD230 sub_004CD230 (32 B)
+// ============================================================================
+// [VERIFIED] sub_004CD230 (0x004CD230, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Raises the float at +0xC to at least the one at +8 plus 0.01.
+// ============================================================================
+// bin: pc
+// va: 0x004CD230
+// what: Raises the float at +0xC to at least the one at +8 plus 0.01.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_004CD230 { public: void sub_004CD230(); char pad[8]; float m_08; float m_0C; };
+void Class_004CD230::sub_004CD230() { m_0C = (m_08 + 0.01f > m_0C) ? m_08 + 0.01f : m_0C; }
+
 // ============================================================================
 // [VERIFIED] sub_004CD250 (0x004CD250, 110 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -163116,7 +163501,20 @@ void Class_004CDAF0::sub_004CDAF0()
 }
 
 // [TODO] 0x004CDB40 sub_004CDB40 (115 B)
-// [TODO] 0x004CDBC0 sub_004CDBC0 (47 B)
+// ============================================================================
+// [VERIFIED] sub_004CDBC0 (0x004CDBC0, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Converts the speed at +0 to m/s at +4, raises the limit at +8 to at least speed + 0.1, and stores it in m/s at +0xC.
+// ============================================================================
+// bin: pc
+// va: 0x004CDBC0
+// what: Converts the speed at +0 to m/s at +4, raises the limit at +8 to at least speed + 0.1, and stores it in m/s at +0xC.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_004CDBC0 { public: void sub_004CDBC0(); float m_00, m_04, m_08, m_0C; };
+void Class_004CDBC0::sub_004CDBC0() { m_04 = m_00 * 0.27777779f; float v = m_00 + 0.1f; m_08 = (v > m_08) ? v : m_08; m_0C = m_08 * 0.27777779f; }
+
 // [TODO] 0x004CDBF0 sub_004CDBF0 (472 B)
 // [TODO] 0x004CDDD0 sub_004CDDD0 (116 B)
 // [TODO] 0x004CDE50 sub_004CDE50 (258 B)
@@ -165127,7 +165525,23 @@ L_17:
     return 0;
 }
 
-// [TODO] 0x004D0B30 sub_004D0B30 (46 B)
+// ============================================================================
+// [VERIFIED] sub_004D0B30 (0x004D0B30, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Passes the value to 0x004CD370 of the cover entry behind +0xC, when there is one.
+// ============================================================================
+// bin: pc
+// va: 0x004D0B30
+// what: Passes the value to 0x004CD370 of the cover entry behind +0xC, when there is one.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_004CD370 { public: void sub_004CD370(int v); };
+struct Class_004D0B30_D { char pad[0x38]; };
+struct Class_004D0B30_E : public Class_004D0B30_D, public Class_004CD370 {};
+class Class_004D0B30 { public: bool sub_004D0B30(int v); char pad[0xC]; Class_004D0B30_E*** m_0C; };
+bool Class_004D0B30::sub_004D0B30(int v) { Class_004CD370* c = (m_0C && *m_0C) ? **m_0C : 0; if (!c) return false; c->sub_004CD370(v); return true; }
+
 // ============================================================================
 // [VERIFIED] sub_004D0B60 (0x004D0B60, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -165785,7 +166199,21 @@ int Class_004D0EA0::sub_004D0EA0(int a1, float a2)
 }
 
 // [TODO] 0x004D0EC0 sub_004D0EC0 (192 B)
-// [TODO] 0x004D0F80 sub_004D0F80 (44 B)
+// ============================================================================
+// [VERIFIED] sub_004D0F80 (0x004D0F80, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: When there is a target at +0x14, passes it, a1 and 1 - t/100 to 0x00462BD0.
+// ============================================================================
+// bin: pc
+// va: 0x004D0F80
+// what: When there is a target at +0x14, passes it, a1 and 1 - t/100 to 0x00462BD0.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+extern "C" void __cdecl sub_00462BD0(void* o, int a, float f);
+class Class_004D0F80 { public: void sub_004D0F80(int a1, float t); char pad[0x14]; void* m_14; };
+void Class_004D0F80::sub_004D0F80(int a1, float t) { if (m_14) sub_00462BD0(m_14, a1, 1.0f - t * 0.01f); }
+
 // ============================================================================
 // [VERIFIED] sub_004D0FB0 (0x004D0FB0, 43 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -168996,7 +169424,23 @@ extern "C" void __fastcall sub_004DB5D0(void* self, int unused) {
     }
 }
 
-// [TODO] 0x004DB640 sub_004DB640 (32 B)
+// ============================================================================
+// [VERIFIED] sub_004DB640 = VehiclePropAttachmentBehaviour::VehiclePropAttachmentBehaviour (0x004DB640, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor: runs the base constructor 0x004D0350, sets the vtable and clears +4 to +0x10.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004DB640.cpp --va 0x004DB640 --bin pc --match '??0Class_004DB640@@'
+// bin: pc
+// va: 0x004DB640
+// what: Constructor: runs the base constructor 0x004D0350, sets the vtable and clears +4 to +0x10.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_004D0350 { public: Class_004D0350(); virtual void vfunc_00(); };
+struct Class_004DB640_Q { int a, b, c, d; Class_004DB640_Q() : a(0), b(0), c(0), d(0) {} };
+class Class_004DB640 : public Class_004D0350 { public: Class_004DB640(); virtual void vfunc_00(); Class_004DB640_Q m_04; };
+Class_004DB640::Class_004DB640() {}
+
 // ============================================================================
 // [VERIFIED] VehiclePropAttachmentBehaviour::vfunc_02 (0x004DB660, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -169026,7 +169470,22 @@ void VehiclePropAttachmentBehaviour::vfunc_02()
 }
 
 // [TODO] 0x004DB670 VehiclePropAttachmentBehaviour::vfunc_03 (153 B)
-// [TODO] 0x004DB710 sub_004DB710 (40 B)
+// ============================================================================
+// [VERIFIED] sub_004DB710 (0x004DB710, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Clears the three vectors at +0x10, +0x1C and +0x28, sets the flag at +4, then calls 0x004DAA50 with 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004DB710.cpp --va 0x004DB710 --bin pc --match '?sub_004DB710@'
+// bin: pc
+// va: 0x004DB710
+// what: Clears the three vectors at +0x10, +0x1C and +0x28, sets the flag at +4, then calls 0x004DAA50 with 0.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+struct Class_004DB710_V { float x, y, z; void Zero() { x = y = z = 0.0f; } };
+class Class_004DB710 { public: void sub_004DB710(); void sub_004DAA50(int a); int m_00; bool m_04; char pad[0xB]; Class_004DB710_V m_10, m_1C, m_28; };
+void Class_004DB710::sub_004DB710() { m_10.Zero(); m_1C.Zero(); m_28.x = 0.0f; m_28.y = 0.0f; m_28.z = 0.0f; m_04 = true; sub_004DAA50(0); }
+
 // [TODO] 0x004DB740 sub_004DB740 (658 B)
 // [TODO] 0x004DB9E0 sub_004DB9E0 (128 B)
 // [TODO] 0x004DBA60 sub_004DBA60 (66 B)
@@ -171492,7 +171951,21 @@ void Class_004DD950::sub_004DD950()
 // [TODO] 0x004DD960 sub_004DD960 (104 B)
 // [TODO] 0x004DD9D0 sub_004DD9D0 (78 B)
 // [TODO] 0x004DDA20 sub_004DDA20 (139 B)
-// [TODO] 0x004DDAB0 sub_004DDAB0 (51 B)
+// ============================================================================
+// [VERIFIED] sub_004DDAB0 (0x004DDAB0, 51 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Copies the 24-byte block given to +0x7C and runs 0x006C7B30.
+// ============================================================================
+// bin: pc
+// va: 0x004DDAB0
+// what: Copies the 24-byte block given to +0x7C and runs 0x006C7B30.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+struct Class_004DDAB0_B { int v[6]; };
+class Class_004DDAB0 { public: void sub_004DDAB0(const Class_004DDAB0_B& b); void sub_006C7B30(); char pad[0x7C]; Class_004DDAB0_B m_7C; };
+void Class_004DDAB0::sub_004DDAB0(const Class_004DDAB0_B& b) { m_7C = b; sub_006C7B30(); }
+
 // ============================================================================
 // [VERIFIED] sub_004DDAF0 (0x004DDAF0, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -175975,8 +176448,34 @@ Class_004E6AA0* Class_004E6AA0::sub_004E6AA0()
     return this;
 }
 
-// [TODO] 0x004E6AD0 sub_004E6AD0 (31 B)
-// [TODO] 0x004E6AF0 sub_004E6AF0 (31 B)
+// ============================================================================
+// [VERIFIED] sub_004E6AD0 (0x004E6AD0, 31 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Raises the float at +0x14 to at least 1.
+// ============================================================================
+// bin: pc
+// va: 0x004E6AD0
+// what: Raises the float at +0x14 to at least 1.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_004E6AD0 { public: void sub_004E6AD0(); char pad[0x14]; float m_v; };
+void Class_004E6AD0::sub_004E6AD0() { m_v = (1.0f < m_v) ? m_v : 1.0f; }
+
+// ============================================================================
+// [VERIFIED] sub_004E6AF0 (0x004E6AF0, 31 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Raises the float at +0x18 to at least 1.
+// ============================================================================
+// bin: pc
+// va: 0x004E6AF0
+// what: Raises the float at +0x18 to at least 1.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_004E6AF0 { public: void sub_004E6AF0(); char pad[0x18]; float m_v; };
+void Class_004E6AF0::sub_004E6AF0() { m_v = (1.0f < m_v) ? m_v : 1.0f; }
+
 // ============================================================================
 // [VERIFIED] sub_004E6B10 (0x004E6B10, 25 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -176275,7 +176774,22 @@ L_16:
     return r_eax;
 }
 
-// [TODO] 0x004E6DF0 sub_004E6DF0 (42 B)
+// ============================================================================
+// [VERIFIED] sub_004E6DF0 (0x004E6DF0, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor: clears +0 to +8 and sets the two records at +0xC and +0x1C to 0, -1, 0, false.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004E6DF0.cpp --va 0x004E6DF0 --bin pc --match '??0Class_004E6DF0@@'
+// bin: pc
+// va: 0x004E6DF0
+// what: Constructor: clears +0 to +8 and sets the two records at +0xC and +0x1C to 0, -1, 0, false.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+struct Class_004E6DF0_R { int a; float b; int c; bool d; Class_004E6DF0_R() : a(0), b(-1.0f), c(0), d(false) {} };
+class Class_004E6DF0 { public: Class_004E6DF0(); int m_00, m_04, m_08; Class_004E6DF0_R m_0C, m_1C; };
+Class_004E6DF0::Class_004E6DF0() : m_00(0), m_04(0), m_08(0) {}
+
 // ============================================================================
 // [VERIFIED] sub_004E6E20 (0x004E6E20, 38 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -181586,7 +182100,22 @@ bool Class_004F0E10::sub_004F0E10()
     return m_Field34;
 }
 
-// [TODO] 0x004F0E20 sub_004F0E20 (43 B)
+// ============================================================================
+// [VERIFIED] sub_004F0E20 (0x004F0E20, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Reads the save state: 2 sets the flag at +0xC, 4 clears the flags at +0xC and +0x34.
+// ============================================================================
+// bin: pc
+// va: 0x004F0E20
+// what: Reads the save state: 2 sets the flag at +0xC, 4 clears the flags at +0xC and +0x34.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_005DACC0 { public: int sub_005DACC0(); };
+extern "C" Class_005DACC0* __stdcall sub_005D9BA0(int a);
+class Class_004F0E20 { public: void sub_004F0E20(); char pad[0xC]; bool m_0C; char pad2[0x27]; bool m_34; };
+void Class_004F0E20::sub_004F0E20() { switch (sub_005D9BA0(0)->sub_005DACC0()) { case 2: m_0C = true; break; case 4: m_0C = false; m_34 = false; break; } }
+
 // ============================================================================
 // [VERIFIED] sub_004F0E50 (0x004F0E50, 49 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -182415,7 +182944,20 @@ int __cdecl sub_004F1C00(void)
     return DAT_007C7D80;
 }
 
-// [TODO] 0x004F1C10 sub_004F1C10 (44 B)
+// ============================================================================
+// [VERIFIED] sub_004F1C10 (0x004F1C10, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Total of the seven pause counters at 0x007BE330 to 0x007BE348.
+// ============================================================================
+// bin: pc
+// va: 0x004F1C10
+// what: Total of the seven pause counters at 0x007BE330 to 0x007BE348.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+extern "C" int DAT_007BE330, DAT_007BE334, DAT_007BE338, DAT_007BE33C, DAT_007BE340, DAT_007BE344, DAT_007BE348;
+int __cdecl sub_004F1C10() { return DAT_007BE330 + DAT_007BE334 + DAT_007BE33C + DAT_007BE340 + DAT_007BE338 + DAT_007BE344 + DAT_007BE348; }
+
 // ============================================================================
 // [VERIFIED] sub_004F1C40 (0x004F1C40, 20 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -196556,8 +197098,44 @@ void* HalRadicalAdpcmDecodeStream::vfunc_02()
 
 }
 
-// [TODO] 0x0050C2A0 sub_0050C2A0 (41 B)
-// [TODO] 0x0050C2D0 sub_0050C2D0 (35 B)
+// ============================================================================
+// [VERIFIED] sub_0050C2A0 (0x0050C2A0, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: True when the handle at +0x30 refers to a CharacterObject.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0050C2A0.cpp --va 0x0050C2A0 --bin pc --match '?sub_0050C2A0@'
+// bin: pc
+// va: 0x0050C2A0
+// what: True when the handle at +0x30 refers to a CharacterObject.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class ScriptObject { public: virtual ~ScriptObject(); };
+class CharacterObject : public ScriptObject { public: virtual ~CharacterObject(); };
+extern "C" ScriptObject* __cdecl sub_00443A30(int handle, int flags);
+template<class T> inline T* Lookup(int h) { ScriptObject* o = sub_00443A30(h, 0); return dynamic_cast<T*>(o); }
+class Class_0050C2A0 { public: bool sub_0050C2A0(); char pad[0x30]; int m_30; };
+bool Class_0050C2A0::sub_0050C2A0() { return Lookup<CharacterObject>(m_30) != 0; }
+
+// ============================================================================
+// [VERIFIED] sub_0050C2D0 (0x0050C2D0, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the object the handle at +0x30 refers to, as a CharacterObject, or null.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0050C2D0.cpp --va 0x0050C2D0 --bin pc --match '?sub_0050C2D0@'
+// bin: pc
+// va: 0x0050C2D0
+// what: Returns the object the handle at +0x30 refers to, as a CharacterObject, or null.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class ScriptObject { public: virtual ~ScriptObject(); };
+class CharacterObject : public ScriptObject { public: virtual ~CharacterObject(); };
+extern "C" ScriptObject* __cdecl sub_00443A30(int handle, int flags);
+template<class T> inline T* Lookup(int h) { ScriptObject* o = sub_00443A30(h, 0); return dynamic_cast<T*>(o); }
+class Class_0050C2D0 { public: CharacterObject* sub_0050C2D0(); char pad[0x30]; int m_30; };
+CharacterObject* Class_0050C2D0::sub_0050C2D0() { return Lookup<CharacterObject>(m_30); }
+
 // [TODO] 0x0050C300 sub_0050C300 (106 B)
 // ============================================================================
 // [VERIFIED] sub_0050C370 (0x0050C370, 50 B)
@@ -198653,7 +199231,63 @@ AITask_Chicken::AITask_Chicken()
 {
 }
 
-// [TODO] 0x0050EDB0 AIActionTreeCreatingTask::vfunc_30 (32 B)
+// ============================================================================
+// [VERIFIED] AIActionTreeCreatingTask::vfunc_30 (0x0050EDB0, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores the result of virtual 36 in flag bit 1 of the byte at +0x37, then calls virtual 37.
+// ============================================================================
+// bin: pc
+// va: 0x0050EDB0
+// what: Stores the result of virtual 36 in flag bit 1 of the byte at +0x37, then calls virtual 37.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class AIActionTreeCreatingTask {
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual bool vfunc_36();
+    virtual void vfunc_37();
+    char pad[0x33];
+    unsigned char m_b0 : 1;
+    unsigned char m_b1 : 1;
+};
+void AIActionTreeCreatingTask::vfunc_30() { m_b1 = vfunc_36(); vfunc_37(); }
+
 // ============================================================================
 // [VERIFIED] AIActionTreeCreatingTask::vfunc_31 (0x0050EDD0, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -214858,7 +215492,20 @@ void Obj::sub_00521170() {
 // [TODO] 0x005212A0 sub_005212A0 (210 B)
 // [TODO] 0x00521380 sub_00521380 (626 B)
 // [TODO] 0x00521600 sub_00521600 (278 B)
-// [TODO] 0x00521720 sub_00521720 (50 B)
+// ============================================================================
+// [VERIFIED] sub_00521720 (0x00521720, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls 0x005212A0 with a strength of 1 (mode 1) or 0.5 and a time of 2500 ms (when +0x60 is set) or 1500 ms.
+// ============================================================================
+// bin: pc
+// va: 0x00521720
+// what: Calls 0x005212A0 with a strength of 1 (mode 1) or 0.5 and a time of 2500 ms (when +0x60 is set) or 1500 ms.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_00521720 { public: void sub_00521720(); void sub_005212A0(float s, int ms); char pad[0x50]; int m_50; char p[0xC]; int m_60; };
+void Class_00521720::sub_00521720() { float s = 1.0f; if (m_50 != 1) s = 0.5f; sub_005212A0(s, m_60 ? 2500 : 1500); }
+
 // [TODO] 0x00521760 sub_00521760 (249 B)
 // [TODO] 0x00521860 sub_00521860 (1821 B)
 // [TODO] 0x00521F80 sub_00521F80 (1497 B)
@@ -228026,7 +228673,23 @@ void* Class_00529AE0::sub_00529AE0(int a1, int a2)
 
 // [TODO] 0x00529B50 sub_00529B50 (135 B)
 // [TODO] 0x00529BE0 sub_00529BE0 (95 B)
-// [TODO] 0x00529C40 sub_00529C40 (41 B)
+// ============================================================================
+// [VERIFIED] sub_00529C40 (0x00529C40, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns a copy of the handle at +0x7D0 of the object at +0x2C of 0x0080AC04.
+// ============================================================================
+// bin: pc
+// va: 0x00529C40
+// what: Returns a copy of the handle at +0x7D0 of the object at +0x2C of 0x0080AC04.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_0052C240 { public: Class_0052C240(const Class_0052C240& o); ~Class_0052C240(); short m_Id; };
+struct Class_00529C40_B { char pad[0x7D0]; Class_0052C240 m_7D0; };
+struct Class_00529C40_G { char pad[0x2C]; Class_00529C40_B* m_2C; };
+extern "C" Class_00529C40_G* DAT_0080AC04;
+Class_0052C240 __cdecl sub_00529C40() { return DAT_0080AC04->m_2C->m_7D0; }
+
 // [TODO] 0x00529C70 sub_00529C70 (104 B)
 // [TODO] 0x00529CE0 sub_00529CE0 (142 B)
 // ============================================================================
@@ -254401,7 +255064,20 @@ void AICommandSequencer::Wait_ScriptField(unsigned int a1, const char* a2, const
 
 // [TODO] 0x00541300 sub_00541300 (272 B)
 // [TODO] 0x00541410 sub_00541410 (272 B)
-// [TODO] 0x00541520 sub_00541520 (37 B)
+// ============================================================================
+// [VERIFIED] sub_00541520 (0x00541520, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores the value given at +0x5C4, capped at 127 unless it is -1.
+// ============================================================================
+// bin: pc
+// va: 0x00541520
+// what: Stores the value given at +0x5C4, capped at 127 unless it is -1.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_00541520 { public: void sub_00541520(int v); char pad[0x5C4]; char m_5C4; };
+void Class_00541520::sub_00541520(int v) { if (v == -1) { m_5C4 = (char)v; return; } if ((unsigned)v > 127) v = 127; m_5C4 = (char)v; }
+
 // ============================================================================
 // [VERIFIED] sub_00541550 (0x00541550, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -254588,7 +255264,21 @@ void Class_00541BF0::sub_00541BF0()
     sub_00541B70();
 }
 
-// [TODO] 0x00541C00 sub_00541C00 (45 B)
+// ============================================================================
+// [VERIFIED] sub_00541C00 (0x00541C00, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: True when the flag at +0x5C6 is set and the entry 0x0053FA50 finds has the id given at +4.
+// ============================================================================
+// bin: pc
+// va: 0x00541C00
+// what: True when the flag at +0x5C6 is set and the entry 0x0053FA50 finds has the id given at +4.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+struct Class_00541C00_E { int m_00; int m_04; };
+class Class_00541C00 { public: bool sub_00541C00(int id); Class_00541C00_E* sub_0053FA50(); char pad[0x5C6]; bool m_5C6; };
+bool Class_00541C00::sub_00541C00(int id) { if (!m_5C6) return false; Class_00541C00_E* e = sub_0053FA50(); return e && e->m_04 == id; }
+
 // ============================================================================
 // [VERIFIED] sub_00541C30 = AICommandSequencer::Begin (0x00541C30, 148 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -266938,7 +267628,20 @@ float Obj_0054BFD0::sub_0054BFD0()
     return ((r * (x / d)) * x) * DAT_007644EC;
 }
 
-// [TODO] 0x0054C020 sub_0054C020 (25 B)
+// ============================================================================
+// [VERIFIED] sub_0054C020 (0x0054C020, 25 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores a1 times 41 plus 14 at +0xFC.
+// ============================================================================
+// bin: pc
+// va: 0x0054C020
+// what: Stores a1 times 41 plus 14 at +0xFC.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_0054C020 { public: void sub_0054C020(float a1); char pad[0xFC]; float m_FC; };
+void Class_0054C020::sub_0054C020(float a1) { m_FC = a1 * 41.0f + 14.0f; }
+
 // ============================================================================
 // [VERIFIED] sub_0054C040 (0x0054C040, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -311632,7 +312335,25 @@ void GangMember::vfunc_13()
 }
 
 // [TODO] 0x0057DA80 sub_0057DA80 (602 B)
-// [TODO] 0x0057DCE0 sub_0057DCE0 (49 B)
+// ============================================================================
+// [VERIFIED] sub_0057DCE0 = ScriptCharacter::CreateCriminalDealDefconModule (0x0057DCE0, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Creates a 0x14-byte 0x0057DA80 object for itself in heap 9 and passes it to 0x00571650.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0057DCE0.cpp --va 0x0057DCE0 --bin pc --match '?sub_0057DCE0@'
+// bin: pc
+// va: 0x0057DCE0
+// what: Creates a 0x14-byte 0x0057DA80 object for itself in heap 9 and passes it to 0x00571650.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+extern "C" void* __cdecl AllocateInHeap(unsigned int size, int heap);
+inline void* operator new(unsigned int size, int heap) { return AllocateInHeap(size, heap); }
+class Class_0057DCE0;
+class Class_0057DA80 { public: Class_0057DA80(Class_0057DCE0* o); char pad[0x14]; };
+class Class_0057DCE0 { public: void sub_0057DCE0(); void sub_00571650(Class_0057DA80* p); };
+void Class_0057DCE0::sub_0057DCE0() { sub_00571650(new (9) Class_0057DA80(this)); }
+
 // ============================================================================
 // [VERIFIED] DWHenchman::vfunc_13 (0x0057DD20, 479 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -314279,7 +315000,20 @@ extern "C" int __fastcall sub_00583F70(char* value, int unused)
 }
 
 // [TODO] 0x00583FC0 sub_00583FC0 (348 B)
-// [TODO] 0x00584120 sub_00584120 (46 B)
+// ============================================================================
+// [VERIFIED] sub_00584120 (0x00584120, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Runs the step for the current stage at +8: 0 runs 0x005827B0 then 0x00582930, 1 runs 0x00583660, 4 runs 0x00582930.
+// ============================================================================
+// bin: pc
+// va: 0x00584120
+// what: Runs the step for the current stage at +8: 0 runs 0x005827B0 then 0x00582930, 1 runs 0x00583660, 4 runs 0x00582930.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_00584120 { public: void sub_00584120(); void sub_005827B0(); void sub_00582930(); void sub_00583660(); int m_00, m_04, m_08; };
+void Class_00584120::sub_00584120() { switch (m_08) { case 0: sub_005827B0(); case 4: sub_00582930(); break; case 1: sub_00583660(); break; } }
+
 // [TODO] 0x00584150 sub_00584150 (358 B)
 // ============================================================================
 // [VERIFIED] sub_005842C0 (0x005842C0, 164 B)
@@ -356298,7 +357032,22 @@ void Class_005A51C0::sub_005A51C0()
     }
 }
 
-// [TODO] 0x005A5230 sub_005A5230 (37 B)
+// ============================================================================
+// [VERIFIED] sub_005A5230 (0x005A5230, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: True when flag bit 7 at +0x59 is set and the object at 0x00822AF8 exists and its 0x004E87C0 says yes.
+// ============================================================================
+// bin: pc
+// va: 0x005A5230
+// what: True when flag bit 7 at +0x59 is set and the object at 0x00822AF8 exists and its 0x004E87C0 says yes.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_004E87C0 { public: bool sub_004E87C0(); };
+extern "C" Class_004E87C0* DAT_00822AF8;
+class Class_005A5230 { public: bool sub_005A5230(); char pad[0x59]; unsigned char m_pad : 7; unsigned char m_On : 1; };
+bool Class_005A5230::sub_005A5230() { if (m_On) return DAT_00822AF8 && DAT_00822AF8->sub_004E87C0(); return false; }
+
 // ============================================================================
 // [VERIFIED] sub_005A5260 (0x005A5260, 68 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -380666,7 +381415,21 @@ bool VisibilityHUD::vfunc_37(int a1, int a2)
     return false;
 }
 
-// [TODO] 0x005C23B0 sub_005C23B0 (52 B)
+// ============================================================================
+// [VERIFIED] sub_005C23B0 (0x005C23B0, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Passes the value given divided by one hundredth of the scale at +0x74 to virtual 14 of the object at +0x6C, and stores the value at +0x70.
+// ============================================================================
+// bin: pc
+// va: 0x005C23B0
+// what: Passes the value given divided by one hundredth of the scale at +0x74 to virtual 14 of the object at +0x6C, and stores the value at +0x70.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+struct Class_005C23B0_O { virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03(); virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06(); virtual void vfunc_07(); virtual void vfunc_08(); virtual void vfunc_09(); virtual void vfunc_10(); virtual void vfunc_11(); virtual void vfunc_12(); virtual void vfunc_13();  virtual void vfunc_14(float f); };
+class Class_005C23B0 { public: void sub_005C23B0(int v); char pad[0x6C]; Class_005C23B0_O* m_6C; int m_70; short m_74; };
+void Class_005C23B0::sub_005C23B0(int v) { m_6C->vfunc_14(v / (m_74 * 0.01f)); m_70 = v; }
+
 // ============================================================================
 // [VERIFIED] sub_005C23F0 (0x005C23F0, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -380716,7 +381479,23 @@ void Class_005C23F0::sub_005C23F0(float a1, float a2)
     m_Field6C->vfunc_14(((a1 / a2) + DAT_00763FFC) * DAT_0072FA40);
 }
 
-// [TODO] 0x005C2420 sub_005C2420 (36 B)
+// ============================================================================
+// [VERIFIED] sub_005C2420 = HUDDistanceBubbleRestoreData::HUDDistanceBubbleRestoreData (0x005C2420, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor: runs the base constructor 0x005A37D0, sets the vtable, clears +8 to +0x10 and sets +0x14 to 1.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005C2420.cpp --va 0x005C2420 --bin pc --match '??0Class_005C2420@@'
+// bin: pc
+// va: 0x005C2420
+// what: Constructor: runs the base constructor 0x005A37D0, sets the vtable, clears +8 to +0x10 and sets +0x14 to 1.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_005A37D0 { public: Class_005A37D0(); virtual void vfunc_00(); int m_04; };
+struct Class_005C2420_V { int a, b, c; Class_005C2420_V() : a(0), b(0), c(0) {} };
+class Class_005C2420 : public Class_005A37D0 { public: Class_005C2420(); virtual void vfunc_00(); Class_005C2420_V m_08; float m_14; };
+Class_005C2420::Class_005C2420() : m_14(1.0f) {}
+
 // ============================================================================
 // [VERIFIED] sub_005C2450 = HUDDistanceBubbleRestoreData::~HUDDistanceBubbleRestoreData (0x005C2450, 22 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -393850,7 +394629,21 @@ void HUDScreenFX::Notify(unsigned int key, const DataPost* post)
     }
 }
 
-// [TODO] 0x005CD670 TrackableMixes::vfunc_01 (33 B)
+// ============================================================================
+// [VERIFIED] TrackableMixes::vfunc_01 (0x005CD670, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Copies the stored number of bytes (+8) from the source given into the buffer at +0xC.
+// ============================================================================
+// bin: pc
+// va: 0x005CD670
+// what: Copies the stored number of bytes (+8) from the source given into the buffer at +0xC.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+#include <string.h>
+class TrackableMixes { public: virtual void vfunc_00(); virtual void vfunc_01(const void* src); int m_04; unsigned m_08; char m_0C[64]; };
+void TrackableMixes::vfunc_01(const void* src) { memcpy(m_0C, src, m_08); }
+
 // ============================================================================
 // [VERIFIED] TrackableMixes::vfunc_02 (0x005CD6A0, 33 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -443087,7 +443880,20 @@ L_6E:
     ;
 }
 
-// [TODO] 0x005F2ED0 CharacterInVehicleSpawnObject::vfunc_39 (43 B)
+// ============================================================================
+// [VERIFIED] CharacterInVehicleSpawnObject::vfunc_39 (0x005F2ED0, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: The value at +0x23C plus 1, or 10000 when it is negative.
+// ============================================================================
+// bin: pc
+// va: 0x005F2ED0
+// what: The value at +0x23C plus 1, or 10000 when it is negative.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class CharacterInVehicleSpawnObject { public: virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03(); virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06(); virtual void vfunc_07(); virtual void vfunc_08(); virtual void vfunc_09(); virtual void vfunc_10(); virtual void vfunc_11(); virtual void vfunc_12(); virtual void vfunc_13(); virtual void vfunc_14(); virtual void vfunc_15(); virtual void vfunc_16(); virtual void vfunc_17(); virtual void vfunc_18(); virtual void vfunc_19(); virtual void vfunc_20(); virtual void vfunc_21(); virtual void vfunc_22(); virtual void vfunc_23(); virtual void vfunc_24(); virtual void vfunc_25(); virtual void vfunc_26(); virtual void vfunc_27(); virtual void vfunc_28(); virtual void vfunc_29(); virtual void vfunc_30(); virtual void vfunc_31(); virtual void vfunc_32(); virtual void vfunc_33(); virtual void vfunc_34(); virtual void vfunc_35(); virtual void vfunc_36(); virtual void vfunc_37(); virtual void vfunc_38();  virtual float vfunc_39(int a, int b); char pad[0x238]; float m_23C; };
+float CharacterInVehicleSpawnObject::vfunc_39(int a, int b) { if (m_23C >= 0.0f) return m_23C + 1.0f; return 10000.0f; }
+
 // ============================================================================
 // [VERIFIED] sub_005F2F00 (0x005F2F00, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -476136,7 +476942,21 @@ int Class_00611400::sub_00611400()
 // [TODO] 0x006116B0 sub_006116B0 (510 B)
 // [TODO] 0x006118B0 sub_006118B0 (187 B)
 // [TODO] 0x00611970 sub_00611970 (1098 B)
-// [TODO] 0x00611DC0 sub_00611DC0 (49 B)
+// ============================================================================
+// [VERIFIED] sub_00611DC0 (0x00611DC0, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the aim position at +0xF4, updating it first (0x00611970) when the flag at +0x145 is set.
+// ============================================================================
+// bin: pc
+// va: 0x00611DC0
+// what: Returns the aim position at +0xF4, updating it first (0x00611970) when the flag at +0x145 is set.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+struct Class_00611DC0_V { float x, y, z; };
+class Class_00611DC0 { public: Class_00611DC0_V sub_00611DC0(); void sub_00611970(); char pad[0xF4]; Class_00611DC0_V m_F4; char p2[0x45]; bool m_145; };
+Class_00611DC0_V Class_00611DC0::sub_00611DC0() { if (m_145) sub_00611970(); return m_F4; }
+
 // [TODO] 0x00611E00 sub_00611E00 (519 B)
 // [TODO] 0x00612010 sub_00612010 (595 B)
 // [TODO] 0x00612270 sub_00612270 (1036 B)
@@ -534067,7 +534887,22 @@ int __cdecl sub_0063CEB0(void)
     return DAT_0082ED44;
 }
 
-// [TODO] 0x0063CEC0 sub_0063CEC0 (40 B)
+// ============================================================================
+// [VERIFIED] sub_0063CEC0 (0x0063CEC0, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Adds one to the count at +0x10 of the object at +0x44 and appends the 12-byte value given at the write pointer +0x28.
+// ============================================================================
+// bin: pc
+// va: 0x0063CEC0
+// what: Adds one to the count at +0x10 of the object at +0x44 and appends the 12-byte value given at the write pointer +0x28.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+struct Class_0063CEC0_V { int a, b, c; };
+struct Class_0063CEC0_C { char pad[0x10]; short m_10; };
+class Class_0063CEC0 { public: void sub_0063CEC0(int a1, const Class_0063CEC0_V& v); char pad[0x28]; Class_0063CEC0_V* m_28; char pad2[0x18]; Class_0063CEC0_C* m_44; };
+void Class_0063CEC0::sub_0063CEC0(int a1, const Class_0063CEC0_V& v) { m_44->m_10++; *m_28++ = v; }
+
 // [TODO] 0x0063CEF0 sub_0063CEF0 (68 B)
 // ============================================================================
 // [VERIFIED] sub_0063CF40 = AddressManager::GroupGetCount (0x0063CF40, 43 B)
@@ -580436,7 +581271,21 @@ Class_00668410* Class_00668410::sub_00668410(int a1)
     return this;
 }
 
-// [TODO] 0x00668440 sub_00668440 (46 B)
+// ============================================================================
+// [VERIFIED] sub_00668440 (0x00668440, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor from text: the key 0x006DC230 gives for the text, or 0.
+// ============================================================================
+// bin: pc
+// va: 0x00668440
+// what: Constructor from text: the key 0x006DC230 gives for the text, or 0.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+extern "C" int __cdecl sub_006DC230(const char* s, int x);
+class Class_00668440 { public: Class_00668440(const char* s); int m_00; };
+Class_00668440::Class_00668440(const char* s) { m_00 = 0; m_00 = s ? sub_006DC230(s, 0) : 0; }
+
 // ============================================================================
 // [VERIFIED] sub_00668470 (0x00668470, 38 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -585425,7 +586274,20 @@ extern "C" int __fastcall sub_0066BEB0(char* value, int unused, int obj, int obj
     return obj2;
 }
 
-// [TODO] 0x0066BEE0 sub_0066BEE0 (39 B)
+// ============================================================================
+// [VERIFIED] sub_0066BEE0 (0x0066BEE0, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores the two values at +0x100 and +0x101 and copies the second into flag bit 1 at +0xFC.
+// ============================================================================
+// bin: pc
+// va: 0x0066BEE0
+// what: Stores the two values at +0x100 and +0x101 and copies the second into flag bit 1 at +0xFC.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_0066BEE0 { public: void sub_0066BEE0(char a, bool b); char pad[0xFC]; unsigned char m_b0 : 1; unsigned char m_b1 : 1; char pad2[3]; char m_100; bool m_101; };
+void Class_0066BEE0::sub_0066BEE0(char a, bool b) { m_100 = a; m_101 = b; m_b1 = b; }
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dTexture::vfunc_18 (0x0066BF10, 13 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -590362,7 +591224,41 @@ void Class_00673660::sub_00673660(unsigned char a1)
     vf_14();
 }
 
-// [TODO] 0x00673680 sub_00673680 (26 B)
+// ============================================================================
+// [VERIFIED] sub_00673680 (0x00673680, 26 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets the 3-bit field at bits 3-5 of the byte at +0x2C, then calls virtual 14.
+// ============================================================================
+// bin: pc
+// va: 0x00673680
+// what: Sets the 3-bit field at bits 3-5 of the byte at +0x2C, then calls virtual 14.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_00673680 {
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    void sub_00673680(unsigned char v);
+    char pad[0x28];
+    unsigned char m_Low : 3;
+    unsigned char m_Mode : 3;
+};
+void Class_00673680::sub_00673680(unsigned char v) { m_Mode = v; vfunc_14(); }
+
 // ============================================================================
 // [VERIFIED] sub_006736A0 (0x006736A0, 26 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -591606,7 +592502,22 @@ extern "C" void __fastcall sub_006747E0(char* value, int unused, int value2, int
     return;
 }
 
-// [TODO] 0x00674830 sub_00674830 (43 B)
+// ============================================================================
+// [VERIFIED] sub_00674830 (0x00674830, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores the whole-number point given as floats in slot i of the point table at +0x34.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00674830.cpp --va 0x00674830 --bin pc --match '?sub_00674830@'
+// bin: pc
+// va: 0x00674830
+// what: Stores the whole-number point given as floats in slot i of the point table at +0x34.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+struct Class_00674830_P { float x, y; Class_00674830_P() {} Class_00674830_P(float a, float b) : x(a), y(b) {} };
+class Class_00674830 { public: void sub_00674830(int i, int x, int y); char pad[0x34]; Class_00674830_P m_34[8]; };
+void Class_00674830::sub_00674830(int i, int x, int y) { m_34[i] = Class_00674830_P((float)x, (float)y); }
+
 // [TODO] 0x00674860 pure3d::frontend::Polygon::vfunc_13 (312 B)
 // ============================================================================
 // [VERIFIED] sub_006749A0 = pure3d::frontend::Polygon::Polygon (0x006749A0, 149 B)
@@ -639719,7 +640630,22 @@ unsigned short Class_006C7D20::sub_006C7D20()
 // [TODO] 0x006C7D40 sub_006C7D40 (232 B)
 // [TODO] 0x006C7E30 sub_006C7E30 (147 B)
 // [TODO] 0x006C7ED0 sub_006C7ED0 (345 B)
-// [TODO] 0x006C8030 sub_006C8030 (42 B)
+// ============================================================================
+// [VERIFIED] sub_006C8030 (0x006C8030, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Clears the four vectors at +0x4C, +0x58, +0x64 and +0x70 and flag bit 1 at +0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006C8030.cpp --va 0x006C8030 --bin pc --match '?sub_006C8030@'
+// bin: pc
+// va: 0x006C8030
+// what: Clears the four vectors at +0x4C, +0x58, +0x64 and +0x70 and flag bit 1 at +0.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+struct Class_006C8030_V { float x, y, z; void Zero() { x = y = z = 0.0f; } };
+class Class_006C8030 { public: void sub_006C8030(); unsigned char m_b0 : 1; unsigned char m_b1 : 1; char pad[0x4B]; Class_006C8030_V m_4C, m_58, m_64, m_70; };
+void Class_006C8030::sub_006C8030() { m_64.Zero(); m_70.Zero(); m_b1 = 0; m_4C.Zero(); m_58.Zero(); }
+
 // [TODO] 0x006C8060 sub_006C8060 (395 B)
 // ============================================================================
 // [VERIFIED] sub_006C81F0 (0x006C81F0, 59 B)

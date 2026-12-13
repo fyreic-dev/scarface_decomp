@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/MemStream.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/MemStream.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -158,4 +158,18 @@ MemStream* MemStream::vfunc_00(int a1)
     }
     return this;
 }
+
+// ============================================================================
+// [VERIFIED] MemStream::vfunc_07 (0x004989A0, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Reads a string: a length byte, then that many characters, then terminates it.
+// ============================================================================
+// bin: pc
+// va: 0x004989A0
+// what: Reads a string: a length byte, then that many characters, then terminates it.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class MemStream { public: virtual void vfunc_00(); virtual bool vfunc_01(unsigned size, void* buf); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void vfunc_07(char* s); };
+void MemStream::vfunc_07(char* s) { unsigned char len; vfunc_01(1, &len); vfunc_01(len, s); s[len] = 0; }
 
