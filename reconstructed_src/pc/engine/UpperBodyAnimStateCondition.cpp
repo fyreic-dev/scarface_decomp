@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/UpperBodyAnimStateCondition.cpp (14 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/UpperBodyAnimStateCondition.cpp (15 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 14 of 15 functions matched (93.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 15 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -486,6 +484,72 @@ extern "C" void __fastcall sub_00643550(char* self, int edx_unused, int a4)
     t1034 = (int)(t1001);
     ((C_00646620*)(t1034))->sub_00646620();
     return;
+}
+
+// ============================================================================
+// [VERIFIED] UpperBodyAnimStateCondition::vfunc_11 (0x006435E0, 117 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Validates a record ID, opens the appropriate section and reads its contents.
+// ============================================================================
+// bin: pc
+// va: 0x006435E0
+// what: Validates a record ID, opens the appropriate section and reads its contents.
+// how: read
+// tool: claude-haiku
+extern "C" char DAT_0072fc64[];
+
+namespace choreo {
+class ScriptReader {
+public:
+  virtual void v00() = 0;
+  virtual void v01() = 0;
+  virtual void v02() = 0;
+  virtual void v03() = 0;
+  virtual bool v04() = 0;
+  virtual int v05() = 0;
+  virtual int v06() = 0;
+  virtual void v07(const char*) = 0;
+  virtual void v08() = 0;
+  virtual void v09() = 0;
+  virtual void v0a() = 0;
+  virtual void v0b() = 0;
+  virtual void v0c() = 0;
+  virtual void v0d() = 0;
+  virtual bool v0e() = 0;
+  void HandleError();
+};
+}
+
+class Self {
+public:
+  virtual void s00() = 0;
+  virtual void s01() = 0;
+  virtual void s02() = 0;
+  virtual void s03() = 0;
+  virtual void s04() = 0;
+  virtual void s05() = 0;
+  virtual void s06() = 0;
+  virtual int s07() = 0;
+  virtual void s08() = 0;
+  virtual void s09() = 0;
+  virtual void s0a() = 0;
+  virtual void s0b() = 0;
+  virtual void s0c(choreo::ScriptReader*) = 0;
+  bool sub_006435E0(choreo::ScriptReader* r);
+};
+
+bool Self::sub_006435E0(choreo::ScriptReader* r) {
+  if (!r->v04()) return false;
+  int a = r->v06();
+  if (a != this->s07()) return false;
+  if (r->v0e()) {
+    r->v07(DAT_0072fc64);
+  } else {
+    r->v07((const char*)r->v05());
+  }
+  this->s0c(r);
+  r->v08();
+  r->HandleError();
 }
 
 // ============================================================================

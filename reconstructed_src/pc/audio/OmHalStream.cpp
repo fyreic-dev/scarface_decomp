@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/OmHalStream.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/OmHalStream.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 8 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -118,6 +116,79 @@ int Class_006EBE00::sub_006EBE00(int a1, int a2, int a3)
     }
     sub_006EE890((int)&DAT_0085CE6C, r_ebx);
     return m_Field1B8;
+}
+
+// ============================================================================
+// [VERIFIED] audio::OmHalStream::vfunc_06 (0x006EBEC0, 219 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies up to a stored byte limit in chunks through an async memory copy, or via a helper when the source is a sentinel.
+// ============================================================================
+// bin: pc
+// va: 0x006EBEC0
+// what: Copies up to a stored byte limit in chunks through an async memory copy, or via a helper when the source is a sentinel.
+// how: read
+// tool: claude-haiku
+extern "C" int DAT_0085CE6C;
+
+extern "C" void* __cdecl sub_006EE870(int* p);
+extern "C" void __cdecl sub_006EE890(int* g, void* p);
+extern "C" void* __cdecl radMemorySpaceCopyAsync(void* dst, void* src, void* ctx, int one, unsigned int size);
+
+class Async_006EBEC0 {
+public:
+    virtual void v0() = 0;
+    virtual void v1() = 0;
+    virtual void v2() = 0;
+    virtual void v3() = 0;
+    virtual bool v4() = 0;
+};
+
+class Helper_006EBEC0 {
+public:
+    void sub_006EDDF0(void* p, unsigned int size, int flag);
+};
+
+class Obj_006EBEC0 {
+public:
+    void sub_006EBEC0(void* a1, void* a2, int a3);
+    char m_00[4];
+    Helper_006EBEC0* m_04;
+    int m_08;
+    char m_0c[0x1b8 - 0x0c];
+    int m_1b8;
+    void (*m_1bc)();
+};
+
+void Obj_006EBEC0::sub_006EBEC0(void* a1, void* a2, int a3)
+{
+    if ((unsigned int)a3 > (unsigned int)m_08) {
+        m_1b8 = m_08;
+    } else {
+        m_1b8 = a3;
+    }
+    if (a2 == (void*)1) {
+        m_04->sub_006EDDF0(a1, (unsigned int)m_1b8, 1);
+        return;
+    }
+    void* p = sub_006EE870(&DAT_0085CE6C);
+    a3 = m_1b8;
+    if (m_1b8 != 0) {
+        do {
+            unsigned int chunk = ((unsigned int)a3 <= (unsigned int)DAT_0085CE6C) ? (unsigned int)a3 : (unsigned int)DAT_0085CE6C;
+            m_04->sub_006EDDF0(p, chunk, 1);
+            Async_006EBEC0* s = (Async_006EBEC0*)radMemorySpaceCopyAsync(a1, a2, p, 1, chunk);
+            s->v0();
+            if (!s->v4()) {
+                do {
+                    m_1bc();
+                } while (!s->v4());
+            }
+            s->v1();
+            a1 = (char*)a1 + chunk;
+            a3 = a3 - (int)chunk;
+        } while (a3 != 0);
+    }
+    sub_006EE890(&DAT_0085CE6C, p);
 }
 
 // ============================================================================

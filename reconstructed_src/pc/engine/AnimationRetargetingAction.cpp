@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AnimationRetargetingAction.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AnimationRetargetingAction.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -97,6 +97,94 @@ AnimationRetargetingAction* AnimationRetargetingAction::vfunc_03(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] AnimationRetargetingAction::vfunc_07 (0x004179D0, 213 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably checks whether a target is reachable and records success after testing its position.
+// ============================================================================
+// bin: pc
+// va: 0x004179D0
+// what: Probably checks whether a target is reachable and records success after testing its position.
+// how: read
+// tool: gpt-6.1-sol
+struct Vec3{int x,y,z;};
+extern "C" float DAT_0072F994;
+
+struct IFace_004179D0
+{
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v14();
+    virtual void v12();
+    virtual void v13();
+    virtual void v16();
+    virtual void v15();
+    virtual void v19();
+    virtual void v18();
+    virtual void v20();
+    virtual void v17();
+    virtual void v21();
+    virtual void v22();
+    virtual float v23();
+    virtual void v24(int a);
+    virtual float v25();
+    virtual void v26(float a);
+    virtual bool v27();
+};
+
+struct Obj_004152B0 { float sub_004152B0(); };
+struct Obj_0041C180 { float sub_0041C180(); };
+struct Obj_0065EF30 { bool sub_0065EF30(); };
+
+class Class_004179D0
+{
+public:
+    bool sub_004179D0(int a1);
+    bool sub_00416E30();
+    bool sub_00417920(Vec3* v);
+    char m_pad00[0xC];
+    int m_0c;
+    unsigned long m_10;
+    
+    char m_pad14[8];
+    long m_1c;
+    char m_pad20[0x50];
+    unsigned char m_70;
+};
+
+bool Class_004179D0::sub_004179D0(int a1)
+{
+
+    float f, k, h;
+    register char* q;
+
+    f = ((IFace_004179D0*)m_10)->v23();
+    if (f < DAT_0072F994) ((IFace_004179D0*)m_10)->v24(0);
+    f = ((IFace_004179D0*)m_10)->v25();
+    if (f < DAT_0072F994) {
+        ((IFace_004179D0*)m_10)->v26(((Obj_004152B0*)m_1c)->sub_004152B0());
+    }
+    IFace_004179D0*obj=(IFace_004179D0*)m_10;
+    k=((Obj_0041C180*)m_1c)->sub_0041C180();
+    if (obj->v23() > k) return true;
+    if (!sub_00416E30()) return false;
+    Vec3 v=*(Vec3*)((char*)m_0c+0x90);
+    if (!sub_00417920(&v)) return false;
+    if (((Obj_0065EF30*)m_10)->sub_0065EF30()) return false;
+    m_70 = 1;
+    return true;
 }
 
 // ============================================================================

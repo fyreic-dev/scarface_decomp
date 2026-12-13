@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Sprite.cpp (13 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Sprite.cpp (14 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13 of 17 functions matched (76.47%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 14 of 17 functions matched (82.35%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -162,6 +162,58 @@ void Sprite::vfunc_15()
 }
 
 } }
+
+// ============================================================================
+// [VERIFIED] pure3d::frontend::Sprite::vfunc_18 (0x00675A70, 171 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Temporarily centers the origin for a virtual operation and restores the translation afterward.
+// ============================================================================
+// bin: pc
+// va: 0x00675A70
+// what: Temporarily centers the origin for a virtual operation and restores the translation afterward.
+// how: read
+// tool: claude-haiku
+extern "C" float DAT_007644EC;
+
+class Class_00675A70
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19(int a, int b, int c, int d);
+    void sub_006735F0(short* p, short* q);
+    void sub_006759F0(float x, float y);
+    void sub_00675A70(int a1, int a2, int a3, int a4);
+};
+
+void Class_00675A70::sub_00675A70(int a1, int a2, int a3, int a4)
+{
+    short s1;
+    short s2;
+    sub_006735F0(&s1, &s2);
+    int n1 = -(int)s1;
+    int n2 = -(int)s2;
+    sub_006759F0((float)n1 * DAT_007644EC, (float)n2 * DAT_007644EC);
+    vfunc_19(a2, a3, a4, a1);
+    sub_006759F0((float)(int)s1 * DAT_007644EC, (float)(int)s2 * DAT_007644EC);
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::frontend::Sprite::vfunc_17 (0x00675BF0, 15 B)

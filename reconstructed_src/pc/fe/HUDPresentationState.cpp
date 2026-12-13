@@ -1,13 +1,68 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDPresentationState.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDPresentationState.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 10 functions matched (60.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 10 functions matched (70.00%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] HUDPresentationState::vfunc_12 (0x004F2020, 146 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Starts a request once and runs a console command when the operation is ready.
+// ============================================================================
+// bin: pc
+// va: 0x004F2020
+// what: Starts a request once and runs a console command when the operation is ready.
+// how: read
+// tool: claude-haiku
+struct Object {
+    bool sub_005A55B0();
+    bool sub_005A55F0();
+    void sub_005A5790();
+    void sub_005A6830(int);
+};
+
+extern "C" char DAT_0073D820[];
+extern "C" bool DAT_00822E74;
+extern "C" int DAT_00827508;
+extern "C" bool __cdecl sub_0047F9C0(int);
+extern "C" bool __cdecl sub_005AC0A0(int);
+extern "C" void __cdecl sub_005AC0B0(void);
+extern "C" void __cdecl sub_005ADDC0(int);
+extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
+extern "C" void _ReadWriteBarrier(void);
+
+class Class_004F2020 {
+  public:
+    void sub_004F2020();
+    char m_pad00[0x8];
+    int m_Field08; // +0x08
+};
+
+void Class_004F2020::sub_004F2020() {
+    if (!DAT_00822E74) {
+        ((Object *)DAT_00827508)->sub_005A5790();
+        DAT_00822E74 = true;
+        return;
+    }
+    if (((Object *)DAT_00827508)->sub_005A55B0() || ((Object *)DAT_00827508)->sub_005A55F0()) {
+        ((Object *)DAT_00827508)->sub_005A6830(0);
+        sub_005AC0B0();
+        if (sub_0047F9C0(0)) {
+            sub_005ADDC0(0);
+            if (sub_005AC0A0(1)) {
+                sub_004922D0((int)DAT_0073D820, 0, 0, 0, -1);
+                _ReadWriteBarrier();
+                m_Field08 = 10;
+                DAT_00822E74 = false;
+            }
+        }
+    }
+}
 
 // ============================================================================
 // [VERIFIED] HUDPresentationState::vfunc_04 (0x004F2760, 139 B)

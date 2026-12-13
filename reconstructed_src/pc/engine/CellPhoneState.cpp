@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CellPhoneState.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CellPhoneState.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -78,5 +76,74 @@ CellPhoneState* CellPhoneState::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] CellPhoneState::vfunc_08 (0x0056F670, 244 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks the current actor's state before updating it and sending a script notification.
+// ============================================================================
+// bin: pc
+// va: 0x0056F670
+// what: Checks the current actor's state before updating it and sending a script notification.
+// how: read
+// tool: gpt-6.1-sol
+// verify: python portal/verify.py reports/to_submit/pc_0056F670.cpp --va 0x0056F670 --bin pc --match 'sub_0056F670' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// unit: same source as xb 0x00161840 (sub_00161840): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// sub_0056F670 (0x00161840, 246 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    bool sub_005721D0();
+    bool sub_00572880();
+    void sub_00572150();
+    bool sub_00572C30();
+    bool sub_00572E30();
+};
+
+extern "C" char DAT_00747AC8[];
+extern "C" char DAT_00747B04[];
+extern "C" int DAT_00825A78;
+extern "C" void __cdecl sub_00492520(int, int, int);
+
+class Class_0056F670
+{
+public:
+    void sub_0056F670(int a1);
+    void sub_0056F5C0();
+    void sub_0056F450();
+    char m_pad00[0x30];
+    int m_Field30; // +0x30
+    bool m_Field34; // +0x34
+};
+
+void Class_0056F670::sub_0056F670(int a1){
+ Object*o=(Object*)DAT_00825A78;
+ if(!o||!m_Field30)return;
+ if(o->sub_00572C30()||o->sub_00572E30()||o->sub_00572880())goto reset;
+ switch(m_Field30){
+ case 3:
+  if(!o->sub_005721D0())sub_0056F450();
+  return;
+ case 2:
+  if(m_Field34){
+   unsigned short w=*(unsigned short*)((char*)o+0x1e2);
+   if(w==1||w==2){sub_00492520((int)o,1,(int)DAT_00747B04);sub_0056F5C0();}
+  }
+  return;
+ case 1:
+  if(!o->sub_005721D0())m_Field30=2;
+  return;
+ default:return;
+ }
+reset:
+ m_Field30=0;
+ Object*p=(Object*)DAT_00825A78;
+ if(*(int*)((char*)p+0x1ac))p->sub_00572150();
+ sub_00492520((int)p,1,(int)DAT_00747AC8);
 }
 

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/Sequence.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/Sequence.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -88,6 +88,61 @@ void Sequence::vfunc_05(int a1)
     vfunc_06(a1);
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] audio::Sequence::vfunc_03 (0x006ED900, 96 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably constructs this object, zeroing its trailing fields, and registers it with a global when the flag bit is set.
+// ============================================================================
+// bin: pc
+// va: 0x006ED900
+// what: Probably constructs this object, zeroing its trailing fields, and registers it with a global when the flag bit is set.
+// how: read
+// tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
+extern "C" char DAT_0077261C[];
+extern "C" int DAT_00811D78;
+extern "C" void __cdecl sub_006ED6A0(void);
+extern "C" void __cdecl sub_006EE890(int, int);
+
+class Class_006ED630
+{
+public:
+    void sub_006ED630();
+};
+
+class Class_006ED0C0
+{
+public:
+    void sub_006ED0C0();
+};
+
+class Class_006ED900
+{
+public:
+    Class_006ED900* sub_006ED900(int a1);
+    int m_Field00; // +0x00
+    char m_pad04[0x40];
+    int m_Field44; // +0x44
+    char m_pad48[0x10];
+    int m_Field58; // +0x58
+    int m_Field5C; // +0x5C
+};
+
+Class_006ED900* Class_006ED900::sub_006ED900(int a1)
+{
+    m_Field00 = (int)DAT_0077261C;
+    sub_006ED6A0();
+    ((Class_006ED630*)&m_Field44)->sub_006ED630();
+    m_Field58 = 0;
+    m_Field5C = 0;
+    ((Class_006ED0C0*)this)->sub_006ED0C0();
+    if (a1 & 1) {
+        int t = DAT_00811D78;
+        int v = t ? t + 4 : 0;
+        sub_006EE890(v, (int)this);
+    }
+    return this;
 }
 
 // ============================================================================

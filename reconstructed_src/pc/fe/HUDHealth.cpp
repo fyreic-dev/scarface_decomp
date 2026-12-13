@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDHealth.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDHealth.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -175,6 +175,46 @@ bool Class_005C6670::sub_005C6670(int a1, int a2) {
         f78->v17(1);
     }
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] HUDHealth::vfunc_44 (0x005C66F0, 259 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Registers an event listener and updates a child control after activation.
+// ============================================================================
+// bin: pc
+// va: 0x005C66F0
+// what: Registers an event listener and updates a child control after activation.
+// how: read
+// tool: gpt-6.1-sol
+struct Child { virtual void f0(int); virtual void f1(int); virtual void f2(int); virtual void f3(int); virtual void f4(int); virtual void f5(int); virtual void f6(int); virtual void f7(int); virtual void f8(int); virtual void f9(int); virtual void f10(int); virtual void f11(int); virtual void f12(int); virtual void f13(int); virtual void f14(int); virtual void f15(int); virtual void f16(int); virtual void f17(int); void sub_00438190(int); };
+struct HUDElement2 { bool ActivateElement(int); virtual void f0(int); virtual void f1(int); virtual void f2(int); virtual void f3(int); virtual void f4(int); virtual void f5(int); virtual void f6(int); virtual void f7(int); virtual void f8(int); virtual void f9(int); virtual void f10(int); virtual void f11(int); virtual void f12(int); virtual void f13(int); virtual void f14(int); virtual void f15(int); virtual void f16(int); virtual void f17(int); virtual void f18(int); virtual void f19(int); virtual void f20(int); virtual void f21(int); virtual void f22(int); virtual void f23(int); virtual void f24(int); virtual void f25(int); virtual void f26(int); virtual void f27(int); virtual void f28(int); virtual void f29(int); virtual void f30(int); virtual void f31(int); virtual void f32(int); virtual void f33(int); virtual void f34(int); virtual void f35(int); virtual void f36(int); virtual void f37(int); virtual void f38(int); virtual void f39(int); virtual void f40(int); virtual void f41(int); virtual void f42(int); virtual void f43(int); virtual void f44(int); virtual void f45(int); virtual void f46(int); virtual void f47(int); virtual void f48(int); virtual void f49(int); virtual void f50(int); virtual void f51(int); virtual void f52(int); virtual void f53(int); virtual void f54(int); virtual void f55(int); virtual void f56(int); virtual void f57(int); virtual void f58(int); virtual void f59(int); virtual void f60(float,int); virtual void f61(float); };
+struct Manager { void sub_00430920(int,void*,int); int sub_00430580(int,int); float sub_00430590(int,int); };
+struct Self : HUDElement2 { 
+char a[0x60]; char data[0x14]; Child* child; char b[0x88]; bool flag;
+};
+extern "C" Manager* __cdecl sub_00430570();
+extern "C" bool __fastcall sub_005C66F0(Self* s,int,int arg) {
+if(s->ActivateElement(arg)) return true;
+Manager* m=sub_00430570();
+m->sub_00430920(0x77,s?s->data:0,0);
+s->flag=m->sub_00430580(0x77,0)>=1;
+if(s->flag) {
+m->sub_00430920(0x27,s->data,0);
+m->sub_00430920(0x28,s->data,0);
+s->f61(m->sub_00430590(0x28,0));
+s->f60(m->sub_00430590(0x27,0),1);
+} else {
+m->sub_00430920(0x25,s->data,0);
+m->sub_00430920(0x26,s->data,0);
+s->f61(m->sub_00430590(0x26,0));
+s->f60(m->sub_00430590(0x25,0),1);
+}
+if(s->child) {
+s->child->sub_00438190(m->sub_00430580(0x78,0));
+s->child->f17(1);
+}
+return false;
 }
 
 // ============================================================================

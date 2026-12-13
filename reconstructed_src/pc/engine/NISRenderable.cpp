@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/NISRenderable.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/NISRenderable.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -70,5 +68,59 @@ NISRenderable* NISRenderable::vfunc_03(int a1)
     return this;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] renderer::NISRenderable::vfunc_09 (0x00470650, 218 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Transforms a position and updates its flags and counted reference to the object found there.
+// ============================================================================
+// bin: pc
+// va: 0x00470650
+// what: Transforms a position and updates its flags and counted reference to the object found there.
+// how: read
+// tool: gpt-6.1-sol
+struct Vec {int x,y,z;};
+struct Mat {int a[12]; Vec pos; int end;};
+struct Ref { virtual void add(); virtual void release(); };
+struct Result {char pad[16]; Mat* mat;};
+struct Get {
+ virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
+ virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
+ virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11(); virtual void f12(); virtual Result* f13();
+};
+struct Manager {Ref* sub_0045FA50(Vec,unsigned char*);};
+extern "C" Manager* DAT_008111CC;
+extern "C" void __stdcall sub_006614D0(Mat*,Mat*);
+struct Obj {
+ char pad0[16]; Ref* ptr; Mat mat; char pad1[44]; unsigned char b80; unsigned char bit0:1,bit1:1,rest:6; short pad2; Vec pos;
+ Get* sub_00473FC0(int);
+ void sub_00470650(int);
+};
+void Obj::sub_00470650(int arg0) {
+    bit1 = 1;
+    Mat value = *sub_00473FC0(0)->f13()->mat;
+    sub_006614D0(&value, &mat);
+    pos.x = value.pos.x;
+    pos.y = value.pos.y;
+    pos.z = value.pos.z;
+
+    unsigned char flags = 0;
+    Ref* result = DAT_008111CC->sub_0045FA50(pos, &flags);
+    bit0 = flags;
+    volatile Obj& self = *this;
+    if (result != self.ptr) {
+        if (ptr) {
+            ptr->release();
+            ptr = 0;
+        }
+        if (result) {
+            result->add();
+        }
+        if (ptr) {
+            ptr->release();
+        }
+        ptr = result;
+    }
 }
 

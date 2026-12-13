@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_AvoidIncomingCar.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_AvoidIncomingCar.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 11 functions matched (63.64%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 11 functions matched (72.73%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -174,6 +174,70 @@ public:
 void AITask_AvoidIncomingCar::vfunc_01()
 {
     ((Object*)(int)this + -108)->sub_0050D6B0();
+}
+
+// ============================================================================
+// [VERIFIED] AITask_AvoidIncomingCar::vfunc_00 (0x0052EE40, 151 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Resolves and type-checks a target before issuing a request with a position and a fixed limit.
+// ============================================================================
+// bin: pc
+// va: 0x0052EE40
+// what: Resolves and type-checks a target before issuing a request with a position and a fixed limit.
+// how: read
+// tool: claude-haiku
+extern "C" int __cdecl sub_00443A30(int a, int b);
+extern "C" int __cdecl sub_007027CC(int a, int b, int c, int d, int e);
+extern "C" char DAT_007B8C70[];
+extern "C" char DAT_007B8CBC[];
+
+struct Vec3_0052EE40 {
+    int x;
+    int y;
+    int z;
+};
+
+struct Arg_0052EE40 {
+    int tag;
+    int x;
+    int y;
+    int z;
+    int w;
+};
+
+struct Inner_0052EE40 {
+    char* sub_0050D6B0();
+    void* sub_0050D6C0(int a, int b, int c, int d, int e, int f, int g);
+    void sub_00507770();
+};
+
+struct Class_0052EE40 {
+    void sub_0052EE40(int a1);
+};
+
+void Class_0052EE40::sub_0052EE40(int a1)
+{
+    char* self = (char*)this;
+    int r = sub_00443A30(*(int*)(self - 8), 0);
+    int edi = sub_007027CC(r, 0, (int)DAT_007B8C70, (int)DAT_007B8CBC, 0);
+    *(int*)(self + 0x20) = *(int*)(self + 0x20) + 1;
+    if (*(int*)(self + 0x20) == 2) {
+        char* p;
+        if (edi == 0) {
+            p = ((Inner_0052EE40*)(self - 0x68))->sub_0050D6B0() + 0x64;
+        } else {
+            p = (char*)edi + 0x64;
+        }
+        Vec3_0052EE40* q = (Vec3_0052EE40*)p;
+        Arg_0052EE40 v;
+        v.tag = 0;
+        v.x = q->x;
+        v.y = q->y;
+        v.z = q->z;
+        v.w = 0;
+        void* o = ((Inner_0052EE40*)(self - 0x68))->sub_0050D6C0(0x20, (int)&v, 0x42c80000, edi, 0, 0, 0);
+        ((Inner_0052EE40*)o)->sub_00507770();
+    }
 }
 
 // ============================================================================

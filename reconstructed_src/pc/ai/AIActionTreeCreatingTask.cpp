@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, ai/AIActionTreeCreatingTask.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, ai/AIActionTreeCreatingTask.cpp (13 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 15 functions matched (73.33%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 13 of 15 functions matched (86.67%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -167,6 +167,48 @@ int AIActionTreeCreatingTask::vfunc_02(int a1)
     *(int*)(a1 + 16) = 0;
     ((Object*)a1)->sub_004015D0();
     return a1;
+}
+
+// ============================================================================
+// [VERIFIED] AIActionTreeCreatingTask::vfunc_00 (0x004F7E00, 244 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Chooses a condition test by mode and returns false for unsupported modes.
+// ============================================================================
+// bin: pc
+// va: 0x004F7E00
+// what: Chooses a condition test by mode and returns false for unsupported modes.
+// how: read
+// tool: gpt-6.1-sol
+struct Timer{bool sub_00401220();void sub_00401200(int);};
+struct Test{bool sub_005292E0(int);};
+struct Player{bool sub_005720D0();};
+struct Action{bool sub_0050C1B0();bool sub_0050C230();};
+struct Owner{Player* sub_0050D6B0();void* sub_0050D6C0();};
+struct Group{bool sub_0050B3A0();Action* sub_0050B3B0();};
+extern "C" bool __cdecl sub_00535EE0(void*,int);
+struct Obj{bool sub_004F7E00(int);};
+bool Obj::sub_004F7E00(int mode){
+ char* self=(char*)this;
+ switch(mode){
+ case 0:return sub_00535EE0(self+0x14,2000);
+ case 1:return !((Owner*)(self-0x4c))->sub_0050D6B0()->sub_005720D0();
+ case 2:{
+  if(((Test*)(self+0xa0))->sub_005292E0(3000)){
+   Timer* timer=(Timer*)(self+0x110);
+   if(timer->sub_00401220()){
+    timer->sub_00401200(4000);
+    self[0x10c]=1;*(int*)(self+0xf8)=1;
+   }
+  }
+  bool result=!((Timer*)(self+0x110))->sub_00401220();
+  if(!result){
+   Group* group=(Group*)((char*)((Owner*)(self-0x4c))->sub_0050D6C0()+0x3ec);
+   if(group->sub_0050B3A0() &&group->sub_0050B3B0()->sub_0050C1B0() &&group->sub_0050B3B0()->sub_0050C230())result=true;
+  }
+  return result;
+ }
+ default:return 0;
+ }
 }
 
 // ============================================================================
@@ -510,6 +552,100 @@ void AIActionTreeCreatingTask::vfunc_35()
             ((Object*)*(int*)r_esi)->vfunc_01(r_ebx);
             r_esi += 4;
         } while (r_esi != r_edi);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] AIActionTreeCreatingTask::vfunc_33 (0x0050F1A0, 85 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates an activation flag from shared state and invokes the active handler.
+// ============================================================================
+// bin: pc
+// va: 0x0050F1A0
+// what: Updates an activation flag from shared state and invokes the active handler.
+// how: read
+// tool: claude-haiku
+extern "C" void *__cdecl sub_0041EB80();
+extern "C" int DAT_008237DC;
+
+struct Unk_0050F1A0 {
+    int field_00; /* off 0x0 */
+};
+
+struct Unk_0050F1A0_2 {
+    void sub_0057A030();
+};
+
+class Class_0050F1A0 {
+  public:
+    virtual void vfunc_00() = 0;
+    virtual void vfunc_01() = 0;
+    virtual void vfunc_02() = 0;
+    virtual void vfunc_03() = 0;
+    virtual void vfunc_04() = 0;
+    virtual void vfunc_05() = 0;
+    virtual void vfunc_06() = 0;
+    virtual void vfunc_07() = 0;
+    virtual void vfunc_08() = 0;
+    virtual void vfunc_09() = 0;
+    virtual void vfunc_10() = 0;
+    virtual void vfunc_11() = 0;
+    virtual void vfunc_12() = 0;
+    virtual void vfunc_13() = 0;
+    virtual void vfunc_14() = 0;
+    virtual void vfunc_15() = 0;
+    virtual void vfunc_16() = 0;
+    virtual void vfunc_17() = 0;
+    virtual void vfunc_18() = 0;
+    virtual void vfunc_19() = 0;
+    virtual void vfunc_20() = 0;
+    virtual void vfunc_21() = 0;
+    virtual void vfunc_22() = 0;
+    virtual void vfunc_23() = 0;
+    virtual void vfunc_24() = 0;
+    virtual void vfunc_25() = 0;
+    virtual void vfunc_26() = 0;
+    virtual void vfunc_27() = 0;
+    virtual void vfunc_28() = 0;
+    virtual void vfunc_29() = 0;
+    virtual void vfunc_30() = 0;
+    virtual void vfunc_31() = 0;
+    virtual void vfunc_32() = 0;
+    virtual void vfunc_33() = 0;
+    virtual void vfunc_34() = 0;
+    virtual void vfunc_35() = 0;
+    virtual void vfunc_36() = 0;
+    virtual void vfunc_37() = 0;
+    virtual void vfunc_38() = 0;
+    virtual void vfunc_39() = 0;
+    virtual void vfunc_40() = 0;
+    virtual void vfunc_41() = 0;
+    void sub_0050F1A0();
+    Unk_0050F1A0_2 *sub_0050D6B0();
+    char m_pad04[0x44];      /* off 0x4 */
+    unsigned char m_Field48; /* off 0x48 */
+    unsigned char m_Field49; /* off 0x49 */
+};
+
+void Class_0050F1A0::sub_0050F1A0() {
+    if (m_Field48 != 1) {
+        if (m_Field49 == 1) {
+            goto S;
+        }
+        Unk_0050F1A0 *ptr = (Unk_0050F1A0 *)sub_0041EB80();
+        if (DAT_008237DC == ptr->field_00) {
+        S:
+            m_Field48 = 1;
+        } else {
+            Unk_0050F1A0 *value = (Unk_0050F1A0 *)sub_0041EB80();
+            if (DAT_008237DC != value->field_00) {
+                Unk_0050F1A0_2 *ptr = sub_0050D6B0();
+                ptr->sub_0057A030();
+            }
+        }
+    }
+    if (m_Field48 == 1) {
+        vfunc_41();
     }
 }
 

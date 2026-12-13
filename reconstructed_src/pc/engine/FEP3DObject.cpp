@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FEP3DObject.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FEP3DObject.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -36,6 +36,53 @@ void FEP3DObject::vfunc_04(unsigned char mode)
     sub_004444D0(0);
     if (mode != 1)
         sub_004444D0(0);
+}
+
+// ============================================================================
+// [VERIFIED] FEP3DObject::vfunc_40 (0x00437F70, 49 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores two 16-bit coordinates and forwards them to the linked object if present.
+// ============================================================================
+// bin: pc
+// va: 0x00437F70
+// what: Stores two 16-bit coordinates and forwards them to the linked object if present.
+// how: read
+// tool: gpt-6.1-sol
+// verify: python portal/verify.py reports/to_submit/pc_00437F70.cpp --va 0x00437F70 --bin pc --match 'sub_00437F70' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// unit: same source as xb 0x00023820 (sub_00023820): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// sub_00437F70 (0x00023820, 48 bytes)
+
+struct Object {
+    int sub_006736A0(int, int);
+};
+
+class Class_00437F70 {
+  public:
+    int sub_00437F70(int arg0, int arg1);
+    char m_pad00[0x2C];       /* off 0x0 */
+    int m_Field2C;            // +0x2C
+    char m_pad30[0x4];        /* off 0x30 */
+    unsigned short m_Field34; // +0x34
+    unsigned short m_Field36; // +0x36
+};
+
+int Class_00437F70::sub_00437F70(int arg0, int arg1) {
+    int value2;
+
+    value2 = (int)this;
+    if (m_Field2C) {
+        int aa = *(volatile int *)&arg0;
+        int bb = *(volatile int *)&arg1;
+        m_Field36 = bb;
+        m_Field34 = (unsigned short)aa;
+        value2 = arg1;
+        arg1 = (short)bb;
+        arg0 = ((short)aa);
+        return ((Object *)m_Field2C)->sub_006736A0(arg0, arg1);
+    }
+    return value2;
 }
 
 // ============================================================================

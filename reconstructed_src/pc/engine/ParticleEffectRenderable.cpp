@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ParticleEffectRenderable.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ParticleEffectRenderable.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -84,5 +82,54 @@ ParticleEffectRenderable* ParticleEffectRenderable::vfunc_03(int a1)
     return this;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] renderer::ParticleEffectRenderable::vfunc_12 (0x00471250, 113 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores the new value and sends it to the manager with an optional scaled parameter.
+// ============================================================================
+// bin: pc
+// va: 0x00471250
+// what: Stores the new value and sends it to the manager with an optional scaled parameter.
+// how: read
+// tool: claude-haiku
+struct M16_00471250 { int v[16]; };
+
+class Sub_00471250
+{
+public:
+    void sub_0067C110(int a, int b, M16_00471250* c);
+    void sub_0067C340(int a, int b, int c, float d);
+};
+
+class Obj_00471250
+{
+public:
+    Sub_00471250* sub_0067BA30();
+    void sub_00470EE0();
+    void sub_00471250(M16_00471250* a1);
+    char m_pad00[0x14];
+    M16_00471250 m_14;
+    char m_pad54[0x30];
+    int m_84;
+    int m_88;
+    char m_pad8c[0x4];
+    float m_90;
+    char m_pad94[0x8];
+    float m_9c;
+    unsigned char m_a0;
+};
+
+void Obj_00471250::sub_00471250(M16_00471250* a1)
+{
+    Sub_00471250* ebp = sub_0067BA30();
+    m_14 = *a1;
+    ebp->sub_0067C110(m_84, m_88, a1);
+    if (m_a0) {
+        sub_00470EE0();
+        float p = m_9c * m_90;
+        ebp->sub_0067C340(m_84, m_88, 9, p);
+    }
 }
 

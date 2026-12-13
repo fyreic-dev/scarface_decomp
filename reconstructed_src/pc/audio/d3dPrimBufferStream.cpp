@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/d3dPrimBufferStream.cpp (16 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/d3dPrimBufferStream.cpp (17 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 16 of 18 functions matched (88.89%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 17 of 18 functions matched (94.44%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -760,5 +760,52 @@ void d3dPrimBufferStream::vfunc_20(const Vector* position, unsigned int colour, 
     sub_007037B0();
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimBufferStream::vfunc_19 (0x00704470, 81 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Copies values into linked records and invokes update methods between transfers.
+// ============================================================================
+// bin: pc
+// va: 0x00704470
+// what: Copies values into linked records and invokes update methods between transfers.
+// how: read
+// tool: gpt-6-luna
+extern "C" void __cdecl sub_00703DE0(void);
+struct Unk_00704470 {
+    int unk00; /* off 0x0 */
+    int unk04; /* off 0x4 */
+    int unk08; /* off 0x8 */
+};
+struct Unk_00704470_2 {
+    volatile int unk00; /* off 0x0 */
+    volatile int unk04; /* off 0x4 */
+};
+class Class_00704470 {
+  public:
+    virtual void vfunc_00();
+    virtual void vfunc_01(int, int, int);
+    void sub_00704470(Unk_00704470 *arg0, Unk_00704470 *arg1, Unk_00704470_2 *volatile arg2);
+    void sub_007037B0();
+    char m_pad04[0x20];        /* off 0x4 */
+    Unk_00704470 *m_Field24;   /* off 0x24 */
+    char m_pad28[0x10];        /* off 0x28 */
+    Unk_00704470_2 *m_Field38; /* off 0x38 */
+};
+void Class_00704470::sub_00704470(Unk_00704470 *arg0, Unk_00704470 *arg1, Unk_00704470_2 *volatile arg2) {
+    sub_00703DE0();
+    Unk_00704470 *dst = m_Field24;
+    dst->unk00 = arg0->unk00;
+    dst->unk04 = arg0->unk04;
+    dst->unk08 = arg0->unk08;
+    vfunc_01(arg1->unk00, arg1->unk04, arg1->unk08);
+    Unk_00704470_2 *src = arg2;
+    int value0 = src->unk00;
+    Unk_00704470_2 *out = m_Field38;
+    out->unk00 = value0;
+    int value1 = src->unk04;
+    out->unk04 = value1;
+    sub_007037B0();
 }
 

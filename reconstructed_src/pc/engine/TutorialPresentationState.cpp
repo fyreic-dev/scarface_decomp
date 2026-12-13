@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/TutorialPresentationState.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/TutorialPresentationState.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 8 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -315,5 +313,68 @@ extern "C" int __fastcall sub_004F3580(char* value, int unused)
         *(int*)((char*)(int)value + 4) = 4;
     }
     return result;
+}
+
+// ============================================================================
+// [VERIFIED] TutorialPresentationState::vfunc_13 (0x004F35F0, 137 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Frees two named heaps and clears state when the game mode permits cleanup.
+// ============================================================================
+// bin: pc
+// va: 0x004F35F0
+// what: Frees two named heaps and clears state when the game mode permits cleanup.
+// how: read
+// tool: claude-haiku
+extern "C" char *DAT_0080AC04;
+extern "C" char *DAT_00827514;
+extern "C" char *DAT_00822C18;
+extern "C" int DAT_007C7D68;
+extern "C" int DAT_007C7D54;
+extern "C" int __cdecl sub_0043CC30(int a);
+extern "C" void __cdecl sub_0043CEC0(int a);
+extern "C" void __cdecl sub_005E1BB0(int a);
+
+struct Unk_0080AC04 {
+    char pad_00[0x50]; /* off 0x0 */
+    int unk50;         /* off 0x50 */
+};
+
+struct Unk_00827514 {
+    char pad_00[0x9C]; /* off 0x0 */
+    int unk9c;         /* off 0x9C */
+};
+
+struct Unk_00822C18 {
+    char pad_00[0x24]; /* off 0x0 */
+    int unk24;         /* off 0x24 */
+    int unk28;         /* off 0x28 */
+    char pad_2c[0x8];  /* off 0x2C */
+    int unk34;         /* off 0x34 */
+    int unk38;         /* off 0x38 */
+};
+
+class Class_004F35F0 {
+  public:
+    void sub_004F35F0();
+    int m_Field00;
+    int m_Field04;
+    unsigned int m_Field08;
+};
+
+void Class_004F35F0::sub_004F35F0() {
+    bool doBody;
+    if (((Unk_0080AC04 *)DAT_0080AC04)->unk50 == 1 && !(DAT_00827514 && ((Unk_00827514 *)DAT_00827514)->unk9c == 1)) {
+        doBody = ((Unk_00822C18 *)DAT_00822C18)->unk24 == ((Unk_00822C18 *)DAT_00822C18)->unk28;
+    } else {
+        doBody = ((Unk_00822C18 *)DAT_00822C18)->unk24 == ((Unk_00822C18 *)DAT_00822C18)->unk28 &&
+                 ((Unk_00822C18 *)DAT_00822C18)->unk34 == ((Unk_00822C18 *)DAT_00822C18)->unk38;
+    }
+    if (doBody) {
+        sub_0043CEC0(sub_0043CC30(DAT_007C7D68));
+        sub_0043CEC0(sub_0043CC30(DAT_007C7D54));
+        sub_005E1BB0(0x10);
+        m_Field08 = 0;
+        m_Field04 = 0;
+    }
 }
 

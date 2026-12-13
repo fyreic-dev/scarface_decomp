@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DistanceBubble.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DistanceBubble.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -265,6 +265,53 @@ void DistanceBubble::vfunc_31()
     *(int*)(r_eax + 20) = m_Field78;
     m_Field4C = r_eax;
     sub_005A40D0();
+}
+
+// ============================================================================
+// [VERIFIED] DistanceBubble::vfunc_32 (0x005C2590, 90 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Updates the base control and conditionally applies settings to its child.
+// ============================================================================
+// bin: pc
+// va: 0x005C2590
+// what: Updates the base control and conditionally applies settings to its child.
+// how: read
+// tool: gpt-6.1-sol
+// verify: python portal/verify.py x --match 'sub_005C2590'
+struct Sub_005C2590
+{
+    void sub_00438020();
+    void sub_00437FF0(float a, float b, float c);
+    void sub_00437FB0(int a, int b, int c);
+};
+
+struct Self_005C2590
+{
+    char pad00[0x60];
+    unsigned char m_60;
+    char pad61[3];
+    Sub_005C2590* m_64;
+    char pad68[4];
+    float m_6c;
+    float m_70;
+    float m_74;
+    float m_78;
+    void sub_005A3910(int a);
+};
+
+extern "C" void __fastcall sub_005C2590(Self_005C2590* self, int unused, int arg)
+{
+    self->sub_005A3910(arg);
+    if (self->m_60 & 0x10)
+    {
+        Sub_005C2590* s = self->m_64;
+        if (s != 0)
+        {
+            self->m_64->sub_00438020();
+            self->m_64->sub_00437FF0(self->m_78, 1.0f, self->m_78);
+            self->m_64->sub_00437FB0((int)self->m_6c, (int)self->m_70, (int)self->m_74);
+        }
+    }
 }
 
 // ============================================================================

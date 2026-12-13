@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtHardwareSkinning.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtHardwareSkinning.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -94,6 +92,37 @@ void pure3d::d3dExtHardwareSkinning::vfunc_05(int a0, int a1) {
     AB a = b;
     a.sub_00660F00();
     (*(VT178**)e)->f(e, a0*3+0x11, &a, 3);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtHardwareSkinning::vfunc_07 (0x0064DC10, 179 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Packs input values into a four-by-four block and uploads it to the rendering interface.
+// ============================================================================
+// bin: pc
+// va: 0x0064DC10
+// what: Packs input values into a four-by-four block and uploads it to the rendering interface.
+// how: read
+// tool: gpt-6.1-sol
+typedef void (__stdcall *VFn)(void* self, int a, int* b, int c);
+
+extern "C" void __fastcall sub_0064DC10(char* self, void* dummy, unsigned n, int* src) {
+    int m[4][4];
+    int i = 0;
+    unsigned k = 0;
+    do {
+        int c = 0;
+        while (k < n && c < 4) { m[i][c] = src[k]; k++; c++; }
+        for (; c < 4; c++) m[i][c] = 0;
+        ++i;
+    } while (k < n && i < 4);
+    for (int r = i; r < 4; r++) {
+        m[r][0] = m[r][1] = m[r][2] = m[r][3] = 0;
+    }
+    char* p1 = *(char**)(self + 4);
+    char* p2 = *(char**)(p1 + 0x21c);
+    void* p3 = *(void**)(p2 + 0x10);
+    (*(VFn*)(*(char**)p3 + 0x178))(p3, 0x5c, (int*)m, 4);
 }
 
 // ============================================================================

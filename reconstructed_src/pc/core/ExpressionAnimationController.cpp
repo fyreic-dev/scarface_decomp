@@ -1,13 +1,73 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ExpressionAnimationController.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ExpressionAnimationController.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] pure3d::ExpressionAnimationController::vfunc_28 (0x0069F5B0, 102 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks the input type and verifies that each required entry exists in a linked table.
+// ============================================================================
+// bin: pc
+// va: 0x0069F5B0
+// what: Checks the input type and verifies that each required entry exists in a linked table.
+// how: read
+// tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_0069F5B0.cpp --va 0x0069F5B0 --bin pc --match 'sub_0069F5B0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// unit: same source as xb 0x0028B020 (sub_0028B020): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_0023F530 (Proto 0x0023F530), which was matched first;
+// its addresses and names were swapped for this function's.
+
+extern "C" char DAT_00505845[];
+
+struct Unk_0069F5B0_3 {
+    int sub_0068FF90(int);
+};
+
+struct Unk_0069F5B0_2 {
+    char pad_00[0xC];       /* off 0x0 */
+    Unk_0069F5B0_3 *unk0C;  /* off 0xC */
+};
+
+struct Unk_0069F5B0 {
+    int sub_0066DF70(int);
+    char pad_00[0x18];      /* off 0x0 */
+    int unk18;              /* off 0x18 */
+    char pad_1C[0x8];       /* off 0x1C */
+    int unk24;              /* off 0x24 */
+};
+
+class Class_0069F5B0 {
+  public:
+    bool sub_0069F5B0(int arg0);
+    char m_pad00[0x34];    /* off 0x0 */
+    Unk_0069F5B0_2 *unk34; /* off 0x34 */
+};
+
+bool Class_0069F5B0::sub_0069F5B0(int arg0) {
+    Unk_0069F5B0 *ptr = (Unk_0069F5B0 *)arg0;
+    if (ptr && ptr->unk24 > 0 && ptr->unk18 == (int)DAT_00505845) {
+        Unk_0069F5B0_2 *obj = unk34;
+        if (obj) {
+            Unk_0069F5B0_3 *sub = obj->unk0C;
+            for (int i = 0; i < ptr->unk24; i++) {
+                if (sub->sub_0068FF90(ptr->sub_0066DF70(i) + 4) == -1) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+    return false;
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::ExpressionAnimationController::vfunc_03 (0x0069F780, 88 B)

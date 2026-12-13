@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/CharacterPoseAnimationController.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/CharacterPoseAnimationController.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -172,6 +172,52 @@ void CharacterPoseAnimationController::vfunc_14(int a1)
     sub_0066D020();
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::CharacterPoseAnimationController::vfunc_30 (0x0066D720, 81 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Clears a flag and refreshes the current parameters when the level reaches a threshold.
+// ============================================================================
+// bin: pc
+// va: 0x0066D720
+// what: Clears a flag and refreshes the current parameters when the level reaches a threshold.
+// how: read
+// tool: claude-haiku
+struct Field20 {
+    int sub_004D6DE0();
+    float sub_0066A130();
+};
+
+extern "C" float DAT_0073C33C;
+
+union Unk_0066D720 {
+    float field_00;       /* off 0x0 */
+    volatile float unk00; /* off 0x0 */
+};
+
+class Class_0066D720 {
+  public:
+    void sub_0066D720();
+    void sub_0066D0F0();
+    void sub_0066CDE0(int, float, float, int);
+    char m_pad00[0x20];      /* off 0x0 */
+    Field20 m_Field20;       // +0x20
+    char m_pad21[0x8B];      /* off 0x21 */
+    Unk_0066D720 m_FieldAC;  // +0xAC
+    char m_padB0[0x4];       /* off 0xB0 */
+    int m_FieldB4;           // +0xB4
+    char m_padB8[0x1C];      /* off 0xB8 */
+    unsigned char m_FieldD4; // +0xD4
+};
+
+void Class_0066D720::sub_0066D720() {
+    float ac = m_FieldAC.unk00;
+    m_FieldD4 &= 0xFB;
+    if (!(ac < DAT_0073C33C)) {
+        sub_0066D0F0();
+        sub_0066CDE0(m_Field20.sub_004D6DE0(), m_Field20.sub_0066A130(), m_FieldAC.field_00, m_FieldB4);
+    }
 }
 
 // ============================================================================

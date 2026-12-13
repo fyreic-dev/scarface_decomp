@@ -1,13 +1,91 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/PresentationManager.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/PresentationManager.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] PresentationManager::vfunc_00 (0x004F3680, 326 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Handles a message after checking shared state and updates the pending mode.
+// ============================================================================
+// bin: pc
+// va: 0x004F3680
+// what: Handles a message after checking shared state and updates the pending mode.
+// how: read
+// tool: claude-haiku
+struct Ext {
+    bool sub_004E87C0();
+    bool sub_005A5260(int);
+    bool sub_005A5190();
+    int sub_005A52B0(int);
+    void sub_005A59E0(const char*, float, const char*);
+};
+
+struct Sub { int a, b, c, d; };
+struct Msg { int a, b, c; };
+struct Obj2 { char pad[0x60]; unsigned char flags; };
+struct Q { char pad[0x7c]; unsigned char b; };
+
+extern "C" Ext* DAT_00822af8;
+extern "C" Ext* DAT_00827508;
+extern "C" Obj2* DAT_0082a2a8;
+extern "C" char DAT_0073e070;
+extern "C" char DAT_0073e03c;
+extern "C" char DAT_0073e004;
+
+struct Self {
+    char pad0[0x40];
+    int m40;
+    int m44;
+    int m48;
+    Sub* m4c;
+    Sub* m50;
+    char pad54[0x20];
+    unsigned char b74;
+    int m78;
+
+    void sub_004F3680(unsigned msg, Msg* m);
+};
+
+void Self::sub_004F3680(unsigned msg, Msg* m) {
+    if (msg == 0xc3) {
+        Ext* o = DAT_00822af8;
+        if (o && o->sub_004E87C0()) return;
+        Ext* p = DAT_00827508;
+        if (p && !p->sub_005A5260(0x1a)) return;
+        if (this->m40 == 1) return;
+        if (!m) return;
+        Ext* esi = DAT_00827508;
+        Obj2* edi = DAT_0082a2a8;
+        int eax = esi->sub_005A52B0(0x4f);
+        int c = m->c;
+        if (c == 0 || c == 1) {
+            if (edi && eax && ((edi->flags & 8) || ((Q*)eax)->b != 0)) {
+                this->b74 = 1;
+                this->m78 = m->c;
+                return;
+            }
+        }
+        if (esi) esi->sub_005A59E0(&DAT_0073e03c, 0.2f, &DAT_0073e070);
+        if (this->m40 != 1) this->m44 = 1;
+        if (this->m4c) this->m4c->d = m->c;
+    } else if (msg == 0xcb) {
+        Ext* esi = DAT_00827508;
+        if (esi) {
+            if (esi->sub_005A5190()) return;
+            if (!esi->sub_005A5260(-1)) return;
+        }
+        Ext* o = DAT_00822af8;
+        if (o && o->sub_004E87C0()) return;
+        if (esi) esi->sub_005A59E0(&DAT_0073e004, 0.2f, 0);
+        if (this->m40 != 2) this->m44 = 2;
+        if (this->m50) this->m50->d = m->c;
+    }
+}
 
 // ============================================================================
 // [VERIFIED] PresentationManager::vfunc_00 (0x004F45D0, 30 B)

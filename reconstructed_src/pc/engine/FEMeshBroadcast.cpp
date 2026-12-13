@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FEMeshBroadcast.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FEMeshBroadcast.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -123,6 +121,60 @@ void FEMeshBroadcast::vfunc_08(float a1)
 {
     m_Field14 = (unsigned char)(m_Field14 | 1);
     m_Field10 = a1;
+}
+
+// ============================================================================
+// [VERIFIED] FEMeshBroadcast::vfunc_04 (0x00438740, 91 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Writes selected tagged values to the output according to two flag bits.
+// ============================================================================
+// bin: pc
+// va: 0x00438740
+// what: Writes selected tagged values to the output according to two flag bits.
+// how: read
+// tool: gpt-6-luna
+struct Unk_00438740 {
+    char pad_00[0x8];       /* off 0x0 */
+    volatile int field_08;  /* off 0x8 */
+    char pad_0C[0x4];       /* off 0xC */
+    int field_10;           /* off 0x10 */
+    unsigned char field_14; /* off 0x14 */
+};
+
+struct Unk_00438740_2 {
+    char pad_00[0xC]; /* off 0x0 */
+    void *field_0C;   /* off 0xC */
+};
+
+class Class_00438740 {
+  public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(int, int);
+    virtual void vfunc_07(int, int);
+    virtual void vfunc_08(int, int);
+};
+
+extern "C" void *__fastcall sub_00438740(Unk_00438740 *self, int unused, Unk_00438740_2 *arg0) {
+    if (self->field_14 & 2) {
+        Class_00438740 *p = (Class_00438740 *)arg0->field_0C;
+        p->vfunc_06(0x4d554c41, 0);
+        p = (Class_00438740 *)arg0->field_0C;
+        p->vfunc_06(0x444d4345, 1);
+        int value = self->field_08;
+        p = (Class_00438740 *)arg0->field_0C;
+        p->vfunc_08(0x444d4353, value);
+    }
+    if (self->field_14 & 1) {
+        int value = self->field_10;
+        Class_00438740 *p = (Class_00438740 *)arg0->field_0C;
+        p->vfunc_07(0x45444146, value);
+    }
+    return arg0;
 }
 
 // ============================================================================

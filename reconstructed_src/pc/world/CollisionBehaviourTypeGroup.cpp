@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, world/CollisionBehaviourTypeGroup.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, world/CollisionBehaviourTypeGroup.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -158,6 +158,26 @@ void CollisionBehaviourTypeGroup::vfunc_07()
     vfunc_05(1);
     vfunc_06();
 }
+
+// ============================================================================
+// [VERIFIED] CollisionBehaviourTypeGroup::vfunc_25 (0x00443AB0, 44 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks whether the current pointer equals the supplied pointer.
+// ============================================================================
+// bin: pc
+// va: 0x00443AB0
+// what: Checks whether the current pointer equals the supplied pointer.
+// how: read
+// tool: gpt-6.1-sol
+// verify: python portal/verify.py reports/to_submit/pc_00443AB0.cpp --va 0x00443AB0 --bin pc --match sub_00443AB0@Obj --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+struct Entry {void* value;int other;};
+extern "C" Entry* DAT_0080EFAC;
+struct Obj {
+ char pad[0x1c];unsigned short id;
+ void* get() {unsigned short i=id;if(i!=65535)return DAT_0080EFAC[i].value;return 0;}
+ unsigned char sub_00443AB0(void*);
+};
+unsigned char Obj::sub_00443AB0(void* p) {return get()==p;}
 
 // ============================================================================
 // [VERIFIED] CollisionBehaviourTypeGroup::vfunc_04 (0x004444D0, 8 B)

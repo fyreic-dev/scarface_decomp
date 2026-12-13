@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/CompositeDrawable.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/CompositeDrawable.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 16 functions matched (68.75%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 12 of 16 functions matched (75.00%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -195,6 +195,103 @@ bool CompositeDrawable::vfunc_09()
     return true;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::CompositeDrawable::vfunc_10 (0x00693990, 283 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Initializes missing state and draws entries with optional changes to the rendering context.
+// ============================================================================
+// bin: pc
+// va: 0x00693990
+// what: Initializes missing state and draws entries with optional changes to the rendering context.
+// how: read
+// tool: gpt-6.1-sol
+struct Obj {
+virtual void f0();
+virtual void f1();
+virtual void f2();
+virtual void f3();
+virtual void f4();
+virtual void f5();
+virtual void reset(int);
+virtual void f7();
+virtual void init(int,int);
+virtual void f9();
+virtual void draw(int,int);
+virtual void f11();
+virtual void f12();
+virtual void f13();
+virtual void f14();
+virtual void f15();
+virtual void f16();
+virtual void f17();
+virtual void f18();
+virtual void f19();
+virtual void f20();
+virtual void f21();
+virtual void f22();
+virtual void f23();
+virtual void f24();
+virtual int kind();
+ bool sub_004DCDB0();
+};
+struct Matrix { float data[16]; };
+struct State: Obj { char pad4[8]; int count; Matrix* matrices; };
+struct Render {
+virtual void f0();
+virtual void f1();
+virtual void f2();
+virtual void f3();
+virtual void f4();
+virtual void f5();
+virtual void f6();
+virtual void f7();
+virtual void f8();
+virtual void f9();
+virtual void f10();
+virtual void f11();
+virtual void f12();
+virtual void f13();
+virtual void f14();
+virtual void f15();
+virtual void f16();
+virtual void f17();
+virtual void pop(int);
+virtual void f19();
+virtual void f20();
+virtual void f21();
+virtual void f22();
+virtual void f23();
+virtual void f24();
+virtual void push(int,Matrix*);
+};
+extern "C" Render** DAT_00831688;
+struct Entry { Obj* obj; unsigned short index; unsigned char flags,pad; };
+struct Meta { char pad0[8]; unsigned char count; char pad9[15]; unsigned char* order; char pad1C[8]; Entry* entries; };
+struct Self { char pad0[60]; int count; State* state; Meta* meta; int pad48; Obj* a; Obj* b; void sub_00693990(int,int); };
+void Self::sub_00693990(int x,int y) {
+ if(!state)return;
+ count=state->count;
+ if(a && !a->sub_004DCDB0()) { a->init(0,1); state->reset(0); }
+ if(b && !b->sub_004DCDB0()) b->init(0,1);
+ unsigned short n=meta->count;
+ if(n>0) {
+  int i=0;
+  int remaining=n;
+  do {
+   Entry* e=&meta->entries[meta->order[i]];
+   if(e->flags&1) {
+    Obj* o=e->obj;
+    if(o->kind()!=2 && o->kind()!=64) {
+     (*DAT_00831688)->push(0,&state->matrices[e->index]);
+     o->draw(x,y);
+     (*DAT_00831688)->pop(0);
+    } else o->draw(x,y);
+   }
+   ++i;
+  } while(--remaining);
+ }
 }
 
 // ============================================================================

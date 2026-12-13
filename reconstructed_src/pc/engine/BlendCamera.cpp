@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BlendCamera.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BlendCamera.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 12 functions matched (83.33%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 12 functions matched (91.67%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -608,6 +608,42 @@ void BlendCamera::vfunc_37(int number)
     } else {
         m_Field88.sub_004BF5B0(0);
     }
+}
+
+// ============================================================================
+// [VERIFIED] BlendCamera::vfunc_04 (0x00561540, 75 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Applies an angle in radians and two settings to a linked component.
+// ============================================================================
+// bin: pc
+// va: 0x00561540
+// what: Applies an angle in radians and two settings to a linked component.
+// how: read
+// tool: gpt-6-luna
+struct Field84_00561540
+{
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
+    virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06(); virtual void vfunc_07(float, int);
+    virtual void vfunc_08(); virtual void vfunc_09(int); virtual void vfunc_10(); virtual void vfunc_11(int);
+};
+extern "C" float DAT_0072F3C8;
+extern "C" void __stdcall sub_004444D0(int);
+class Class_00561540
+{
+public:
+    void sub_00561540(int a1);
+    char pad[0x74];
+    volatile float m_Field74;
+    int m_Field78, m_Field7C;
+    char pad80[4];
+    Field84_00561540* m_Field84;
+};
+void Class_00561540::sub_00561540(int a1)
+{
+    sub_004444D0(a1);
+    m_Field84->vfunc_07(m_Field74 * DAT_0072F3C8, *(int*)((int)m_Field84 + 20));
+    m_Field84->vfunc_09(m_Field78);
+    m_Field84->vfunc_11(m_Field7C);
 }
 
 // ============================================================================

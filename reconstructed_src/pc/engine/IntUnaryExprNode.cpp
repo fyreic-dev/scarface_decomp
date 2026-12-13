@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/IntUnaryExprNode.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/IntUnaryExprNode.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 4 functions matched (50.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -88,5 +88,59 @@ int Class_0048E190::sub_0048E190(int a1)
         return r + 2;
     }
     return r + 1;
+}
+
+// ============================================================================
+// [VERIFIED] IntUnaryExprNode::vfunc_04 (0x0048E1E0, 193 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Emits a unary expression with an optional negation or complement and result conversion.
+// ============================================================================
+// bin: pc
+// va: 0x0048E1E0
+// what: Emits a unary expression with an optional negation or complement and result conversion.
+// how: read
+// tool: gpt-6.1-sol
+// verify: python portal/verify.py x --match sub_0048E1E0 --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+struct Obj
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual int vfunc_04(int, int, int);
+};
+
+class Class_0048E1E0
+{
+public:
+    char m_pad00[0x10];
+    int m_Field10;
+    int sub_0048E1E0(int a1, int a2, int a3);
+    Obj* m_Field14;
+    bool m_Field18;
+};
+
+int Class_0048E1E0::sub_0048E1E0(int a1, int a2, int a3)
+{
+    unsigned short* buf = (unsigned short*)a1;
+    int r = m_Field14->vfunc_04(a1, a2, m_Field18 ? 1 : 2);
+    if (m_Field10 == 0x21) {
+        buf[(unsigned short)r] = m_Field18 ? 24 : 25;
+        r = r + 1;
+    } else if (m_Field10 == 0x7e) {
+        buf[(unsigned short)r] = 26;
+        r = r + 1;
+    }
+    if(a3==1) return (unsigned short)r;
+    unsigned short ch;
+    switch(a3) {
+    case 0:ch=0x44;break;
+    case 2:ch=0x42;break;
+    case 3:ch=0x43;break;
+    default:ch=0x59;break;
+    }
+    buf[(unsigned short)r]=ch;
+    ++r;
+    return (unsigned short)r;
 }
 

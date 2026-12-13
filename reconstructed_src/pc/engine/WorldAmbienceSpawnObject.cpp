@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/WorldAmbienceSpawnObject.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/WorldAmbienceSpawnObject.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 13 functions matched (84.62%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 12 of 13 functions matched (92.31%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -408,6 +408,58 @@ void WorldAmbienceSpawnObject::vfunc_13()
     if (m_Field9C) {
         m_Field9C = sub_007027CC(sub_004447B0(t4), 0, (int)DAT_007B8C70, (int)DAT_007DB4E4, 0);
     }
+}
+
+// ============================================================================
+// [VERIFIED] WorldAmbienceSpawnObject::vfunc_39 (0x006055E0, 125 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Selects a distance limit from a setting and optional position checks.
+// ============================================================================
+// bin: pc
+// va: 0x006055E0
+// what: Selects a distance limit from a setting and optional position checks.
+// how: read
+// tool: claude-haiku
+extern "C" float DAT_0072F994;
+extern "C" float DAT_00746614;
+extern "C" float DAT_0073ECB4;
+extern "C" float DAT_0074612C;
+extern "C" int DAT_00825A78;
+
+class Obj_006055E0
+{
+public:
+    bool sub_00604900(int a);
+};
+
+class Class_006055E0
+{
+public:
+    float sub_006055E0(int a1, int a2);
+    char m_pad00[0x9C];
+    int m_Field9C;
+    char m_padA0[0x8];
+    volatile float m_FieldA8;
+};
+
+float Class_006055E0::sub_006055E0(int a1, int a2)
+{
+    float v;
+    if (m_FieldA8 > DAT_0072F994) {
+        v = m_FieldA8 + DAT_00746614;
+    } else {
+        v = DAT_0073ECB4;
+    }
+    if (m_Field9C != 0) {
+        if (((Obj_006055E0*)m_Field9C)->sub_00604900(DAT_00825A78 + 0x64)) {
+            return DAT_0073ECB4;
+        }
+        if (!((Obj_006055E0*)m_Field9C)->sub_00604900(a1 + 0x64)) {
+            return DAT_0074612C;
+        }
+        return DAT_0072F994;
+    }
+    return v;
 }
 
 // ============================================================================

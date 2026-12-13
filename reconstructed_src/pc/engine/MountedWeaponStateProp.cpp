@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MountedWeaponStateProp.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MountedWeaponStateProp.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -213,6 +213,55 @@ MountedWeaponStateProp* MountedWeaponStateProp::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] MountedWeaponStateProp::vfunc_71 (0x0060F710, 212 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the stored position or one adjusted using a linked object and transforms.
+// ============================================================================
+// bin: pc
+// va: 0x0060F710
+// what: Returns the stored position or one adjusted using a linked object and transforms.
+// how: read
+// tool: gpt-6.1-sol
+extern "C" float DAT_0073EB58;
+namespace math { struct Matrix { float m[16]; void Identity(); }; }
+struct Vec3 { float x,y,z; void sub_006606D0(math::Matrix*); };
+struct Unk_00443A00 {
+ char pad_00[0x64];       /* off 0x0 */
+ Vec3 unk64;              /* off 0x64 */
+ char pad_70[0x138];      /* off 0x70 */
+ unsigned int unk1A8;    /* off 0x1A8 */
+};
+extern "C" Unk_00443A00* __cdecl sub_00443A00(int);
+struct Class_0060F710 {
+ char pad_00[0x34];      /* off 0x0 */
+ char unk34[0x30];       /* off 0x34 */
+ Vec3 unk64;             /* off 0x64 */
+ char pad_70[0xE4];      /* off 0x70 */
+ int unk154;              /* off 0x154 */
+ Vec3 sub_0060DDA0();
+ void sub_0060E560(math::Matrix*);
+ Vec3 sub_0060F710();
+};
+Vec3 Class_0060F710::sub_0060F710() {
+ Vec3 r=unk64;
+ Unk_00443A00* x=sub_00443A00(unk154);
+ if(x && ((unsigned char)(x->unk1A8>>6)&1)) {
+  r.x=x->unk64.x;
+  r.y=x->unk64.y;
+  r.z=x->unk64.z;
+  r.y=*(volatile float*)&r.y+DAT_0073EB58;
+ } else {
+  r=sub_0060DDA0();
+  math::Matrix m;
+  m.Identity();
+  sub_0060E560(&m);
+  r.sub_006606D0(&m);
+  r.sub_006606D0((math::Matrix*)unk34);
+ }
+ return r;
 }
 
 // ============================================================================

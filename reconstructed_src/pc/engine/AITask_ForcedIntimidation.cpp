@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ForcedIntimidation.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ForcedIntimidation.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -364,6 +364,59 @@ void AITask_ForcedIntimidation::vfunc_50()
 {
     m_Field58 = false;
     ((Object*)sub_00443A00(m_Field20))->vfunc_62(0, 1);
+}
+
+// ============================================================================
+// [VERIFIED] AITask_ForcedIntimidation::vfunc_00 (0x00532B70, 225 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably calculates a direction relative to the current position and passes it to two controller methods.
+// ============================================================================
+// bin: pc
+// va: 0x00532B70
+// what: Probably calculates a direction relative to the current position and passes it to two controller methods.
+// how: read
+// tool: claude-haiku
+extern "C" float DAT_0072F994;
+extern "C" char* DAT_00825A78;
+extern "C" char* __cdecl sub_00443A00(int);
+
+struct Vec3 {
+    float x, y, z;
+    float sub_006605D0();
+};
+
+struct Mgr {
+    void sub_00570890(void* p);
+    void sub_00570A00(void* p);
+};
+
+struct Obj {
+    int sub_005755D0();
+};
+
+class Class_00532B70 {
+public:
+    void sub_00532B70(int a1);
+};
+
+void Class_00532B70::sub_00532B70(int a1)
+{
+    if (a1 != 0) return;
+    char* g = DAT_00825A78;
+    if (((Obj*)g)->sub_005755D0() != 0) return;
+    Vec3 p1 = *(Vec3*)(g + 0x64);
+    Vec3 p2 = *(Vec3*)(sub_00443A00(*(int*)((char*)this - 0x34)) + 0x64);
+    Vec3 d;
+    d.x = p2.x - p1.x;
+    d.y = p2.y - p1.y;
+    d.z = p2.z - p1.z;
+    d.sub_006605D0();
+    float dot = d.z * d.z + d.y * d.y + d.x * d.x;
+    if (!(dot > DAT_0072F994)) return;
+    Mgr* m = (Mgr*)(g + 0x1b0);
+    if (m == 0) return;
+    m->sub_00570890(&d);
+    m->sub_00570A00(&d);
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ParticlePointGenerator.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ParticlePointGenerator.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -136,6 +136,40 @@ int ParticlePointGenerator::vfunc_11()
     return 0x3F800000;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::ParticlePointGenerator::vfunc_07 (0x006AC3E0, 173 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Samples three coordinate curves directly or interpolates between adjacent sets.
+// ============================================================================
+// bin: pc
+// va: 0x006AC3E0
+// what: Samples three coordinate curves directly or interpolates between adjacent sets.
+// how: read
+// tool: gpt-6.1-sol
+extern "C" float __cdecl sub_00670320(int,int,int,int);
+struct Track {void sub_0066F280(int,float*);};
+struct Elem {int p0,p4;Track* x;Track* y;Track* z;};
+struct Obj {
+ char pad[12];char mode;char padD[7];int value;unsigned count;int index;int pad20;Elem** array;int pad28[2];float x,y,z;
+ void sub_006AC3E0(int);
+};
+void Obj::sub_006AC3E0(int t){
+ if(count>0) {
+ if(mode==1){
+ Elem** slot=&array[index];
+ Elem* a=slot[0];Elem* b=slot[1];
+ x=sub_00670320((int)a->x,(int)b->x,value,t);
+ y=sub_00670320((int)a->y,(int)b->y,value,t);
+ z=sub_00670320((int)a->z,(int)b->z,value,t);
+ }else{
+ Elem* a=array[index];
+ a->x->sub_0066F280(t,&x);
+ a->y->sub_0066F280(t,&y);
+ a->z->sub_0066F280(t,&z);
+ }
+ }
 }
 
 // ============================================================================

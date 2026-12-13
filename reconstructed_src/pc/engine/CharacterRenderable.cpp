@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CharacterRenderable.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CharacterRenderable.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -83,6 +83,88 @@ void CharacterRenderable::vfunc_10()
     }
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] renderer::CharacterRenderable::vfunc_09 (0x0046C8F0, 218 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Looks up an object at a transformed position and updates the cached reference and flags.
+// ============================================================================
+// bin: pc
+// va: 0x0046C8F0
+// what: Looks up an object at a transformed position and updates the cached reference and flags.
+// how: read
+// tool: gpt-6.1-sol
+class VObj {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual VObj* v13();
+};
+
+struct Blob { int d[16]; };
+struct V3 { int x, y, z; };
+struct Ret { char pad[0x10]; Blob* data; };
+
+extern "C" VObj* __stdcall sub_00473FC0(int a);
+extern "C" void __stdcall sub_006614D0(Blob* out, void* in);
+
+class Class_0045FA50
+{
+public:
+    VObj* sub_0045FA50(V3 v, unsigned char* f);
+};
+extern "C" Class_0045FA50* DAT_008111CC;
+
+class Class_0046C8F0
+{
+public:
+    void sub_0046C8F0(int a1);
+    char p0[0x10];
+    VObj* volatile m10;
+    char p1[0x81 - 0x14];
+    unsigned char b81;
+    char p2[0xb0 - 0x82];
+    V3 w;
+};
+
+void Class_0046C8F0::sub_0046C8F0(int a1)
+{
+    b81 |= 2;
+    VObj* o = sub_00473FC0(0);
+    Ret* r = (Ret*)o->v13();
+    Blob local = *r->data;
+    sub_006614D0(&local, p1);
+    w.x = local.d[12];
+    w.y = local.d[13];
+    w.z = local.d[14];
+    unsigned char f;
+    f = 0;
+    VObj* esi = DAT_008111CC->sub_0045FA50(w, &f);
+    unsigned char t = (unsigned char)((b81 ^ f) & 1);
+    b81 ^= t;
+    if (esi != m10) {
+        VObj* old = m10;
+        if (old) {
+            old->v1();
+            m10 = 0;
+        }
+        if (esi) esi->v0();
+        old = m10;
+        if (old) old->v1();
+        m10 = esi;
+    }
 }
 
 // ============================================================================

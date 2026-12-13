@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_PedFlee.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_PedFlee.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 10 functions matched (70.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 10 functions matched (80.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -59,6 +59,52 @@ public:
 void AITask_PedFlee::vfunc_01()
 {
     ((Object*)(int)this + -76)->sub_0050D6B0();
+}
+
+// ============================================================================
+// [VERIFIED] AITask_PedFlee::vfunc_02 (0x00511A50, 214 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns a position offset from the current object's location.
+// ============================================================================
+// bin: pc
+// va: 0x00511A50
+// what: Returns a position offset from the current object's location.
+// how: read
+// tool: gpt-6.1-sol
+// verify: python portal/verify.py reports/to_submit/pc_00511A50.cpp --va 0x00511A50 --bin pc --match sub_00511A50@Self
+extern "C" void _ReadWriteBarrier();
+struct Vec{float x,y,z;};
+struct Unk_00511A50{
+    volatile float unk00;     /* off 0x0 */
+    volatile float unk04;     /* off 0x4 */
+    volatile float unk08;     /* off 0x8 */
+};
+struct Obj{char pad[0x54];Vec dir;int pad60;Vec pos;};
+struct Ray{char data[24];void sub_004014A0(Obj*);};
+struct Pos{int id;Vec pos;int cb;void sub_004015D0();
+Pos(int i):id(i),cb(0){sub_004015D0();}
+Pos(const Vec&v):id(0),pos(v),cb(0){}};
+struct Base{Obj*sub_0050D6B0();};
+extern "C" float* sub_0050F070(float*,float);
+extern "C" bool sub_0050F3C0(const Ray*,float,float,int);
+extern "C" float DAT_0074612C;
+struct Global{char pad[16];int id;};
+extern "C" Global*DAT_00825A78;
+struct Self{Pos sub_00511A50();};
+Pos Self::sub_00511A50(){
+Obj*p=((Base*)((char*)this-0x4c))->sub_0050D6B0();
+struct Frame{float angle;Vec v;union{Ray ray;struct{int pad[2];float z;}scratch;};} f;
+f.ray.sub_004014A0(p);
+if(sub_0050F3C0(&f.ray,20.0f,*sub_0050F070(&f.angle,1.0f),3)){
+return Pos(DAT_00825A78->id);
+}
+
+Unk_00511A50*view=(Unk_00511A50*)&p->dir;
+float x=view->unk00*DAT_0074612C;
+float y=view->unk04*DAT_0074612C;
+f.scratch.z=view->unk08*DAT_0074612C;
+f.v.x=p->pos.x-x;f.v.y=p->pos.y-y;f.v.z=p->pos.z-f.scratch.z;
+return Pos(f.v);
 }
 
 // ============================================================================

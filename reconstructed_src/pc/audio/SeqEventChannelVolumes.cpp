@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqEventChannelVolumes.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqEventChannelVolumes.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -131,6 +129,48 @@ void SeqEventChannelVolumes::vfunc_02(int a1)
     ((Object*)a1)->sub_007007A0((int)new Instance(this));
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] audio::SeqEventChannelVolumes::vfunc_01 (0x006F8E20, 88 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns 1 only when the base step and three follow-up checks on the argument and its fields all pass, otherwise 0.
+// ============================================================================
+// bin: pc
+// va: 0x006F8E20
+// what: Returns 1 only when the base step and three follow-up checks on the argument and its fields all pass, otherwise 0.
+// how: read
+// tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
+extern "C" bool __cdecl sub_006F33F0(int, int);
+extern "C" bool __cdecl sub_006ECBD0(int, int);
+extern "C" int __cdecl sub_006EE9B0(void);
+extern "C" bool __cdecl sub_006F8D20(int, int);
+
+class Class_006F5760 {
+  public:
+    bool sub_006F5760(int);
+};
+
+class Class_006F8E20 {
+  public:
+    int sub_006F8E20(int a1);
+    char m_pad00[0x8];
+    int m_Field08; // +0x08
+    char m_pad0C[0xC];
+    int m_Field18; // +0x18
+};
+
+int Class_006F8E20::sub_006F8E20(int a1) {
+    if (((Class_006F5760 *)this)->sub_006F5760(a1)) {
+        if (sub_006F33F0(a1, m_Field18)) {
+            if (sub_006ECBD0(a1, sub_006EE9B0())) {
+                if (sub_006F8D20(a1, (int)&m_Field08)) {
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
 }
 
 // ============================================================================

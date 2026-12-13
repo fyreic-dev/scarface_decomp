@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/VectorChannel.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/VectorChannel.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -34,6 +32,49 @@ int VectorChannel::vfunc_02()
     return 0x54434556;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::VectorChannel::vfunc_05 (0x0066F6E0, 230 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Computes the difference between two sampled positions with an additional displacement.
+// ============================================================================
+// bin: pc
+// va: 0x0066F6E0
+// what: Computes the difference between two sampled positions with an additional displacement.
+// how: read
+// tool: gpt-6.1-sol
+struct Vec3 { float x, y, z; };
+
+struct Curve {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void eval(float t, Vec3* out);
+    int pad04[3];
+    int count;
+    short* keys;
+    void f(float a, float b, Vec3* out);
+};
+
+void Curve::f(float a, float b, Vec3* out) {
+    Vec3 pa, pb;
+    eval(a, &pa);
+    eval(b, &pb);
+    if (a <= b) {
+        out->x = pb.x - pa.x;
+        out->y = pb.y - pa.y;
+        out->z = pb.z - pa.z;
+    } else {
+        Vec3 q0, q1;
+        eval(0.0f, &q0);
+        eval((float)keys[count - 1], &q1);
+        Vec3 d;d.x=pb.x-q0.x;d.y=pb.y-q0.y;d.z=pb.z-q0.z;
+        out->x=(q1.x-pa.x)+d.x;
+        out->y=(q1.y-pa.y)+d.y;
+        out->z=(q1.z-pa.z)+d.z;
+    }
 }
 
 // ============================================================================

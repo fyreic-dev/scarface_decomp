@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_GawkAtCorpse.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_GawkAtCorpse.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 8 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -117,6 +115,51 @@ void Class_00530B40::sub_00530B40()
     }
     sub_00511EC0(arg);
     m_Field5C = *(int*)(m_Field58 + 0x4C);
+}
+
+// ============================================================================
+// [VERIFIED] AITask_GawkAtCorpse::vfunc_48 (0x00530B80, 79 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Combines a value between 5000 and 15000 with a request derived from a stored field.
+// ============================================================================
+// bin: pc
+// va: 0x00530B80
+// what: Combines a value between 5000 and 15000 with a request derived from a stored field.
+// how: read
+// tool: gpt-6.1-sol
+// Same machine code as sub_00121230 (0x00121230), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_00530B80.cpp --va 0x00530B80 --bin xb --match 'sub_00530B80@Class_00530B80'
+// origin-what: Looks up the name it is given (0x112A40) and hands it, with a number taken from the object at +0x58, to that object's 0x117A90.
+// unit: twin of 0x00011400 (same code shape; examiner WO12 list)
+// origin-tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" float __cdecl sub_005709E0();
+
+class Class_005296A0 {
+  public:
+    int sub_005298C0(int a1, float a2);
+    int sub_00529BE0(int a1);
+    void sub_005296A0(int a1, int a2, int a3);
+};
+
+extern "C" int __cdecl sub_005104B0(int a1, int a2);
+
+class Class_00530B80 {
+  public:
+    void sub_00530B80(int a1);
+    char m_pad00[0x58];
+    int m_Field58; // +0x58
+};
+
+void Class_00530B80::sub_00530B80(int a1) {
+    int value1 = sub_005104B0(0x1388, 0x3A98);
+    int value2 = m_Field58 + 4;
+
+    Class_005296A0 *o = (Class_005296A0 *)a1;
+    int value3 = o->sub_005298C0(value2, sub_005709E0());
+    int value4 = o->sub_00529BE0(value1);
+    o->sub_005296A0(value4, value3, 2);
 }
 
 // ============================================================================
@@ -272,5 +315,61 @@ public:
 float AITask_GawkAtCorpse::vfunc_03()
 {
     return DAT_00746620;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_GawkAtCorpse::vfunc_45 (0x00531E20, 83 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Waits until a deadline before requesting and caching a nonzero result.
+// ============================================================================
+// bin: pc
+// va: 0x00531E20
+// what: Waits until a deadline before requesting and caching a nonzero result.
+// how: read
+// tool: claude-haiku
+extern "C" char DAT_0074332C[];
+extern "C" int DAT_0080AC04;
+extern "C" int __cdecl sub_00531DC0(void);
+
+struct Tmp_00531E20 {
+    int b;
+    int a;
+};
+
+struct Obj_00531E20 {
+    int sub_005318F0(int a, int b, int c);
+};
+
+struct Ent_00531E20 {
+    char pad0[0x10];
+    int f10;
+    char pad1[0x64 - 0x14];
+};
+
+class Class_00531E20 {
+public:
+    bool sub_00531E20();
+    Ent_00531E20* sub_0050D6B0();
+    char pad0[0x58];
+    int m58;
+    char pad1[4];
+    int m60;
+};
+
+bool Class_00531E20::sub_00531E20()
+{
+    bool r = false;
+    if (*(int*)(DAT_0080AC04 + 0x2c) >= m60) {
+        Ent_00531E20* e = sub_0050D6B0();
+        Obj_00531E20* o = (Obj_00531E20*)sub_00531DC0();
+        int f10 = e->f10;
+        Tmp_00531E20 t;
+        t.a = (int)e;
+        t.b = (int)DAT_0074332C;
+        int x = o->sub_005318F0((int)(e + 1), (int)&t, f10);
+        m58 = x;
+        r = x != 0;
+    }
+    return r;
 }
 

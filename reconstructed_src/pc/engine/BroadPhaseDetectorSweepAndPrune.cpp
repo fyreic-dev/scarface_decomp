@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BroadPhaseDetectorSweepAndPrune.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BroadPhaseDetectorSweepAndPrune.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 14 functions matched (42.86%). NOT COMPLETE YET.
-// The 8 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 14 functions matched (50.00%). NOT COMPLETE YET.
+// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -96,6 +96,27 @@ bool Peer::sub_006CD800(const char* t, int a2) {
   buf.sub_006C7050(t);
   this->sub_006CD450(&buf, a2);
   return *((bool*)((char*)&buf + 0x2C));
+}
+
+// ============================================================================
+// [VERIFIED] ravenphysics::BroadPhaseDetectorSweepAndPrune::vfunc_15 (0x006CD840, 65 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Builds a temporary table from two values, passes it to a method on another object, and returns one byte from it.
+// ============================================================================
+// bin: pc
+// va: 0x006CD840
+// what: Builds a temporary table from two values, passes it to a method on another object, and returns one byte from it.
+// how: read
+// tool: gpt-6.1-sol
+struct C_006c6ce0 { void sub_006C6CE0(unsigned int, unsigned int); };
+struct C_006cd450 { int sub_006CD450(unsigned int, unsigned int); };
+
+extern "C" char __fastcall sub_006CD840(char* value, int unused, int value2, int value3, int value4)
+{
+    int v_l136[34];
+    ((C_006c6ce0*)(int)&v_l136)->sub_006C6CE0((unsigned int)value2, (unsigned int)value3);
+    ((C_006cd450*)(int)value)->sub_006CD450((unsigned int)&v_l136, (unsigned int)value4);
+    return *(unsigned char*)((char*)&v_l136 + 0x2c);
 }
 
 // ============================================================================

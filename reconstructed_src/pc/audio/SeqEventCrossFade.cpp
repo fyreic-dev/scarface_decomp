@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqEventCrossFade.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqEventCrossFade.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -149,6 +147,79 @@ SeqEventCrossFade* SeqEventCrossFade::vfunc_04(int a1)
         sub_006EE890((int)DAT_007F7E38, (int)this);
     }
     return this;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] audio::SeqEventCrossFade::vfunc_01 (0x006FB290, 194 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Loads a particle effect template and reports failure if any required read fails.
+// ============================================================================
+// bin: pc
+// va: 0x006FB290
+// what: Loads a particle effect template and reports failure if any required read fails.
+// how: read
+// tool: gpt-6.1-sol
+// verify: python portal/verify.py reports/to_submit/pc_006FB290.cpp --va 0x006FB290 --bin pc --match 'vfunc_04@ParticleEffectTemplate@pure3d@@|vfunc_04@ParticleEffectTemplate@pure3d@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// unit: same source as proto 0x002D0A90 (pure3d::ParticleEffectTemplate::vfunc_04): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: the portal's starter code (no AI) (the proto match), carried over by port_twins.py
+
+// pure3d::ParticleEffectTemplate::vfunc_04 (Proto 0x002D0A90, 194 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field2C
+{
+    bool sub_00700D20(void*);
+};
+
+extern "C" bool __cdecl sub_006ECBD0(void*, int);
+extern "C" bool __cdecl sub_006F3330(void*, bool);
+extern "C" bool __cdecl sub_006F33F0(void*, int);
+
+extern "C" int __cdecl sub_006EE9B0(void);
+
+namespace pure3d {
+
+class ParticleEffectTemplate
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual int vfunc_04(void* a1);
+    bool sub_006F5760(void*);
+    char m_pad04[0x4];
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    int m_Field14; // +0x14
+    bool m_Field18; // +0x18
+    bool m_Field19; // +0x19
+    char m_pad1A[0x2];
+    int m_Field1C; // +0x1C
+    char m_pad20[0xC];
+    Field2C m_Field2C; // +0x2C
+};
+
+int ParticleEffectTemplate::vfunc_04(void* a1)
+{
+    if (sub_006F5760(a1)) {
+        if (!sub_006F33F0(a1, m_Field08)) goto L_BB;
+        if (!sub_006F33F0(a1, m_Field0C)) goto L_BB;
+        if (!sub_006F33F0(a1, m_Field10)) goto L_BB;
+        if (!sub_006F33F0(a1, m_Field14)) goto L_BB;
+        if (!sub_006F3330(a1, m_Field18)) goto L_BB;
+        if (!sub_006F3330(a1, m_Field19)) goto L_BB;
+        if (!sub_006ECBD0(a1, (int)(&m_Field1C))) goto L_BB;
+        if (!sub_006ECBD0(a1, sub_006EE9B0())) goto L_BB;
+        if (!m_Field2C.sub_00700D20(a1)) goto L_BB;
+        return 1;
+    }
+L_BB:
+    return 0;
 }
 
 }

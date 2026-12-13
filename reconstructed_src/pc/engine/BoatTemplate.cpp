@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BoatTemplate.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BoatTemplate.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -103,6 +101,51 @@ BoatTemplate* BoatTemplate::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] BoatTemplate::vfunc_04 (0x0061C770, 324 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates several references and caches pointers into the resolved objects.
+// ============================================================================
+// bin: pc
+// va: 0x0061C770
+// what: Updates several references and caches pointers into the resolved objects.
+// how: read
+// tool: gpt-6.1-sol
+struct Handle { int value; void sub_004BF5B0(void*); };
+extern "C" {
+ char* sub_00443A00(int);
+ void* sub_00444540(const char*,int);
+ char* sub_007027CC(void*,int,const void*,const void*,int);
+ extern char DAT_007E0320[],DAT_007E02F8[],DAT_007E02D0[],DAT_007B8C70[];
+}
+struct Obj {
+ char pad[0x90]; int h90,h94,h98,h9c; char gap[0x4c];
+ char *pec,*pf0,*pf4,*pf8,*pfc; Handle h100,h104; const char* name;
+ void sub_0062E510(void*);
+ void sub_0061C770(void*);
+};
+void Obj::sub_0061C770(void* arg) {
+ sub_0062E510(arg);
+ char* raw=sub_00443A00(h90);
+ h100.sub_004BF5B0(raw);
+ if(sub_00443A00(h100.value)) pec=sub_00443A00(h100.value)+0x12c;
+ char* cast=sub_007027CC(sub_00443A00(h9c),0,DAT_007E02F8,DAT_007E0320,0);
+ sub_00443A00(h9c);
+ if(cast) pf0=cast+0xd4;
+ char* p=sub_00443A00(h94);
+ pf4=p?p+0x70:0;
+ p=sub_00443A00(h98);
+ pf8=p?p+0x70:0;
+ char* result=0;
+ if(name && *name) {
+  void* found=sub_00444540(name,0);
+  char* cast2=sub_007027CC(found,0,DAT_007B8C70,DAT_007E02D0,0);
+  h104.sub_004BF5B0(cast2);
+  if(sub_00443A00(h104.value)) { result=sub_00443A00(h104.value)+0x20; }
+ }
+ pfc=result;
 }
 
 // ============================================================================

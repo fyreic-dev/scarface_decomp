@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ParticleController.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ParticleController.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 10 functions matched (80.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 10 functions matched (90.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -266,6 +266,74 @@ float ParticleController::vfunc_22()
     return SimpleFrameController::vfunc_22();
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::ParticleController::vfunc_09 (0x006A1220, 154 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances a time-dependent value, notifies listeners of the change and clears accumulated time.
+// ============================================================================
+// bin: pc
+// va: 0x006A1220
+// what: Advances a time-dependent value, notifies listeners of the change and clears accumulated time.
+// how: read
+// tool: gpt-6.1-sol
+extern "C" float DAT_0073cb48;
+extern "C" float __cdecl sub_0066EB90(void*, void*, float, float, float, float, bool, int);
+
+class Obj
+{
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18(float, float, float);
+};
+
+class Cls_006A1220
+{
+public:
+    void sub_006A1220();
+    char m_pad00[0x14];
+    int m_14;
+    int m_18;
+    float m_1c;
+    float m_20;
+    float m_24;
+    float m_28;
+    float m_2c;
+    char m_pad30[0x0c];
+    float m_3c;
+    float m_40;
+    Obj** m_44;
+    Obj** m_48;
+};
+
+void Cls_006A1220::sub_006A1220()
+{
+    float t = m_3c * m_40 * 0.001f;
+    float old = m_28;
+    m_28 = sub_0066EB90(&m_1c, &m_2c, m_28, t, m_20, m_24, m_18 == 0, m_14);
+    for (unsigned int i = 0; i < (unsigned int)(m_48-m_44); i++) {
+        Obj* o = m_44[i];
+        o->v18(m_28, old, t);
+    }
+    m_40 = 0.0f;
 }
 
 // ============================================================================

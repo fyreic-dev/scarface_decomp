@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveBoatObject.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveBoatObject.cpp (13 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 15 functions matched (73.33%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 13 of 15 functions matched (86.67%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -430,6 +430,69 @@ void Class_0063ABE0::sub_0063ABE0(int a1) {
 }
 
 // ============================================================================
+// [VERIFIED] ActiveBoatObject::vfunc_12 (0x0063AC50, 112 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Passes source data and a temporary position record to an available manager.
+// ============================================================================
+// bin: pc
+// va: 0x0063AC50
+// what: Passes source data and a temporary position record to an available manager.
+// how: read
+// tool: claude-haiku
+struct Unk_0063AC50 {
+    unsigned unk00; /* off 0x0 */
+    int unk04;      /* off 0x4 */
+    int unk08;      /* off 0x8 */
+};
+
+struct Unk_0063AC50_2 {
+    unsigned unk00; /* off 0x0 */
+    int unk04;      /* off 0x4 */
+    int unk08;      /* off 0x8 */
+    int unk0C;      /* off 0xC */
+    char pad_10[8]; /* off 0x10 */
+};
+
+struct Unk_0063AC50_3 {
+    char pad_00[0x24]; /* off 0x0 */
+    int unk24;         /* off 0x24 */
+};
+
+extern "C" void *__cdecl sub_00421DA0(int arg0);
+extern "C" void __cdecl sub_0049DF70(int arg0, int arg1, int arg2, int arg3, int arg4);
+
+struct Unk_0063AC50_4 {
+    int sub_00426BA0();
+    int sub_00426C40(int *ptr);
+};
+
+struct Unk_0063AC50_5 {
+    Unk_0063AC50 *sub_00636EF0();
+};
+
+class Class_0063AC50 {
+  public:
+    void sub_0063AC50(int arg0, int arg1);
+    char m_pad00[0x18]; /* off 0x0 */
+    int m_Field18;      // +0x18
+};
+
+void Class_0063AC50::sub_0063AC50(int arg0, int arg1) {
+    if (m_Field18) {
+        Unk_0063AC50_3 *ptr = (Unk_0063AC50_3 *)sub_00421DA0(0);
+        if (ptr) {
+            Unk_0063AC50 *ptr1 = ((Unk_0063AC50_5 *)this)->sub_00636EF0();
+            Unk_0063AC50_2 value;
+            value.unk00 = ptr1->unk00;
+            value.unk04 = ptr1->unk04;
+            value.unk08 = ptr1->unk08;
+            sub_0049DF70(m_Field18, ptr->unk24, ((Unk_0063AC50_4 *)arg0)->sub_00426BA0(),
+                         ((Unk_0063AC50_4 *)arg0)->sub_00426C40(&value.unk0C), (int)&value);
+        }
+    }
+}
+
+// ============================================================================
 // [VERIFIED] ActiveBoatObject::vfunc_13 (0x0063ACC0, 76 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Forwards the three arguments and the current vector to the attached handle when one is set.
@@ -472,6 +535,24 @@ void MultiController::vfunc_00(int a1, int a2, int a3)
 }
 
 }
+
+// ============================================================================
+// [VERIFIED] ActiveBoatObject::vfunc_14 (0x0063AD10, 122 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Forwards two properties and a scaled vector to an optional handler.
+// ============================================================================
+// bin: pc
+// va: 0x0063AD10
+// what: Forwards two properties and a scaled vector to an optional handler.
+// how: read
+// tool: gpt-6.1-sol
+// verify: python portal/verify.py reports/to_submit/pc_0063AD10.cpp --va 0x0063AD10 --bin pc --match sub_0063AD10@Root
+struct Vec{volatile float x,y,z;Vec& operator*=(float f){x*=f;y*=f;z*=f;return *this;}};
+extern "C" float DAT_0072F990;
+extern "C" void sub_0049DF70(void*,int,void*,const Vec&,const Vec&);
+struct Base{Vec sub_00426C40();void* sub_00426BA0();};
+struct Root{char pad[0x18];void*p;void sub_0063AD10(Base*,int);};
+void Root::sub_0063AD10(Base*a,int n){if(p){Vec v=a->sub_00426C40();v*=DAT_0072F990;sub_0049DF70(p,n,a->sub_00426BA0(),a->sub_00426C40(),v);}}
 
 // ============================================================================
 // [VERIFIED] ActiveBoatObject::vfunc_15 (0x0063AD90, 24 B)

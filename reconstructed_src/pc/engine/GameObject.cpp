@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GameObject.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GameObject.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 11 functions matched (90.91%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 11 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -335,6 +333,76 @@ public:
 Vector_004420C0 Class_004420C0::sub_004420C0()
 {
     return m_Field64;
+}
+
+// ============================================================================
+// [VERIFIED] GameObject::vfunc_30 (0x00442160, 239 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Builds an orientation from a direction with a forward fallback and an optional extra rotation.
+// ============================================================================
+// bin: pc
+// va: 0x00442160
+// what: Builds an orientation from a direction with a forward fallback and an optional extra rotation.
+// how: read
+// tool: claude-haiku
+extern "C" float DAT_0072F994;
+extern "C" float DAT_007367A0;
+
+struct Vec3 {
+    float x, y, z;
+    float sub_006605D0();
+};
+
+namespace math {
+struct Matrix {
+    float m[16];
+    void Identity();
+};
+}
+
+struct Opaque {
+    void sub_00660A30(float v);
+};
+
+struct Field34 {
+    void sub_00660D10(Vec3* a, Vec3* b);
+    void sub_006614D0(Vec3* a, Field34* self);
+};
+
+class Class_00442160
+{
+public:
+    void sub_00442160(float* a1);
+    char m_pad00[0x30];
+    float m_Field30;
+    Field34 m_Field34;
+};
+
+void Class_00442160::sub_00442160(float* a1)
+{
+    Vec3 a = *(Vec3*)a1;
+    if (a1[0] == DAT_0072F994 && a1[1] == DAT_0072F994 && a1[2] == DAT_0072F994) {
+        a.x = 0.0f;
+        a.y = 0.0f;
+        a.z = 1.0f;
+    } else {
+        a.sub_006605D0();
+    }
+    Vec3 b;
+    b.x = 0.0f;
+    b.y = 1.0f;
+    b.z = 0.0f;
+    m_Field34.sub_00660D10(&a, &b);
+    float t = m_Field30;
+    unsigned int* bits = (unsigned int*)&t;
+    *bits &= 0x7fffffff;
+    if (t <= DAT_007367A0) {
+        return;
+    }
+    math::Matrix m;
+    m.Identity();
+    ((Opaque*)((char*)&m))->sub_00660A30(m_Field30);
+    m_Field34.sub_006614D0((Vec3*)((char*)&m), &m_Field34);
 }
 
 // ============================================================================

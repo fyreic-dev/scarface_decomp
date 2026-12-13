@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/BusinessHUDMenuItem.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/BusinessHUDMenuItem.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -39,6 +37,106 @@ BusinessHUDMenuItem* BusinessHUDMenuItem::vfunc_00(int a1)
     return this;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] BusinessHUD::BusinessHUDMenuItem::vfunc_05 (0x005B43C0, 169 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Formats a value for two optional controls and sets visibility from the input flag.
+// ============================================================================
+// bin: pc
+// va: 0x005B43C0
+// what: Formats a value for two optional controls and sets visibility from the input flag.
+// how: read
+// tool: gpt-6.1-sol
+// verify: python portal/verify.py reports/to_submit/pc_005B43C0.cpp --va 0x005B43C0 --bin pc --match sub_005B43C0@Owner
+extern "C" const char* __cdecl sub_00491A70(const char*,int);
+extern "C" int (__cdecl *DAT_0072F1F0)(const char*);
+extern "C" char DAT_00750B5C[], DAT_00750B48[], DAT_00750B2C[];
+struct First {
+virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17();
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual void v24();
+virtual void v25();
+virtual void v26();
+virtual void v27();
+virtual void v28();
+virtual void v29();
+virtual void v30();
+virtual void v31();
+virtual void v32();
+virtual void v33();
+virtual void v34();
+virtual void v35();
+virtual void v36();
+virtual void v37();
+virtual void v38();
+virtual void v39(const char*,int,int);
+};
+struct Vector { int* begin; int* end; int* cap; int bytes() { return (end-begin)<<2; } };
+struct Collection { char pad[0x34]; Vector vec; };
+struct Second {
+virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17(bool);
+char pad[0x24]; Collection* collection;
+void sub_00438190(int);
+};
+struct Arg { char pad[12]; int value; unsigned char flag; };
+struct Owner {
+ char pad[0x34]; First* first; Second* second;
+ void sub_005B43C0(Arg*);
+};
+void Owner::sub_005B43C0(Arg* a) {
+ unsigned char flag=a->flag;
+ int value=a->value;
+ if (first) {
+  if (flag) first->v39(sub_00491A70(DAT_00750B5C,value),0,0);
+  else first->v39(DAT_00750B48,0,0);
+ }
+ Second* p=second;
+ if (p) {
+  if (flag && p->collection->vec.bytes() >4)
+   second->sub_00438190(DAT_0072F1F0(sub_00491A70(DAT_00750B2C,value)));
+  second->v17(flag!=0);
+ }
 }
 
 // ============================================================================

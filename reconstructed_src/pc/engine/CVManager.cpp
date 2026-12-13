@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CVManager.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CVManager.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 5 functions matched (40.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -39,6 +39,56 @@ int CVManager::vfunc_03(int a1, char a2)
         m_Field398 = 0;
     }
     return 1;
+}
+
+// ============================================================================
+// [VERIFIED] CVManager::vfunc_01 (0x004EA290, 202 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Starts a lookup and waits for the required state before completing and resetting.
+// ============================================================================
+// bin: pc
+// va: 0x004EA290
+// what: Starts a lookup and waits for the required state before completing and resetting.
+// how: read
+// tool: gpt-6-luna
+extern "C" {
+ extern char DAT_0073cd40[];
+ extern char DAT_0073cd2c[];
+ extern char DAT_007b8c70[];
+ extern char DAT_007c7ab0[];
+ struct Glob { char pad[0x4c]; unsigned char b4c; };
+ extern Glob* DAT_0080ac04;
+ void* __cdecl sub_00444540(char* s,int z);
+ void* __cdecl sub_007027CC(void* a,int b,char* c,char* d,int e);
+ void* __stdcall sub_004E8A90(int z);
+}
+struct B { char pad[0x20]; int f20; void sub_004B6920(void* x); };
+struct A { B* first; };
+struct Self {
+ char pad0[0x18]; A* f18; char pad1[0x2c-0x1c]; void* f2c;
+ char pad2[0x398-0x30]; int f398;
+ void sub_004EA090(char* s,int one); void sub_004E8B10();
+ int sub_004EA290(int unused,unsigned char flags);
+};
+int Self::sub_004EA290(int unused,unsigned char flags) {
+ if(flags&0x80) return 1;
+ if(!(DAT_0080ac04->b4c&8)) return 1;
+ if(f398==0) {
+  void* r=sub_00444540(DAT_0073cd40,0);
+  f2c=sub_007027CC(r,0,DAT_007b8c70,DAT_007c7ab0,0);
+  if(f18==0) sub_004EA090(DAT_0073cd2c,1);
+  if((f18->first->f20&0x7ffff)==1) {
+   void* x=sub_004E8A90(0);
+   f18->first->sub_004B6920(x);
+  }
+  f398=f398+1;
+ }
+ if(f398==1) {
+  if((f18->first->f20&0x7ffff)==0x40) {
+   sub_004E8B10(); f398=0; return 1;
+  }
+ }
+ return 2;
 }
 
 // ============================================================================

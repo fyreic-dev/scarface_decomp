@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/StateProp.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/StateProp.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 13 functions matched (76.92%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 12 of 13 functions matched (92.31%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -140,6 +140,53 @@ void StateProp::SetPose(int a1)
 }
 
 } }
+
+// ============================================================================
+// [VERIFIED] pure3d::prop::StateProp::vfunc_10 (0x0069CF90, 219 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Processes display records and draws the linked object with a temporary transform.
+// ============================================================================
+// bin: pc
+// va: 0x0069CF90
+// what: Processes display records and draws the linked object with a temporary transform.
+// how: read
+// tool: gpt-6.1-sol
+struct IA {
+    virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3(); virtual void m4(); virtual void m5(); virtual void m6(); virtual void m7(); virtual void m8(); virtual void m9();
+    virtual void m10(void* a, void* b);
+    virtual void m11(); virtual void m12(); virtual void m13(); virtual void m14(); virtual void m15(); virtual void m16(); virtual void m17();
+    virtual void m18(int a);
+    virtual void m19(); virtual void m20(); virtual void m21(); virtual void m22(); virtual void m23(); virtual void m24();
+    virtual void m25(int a, void* b);
+};
+struct Rec { IA* o; int x; unsigned char f; unsigned char pad[3]; };
+struct Rec2 { void* p0; void* p1; };
+struct Blk { int d[16]; };
+struct Manager{Blk*sub_0067E7E0();};
+extern "C" Manager* DAT_00831690;
+extern "C" IA** DAT_00831688;
+
+struct Work;
+extern "C" Work* __cdecl sub_0067BA30(void);
+struct Work{void sub_0067C110(void*,void*,Blk*);};
+
+struct S{void sub_0069CF90(void*,void*);};
+void S::sub_0069CF90(void* a1, void* a2) {
+char*self=(char*)this;
+    for (int i = 0; i < *(short*)(self + 0x12a); ++i) {
+        Rec* r = (Rec*)(self + 0x9c) + i;
+        if (r->f & 2) r->o->m10(a1, a2);
+    }
+    Blk loc = *DAT_00831690->sub_0067E7E0();
+    Work* b = sub_0067BA30();
+    for (int j = 0; j < *(short*)(self + 0x128); ++j) {
+        Rec2* q = (Rec2*)(self + 0xa8) + j;
+        b->sub_0067C110(q->p0,q->p1,&loc);
+    }
+    (*DAT_00831688)->m25(0, self + 0x44);
+    ((IA*)*(void**)(self + 0x98))->m10(a1, a2);
+    (*DAT_00831688)->m18(0);
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::prop::StateProp::vfunc_16 (0x0069D140, 22 B)
@@ -457,6 +504,22 @@ int StateProp::vfunc_05()
 }
 
 } }
+
+// ============================================================================
+// [VERIFIED] pure3d::prop::StateProp::vfunc_14 (0x0069D8F0, 94 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Refreshes the supplied object and caches two of its fields.
+// ============================================================================
+// bin: pc
+// va: 0x0069D8F0
+// what: Refreshes the supplied object and caches two of its fields.
+// how: read
+// tool: gpt-6.1-sol
+// verify: python portal/verify.py reports/to_submit/pc_0069D8F0.cpp --va 0x0069D8F0 --bin pc --match sub_0069D8F0@Obj
+struct V{int x,y,z;void operator=(const V&o){x=o.x;y=o.y;z=o.z;}};struct Data{V a,b;void operator=(const Data&o){a=o.a;b=o.b;}};struct Q{int x,y,z,w;void operator=(const Q&o){x=o.x;y=o.y;z=o.z;w=o.w;}};
+struct Source{virtual void vf0();virtual void vf1();virtual void vf2();virtual void vf3();virtual void vf4();virtual void vf5();virtual void vf6();virtual void vf7();virtual void vf8();virtual void vf9();virtual void vf10();virtual void vf11();virtual void vf12();virtual void vf13();virtual void vf14();char pad[12];Data data;Q q;};
+struct Obj{char pad[0x10];Data data;Q q;char gap[0x60];Source*p;void sub_0069D8F0();};
+void Obj::sub_0069D8F0(){p->vf14();data=p->data;q=p->q;}
 
 // ============================================================================
 // [VERIFIED] pure3d::prop::StateProp::vfunc_15 (0x0069D950, 50 B)

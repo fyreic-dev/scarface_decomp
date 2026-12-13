@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/NISResourceLoaderAction.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/NISResourceLoaderAction.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -40,6 +38,24 @@ bool Class_0058FDA0::sub_0058FDA0(int arg0) {
         return true;
     }
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] NISResourceLoaderAction::vfunc_04 (0x0058FDD0, 47 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns success when both inputs are absent or runs the regular check.
+// ============================================================================
+// bin: pc
+// va: 0x0058FDD0
+// what: Returns success when both inputs are absent or runs the regular check.
+// how: read
+// tool: gpt-6.1-sol
+// verify: python portal/verify.py reports/to_submit/pc_0058FDD0.cpp --va 0x0058FDD0 --bin pc --match sub_0058FDD0@O
+struct Node {char pad[22];unsigned char flags;__forceinline int empty(){if(flags&127)return 0;return 1;}};
+struct O {char pad[12];Node* ptr;bool a,b;unsigned char sub_0058FDD0();__forceinline unsigned char check(){if(ptr)return ptr->empty();return a&&b;}};
+unsigned char O::sub_0058FDD0() {
+ if(!ptr && !a) return 1;
+ return check();
 }
 
 // ============================================================================

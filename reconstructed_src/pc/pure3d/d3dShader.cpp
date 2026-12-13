@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dShader.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dShader.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 10 functions matched (40.00%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 10 functions matched (90.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -93,6 +93,213 @@ d3dShader* d3dShader::vfunc_03(int a1)
     return this;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dShader::vfunc_05 (0x00652820, 96 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Looks up a callback by key and stamps the object with the new generation on success.
+// ============================================================================
+// bin: pc
+// va: 0x00652820
+// what: Looks up a callback by key and stamps the object with the new generation on success.
+// how: read
+// tool: gpt-6.1-sol
+// verify: python portal/verify.py x --match sub_00652820
+struct Rec;
+#define P(n) virtual void d##n();
+struct Obj {P(0)P(1)P(2)P(3)P(4)P(5)P(6)P(7)P(8)P(9)P(10)P(11)P(12)P(13)P(14)P(15) virtual Rec*v16();int pad[2];unsigned stamp;bool sub_00652820(int,int);};
+struct Rec{int key,pad;void(Obj::*fn)(int);int offset;int pad2[2];};
+extern "C" unsigned DAT_00830A58;
+bool Obj::sub_00652820(int key,int arg){
+ Rec*r=v16();
+ if(!r)return false;
+ for(;r->key;++r){
+  if(r->key==key)goto found;
+ }
+ return false;
+found:
+ (((Obj*)((char*)this+r->offset))->*r->fn)(arg);
+ unsigned n=++DAT_00830A58;
+ if(n==~0u){n=0;DAT_00830A58=0;}
+ stamp=n;
+ ++DAT_00830A58;
+ return true;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dShader::vfunc_06 (0x00652880, 96 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Dispatches a keyed handler and records a shared change counter.
+// ============================================================================
+// bin: pc
+// va: 0x00652880
+// what: Dispatches a keyed handler and records a shared change counter.
+// how: read
+// tool: gpt-6-luna
+class Sub_00652880 { public: void fn(int); };
+typedef void (Sub_00652880::*FnT_00652880)(int);
+struct Ent_00652880 { int key; int m4; FnT_00652880 fn; int off; char pad[8]; };
+extern "C" int DAT_00830a58;
+class Obj_00652880 {
+public:
+ bool sub_00652880(int,int);
+ virtual void v0(){} virtual void v1(){} virtual void v2(){} virtual void v3(){} virtual void v4(){} virtual void v5(){} virtual void v6(){} virtual void v7(){}
+ virtual void v8(){} virtual void v9(){} virtual void v10(){} virtual void v11(){} virtual void v12(){} virtual void v13(){} virtual void v14(){} virtual void v15(){}
+ virtual void v16(){} virtual Ent_00652880* v17();
+ int m4,m8,mc;
+};
+bool Obj_00652880::sub_00652880(int key,int arg2) {
+ Ent_00652880* e=v17();
+ if(!e || !e->key) return false;
+ Ent_00652880* found=0;
+ do { if(e->key==key) { found=e; break; } ++e; } while(e->key);
+ if(!found) return false;
+ Sub_00652880* sub=(Sub_00652880*)((char*)this+found->off);
+ (sub->*(found->fn))(arg2);
+ if(++DAT_00830a58==-1) DAT_00830a58=0;
+ mc=DAT_00830a58;
+ ++DAT_00830a58;
+ return true;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dShader::vfunc_07 (0x006528E0, 96 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Finds a key in the handler list and advances the generation after calling it.
+// ============================================================================
+// bin: pc
+// va: 0x006528E0
+// what: Finds a key in the handler list and advances the generation after calling it.
+// how: read
+// tool: gpt-6.1-sol
+class Dummy {};
+
+struct Rec {
+    int key;
+    int pad4;
+    void (Dummy::*fn8)(int);
+    int off_c;
+    char pad10[8];
+};
+
+struct Self {
+    virtual void f0();
+    virtual void f1();
+    virtual void f2();
+    virtual void f3();
+    virtual void f4();
+    virtual void f5();
+    virtual void f6();
+    virtual void f7();
+    virtual void f8();
+    virtual void f9();
+    virtual void f10();
+    virtual void f11();
+    virtual void f12();
+    virtual void f13();
+    virtual void f14();
+    virtual void f15();
+    virtual void f16();
+    virtual void f17();
+    virtual Rec* f18();
+    char pad04[8];
+    int m0c;
+    bool sub_006528E0(int a1, int a2);
+};
+
+extern "C" int DAT_00830A58;
+
+bool Self::sub_006528E0(int a1, int a2)
+{
+    Rec* r=f18();
+    if(r) {
+      int k=r->key;
+      if(k)do {if(k==a1)goto found;k=(++r)->key;}while(k);
+    }
+    return false;
+found:
+    Dummy* o = (Dummy*)((char*)this + r->off_c);
+    (o->*(r->fn8))(a2);
+    int g = ++DAT_00830A58;
+    if (g == -1) {
+        g = 0;
+        DAT_00830A58 = 0;
+    }
+    m0c = g;
+    DAT_00830A58 = DAT_00830A58 + 1;
+    return true;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dShader::vfunc_08 (0x00652940, 96 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Invokes the matching table callback and updates the object's change stamp.
+// ============================================================================
+// bin: pc
+// va: 0x00652940
+// what: Invokes the matching table callback and updates the object's change stamp.
+// how: read
+// tool: gpt-6.1-sol
+// verify: python portal/verify.py x --match sub_00652940
+struct Rec;
+#define P(n) virtual void d##n();
+struct Obj {P(0)P(1)P(2)P(3)P(4)P(5)P(6)P(7)P(8)P(9)P(10)P(11)P(12)P(13)P(14)P(15) P(16)P(17)P(18)virtual Rec*v19();int pad[2];unsigned stamp;bool sub_00652940(int,int);};
+struct Rec{int key,pad;void(Obj::*fn)(int);int offset;int pad2[2];};
+extern "C" unsigned DAT_00830A58;
+bool Obj::sub_00652940(int key,int arg){
+ Rec*r=v19();
+ if(!r)return false;
+ for(;r->key;++r){
+  if(r->key==key)goto found;
+ }
+ return false;
+found:
+ (((Obj*)((char*)this+r->offset))->*r->fn)(arg);
+ unsigned n=++DAT_00830A58;
+ if(n==~0u){n=0;DAT_00830A58=0;}
+ stamp=n;
+ ++DAT_00830A58;
+ return true;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dShader::vfunc_10 (0x00652A00, 96 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Calls the handler for a matching key and advances the shared counter while skipping minus one.
+// ============================================================================
+// bin: pc
+// va: 0x00652A00
+// what: Calls the handler for a matching key and advances the shared counter while skipping minus one.
+// how: read
+// tool: gpt-6-luna
+class Sub_00652A00 { public: void fn(int a); };
+typedef void (Sub_00652A00::*FnT_00652A00)(int);
+struct Ent_00652A00 { int key; int m4; FnT_00652A00 fn; int off; char pad[8]; };
+extern "C" int DAT_00830a58;
+class Obj_00652A00 {
+public:
+    bool sub_00652A00(int key, int arg2);
+    virtual void v0() {} virtual void v1() {} virtual void v2() {} virtual void v3() {} virtual void v4() {} virtual void v5() {} virtual void v6() {} virtual void v7() {}
+    virtual void v8() {} virtual void v9() {} virtual void v10() {} virtual void v11() {} virtual void v12() {} virtual void v13() {} virtual void v14() {} virtual void v15() {}
+    virtual void v16() {} virtual void v17() {} virtual void v18() {} virtual void v19() {} virtual void v20() {}
+    virtual Ent_00652A00* v21();
+    int m4; int m8; int mc;
+};
+bool Obj_00652A00::sub_00652A00(int key, int arg2) {
+    Ent_00652A00* e = v21();
+    if (e == 0 || e->key == 0) return false;
+    Ent_00652A00* found = 0;
+    do { if (e->key == key) { found = e; break; } e++; } while (e->key != 0);
+    if (found == 0) return false;
+    Sub_00652A00* sub = (Sub_00652A00*)((char*)this + found->off);
+    (sub->*(found->fn))(arg2);
+    int v = *(volatile int*)&DAT_00830a58 + 1;
+    DAT_00830a58 = v;
+    if (v == -1) { v = 0; DAT_00830a58 = v; }
+    mc = v;
+    ++DAT_00830a58;
+    return true;
 }
 
 // ============================================================================

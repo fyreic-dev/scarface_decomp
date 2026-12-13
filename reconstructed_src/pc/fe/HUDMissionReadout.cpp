@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDMissionReadout.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDMissionReadout.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -180,6 +180,56 @@ extern "C" void __fastcall sub_005CF810(Unk_005CF810 *self, int unused, int arg)
     if (self->unkA0 != 0) {
         ((VT17 *)self->unkA0)->m17(0);
     }
+}
+
+// ============================================================================
+// [VERIFIED] HUDMissionReadout::vfunc_30 (0x005CF880, 115 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies a label from the input and displays it when nonempty before updating the base.
+// ============================================================================
+// bin: pc
+// va: 0x005CF880
+// what: Copies a label from the input and displays it when nonempty before updating the base.
+// how: read
+// tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
+extern "C" void __cdecl sub_006DE9B0(int, int, int);
+extern "C" unsigned int __cdecl strlen(const char*);
+
+struct V {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38();
+    virtual void v39(int, int, int);
+};
+
+struct Obj {
+    char pad0[0x70];
+    int m70;
+    char pad1[0x2c];
+    int ma0;
+    char ma4[4];
+    void sub_005A3A80(int);
+    void sub_005CF880(int a1);
+};
+
+void Obj::sub_005CF880(int a1) {
+    char* edi = *(char**)(a1 + 4);
+    char* ebx = (char*)this + 0xa4;
+    sub_006DE9B0((int)ebx, (int)(edi + 8), 0x20);
+    edi += 0x28;
+    sub_006DE9B0((int)&m70, (int)edi, 4);
+    if (ma0 != 0) {
+        unsigned int len = strlen(ebx);
+        if (len != 0) {
+            ((V*)ma0)->v39((int)ebx, 0, 0);
+        }
+    }
+    sub_005A3A80(a1);
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_FleeFromExplodingCar.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_FleeFromExplodingCar.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -48,6 +48,45 @@ void Self::sub_0050F7B0(void) {
     m_c8 = v->a8;
     m_cc = 0;
     sub_0050EFB0(1);
+}
+
+// ============================================================================
+// [VERIFIED] AITask_FleeFromExplodingCar::vfunc_41 (0x0050F7F0, 227 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Refreshes a target point and conditionally sends a request with distance limits.
+// ============================================================================
+// bin: pc
+// va: 0x0050F7F0
+// what: Refreshes a target point and conditionally sends a request with distance limits.
+// how: read
+// tool: gpt-6.1-sol
+// verify: python portal/verify.py reports/to_submit/pc_0050F7F0.cpp --va 0x0050F7F0 --bin pc --match sub_0050F7F0@S
+extern "C" void _ReadWriteBarrier();
+struct Vec {float x,y,z; Vec(float a,float b,float c):x(a),y(b),z(c){} Vec operator-(const Vec& b)const{return Vec(x-b.x,y-b.y,z-b.z);} float norm2()const{float s=y*y;_ReadWriteBarrier();s+=x*x;_ReadWriteBarrier();s+=z*z;return s;}};
+struct Pos {int id;Vec v;void sub_004015D0();};
+struct Pair {int x,y;};
+struct Request {Pair pair;char pad[13];char enabled;char rest[22];void sub_004FA510();};
+struct Limits {float a,b,c;char flag;};
+struct Actor {char pad[0x64];Vec pos;void sub_004FB120(Pos*,Request*,Limits*);};
+extern "C" float DAT_0073CD80;
+extern "C" Actor* __cdecl sub_00443A00(int);
+extern "C" Pair* __cdecl sub_005709A0(Pair*,int,float);
+struct S {
+ char pad[0x20];int id,other;char pad2[0xbc-0x28];Pos ref;int active;char pad3[9];char flag;
+ void sub_0050F7F0();
+};
+void S::sub_0050F7F0() {
+ if(!flag)return;
+ Pos* p=&ref;
+ if(active || p->id)p->sub_004015D0();
+ if((sub_00443A00(id)->pos-p->v).norm2()<DAT_0073CD80) {
+  Request req;req.sub_004FA510();
+  Pair tmp;req.pair=*sub_005709A0(&tmp,2,1.0f);
+  req.enabled=1;
+  Limits limits;
+  limits.a=15;limits.b=15;limits.c=100;limits.flag=0;
+  sub_00443A00(other)->sub_004FB120(p,&req,&limits);
+ }
 }
 
 // ============================================================================

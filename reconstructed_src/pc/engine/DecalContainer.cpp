@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DecalContainer.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DecalContainer.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 13 functions matched (69.23%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 13 functions matched (76.92%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -372,6 +372,36 @@ int DecalContainer::vfunc_27()
     return total;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] renderer::DecalContainer::vfunc_29 (0x00683690, 80 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Looks up an element by a flat index across consecutive ranges or returns zero.
+// ============================================================================
+// bin: pc
+// va: 0x00683690
+// what: Looks up an element by a flat index across consecutive ranges or returns zero.
+// how: read
+// tool: gpt-6.1-sol
+// verify: python portal/verify.py x --match sub_00683690
+struct Range{int pad;int*begin,*end;int pad2;unsigned size()const{return end-begin;}};
+struct Self{char pad[0x44];Range*begin,*end;int sub_00683690(unsigned);};
+int Self::sub_00683690(unsigned index)
+{
+    unsigned count = end - begin;
+    unsigned i = 0;
+    if (count) {
+        Range *const& ptr = begin;
+        do {
+            unsigned count_2 = ptr[i].size();
+            if (index < count_2)
+                return ptr[i].begin[index];
+            index -= count_2;
+            ++i;
+        } while (i < count);
+    }
+    return 0;
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/CharacterPose.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/CharacterPose.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -126,6 +126,40 @@ void CharacterPose::vfunc_10()
     m_Field2C &= 248;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::CharacterPose::vfunc_06 (0x00669B90, 84 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances a change counter and runs pending updates before clearing the dirty bit.
+// ============================================================================
+// bin: pc
+// va: 0x00669B90
+// what: Advances a change counter and runs pending updates before clearing the dirty bit.
+// how: read
+// tool: gpt-6.1-sol
+#define VV(n) virtual void v##n() {}
+class Obj_00669B90 {
+public:
+    VV(0) VV(1) VV(2) VV(3) VV(4) VV(5) VV(6)
+    virtual void f7(int x);
+    void sub_00669B90(int x);
+    void sub_00669760(int x);
+    void sub_00669710(int x);
+    void sub_00669830(int x);
+    char pad0[8]; int m0c; char pad1[0x0d]; unsigned char m1d;
+    char pad2[0x0a]; long m28; volatile unsigned char m2c;
+};
+void Obj_00669B90::sub_00669B90(int x) {
+    unsigned char flags=m2c;
+    if ((flags&5)!=0 || x!=0 || (m1d&1)!=0 || m28!=x) ++m0c;
+    if (m1d&2) {
+        sub_00669760(x);
+        sub_00669710(x);
+        f7(x);
+        sub_00669830(x);
+        m1d &= 0xfd;
+    }
 }
 
 // ============================================================================

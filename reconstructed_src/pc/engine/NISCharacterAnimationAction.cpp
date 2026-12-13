@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/NISCharacterAnimationAction.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/NISCharacterAnimationAction.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 7 functions matched (42.86%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -107,6 +107,78 @@ NISCharacterAnimationAction* NISCharacterAnimationAction::vfunc_03(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] NISCharacterAnimationAction::vfunc_12 (0x00593060, 121 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks timing and remaining entries and latches completion to avoid repeated processing.
+// ============================================================================
+// bin: pc
+// va: 0x00593060
+// what: Checks timing and remaining entries and latches completion to avoid repeated processing.
+// how: read
+// tool: claude-haiku
+// sub_00593060 v1.00 - bool thiscall: float-result vs (float)(unsigned)int compare, chained returns
+extern "C" {
+extern int DAT_0080ECF4;
+extern float DAT_007310A0;
+}
+
+class Class_00440FA0 {
+public:
+    float sub_00440FA0();
+};
+
+struct Unk_00593060_4 {
+    char pad_00[0xC8]; /* off 0x0 */
+    unsigned unkC8; /* off 0xC8 */
+    unsigned unkCC; /* off 0xCC */
+};
+
+struct Unk_00593060 {
+    char pad_00[0xA8]; /* off 0x0 */
+    Class_00440FA0 unkA8; /* off 0xA8 */
+    char pad_A9[3]; /* off 0xA9 */
+    Unk_00593060_4* unkAC; /* off 0xAC */
+};
+
+struct Unk_00593060_3 {
+    char pad_00[0x14]; /* off 0x0 */
+    unsigned unk14; /* off 0x14 */
+};
+
+struct Unk_00593060_2 {
+    char pad_00[0x1C]; /* off 0x0 */
+    Unk_00593060_3* unk1C; /* off 0x1C */
+};
+
+class T {
+public:
+    char pad[0x18];
+    void* f18;        // 0x18
+    char pad1c[5];    // 0x1c..0x20
+    char b21;         // 0x21
+    bool sub_00592710();
+    bool sub_00593060(int a1);
+};
+
+bool T::sub_00593060(int arg0) {
+    if (b21) return false;
+    Unk_00593060* ptr = (Unk_00593060*)DAT_0080ECF4;
+    Class_00440FA0* ptr1 = &ptr->unkA8;
+    float value = ptr1->sub_00440FA0();
+    if (f18) {
+        Unk_00593060_2* ptr2 = (Unk_00593060_2*)f18;
+        unsigned value1 = ptr2->unk1C->unk14;
+        float value2 = (float)value1;
+        if (!(value >= value2)) return true;
+    }
+    if (sub_00592710()) return true;
+    Unk_00593060_4* ptr3 = ((Unk_00593060*)DAT_0080ECF4)->unkAC;
+    if (ptr3->unkCC < ptr3->unkC8) return true;
+    b21 = 1;
+    return false;
 }
 
 // ============================================================================

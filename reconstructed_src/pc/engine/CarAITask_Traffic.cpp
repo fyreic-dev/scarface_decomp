@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CarAITask_Traffic.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CarAITask_Traffic.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -120,6 +118,96 @@ CarAITask_Traffic* CarAITask_Traffic::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] CarAITask_Traffic::vfunc_33 (0x00555400, 224 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Counts down a timer and conditionally signals the current task before restarting the delay.
+// ============================================================================
+// bin: pc
+// va: 0x00555400
+// what: Counts down a timer and conditionally signals the current task before restarting the delay.
+// how: read
+// tool: gpt-6.1-sol
+extern "C" float DAT_0072F994;
+extern "C" float DAT_00746620;
+extern "C" float DAT_007CE120;
+extern "C" void* __cdecl sub_00443A00(int);
+extern "C" void __cdecl sub_006404A0(int);
+
+struct Res_00555400 {
+    void* sub_00636650();
+};
+
+struct Sub_00555400 {
+    char pad0[0x68];
+    float f68;
+    char pad1[0x78 - 0x6c];
+    unsigned char b78;
+    void* sub_004DE6E0();
+};
+
+struct Obj_00555400 {
+    char pad0[0x23c];
+    float f23c;
+    int sub_004D08A0();
+};
+
+struct Mgr_00555400 {
+    void sub_0054C210(int);
+};
+
+struct G_00555400 {
+    void* sub_005755D0();
+};
+
+extern "C" G_00555400* DAT_00825A78;
+
+struct Arg_00555400 {
+    char pad0[0xc];
+    float fc;
+};
+
+class Class_00555400 {
+public:
+    void sub_00555400(Arg_00555400* a1);
+    char pad0[0x28];
+    int m28;
+    int m2c;
+    char pad1[0x34 - 0x30];
+    float m34;
+};
+
+void Class_00555400::sub_00555400(Arg_00555400* a1) {
+    Res_00555400* r = (Res_00555400*)sub_00443A00(m2c);
+    void* ecx0 = r->sub_00636650();
+    if (m34 > DAT_0072F994) {
+        m34 = m34 - a1->fc;
+    }
+    Sub_00555400* esi = (Sub_00555400*)((char*)ecx0 + 0xd0);
+    void* ebx = esi->sub_004DE6E0();
+    if ((esi->b78 & 2) && ebx) {
+        Obj_00555400* o = (Obj_00555400*)ebx;
+        if (o->f23c > DAT_00746620) {
+            if (o->sub_004D08A0() != 2) {
+                if (esi->f68 > DAT_007CE120) {
+                    Mgr_00555400* m = (Mgr_00555400*)sub_00443A00(m28);
+                    m->sub_0054C210(8);
+                    if (m34 <= DAT_0072F994) {
+                        void* g = DAT_00825A78->sub_005755D0();
+                        if (g) {
+                            void* q = ((Res_00555400*)g)->sub_00636650();
+                            if ((char*)q + 0x48 == ebx) {
+                                sub_006404A0(0x38);
+                                m34 = 2.0f;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 // ============================================================================

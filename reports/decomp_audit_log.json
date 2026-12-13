@@ -1,5 +1,117 @@
 [
   {
+    "time": "2026-12-12 21:49:29",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "6 function(s) submitted by xRostro",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
+    "time": "2026-12-12 21:46:45",
+    "user": "dnb4ever",
+    "action": "VERIFIED",
+    "symbol": "2 look-alike(s) of sub_0071E230",
+    "va": "PC 0x0071E230",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-12 21:46:45",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "927 function(s) submitted by Dnb4ever",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
+    "time": "2026-12-12 21:45:25",
+    "user": "dnb4ever",
+    "action": "VERIFIED",
+    "symbol": "1 look-alike(s) of sub_006E32F0",
+    "va": "PC 0x006E32F0",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-12 21:45:19",
+    "user": "dnb4ever",
+    "action": "VERIFIED",
+    "symbol": "1 look-alike(s) of sub_006960B0",
+    "va": "PC 0x006960B0",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-12 21:45:13",
+    "user": "dnb4ever",
+    "action": "VERIFIED",
+    "symbol": "1 look-alike(s) of sub_00670B80",
+    "va": "PC 0x00670B80",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-12 21:43:41",
+    "user": "dnb4ever",
+    "action": "VERIFIED",
+    "symbol": "1 look-alike(s) of DrugWarsHUD::DrugWarsHUDTurfMenuItem::vfunc_02",
+    "va": "PC 0x005B3450",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-12 21:43:33",
+    "user": "dnb4ever",
+    "action": "VERIFIED",
+    "symbol": "1 look-alike(s) of sub_00572430",
+    "va": "PC 0x00572430",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-12 21:41:52",
+    "user": "dnb4ever",
+    "action": "VERIFIED",
+    "symbol": "3 look-alike(s) of sub_004ABA80",
+    "va": "PC 0x004ABA80",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-12 21:41:48",
+    "user": "dnb4ever",
+    "action": "VERIFIED",
+    "symbol": "2 look-alike(s) of sub_004938B0",
+    "va": "PC 0x004938B0",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-12 21:41:48",
+    "user": "dnb4ever",
+    "action": "VERIFIED",
+    "symbol": "1 look-alike(s) of sub_00493880",
+    "va": "PC 0x00493880",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-12 21:41:43",
+    "user": "dnb4ever",
+    "action": "VERIFIED",
+    "symbol": "1 look-alike(s) of sub_0047E130",
+    "va": "PC 0x0047E130",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-12 21:41:27",
+    "user": "dnb4ever",
+    "action": "VERIFIED",
+    "symbol": "5 look-alike(s) of sub_00424E50",
+    "va": "PC 0x00424E50",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-12 21:38:55",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "272 function(s) submitted by Dnb4ever",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
     "time": "2026-12-12 21:34:57",
     "user": "dnb4ever",
     "action": "VERIFIED",
@@ -1886,117 +1998,5 @@
     "symbol": "pure3d::PolySkinLoader::vfunc_06",
     "va": "PC 0x006954F0",
     "bytes": "1370/1370 B"
-  },
-  {
-    "time": "2026-12-11 20:17:48",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "pure3d::CompositeDrawableLoader::vfunc_06",
-    "va": "PC 0x00694A70",
-    "bytes": "1319/1319 B"
-  },
-  {
-    "time": "2026-12-11 20:17:46",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "pure3d::MultiControllerLoader::vfunc_06",
-    "va": "PC 0x006932A0",
-    "bytes": "1020/1020 B"
-  },
-  {
-    "time": "2026-12-11 20:17:44",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "pure3d::ExpressionGroupLoader::vfunc_06",
-    "va": "PC 0x00690110",
-    "bytes": "470/470 B"
-  },
-  {
-    "time": "2026-12-11 20:17:43",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "pure3d::SpriteLoader::vfunc_06",
-    "va": "PC 0x0068E910",
-    "bytes": "814/814 B"
-  },
-  {
-    "time": "2026-12-11 20:17:41",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "pure3d::ShaderLoader::vfunc_06",
-    "va": "PC 0x0067EBD0",
-    "bytes": "1352/1352 B"
-  },
-  {
-    "time": "2026-12-11 20:17:39",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0067B1B0",
-    "va": "PC 0x0067B1B0",
-    "bytes": "1658/1658 B"
-  },
-  {
-    "time": "2026-12-11 20:17:37",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00673260",
-    "va": "PC 0x00673260",
-    "bytes": "432/432 B"
-  },
-  {
-    "time": "2026-12-11 20:17:35",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "pure3d::d3dContext::vfunc_120",
-    "va": "PC 0x00658320",
-    "bytes": "2300/2300 B"
-  },
-  {
-    "time": "2026-12-11 20:17:34",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00633E80",
-    "va": "PC 0x00633E80",
-    "bytes": "215/215 B"
-  },
-  {
-    "time": "2026-12-11 20:17:32",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0061DE70",
-    "va": "PC 0x0061DE70",
-    "bytes": "5369/5369 B"
-  },
-  {
-    "time": "2026-12-11 20:17:30",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00616F40",
-    "va": "PC 0x00616F40",
-    "bytes": "1095/1095 B"
-  },
-  {
-    "time": "2026-12-11 20:17:28",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_005D77D0",
-    "va": "PC 0x005D77D0",
-    "bytes": "1369/1369 B"
-  },
-  {
-    "time": "2026-12-11 20:17:26",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "HUDTapePlayer::vfunc_44",
-    "va": "PC 0x005CDAB0",
-    "bytes": "1416/1416 B"
-  },
-  {
-    "time": "2026-12-11 20:17:24",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_005CCD30",
-    "va": "PC 0x005CCD30",
-    "bytes": "1516/1516 B"
   }
 ]
