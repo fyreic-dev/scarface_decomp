@@ -1,13 +1,70 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GenericAnimation.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GenericAnimation.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] GenericAnimation::vfunc_01 (0x005DB140, 96 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When enabled, advances a timer by a step value; at the threshold it snaps to the end value and disables, else interpolates.
+// ============================================================================
+// bin: pc
+// va: 0x005DB140
+// what: When enabled, advances a timer by a step value; at the threshold it snaps to the end value and disables, else interpolates.
+// how: read
+// tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_005DB140.cpp --va 0x005DB140 --bin pc --match 'sub_005DB140' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// unit: same source as xb 0x001C55E0 (sub_001C55E0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// sub_005DB140 (0x001C55E0, 96 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Unk_005DB140 {
+    char pad_00[0x8]; /* off 0x0 */
+    float unk08;      /* off 0x8 */
+};
+
+class Class_005DB140 {
+  public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    void sub_005DB140(int a1);
+    char m_pad04[0x4];
+    float m_Field08; // +0x08
+    float m_Field0C; // +0x0C
+    float m_Field10; // +0x10
+    float m_Field14; // +0x14
+    float m_Field18; // +0x18
+    bool m_Field1C;  // +0x1C
+    char m_pad1D[0x3];
+    int m_Field20; // +0x20
+};
+
+void Class_005DB140::sub_005DB140(int a1) {
+    float value;
+
+    if (m_Field1C) {
+        value = ((Unk_005DB140 *)a1)->unk08 + m_Field18;
+        m_Field18 = value;
+        if (value >= m_Field14) {
+            m_Field08 = m_Field10;
+            m_Field18 = 0.0f;
+            m_Field1C = false;
+        } else if (m_Field20 == 0) {
+            m_Field08 = ((m_Field10 - m_Field0C) * (value / m_Field14)) + m_Field0C;
+        }
+        vfunc_04();
+    }
+}
 
 // ============================================================================
 // [VERIFIED] GenericAnimation::vfunc_02 (0x005DB1A0, 46 B)

@@ -1,13 +1,94 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDLoadingScreen.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDLoadingScreen.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] HUDLoadingScreen::vfunc_29 (0x005D5E00, 164 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably looks up named resources into a three-entry array, resets three named objects, then stores three more lookups.
+// ============================================================================
+// bin: pc
+// va: 0x005D5E00
+// what: Probably looks up named resources into a three-entry array, resets three named objects, then stores three more lookups.
+// how: read
+// tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
+extern "C" int __cdecl sub_004C0D70(const char* name, int idx);
+extern "C" void* __cdecl sub_00438F20(int h);
+extern "C" char DAT_007563B4[];
+extern "C" char DAT_007563A4[];
+extern "C" char DAT_00756398[];
+extern "C" char DAT_00756388[];
+extern "C" char DAT_0075637C[];
+
+struct Obj_005D5E00
+{
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17(int a);
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29(int a);
+};
+
+class Class_005D5E00
+{
+public:
+    void sub_005D5E00();
+    void sub_005A3870();
+    char m_pad00[0x70];
+    int m_Field70[3];
+    int m_Field7C;
+    int m_Field80;
+    int m_Field84;
+};
+
+void Class_005D5E00::sub_005D5E00()
+{
+    sub_005A3870();
+    int i;
+    for (i = 0; i < 3; i++) {
+        m_Field70[i] = (int)sub_00438F20(sub_004C0D70(DAT_007563B4, i + 1));
+    }
+    for (i = 1; i <= 3; i++) {
+        Obj_005D5E00* o = (Obj_005D5E00*)sub_00438F20(sub_004C0D70(DAT_007563A4, i));
+        o->v17(0);
+        o->v29(0);
+    }
+    m_Field7C = (int)sub_00438F20((int)DAT_00756398);
+    m_Field80 = (int)sub_00438F20((int)DAT_00756388);
+    m_Field84 = (int)sub_00438F20((int)DAT_0075637C);
+}
 
 // ============================================================================
 // [VERIFIED] HUDLoadingScreen::vfunc_35 (0x005D5EB0, 107 B)

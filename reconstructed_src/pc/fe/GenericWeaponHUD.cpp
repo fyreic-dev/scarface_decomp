@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GenericWeaponHUD.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GenericWeaponHUD.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 14 functions matched (35.71%). NOT COMPLETE YET.
-// The 9 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 14 functions matched (42.86%). NOT COMPLETE YET.
+// The 8 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -86,6 +86,81 @@ GenericWeaponHUD* GenericWeaponHUD::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] GenericWeaponHUD::vfunc_35 (0x005A3AF0, 191 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably sets or clears a state bit on the object, running enter or exit virtual hooks and returning a success flag.
+// ============================================================================
+// bin: pc
+// va: 0x005A3AF0
+// what: Probably sets or clears a state bit on the object, running enter or exit virtual hooks and returning a success flag.
+// how: read
+// tool: claude-haiku
+class Obj_5A3AF0 {
+public:
+    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+    virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+    virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11();
+    virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15();
+    virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19();
+    virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23();
+    virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27();
+    virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31();
+    virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35();
+    virtual void vf36(int a, int b);
+    virtual void d37();
+    virtual bool vf38();
+    virtual void d39(); virtual void d40(); virtual void d41(); virtual void d42();
+    virtual void d43(); virtual void d44(); virtual void d45(); virtual void d46();
+    virtual void d47(); virtual void d48(); virtual void d49(); virtual void d50();
+    virtual void d51(); virtual void d52(); virtual void d53(); virtual void d54();
+    virtual void d55(); virtual void d56();
+    virtual void vf57();
+    virtual void vf58();
+
+    char pad04[0x1c];
+    int m20;
+    char pad24[4];
+    int m28;
+    char pad2c[0x34];
+    unsigned char m60;
+
+    bool SetState(bool on, bool arg2, int c);
+};
+
+bool Obj_5A3AF0::SetState(bool on, bool arg2, int c)
+{
+    if ((((m60 >> 2) & 1) != 0) == on) {
+        if (on) {
+            if (arg2) {
+                vf36(1, c);
+            }
+        } else {
+            vf58();
+        }
+        return true;
+    }
+    if (on) {
+        m60 = m60 | 4;
+        m28 = -1;
+        m20 = -2;
+        if (!vf38()) {
+            vf57();
+        }
+        if (arg2) {
+            vf36(1, c);
+        }
+        return false;
+    }
+    m28 = 0;
+    vf36(0, 1);
+    if (m20 == -2 || m20 == -1) {
+        m60 = m60 & 0xfb;
+        return false;
+    }
+    return true;
 }
 
 // ============================================================================

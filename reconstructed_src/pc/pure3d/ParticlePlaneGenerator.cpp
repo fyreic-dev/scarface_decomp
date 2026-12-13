@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ParticlePlaneGenerator.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ParticlePlaneGenerator.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -136,6 +136,52 @@ int ParticlePlaneGenerator::vfunc_11()
     return 0x3F800000;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::ParticlePlaneGenerator::vfunc_07 (0x006AC490, 248 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates five float outputs from a selected entry, either interpolating paired sources or delegating to sub-objects by mode.
+// ============================================================================
+// bin: pc
+// va: 0x006AC490
+// what: Updates five float outputs from a selected entry, either interpolating paired sources or delegating to sub-objects by mode.
+// how: read
+// tool: claude-haiku
+// verify: python portal/verify.py reports/to_submit/pc_006AC490.cpp --va 0x006AC490 --bin pc --match 'sub_006AC490@Ctl'
+template <class T> T& at(void* b, int off) { return *(T*)((char*)b + off); }
+
+struct Obj { void sub_0066F280(int t, float* out); };
+
+extern "C" float __cdecl sub_00670320(int a, int b, int c, int d);
+
+struct Ctl {
+  void sub_006AC490(int t);
+};
+
+void Ctl::sub_006AC490(int t) {
+  if (at<unsigned int>(this, 0x18) > 0) {
+    if (at<unsigned char>(this, 0xc) == 1) {
+      int* arr = at<int*>(this, 0x24);
+      int idx = at<int>(this, 0x1c);
+      int* p = &arr[idx];
+      int* edi = (int*)p[0];
+      int* ebx = (int*)p[1];
+      at<float>(this, 0x30) = sub_00670320(edi[2], ebx[2], at<int>(this, 0x14), t);
+      at<float>(this, 0x34) = sub_00670320(edi[3], ebx[3], at<int>(this, 0x14), t);
+      at<float>(this, 0x38) = sub_00670320(edi[4], ebx[4], at<int>(this, 0x14), t);
+      at<float>(this, 0x3c) = sub_00670320(edi[5], ebx[5], at<int>(this, 0x14), t);
+      at<float>(this, 0x40) = sub_00670320(edi[6], ebx[6], at<int>(this, 0x14), t);
+    } else {
+      int* arr = at<int*>(this, 0x24);
+      int* edi = (int*)arr[at<int>(this, 0x1c)];
+      ((Obj*)edi[2])->sub_0066F280(t, &at<float>(this, 0x30));
+      ((Obj*)edi[3])->sub_0066F280(t, &at<float>(this, 0x34));
+      ((Obj*)edi[4])->sub_0066F280(t, &at<float>(this, 0x38));
+      ((Obj*)edi[5])->sub_0066F280(t, &at<float>(this, 0x3c));
+      ((Obj*)edi[6])->sub_0066F280(t, &at<float>(this, 0x40));
+    }
+  }
 }
 
 // ============================================================================

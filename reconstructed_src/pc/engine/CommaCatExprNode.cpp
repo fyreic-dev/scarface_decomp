@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CommaCatExprNode.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CommaCatExprNode.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 2 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -41,5 +39,55 @@ int sub_0048E0C0_Obj::sub_0048E0C0(int a1) throw(...) {
     if (a1 != 3)
         ++r;
     return r;
+}
+
+// ============================================================================
+// [VERIFIED] CommaCatExprNode::vfunc_04 (0x0048E0F0, 154 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Writes two encoded fields into a buffer with separators, picks a trailing marker from a mode, and returns the length.
+// ============================================================================
+// bin: pc
+// va: 0x0048E0F0
+// what: Writes two encoded fields into a buffer with separators, picks a trailing marker from a mode, and returns the length.
+// how: read
+// tool: claude-haiku
+extern "C" void __cdecl sub_005E1BB0(int, const void*, int, int);
+extern "C" char DAT_00739DF8[];
+
+struct Iface {
+    virtual void f0();
+    virtual void f1();
+    virtual void f2();
+    virtual void f3();
+    virtual int f4(unsigned short*, int, int);
+};
+
+struct Self {
+    int pad0[2];
+    int f8;
+    int fc;
+    int pad1;
+    Iface* f14;
+    Iface* f18;
+    int sub_0048E0F0(unsigned short* buf, int a2, int a3);
+};
+
+int Self::sub_0048E0F0(unsigned short* buf, int a2, int a3) {
+    int r = f14->f4(buf, a2, 3);
+    buf[(unsigned short)r] = 0x4f;
+    int s = f18->f4(buf, r + 1, 3);
+    buf[(unsigned short)s] = 0x51;
+    s = s + 1;
+    if (a3 == 1 || a3 == 2) {
+        sub_005E1BB0(0, DAT_00739DF8, f8, fc);
+    }
+    if (a3 == 1) {
+        buf[(unsigned short)s] = 0x3c;
+        s += a3;
+    } else if (a3 == 2) {
+        buf[(unsigned short)s] = 0x3d;
+        s += 1;
+    }
+    return (unsigned short)s;
 }
 

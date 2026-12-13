@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, ai/AIActionThenIfComplete.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, ai/AIActionThenIfComplete.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -35,6 +33,52 @@ public:
 void AIActionThenIfComplete::vfunc_05()
 {
     m_Field10 &= 254;
+}
+
+// ============================================================================
+// [VERIFIED] AIActionThenIfComplete::vfunc_01 (0x0052BAC0, 63 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Queries a first handler for a status, latching a done flag when it reports two, then returns the second handler's value.
+// ============================================================================
+// bin: pc
+// va: 0x0052BAC0
+// what: Queries a first handler for a status, latching a done flag when it reports two, then returns the second handler's value.
+// how: read
+// tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
+struct Field08 {
+    virtual void vfunc_00();
+    virtual int vfunc_01();
+    void sub_00529510();
+};
+
+struct Field0C {
+    virtual void vfunc_00();
+    virtual int vfunc_01();
+};
+
+class Class_0052BAC0 {
+  public:
+    int sub_0052BAC0();
+    char m_pad00[0x8];
+    Field08 *m_Field08; // +0x08
+    Field0C *m_Field0C; // +0x0C
+    unsigned char m_Field10; // +0x10
+};
+
+int Class_0052BAC0::sub_0052BAC0() {
+    int result = 1;
+
+    if (!(m_Field10 & 1)) {
+        result = m_Field08->vfunc_01();
+        if (result == 2) {
+            m_Field10 |= 1;
+            m_Field08->sub_00529510();
+        }
+    }
+    if (m_Field10 & 1) {
+        return m_Field0C->vfunc_01();
+    }
+    return result;
 }
 
 // ============================================================================

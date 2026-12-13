@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, ai/AIActionOrConditional.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, ai/AIActionOrConditional.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -35,6 +33,72 @@ public:
 void AIActionOrConditional::vfunc_05()
 {
     m_Field18 = false;
+}
+
+// ============================================================================
+// [VERIFIED] AIActionOrConditional::vfunc_01 (0x0052B760, 160 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably combines two child query results into a small three-state code kept in a byte field, with a fallback path.
+// ============================================================================
+// bin: pc
+// va: 0x0052B760
+// what: Probably combines two child query results into a small three-state code kept in a byte field, with a fallback path.
+// how: read
+// tool: claude-haiku
+
+extern "C" bool __cdecl sub_00401260();
+
+struct Unk_0052B760 {
+    char pad_00[0x8];  /* off 0x0 */
+    void *unk08;       /* off 0x8 */
+    void *unk0c;       /* off 0xc */
+    signed char unk10; /* off 0x10 */
+    char pad_11[0x7];  /* off 0x11 */
+    signed char unk18; /* off 0x18 */
+};
+
+struct Unk_0052B760_2 {
+    int(__fastcall **vtable)(void *); /* off 0x0 */
+};
+
+struct Unk_0052B760_3 {
+    int(__fastcall **vtable)(void *); /* off 0x0 */
+};
+
+class Class_0052B760 {
+  public:
+    int sub_0052B760();
+};
+
+int Class_0052B760::sub_0052B760() {
+    Unk_0052B760 *self = (Unk_0052B760 *)this;
+    int edi = 0;
+    if (!sub_00401260()) {
+        void *o8 = self->unk08;
+        int c1 = ((Unk_0052B760_2 *)o8)->vtable[1](o8);
+        signed char b = self->unk10;
+        signed char b1 = (signed char)((b % 3) + (signed char)(c1 * 3));
+        self->unk10 = b1;
+        void *oc = self->unk0c;
+        int c2 = ((Unk_0052B760_3 *)oc)->vtable[1](oc);
+        int bb = self->unk10;
+        int q = bb / 3;
+        signed char b2 = (signed char)((signed char)(q * 3) + (signed char)c2);
+        self->unk10 = b2;
+        int q2 = b2 / 3;
+        int r2 = b2 % 3;
+        if (q2 == 1 || r2 == 1)
+            edi = 1;
+        else if (q2 == 2 || r2 == 2)
+            edi = 2;
+        return edi;
+    }
+    if (self->unk18 == 1) {
+        void *o8 = self->unk08;
+        return ((Unk_0052B760_2 *)o8)->vtable[1](o8);
+    }
+    void *oc = self->unk0c;
+    return ((Unk_0052B760_3 *)oc)->vtable[1](oc);
 }
 
 // ============================================================================

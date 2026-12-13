@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/DrugWarsHUD.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/DrugWarsHUD.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 10 functions matched (70.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 10 functions matched (80.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -83,6 +83,62 @@ public:
 void* DrugWarsHUD::vfunc_00()
 {
     return DAT_00829034;
+}
+
+// ============================================================================
+// [VERIFIED] DrugWarsHUD::vfunc_29 (0x005C33E0, 183 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably runs a setup step, then stores lookups of named resources into eight fields and a four-entry array.
+// ============================================================================
+// bin: pc
+// va: 0x005C33E0
+// what: Probably runs a setup step, then stores lookups of named resources into eight fields and a four-entry array.
+// how: read
+// tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
+extern "C" char DAT_00753580[];
+extern "C" char DAT_00753594[];
+extern "C" char DAT_007535A4[];
+extern "C" char DAT_007535BC[];
+extern "C" char DAT_007535D0[];
+extern "C" char DAT_007535E8[];
+extern "C" char DAT_00753604[];
+extern "C" char DAT_00753620[];
+extern "C" char DAT_00753638[];
+extern "C" int __cdecl sub_00438F20(char* s);
+extern "C" int __cdecl sub_004C0D70(char* s, int n);
+
+class Class_005C33E0
+{
+public:
+    void sub_005C33E0();
+    void sub_005A3870();
+    char m_pad00[0x7C];
+    int m_Field7C;
+    int m_Field80;
+    int m_Field84;
+    int m_Field88;
+    int m_Field8C;
+    int m_Field90;
+    int m_Field94;
+    char m_pad98[0x10];
+    int m_FieldA8;
+    int m_FieldAC[4];
+};
+
+void Class_005C33E0::sub_005C33E0()
+{
+    sub_005A3870();
+    m_Field7C = sub_00438F20(DAT_00753638);
+    m_Field80 = sub_00438F20(DAT_00753620);
+    m_Field84 = sub_00438F20(DAT_00753604);
+    m_Field88 = sub_00438F20(DAT_007535E8);
+    m_Field8C = sub_00438F20(DAT_007535D0);
+    m_Field90 = sub_00438F20(DAT_007535BC);
+    m_Field94 = sub_00438F20(DAT_007535A4);
+    m_FieldA8 = sub_00438F20(DAT_00753594);
+    for (int i = 0; i < 4; i++) {
+        m_FieldAC[i] = sub_00438F20((char*)sub_004C0D70(DAT_00753580, i + 1));
+    }
 }
 
 // ============================================================================

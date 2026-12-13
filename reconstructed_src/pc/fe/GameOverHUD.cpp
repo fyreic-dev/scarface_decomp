@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GameOverHUD.cpp (12 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GameOverHUD.cpp (13 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12 of 15 functions matched (80.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 13 of 15 functions matched (86.67%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -677,6 +677,50 @@ public:
 void* GameOverHUD::vfunc_00()
 {
     return DAT_00827E24;
+}
+
+// ============================================================================
+// [VERIFIED] GameOverHUD::vfunc_45 (0x005A21F0, 289 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably closes a HUD mode with cleanup and console commands, returning early if a HUD element handles the request first.
+// ============================================================================
+// bin: pc
+// va: 0x005A21F0
+// what: Probably closes a HUD mode with cleanup and console commands, returning early if a HUD element handles the request first.
+// how: read
+// tool: gpt-6.1-sol
+struct HUDElement2 {bool DeactivateElement(int);};
+struct Controller {void sub_0055F490(int,int,int);bool sub_0055F0C0();void sub_00560E90(int);};
+struct Manager {void sub_004366C0(int,const char*);};
+struct HUD {void sub_005A5B60(int,int);};
+struct Item {void sub_00431160();};
+extern "C" int DAT_008251AC;
+extern "C" Controller* DAT_008251A8;
+extern "C" Manager* DAT_0080AC04;
+extern "C" HUD* DAT_00827508;
+extern "C" char DAT_0074DA50[],DAT_0074D9D4[],DAT_0074DA30[],DAT_0073DD80[],DAT_0074DA10[],DAT_0074D9FC[];
+extern "C" int __cdecl sub_0049BE20(const char*);
+extern "C" void __cdecl sub_0049B6A0(int,int,int,int);
+extern "C" Item* __stdcall sub_00430570(int,int,int);
+extern "C" void __cdecl sub_004F3940(int,int,int,int);
+namespace Con {void __cdecl evaluate(const char*,int,int,int,int);}
+struct Owner {char pad[0x60];unsigned char flags;char pad2[0x48];bool a9;char pad3;bool ab;bool sub_005A21F0(int);};
+bool Owner::sub_005A21F0(int a) {
+if(((HUDElement2*)this)->DeactivateElement(a))return true;
+if(DAT_008251AC)DAT_008251A8->sub_0055F490(0,0,0);
+flags&=0xfe;
+DAT_0080AC04->sub_004366C0(0,DAT_0074DA50);
+Controller* ctl=DAT_008251A8;
+if(ctl && ctl->sub_0055F0C0())ctl->sub_00560E90(0);
+sub_0049B6A0(sub_0049BE20(DAT_0074D9D4),500,0,0);
+DAT_00827508->sub_005A5B60(0x46,1);
+sub_00430570(0xcf,0,0)->sub_00431160();
+sub_004F3940(0,0,0,1);
+Con::evaluate(DAT_0074DA30,0,0,0,-1);
+if(ab)Con::evaluate(DAT_0073DD80,0,0,0,-1);
+if(a9)Con::evaluate(DAT_0074DA10,0,0,0,-1);
+else Con::evaluate(DAT_0074D9FC,0,0,0,-1);
+return false;
 }
 
 // ============================================================================

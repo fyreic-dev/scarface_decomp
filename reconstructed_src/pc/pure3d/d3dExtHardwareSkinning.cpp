@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtHardwareSkinning.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtHardwareSkinning.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 4 functions matched (50.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -33,6 +33,67 @@ int d3dExtHardwareSkinning::vfunc_01(int a1)
     return 25;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtHardwareSkinning::vfunc_05 (0x0064DB90, 115 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Builds a small descriptor from a matrix slot and a stored value, then calls a virtual function on a child with it.
+// ============================================================================
+// bin: pc
+// va: 0x0064DB90
+// what: Builds a small descriptor from a matrix slot and a stored value, then calls a virtual function on a child with it.
+// how: read
+// tool: glm
+// v1.00 pure3d::d3dExtHardwareSkinning::vfunc_05 (sub_0064DB90)
+typedef void (__stdcall *Fn178)(void* self, int a, void* b, int c);
+
+struct VT178 {
+    char pad[0x178];
+    Fn178 f;
+};
+
+class RBase {                       // this->m4 class
+public:
+    virtual void vslot0();  virtual void vslot1();  virtual void vslot2();  virtual void vslot3();
+    virtual void vslot4();  virtual void vslot5();  virtual void vslot6();  virtual void vslot7();
+    virtual void vslot8();  virtual void vslot9();  virtual void vslot10(); virtual void vslot11();
+    virtual void vslot12(); virtual void vslot13(); virtual void vslot14(); virtual void vslot15();
+    virtual void vslot16(); virtual void vslot17(); virtual void vslot18(); virtual void vslot19();
+    virtual void* vfunc50(int x);   // vtable slot 0x50/4 = 20
+    char pad[0x218];
+    void* f21c;                     // +0x21c
+};
+
+class T5 {
+public:
+    char pad[0x10];
+    void* m10;                      // +0x10
+};
+
+class AB {                          // 0x40-byte POD with methods
+public:
+    char data[0x40];
+    void sub_006614D0(int a, void* b);
+    void sub_00660F00();
+};
+
+namespace pure3d {
+    class d3dExtHardwareSkinning {
+    public:
+        RBase* m4;                  // +4 (after vptr)
+        virtual void vfunc_05(int a0, int a1);
+    };
+}
+
+void pure3d::d3dExtHardwareSkinning::vfunc_05(int a0, int a1) {
+    AB b;
+    b.sub_006614D0(a1, m4->vfunc50(0));
+    T5* t = (T5*)m4->f21c;
+    void* e = t->m10;
+    AB a = b;
+    a.sub_00660F00();
+    (*(VT178**)e)->f(e, a0*3+0x11, &a, 3);
 }
 
 // ============================================================================

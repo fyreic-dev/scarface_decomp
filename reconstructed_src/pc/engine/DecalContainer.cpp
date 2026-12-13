@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DecalContainer.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DecalContainer.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 13 functions matched (61.54%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 13 functions matched (69.23%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -264,6 +264,73 @@ extern "C" int __fastcall sub_006832D0(char* value, int unused, int obj)
         }
     }
     return (int)value;
+}
+
+// ============================================================================
+// [VERIFIED] renderer::DecalContainer::vfunc_11 (0x00683590, 99 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Calls a virtual update method on every non-null object in each entry of a nested list.
+// ============================================================================
+// bin: pc
+// va: 0x00683590
+// what: Calls a virtual update method on every non-null object in each entry of a nested list.
+// how: read
+// tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
+struct Object {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+};
+
+struct Entry {
+    int pad0;
+    Object** list;
+    Object** end;
+    int pad1;
+};
+
+struct Outer {
+    char pad0[0x44];
+    Entry* begin;
+    Entry* end;
+    void sub_00683590();
+};
+
+void Outer::sub_00683590() {
+    int count = (int)(end - begin);
+    for (unsigned int i = 0; i < (unsigned int)count; i++) {
+        Entry* e = begin + i;
+        int n = (int)(e->end - e->list);
+        for (unsigned int j = 0; j < (unsigned int)n; j++) {
+            Object* o = e->list[j];
+            if (o) {
+                o->vfunc_25();
+            }
+        }
+    }
 }
 
 // ============================================================================

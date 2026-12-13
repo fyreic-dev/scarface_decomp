@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AddressSpawnObject.cpp (13 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AddressSpawnObject.cpp (14 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13 of 18 functions matched (72.22%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 14 of 18 functions matched (77.78%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -30,6 +30,37 @@ public:
 void* AddressSpawnObject::vfunc_00()
 {
     return DAT_0082BD8C;
+}
+
+// ============================================================================
+// [VERIFIED] AddressSpawnObject::vfunc_49 (0x005F1D00, 347 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably finds the nearest hit among a list of ids cast from a point, storing that point and distance or defaults if none.
+// ============================================================================
+// bin: pc
+// va: 0x005F1D00
+// what: Probably finds the nearest hit among a list of ids cast from a point, storing that point and distance or defaults if none.
+// how: read
+// tool: gpt-6.1-sol
+// verify: python portal/verify.py reports/to_submit/pc_005F1D00.cpp --va 0x005F1D00 --bin pc --match 'sub_005F1D00@Owner'
+struct Vec {float x,y,z;__forceinline Vec operator-(const Vec& b)const{Vec r;r.x=x-b.x;r.y=y-b.y;r.z=z-b.z;return r;}__forceinline float sq()const{return (z*z+y*y)+x*x;}};
+struct World {void sub_0063CF90(float);void sub_0063CFA0(float);bool sub_0063E880(int,int,const Vec*,Vec*,Vec*,int,int);};
+extern "C" World* __cdecl sub_0063CEB0();
+extern "C" float DAT_00831664,DAT_00831668,DAT_0083166C;
+struct Owner {char pad[0xe0];float height;char pad2[0x110];int ids[4];int count;float offset;Vec result;float distance;bool found;void sub_005F1D00(const Vec*);__forceinline float getHeight()const{return height;}};
+void Owner::sub_005F1D00(const Vec* input) {
+float best=1e12f;Vec hit,normal,nearest;found=false;
+int n=count;if(n>0){int* id=ids;int remaining=n;do {
+sub_0063CEB0()->sub_0063CF90(40.0f);
+sub_0063CEB0()->sub_0063CFA0(offset+getHeight());
+if(sub_0063CEB0()->sub_0063E880(*id,0,input,&hit,&normal,0,1)) {
+float dx=hit.x-input->x,dy=hit.y-input->y,dz=hit.z-input->z;float dist=(dz*dz+dy*dy)+dx*dx;
+if(dist<best) {best=dist;found=true;nearest.x=hit.x;nearest.y=hit.y;nearest.z=hit.z;}
+}
+++id;
+}while(--remaining);}
+if(found){result.x=nearest.x;result.y=nearest.y;result.z=nearest.z;distance=best;}
+else {result.x=DAT_00831664;result.y=DAT_00831668;result.z=DAT_0083166C;distance=1e12f;}
 }
 
 // ============================================================================

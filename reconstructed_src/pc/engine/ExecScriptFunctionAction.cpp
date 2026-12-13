@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ExecScriptFunctionAction.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ExecScriptFunctionAction.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -174,6 +172,87 @@ L_49:
     m_Field10 = 1;
 L_4E:
     ;
+}
+
+// ============================================================================
+// [VERIFIED] ExecScriptFunctionAction::vfunc_12 (0x0041A470, 264 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably polls an input, ending the state on a strong negative push and restarting its timer on a strong positive one.
+// ============================================================================
+// bin: pc
+// va: 0x0041A470
+// what: Probably polls an input, ending the state on a strong negative push and restarting its timer on a strong positive one.
+// how: read
+// tool: gpt-6.1-sol
+struct V15 {virtual void f0();
+virtual void f1();
+virtual void f2();
+virtual void f3();
+virtual void f4();
+virtual void f5();
+virtual void f6();
+virtual void f7();
+virtual void f8();
+virtual void f9();
+virtual void f10();
+virtual void f11();
+virtual void f12();
+virtual void f13();
+virtual void f14(); virtual float value();};
+struct V12 {virtual void f0();
+virtual void f1();
+virtual void f2();
+virtual void f3();
+virtual void f4();
+virtual void f5();
+virtual void f6();
+virtual void f7();
+virtual void f8();
+virtual void f9();
+virtual void f10();
+virtual void f11(); virtual V15* get();};
+struct Node2 {char pad[12]; V12* p;};
+struct Node1 {char pad[12]; Node2* p;};
+struct Owner {char pad[0x178];Node1* p; const char* sub_00402D20();};
+struct Input {virtual void f0();
+virtual void f1();
+virtual void f2();
+virtual void f3();
+virtual void f4();
+virtual void f5();
+virtual void f6();
+virtual void f7();
+virtual void f8();
+virtual void f9();
+virtual void f10();
+virtual void f11();
+virtual void f12();
+virtual void f13();
+virtual void f14();
+virtual void f15(); virtual float value(); const char* sub_004E6DA0();};
+struct Clock {char pad[0x2c]; int ticks;};
+extern "C" Clock* DAT_0080AC04;
+extern "C" float DAT_007310A8,DAT_007495E8,DAT_0072F9B4,DAT_0072F994,DAT_007310A4;
+extern "C" char DAT_00731054[];
+extern "C" void sub_00491A70(const char*,const char*,const char*);
+struct State { int pad[2]; Input* input; Owner* owner; bool done; char pad2[3]; unsigned start; void sub_0041A290(); bool sub_0041A470(int); };
+bool State::sub_0041A470(int unused) {
+ float f=input->value();
+ if(f<DAT_007310A8) {
+ float threshold=f*(-1.0f)-DAT_0072F9B4;
+ float current=0.0f;
+ Node1* a=owner->p;
+ if(a) {Node2* b=a->p;if(b){V12* c=b->p;if(c){V15* obj=c->get();if(obj)current=obj->value();}}}
+ if(threshold<current) {
+ const char* name=owner->sub_00402D20();
+ const char* arg=input->sub_004E6DA0();
+ if(arg && *arg) sub_00491A70(DAT_00731054,name,arg);
+ done=true; return false;
+ }
+ } else if(f>DAT_0072F994) {
+ if(start+f*DAT_007310A4 < DAT_0080AC04->ticks) {sub_0041A290();return false;}
+ }
+ return true;
 }
 
 // ============================================================================

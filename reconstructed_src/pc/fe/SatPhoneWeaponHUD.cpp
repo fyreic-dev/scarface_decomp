@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/SatPhoneWeaponHUD.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/SatPhoneWeaponHUD.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 7 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -164,6 +162,74 @@ bool SatPhoneWeaponHUD::vfunc_44(int a1)
     vfunc_62();
     ((Object*)sub_00430570(154, 0, 0))->sub_004310C0();
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] SatPhoneWeaponHUD::vfunc_62 (0x005BC7F0, 241 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably configures a pair of vtable-backed slots and a flag byte for one of two cases, after a count check.
+// ============================================================================
+// bin: pc
+// va: 0x005BC7F0
+// what: Probably configures a pair of vtable-backed slots and a flag byte for one of two cases, after a count check.
+// how: read
+// tool: claude-haiku
+extern "C" void __fastcall sub_005BB420(void* self);
+extern "C" int __fastcall sub_005DBF70(void* self);
+extern "C" int DAT_00751f80;
+extern "C" int DAT_00751f70;
+extern "C" int DAT_0072fc64;
+
+struct V {
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+  virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+  virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+  virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+  virtual void v16(); virtual void v17(int a);
+  virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
+  virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25();
+  virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+  virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(int a, int b);
+  virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37();
+  virtual void v38(); virtual void v39(void* a, int b, int c);
+};
+
+struct Ob { char p[0x3e]; unsigned char b3e; };
+
+struct X {
+  char p0[0x80];
+  V* a80;
+  V* a84;
+  V* a88;
+  char p8c[0x30];
+  char parr0[0x10];
+  Ob* pcc;
+  char parr1[0x28];
+  int idx;
+  void sub_005BC7F0();
+};
+
+void X::sub_005BC7F0() {
+  sub_005BB420(this);
+  int n = sub_005DBF70(*(void**)((char*)this + 0xbc + idx * 4));
+  if (n > 0) {
+    if (idx == 0) {
+      a80->v39(&DAT_00751f80, 0, 0);
+      a80->v33(0x78, 0xe7);
+      a80->v17(1);
+      a84->v17(0);
+      a88->v39(&DAT_0072fc64, 0, 0);
+      a88->v17(0);
+      pcc->b3e = 0;
+    } else {
+      a80->v39(&DAT_00751f70, 0, 0);
+      a80->v33(0x78, 0x3d);
+      a80->v17(1);
+      a84->v17(0);
+      a88->v17(0);
+      pcc->b3e = 1;
+    }
+  }
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Cmd_Flee.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Cmd_Flee.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 5 functions matched (40.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -106,5 +106,47 @@ void Cmd_Flee::vfunc_08(int a1, Class_00574010* a2, int a3)
     target->sub_004FB480(1, 0);
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] AICommands::Cmd_Flee::vfunc_04 (0x0053CF60, 143 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns true when a point lies farther than a stored radius from a computed position, or a linked object is missing.
+// ============================================================================
+// bin: pc
+// va: 0x0053CF60
+// what: Returns true when a point lies farther than a stored radius from a computed position, or a linked object is missing.
+// how: read
+// tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
+extern "C" int __cdecl sub_00443A00(int);
+
+struct V3 {
+    float x, y, z;
+};
+
+struct Src {
+    char pad[0x64];
+    float f64, f68, f6c;
+};
+
+class Obj {
+public:
+    char pad0[8];
+    int m8;
+    char pad1[0x1c - 0xc];
+    float m1c;
+    void sub_0053CBF0(int a, int b, V3* out);
+    bool sub_0053CF60(int a, Src* b);
+};
+
+bool Obj::sub_0053CF60(int a, Src* b) {
+    V3 v;
+    sub_0053CBF0(a, (int)b, &v);
+    if (m8 != 0 && sub_00443A00(m8) == 0) return true;
+    float dx = b->f64 - v.x;
+    float dy = b->f68 - v.y;
+    float dz = b->f6c - v.z;
+    float dot = dx * dx + dy * dy + dz * dz;
+    return dot > m1c * m1c;
 }
 

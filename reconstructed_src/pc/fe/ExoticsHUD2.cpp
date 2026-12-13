@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ExoticsHUD2.cpp (22 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ExoticsHUD2.cpp (24 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 22 of 29 functions matched (75.86%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 24 of 29 functions matched (82.76%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -1367,6 +1367,103 @@ void Foo::fn(int arg)
 }
 
 // ============================================================================
+// [VERIFIED] ExoticsHUD2::vfunc_57 (0x005A3F70, 255 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably lazily creates two fade effect objects for a stored id on first use, each set with opposite color ramps.
+// ============================================================================
+// bin: pc
+// va: 0x005A3F70
+// what: Probably lazily creates two fade effect objects for a stored id on first use, each set with opposite color ramps.
+// how: read
+// tool: claude-haiku
+extern "C" void* sub_0043CE20(int, int);
+extern "C" void* __fastcall sub_004ACC00(void*);
+extern "C" void* __fastcall sub_005DB270(void*);
+
+struct Obj {
+  virtual void v0();
+  virtual void v1();
+  virtual void v2();
+  virtual void v3();
+  virtual void v4();
+  virtual void v5();
+  virtual void v6();
+  virtual void v7();
+  virtual void v8();
+  virtual void v9();
+  virtual void v10();
+  virtual void v11();
+  virtual void v12();
+  virtual void v13();
+  virtual void v14();
+  virtual void v15();
+  virtual void v16();
+  virtual void v17();
+  virtual void v18();
+  virtual void v19();
+  virtual void v20();
+  virtual void v21();
+  virtual void v22();
+  virtual void v23();
+  virtual void v24();
+  virtual void v25();
+  virtual void v26();
+  virtual void v27();
+  virtual void v28();
+  virtual void v29();
+  virtual void v30();
+  virtual void v31();
+  virtual void v32();
+  virtual void v33();
+  virtual void v34();
+  virtual void v35();
+  virtual void v36();
+  virtual void v37();
+  virtual void v38();
+  virtual void v39();
+  virtual void v40();
+  virtual float v41(int a);
+  char p0[0x28];
+  void* f2c;
+  char p1[4];
+  void* f34;
+  char p2[0xc];
+  int f44;
+  void sub_005A3F70();
+  void sub_005DADB0(int a, int b);
+  void sub_004C0380(void* a);
+  void sub_005DB220(float a, float b, float c);
+};
+
+void Obj::sub_005A3F70() {
+  if (f44 == 0) return;
+  if (f2c == 0) {
+    void* r = sub_0043CE20(0x18, 0x17);
+    void* b;
+    if (r) b = sub_004ACC00(r); else b = 0;
+    ((Obj*)b)->sub_005DADB0(f44, 8);
+    void* r2 = sub_0043CE20(0x24, 0x17);
+    void* d;
+    if (r2) d = sub_005DB270(r2); else d = 0;
+    ((Obj*)d)->sub_004C0380(b);
+    ((Obj*)d)->sub_005DB220(0.0f, 255.0f, v41(0));
+    f2c = d;
+  }
+  if (f34 == 0) {
+    void* r = sub_0043CE20(0x18, 0x17);
+    void* b;
+    if (r) b = sub_004ACC00(r); else b = 0;
+    ((Obj*)b)->sub_005DADB0(f44, 8);
+    void* r2 = sub_0043CE20(0x24, 0x17);
+    void* d;
+    if (r2) d = sub_005DB270(r2); else d = 0;
+    ((Obj*)d)->sub_004C0380(b);
+    ((Obj*)d)->sub_005DB220(255.0f, 0.0f, v41(0));
+    f34 = d;
+  }
+}
+
+// ============================================================================
 // [VERIFIED] ExoticsHUD2::vfunc_58 (0x005A4070, 86 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Clears all six item slots, shutting down and freeing each item and its attached object.
@@ -1412,6 +1509,99 @@ void Obj_005A4070::sub_005A4070() {
             }
         }
     }
+}
+
+// ============================================================================
+// [VERIFIED] ExoticsHUD2::vfunc_36 (0x005A42F0, 270 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably activates or deactivates a modal state, toggling the HUD modal with a scaled duration when entering it.
+// ============================================================================
+// bin: pc
+// va: 0x005A42F0
+// what: Probably activates or deactivates a modal state, toggling the HUD modal with a scaled duration when entering it.
+// how: read
+// tool: gpt-6.1-sol
+struct HUDManager2 { void ToggleModal(int,float); };
+extern "C" HUDManager2* DAT_00827508;
+extern "C" float DAT_0072F994,DAT_0073C460;
+extern "C" void sub_004801D0(int);
+struct State {virtual void f0();
+virtual void f1();
+virtual void f2();
+virtual void f3();
+virtual void f4();
+virtual void f5();
+virtual void f6();
+virtual void f7();
+virtual void f8();
+virtual void f9();
+virtual void f10();
+virtual void f11();
+virtual void f12();
+virtual void f13();
+virtual void f14();
+virtual void f15();
+virtual void f16();
+virtual void f17();
+virtual void f18();
+virtual void f19();
+virtual void f20();
+virtual void f21();
+virtual void f22();
+virtual void f23();
+virtual void f24();
+virtual void f25();
+virtual void f26();
+virtual void f27();
+virtual void f28();
+virtual void f29();
+virtual void f30();
+virtual void f31();
+virtual void f32();
+virtual void f33();
+virtual void f34();
+virtual void f35();
+virtual void f36();
+virtual void f37();
+virtual bool f38();
+virtual void f39();
+virtual bool f40();
+virtual float f41();
+virtual void f42();
+virtual void f43();
+virtual bool f44(int);
+virtual bool f45(int);
+virtual int f46();
+virtual void f47();
+virtual void f48();
+virtual void f49();
+virtual void f50();
+virtual void f51();
+virtual bool f52();
+virtual void f53();
+virtual void f54();
+virtual void f55();
+virtual void f56();
+virtual void f57();
+virtual void f58();
+char pad[0x24]; int field28; char pad2[0x1c];int field48;char pad3[0x14];unsigned flags;
+bool sub_005A42F0(bool,int);
+};
+bool State::sub_005A42F0(bool active,int arg) {
+ if(!active && !(flags&8)) {if(!field28)f58();return true;}
+ if(active) {
+ if((flags&32)||!f52())return true;
+ if(f38()) {
+ float duration=f41();
+ if(duration>DAT_0072F994)duration*=0.002f;
+ DAT_00827508->ToggleModal(field48,duration);
+ f50();
+ }
+ if(f40()){int n=f46();if(n>=0)sub_004801D0(n);return false;}
+ return f44(arg);
+ }
+ if(f40()){if(f45(arg))return true;f47();return false;}
+ return f45(arg);
 }
 
 // ============================================================================

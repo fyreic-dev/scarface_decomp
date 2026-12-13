@@ -1,5 +1,13 @@
 [
   {
+    "time": "2026-12-12 21:34:57",
+    "user": "dnb4ever",
+    "action": "VERIFIED",
+    "symbol": "2 look-alike(s) of sub_006AD110",
+    "va": "PC 0x006AD110",
+    "bytes": "same code, own addresses"
+  },
+  {
     "time": "2026-12-12 21:08:07",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1990,13 +1998,5 @@
     "symbol": "sub_005CCD30",
     "va": "PC 0x005CCD30",
     "bytes": "1516/1516 B"
-  },
-  {
-    "time": "2026-12-11 20:17:22",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "VehicleSelectionHUD::vfunc_44",
-    "va": "PC 0x005B3910",
-    "bytes": "1211/1211 B"
   }
 ]

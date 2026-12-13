@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ParamString_UpperBodyAnimStateCondition_.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ParamString_UpperBodyAnimStateCondition_.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -107,6 +105,59 @@ public:
 template <> bool fight::ParamString<UpperBodyAnimStateCondition>::vfunc_02(int a1, int a2)
 {
     return true;
+}
+
+// ============================================================================
+// [VERIFIED] fight::ParamString<UpperBodyAnimStateCondition>::vfunc_04 (0x00643870, 103 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Fills a zeroed 1024-byte buffer from a script reader, passes it to a virtual handler if no error, then reports it.
+// ============================================================================
+// bin: pc
+// va: 0x00643870
+// what: Fills a zeroed 1024-byte buffer from a script reader, passes it to a virtual handler if no error, then reports it.
+// how: read
+// tool: glm
+// sub_00643870 v1.00 - thiscall method: 0x400 aligned zeroed buffer, two vcalls, HandleError
+namespace choreo {
+    class ScriptReader {
+    public:
+        virtual void vfunc_00();
+        virtual void vfunc_01();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+        virtual void vfunc_04();
+        virtual void vfunc_05();
+        virtual void vfunc_06();
+        virtual void vfunc_07();
+        virtual void vfunc_08();
+        virtual void vfunc_09();
+        virtual void vfunc_10();
+        virtual void vfunc_11(int a, char* b, int c, int d);
+        char pad[0x0c];
+        char b10;          // 0x10
+        void HandleError();
+    };
+}
+
+class T {
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05(int a, char* b);
+    int f4;               // 0x04
+    void sub_00643870(int a1, choreo::ScriptReader* a2);
+};
+
+void T::sub_00643870(int a1, choreo::ScriptReader* a2) {
+    __declspec(align(8)) char buf[0x400] = { 0 };
+    a2->vfunc_11(f4, buf, 0x400, 0);
+    if (!a2->b10) {
+        vfunc_05(a1, buf);
+    }
+    a2->HandleError();
 }
 
 // ============================================================================

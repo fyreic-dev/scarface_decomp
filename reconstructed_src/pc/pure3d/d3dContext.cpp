@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dContext.cpp (100 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dContext.cpp (101 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 100 of 122 functions matched (81.97%). NOT COMPLETE YET.
-// The 22 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 101 of 122 functions matched (82.79%). NOT COMPLETE YET.
+// The 21 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -5868,6 +5868,74 @@ extern "C" int __fastcall sub_00658F70(unsigned char* self, int unused, int idx,
     ((Ctor*)(void*)&tmp)->sub_006614D0(arg2, addr);
     *(Blk16*)((rec[2] << 6) + rec[3]) = tmp;
     return ((Big*)self)->m129(idx);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_112 (0x00658FD0, 136 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Builds a scaled identity matrix, multiplies it into a table slot, then calls a virtual notification hook.
+// ============================================================================
+// bin: pc
+// va: 0x00658FD0
+// what: Builds a scaled identity matrix, multiplies it into a table slot, then calls a virtual notification hook.
+// how: read
+// tool: glm
+// sub_00658FD0 v1.00 - thiscall 4-arg: identity+scale matrix, sub_006614D0 transform, memcpy, vt129
+#include <string.h>
+
+namespace math {
+    class Matrix {
+    public:
+        float m[16];
+        void Identity();
+    };
+}
+
+class Class_006614D0 {
+public:
+    void sub_006614D0(void* a, int b);
+};
+
+class T {
+public:
+    virtual void vfunc_00();
+    #define V virtual void
+    V vfunc_01(); V vfunc_02(); V vfunc_03(); V vfunc_04(); V vfunc_05(); V vfunc_06(); V vfunc_07();
+    V vfunc_08(); V vfunc_09(); V vfunc_10(); V vfunc_11(); V vfunc_12(); V vfunc_13(); V vfunc_14();
+    V vfunc_15(); V vfunc_16(); V vfunc_17(); V vfunc_18(); V vfunc_19(); V vfunc_20(); V vfunc_21();
+    V vfunc_22(); V vfunc_23(); V vfunc_24(); V vfunc_25(); V vfunc_26(); V vfunc_27(); V vfunc_28();
+    V vfunc_29(); V vfunc_30(); V vfunc_31(); V vfunc_32(); V vfunc_33(); V vfunc_34(); V vfunc_35();
+    V vfunc_36(); V vfunc_37(); V vfunc_38(); V vfunc_39(); V vfunc_40(); V vfunc_41(); V vfunc_42();
+    V vfunc_43(); V vfunc_44(); V vfunc_45(); V vfunc_46(); V vfunc_47(); V vfunc_48(); V vfunc_49();
+    V vfunc_50(); V vfunc_51(); V vfunc_52(); V vfunc_53(); V vfunc_54(); V vfunc_55(); V vfunc_56();
+    V vfunc_57(); V vfunc_58(); V vfunc_59(); V vfunc_60(); V vfunc_61(); V vfunc_62(); V vfunc_63();
+    V vfunc_64(); V vfunc_65(); V vfunc_66(); V vfunc_67(); V vfunc_68(); V vfunc_69(); V vfunc_70();
+    V vfunc_71(); V vfunc_72(); V vfunc_73(); V vfunc_74(); V vfunc_75(); V vfunc_76(); V vfunc_77();
+    V vfunc_78(); V vfunc_79(); V vfunc_80(); V vfunc_81(); V vfunc_82(); V vfunc_83(); V vfunc_84();
+    V vfunc_85(); V vfunc_86(); V vfunc_87(); V vfunc_88(); V vfunc_89(); V vfunc_90(); V vfunc_91();
+    V vfunc_92(); V vfunc_93(); V vfunc_94(); V vfunc_95(); V vfunc_96(); V vfunc_97(); V vfunc_98();
+    V vfunc_99(); V vfunc_100(); V vfunc_101(); V vfunc_102(); V vfunc_103(); V vfunc_104(); V vfunc_105();
+    V vfunc_106(); V vfunc_107(); V vfunc_108(); V vfunc_109(); V vfunc_110(); V vfunc_111(); V vfunc_112();
+    V vfunc_113(); V vfunc_114(); V vfunc_115(); V vfunc_116(); V vfunc_117(); V vfunc_118(); V vfunc_119();
+    V vfunc_120(); V vfunc_121(); V vfunc_122(); V vfunc_123(); V vfunc_124(); V vfunc_125(); V vfunc_126();
+    V vfunc_127(); V vfunc_128(); V vfunc_129(int a);
+    #undef V
+    char pad[0x120];
+    int* arr;             // 0x124
+    void sub_00658FD0(int a1, float a2, float a3, float a4);
+};
+
+void T::sub_00658FD0(int a1, float a2, float a3, float a4) {
+    math::Matrix A;
+    A.Identity();
+    A.m[0] = a2;
+    A.m[5] = a3;
+    A.m[10] = a4;
+    int* s = ((int**)((char*)this + 0x124))[a1];
+    math::Matrix B;
+    ((Class_006614D0*)&B)->sub_006614D0(&A, s[2] * 64 + s[3]);
+    memcpy((void*)(s[2] * 64 + s[3]), &B, 0x40);
+    vfunc_129(a1);
 }
 
 // ============================================================================
