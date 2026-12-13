@@ -463,6 +463,9 @@ def progress_summary(registry: dict, queue: Optional[list], previous: Optional[d
         "size_buckets": {name: sum(1 for e in entries if e["bin"] in ("pc", "xb") and lo <= int(e.get("size", 0)) < hi)
                          for name, lo, hi in SIZE_BUCKETS},
         "contributors": dict(sorted(contributors.items(), key=lambda kv: (-kv[1], kv[0].lower()))),
+        # the same people by the bytes of machine code they matched (each match's size), most first: the site
+        # lists them in this order, since one 400-byte function is more work than forty 10-byte ones
+        "contributor_bytes": dict(sorted(people.bytes_by(entries).items(), key=lambda kv: (-kv[1], kv[0].lower()))),
         "unattributed": sum(1 for e in entries if not e.get("verified_by")),
         "queue": (previous or {}).get("queue"),
     }

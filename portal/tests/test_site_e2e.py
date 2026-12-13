@@ -321,6 +321,11 @@ def test_live_reports_and_empty_start(tmp_path, browser):
         else:
             assert pg.text_content("#sb-verified") == f"{prog['verified']['total']:,}"
             assert pg.text_content("#sb-total") == f"{prog['verified']['total'] + prog['queue']['total']:,}"
+        if prog.get("contributor_bytes"):       # people by the bytes they rebuilt, with their function count
+            first, size = next(iter(prog["contributor_bytes"].items()))
+            row = pg.text_content("#leaders li")
+            assert first in row and f"{size:,} bytes" in row and f"{prog['contributors'][first]:,} function" in row
+            assert "by the bytes" in pg.text_content("#contrib-note")
         if not reg["entries"]:
             assert pg.text_content("#claim") == "The world is 0% yours."
             assert "Your name could be first" in pg.text_content("#contrib-note")

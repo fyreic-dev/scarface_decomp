@@ -444,18 +444,32 @@
       row.appendChild(l); row.appendChild(t); row.appendChild(n); box.appendChild(row);
     });
 
+    // People, by the bytes of machine code they matched (a long function is more work than a short one), with
+    // how many functions under the name. An older progress.json has only the counts: then those order the list.
     var leaders = $('leaders');
     leaders.textContent = '';
-    var people = Object.entries((prog && prog.contributors) || {});
+    var counts = (prog && prog.contributors) || {};
+    var sizes = prog && prog.contributor_bytes;
+    var people = sizes ? Object.entries(sizes) : Object.entries(counts);
     people.slice(0, 12).forEach(function (kv) {
       var li = document.createElement('li');
-      var w = document.createElement('span'); w.className = 'who'; w.textContent = kv[0];
-      var n = document.createElement('span'); n.className = 'n'; n.textContent = fmt(kv[1]);
+      var w = document.createElement('span'); w.className = 'who';
+      var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = kv[0]; w.appendChild(nm);
+      var n = document.createElement('span'); n.className = 'n';
+      if (sizes) {
+        var fns = counts[kv[0]] || 0;
+        var sub = document.createElement('span'); sub.className = 'fns';
+        sub.textContent = fmt(fns) + (fns === 1 ? ' function' : ' functions');
+        w.appendChild(sub);
+        n.textContent = fmt(kv[1]) + ' bytes';
+      } else {
+        n.textContent = fmt(kv[1]);
+      }
       li.appendChild(w); li.appendChild(n); leaders.appendChild(li);
     });
     var un = (prog && prog.unattributed) || 0;
     $('contrib-note').textContent = people.length
-      ? 'Everyone who rebuilds a function through the portal is credited here.' + (un ? ' The first ' + fmt(un) + ' came from early bulk work and have no name on them.' : '')
+      ? 'Everyone who rebuilds a function through the portal is credited here' + (sizes ? ', by the bytes of the game\'s code they rebuilt: a long function counts for more than a short one.' : '.') + (un ? ' The first ' + fmt(un) + ' came from early bulk work and have no name on them.' : '')
       : 'Nobody yet. Your name could be first.';
     if (prog && prog.updated_at) $('updated').textContent = 'Numbers updated ' + prog.updated_at.replace('T', ' ').replace('Z', ' UTC');
   }
