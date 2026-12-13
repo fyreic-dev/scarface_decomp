@@ -59,6 +59,12 @@ A partial match is reported as `matched / total` bytes with a per-byte diff; use
   calls something that takes more stack arguments than the function itself received.
 * A jump at the end (`jmp g`) hands on only as many arguments as `g` takes, which can be none: `g();`,
   not `g(a1);`, when `g` has no parameters.
+* **An argument in a register no convention gives** (`mov edx, <value>` or `mov eax, <value>` just before
+  a call that is not a member call, and a callee that uses `eax`, `edx`, `esi` or `edi` without being given
+  it): the callee is a file-local function. Write it `static __declspec(noinline)`, with its real body,
+  above the caller in the same file, and call it as an ordinary function; never `__fastcall`. The
+  compiler then picks the registers itself, as it did in the game. The callee is matched the same way,
+  with one of its callers under it.
 * `fld [arg]; fmul dword ptr [constant]`: the constant is a **literal** in the source (`x * 0.01f`). With
   an `extern` variable the compiler loads the variable first.
 * In a constructor, stores that come **after** the vtable store belong to a member object with its own
