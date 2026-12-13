@@ -48,6 +48,30 @@ python portal/tools/torque_script.py compile mine.cs -o mine.cso    # add --styl
 exactly; `compile` turns a `.cs` file into a `.cso` the game can load. Keep the output outside the
 repository, or under `binaries/` (never committed): it is the game's code.
 
+### Searching inside the scripts
+
+A modder's first question is usually "which scripts call this, and how?". In the Game Scripts tab, set
+the box beside the search to **Inside the scripts** and type a word: a command (`AddHealth`), part of a
+mission's name, a file name (`.p3d`). The portal lists every script that has it, with the lines; a click
+on a line opens the script there. The same from the command line:
+
+```
+python portal/tools/script_search.py AddHealth --version pc
+python portal/tools/script_search.py --command AddHealth      # only say what the command is
+```
+
+When the word is a script command, the search also says what the program registers under that name: how
+many arguments a script gives it, what it gives back, where its function is in the PC game and, once
+that function is matched, what its code does. That part comes from the project's own reports
+(`reports/script_bindings.json`, `script_typed_bindings.json`, `names.json` and the registry), so it works
+without the game's files.
+
+The readable text of every script is worked out once (about 15 seconds for the three retail versions)
+and kept beside the scripts in `binaries/scripts_and_data/.search_text.json`, never committed; after that
+only a changed file is read again. A name the game stores as a hash and nobody has recovered yet is in
+the text as its hash, so a search for the word will not find it: search for a text or a file name the
+script uses near it.
+
 ### How it works
 
 * `torque_decompile.py` runs the bytecode on a model of Torque's virtual machine whose stacks hold

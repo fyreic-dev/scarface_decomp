@@ -85,6 +85,9 @@ def check(raw: bytes, names: Optional[Dict[int, str]] = None) -> Tuple[str, bool
     return text, False, f"compiles to a different file (from byte {first})"
 
 
+HEADER_LINES = 4                    # header() is this many lines: a search's line numbers count them
+
+
 def header(filename: str, text: str, exact: bool, msg: str, names: Optional[Dict[int, str]]) -> str:
     total = len({w for w in _words(text) if is_hashed(w.lstrip("%$"))})
     lines = [f"// {filename}: decompiled from Scarface's compiled TorqueScript.",

@@ -481,6 +481,35 @@ def test_scripts_by_game_version(page):
     assert "No scripts match" in page.text_content("#script-file-list")
 
 
+def test_search_inside_the_scripts_and_open_the_line(page):
+    """Search the text of every script: the files and lines it is on, what a command is, and the line shown."""
+    page.click("#nav-scripts")
+    page.wait_for_selector("#script-file-list .script-row")
+    page.select_option("#script-version", "ALL")
+    page.select_option("#script-search-in", "text")
+    assert "Type a word" in page.text_content("#script-file-list")
+    assert "SpawnVehicle" in page.get_attribute("#script-search", "placeholder")
+    page.fill("#script-search", "spawnvehicle")
+    page.wait_for_selector("#script-file-list .script-hit")
+    assert page.text_content("#script-list-count") == "1 line in 1 file"
+    assert page.get_attribute("#script-file-list .script-row", "data-path") == "prototype/scriptc/editor.cso"
+    assert page.text_content("#script-file-list .script-hit .no") == "4"
+    assert 'SpawnVehicle("sedan");' in page.text_content("#script-file-list .script-hit .txt")
+    assert "1 argument" in page.text_content("#script-command-help")        # the word is a script command
+    page.click("#script-file-list .script-hit")
+    page.wait_for_selector("#script-decompiled-view mark")
+    assert page.text_content("#script-decompiled-view mark").strip() == 'SpawnVehicle("sedan");'
+    assert page.text_content("#script-decompiled-view").startswith("// cut from retail")   # the text is whole
+    assert "active" in page.get_attribute("#script-file-list .script-row", "class")
+    page.select_option("#script-version", "xbox")                           # only the version picked
+    page.wait_for_function("document.getElementById('script-file-list').textContent.includes('No script has')")
+    assert not page.is_visible("#script-file-list .script-hit")
+    page.select_option("#script-search-in", "names")                        # back to file names
+    page.fill("#script-search", "init")
+    assert page.locator("#script-file-list .script-row").count() == 1
+    assert page.is_hidden("#script-command-help")
+
+
 def test_startup_screen_stays_until_the_data_is_in(browser):
     """While the queue is still loading, a startup screen covers the page and ticks off each step."""
     reset()
