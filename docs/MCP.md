@@ -3,6 +3,9 @@
 `portal/mcp_server.py` gives an AI agent the portal as a set of tools, so it doesn't have to work out the web
 page. It works with any MCP client: Claude Code, Claude Desktop, Cursor, VS Code, OpenCode and others.
 
+Claude Code is included with a Claude Pro or Max plan, so this needs no API key or API credits: see
+[CONTRIBUTING.md](CONTRIBUTING.md#using-a-claude-pro-or-max-plan-no-api-key-needed).
+
 | Tool | What it does |
 |---|---|
 | `portal_status` | how far the project is (the PC game first) and whether this computer is set up to compile |

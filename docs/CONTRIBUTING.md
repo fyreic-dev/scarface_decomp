@@ -41,6 +41,8 @@ may come from and how AI tools may be used.
      portal. Later clicks reopen the same scratch.
    * **AI**: you can also draft it with your own AI key. The key goes from your browser through the portal to the provider; the portal never
      stores or logs it, and the browser keeps it only for the session unless you tick "Remember key".
+     **Have Claude Pro or Max?** That plan includes Claude Code, so Claude can match functions for you with no
+     API key and no API credits: see [Using a Claude Pro or Max plan](#using-a-claude-pro-or-max-plan-no-api-key-needed).
      **No key, or rather not pay?** **Copy AI prompt** (above the editor) works with any free chat app (ChatGPT,
      Claude, Gemini, Copilot): paste the prompt there, paste the C++ it gives back into the editor and press
      **Compile & Verify**. **Match the easy ones** needs no AI at all. Free keys exist too: OpenRouter's
@@ -136,6 +138,107 @@ git branch --set-upstream-to=origin/main
 
 `git reset origin/main` leaves your files exactly as they are; afterwards `git status` lists only what
 you changed. Do this with a fresh download: files older than GitHub's would show up as changes.
+
+## Using a Claude Pro or Max plan (no API key needed)
+
+API credits and a Claude subscription are billed separately, and you only need one of them. Claude Code is
+included with Claude **Pro** and **Max**: it uses your plan's usage limits, the same ones your Claude chats
+use, and costs nothing extra ([Anthropic's help article](https://support.claude.com/en/articles/11145838)).
+The free plan doesn't include Claude Code; on it, use **Copy AI prompt** in the portal instead (above).
+
+Everything below is typed in **PowerShell** on Windows (Start menu, type *PowerShell*). Never type `claude`
+or a command into the portal's web page.
+
+### Part 1: the project (once)
+
+1. **Get the project.** Download [scarface-setup.bat](https://scarface-decomp.pages.dev/scarface-setup.bat)
+   and double-click it. It installs Python and Git if they are missing, puts `scarface_decomp` on your
+   Desktop and starts the portal. **Close the portal window it opens** for now.
+2. **Add the game.** Put `Scarface.exe` from the PC game, **US**, updated with the official **US 1.00.2**
+   patch, in `scarface_decomp\binaries\`. Run the patch on the installed game first: a patch file in
+   `binaries` on its own changes nothing. Other regions' patches (UK, EU, D2D) are not accepted.
+3. **Add the compiler.** Put your own `VCToolkitSetup.exe` (Visual C++ Toolkit 2003) in `binaries\` too.
+4. **Check everything,** with the portal closed:
+
+   ```powershell
+   cd $HOME\Desktop\scarface_decomp
+   python portal\doctor.py
+   ```
+
+   Fix each line marked FIX until it says *All good*. NOTE lines are optional. If it says *Something else is
+   using port 8085*, an old portal is still running: close its window and run it again.
+5. **Start the portal and sign in.** Double-click `START_PORTAL.bat` (it opens http://localhost:8085) and
+   sign in with a name and a PIN of at least 8 characters. The first sign-in creates your account. Remember
+   both, and keep the PIN to yourself: don't paste it in a chat or show it on a stream.
+
+### Part 2: Claude Code (once)
+
+6. **Install Claude Code:**
+
+   ```powershell
+   irm https://claude.ai/install.ps1 | iex
+   ```
+
+   It shows nothing while it downloads; wait for *Installation complete*.
+7. **Make `claude` work in PowerShell.** If the installer says the folder *is not in your PATH*, or
+   `claude --version` says *not recognized*, run these two lines once:
+
+   ```powershell
+   [Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path","User") + ";$env:USERPROFILE\.local\bin", "User")
+   $env:Path += ";$env:USERPROFILE\.local\bin"
+   ```
+
+   `claude --version` should now print a version number.
+8. **Check that no API key is set.** `echo $env:ANTHROPIC_API_KEY` must print nothing. If it prints a key,
+   Claude Code uses it and you pay for API usage: remove it from your environment variables (Windows:
+   search *environment variables* in Settings) and open a new PowerShell window.
+9. **Log in with your plan.** In the project folder, start Claude:
+
+   ```powershell
+   cd $HOME\Desktop\scarface_decomp
+   claude
+   ```
+
+   Pick a theme (Enter is fine), choose to log in with your **Claude account (subscription)**, not an API
+   or Console account, and sign in in the browser with your Pro or Max account. Say **Yes** when it asks
+   whether you trust the folder. Then type `/exit`.
+10. **Connect Claude to the portal.** With the portal running, in the project folder, run this with your
+    portal name and PIN **exactly as you sign in** (keep the quotes; they matter when your name has spaces
+    or brackets):
+
+    ```powershell
+    claude mcp add scarface-decomp -e "SCARFACE_USER=YourName" -e "SCARFACE_PIN=YourPin" -- python portal/mcp_server.py
+    ```
+
+    Typed it wrong? `claude mcp remove scarface-decomp -s local`, then add it again.
+11. **Check the connection:** `claude mcp list` should show `scarface-decomp ... ✔ Connected`. If it
+    doesn't, check that the portal is running.
+
+### Part 3: every time you help
+
+12. Start the portal (`START_PORTAL.bat`) and leave it open.
+13. In PowerShell: `cd $HOME\Desktop\scarface_decomp`, then `claude`.
+14. Paste:
+
+    > Read AGENTS.md and follow it. You are a writing session: never open or search for leaked source.
+    > Use the scarface-decomp tools: take the next PC function with `next_function`, `claim` it, read it with
+    > `get_function`, and `compile` until it says MATCH, then `save_and_release`. Do about 10 functions, then
+    > tell me how many matched and leave a note on any you gave up on.
+
+    Approve each tool the first time Claude asks. Every MATCH is recorded under your name on your computer.
+15. When you're done, press **Submit your work** in the portal and post the file it makes in the Discord or
+    a GitHub issue. A maintainer adds your matches under your name.
+
+**Making your plan's usage last.** Pro has a five-hour limit and a weekly limit, shared with your Claude chats.
+* Work in short batches (about 10 functions), and start a new `claude` session for each batch rather than
+  keeping one long one going: a long session re-reads everything it has done so far.
+* Stick to small functions and to *Good first functions*: they match in a few tries.
+* Let Claude give up on a function after a few failed tries and note it, instead of spending your limit on
+  the last byte or two. Someone else may know the trick.
+
+**Know someone on Max?** Max subscribers can send a limited number of guest passes: a free 7-day trial of
+Claude, Claude Code included ([guest passes](https://support.claude.com/en/articles/12875061)). Handy for
+trying this before paying for anything.
 
 ## Without the portal
 
