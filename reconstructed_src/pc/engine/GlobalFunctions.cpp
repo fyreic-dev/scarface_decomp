@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (13102 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (13112 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13,102 of 16,952 functions matched (77.29%). NOT COMPLETE YET.
-// The 3,850 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 13,112 of 16,952 functions matched (77.35%). NOT COMPLETE YET.
+// The 3,840 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -10020,6 +10020,39 @@ struct Ob {
 void Ob::sub_0040EB70(int a1, float* a2, int a3)
 {
     sub_0040EB00(a1, sub_004BED80(a2[0], a2[2]), a3);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0040EFA0 (0x0040EFA0, 62 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Runs 0x0040ED20 with a1, fills the 12-byte value at a2 from the three globals at 0x007B9074, then passes a1 and a2 to 0x004BEC90.
+// ============================================================================
+// bin: pc
+// va: 0x0040EFA0
+// what: Runs 0x0040ED20 with a1, fills the 12-byte value at a2 from the three globals at 0x007B9074, then passes a1 and a2 to 0x004BEC90.
+// how: the portal's starter code as it is (the reading "a member that hands its own this on"), found by
+//      scanning the queue after the starter fix of 2026-12-12.
+// tool: starter_synth.py, scan run by claude-fable-5-2
+
+extern "C" float DAT_007B9074;
+extern "C" int DAT_007B9078;
+extern "C" int DAT_007B907C;
+extern "C" void __cdecl sub_004BEC90(int, int);
+
+class Class_0040EFA0
+{
+public:
+    void sub_0040EFA0(int a1, int a2);
+    void sub_0040ED20(int, int);
+};
+
+void Class_0040EFA0::sub_0040EFA0(int a1, int a2)
+{
+    sub_0040ED20(a1, (int)(&a1));
+    *(float*)a2 = DAT_007B9074;
+    *(int*)(a2 + 4) = DAT_007B9078;
+    *(int*)(a2 + 8) = DAT_007B907C;
+    sub_004BEC90(a1, a2);
 }
 
 // ============================================================================
@@ -101765,6 +101798,21 @@ void __stdcall sub_00494D00(int a1, int a2, int a3, int a4, int a5, int a6) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_004950C0 (0x004950C0, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Finds the object 0x00494930 gives for the first two arguments and passes the text (or an empty string) to its 0x00494800.
+// ============================================================================
+// bin: pc
+// va: 0x004950C0
+// what: Finds the object 0x00494930 gives for the first two arguments and passes the text (or an empty string) to its 0x00494800.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_00494800 { public: void sub_00494800(const char* s); };
+class Class_004950C0 { public: void sub_004950C0(int a1, int a2, const char* a3); Class_00494800* sub_00494930(int a, int b); };
+void Class_004950C0::sub_004950C0(int a1, int a2, const char* a3) { Class_00494800* o = sub_00494930(a1, a2); if (!a3) a3 = ""; o->sub_00494800(a3); }
+
+// ============================================================================
 // [VERIFIED] sub_00495150 = FindOrCreateNamespace (0x00495150, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -105565,6 +105613,22 @@ void __cdecl sub_0049AC90(int a1)
         ((Object*)*(int*)(DAT_0081CBF8 + 292))->sub_004A54A0(a1);
     }
 }
+
+// ============================================================================
+// [VERIFIED] sub_0049ACB0 (0x0049ACB0, 38 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: True when the current object at +0x124 of 0x0081CBF8 exists, lacks flag 0x20 at +0x78 and is of kind 1.
+// ============================================================================
+// bin: pc
+// va: 0x0049ACB0
+// what: True when the current object at +0x124 of 0x0081CBF8 exists, lacks flag 0x20 at +0x78 and is of kind 1.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+struct Class_0049ACB0_X { char pad[0x74]; int m_Kind : 4; unsigned char m_78; };
+struct Class_0049ACB0_G { char pad[0x124]; Class_0049ACB0_X* m_124; };
+extern "C" Class_0049ACB0_G* DAT_0081CBF8;
+bool __cdecl sub_0049ACB0() { bool r = false; Class_0049ACB0_X* x = DAT_0081CBF8->m_124; if (x && !(x->m_78 & 0x20) && 1 == x->m_Kind) r = true; return r; }
 
 // ============================================================================
 // [VERIFIED] sub_0049AE20 (0x0049AE20, 117 B)
@@ -156897,6 +156961,21 @@ bool Class_004EF5E0::sub_004EF5E0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_004EF680 (0x004EF680, 30 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores the argument at 0x007C7B7C, sets the flag at 0x00822B9C, passes the argument to 0x0043D8D0 and runs 0x004F1DB0.
+// ============================================================================
+// bin: pc
+// va: 0x004EF680
+// what: Stores the argument at 0x007C7B7C, sets the flag at 0x00822B9C, passes the argument to 0x0043D8D0 and runs 0x004F1DB0.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+extern "C" int DAT_007C7B7C; extern "C" bool DAT_00822B9C;
+extern "C" int __cdecl sub_0043D8D0(int a1); extern "C" void __cdecl sub_004F1DB0(void);
+void __cdecl sub_004EF680(int a1) { DAT_007C7B7C = a1; DAT_00822B9C = true; sub_0043D8D0(a1); sub_004F1DB0(); }
+
+// ============================================================================
 // [VERIFIED] sub_004EF7D0 (0x004EF7D0, 34 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -159105,6 +159184,22 @@ void __cdecl sub_004F1DE0(void)
 {
     DAT_00822C12 = true;
 }
+
+// ============================================================================
+// [VERIFIED] sub_004F1DF0 (0x004F1DF0, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Unless it is turning on while 0x00822BFC is clear, sends event 0xD8 with the on/off value to the object 0x00430570 returns.
+// ============================================================================
+// bin: pc
+// va: 0x004F1DF0
+// what: Unless it is turning on while 0x00822BFC is clear, sends event 0xD8 with the on/off value to the object 0x00430570 returns.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_004310C0 { public: int sub_004310C0(int a1, int a2, int a3); };
+extern "C" Class_004310C0* __cdecl sub_00430570(void);
+extern "C" bool DAT_00822BFC;
+void __cdecl sub_004F1DF0(char on) { if (on && !DAT_00822BFC) return; sub_00430570()->sub_004310C0(0xD8, on != 0, 0); }
 
 // ============================================================================
 // [VERIFIED] sub_004F1E60 = Script::OpeningSequenceMissionLoadComplete (0x004F1E60, 35 B)
@@ -177646,6 +177741,21 @@ int __stdcall sub_005184F0(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_005185C0 (0x005185C0, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Finds the instance 0x00518510 gives for the three arguments and, when found, clears its flag bit 1 at +0x94 and calls its 0x00517DC0.
+// ============================================================================
+// bin: pc
+// va: 0x005185C0
+// what: Finds the instance 0x00518510 gives for the three arguments and, when found, clears its flag bit 1 at +0x94 and calls its 0x00517DC0.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_00517DC0 { public: void sub_00517DC0(); char pad[0x94]; unsigned char m_94; };
+class Class_005185C0 { public: void sub_005185C0(int a1, int a2, int a3); Class_00517DC0* sub_00518510(int a, int b, int c); };
+void Class_005185C0::sub_005185C0(int a1, int a2, int a3) { Class_00517DC0* o = sub_00518510(a1, a2, a3); if (o) { o->m_94 &= ~2; o->sub_00517DC0(); } }
+
+// ============================================================================
 // [VERIFIED] sub_005185F0 (0x005185F0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -193169,6 +193279,23 @@ Class_0052CDE0* Class_0052CDE0::sub_0052CDE0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0052CE70 = AIActionAchieveOrientation::AIActionAchieveOrientation (0x0052CE70, 66 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of the achieve-orientation action: runs the base constructor 0x00529500, keeps the first argument at +8 and stores the vector given, times 20, at +0
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0052CE70.cpp --va 0x0052CE70 --bin pc --match '??0Class_0052CE70@@'
+// bin: pc
+// va: 0x0052CE70
+// what: Constructor of the achieve-orientation action: runs the base constructor 0x00529500, keeps the first argument at +8 and stores the vector given, times 20, at +0xC.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_00529500 { public: Class_00529500(); virtual void vfunc_00(); bool m_04; };
+struct Class_0052CE70_V { float x, y, z; Class_0052CE70_V(float a, float b, float c) : x(a), y(b), z(c) {} };
+class Class_0052CE70 : public Class_00529500 { public: Class_0052CE70(int a1, const Class_0052CE70_V* v); virtual void vfunc_00(); int m_08; Class_0052CE70_V m_0C; };
+Class_0052CE70::Class_0052CE70(int a1, const Class_0052CE70_V* v) : m_08(a1), m_0C(v->x * 20.0f, v->y * 20.0f, v->z * 20.0f) {}
+
+// ============================================================================
 // [VERIFIED] sub_0052CF20 = AIActionTriggerDialogue::AIActionTriggerDialogue (0x0052CF20, 113 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -205744,6 +205871,48 @@ public:
 void Class_00541550::sub_00541550()
 {
     sub_0053FA50();
+}
+
+// ============================================================================
+// [VERIFIED] sub_00541560 (0x00541560, 72 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Finds the entry whose id (+4) is the value given in the list 0x0053FAB0 hands back, or 0.
+// ============================================================================
+// bin: pc
+// va: 0x00541560
+// what: Finds the entry whose id (+4) is the value given in the list 0x0053FAB0 hands back, or 0.
+// how: the portal's starter code as it is (the reading "a member that hands its own this on"), found by
+//      scanning the queue after the starter fix of 2026-12-12.
+// tool: starter_synth.py, scan run by claude-fable-5-2
+
+class Class_00541560
+{
+public:
+    int sub_00541560(int a1);
+    int sub_0053FAB0(int, int);
+};
+
+int Class_00541560::sub_00541560(int a1)
+{
+    int local_4, local_8, r_eax, r_ecx, r_edx, r_esi;
+
+    r_eax = (int)(&local_4);
+    r_edx = (int)(&local_8);
+    r_eax = sub_0053FAB0(r_edx, r_eax);
+    r_ecx = local_8;
+    r_edx = local_4;
+    if (r_ecx < r_edx) {
+        r_esi = a1;
+        do {
+            if (*(int*)(*(int*)(r_eax + (r_ecx * 4)) + 4) == r_esi) goto L_3D;
+            r_ecx += 1;
+        } while (r_ecx < r_edx);
+    }
+    r_eax = 0;
+    return r_eax;
+L_3D:
+    r_eax = *(int*)(r_eax + (r_ecx * 4));
+    return r_eax;
 }
 
 // ============================================================================
@@ -221158,6 +221327,20 @@ void Unk_0055BD70::sub_0055BD70(int value)
         ++p;
     }
 }
+
+// ============================================================================
+// [VERIFIED] sub_0055BDB0 (0x0055BDB0, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: True when 0x0055BA40 gives a positive result for the two arguments.
+// ============================================================================
+// bin: pc
+// va: 0x0055BDB0
+// what: True when 0x0055BA40 gives a positive result for the two arguments.
+// how: written from the game's own disassembly
+// tool: claude-opus-5-5
+
+class Class_0055BDB0 { public: bool sub_0055BDB0(int a1, int a2); int sub_0055BA40(int* p, int n, int a1, int a2); };
+bool Class_0055BDB0::sub_0055BDB0(int a1, int a2) { return sub_0055BA40(&a2, 1, a1, a2) > 0; }
 
 // ============================================================================
 // [VERIFIED] sub_0055BEB0 (0x0055BEB0, 82 B)
@@ -241612,6 +241795,416 @@ extern "C" void __fastcall sub_00573770(char* value, int unused, int obj, int va
     ((C_0052C3B0*)ptr3)->sub_0052C3B0((unsigned int)value2);
     *(int*)((char*)(int)value + 0x34) = *(int*)((char*)obj2 + 0x10);
     return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00573870 = CharacterObject::CharacterObject (0x00573870, 1059 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Builds a character: its parts, AI members, inventory owner and default flags.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00573870.cpp --va 0x00573870 --bin pc --match '??0CharacterObject@@'
+// bin: pc
+// va: 0x00573870
+// what: Builds a character: its parts, AI members, inventory owner and default flags.
+// how: CharacterObject::CharacterObject (names.json). Base: the inventory owner (the type information calls it
+//      InventoryOwner; named Class_00571570 here for its destructor's address, which the first unwind step jumps
+//      to), novtable, inline constructor calling 0x005803E0. Members in the initializer list in rising order, the
+//      body from +0x424 on. Members whose constructor takes an argument are real out-of-line constructors
+//      (Class_<ctor>_and_<dtor>); the one at +0x154 is an inline wrapper. +0xE4/+0xE8 are pointer wrappers with an
+//      inline default constructor (SPEC-069). The two six-entry arrays at +0x3D8/+0x3F0 are cleared in one loop.
+//      +0x41C is copy-constructed from a static member function returning a const reference.
+// tool: claude-opus-5-5 (parked at 995/1059), finished by claude-fable-5-2
+
+class Class_00668440_and_005E1BB0
+{
+public:
+    Class_00668440_and_005E1BB0() { sub_00409CE0(); }
+    Class_00668440_and_005E1BB0(int);
+    ~Class_00668440_and_005E1BB0();
+    Class_00668440_and_005E1BB0& operator=(const Class_00668440_and_005E1BB0& other) { sub_00668370((int)&other); return *this; }
+    void sub_00409CE0();
+    void sub_00668370(int);
+    char m_pad00[0x4];
+};
+// A script-object pointer wrapper: its default constructor is inline and stores a null handle.
+struct ScriptObjectPtr
+{
+    ScriptObjectPtr() : m_Handle(0) {}
+    unsigned int m_Handle;
+};
+struct Class_00528CB0
+{
+    Class_00528CB0();
+    char m_Field00;
+};
+struct Field154
+{
+    Field154(int a) { sub_004BF590(a); }
+    void sub_004BF590(int);
+    char m_Field00;
+};
+struct Class_005710A0_and_005E1BB0
+{
+    Class_005710A0_and_005E1BB0();
+    ~Class_005710A0_and_005E1BB0();
+    char m_Field00;
+};
+struct Class_0051EBF0
+{
+    Class_0051EBF0(int);
+    char m_Field00;
+};
+struct Class_0057F4F0
+{
+    Class_0057F4F0(int);
+    char m_Field00;
+};
+struct Class_0058BFA0_and_005E1BB0
+{
+    Class_0058BFA0_and_005E1BB0(int);
+    ~Class_0058BFA0_and_005E1BB0();
+    char m_Field00;
+};
+struct Class_0056DEC0_and_005E1BB0
+{
+    Class_0056DEC0_and_005E1BB0(int);
+    ~Class_0056DEC0_and_005E1BB0();
+    char m_Field00;
+};
+struct Class_00580BE0_and_005E1BB0
+{
+    Class_00580BE0_and_005E1BB0();
+    ~Class_00580BE0_and_005E1BB0();
+    char m_Field00;
+};
+struct Class_0057F900_and_005E1BB0
+{
+    Class_0057F900_and_005E1BB0(int);
+    ~Class_0057F900_and_005E1BB0();
+    char m_Field00;
+};
+struct Class_0058B1C0
+{
+    Class_0058B1C0(int);
+    char m_Field00;
+};
+struct Class_0056DF90_and_005E1BB0
+{
+    Class_0056DF90_and_005E1BB0(int);
+    ~Class_0056DF90_and_005E1BB0();
+    char m_Field00;
+};
+struct Class_0052C240_and_0052C290
+{
+    Class_0052C240_and_0052C290(int);
+    ~Class_0052C240_and_0052C290();
+    char m_Field00;
+};
+struct Class_00401250
+{
+    Class_00401250();
+    char m_Field00;
+};
+
+class __declspec(novtable) Class_00571570
+{
+public:
+    Class_00571570(int a1, int a2) { sub_005803E0(a1, a2); }
+    void sub_005803E0(int, int);
+    ~Class_00571570();
+    virtual void vfunc_00();
+    char m_pad04[0x1A];
+    unsigned char m_Field1E; // +0x1E
+    char m_pad1F[0x86];
+    unsigned char m_FieldA5; // +0xA5
+    char m_padA6[0x6];
+    int m_FieldAC; // +0xAC
+    int m_FieldB0; // +0xB0
+    int m_FieldB4; // +0xB4
+    char m_padB8[0x4];
+};
+
+extern "C" char DAT_0072F884[];
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_00747D5C[];
+extern "C" int DAT_00825AA4;
+// The fight tree's physical-mode type (one word).
+class PhysicalMode
+{
+public:
+    PhysicalMode(const PhysicalMode& other) : m_Value(other.m_Value) {}
+    static const PhysicalMode& sub_0041EB80();      // the free-roaming mode
+    int m_Value;
+};
+
+// +0x40C to +0x418: one sub-object with its own inline constructor. Written as plain members of the class, the
+// compiler loads the -1 for +0x410 and +0x418 much earlier (after the +0x3AC constructor call).
+struct Field40C {
+    unsigned char m_Field40C; // +0x40C
+    unsigned char m_Field40D; // +0x40D
+    char m_pad40E[0x2];
+    unsigned int m_Field410; // +0x410
+    float m_Field414; // +0x414
+    int m_Field418; // +0x418
+    Field40C() : m_Field40C(0), m_Field40D(0), m_Field410(0xFFFFFFFF), m_Field414(-1.0f), m_Field418(-1) {}
+};
+
+class CharacterObject : public Class_00571570
+{
+public:
+    CharacterObject(int a1, int a2);
+    Class_00528CB0 m_FieldBC; // +0xBC
+    char m_padBD[0x1B];
+    int m_FieldD8; // +0xD8
+    int m_FieldDC; // +0xDC
+    int m_FieldE0; // +0xE0
+    ScriptObjectPtr m_FieldE4; // +0xE4
+    ScriptObjectPtr m_FieldE8; // +0xE8
+    char m_padEC[0x4];
+    int m_FieldF0; // +0xF0
+    int m_FieldF4; // +0xF4
+    int m_FieldF8; // +0xF8
+    int m_FieldFC; // +0xFC
+    int m_Field100; // +0x100
+    int m_Field104; // +0x104
+    int m_Field108; // +0x108
+    int m_Field10C; // +0x10C
+    bool m_Field110; // +0x110
+    bool m_Field111; // +0x111
+    bool m_Field112; // +0x112
+    bool m_Field113; // +0x113
+    bool m_Field114; // +0x114
+    char m_pad115[0x3];
+    int m_Field118; // +0x118
+    int m_Field11C; // +0x11C
+    int m_Field120; // +0x120
+    int m_Field124; // +0x124
+    int m_Field128; // +0x128
+    int m_Field12C; // +0x12C
+    Class_00668440_and_005E1BB0 m_Field130; // +0x130
+    Class_00668440_and_005E1BB0 m_Field134; // +0x134
+    Class_00668440_and_005E1BB0 m_Field138; // +0x138
+    int m_Field13C; // +0x13C
+    int m_Field140; // +0x140
+    int m_Field144; // +0x144
+    int m_Field148; // +0x148
+    int m_Field14C; // +0x14C
+    int m_Field150; // +0x150
+    Field154 m_Field154; // +0x154
+    char m_pad155[0x3];
+    int m_Field158; // +0x158
+    int m_Field15C; // +0x15C
+    int m_Field160; // +0x160
+    bool m_Field164; // +0x164
+    bool m_Field165; // +0x165
+    bool m_Field166; // +0x166
+    bool m_Field167; // +0x167
+    int m_Field168; // +0x168
+    bool m_Field16C; // +0x16C
+    char m_pad16D[0x3];
+    int m_Field170; // +0x170
+    int m_Field174; // +0x174
+    int m_Field178; // +0x178
+    int m_Field17C; // +0x17C
+    int m_Field180; // +0x180
+    int m_Field184; // +0x184
+    bool m_Field188; // +0x188
+    bool m_Field189; // +0x189
+    bool m_Field18A; // +0x18A
+    bool m_Field18B; // +0x18B
+    int m_Field18C; // +0x18C
+    int m_Field190; // +0x190
+    int m_Field194; // +0x194
+    int m_Field198; // +0x198
+    int m_Field19C; // +0x19C
+    int m_Field1A0; // +0x1A0
+    int m_Field1A4; // +0x1A4
+    int m_Field1A8; // +0x1A8
+    int m_Field1AC; // +0x1AC
+    Class_005710A0_and_005E1BB0 m_Field1B0; // +0x1B0
+    char m_pad1B1[0xBB];
+    Class_0051EBF0 m_Field26C; // +0x26C
+    char m_pad26D[0x2F];
+    bool m_Field29C; // +0x29C
+    bool m_Field29D; // +0x29D
+    char m_pad29E[0x2];
+    Class_0057F4F0 m_Field2A0; // +0x2A0
+    char m_pad2A1[0xB];
+    Class_0058BFA0_and_005E1BB0 m_Field2AC; // +0x2AC
+    char m_pad2AD[0x2F];
+    Class_0056DEC0_and_005E1BB0 m_Field2DC; // +0x2DC
+    char m_pad2DD[0xB];
+    Class_00580BE0_and_005E1BB0 m_Field2E8; // +0x2E8
+    char m_pad2E9[0x97];
+    Class_0057F900_and_005E1BB0 m_Field380; // +0x380
+    char m_pad381[0x7];
+    Class_0058B1C0 m_Field388; // +0x388
+    char m_pad389[0x7];
+    Class_0056DF90_and_005E1BB0 m_Field390; // +0x390
+    char m_pad391[0xF];
+    bool m_Field3A0; // +0x3A0
+    bool m_Field3A1; // +0x3A1
+    char m_pad3A2[0x2];
+    int m_Field3A4; // +0x3A4
+    Class_0052C240_and_0052C290 m_Field3A8; // +0x3A8
+    char m_pad3A9[0x3];
+    Class_00401250 m_Field3AC; // +0x3AC
+    char m_pad3AD[0x7];
+    bool m_Field3B4; // +0x3B4
+    bool m_Field3B5; // +0x3B5
+    bool m_Field3B6; // +0x3B6
+    char m_pad3B7[0x1];
+    int m_Field3B8; // +0x3B8
+    int m_Field3BC; // +0x3BC
+    int m_Field3C0; // +0x3C0
+    int m_Field3C4; // +0x3C4
+    unsigned char m_Field3C8; // +0x3C8
+    char m_pad3C9[0x3];
+    int m_Field3CC; // +0x3CC
+    char m_pad3D0[0x4];
+    bool m_Field3D4; // +0x3D4
+    char m_pad3D5[0x3];
+    int m_Field3D8[6]; // +0x3D8
+    int m_Field3F0[6]; // +0x3F0
+    int m_Field408; // +0x408
+    Field40C m_Field40C;
+    PhysicalMode m_Field41C; // +0x41C
+    bool m_Field420; // +0x420
+    bool m_Field421; // +0x421
+    bool m_Field422; // +0x422
+    bool m_TasksProcessedOnce : 1;  // +0x423 bit 0
+    bool m_LoopedConversation : 1;
+    bool m_EligibleToStumble : 1;
+    bool m_StaffMember : 1;
+    bool m_Shoveable : 1;
+    bool m_CustomTunables : 1;
+    bool m_CameraFadeOut : 1;
+    bool m_MeleeAttacking : 1;
+    bool m_CanCounterMelee : 1;     // +0x424 bit 0
+    bool m_CutSceneCharacter : 1;
+    char m_pad425[0x3];
+    int m_Field428; // +0x428
+    int m_Field42C; // +0x42C
+};
+
+CharacterObject::CharacterObject(int a1, int a2)
+    : Class_00571570(a1, a2),
+      m_FieldF0(-1),
+      m_FieldF4(0),
+      m_FieldF8(0),
+      m_FieldFC(0),
+      m_Field100(0),
+      m_Field104(0),
+      m_Field108(0),
+      m_Field10C(0),
+      m_Field110(false),
+      m_Field111(false),
+      m_Field112(false),
+      m_Field113(false),
+      m_Field114(false),
+      m_Field118(0),
+      m_Field11C(-1),
+      m_Field120(-0x40800000),
+      m_Field124(-0x40800000),
+      m_Field128(0x3F800000),
+      m_Field12C(0x3F000000),
+      m_Field130(),
+      m_Field134((int)DAT_0072FC64),
+      m_Field138((int)DAT_0072FC64),
+      m_Field13C(0),
+      m_Field140(0),
+      m_Field144(0),
+      m_Field148(0),
+      m_Field14C(0),
+      m_Field150(2),
+      m_Field154(0),
+      m_Field15C(100),
+      m_Field160(100),
+      m_Field164(false),
+      m_Field165(false),
+      m_Field166(false),
+      m_Field167(false),
+      m_Field168(0),
+      m_Field16C(false),
+      m_Field170(0),
+      m_Field174(-0x40800000),
+      m_Field178(43),
+      m_Field18A(false),
+      m_Field18B(false),
+      m_Field18C(0),
+      m_Field190(0),
+      m_Field194(0),
+      m_Field198(0),
+      m_Field1A0(0),
+      m_Field1A4(0),
+      m_Field1A8(0),
+      m_Field1B0(),
+      m_Field26C((int)(&m_Field1B0)),
+      m_Field2A0((int)this),
+      m_Field2AC((int)this),
+      m_Field2DC((int)this),
+      m_Field2E8(),
+      m_Field380((int)this),
+      m_Field388((int)this),
+      m_Field390((int)this),
+      m_Field3A1(false),
+      m_Field3A4(0),
+      m_Field3A8(0),
+      m_Field3AC(),
+      m_Field3B4(false),
+      m_Field3B5(false),
+      m_Field3B6(false),
+      m_Field3BC(0),
+      m_Field3C0(0),
+      m_Field3C4(0),
+      m_Field3C8(255),
+      m_Field3CC(0),
+      m_Field3D4(false),
+      m_Field408(0),
+      m_Field40C(),
+      m_Field41C(PhysicalMode::sub_0041EB80()),
+      m_Field421(false),
+      m_Field422(true)
+{
+    m_TasksProcessedOnce = false;
+    m_LoopedConversation = false;
+    m_EligibleToStumble = false;
+    m_StaffMember = false;
+    m_Shoveable = true;
+    m_CustomTunables = false;
+    m_CameraFadeOut = false;
+    m_MeleeAttacking = false;
+    m_CanCounterMelee = false;
+    m_CutSceneCharacter = false;
+    m_Field1E |= 16;
+    m_FieldA5 &= 254;
+    m_Field428 = 228;
+    m_Field42C = 0;
+    m_Field29C = false;
+    m_FieldB4 = 0;
+    m_FieldAC = 0;
+    m_Field3B8 = 0;
+    m_FieldB0 = 0;
+    m_FieldD8 = 0;
+    m_FieldDC = 0;
+    m_FieldE0 = 0;
+    m_Field158 = 0;
+    m_Field1AC = 0;
+    m_Field3A0 = false;
+    m_Field29D = false;
+    m_Field17C = -1;
+    m_Field180 = 0;
+    m_Field184 = 0;
+    m_Field188 = false;
+    m_Field189 = false;
+    DAT_00825AA4 += 1;
+    m_Field19C = 1;
+    m_Field420 = true;
+    for (int i = 0; i < 6; i++) {
+        m_Field3D8[i] = 0;
+        m_Field3F0[i] = 0;
+    }
+    m_Field130 = Class_00668440_and_005E1BB0((int)DAT_0072F884);
 }
 
 // ============================================================================
