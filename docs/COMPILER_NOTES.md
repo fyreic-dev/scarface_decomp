@@ -729,7 +729,7 @@ the same registers for the same source. When a near miss differs only in registe
 | `and edx, 0xf; cmp dl, 1` on a 4-bit field where yours shifts or masks differently (0x0049ACB0) | A bit-field compared as `1 == x->m_Kind`, the constant on the left. It is the order that does it: `field == 1` gives `and dl, 0xf`, one byte shorter. `int` and `unsigned` fields give the same bytes here (measured 13 December, see "Bit-fields wider than one bit"). |
 | A constant kept in a register (`or ebp, -1` for two `-1` stores) loaded **just before its first use**, where yours loads it many stores earlier (0x00573870, the last 64 bytes of a 1,059-byte constructor) | The members from that first use on are **one sub-object with its own inline constructor** (`struct Field40C { ...; Field40C() : a(0), b(0), c(0xFFFFFFFF), d(-1.0f), e(-1) {} };`). As plain members of the class, the compiler hoists the load to the top of the straight run of stores. Try the groupings around the first use: here +0x40C..+0x418 gave 1059/1059, +0x410..+0x418 gave 1044 and +0x408..+0x418 gave 1050. |
 | Every byte matches but check says an address in the exception frame `could not be tied` (0x00573870) | A destructor called from an unwind step belongs to a class with a plain name. Name that class for the destructor's address (`Class_00571570` for the base whose destructor the first unwind step jumps to) and say in a comment what the type information calls it. |
-| A bitset loop that clears words with `mov [p], 0` in a counted loop (0x004A17C0) | A plain `for` over the words; MSVC 7.1 does not turn it into `rep stosd`. |
+| A bitset cleared with `rep stosd` after `add ecx, 0x1f` / `shr ecx, 5` / `je` (0x004A17C0) | A plain `for` over the words with the count in a local: the compiler turns that fill into `rep stosd`. It stays a counted loop of `mov [p], 0` only when the count or the pointer is read from a member each time round (see "Loops that are not there any more"). |
 
 ### What stops a final call from becoming a jump (probed, December 2026)
 
@@ -1374,6 +1374,324 @@ compiles, and on the existing rows for `__allshl` and for `mov eax,[x]` / `or ea
   function holds in registers. The tables show a small function with `this` in `ecx`.
 * The comparison rules of section 8 were checked by compiling only, apart from `0xFFFF` and the zero
   compare.
+
+### Reading a loop off the bytes
+
+Measured on 13 December 2026 with cl 13.10.3052 and the project's flags, under both `/G7` and `/G6`:
+about 1,750 small compiles, then every rule checked against the matched PC functions in
+`reports/verified_registry.json` (1,886 loops in 1,367 functions; 845 functions have exactly one loop in
+the C++ and one in the bytes, and most counts below come from those). Each rule says how many compiles and
+how many matched functions it rests on. "Top" is the address the backward jump goes to. A backward jump to
+a shared ending is not a loop: only jumps whose target leads back to the jump were counted.
+
+Every table here is checked by `portal/tests/test_loops.py` (57 tests).
+
+#### `for`, `while`, `do ... while`: two shapes, not three
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `for (i = 0; i < n; i++) body` | the test **twice**: once above the loop (`test n, n` / `jle past`), once at the bottom (`cmp i, n` / `jl top`) |
+| `while (i < n) { body; i++; }` | the same bytes as the `for` |
+| `for (;;) { if (i >= n) break; ... }`, `if (i < n) do { ... } while (i < n);`, a `goto` loop | the same bytes again |
+| `do { body } while (i < n);` | the test **once**, at the bottom. Nothing above the loop jumps past it. |
+| `for (i = 0; i < 16; i++)` (start and end both constants) | the test once, at the bottom: the compiler knows the first test passes |
+| `while (f()) body` | `f` is called in two places: above the loop and at the bottom |
+| a condition with a branch of its own: `a \|\| b`, `c ? x : y`, an inline function that holds an `if` | the test **once, at the top**, and the loop ends in `jmp top` |
+| `for (;;)` with no way out | `jmp top` |
+
+* So `for` and `while` cannot be told apart, and neither can `while (c)` and `if (c) do ... while (c)`. What
+  can be told apart is "test above and below" (`for`/`while`) against "test below only" (`do`).
+* The copy above the loop tests the start value, so it is often simpler than the one below: `test n, n`
+  where the bottom has `cmp i, n`; `cmp [mem], 0` where the bottom has `cmp i, [mem]`.
+* The copy above often sits **before the pushes** of the registers the loop needs (`test ecx, ecx` / `jle` /
+  `push esi` / ...), and then jumps past the matching `pop`s. That is still the loop's own test.
+* `a && b` is split, not kept at the top: `a` is tested above the loop and at the bottom, `b` at the top of
+  the loop, and the loop still ends in a conditional jump. Only `||`, `?:` and an inline `if` give `jmp top`.
+  A `volatile` operand does not.
+* Rests on: 28 loops compiled both ways, 18 more for the `jmp top` shape. Corpus: of 268 `for`/`while` loops
+  with a bound that is not a plain constant, 256 have the jump above the loop (213 land right after the loop,
+  43 on a shared ending further down), 9 turned out to have constant bounds after all (casts, pointers into
+  a global array) and 3 are the `jmp top` shape, each with a branch in the condition (0x00676300 `||`,
+  0x006DEFE0 an inline `if`, 0x006ED6A0 an inline `?:`). All 94 `for` loops with constant start
+  and end have no test above (in 10 a jump is there, and it is an `if` the source has). Of 282 `do` loops not
+  written straight after an `if`, 157 have nothing above that jumps past the loop; the other 125 all have an
+  `if` in the source just above. All 195 `do` loops written as `if (c) { do ... while }` have the jump.
+* In the whole corpus 1,861 loops end in a conditional jump to the top and 25 end in `jmp`. Ten of the 25
+  are in single-loop functions and were read: `||` or an inline `if`/`?:` in the condition (3), `for (;;)` or
+  `while (true)` whose body starts with an `if` before the `break` (5), and
+  `do { x = f(); if (x) {...} } while (x);` where the two tests of `x` became one (2).
+
+#### Spellings that leave no trace
+
+These ten give identical bytes (10 compiles, body `g(a[i])`): `i++`, `++i`, `i += 1`, `i = i + 1` in the
+header; the increment as the last statement of the body; `g(a[i++])`; `while (i < n) g(a[i++])`;
+`i = -1; while (++i < n)`; `n > i` for `i < n`; `!(i >= n)` for `i < n`.
+
+`continue` is the same bytes as an `if` around the rest of the body, and `if (x) { A; continue; } B;` the
+same as `if (x) { A; } else { B; }` (3 pairs compiled, all identical). Not checked on the corpus.
+
+#### The jump at the bottom says the comparison and the type
+
+| The source has | Above the loop | At the bottom |
+| :--- | :--- | :--- |
+| `int i`, `i < n` | `jle` | `cmp i, n` / `jl` |
+| `int i`, `i <= n` | `jl` | `jle` |
+| `int i`, `i != n` | `je` | `jne` |
+| `unsigned i`, `i < n` | `jbe` | `jb` |
+| `i <= n - 1` | `lea r, [n - 1]` first, then `jl` | `jle` (it is **not** turned into `i < n`) |
+| `i <= 15` | none | `cmp i, 0xf` / `jle` (not `cmp i, 0x10` / `jl`) |
+| a pointer: `p < end` | `jae` | `cmp p, end` / `jb` |
+| a pointer: `p != end` | `je` | `jne` |
+
+* Rests on 12 compiles. Corpus: 161 `for (int i ...; i < ...; i++)` loops end in `jl` (121) or in a
+  count-down (see below, 39) or `jmp` (1, the `||` case); none in `jb`. 56 with an unsigned index end in `jb`
+  (52) or a count-down (4); none in `jl`.
+* The type that counts is the type of the comparison. `int i` against an `unsigned short` member is
+  `movzx r, word [mem]` / `cmp i, r` / `jl`, with `jbe` above the loop.
+
+#### Counting down
+
+| The source has | The bytes show |
+| :--- | :--- |
+| an up-count whose index the body does **not** use: `for (i = 0; i < n; i++) h();` | a down-count: `mov r, n` ... `sub r, 1` / `jne top` (`dec r` under `/G6`). Above the loop `jle` for `<`, `je` for `!=`. |
+| `for (i = n; i > 0; i--) h();`, `while (n-- > 0) h();` | the same bytes as the line above |
+| `while (n--) h();`, `for (i = n; i != 0; i--)` | the same with `je` above |
+| a constant count, index unused: `i < 8`, `i = 8; i > 0`, `i = 7; i >= 0`, `do ... while (--i)` | `mov r, 8` ... `sub r, 1` / `jne`: all four identical |
+| the same up-count, but the bound is a member or a global and the body calls | it stays an up-count: `add i, 1` / `cmp i, [mem]` / `jl`. A bound that can change cannot be counted down. |
+| a down-count that uses the index: `for (i = n - 1; i >= 0; i--) g(a[i]);` | `sub i, 1` / `jns top`, and `jl` (or `js`) above |
+| `for (i = n; i > 0; i--) g(a[i]);` (signed) | `sub i, 1` / `test i, i` / `jg` |
+| the same with `unsigned i`, or `i != 0` | `sub i, 1` / `jne` |
+
+* So `sub r, 1` / `jne` at the bottom does not say the source counted down. Look at whether the register is
+  used as an index in the body. `sub` / `jns` and `sub` / `test` / `jg` do say it.
+* Rests on 32 compiles (16 loops, both flags). Corpus: all 5 loops with `i != n` and an unused index count
+  down; of 4 with `i < n` and an unused index, 2 count down and 2 keep `jl`, and those 2 read the bound from a
+  member each time round (0x005B5850, 0x006A99E0), as the rule says.
+
+#### Where the bound lives
+
+| The source has | The bytes show |
+| :--- | :--- |
+| the bound is a member or a global, and the body calls something or stores through a pointer | read again every time round: `/G7` `cmp i, [mem]`; `/G6` `mov r, [mem]` inside the loop, then `cmp i, r` |
+| the same bound copied to a local first (`int n = m_Count;`) | one load above the loop, `cmp i, r` |
+| a member or global bound, and the body stores nothing and calls nothing | loaded once above the loop, as if it were a local |
+| a parameter or a local | `cmp i, r`, or `cmp i, [esp+N]` when the function has run out of registers |
+| a call: `i < Count()` | called above the loop and again at the bottom |
+
+* Use it backwards: `cmp esi, [edi+0xC]` at the bottom of a loop that calls means the source compared with
+  the member itself; a register there means a local copy.
+* Rests on 11 compiles. Corpus: all 35 loops with a member bound and a call read it from memory each time
+  (22 as `cmp reg, [mem]`, 13 loaded inside the loop), and all 6 with a global bound and a call. Of 45 with
+  a local or parameter bound and a call, none reads it from anything but a register or its own stack slot
+  (29 `cmp reg, reg`, 7 a stack slot, 9 counted down). With a member bound and no call, 12 re-read it and 4
+  load it once.
+
+#### Index or walking pointer
+
+`x[i]` keeps the index when the element is 1, 2, 4 or 8 bytes and the address mode can scale it
+(`[base + i*4]`). Otherwise the multiplication is replaced by a pointer that is bumped by the element size.
+
+| The source has | In the loop | The loop ends |
+| :--- | :--- | :--- |
+| `g(a[i])`, `int* a`, `i < n` | `[ebx + esi*4]` | `add esi, 1` / `cmp esi, edi` / `jl` |
+| `g(a[i].b)`, 12-byte elements, `i < n` or `i < 16` | `add esi, 0xc` (the pointer starts at `&a[0].b`) | `sub edi, 1` / `jne`: the index is gone |
+| `g2(a[i].b, i)`: the index is used for something else too | `add edi, 0xc` and `add esi, 1` | `cmp esi, ebx` / `jl` |
+| `g(s->e[i].b)`, `i < s->n` (the bound must be re-read) | `add edi, 0xc` and `add esi, 1` | `cmp esi, [ebx]` / `jl` |
+| `g(s->w[i])`, an `int` array inside the object, `i < 16` | `add esi, 4` | `sub edi, 1` / `jne` |
+| `g(T[i])`, a global `int` array, `i < 16` | `mov esi, offset T` above; `add esi, 4` | `cmp esi, offset T + 0x40` / **`jl`** |
+| `for (p = T; p < T + 16; p++) g(*p)` | the same | the same `cmp`, but **`jb`** |
+| `g(T[i])`, global array, `i < n` | `[T + esi*4]` | `cmp esi, edi` / `jl` |
+| `s += *a++` inside `for (i = 0; i < n; i++)`, or `while (n--) s += *a++` | `add ecx, 4` | `sub edx, 1` / `jne` |
+| `for (p = a; p < a + n; p++)` | `lea end, [a + n*4]` above; `add p, 4` | `cmp p, end` / `jb` |
+
+* A pointer compared with an end **address** comes from a pointer loop, or from an index loop over a global
+  array with a constant count. The jump tells which: `jb`/`jne` for the pointer, `jl` for the index.
+* A pointer bumped by the element size with `sub r, 1` / `jne` under it is an index loop over structs, not a
+  hand-written pointer walk.
+* Rests on 30 compiles. Corpus: of 35 loops whose C++ has `x[i].field`, 27 bump a pointer by a constant, 4
+  scale the index in the address (elements of 2, 4 or 8 bytes), 2 multiply the index each time round (both
+  have a `short` index, see below) and 2 are other shapes. Of 36 `i < n` loops that use the index and still
+  count down, 35 bump a pointer.
+
+#### `short` and `char` loop variables
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `short i`, bound a `short` member | 16-bit compares: `cmp word [mem], si` / `jle` above, `cmp si, word [mem]` / `jl` below; `movsx eax, si` before every use as an index |
+| `int i`, bound a `short` member | `movsx edx, word [mem]` every time round, then `cmp esi, edx` / `jl`; no `movsx` of the index |
+| `short i`, bound an `int` | `add esi, 1` / `movsx eax, si` / `cmp eax, edi` / `jl` |
+| `unsigned short i` | `movzx eax, si`, `cmp si, word [mem]` / `jb` |
+| `unsigned char i` / `char i` | the counter in a byte register: `add bl, 1`, `movzx eax, bl` (`movsx` for `char`), `cmp bl, byte [mem]` / `jb` (`jl`) |
+| `short i` indexing structs `e[i].b`, the bound a `short` member or an `int` | **no walking pointer**: `movsx eax, si` / `lea eax, [eax + eax*2]` / ... every time round |
+| the same with the bound a `short` parameter or local | a walking pointer and a count-down, as for `int` (the counter cannot pass a bound that does not change) |
+| `short i` in a loop with no call and nothing stored (a plain sum) | only the test above the loop is 16-bit (`test dx, dx` / `jle`, then `movzx edx, dx`); the loop is a walking pointer and a count-down, as for `int` |
+
+* A loop that sign-extends its own counter (`movsx r32, r16` of a register the loop steps) has `short` in
+  its C++ in all 102 corpus loops that do it. This is the form the notes already describe for the small
+  pointer lists (`At(short i)`).
+* A `short` index against a member bound or an `int` bound is the usual reason an index over structs is
+  multiplied every time round instead of a pointer walking (2 of 2 in the corpus: 0x0054E4C0, 0x0044D270).
+* Rests on 18 compiles.
+
+#### `break`, `continue`, `return`
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `return i;` inside a search loop, `return -1;` after it | the counter **is** `eax`; `or eax, -1` sits right after the loop; the hit jumps over it to the pops |
+| `int r = -1; ... { r = i; break; } ... return r;` | `or eax, -1` **above** the loop; the counter in another register; after the loop a second ending with `mov eax, esi` and its own `ret` |
+| `break` | a jump to the first instruction after the loop |
+| `return` in a `void` function, or `goto out` to the end | a jump past the code after the loop, to the pops. `return` and `goto out` are the same bytes. |
+| `for (;;) { A; if (c) break; B; }` (the way out is in the middle) | `A` and the test are there **twice**: once above the loop, once at its bottom. The loop itself starts at `B`. |
+| `for (;;) { v = f(); if (!v) break; g(v); }` | the same bytes as `while ((v = f()) != 0) g(v);` |
+| `while (1) { A; if (c) continue; B; if (d) break; }` | two backward jumps to one top |
+
+* Rests on 27 compiles. The `return` against `break` rows agree with the rows the notes already have for
+  0x0042C690 and 0x006DE7A0; the others were not checked on the corpus.
+
+#### Nested loops, and a loop around a call
+
+* A loop around a call keeps its values in the registers a call does not destroy. In a plain function the
+  counter is `esi`, the bound `edi`, the array `ebx`, a fourth value `ebp` (4 compiles). In a member
+  function `this` takes one of the first two, and which one depends on the body (`mov esi, ecx` when the body
+  calls another member, `mov edi, ecx` when it calls a free function: 2 compiles). Do not read more into the
+  choice than that.
+* Under `/G7` the step comes before the stack clean-up (`call` / `add esi, 1` / `add esp, 4` / `cmp`); under
+  `/G6` after it (`call` / `add esp, 4` / `inc esi` / `cmp`). A count-down is always after the clean-up,
+  because the `jne` needs its flags.
+* Nested: the inner loop's "test above" is inside the outer loop and runs every time round. Inner counter
+  and bound `esi`/`ebx`, outer `edi`/`ebp` in the plain case.
+* An inner loop with a small constant count is written out (see below), so a 4 x 4 loop over `a[i][j]`
+  shows one loop with four copies of the body, and a 4 x 4 zero fill shows sixteen stores and no loop.
+* `break` in the inner loop jumps to the outer loop's step; `return` and `goto done` out of both jump past
+  the outer loop.
+* Rests on 17 compiles. Not checked on the corpus beyond the padding rule below.
+
+#### Loops that are not there any more
+
+| The source has | The bytes show |
+| :--- | :--- |
+| a constant count of 10 or less, body with no call and no branch (a sum, a store, a copy, a float multiply) | the body written out that many times, no loop |
+| the same with a count of 11 or more that has a small factor: 12, 16, 33 | a loop with the body 6, 4, 3 times and a counter of 2, 4, 11 |
+| the same with a count that has none: 11, 13, 17 | a plain loop |
+| a constant store `a[i] = 0` (or `= 7`) with a constant count | written out up to 40 stores; `rep stosd` from 48 (41 to 47 not tried) |
+| **any** call or `if` in the body, even with a count of 2 | a loop |
+| a store to a byte array next to a store to another array, count 3 | a loop |
+| `for (i = 0; i < n; i++) a[i] = v;` with the pointer and the count both in registers (parameters, locals, a global array) | `test n, n` / `jle` / `rep stosd`. For bytes: `shr ecx, 2` / `rep stosd` / `and ecx, 3` / `rep stosb`. |
+| the same fill with a member or global bound, or the pointer read through a member each time | a loop |
+| a fill written `do *p++ = 0; while (--n);`, `for (; p != e; ++p) *p = 0;`, backwards, or to one field of a struct | a loop |
+| a copy loop `a[i] = b[i]`, `*a++ = *b++`, any count | a loop (written out when the count is a constant of 10 or less). Never `rep movs`. |
+
+* Rests on about 200 compiles. Corpus: all 80 `for` loops with a constant count and a call or a branch in
+  the body are still loops. Of 15 constant-count fills, 10 with counts of 2 to 32 are stores written out, 3
+  with counts of 64, 153 and 256 are `rep stos`, and 2 sit in functions with other loops and were not
+  untangled. Of 8 constant-count loops of 10 or less with no call or branch in the body, 5 are written out
+  and 3 are loops; those 3 store to a byte array and to another array in one body (0x00457800, 0x005B22E0,
+  0x006E8530).
+* 0x004A17C0 (the bitset clear) is such a fill: a plain `for` over a local count, and its bytes are
+  `rep stosd`. An older row of these notes said the opposite and is corrected.
+
+#### `/G6` or `/G7`: loops tell
+
+| | `/G7` | `/G6` |
+| :--- | :--- | :--- |
+| stepping a register by one | `add r, 1`, `sub r, 1` | `inc r`, `dec r` |
+| a memory operand in the loop | used as it is: `cmp esi, [edi]`, `add eax, [ecx+4]` | loaded first: `mov eax, [edi]` / `cmp esi, eax`; `mov edx, [ecx+4]` / `add eax, edx` |
+| the step and `add esp, N` after a call | step first | clean-up first |
+
+Of 170 loops compiled both ways only 16 are the same bytes: 71 differ only in `inc`/`dec`, 46 have the
+same instructions in another order, 37 differ in the memory-operand way. Corpus: 270 loops in functions
+matched with `/G6` step with `inc`/`dec` and none with `add`/`sub 1`; 1,095 loops in `/G7` functions do the
+opposite; no loop has both. One `inc` or one `add r, 1` in a loop settles the flag for the function.
+
+#### Padding before a loop
+
+The compiler moves a loop's top to an address that is a multiple of 16, with instructions that do nothing.
+`/G6` and `/G7` do it the same way. `need` is the number of bytes from where the loop would start to the
+next multiple of 16.
+
+| `need` | What is put in | When |
+| ---: | :--- | :--- |
+| 0 | nothing | |
+| 1 | `90` `nop` | always |
+| 2 | `8B FF` `mov edi, edi` | always |
+| 3 | `8D 49 00` `lea ecx, [ecx+0]` | always |
+| 4 | `8D 64 24 00` `lea esp, [esp+0]` | always |
+| 5 | `EB 03` `jmp top`, then the 3-byte one | always |
+| 6 | `8D 9B 00 00 00 00` `lea ebx, [ebx+0]` | always |
+| 7 | `8D A4 24 00 00 00 00` `lea esp, [esp+0]` | always |
+| 8 | `EB 06` `jmp top`, then the 6-byte one | only when it helps (below) |
+| 9 | `EB 07`, then the 7-byte one | only when it helps |
+| 10 to 13 | `EB nn`, the 7-byte one, then the 1-, 2-, 3- or 4-byte one | only when it helps |
+| 15 | `EB 0D`, the 7-byte one, then the 6-byte one | only when it helps |
+
+"When it helps": count the loop's first instructions that fit **whole** before the 16-byte line. Stop at
+three; a jump or a call counts as enough by itself. If the loop would get a higher count starting on the
+line than where it is, it is moved. So a loop 8 or more bytes short of a line is left alone when its first
+three instructions, or its first instructions up to a jump or call, already fit in front of the line, and
+also when they would not fit in 16 bytes anyway (`push esi` / an 11-byte `mov [mem], imm` / a `call`).
+
+* So `jmp` over a few do-nothing instructions straight into a loop is padding, not a `goto`.
+* An outer loop's top can sit a few bytes above the inner loop's padding; each top is judged by itself.
+* The top of a function is already on a line, so a loop that starts at the first instruction has nothing.
+* This is not something the source controls directly, but it explains bytes that shift: one instruction
+  more or less above a loop can add or remove up to 15 bytes of padding, and so can a change in the loop's
+  first three instructions.
+* Rests on 1,836 loops in test compiles (918 sources, both flags), all as the rule says. Corpus: 1,868 loop
+  tops reached by falling in from above; 1,864 agree. The 4 that do not: three instances of
+  `std::sort_heap` (0x00425150, 0x004E0A60, 0x00603530), whose loop is 5 bytes short of a line and is left
+  alone, and one address that is a jump target inside a loop rather than a loop top (0x004FEF6B). Compiling
+  `std::sort_heap` here gives the same unpadded loop, so it is the compiler's doing; a hand-written loop of
+  the same shape is padded.
+* A loop top that cannot be reached by falling in (the instruction above it is a `jmp` to somewhere else)
+  has no padding at all: 18 of 18 in the corpus, at every distance from 1 to 15. No test compile produced
+  one, so this is a corpus observation only.
+* `need` 14 was never seen moved (66 test loops and the corpus, all left alone).
+
+#### You see this: write that
+
+| The bytes show | Write |
+| :--- | :--- |
+| a test above the loop and the same test at the bottom | `for` or `while`. Not `do`. |
+| a test at the bottom only, and the count is not a constant | `do { } while ();` |
+| a test at the top only and `jmp top` at the bottom | the condition has `\|\|`, `?:` or an inline function with an `if` in it |
+| a call (or a block) once above the loop and again at its bottom, the loop starting half-way | `for (;;) { A; if (c) break; B; }` |
+| `jb` / `jbe` on the counter | an unsigned counter or bound (or a pointer) |
+| `jle` at the bottom, `jl` above | `<=`. With `lea r, [n - 1]` above it: `i <= n - 1`. |
+| `jne` at the bottom, `je` above, counting up | `i != n` |
+| `sub r, 1` / `jne`, the register never used as an index | any loop that runs `n` times: write the natural `for (i = 0; i < n; i++)` (`jle` above) or `i != n` / `while (n--)` (`je` above) |
+| `sub r, 1` / `jns` | `for (i = n - 1; i >= 0; i--)` using `i` |
+| `sub r, 1` / `test r, r` / `jg` | `for (i = n; i > 0; i--)` using `i`, signed |
+| `cmp i, [mem]` at the bottom (or `/G6`: the member loaded inside the loop) | compare with the member or global itself |
+| `cmp i, reg` and one load of the member above the loop, body calls | a local copy of the bound |
+| `add p, K` with K an element size, `sub r, 1` / `jne` | `x[i].field` in an index loop |
+| `cmp p, offset` / `jl` | `i < CONST` over a global array, by index |
+| `cmp p, end` / `jb` or `jne` | a pointer loop, `p < end` or `p != end` |
+| `movsx r, si` (or `di`, `bx`) of the counter | a `short` counter, or an inline accessor that takes a `short` |
+| `movsx r, word [mem]` each time round, 32-bit compare | an `int` counter against a `short` member |
+| the index multiplied every time round (`lea r, [r + r*2]`, `shl`) | a `short` index over structs, compared with a member or with an `int` |
+| `add bl, 1` / `cmp bl, [mem]` | a `char` or `unsigned char` counter |
+| `or eax, -1` right after a search loop | `return i;` inside the loop |
+| `or eax, -1` above the loop, `mov eax, esi` in a second ending | `r = i; break;` and `return r;` |
+| the body repeated 2 to 10 times, no loop | a constant-count loop with no call or `if` in it |
+| the body 3, 4 or 6 times in a loop with a small counter | a constant count of 11 or more with that factor |
+| `rep stosd` after `test n, n` / `jle` | a fill loop over a local pointer and count |
+| a fill that stayed a loop | the bound or the pointer is a member or a global, or it is a `do` / `!=` pointer loop |
+| `inc`/`dec` in a loop | `/G6`; `add r, 1`/`sub r, 1`: `/G7` |
+| `jmp` over `lea esp, [esp+0]` and the like, into a loop | padding; nothing to write |
+
+#### Not settled
+
+* Why `std::sort_heap`'s loop is not padded (3 corpus functions, reproduced; cause unknown).
+* The exact count at which a constant fill changes from stores written out to `rep stosd` (between 41 and
+  47), and whether the "10 or less" limit for other bodies is a count or a size (it held for bodies of 3 to
+  10 bytes per round; larger bodies were not tried).
+* What exactly stops a small constant-count loop from being written out besides a call and a branch: a byte
+  array stored next to another array does (1 compile, 3 corpus functions), an `int` array next to a struct
+  array does not (1 compile). No general rule.
+* Which register gets the counter in a member function (two compiles, two answers).
+* `break`/`continue`/`return` shapes and the nested-loop rows rest on test compiles only.
+* Loop tops reached only by jumps are unpadded in all 18 corpus cases, but no test compile made one, so
+  what in the source gives that layout is not known.
 
 ### Tools
 

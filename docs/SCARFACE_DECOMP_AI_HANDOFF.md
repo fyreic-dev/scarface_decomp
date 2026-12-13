@@ -100,6 +100,14 @@ A partial match is reported as `matched / total` bytes with a per-byte diff; use
   built. `mov eax, fs:[0]` first and then `sub esp`: nothing with a destructor is built before the first branch.
   A function-local `static` with a run-time start value wants `/G7`. Full rules: "PC build: reading an
   exception frame" in `docs/COMPILER_NOTES.md`.
+* **Loops:** `for` and `while` are the same bytes (the test above the loop and again at the bottom); a test at
+  the bottom only is `do { } while`; a test at the top with `jmp top` at the bottom means `||` or `?:` in the
+  condition. `i++`/`++i`/`i += 1`, `n > i` for `i < n`, and `continue` against an `if` leave no trace: do not
+  try them. The bottom jump gives the operator and the sign (`jl` `<`, `jle` `<=`, `jne` `!=`, `jb` unsigned or
+  pointer). `cmp i, [mem]` at the bottom: compare with the member itself; `cmp i, reg`: a local copy of the
+  bound. `sub r,1; jne` with the register never used as an index is an ordinary up-count. A pointer bumped by
+  an element size over `sub r,1; jne` is `x[i].field` by index. `movsx` of the counter: a `short` counter.
+  `jmp` over `lea esp,[esp+0]` into a loop is padding. Full tables: "Reading a loop off the bytes".
 * **A read or a push on the wrong side of a store to a global**, with everything else right: declare that
   global `static` in the file (`static float DAT_007B8FE8;`) instead of `extern`. The compiler moves a read
   above a store only when the stored global is file-local and its address is never taken.
