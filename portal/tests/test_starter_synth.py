@@ -694,3 +694,38 @@ def test_a_guarded_block_with_a_frame_is_a_static_local():
     assert "class Class_004A2B80\n{\npublic:\n    Class_004A2B80();" in out, out
     assert "    static Class_004A2B80 s_0081CD4C;\n    return (Object*)&s_0081CD4C;\n" in out and "DAT_0081CD" not in out, out
     assert SS.static_locals(cpp.replace("|= 1", "|= 2")) == cpp.replace("|= 1", "|= 2")     # not the tested bit: left alone
+
+
+def test_each_reading_is_also_offered_with_its_globals_file_local():
+    code = ('extern "C" int DAT_0080099C;\nextern "C" char DAT_0072FC64[];\nextern "C" int DAT_00800000;\n'
+            'extern "C" int __cdecl sub_006683B0(int);\n'
+            'int* f() { return &DAT_00800000; }\nint g() { return DAT_0080099C + DAT_0072FC64[0]; }\n')
+    local = DS.file_local_data(code)
+    assert "static int DAT_0080099C;" in local
+    assert 'extern "C" char DAT_0072FC64[];' in local            # an array: left alone
+    assert 'extern "C" int DAT_00800000;' in local               # its address is taken: left alone
+    assert 'extern "C" int __cdecl sub_006683B0(int);' in local  # functions are not data
+    assert DS.file_local_data("int f() { return 1; }") == ""     # nothing to change
+
+
+@needs_compiler
+@needs_pc
+def test_the_file_local_reading_matches_a_function_the_plain_one_misses():
+    """0x004223F0 reads a global right after a call. With the global extern the compiler copies the call's
+    result out of eax first; file-local, it reads the global first, as the game does."""
+    import os
+    held = os.environ.pop("SCARFACE_PC_OFFICIAL_ONLY", None)     # this test reads the game's own code
+    try:
+        img = BinaryImage(ROOT / "binaries" / "Scarface.exe")
+    finally:
+        if held is not None:
+            os.environ["SCARFACE_PC_OFFICIAL_ONLY"] = held
+    if img.reference is None:
+        pytest.skip("the game's code is encrypted in the official file; this test needs the optional reference copy")
+    va, size = 0x004223F0, 55
+    code = img.read(va, size)
+    readings = DS.synthesize_all("sub_004223F0", "0x004223F0", code, DS.disassemble(code), relocs=D.find_relocations(code, va, img))
+    flags = "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+    exact = [bool(MV.verify_submission(c, code, flags, "", fn_va=va, image=img).get("is_exact")) for c in readings]
+    assert not exact[0] and any(exact)
+    assert "static int DAT_0080099C;" in readings[exact.index(True)]

@@ -110,8 +110,9 @@ not answer goes in its "Questions from the implementer" section.
 - **Done, any of:**
   * a pattern of VC++ 2003 (cl 13.10.3052) written down in COMPILER_NOTES.md, with a tiny test file that
     shows it, so the next person can predict it instead of guessing;
-  * a better permuter: `portal/scripts/permute.py` exists (December 2026) and found two matches, but it only
-    knows a dozen rewrites; each new rewrite that solves a real near miss is worth adding (see
+  * a better permuter: `portal/scripts/permute.py` exists (December 2026). It knows about two dozen rewrites,
+    ten of them taken from compiler experiments, and finds four known near misses by itself. It still has no
+    pass that tidies a result, and each new rewrite that solves a real near miss is worth adding (see
     COMPILER_NOTES.md, "Probing the compiler itself, and a permuter");
   * a pattern built into the portal's starter code, so every function of that shape starts out right;
   * a near miss matched, with a note on what did it.
