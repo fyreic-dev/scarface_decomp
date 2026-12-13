@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 19,146 of 23,819 functions matched (80.38%). NOT COMPLETE YET.
-// The 4,673 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 19,152 of 23,819 functions matched (80.41%). NOT COMPLETE YET.
+// The 4,667 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -136381,11 +136381,85 @@ const char* __cdecl strchr(int a1, int argc, const char** argv)
 
 // [TODO] 0x00493340 sub_00493340 (312 B)
 // [TODO] 0x00493480 sub_00493480 (141 B)
-// [TODO] 0x00493510 sub_00493510 (95 B)
+// ============================================================================
+// [VERIFIED] sub_00493510 (0x00493510, 95 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns a new copy of the piece of a text numbered by index, pieces being split at the separators given, or the empty text when there is none: 0x004C0DB0 finds
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00493510.cpp --va 0x00493510 --bin pc --match 'sub_00493510@'
+// bin: pc
+// va: 0x00493510
+// what: Returns a new copy of the piece of a text numbered by index, pieces being split at the separators given, or the empty text when there is none: 0x004C0DB0 finds the piece, 0x0048AA00 gives the room. A file-local (static) function: its third argument arrives in edx. getWord (0x00493800), below, is one of its three callers.
+// how: written from the game's own disassembly
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+extern "C" __declspec(dllimport) char* __cdecl strncpy(char*, const char*, unsigned int);
+extern "C" void __cdecl sub_004C0DB0(const char*, int, const char*, const char**, unsigned*);
+extern "C" char* __cdecl sub_0048AA00(unsigned int size);
+extern "C" const char DAT_0072FC64[];
+extern "C" const char DAT_0073A264[];
+
+static __declspec(noinline) const char* sub_00493510(const char* s, int index, const char* sep)
+{
+    const char* start;
+    unsigned len;
+    sub_004C0DB0(s, index, sep, &start, &len);
+    if (len == 0)
+        return DAT_0072FC64;
+    char* buf = sub_0048AA00(len + 1);
+    strncpy(buf, start, len);
+    buf[len] = 0;
+    return buf;
+}
+
+extern "C" const char* __cdecl sub_00493800(int a1, int argc, const char** argv)
+{
+    const char* a2 = argv[2];
+    return sub_00493510(argv[1], atoi(a2), DAT_0073A264);
+}
+
 // [TODO] 0x00493570 sub_00493570 (156 B)
 // [TODO] 0x00493610 sub_00493610 (293 B)
 // [TODO] 0x00493740 sub_00493740 (188 B)
-// [TODO] 0x00493800 sub_00493800 (35 B)
+// ============================================================================
+// [VERIFIED] sub_00493800 = Script::getWord (0x00493800, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command getWord: returns the piece of its first argument numbered by its second, pieces being split at a space, tab or new line. The file-local helper 0x
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00493800.cpp --va 0x00493800 --bin pc --match '_sub_00493800'
+// bin: pc
+// va: 0x00493800
+// what: Script command getWord: returns the piece of its first argument numbered by its second, pieces being split at a space, tab or new line. The file-local helper 0x00493510 does the work; being static, it gets the separators in edx.
+// how: written from the game's own disassembly
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+extern "C" __declspec(dllimport) char* __cdecl strncpy(char*, const char*, unsigned int);
+extern "C" void __cdecl sub_004C0DB0(const char*, int, const char*, const char**, unsigned*);
+extern "C" char* __cdecl sub_0048AA00(unsigned int size);
+extern "C" const char DAT_0072FC64[];
+extern "C" const char DAT_0073A264[];
+
+static __declspec(noinline) const char* sub_00493510(const char* s, int index, const char* sep)
+{
+    const char* start;
+    unsigned len;
+    sub_004C0DB0(s, index, sep, &start, &len);
+    if (len == 0)
+        return DAT_0072FC64;
+    char* buf = sub_0048AA00(len + 1);
+    strncpy(buf, start, len);
+    buf[len] = 0;
+    return buf;
+}
+
+extern "C" const char* __cdecl sub_00493800(int a1, int argc, const char** argv)
+{
+    const char* a2 = argv[2];
+    return sub_00493510(argv[1], atoi(a2), DAT_0073A264);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00493830 = Script::getWords (0x00493830, 70 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -136535,7 +136609,44 @@ extern "C" const char* sub_004938B0(int a,int b,const char** args) {
  return sub_00493740(args[1],atoi(args[2]),DAT_0073A264);
 }
 
-// [TODO] 0x004938E0 sub_004938E0 (35 B)
+// ============================================================================
+// [VERIFIED] sub_004938E0 = Script::getField (0x004938E0, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command getField: returns the piece of its first argument numbered by its second, pieces being split at a tab or new line. The file-local helper 0x004935
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004938E0.cpp --va 0x004938E0 --bin pc --match '_sub_004938E0'
+// bin: pc
+// va: 0x004938E0
+// what: Script command getField: returns the piece of its first argument numbered by its second, pieces being split at a tab or new line. The file-local helper 0x00493510 does the work; being static, it gets the separators in edx.
+// how: written from the game's own disassembly
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+extern "C" __declspec(dllimport) char* __cdecl strncpy(char*, const char*, unsigned int);
+extern "C" void __cdecl sub_004C0DB0(const char*, int, const char*, const char**, unsigned*);
+extern "C" char* __cdecl sub_0048AA00(unsigned int size);
+extern "C" const char DAT_0072FC64[];
+extern "C" const char DAT_0073A268[];
+
+static __declspec(noinline) const char* sub_00493510(const char* s, int index, const char* sep)
+{
+    const char* start;
+    unsigned len;
+    sub_004C0DB0(s, index, sep, &start, &len);
+    if (len == 0)
+        return DAT_0072FC64;
+    char* buf = sub_0048AA00(len + 1);
+    strncpy(buf, start, len);
+    buf[len] = 0;
+    return buf;
+}
+
+extern "C" const char* __cdecl sub_004938E0(int a1, int argc, const char** argv)
+{
+    const char* a2 = argv[2];
+    return sub_00493510(argv[1], atoi(a2), DAT_0073A268);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00493910 = Script::getFields (0x00493910, 70 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -136686,7 +136797,44 @@ extern "C" const char* sub_00493990(int a,int b,const char** args) {
  return sub_00493740(args[1],atoi(args[2]),DAT_0073A268);
 }
 
-// [TODO] 0x004939C0 sub_004939C0 (35 B)
+// ============================================================================
+// [VERIFIED] sub_004939C0 = Script::getRecord (0x004939C0, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command getRecord: returns the piece of its first argument numbered by its second, pieces being split at a new line. The file-local helper 0x00493510 doe
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004939C0.cpp --va 0x004939C0 --bin pc --match '_sub_004939C0'
+// bin: pc
+// va: 0x004939C0
+// what: Script command getRecord: returns the piece of its first argument numbered by its second, pieces being split at a new line. The file-local helper 0x00493510 does the work; being static, it gets the separators in edx.
+// how: written from the game's own disassembly
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+extern "C" __declspec(dllimport) char* __cdecl strncpy(char*, const char*, unsigned int);
+extern "C" void __cdecl sub_004C0DB0(const char*, int, const char*, const char**, unsigned*);
+extern "C" char* __cdecl sub_0048AA00(unsigned int size);
+extern "C" const char DAT_0072FC64[];
+extern "C" const char DAT_007399DC[];
+
+static __declspec(noinline) const char* sub_00493510(const char* s, int index, const char* sep)
+{
+    const char* start;
+    unsigned len;
+    sub_004C0DB0(s, index, sep, &start, &len);
+    if (len == 0)
+        return DAT_0072FC64;
+    char* buf = sub_0048AA00(len + 1);
+    strncpy(buf, start, len);
+    buf[len] = 0;
+    return buf;
+}
+
+extern "C" const char* __cdecl sub_004939C0(int a1, int argc, const char** argv)
+{
+    const char* a2 = argv[2];
+    return sub_00493510(argv[1], atoi(a2), DAT_007399DC);
+}
+
 // ============================================================================
 // [VERIFIED] sub_004939F0 = Script::getRecords (0x004939F0, 70 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -203920,7 +204068,25 @@ extern "C" Class_004310C0* __cdecl sub_00430570(void);
 extern "C" bool DAT_00822BFC;
 void __cdecl sub_004F1DF0(char on) { if (on && !DAT_00822BFC) return; sub_00430570()->sub_004310C0(0xD8, on != 0, 0); }
 
-// [TODO] 0x004F1E20 sub_004F1E20 (57 B)
+// ============================================================================
+// [VERIFIED] sub_004F1E20 = Script::ShowLoadingScreen (0x004F1E20, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Script command ShowLoadingScreen: reads its argument as yes or no and, unless it is yes while 0x00822BFC is clear, sends event 0xD8 with that value to the objec
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004F1E20.cpp --va 0x004F1E20 --bin pc --match '_sub_004F1E20'
+// bin: pc
+// va: 0x004F1E20
+// what: Script command ShowLoadingScreen: reads its argument as yes or no and, unless it is yes while 0x00822BFC is clear, sends event 0xD8 with that value to the object 0x00430570 returns.
+// how: written from the game's own disassembly
+// tool: claude-fable-5-2
+
+class Class_004310C0 { public: int sub_004310C0(int a1, int a2, int a3); };
+extern "C" Class_004310C0* __cdecl sub_00430570(void);
+extern "C" bool DAT_00822BFC;
+extern "C" bool __cdecl sub_004C05C0(const char* name);
+inline void ShowIt(char on) { if (on && !DAT_00822BFC) return; sub_00430570()->sub_004310C0(0xD8, on != 0, 0); }
+extern "C" void __cdecl sub_004F1E20(int a1, int argc, const char** argv) { ShowIt(sub_004C05C0(argv[1])); }
+
 // ============================================================================
 // [VERIFIED] sub_004F1E60 = Script::OpeningSequenceMissionLoadComplete (0x004F1E60, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -583773,7 +583939,24 @@ void __cdecl sub_00642480(int a1, int a2, int a3)
     sub_0063F320(*(int*)(a3 + 4));
 }
 
-// [TODO] 0x00642490 sub_00642490 (72 B)
+// ============================================================================
+// [VERIFIED] sub_00642490 = Script::MGM_GetGangNestSaveGameString (0x00642490, 72 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command MGM_GetGangNestSaveGameString: prints the six numbers 0x0063F380 points at into the text at 0x007FCDC8, eight characters each, passes it to 0x006
+// ============================================================================
+// bin: pc
+// va: 0x00642490
+// what: Script command MGM_GetGangNestSaveGameString: prints the six numbers 0x0063F380 points at into the text at 0x007FCDC8, eight characters each, passes it to 0x006DF670 and returns it.
+// how: written from the game's own disassembly
+// tool: claude-fable-5-2
+
+extern "C" int* __cdecl sub_0063F380(void);
+extern "C" void __cdecl sub_006DE930(char* buf, unsigned int count, const char* fmt, ...);
+extern "C" int __cdecl sub_006DF670(char* text, int a2);
+extern "C" char DAT_007FCDC8[0x30];
+extern "C" const char DAT_00765CEC[];
+extern "C" const char* __cdecl sub_00642490(int a1, int argc, const char** argv) { int* p = sub_0063F380(); for (int i = 0; i < 6; i++) sub_006DE930(&DAT_007FCDC8[i * 8], 9, DAT_00765CEC, p[i]); sub_006DF670(DAT_007FCDC8, 0); return DAT_007FCDC8; }
+
 // ============================================================================
 // [VERIFIED] sub_006424E0 = Script::MGM_GetGangNestDestroyed (0x006424E0, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
