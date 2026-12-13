@@ -962,6 +962,13 @@ or a push sits on the wrong side of a store to a global, declare that global `st
 (`static float DAT_007B8FE8;`). The checker still ties a static `DAT_` variable to its address: swapping
 two of the names makes the check fail.
 
+The same holds for a plain read of a global. 0x004223F0 calls a function and then reads a global: declared
+`extern`, the compiler copies the call's result out of `eax` first; file-local, it reads the global first, as
+the game does. **The portal's starter code now offers every reading a second time with its globals
+file-local** (`disasm_synth.file_local_data`), so `agent.py packet` and the easy pass try it by themselves.
+Tried on the 1,169 open PC functions of up to 160 bytes below 0x00650000, that alone matched functions the
+plain starter does not (0x0048D470, 0x00636A90, 0x0047BFB0, 0x005776B0 among them).
+
 **Which register a value that is read and pushed at once goes in** says where it was written:
 
 | The source | Register |
