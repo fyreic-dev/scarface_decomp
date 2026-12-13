@@ -1,5 +1,93 @@
 [
   {
+    "time": "2026-12-13 01:13:41",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "VehicleWaterSprayProperties::vfunc_04",
+    "va": "PC 0x0062F280",
+    "bytes": "240/240 B"
+  },
+  {
+    "time": "2026-12-13 01:13:40",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00573870",
+    "va": "PC 0x00573870",
+    "bytes": "1059/1059 B"
+  },
+  {
+    "time": "2026-12-13 01:13:38",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_0055BDB0",
+    "va": "PC 0x0055BDB0",
+    "bytes": "34/34 B"
+  },
+  {
+    "time": "2026-12-13 01:13:37",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00541560",
+    "va": "PC 0x00541560",
+    "bytes": "72/72 B"
+  },
+  {
+    "time": "2026-12-13 01:13:36",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_0052CE70",
+    "va": "PC 0x0052CE70",
+    "bytes": "66/66 B"
+  },
+  {
+    "time": "2026-12-13 01:13:35",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_005185C0",
+    "va": "PC 0x005185C0",
+    "bytes": "41/41 B"
+  },
+  {
+    "time": "2026-12-13 01:13:34",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_004F1DF0",
+    "va": "PC 0x004F1DF0",
+    "bytes": "45/45 B"
+  },
+  {
+    "time": "2026-12-13 01:13:33",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_004EF680",
+    "va": "PC 0x004EF680",
+    "bytes": "30/30 B"
+  },
+  {
+    "time": "2026-12-13 01:13:32",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_0049ACB0",
+    "va": "PC 0x0049ACB0",
+    "bytes": "38/38 B"
+  },
+  {
+    "time": "2026-12-13 01:13:31",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_004950C0",
+    "va": "PC 0x004950C0",
+    "bytes": "39/39 B"
+  },
+  {
+    "time": "2026-12-13 01:13:30",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_0040EFA0",
+    "va": "PC 0x0040EFA0",
+    "bytes": "62/62 B"
+  },
+  {
     "time": "2026-12-12 23:27:34",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1910,93 +1998,5 @@
     "symbol": "sub_004CF490",
     "va": "PC 0x004CF490",
     "bytes": "30/30 B"
-  },
-  {
-    "time": "2026-12-12 03:10:33",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_004C1900",
-    "va": "PC 0x004C1900",
-    "bytes": "48/48 B"
-  },
-  {
-    "time": "2026-12-12 03:10:32",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00434880",
-    "va": "PC 0x00434880",
-    "bytes": "68/68 B"
-  },
-  {
-    "time": "2026-12-11 20:18:09",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00706660",
-    "va": "PC 0x00706660",
-    "bytes": "20/20 B"
-  },
-  {
-    "time": "2026-12-11 20:18:07",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_006F3430",
-    "va": "PC 0x006F3430",
-    "bytes": "21/21 B"
-  },
-  {
-    "time": "2026-12-11 20:18:05",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_006F3410",
-    "va": "PC 0x006F3410",
-    "bytes": "19/19 B"
-  },
-  {
-    "time": "2026-12-11 20:18:04",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_006F33F0",
-    "va": "PC 0x006F33F0",
-    "bytes": "19/19 B"
-  },
-  {
-    "time": "2026-12-11 20:18:02",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_006F33D0",
-    "va": "PC 0x006F33D0",
-    "bytes": "21/21 B"
-  },
-  {
-    "time": "2026-12-11 20:18:00",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_006F33B0",
-    "va": "PC 0x006F33B0",
-    "bytes": "19/19 B"
-  },
-  {
-    "time": "2026-12-11 20:17:59",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_006F3390",
-    "va": "PC 0x006F3390",
-    "bytes": "21/21 B"
-  },
-  {
-    "time": "2026-12-11 20:17:57",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_006F3370",
-    "va": "PC 0x006F3370",
-    "bytes": "19/19 B"
-  },
-  {
-    "time": "2026-12-11 20:17:55",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_006F3350",
-    "va": "PC 0x006F3350",
-    "bytes": "21/21 B"
   }
 ]

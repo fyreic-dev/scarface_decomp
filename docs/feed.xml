@@ -5,8 +5,85 @@
   <link href="https://scarface-decomp.pages.dev/feed.xml" rel="self"/>
   <link href="https://scarface-decomp.pages.dev/"/>
   <id>tag:scarface-decomp.pages.dev,2026:matches</id>
-  <updated>2026-12-12T23:26:15Z</updated>
+  <updated>2026-12-13T01:13:41Z</updated>
   <author><name>Scarface decomp contributors</name></author>
+  <entry>
+    <title>VehicleWaterSprayProperties::vfunc_04 (PC, 240 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0062F280"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0062F280</id>
+    <updated>2026-12-13T01:13:41Z</updated>
+    <summary>Loads the water-spray settings: after the base step (0x004444D0), resolves the effect templates through 0x0062E260 (prop spray, two idle prop, speed spray, turn 0x0062F280 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_00573870 (PC, 1059 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00573870"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00573870</id>
+    <updated>2026-12-13T01:13:40Z</updated>
+    <summary>Builds a character: its parts, AI members, inventory owner and default flags. 0x00573870 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_0055BDB0 (PC, 34 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0055BDB0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0055BDB0</id>
+    <updated>2026-12-13T01:13:38Z</updated>
+    <summary>True when 0x0055BA40 gives a positive result for the two arguments. 0x0055BDB0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_00541560 (PC, 72 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00541560"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00541560</id>
+    <updated>2026-12-13T01:13:37Z</updated>
+    <summary>Finds the entry whose id (+4) is the value given in the list 0x0053FAB0 hands back, or 0. 0x00541560 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_0052CE70 (PC, 66 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0052CE70"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0052CE70</id>
+    <updated>2026-12-13T01:13:36Z</updated>
+    <summary>Constructor of the achieve-orientation action: runs the base constructor 0x00529500, keeps the first argument at +8 and stores the vector given, times 20, at +0 0x0052CE70 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_005185C0 (PC, 41 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005185C0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005185C0</id>
+    <updated>2026-12-13T01:13:34Z</updated>
+    <summary>Finds the instance 0x00518510 gives for the three arguments and, when found, clears its flag bit 1 at +0x94 and calls its 0x00517DC0. 0x005185C0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_004F1DF0 (PC, 45 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004F1DF0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004F1DF0</id>
+    <updated>2026-12-13T01:13:33Z</updated>
+    <summary>Unless it is turning on while 0x00822BFC is clear, sends event 0xD8 with the on/off value to the object 0x00430570 returns. 0x004F1DF0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_004EF680 (PC, 30 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004EF680"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004EF680</id>
+    <updated>2026-12-13T01:13:32Z</updated>
+    <summary>Stores the argument at 0x007C7B7C, sets the flag at 0x00822B9C, passes the argument to 0x0043D8D0 and runs 0x004F1DB0. 0x004EF680 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_0049ACB0 (PC, 38 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0049ACB0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0049ACB0</id>
+    <updated>2026-12-13T01:13:32Z</updated>
+    <summary>True when the current object at +0x124 of 0x0081CBF8 exists, lacks flag 0x20 at +0x78 and is of kind 1. 0x0049ACB0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_004950C0 (PC, 39 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004950C0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004950C0</id>
+    <updated>2026-12-13T01:13:31Z</updated>
+    <summary>Finds the object 0x00494930 gives for the first two arguments and passes the text (or an empty string) to its 0x00494800. 0x004950C0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_0040EFA0 (PC, 62 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0040EFA0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0040EFA0</id>
+    <updated>2026-12-13T01:12:18Z</updated>
+    <summary>Runs 0x0040ED20 with a1, fills the 12-byte value at a2 from the three globals at 0x007B9074, then passes a1 and a2 to 0x004BEC90. 0x0040EFA0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
   <entry>
     <title>sub_005296A0 (PC, 105 bytes) by xRostro</title>
     <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005296A0"/>
@@ -279,82 +356,5 @@
     <id>tag:scarface-decomp.pages.dev,2026:pc:0x005FAB70</id>
     <updated>2026-12-12T21:48:17Z</updated>
     <summary>Records a new value on the object and advances a timer field when it is in its active range. 0x005FAB70 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_004A1570 (PC, 76 bytes) by xRostro</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004A1570"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004A1570</id>
-    <updated>2026-12-12T21:48:17Z</updated>
-    <summary>The destructor of an object holding two members of the same kind: destroys the one at +0x10, then the one at +0x00. 0x004A1570 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_004620A0 (PC, 32 bytes) by xRostro</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004620A0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004620A0</id>
-    <updated>2026-12-12T21:48:16Z</updated>
-    <summary>Copies a seven-value block stored in the current object into the caller's buffer and returns that buffer. 0x004620A0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00426C40 (PC, 69 bytes) by xRostro</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00426C40"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00426C40</id>
-    <updated>2026-12-12T21:48:16Z</updated>
-    <summary>Returns the stored position vector, negated when the flag is set. 0x00426C40 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_0071E130 (PC, 103 bytes) by dnb4ever</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0071E130"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0071E130</id>
-    <updated>2026-12-12T21:46:45Z</updated>
-    <summary>0x0071E130 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_0072AE90 (PC, 111 bytes) by dnb4ever</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0072AE90"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0072AE90</id>
-    <updated>2026-12-12T21:45:33Z</updated>
-    <summary>Initializes a bounding box with limits of plus and minus one trillion on each axis. 0x0072AE90 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_0071E230 (PC, 103 bytes) by dnb4ever</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0071E230"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0071E230</id>
-    <updated>2026-12-12T21:45:33Z</updated>
-    <summary>Converts a fixed string to a key and stores it globally. 0x0071E230 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_0071DFB0 (PC, 103 bytes) by dnb4ever</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0071DFB0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0071DFB0</id>
-    <updated>2026-12-12T21:45:33Z</updated>
-    <summary>0x0071DFB0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00719DC0 (PC, 201 bytes) by dnb4ever</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00719DC0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00719DC0</id>
-    <updated>2026-12-12T21:45:32Z</updated>
-    <summary>Initializes a shared table of twenty angles in radians. 0x00719DC0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00708EF0 (PC, 96 bytes) by dnb4ever</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00708EF0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00708EF0</id>
-    <updated>2026-12-12T21:45:32Z</updated>
-    <summary>Converts a normalized input to a clamped integer from zero to 255 stored as a float. 0x00708EF0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_007087B0 (PC, 255 bytes) by dnb4ever</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x007087B0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x007087B0</id>
-    <updated>2026-12-12T21:45:32Z</updated>
-    <summary>Initializes two half-scale values and acquires shared device resources on demand. 0x007087B0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>pure3d::d3dSpecularShader::vfunc_25 (PC, 77 bytes) by dnb4ever</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x007072C0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x007072C0</id>
-    <updated>2026-12-12T21:45:32Z</updated>
-    <summary>Selects a shared setting and applies the cached value through the device interface. 0x007072C0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
 </feed>
