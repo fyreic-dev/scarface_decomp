@@ -487,6 +487,17 @@ near misses were wrong only in that: 0x004F1DF0 (44/45), 0x004EF680 (4/30: the l
 argument), 0x00491E50 (7/33: the same) and 0x005DCB40 (36/49: the callee is a member function of the object
 at +0xC, not a free function).
 
+**The starter now does that look-up itself** (December 2026): two more readings (`synthesize(use_shapes=True)`,
+`starter_synth.callee_shape`) read each matched callee's definition from the registry. A jump to a matched
+function hands on as many arguments as that function takes, instead of all of the caller's, and a call to a
+function matched as a member, made with `ecx` as it came in, is written as a call on `this`. 0x004EF680 and
+0x00491E50 match from the starter as it is. Measured on the 4,084 open PC functions of up to 300 bytes: the
+new readings differ from the old ones for 242 of them, and four of those match outright (0x006429B0,
+0x00642CC0, 0x0062F280 and 0x007011F0). In a sample of 14 of the rest, two came closer (one from 15 to 64 of
+71 bytes), six were the same and six were further off, which costs nothing: the closest reading is the
+one kept. A callee that is not matched, is variadic, or takes a `double`,
+an `__int64` or an object by value is left to the old readings.
+
 The `/GL` check itself (portal/tools/ltcg_verify.py) runs on Windows; it needs the `pefile` package, now in
 `portal/requirements.txt`. Under wibo 1.2.0 on Linux the 2003 linker stops at `lstrcmpiA`.
 
