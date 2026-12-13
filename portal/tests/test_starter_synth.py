@@ -320,6 +320,65 @@ def test_a_member_that_hands_its_own_this_on_is_one_of_the_readings(tmp_path):
     assert any(exact) and not exact[0], variants
 
 
+@needs_compiler
+def test_a_member_that_hands_this_on_may_use_ecx_after_the_call(tmp_path):
+    """`bool C::f(int a1, int a2) { return g(&a2, 1, a1, a2) > 0; }` with g a member: the arguments go through
+    eax and edx because ecx holds `this`, and ecx is only written below the call (the `xor ecx, ecx` of the
+    `setg`). That write used to rule the reading out (PC 0x0055BDB0, 0x004950C0, 0x005185C0)."""
+    code = (bytes.fromhex("8B 44 24 08 8B 54 24 04 50 52 6A 01 8D 44 24 14 50") + call(17, OTHER)
+            + bytes.fromhex("33 C9 85 C0 0F 9F C1 8A C1 C2 08 00"))
+    img = image_with(tmp_path, code)
+    import starter_synth as SS
+    variants = SS.synthesize_variants("sub_00011000", f"0x{FN:08X}", code, DS.disassemble(code),
+                                      relocs=D.find_relocations(code, FN, img))
+    exact = [bool(MV.verify_submission(cpp, code, FLAGS, "", fn_va=FN, image=img).get("is_exact")) for cpp in variants]
+    assert any(exact) and not exact[0], variants
+
+
+def _with_registry(monkeypatch, entries):
+    import starter_synth as SS
+    monkeypatch.setitem(SS._REPORTS, "verified_registry.json", {"entries": entries})
+    monkeypatch.setattr(SS, "_SHAPES", {})
+    return SS
+
+
+def test_callee_shape_reads_a_matched_function_s_own_definition(monkeypatch):
+    """How a matched function is called is in its verified C++: member or not, how many arguments, void or not.
+    Anything that cannot be told for sure (helpers beside it, a double, an object by value) gives None."""
+    SS = _with_registry(monkeypatch, {
+        "pc:0x00011100": {"symbol": "sub_00011100", "code": "// note\nvoid __cdecl sub_00011100(void)\n{\n}\n"},
+        "pc:0x00011200": {"symbol": "Foo::vfunc_03", "code": "class Foo { public: int vfunc_03(int a, char* b, bool c); };\n"
+                                                             "int Foo::vfunc_03(int a, char* b, bool c)\n{\n    return a;\n}\n"},
+        "pc:0x00011300": {"symbol": "sub_00011300", "code": "float __cdecl sub_00011300(double x)\n{\n    return 0;\n}\n"},
+        "pc:0x00011400": {"symbol": "Named", "code": "int a(int x) {\n return x; }\nint b(int x) {\n return x; }\n"},
+        "pc:0x00011500": {"symbol": "sub_00011500", "code": "struct V { int a, b; };\nint __stdcall sub_00011500(V v)\n{\n    return v.a;\n}\n"},
+    })
+    assert SS.callee_shape("pc", "sub_00011100") == {"member": False, "conv": "cdecl", "nargs": 0, "void": True}
+    assert SS.callee_shape("pc", "sub_00011200") == {"member": True, "conv": "thiscall", "nargs": 3, "void": False}
+    assert SS.callee_shape("pc", "sub_00011300") is None        # a double takes two stack slots
+    assert SS.callee_shape("pc", "sub_00011400") is None        # two functions, neither named for it
+    assert SS.callee_shape("pc", "sub_00011500") is None        # an object by value
+    assert SS.callee_shape("pc", "sub_00011600") is None        # not matched
+    assert SS.callee_shape("", "sub_00011100") is None
+
+
+@needs_compiler
+def test_a_jump_to_a_matched_function_hands_on_only_what_it_takes(tmp_path, monkeypatch):
+    """`void f(int a1) { g = a1; h(a1); k(); }` ends in `jmp k`. The instructions do not say whether k takes
+    f's argument; k's verified C++ does (PC 0x004EF680: no arguments). The reading that looks it up matches."""
+    other2 = OTHER + 0x10
+    SS = _with_registry(monkeypatch, {f"pc:0x{other2:08X}": {
+        "symbol": f"sub_{other2:08X}", "code": f"void __cdecl sub_{other2:08X}(void)\n{{\n}}\n"}})
+    code = (bytes.fromhex("8B 44 24 04 50 A3") + struct.pack("<I", DATA) + call(10, OTHER)
+            + bytes.fromhex("83 C4 04") + b"\xE9" + struct.pack("<i", other2 - (FN + 18 + 5)))
+    img = image_with(tmp_path, code)
+    variants = SS.synthesize_variants("sub_00011000", f"PC 0x{FN:08X}", code, DS.disassemble(code),
+                                      relocs=D.find_relocations(code, FN, img))
+    exact = [bool(MV.verify_submission(cpp, code, FLAGS, "", fn_va=FN, image=img).get("is_exact")) for cpp in variants]
+    assert any(exact) and not exact[0], variants
+    assert f"sub_{other2:08X}();" in variants[exact.index(True)]
+
+
 def test_two_returns_that_store_the_same_global_are_one_store(tmp_path):
     """A Create() that keeps what it made in a global: `if (p) { t = p->Init(); } else { t = 0; } g = t; return t;`.
     Written as two stores, the 0 goes in as a constant (mov [g], 0) instead of through eax."""

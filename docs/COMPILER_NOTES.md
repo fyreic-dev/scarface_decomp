@@ -447,6 +447,7 @@ the same registers for the same source. When a near miss differs only in registe
 | What the original shows | What the source was |
 |---|---|
 | The arguments go into `eax` and `edx`, never `ecx`, and nothing loads `ecx` before a call (0x0055BDB0, 0x004950C0, 0x005185C0) | **`this` passed straight through**: the function is a member, and the call is to another member of the same object (`return sub_0055BA40(&a2, 1, a1, a2) > 0;` inside the class). `ecx` holds `this` the whole time, so the compiler can't use it. A free `__stdcall` function with the same body compiles to `ecx`, and so does a member that calls a free function. No compiler switch changes this. |
+| The same, and the portal's starter did not find it | Fixed in December 2026: the starter's `this`-handed-on reading used to give up when `ecx` was written anywhere in the function; it now only looks above the call. `packet`, **Match the easy ones** and the workbench's starter all get it. A scan of the 280 open PC functions of that shape (up to 400 bytes) matched three more from the starter alone: 0x0040EFA0, 0x00541560 and 0x0068B510. |
 | A register other than `ecx` for the first value in a function that has no reason to avoid `ecx` (0x004AEDF0) | A member function whose `this` is unused. Same idea, weaker: try it when the one above doesn't fit. |
 | `fld [param]; fmul [constant]` where yours loads the constant first (0x0054C020, 0x004AC050, 0x004CC6B0) | The constant is a **literal** (`41.0f`, `0.1f`, km/h to m/s `0.27777779f`, degrees to radians `0.017453292f`), not an `extern` variable at its address. |
 | A constructor whose member stores come **after** the vtable store (0x004CC830, 0x004DB640, 0x00528420) | Those members are a small struct with its **own inline constructor** (`Vector(0, 1, 0)`, an identity quaternion, four zeroed words). Plain assignments are moved above the vtable store. |
@@ -455,7 +456,55 @@ the same registers for the same source. When a near miss differs only in registe
 | `new (heap) T(this)` with no exception frame (0x0057DCE0) | The placement `operator new(size, heap)` has **no matching `operator delete`** declared. Declaring one, even empty, adds the frame. |
 | `dynamic_cast` of a looked-up handle with the look-up called first and one `add esp, 0x1c` (0x0050C2D0, 0x0050C2A0) | The looked-up pointer goes into a local (or an inline template helper) before the cast. Written inside the cast, the cast's own arguments are pushed first. |
 | `and edx, 0xf; cmp dl, 1` on a 4-bit field where yours shifts or masks differently (0x0049ACB0) | A **signed** bit-field (`int m_Kind : 4`), compared as `1 == x->m_Kind`. The order of the two sides changed the bytes too; the permuter found both. |
+| A constant kept in a register (`or ebp, -1` for two `-1` stores) loaded **just before its first use**, where yours loads it many stores earlier (0x00573870, the last 64 bytes of a 1,059-byte constructor) | The members from that first use on are **one sub-object with its own inline constructor** (`struct Field40C { ...; Field40C() : a(0), b(0), c(0xFFFFFFFF), d(-1.0f), e(-1) {} };`). As plain members of the class, the compiler hoists the load to the top of the straight run of stores. Try the groupings around the first use: here +0x40C..+0x418 gave 1059/1059, +0x410..+0x418 gave 1044 and +0x408..+0x418 gave 1050. |
+| Every byte matches but check says an address in the exception frame `could not be tied` (0x00573870) | A destructor called from an unwind step belongs to a class with a plain name. Name that class for the destructor's address (`Class_00571570` for the base whose destructor the first unwind step jumps to) and say in a comment what the type information calls it. |
 | A bitset loop that clears words with `mov [p], 0` in a counted loop (0x004A17C0) | A plain `for` over the words; MSVC 7.1 does not turn it into `rep stosd`. |
+
+### What stops a final call from becoming a jump (probed, December 2026)
+
+A function whose last statement is a call normally ends in `jmp callee`. Fourteen variants of one function
+(0x004F1DF0's shape: `f(a, b, c)->g();` as the last statement) were compiled to see what keeps the `call`:
+
+| Variant | Ending |
+|---|---|
+| callee returns `void`, `int`, `__int64`, a pointer; caller returns the same type; callee virtual; call through an inline wrapper; the address of a parameter taken earlier | `jmp` |
+| callee returns `float` or `double` and the caller is `void` | `call; fstp st(0); ret` |
+| callee returns `bool`/`char`, caller returns `int` | `call; movzx eax, al; ret` |
+| callee returns a struct by value | `call; add esp, 8; ret` |
+| a local object with a destructor, or a `try` block | the frame's epilogue after the call |
+
+None of these gives a bare `call; ret`, and neither does `/GL`. The answer for 0x004F1DF0 was simpler,
+and it is the rule to remember: **a call cannot become a jump when the callee pops more stack arguments
+than the caller received.** The three pushes above the first call belonged to the *second* call: the code
+was `sub_00430570()->sub_004310C0(0xD8, on != 0, 0)`, a member function taking three arguments (it returns
+with `ret 0xC`), called on the object a no-argument function returns. Read as `f(0xD8, on, 0)->g()` it
+matched 44 of 45 bytes.
+
+**Before writing a call, look up what it calls.** When the callee is already matched, its verified C++ in
+`reports/verified_registry.json` says how many arguments it takes, whether it is a member function and what
+it returns (`python portal/agent.py packet` prints its code when you ask for the callee's address). Four
+near misses were wrong only in that: 0x004F1DF0 (44/45), 0x004EF680 (4/30: the last callee takes no
+argument), 0x00491E50 (7/33: the same) and 0x005DCB40 (36/49: the callee is a member function of the object
+at +0xC, not a free function).
+
+**The starter now does that look-up itself** (December 2026): two more readings (`synthesize(use_shapes=True)`,
+`starter_synth.callee_shape`) read each matched callee's definition from the registry. A jump to a matched
+function hands on as many arguments as that function takes, instead of all of the caller's, and a call to a
+function matched as a member, made with `ecx` as it came in, is written as a call on `this`. 0x004EF680 and
+0x00491E50 match from the starter as it is. Measured on the 4,084 open PC functions of up to 300 bytes: the
+new readings differ from the old ones for 242 of them, and four of those match outright (0x006429B0,
+0x00642CC0, 0x0062F280 and 0x007011F0). In a sample of 14 of the rest, two came closer (one from 15 to 64 of
+71 bytes), six were the same and six were further off, which costs nothing: the closest reading is the
+one kept. A callee that is not matched, is variadic, or takes a `double`,
+an `__int64` or an object by value is left to the old readings.
+
+The `/GL` check itself (portal/tools/ltcg_verify.py) runs on Windows; it needs the `pefile` package, now in
+`portal/requirements.txt`. Under wibo 1.2.0 on Linux the 2003 linker stops at `lstrcmpiA`.
+
+### Tools
+
+`python portal/scripts/listing.py work/pc_XXXXXXXX.cpp` prints the compiler's own listing for the target
+function: each line of your C++ above the instructions it became, with a `*` where the game's byte differs.
 
 ### The permuter
 
@@ -463,7 +512,8 @@ the same registers for the same source. When a near miss differs only in registe
 the project's own check scores at least as well, like the N64 projects' decomp-permuter. It swaps
 neighbouring statements and the two sides of `+ * & | == !=`, flips comparisons, changes types within a
 family (`int`/`unsigned`, `char`/`bool`, ...), rewrites increments, inverts `if`/`return` pairs and `?:`,
-pulls a returned expression into a local, toggles `const`, and turns a `__stdcall` function into a member
+pulls a returned expression into a local, toggles `const`, turns `return c ? x : y` into an `if` and back,
+chains or unchains assignments (`a = b = 0`), regroups sums, takes the left side of a comparison into a local, and turns a `__stdcall` function into a member
 together with the functions it calls (the `this` pass-through above). It found 0x0055BDB0 from 30/34 in ten
 tries. It writes the best version to `work/<name>.perm.cpp` and never records anything: read the result,
 tidy it, then `check` and `keep` it as usual. `-n` sets the number of tries, `--seed` makes a run

@@ -1365,10 +1365,19 @@ class Lifter:
                 writes.setdefault(reg, []).append(k)
         self.writes = writes
         self.ecx_explicit = any(ins[k].mn != "call" for k in writes.get("ecx", []))
+        self.ecx_explicit_at = sorted(k for k in writes.get("ecx", []) if ins[k].mn != "call")
         self.entry_live = live_in[0] if blocks else set()
         self.thiscall = self.is_method or ("ecx" in self.entry_live and "ecx" in self._read_before_write())
         if getattr(self, "pass_this", False) and not self.thiscall:
             self.thiscall = True        # a member function that hands its own `this` on (see synthesize_variants)
+        if getattr(self, "use_shapes", False) and not self.thiscall:
+            for k, x in enumerate(ins):     # it calls a function known to be a member, with ecx as it came in
+                if x.mn in ("call", "jmp") and x.ext and not any(j < k for j in self.ecx_explicit_at) \
+                        and not any(ins[j].mn == "call" for j in range(k)):
+                    sh = callee_shape(getattr(self, "game", ""), x.ext)
+                    if sh and sh["member"]:
+                        self.thiscall = True
+                        break
         if self.thiscall and not self.is_method:
             self.names["cls"] = "Class_" + (f"{self.va:08X}" if self.va is not None else "Unknown")
             self.is_method = True
@@ -2738,20 +2747,37 @@ class Lifter:
             self.used_pushes = kept + list(taken)
         return args, cleanup is not None and n > 0
 
+    def ecx_written_before(self, x: Insn) -> bool:
+        """True when an instruction other than a call sets ecx above this call. A write below it (the
+        `xor ecx, ecx` of a `setg`, the `mov ecx, eax` for a later method call) says nothing about what ecx
+        holds here: 0x0055BDB0, 0x004950C0 and 0x005185C0 hand `this` on in their first call and use ecx
+        afterwards."""
+        at = self.index.get(x.off, 0)
+        return any(k < at for k in self.ecx_explicit_at)
+
     def do_call(self, x: Insn, tail: bool = False) -> bool:
         op = x.ops[0] if x.ops else None
+        shape = callee_shape(getattr(self, "game", ""), x.ext) if getattr(self, "use_shapes", False) and x.ext else None
         if tail:
-            args: List[E] = [Arg(k) for k in range(1, self.max_arg_for_tail() + 1)]
+            # a jump to a matched function hands on as many arguments as that function takes (0x004EF680 jumps
+            # to a function without any); otherwise all of this function's own
+            n_tail = shape["nargs"] if shape else self.max_arg_for_tail()
+            args: List[E] = [Arg(k) for k in range(1, n_tail + 1)]
             caller_pops = False
         else:
             args, caller_pops = self.args_for_call(x)
         convn = "cdecl" if caller_pops or not args else "stdcall"
+        if shape and not shape["member"] and tail:
+            convn = shape["conv"]
         ecx = self.reg.get("ecx")
         method_obj = ecx if (self.ecx_set and not caller_pops and ecx is not None
                              and not isinstance(ecx, (Unknown, Num))) else None
         if (method_obj is None and getattr(self, "pass_this", False) and not self.ecx_set and not caller_pops
-                and x.ext and not self.ecx_explicit):
+                and x.ext and not self.ecx_written_before(x)):
             method_obj = This()         # ecx still holds this function's own `this`: a call to another method
+        if (method_obj is None and shape and shape["member"] and self.thiscall and not self.ecx_set
+                and not caller_pops and x.ext and not self.ecx_written_before(x)):
+            method_obj = This()         # the callee is matched as a member function: the same, known not guessed
         call: Optional[Call] = None
         eh_owner = None
         if x.ext and isinstance(op, Imm) and not args and not tail and any(o.get("tail") for o in self.eh_local.values()) \
@@ -3281,6 +3307,53 @@ _IMAGES: Dict[str, object] = {}
 _POPS: Dict[Tuple[str, int], Optional[int]] = {}
 
 
+_SHAPES: Dict[Tuple[str, int], Optional[dict]] = {}
+_SHAPE_DEF = re.compile(
+    r'^(?:extern\s+"C"\s+)?(?:(?:static|inline|__declspec\([^)]*\))\s+)*'
+    r'(?P<ret>[A-Za-z_][\w:<>, ]*?[\s*&]+)(?P<cc>__cdecl|__stdcall|__fastcall|__thiscall)?\s*'
+    r'(?P<name>(?:[A-Za-z_]\w*::)*[A-Za-z_]\w*)\s*\((?P<params>[^(){};]*)\)\s*(?:const\s*)?(?:throw\(\)\s*)?\{', re.M)
+_SHAPE_WORD = {"int", "unsigned", "signed", "char", "short", "long", "bool", "float", "const", "void"}
+
+
+def callee_shape(game: str, ext: Optional[str]) -> Optional[dict]:
+    """What the verified C++ of an already matched function says about how it is called:
+    {"member": bool, "conv": "cdecl" | "stdcall" | "thiscall", "nargs": int, "void": bool}, read from its
+    definition in reports/verified_registry.json; None when the function is not matched, its definition
+    cannot be told apart from the helpers beside it, it is variadic, or a parameter may take more than one
+    stack slot (a double, an __int64, an object passed by value). The registry is only read when a starter
+    asks (synthesize(use_shapes=True))."""
+    m = re.match(r"sub_([0-9A-Fa-f]{8})$", ext or "")
+    if not game or not m:
+        return None
+    va = int(m.group(1), 16)
+    if (game, va) in _SHAPES:
+        return _SHAPES[(game, va)]
+    out: Optional[dict] = None
+    try:
+        e = (_report("verified_registry.json").get("entries") or {}).get(f"{game}:0x{va:08X}")
+        code = e.get("code", "") if isinstance(e, dict) else ""
+        code = re.sub(r"/\*.*?\*/|//[^\n]*", "", code, flags=re.S)
+        defs = [d for d in _SHAPE_DEF.finditer(code)
+                if d.group("ret").split()[0] not in ("return", "else", "new", "delete", "typedef", "struct", "class")]
+        last = (e.get("symbol", "") if isinstance(e, dict) else "").split("::")[-1]
+        own = [d for d in defs if d.group("name").split("::")[-1] in (last, f"sub_{va:08X}")]
+        pick = own[-1] if own else defs[0] if len(defs) == 1 else None
+        if pick is not None:
+            params = pick.group("params").strip()
+            parts = [] if params in ("", "void") else [q.strip() for q in params.split(",")]
+            simple = all(("*" in q or "&" in q or all(w in _SHAPE_WORD for w in re.findall(r"[A-Za-z_]\w*", q)[:-1] or [q]))
+                         and "..." not in q and "double" not in q and "__int64" not in q for q in parts)
+            member = "::" in pick.group("name")
+            cc = (pick.group("cc") or "").lstrip("_")
+            if simple and cc != "fastcall":
+                out = {"member": member, "conv": "thiscall" if member else (cc or "cdecl"), "nargs": len(parts),
+                       "void": pick.group("ret").strip() == "void"}
+    except Exception:
+        out = None
+    _SHAPES[(game, va)] = out
+    return out
+
+
 def callee_pops(game: str, ext: Optional[str]) -> Optional[int]:
     """How many bytes of arguments a function of the game takes off the stack itself (its `ret N`), read
     from the game's own file; None when the game file is not here or it cannot be told."""
@@ -3649,11 +3722,20 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
     each and keep the one that matches. Today the second reading differs in whether the function
     returns what is in eax: the instructions alone do not always say. The third reads the function as a
     member function that never touches ecx and calls other members with the same `this`: such a
-    function looks like a plain one, but the compiler keeps ecx free, which changes its registers."""
+    function looks like a plain one, but the compiler keeps ecx free, which changes its registers. Then the
+    readings that look up the functions it calls: one already matched says in its verified C++ how many
+    arguments it takes and whether it is a member function (callee_shape)."""
     out: List[str] = []
     for flip, pass_this in ((False, False), (True, False), (False, True)):
         try:
             code = synthesize(symbol, va_label, target, disasm, relocs, flip_value=flip, pass_this=pass_this)
+        except Exception:
+            continue
+        if code not in out:
+            out.append(code)
+    for flip in (False, True):          # what the functions it calls are known to be, where they are matched
+        try:
+            code = synthesize(symbol, va_label, target, disasm, relocs, flip_value=flip, use_shapes=True)
         except Exception:
             continue
         if code not in out:
@@ -3849,7 +3931,8 @@ def member_order(cpp: str) -> str:
 
 def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str], relocs=None,
                flip_value: bool = False, pass_this: bool = False, switch_goto: bool = False,
-               ctor_inits: bool = False, base_stores: bool = False, real_ctors: bool = False) -> str:
+               ctor_inits: bool = False, base_stores: bool = False, real_ctors: bool = False,
+               use_shapes: bool = False) -> str:
     m = re.search(r"0x([0-9A-Fa-f]+)", va_label or "")
     va = int(m.group(1), 16) if m else None
     thunk = adjustor_thunk(target, va)
@@ -3865,6 +3948,7 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
     lf.ctor_inits = ctor_inits
     lf.base_stores = base_stores
     lf.real_ctors = real_ctors
+    lf.use_shapes = use_shapes
     lf.game = (va_label or "").split(" 0x")[0].strip().lower() if " 0x" in (va_label or "") else ""
     lf.eh = eh_frame_for(lf.game, va)
     lf.has_vptr = lf.own_slot is not None
