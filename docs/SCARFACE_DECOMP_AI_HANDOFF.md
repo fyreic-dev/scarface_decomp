@@ -118,6 +118,17 @@ A partial match is reported as `matched / total` bytes with a per-byte diff; use
   `fstp` to the stack and then integer moves: a temporary assigned afterwards. `c = d = e` stores `d` first.
   Inline float-to-int (`fnstcw .. fistp`) is `/G7`; `call __ftol2` for `(int)` is `/G6`. An `int` in a float
   compare is the side loaded, so read that compare the other way round.
+* **Copies and fills:** a struct of up to 24 bytes copies as load/store pairs, 28 and more as `rep movsd`;
+  `*p = *q`, `memcpy(p, q, sizeof)` and a copy-initialised local are the same bytes, so do not try them against
+  each other. `rep movsd` is never a loop; `rep stosd` is a `memset`, an initialiser or a plain fill loop
+  (41 turns and more, or a run-time count). `mov [x],0` then `rep stosd` at x+4 with one dword less is
+  `T x = {0};`; `mov byte [x],0` then a fill from x+1 is `char x[N] = "";`. Zeroing up to 40 bytes is
+  `xor eax,eax` and stores. `strlen` with `inc` is `/G6`, with `add r,1` `/G7`.
+* **Switches:** four or more compares give a jump table, fewer a chain of tests. With a table, write the case
+  bodies in the order of the game's code and put the default anywhere (it always goes last). With a chain
+  (`sub r,a; je; sub r,b; je`), the order you write the cases in does not matter: do not try it. `sub reg,0`
+  before `je` is always a switch whose lowest case is 0. `cmp; jne next; body; jmp end` repeated is an
+  `if`/`else if` chain, not a switch. The jump table and byte table count in the function's size.
 * **A read or a push on the wrong side of a store to a global**, with everything else right: declare that
   global `static` in the file (`static float DAT_007B8FE8;`) instead of `extern`. The compiler moves a read
   above a store only when the stored global is file-local and its address is never taken.

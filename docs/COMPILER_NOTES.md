@@ -79,7 +79,7 @@ text stamped out many times: get one right, then copy it and change the addresse
 | the vtable store **before** the member work, in a constructor or destructor written with plain stores | Put the member work in an inline member or inline template: `m_Block.Clear();` or `Release(m_Object);` with `template <class T> inline void Release(T*& p) { if (p) { p->vfunc_01(); p = 0; } }`. Plain stores get moved around the vtable store. |
 | `je` skipping only the call, the clear always done | `if (p) p->vfunc_01(); p = 0;` |
 | `mov ecx,[g]; test ecx,ecx; je; push esi; mov esi,ecx; call dtor; push esi; call free` | An inline `void Delete() { Destroy(); Free(this); }` member, used as `if (g) { g->Delete(); g = 0; }` |
-| three `mov reg,[a+k]; mov [b+k],reg` pairs in a row | A vector struct with a **hand-written** `operator=` copying one member at a time. |
+| three `mov reg,[a+k]; mov [b+k],reg` pairs in a row | A 12-byte vector struct copied whole. Between two pointers the compiler's own copy and a hand-written `operator=` give the same three pairs, so try the plain struct first; they differ only where "The compiler's own copy against a hand-written one" says (a member copied out, two copies in a row, passing by value). More than six pairs in a row is never the compiler's block copy. |
 | `mov eax,[ebp+10h]; mov edx,[ebp+0Ch]; ..` three pushes of the three argument slots, no jump | One **12-byte struct passed by value**, its three members passed on. |
 | `rep movsd` of 16 words into `this` | `*this = other;` on a 64-byte class. |
 | a deleting destructor (`test byte ptr [esp+8],1; je; push esi; call free`) | A real `virtual ~Class()` with a class `operator delete` works when the class has run-time type information; match on the `??_G..` name. |
@@ -160,8 +160,9 @@ They cannot match until something else is fixed. Skip them and say why in one wo
   (0x005542D0, 0x0054BC40). A table entry that goes where the default goes is a case in the source too: write it
   as `case 4: case 5: goto done;` with `done:` after the switch, or the compiler drops it and the table shrinks
   (0x00555190). A result set to 0 before the `cmp` is `int r = 0; switch ... return r;` (0x00537F40).
-  Case bodies come out in the order they are written, so write them in the order of the game's code
-  (0x006FE310); `movzx eax, byte ptr [eax+bytes]; jmp [eax*4+table]` is a sparse switch, written the same way
+  With a jump table the case bodies come out in the order they are written, so write them in the order of
+  the game's code (0x006FE310); the default goes last wherever it is written, and with a chain of tests
+  instead of a table the order written does not matter at all (see "The order of the bodies"); `movzx eax, byte ptr [eax+bytes]; jmp [eax*4+table]` is a sparse switch, written the same way
   (0x004092D0, 0x004BC080). An explicit case that does what the default does still keeps its own entry
   when the table gives it one: write the case as well as the default (0x00586460). Two cases with the same
   code that stay separate in the game (`jmp sub_X` twice) called two functions the linker later folded into
@@ -1993,6 +1994,391 @@ against a load and `test`.)
    triple stores above were not read one by one.
 4. Two members through two different pointers: "the higher offset is loaded" holds in tests but only in 210 of
    349 places in matched functions. Treat it as a tendency.
+
+### Block copies and fills
+
+Measured on 13 December 2026 with cl 13.10.3052 and the project's flags (`/G7`, and the same with `/G6`):
+about 2,700 small test compiles, 93 matched functions compiled again with their case blocks moved, and the
+19,146 matched PC functions as a check. "Corpus" means those matched functions, read against the game's own
+bytes. Every table in this section and the next is checked by `portal/tests/test_copies_and_switches.py`
+(64 tests), wherever the compiler can run.
+
+#### A copy of a whole struct: moves up to 24 bytes, `rep movsd` above
+
+The compiler cuts a block into pieces: dwords, then one word, then one byte. **Six pieces or fewer are plain
+moves. Seven or more are `rep movsd`.** So 24 bytes is the last size done with moves (22 is too: five dwords
+and a word), and 28 is the first with `rep movsd` (so are 23, 25, 26 and 27). `/G6` and `/G7` give the same
+bytes. The type of the members does not matter: ints, floats, shorts and chars of one size copy the same way.
+336 compiles (every size from 1 to 44, four places, both flags), no exception. Corpus: 171 `rep movsd` with
+a constant count, none under 7 dwords.
+
+| Size | `*p = *q` (p in `ecx`, q in `edx`) |
+| ---: | :--- |
+| 4 | `mov eax,[edx]` / `mov [ecx],eax` |
+| 8 | first dword through `eax`, last through `edx` |
+| 12, 16, 20, 24 | one pair `mov eax,[edx+k]` / `mov [ecx+k],eax` for each dword, low address first; the last pair uses `edx` |
+| 28 and up | `push esi` / `push edi` / `mov edi,ecx` / `mov ecx,N/4` / `mov esi,edx` / `rep movsd` / `pop edi` / `pop esi` |
+| not a multiple of 4 | after `rep movsd`: `movsw` for 2 left over, `movsb` for 1, `movsw` then `movsb` for 3 |
+
+Where the copy is changes the registers, not the cut-off:
+
+| Place | 12 to 24 bytes | 28 bytes and up |
+| :--- | :--- | :--- |
+| between two globals | three loads first, through `eax`, `ecx`, `edx`, then the stores; then the next three | `mov ecx,N/4` / `mov esi,offset B` / `mov edi,offset A` / `rep movsd` |
+| into a local that is passed on | loads and stores mixed, through `eax`, `edx`, and `ecx` last | `mov esi,ecx` / `mov ecx,N/4` / `lea edi,[esp+..]` / `rep movsd` |
+| into a member of `this` | an `add ecx,off`, then offsets from 0; pairs through `edx`, the last through `eax` | `lea edi,[ecx+off]` / `mov ecx,N/4` / `rep movsd` |
+
+**These spellings give the same bytes** (7 sizes, both flags, 56 compiles): `*p = *q`,
+`memcpy(p, q, sizeof(S))`, `S t = *q`, `S t(*q)`, `S t; t = *q`, `S t; memcpy(&t, q, sizeof t)`. You cannot
+tell a struct assignment from a `memcpy` of a constant size.
+
+#### What stops the block copy
+
+| The source has | The bytes show |
+| :--- | :--- |
+| a struct with a member whose class has its own `operator=` | pairs of moves for every dword, however big (48 bytes: 12 pairs, no `rep movsd`) |
+| a class **with a vtable** | never one block. The compiler's `operator=` copies **member by member**, from +4 (the vtable pointer is not copied) |
+| .. its `int` and `float` members | one pair of moves each |
+| .. a member that is a plain struct of 28 bytes or more | that member's own `rep movsd` (`lea esi,[edx+off]` / `lea edi,[eax+off]` / `mov ecx,N/4`), with the moves for the other members before and after it |
+| .. a member that is a raw array (`int m[16]`) | **a loop, one element a turn** (`mov ecx,[esi+edx]` / `mov [edx],ecx` / `add edx,4` / `sub edi,1` / `jne`); up to ten elements are pairs of moves |
+| a class without a vtable (a constructor, a destructor or a base class change nothing) | one block: 64 bytes are `mov ecx,0x10` / `rep movsd` |
+
+So **more than six `mov reg,[a+k]` / `mov [b+k],reg` pairs in a row are not a compiler-made block copy**.
+They are a member with a hand-written `operator=`, a class with a vtable copied member by member, or a
+loop the compiler unrolled (ten turns or fewer). And a `rep movsd` that covers only part of an object, with
+single moves round it, is `*this = other` on a class with a vtable. (When the compiler's `operator=` is big
+it is also made as a function of its own and called.) 12 compiles.
+
+#### The compiler's own copy against a hand-written one (12-byte vector)
+
+A hand-written `operator=` or copy constructor that copies member by member gives the **same bytes** as the
+compiler's own copy in the plain cases: pointer to pointer, global to global, a local copy that is passed on
+(4 of 9 places tried). It differs here:
+
+| Place | Compiler's own copy | Hand-written, member by member |
+| :--- | :--- | :--- |
+| a member copied out (`A = p->v`) | `add ecx,4` first, then offsets 0, 4, 8 | offsets 4, 8, 0xC from the object, no `add` |
+| two copies in a row (`p[0] = q[0]; p[1] = q[1];`) | each copy steps the pointers (`add edx,0xC` / `add ecx,0xC`), offsets 0, 4, 8 twice | offsets run on: 0 to 0x14 |
+| passed by value | the last two pieces are loaded, then stored: `mov edx,[ecx+4]` / `mov ecx,[ecx+8]` / `mov [eax+4],edx` / `mov [eax+8],ecx` | strictly load, store, load, store |
+| three vectors in one struct (36 bytes) | `rep movsd` of 9 | nine pairs of moves |
+| returned by value | the place to build it comes on the stack (`mov eax,[esp+4]` .. `ret 4`) | the place comes first, in `ecx` (the class is no longer plain) |
+
+#### Floats: through an integer register, or through the FPU
+
+The kind of copy does not decide this. A compiler-made copy, a member-by-member copy and a hand-written
+`operator=` all move floats through integer registers. **A float goes through the FPU only when its value
+has to wait**: it is read, and something else is stored before it is written. 44 compiles; not counted on
+the corpus.
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `*p = *q`, or `p->x = q->x; p->y = q->y; p->z = q->z;` | `mov eax,[edx]` / `mov [ecx],eax` .. no FPU |
+| a float argument stored, or passed on (`p->x = a;`, `g(a)`) | `mov eax,[esp+4]` / `mov [ecx],eax`, or `push eax` |
+| an inline setter or constructor fed from another object: `p->Set(q->x, q->y, q->z)` | `fld [edx+8]` / `mov eax,[edx]` / `fld [edx+4]` / `mov [ecx],eax` / `fstp [ecx+4]` / `fstp [ecx+8]`: the first value through `eax`, the two that wait through the FPU |
+| float locals read first, stored after | the same mix of `fld` and `mov` |
+| one value stored in two places (`p->x = p->y = q->z;`) | `fld` / `fst` / `fstp` |
+| `*p = V(a, b, c)` | a temporary built on the stack with integer moves, then copied with integer moves |
+| a `double` member assigned | always `fld qword` / `fstp qword` |
+| a struct of doubles assigned whole | integer moves, dword by dword |
+| a float passed where a double is wanted | `fld dword` / `sub esp,8` / `fstp qword [esp]` |
+
+#### Passing and returning a struct by value
+
+| Size | Passed (`use(*q)`) | Returned (`return *q;`) |
+| ---: | :--- | :--- |
+| 4, 8 | pushed, high dword first: `mov eax,[ecx+4]` / `mov ecx,[ecx]` / `push eax` / `push ecx` | in `eax`, or `eax` and `edx`; no hidden argument. Only for a plain struct: with a constructor it is built through a pointer |
+| 12 to 24 | `sub esp,N` / `mov eax,esp` / moves through `edx`, the last through `ecx` | through the pointer the caller passes; that pointer comes back in `eax` |
+| 28 and up | `sub esp,N` / `mov ecx,N/4` / `mov edi,esp` / `rep movsd` (`esi` set before) | `mov edi,eax` / `mov ecx,N/4` / `rep movsd` |
+
+`*p = g();` with a big struct: the callee builds it in a temporary on the caller's stack, and the caller
+then copies it with `rep movsd` from `eax` into `p`. `M t = g();` copies it the same way.
+
+#### `memcpy` and `memset` (intrinsics are on: `/O2` implies `/Oi`)
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `memcpy(p, q, K)`, K a constant | exactly what a struct copy of K bytes gives (above). Corpus: K of 28 and more, 27 of 27 are `rep movsd` with `ecx` = K/4; K of 24 and less, 3 of 3 are not |
+| `memcpy(p, q, n)` | `mov ecx,n` / `mov eax,ecx` / `shr ecx,2` / `rep movsd` / `mov ecx,eax` / `and ecx,3` / `rep movsb`. The copy of n is in `edx` when `eax` is wanted for the result |
+| `memcpy(p, q, n * 4)` | `mov ecx,n` / `rep movsd` only: no `shr`, no byte tail |
+| `memmove` (constant or not) | a call |
+| `memset(p, 0, K)`, up to ten pieces (40 bytes, or 38) | `xor eax,eax`, then one store for each piece through `eax` / `ax` / `al`, low address first. A lone dword is `mov [p],0` |
+| `memset(p, 0, K)`, eleven pieces and more (39, 41, 44 ..) | `mov edi,p` / `mov ecx,K/4` / `xor eax,eax` / `rep stosd`, then `stosw` and `stosb` for what is left. Only `edi` is saved |
+| `memset(p, 0, n)` | `mov ecx,n` / `shr ecx,2` / `xor eax,eax` / `rep stosd` / `mov ecx,n` / `and ecx,3` / `rep stosb` |
+| `memset(p, 0xFF, K)` | the same with `or eax,0xFFFFFFFF` |
+| `memset(p, c, K)`, c not a constant | the byte is spread first: `mov dl,al` / `mov dh,dl` / `mov eax,edx` / `shl eax,16` / `mov ax,dx`, then `rep stosd` |
+
+The cut-off for a fill is ten stores, not six. 110 compiles, both flags the same. Corpus: 36 `rep stosd`
+with a constant count, none under 12 dwords; `memset(x, 0, K)` with K of 44 and more, 13 of 13 have
+`rep stosd` with `ecx` = K/4; with K of 40 and less, 5 of 5 have none.
+
+#### Zeroing and initialisers
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `S x; memset(&x, 0, sizeof x);` (64 bytes) | `xor eax,eax` / `mov ecx,0x10` / `lea edi,[x]` / `rep stosd`: the **whole** size |
+| `S x = {0};` or `int a[16] = {0};` | `mov dword ptr [x],0` (an immediate), then a fill of the rest: `mov ecx,0xF` / `lea edi,[x+4]` / `rep stosd`. **One dword less than the size, starting 4 bytes in** |
+| `S x = {0};`, 12 to 44 bytes | `xor eax,eax`, register stores for all but the first member, and the first member as `mov [x],0` in among them (8 bytes: two register stores; 4 bytes: one immediate) |
+| `char buf[64] = "";` or `= {0}` | `mov byte ptr [buf],0` / `mov ecx,0xF` / `lea edi,[buf+1]` / `rep stosd` / `stosw` / `stosb`: 63 bytes from buf+1. Corpus: 6 of 6 |
+| `char buf[64] = "hello";` | the text copied from the string (`mov eax,[str]` / `mov cx,[str+4]` and their stores), then the rest zeroed: `mov ecx,0xE` / `lea edi,[buf+6]` / `rep stosd` / `stosw` |
+| `char buf[] = "hello world";` | dword moves from the string, nothing zeroed |
+| `char buf[64]; buf[0] = 0;` | `mov byte ptr [buf],0` and nothing else |
+| `int a[16] = {1, 2, 3};` | `mov [a],1` / `mov [a+4],2` / `mov [a+8],3`, then a fill of the other 13 |
+| `int a[8] = {1,2,3,4,5,6,7,8};`, `float a[4] = {1,2,3,4};` | one immediate store for each value, low address first; floats as their bit patterns (`0x3F800000`) |
+| a `static const` table | no stores at all: the address of the data is used |
+
+So `rep stosd` right after one immediate store to the address just below it is an `= {0}` or `= ""`
+initialiser. The same count with no immediate store is a `memset`.
+
+**Member-by-member stores of one constant.** One or two stores are immediates
+(`mov [ecx],0` / `mov [ecx+4],0`). Three or more through a pointer usually load the constant into a register
+first: `xor eax,eax` (or `mov eax,5`, or `or eax,-1`) and then `mov [ecx+k],eax` for each. The stores keep
+the order of the source; `a = b = c = d = 0` stores right to left. Corpus: 920 places with `xor reg,reg` and
+three or more stores of it.
+
+This one has exceptions, and they are not settled. The same three stores stayed immediates when the
+function's result was alive in `eax` across them (and four did; six took `edi`). Float constants written
+into a **local** stay immediates (`mov [esp+k],0` three or twelve times in a row), while int zeros into a
+local go through a register. Two stores to globals already use a register. Corpus: 24 runs of three
+immediate zeros through a pointer, none of four or more; 27 runs of three to six into stack slots. Read
+three or more immediates in a row as "a constructor or initialiser list filling a local, or no register was
+free", and try both.
+
+#### Loops that fill, loops that copy
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `for (i = 0; i < N; i++) p[i] = 0;` with N up to 40 | straight stores, one for each element (chars are joined into dwords: five chars are a dword and a byte) |
+| the same with N of 41 and more | `mov ecx,N` / `xor eax,eax` / `rep stosd` (for chars, `ecx` = N/4 and a tail) |
+| the same with a count only known at run time | `test n,n` / `jle` / `mov ecx,n` / `xor eax,eax` / `rep stosd` |
+| filling with another value (`p[i] = v`, `p[i] = 1.0f`) | the same, with `mov eax,v` |
+| `while (p < e) *p++ = 0;` | `rep stosd` too, the count worked out from the two pointers |
+| a loop with three stores in the body (a vector), run-time count | stays a loop: `xor esi,esi`, three stores, `add`, `sub ecx,1` / `jne`. With a constant count of 4: twelve straight stores |
+| a loop counting down (`for (i = n - 1; i >= 0; i--)`), run-time count | stays a loop |
+| `for (i = 0; i < N; i++) p[i] = q[i];` | **never `rep movsd`**. Ten turns or fewer: pairs of moves. More, or a run-time count: a loop |
+
+395 compiles. Corpus: loops in the source of 0x004A17C0, 0x006F7190, 0x006DE750 and 0x004CFE80 are
+`rep stosd` in the game. So `rep stosd` is a `memset`, an initialiser, **or a plain loop**; `rep movsd` is a
+struct copy or a `memcpy`, never a loop.
+
+An array of vectors with a constructor that zeroes: 2 or 8 elements give immediate stores for every float;
+16 give a loop of three stores. An initialiser list (`float m[16] = {1,0,0,0, ..}`) gives 16 immediate
+stores in order. The same matrix as "loop of zeros, then the diagonal" gives `xor eax,eax`, 16 register
+stores, then the four `0x3F800000`. As `memset` then the diagonal: `rep stosd`, then the four.
+
+#### String functions
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `strlen(s)` | `lea edx,[ecx+1]` / `mov al,[ecx]` / `add ecx,1` / `test al,al` / `jne` / `sub ecx,edx`. **`/G6` has `inc ecx`** where `/G7` has `add ecx,1` |
+| `strlen("hello")` | the number |
+| `strcpy(d, s)` | `sub esi,eax` (d minus s) then `mov cl,[eax]` / `mov [esi+eax],cl` / `add eax,1` / `test cl,cl` / `jne` |
+| `strcpy(d, "abc")` | `mov dword ptr [d],0x636261`; a longer text is dword moves from the string |
+| `strcat(d, s)` | a `strlen` loop on s, a second byte loop to the end of d (`add ecx,-1` first; `dec ecx` under `/G6`), then `shr ecx,2` / `rep movsd` / `and ecx,3` / `rep movsb` |
+| `strcmp(a, b)` | a loop that compares two bytes a turn (`add eax,2` / `add esi,2`), ending `xor eax,eax` on one side and `sbb eax,eax` / `sbb eax,-1` on the other |
+| `strcmp(a, "hello") == 0` | `mov edi,offset text` / `mov ecx,6` / `xor eax,eax` / `repe cmpsb`: the length plus one. Corpus: 7 of 7 |
+| `memcmp(a, b, 16) == 0` | `mov ecx,4` / `repe cmpsd`; with a run-time size `repe cmpsb` then `sbb eax,eax` / `sbb eax,-1` |
+| `strncpy`, `strncmp`, `_stricmp`, `strchr`, `memmove` | calls |
+
+* `inc` against `add reg,1` in the `strlen` loop tells `/G6` from `/G7`: corpus 79 of 79.
+* In `strcmp`, `/G7` compares with memory (`cmp dl,[esi]`) and `/G6` loads first (`mov bl,[esi]` /
+  `cmp dl,bl`, with `ebx` saved). Corpus 16 of 18: two `/G6` functions (0x006F5860, 0x005ABF90) have the
+  memory form. The two-register form is a safe sign of `/G6`; the memory form is not a safe sign of `/G7`.
+* `repne scasb` never came out of this compiler at `/O2` (0 of about 2,700 compiles), and the game's whole
+  code has the byte pair once. Do not look for a source form that gives it.
+* Built for size (`/O1`) nothing is expanded: `strlen`, `strcpy`, `memset` and `memcpy` are calls, and a
+  12-byte struct copy is `movsd` / `movsd` / `movsd` with no `rep`. No matched function has a bare `movsd`.
+
+#### You see this, write that
+
+| The bytes show | Write |
+| :--- | :--- |
+| `mov ecx,N` / `rep movsd`, N of 7 and more, maybe `movsw` / `movsb` after | a struct assignment or `memcpy` of 4N (+2, +1) bytes. Either spelling works |
+| `shr ecx,2` / `rep movsd` / `and ecx,3` / `rep movsb` | `memcpy` with a run-time size; after two byte loops it is `strcat` |
+| up to six load/store pairs through `eax`, the last through another register | a struct of up to 24 bytes copied whole |
+| seven or more pairs in a row | a member with its own `operator=`, or a short copy loop |
+| `add reg,off` before the pairs, offsets from 0 | the compiler's own copy of a member; without the `add`, a hand-written one |
+| `fld` / `fld` / .. / `fstp` / `fstp` with no arithmetic | values read before any is stored: an inline `Set(a.x, a.y, a.z)` or constructor |
+| `xor eax,eax` / `mov ecx,N` / `rep stosd` | `memset(p, 0, 4N)`, or a loop of N zero stores (N of 41 and more) |
+| `mov [x],0` then `rep stosd` at x+4 with one dword less | `T x = {0};` |
+| `mov byte [x],0` then `rep stosd` at x+1, `stosw`, `stosb` | `char x[N] = "";` |
+| `xor eax,eax` and up to ten stores of `eax` | `memset` of up to 40 bytes, or the members set to 0 one by one (the order of the stores is the order of the source), or a loop of up to 40 turns |
+| `mov al,[r]` / `inc r` or `add r,1` / `test al,al` / `jne` | `strlen` (and it names the flag) |
+
+
+### Switch statements
+
+#### Which form a switch takes
+
+Count the **compares the switch would need**: 1 for a case value on its own, 2 for a run of neighbouring
+values that share one body (`case 1: case 2: case 3:`), however long the run.
+
+| The switch has | The bytes show |
+| :--- | :--- |
+| fewer than 4 compares | a chain of tests, no table |
+| 4 or more, and highest minus lowest is 254 or less | one jump table: `cmp reg,high-low` / `ja default` / `jmp [reg*4+table]` |
+| the same, with many holes | a byte table as well: `movzx eax,byte ptr [reg+bytes]` / `jmp [eax*4+table]` |
+| highest minus lowest is 255 or more | compares that split the values (`cmp reg,K` / `jg` / `je`), with a table or a chain for each part |
+
+Whether there is a `default` makes no difference. `/G6` and `/G7` choose the same form. Corpus: the form
+(none, plain table, two tables) worked out from the case values of the source is right for 124 of 124
+matched functions with one switch (50 chains, 60 plain tables, 14 with a byte table), and the constant of
+the bounds check is "highest minus lowest" for 74 of 74.
+
+**Plain table or byte table.** With r = highest minus lowest plus one, and b = the number of different
+case bodies (the default not counted): the byte table is used when **3r > 4(b + 3)**. That is the smaller
+of the two in bytes (4r against r + 4(b + 1) + 8). 141 of 141 compiles with one body for each case, 31 more
+with shared bodies; it is the rule the corpus check above uses.
+
+| Cases | Form |
+| :--- | :--- |
+| 0, 1, 2, 3 | table of 4 |
+| 0, 1, 2, 8 (4 bodies, r = 9) | plain table of 9: the holes point at the default |
+| 0, 1, 2, 9 (r = 10) | byte table of 10, jump table of 5 |
+| 8 bodies over 14 values / over 15 | plain / byte table |
+| 12 bodies over 20 / over 21 | plain / byte table |
+| `case 1: case 2: case 3:` one body, `case 4: case 5: case 6:` another (r = 6) | plain table of 6 |
+| the same over 7 values | byte table of 7, jump table of 2 |
+| 0, 1, 2, 3 and 254 | byte table of 255: the widest there is |
+| 0, 1, 2, 3 and 255 | no table: compares |
+
+#### The bounds check and the rebase
+
+The value is moved so the lowest case is 0, then checked without sign: `cmp reg,N` / `ja default`, N being
+highest minus lowest. With the lowest case 0 there is no rebase.
+
+| Where the value is | Lowest case 5 | Lowest case 1 |
+| :--- | :--- | :--- |
+| just loaded (`mov eax,[esp+4]`, a global, a call's result) | `add eax,-5` | `/G7`: `add eax,-1`. `/G6`: `dec eax` |
+| in a register that is kept (`this` in `ecx`, an argument in `ecx`) | `lea eax,[ecx-5]` | `lea eax,[ecx-1]` |
+| lowest case negative (-2) | `add eax,2` | |
+| lowest case 200 | `add eax,0xFFFFFF38` | |
+
+No `sub` comes before a table: 0 in the compiles, and in the corpus 79 tables have `add reg,-N` (35),
+`dec` (2, both `/G6`), `lea` (3) or nothing (39). `add reg,-1` is `/G7` only (15 of 15).
+
+The type of the value shows in the load: `movsx eax,byte ptr` for `char`, `movzx eax,byte ptr` for
+`unsigned char`, `movsx` / `movzx eax,word ptr` for the shorts, a plain `mov` for an `int` or an `enum`. A
+bit-field is `shr` and `and` first (`shl` / `sar` when signed). The bounds check stays even when every
+value has a case (`and eax,7` / `cmp eax,7` / `ja`). An `__int64` is checked in halves (`test eax,eax` /
+`jl` / `jg`, then the low half).
+
+#### Where the tables are, and the function's size
+
+The jump table comes straight after the function's last instruction, on a 4-byte boundary. The gap is
+filled with `nop` (1 byte), `mov edi,edi` (2) or `lea ecx,[ecx]` (3). With two tables the jump table is
+first and the byte table follows it at once, with nothing after it.
+
+**The tables are part of the function.** The registry's size runs to the end of the last table: corpus 87
+of 87 functions with a jump table have it inside `[va, va+size)`, at an address that divides by 4, and the
+size ends exactly where the last table ends (16 of 16 with a byte table end at "byte table + N + 1"). The
+gap was 0 bytes 29 times, `nop` 13, `mov edi,edi` 25, `lea ecx,[ecx]` 20.
+
+In the byte table the bodies are numbered by rising case value, and the default has the highest number, so
+the default is the last entry of the jump table. The `ja` goes to the same place.
+
+#### The order of the bodies
+
+| Form | Order in the bytes |
+| :--- | :--- |
+| jump table (plain or with a byte table) | the case bodies **in the order of the source**; the **default body last**, wherever it is written |
+| chain of tests | the default body first (it is what the last test falls into), then the cases **from the highest value down**. The order of the source does not matter |
+| split by compares | part by part in rising order; inside a table part the source order, inside a chain part highest first |
+
+* The default stays where it is written only when the case above falls into it. A default that falls into
+  a case is moved to the end together with that case.
+* Without a default the last test of a chain is `jne end`, and the highest case follows it.
+* Corpus, by recompiling matched functions with their case blocks moved: with a table, moving the default
+  left the bytes the same in 22 of 22, and reversing the cases changed them in 60 of 63 (the other three
+  have one body besides the default's). With a chain, reversing the cases left the bytes the same in 30 of
+  30, and moving the default in 11 of 11.
+* In chains of the corpus the `je` targets fall as the tests go on in 27 of 34. The other seven have two
+  cases with one body, a fall-through, or an empty case.
+
+#### What each way of writing a case does
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `return x;` in each case | the same bytes as `r = x; break;` in each case and `return r;` after: each body ends in its own `ret` |
+| `int r = 99;` before, no default | `mov eax,99` between the `cmp` and the `ja` |
+| `case 0: case 1:` with one body | two entries with one target |
+| the same code written twice in two cases | folded: also two entries with one target. You cannot tell which was written |
+| a case that falls through | its entry points a little above the next body |
+| `case 4: break;` at the top end, no default (or `default: break;`) | no entry: the table is one shorter |
+| `case 4: default:` together | no entry for 4 |
+| `case 4: f(); break; default: f(); break;` | an entry for 4 that goes where the default goes |
+| `case 4: goto done;` with `done:` after the switch | an entry for 4 |
+| `case 1: break;` in the middle | an entry that points at the end of the switch |
+
+So a table one longer than the cases you can see has a last case with code of its own that matches the
+default's, or a `goto`. (0x005DE3F0 and 0x005BD950 are like this in the corpus.)
+
+#### A chain of tests: `sub` or `cmp`
+
+The tests are in rising order of the case values, whatever the source order. The compiler takes the form
+with fewer bytes and `cmp` on a tie: 680 of 680 pairs and triples.
+
+| Cases | Tests |
+| :--- | :--- |
+| 0, 1, 2 | `sub eax,0` / `je` / `sub eax,1` / `je` / `sub eax,1` / `je`. `/G6`: `dec eax` for each `sub eax,1` |
+| 5, 6, 7 | `sub eax,5` / `sub eax,1` / `sub eax,1` |
+| 1, 5, 9 | `sub eax,1` / `sub eax,4` / `sub eax,4`: each test subtracts the gap |
+| 10, 20, 30 | `cmp eax,10` / `cmp eax,20` / `cmp eax,30` |
+| 0, 10, 20 | `test eax,eax` / `cmp eax,10` / `cmp eax,20` |
+| 100, 200, 300 | `sub eax,100` three times (a `cmp` with 200 needs four more bytes) |
+| -1, 0, 1 | `cmp eax,-1` / `test eax,eax` / `cmp eax,1` |
+| `case 1: case 2: case 3: case 4:` one body | a range test: `test eax,eax` / `jle default` / `cmp eax,4` / `jg default` |
+
+In short: neighbours (a gap of 1 or 2), or a first value of 1 or 2, give `sub`. Values further apart that
+fit a byte give `cmp`.
+
+* `sub reg,0` before a `je` is always a switch whose lowest case is 0: corpus 26 of 26 functions.
+* `dec reg` in a chain is `/G6` and `sub reg,1` is `/G7`: corpus 47 of 47.
+* Of 61 `sub` chains in the corpus, 53 are in functions with a `switch` in their text, 7 include a libpng
+  file that has the switch, and one (0x005858C0) was matched with `r -= 1; if (r) ..` written out by hand.
+
+#### A switch or an `if` chain
+
+| | `switch` (no table) | `if (x == a) .. else if (x == b) .. else ..` |
+| :--- | :--- | :--- |
+| the tests | all first, each `je body` | each test is followed by its own body: `cmp` / `jne next` / body / `jmp end` |
+| their order | rising value | the order of the source |
+| the bodies | default first, then highest value down | the order of the source, the `else` last |
+| the form of a test | `sub` chains where that is shorter; `sub reg,0` for 0 | always `cmp reg,K` (`test reg,reg` for 0) on the unchanged value |
+| two values, one body | neighbours become a range test (`test` / `jle` / `cmp reg,2` / `jle body`) | `x == 1 \|\| x == 2` is `cmp reg,1` / `je` / `cmp reg,2` / `je` |
+| a range | `test eax,eax` / `jle` / `cmp eax,4` / `jg` for cases 1 to 4 | `x >= 1 && x <= 4` is `cmp eax,1` / `jl` / `cmp eax,4` / `jg` |
+
+A `cmp` chain alone does not say "switch": of 114 chains of two or more `cmp reg,K` / `je` on one register
+in the corpus, 13 are in functions with a switch. Look at where the bodies are. The switch's range test for
+cases 1 to 4 is the same bytes as `if (x > 0 && x <= 4)` (compiled both ways: identical).
+
+#### You see this, write that
+
+| The bytes show | Write |
+| :--- | :--- |
+| `cmp reg,N` / `ja D` / `jmp [reg*4+T]`, N+1 entries | a switch on values 0 to N; a hole is an entry equal to D |
+| `add reg,-K` or `lea r2,[reg-K]` before it | the lowest case is K |
+| `movzx r,byte ptr [reg+B]` / `jmp [r*4+T]` | the same switch with holes: read the byte table to get each value's body; the highest number is the default |
+| bodies after the `jmp [..]` | your case blocks in that order; put the default anywhere |
+| `sub reg,a` / `je` / `sub reg,b` / `je` .. | a switch of at most three compares; the cases are a, a+b, ..; the body after the last test is the default (or the highest case when the last jump is `jne`); the order you write them in does not matter |
+| `cmp reg,K` / `jg` / `je` then more tests | a switch whose values are far apart; K is one of the cases |
+| a table entry that goes where `ja` goes, at the top of the range | a case with its own copy of the default's code, or `goto` |
+| `mov eax,K` between the `cmp` and the `ja` | `int r = K;` before the switch, no default |
+| `cmp` / `jne next` / body / `jmp end`, again and again | an `if` / `else if` chain, not a switch |
+
+#### Not settled (copies, fills and switches)
+
+* When three or more stores of one constant stay immediates instead of going through a register (see
+  "Zeroing"). It follows which registers are free; no rule that holds everywhere was found.
+* Which case value becomes the `cmp reg,K` / `jg` / `je` of a split switch. It is the middle value when the
+  parts are alike (10 cases in two groups: the first of the upper group), but with 0 to 5 and 500 it is 500.
+  The five matched functions with values over 255 apart were left out of the corpus check.
+* Chains with negative case values gave `cmp` in the two sets tried; the byte rule would say `sub`.
+* The FPU rule for float copies comes from small test functions only (44 compiles).
+* How many elements of an array of objects are constructed with straight stores before it becomes a loop
+  (8 are, 16 are not).
+* The 40-turn limit for a fill loop was measured with one store in the body.
+* The register orders in the copy tables are for the simple functions shown; a busy function uses other
+  registers, but the cut-offs and the order of the addresses stay.
 
 ### Tools
 
