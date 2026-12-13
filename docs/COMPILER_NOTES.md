@@ -452,7 +452,7 @@ the same registers for the same source. When a near miss differs only in registe
 | `fcom; ...; mov [x], ...` that stores the value it already had (0x004E6AD0, 0x004CD230) | A conditional that assigns the member to itself: `m_v = (1.0f < m_v) ? m_v : 1.0f;`. `if (m_v <= 1.0f) m_v = 1.0f;` drops the self-store. |
 | `new (heap) T(this)` with no exception frame (0x0057DCE0) | The placement `operator new(size, heap)` has **no matching `operator delete`** declared. Declaring one, even empty, adds the frame. |
 | `dynamic_cast` of a looked-up handle with the look-up called first and one `add esp, 0x1c` (0x0050C2D0, 0x0050C2A0) | The looked-up pointer goes into a local (or an inline template helper) before the cast. Written inside the cast, the cast's own arguments are pushed first. |
-| `and edx, 0xf; cmp dl, 1` on a 4-bit field where yours shifts or masks differently (0x0049ACB0) | A **signed** bit-field (`int m_Kind : 4`), compared as `1 == x->m_Kind`. The order of the two sides changed the bytes too; the permuter found both. |
+| `and edx, 0xf; cmp dl, 1` on a 4-bit field where yours shifts or masks differently (0x0049ACB0) | A bit-field compared as `1 == x->m_Kind`, the constant on the left. It is the order that does it: `field == 1` gives `and dl, 0xf`, one byte shorter. `int` and `unsigned` fields give the same bytes here (measured 13 December, see "Bit-fields wider than one bit"). |
 | A constant kept in a register (`or ebp, -1` for two `-1` stores) loaded **just before its first use**, where yours loads it many stores earlier (0x00573870, the last 64 bytes of a 1,059-byte constructor) | The members from that first use on are **one sub-object with its own inline constructor** (`struct Field40C { ...; Field40C() : a(0), b(0), c(0xFFFFFFFF), d(-1.0f), e(-1) {} };`). As plain members of the class, the compiler hoists the load to the top of the straight run of stores. Try the groupings around the first use: here +0x40C..+0x418 gave 1059/1059, +0x410..+0x418 gave 1044 and +0x408..+0x418 gave 1050. |
 | Every byte matches but check says an address in the exception frame `could not be tied` (0x00573870) | A destructor called from an unwind step belongs to a class with a plain name. Name that class for the destructor's address (`Class_00571570` for the base whose destructor the first unwind step jumps to) and say in a comment what the type information calls it. |
 | A bitset loop that clears words with `mov [p], 0` in a counted loop (0x004A17C0) | A plain `for` over the words; MSVC 7.1 does not turn it into `rep stosd`. |
@@ -696,8 +696,410 @@ two of the names makes the check fail.
 `eax` and then `ecx` means both reads are written inside their calls in the function's own body: no
 locals, no inline helper taking the text.
 
+### The order of two instructions that do not depend on each other
+
+Inside one stretch of code with no jump in it, the compiler sorts the instructions again from what each
+needs and from how slow it thinks each one is. **The order of two independent statements in the source
+does not show**: about 40 pairs were swapped and every pair gave the same bytes. The one exception is a
+store followed by a read that might touch the same memory; those keep the source's order (see the section
+above).
+
+What does change the order is how slow the compiler takes a float instruction to be. After a slow one it
+moves ready integer instructions in front of whatever waits for the result. And **the same
+`fmul dword ptr [address]` counts as slower or quicker by what the address is**:
+
+| The float instruction before the compare reads | Order |
+| :--- | :--- |
+| a float literal (`* 0.125f`, `/ 8.0f`) | the integer `and` first, then `fcomp` |
+| a `const` whose value this file gives (`static const`, a const table) | `and`, then `fcomp` |
+| a member, or an argument on the stack | `and`, then `fcomp` |
+| a global whose value the compiler cannot see (`extern float`, `extern const float`, a non-const `static`) | `fcomp`, then `and` |
+| nothing (no arithmetic before the compare), or `fchs` | `fcomp`, then `and` |
+
+Found on 13 December 2026 from 0x0054CD70 (the car AI's check for being stuck), which was 6 bytes short
+for exactly this: the game compares first and masks the sign bit after. About 900 compiles. Changing the
+helpers, the scopes, the keywords, the statement order and every switch left the order alone; reading the
+0.125 as a variable (`extern const float DAT_00746134;`) gave the game's.
+
+So when two neighbouring instructions are swapped and everything else is the game's, do not reorder
+statements. Look at the float instruction just before: if it reads a constant from an address, declare that
+address as an `extern const float` and use it by name instead of writing the number. The effect is relative:
+one more or one fewer integer instruction in the same stretch can flip it as well, so check by compiling.
+
 Every table in the sections above is checked by `portal/tests/test_compiler_facts.py`, which compiles
 each case again wherever the compiler can run.
+
+### Bit fields, flags and integer arithmetic
+
+Measured on 13 December 2026 with cl 13.10.3052 under both flag rows (`/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4` and
+the same with `/G6`): 292 compiles, about 5,500 small functions. Every rule was then looked for in the
+9,956 matched PC functions that have their own source (6,027 matched on the `/G6` row, 3,929 on `/G7`).
+"Compiles" below counts test functions; "corpus" counts matched game functions or instructions in them.
+Each rule is checked by `portal/tests/test_bits_and_ints.py` (45 tests), which compiles the cases again
+wherever the compiler can run.
+
+The first thing to take from this section: **most of what looks like a different way of writing a flag or
+an increment is the flag row, not the source.** Settle `/G6` or `/G7` first, then read the source off the
+bytes.
+
+#### 1. /G6 or /G7, told from integer code
+
+Same source, two rows. Seen in every test compile of the form; the corpus columns count instructions.
+
+| The source | `/G7` | `/G6` | Corpus `/G7` | Corpus `/G6` |
+| :--- | :--- | :--- | ---: | ---: |
+| `x++`, `x += 1` on a register | `add eax, 1` | `inc eax` | 1,646 `add/sub r,1`; real `inc/dec r`: 4, all inside signed `% 2^n` | 796 `inc/dec`; 0 `add/sub r,1` |
+| the same on a member or global | `add dword ptr [m], 1` | `inc dword ptr [m]` | 310; 0 `inc [m]` | 20 `inc/dec [m]`; 0 real `add [m],1` |
+| `x--` on a register or through a pointer | `add ecx, -1`, `add dword ptr [ecx+4], -1` | `dec` | 92 + 86; 0 `sub [reg+N],1` | 0 |
+| `x--` on a global or a stack local | `sub dword ptr [G], 1`, `sub dword ptr [esp+N], 1` | `dec` | 22 + 20 | 0 |
+| `x * 2`, `x << 1` after another step | `add eax, eax` | `shl eax, 1` | 467 `add r,r`; 0 `shl r,1` | 10 `shl r,1`; 6 `add r,r` |
+| `x * 7`, `x * 100`, `x * 1000` | `lea`/`sub`/`add`/`shl` chain | `imul eax, eax, 7` | 13 real `imul r,r,N`, every N is 6000 or more | 23 |
+| `if (m == 0)`, `if (m < 0)`, member with an offset | `cmp dword ptr [ecx+4], 0` | `mov eax, [ecx+4]` / `test eax, eax` | 1,833 `cmp [reg+N],0` (stack slots not counted) | 0 byte or dword `cmp [reg+N],0`; 1,443 load + `test` |
+| `if (flags & 0x80)` (bit 7 of a byte) | `test byte ptr [m], 0x80` | `mov al, [m]` / `test al, al` / `js` | 17 | 0 |
+| `if (flags & 0x200)` on a dword | `test byte ptr [m+1], 2` | `mov eax, [m]` / `test ah, 2` | 1 `test ah` (a local copy, see 2) | 34 |
+| `if (flags & 0x20000)` on a dword | `test byte ptr [m+2], 2` | `test dword ptr [m], 0x20000` | 0 dword tests in 326 | 14, all in libpng 0x006B8290..0x006BC960 |
+| `flags \|= 0x200` on a dword | `or byte ptr [m+1], 2` | `or dword ptr [m], 0x200` | 0 dword `or`/`and` of one bit above bit 6 | 8 |
+| two bits changed at once in a dword | `and al, 0xFD` / `or al, 1` | `and eax, 0xFFFFFFFD` / `or eax, 1` | | |
+| `return a == b;` (two ints) | `xor edx,edx; cmp; sete dl; mov al,dl` | `sub eax,[b]; neg eax; sbb eax,eax; inc eax` | | |
+| a bit-field or `unsigned char` read into an `int` | `mov al, [m]` / `and eax, 1` | `xor eax, eax` / `mov al, [m]` / `and eax, 1` | | 10 |
+| a run-time value stored in a bit-field | `xor dl, [m]` / `and dl, 2` / `xor [m], dl` | `mov al, [m]` / `xor dl, al` / `and dl, 2` / `xor al, dl` / `mov [m], al` | | |
+
+Exceptions found, all checked:
+
+* `/G6` does compare in memory when the address is a bare register (`cmp dword ptr [ecx], 0`; corpus 72)
+  and for every 16-bit compare (`cmp word ptr [m], 0`; corpus 24). Two more corpus cases use an index.
+* `/G7` does use `imul r, r, N` when the chain would be too long: 6000, 7777, 10000, 18000, 100000 in test
+  compiles (1000 is still a chain of 8). 59 constants up to 3600 compiled, none with `imul`.
+* Bytes that are really a jump table (or the filler after a function) decode as `inc`/`dec`/`imul`/`add`:
+  37 of the 41 `/G7` "inc/dec" hits, two `/G7` `imul` hits (0x004A6AF0, 0x0069E270) and the one `/G6`
+  `add [m], 1` hit (0x006B8290) are that. The other 4 `/G7` hits are the signed `% 2^n` form.
+* When the function already has the constant 1 in a register, the increment is `add [m], edi` (corpus
+  0x00413B10, 0x00414120, 0x00596AA0, 0x006DE310), and a one-bit set is `or byte ptr [m], bl`
+  (0x005503E0, 0x005CCD30).
+
+`x++`, `++x`, `x += 1` and `x = x + 1` give the same bytes (4 spellings x 2 rows, and 4 spellings of the
+decrement). The source cannot be told apart; do not spend tries on it.
+
+#### 2. One-bit flags
+
+A one-bit bit-field and a plain flag word tested with `&` give **the same bytes** for a test, a set and a
+clear. What shows is the size of the declared type, not "bit-field or mask". Compiles: 55 declarations
+(`bool`, `unsigned`, `int`, `unsigned char`, `char`, `unsigned short`, `short` bit-fields and `unsigned`,
+`int`, `unsigned short`, `unsigned char` flag words, bit 0 to 31) x 13 operations x 2 rows = 1,430
+functions.
+
+| The source has | `/G7` bytes | Notes |
+| :--- | :--- | :--- |
+| `if (p->flag)`, `if (p->f & 4)`, any type | `test byte ptr [m + bit/8], 1 << bit%8` / `je` | 7 bit positions x 3 kinds, no exception. `/G6`: see table 1. |
+| `if (!p->flag)` | the same with `jne` | |
+| `p->flag = true`, `f \|= 4`; `bool`, `char`, `short` typed | `or byte ptr [m], 4` | |
+| the same; `int` or `unsigned` typed, bit 0..6 | `or dword ptr [m], 4` (`83 49 xx 04`) | bit 7 and up: `or byte ptr [m+k], ..` |
+| `p->flag = false`, `f &= ~4` | `and byte ptr [m], 0xFB` / `and dword ptr [m], 0xFFFFFFFB` | same split |
+| `p->flag = b` (run-time `bool` or `int`) | `[shift b]` / `xor b, [m]` / `and b, mask` / `xor [m], b` | the xor-and-xor merge. The unit's top bit: `mov old,[m]` / `and old,0x7F..` / `shl b,N` / `or` / `mov [m]` |
+| `if (b) f \|= 4; else f &= ~4;` | `test dl,dl` / `je` / `or ..` / `ret` / `and ..` | a branch, two endings |
+| `f = (f & ~4) \| (b ? 4 : 0)` | `neg edx` / `sbb edx,edx` / `and edx,4` / `or` / `mov [m]` | |
+| `p->flag = !p->flag` (bit-field) | `mov eax,[m]` / `mov edx,eax` / `not edx` / `xor edx,eax` / `and edx,mask` / `xor edx,eax` / `mov [m],edx` | 7 instructions |
+| `f ^= 0x200` (flag word) | `xor dword ptr [m], 0x200` | not narrowed to a byte, on either row |
+| `p->flag = q->flag`, unsigned or `bool` | `mov eax,[q]` / `xor eax,[p]` / `and eax,mask` / `xor [p],eax` | |
+| the same, `int flag : 1` (signed) | `mov eax,[q]` / `shl eax,k` / `sar eax,k` / then the same | the shift pair is the sign |
+| `return p->flag;` from a `bool` function, `bool` field | `mov al,[m]` / `shr al,k` / `and al,1` | bit 0: no `shr`; bit 7: no `and` |
+| `if (p->flag) return false; return true;` | `mov al,[m]` / `shr al,k` / `not al` / `and al,1` | |
+| `return p->flag;` as `int`, `unsigned` field | `mov eax,[m]` / `shr eax,k` / `and eax,1` | |
+| `return p->flag;` as `int`, `int flag : 1` | `mov eax,[m]` / `shl eax,31-k` / `sar eax,31` | the value is 0 or -1 |
+| `if (!p->b) { p->b = true; .. }`, `if (p->a) p->b = true;` | `mov al,[m]` / `test al,2` / `jne` / `or al,2` / `mov [m],al` | test and set of one unit with nothing between: the set is done in the register |
+
+You see this, write that:
+
+| The game has | Write |
+| :--- | :--- |
+| `or dword ptr [m], 4` (bit 0..6) | An `unsigned`/`int` bit-field or flag word. A `bool x : 1` cannot give it. |
+| `or byte ptr [m], 4` where `[m]` is the first byte of the flags | A `bool`/`unsigned char` bit-field or a byte flag member (or a `short` one). On `/G7` an `unsigned` one would have been a dword `or`. |
+| `or byte ptr [m+1], 2` on `/G7` | Either type; look at how bit 0..6 of the same flags are set elsewhere. |
+| `or dword ptr [m], 0x200` (four-byte constant) | The `/G6` row and a dword flags member. |
+| `test dword ptr [m], imm32` on a `/G7` function | The mask has bits in two different bytes (`f & 0x101`). One bit never gives it. |
+| `xor/and/xor` against the member | A bit-field assigned a run-time value. A flag word needs `if/else` or `neg/sbb` to do the same. |
+| `shl r,k` / `sar r,k` before a bit-field is used | The field is signed (`int x : n`). |
+| `mov al,[m]` / `test al,al` / `js` on a `/G7` function | The flags were copied to a local first (`unsigned char v = m_Flags; if (v & 0x80)`), corpus 0x0049E4D0. Same for `mov eax,[m]` / `test ah, 9` (0x004B6920). |
+| `or al, 2` / `mov [m], al` after a `test al, ..` | The set sits right after a test of the same flags, in one `if`. |
+| `or byte ptr [m], bl` | A plain set; `bl` already holds the same constant for another use. |
+
+Corpus, source by source (`corpus_bits.py` reads the bit-field declarations out of each matched source):
+69 statements `field = true/false` on one-bit fields in matched functions. 34 are the single instruction
+the table gives. 35 are merged with a neighbour or done in a register after a test; the 8 functions behind
+them were read and all follow the rules of this section and the next. None has the other operand size.
+48 conditions on one-bit fields: 32 are the byte test, 16 read the bit as a value (`shr`/`and`).
+
+#### 3. Bit-fields wider than one bit
+
+Compiles: 44 declarations x 14 operations x 2 rows = 1,120 functions (3 and 6 bits, at the bottom, the
+middle and the top of `unsigned`, `int`, `unsigned char`, `signed char`, `unsigned short`, `short`).
+
+| The source has | Bytes (`/G7`) |
+| :--- | :--- |
+| `return p->f;` unsigned | `mov eax,[m]` / `shr eax,pos` / `and eax,mask` (bottom field: no `shr`; top field: no `and`) |
+| `return p->f;` signed | `mov eax,[m]` / `shl eax,32-pos-width` / `sar eax,32-width` |
+| `if (p->f == 2)` | `mov eax,[m]` / `and al,mask<<pos` / `cmp al,2<<pos` : compared in place, never shifted. Signed and unsigned alike. |
+| `if (2 == p->f)` | `and eax,mask` / `cmp al,..` : the `and` is on the whole register, one byte longer |
+| `if (p->f == 0)`, `if (p->f)` | `test byte ptr [m+k], mask` |
+| `if (p->f > 2)` unsigned | `and al,mask` / `cmp al,2<<pos` / `jbe` |
+| `if (p->f > 2)` signed | `and al,0xFC` / `shl eax,k` / `cmp eax,0x40000000` / `jle` |
+| `if (p->f == v)`, two compares of one field, `switch (p->f)` | the field is taken out first (`shr`/`and`, or `shl`/`sar`), then `cmp` |
+| `p->f = 0` | `and dword ptr [m], ~mask` |
+| `p->f = 7` (all ones, unsigned) | `or dword ptr [m], mask` |
+| `p->f = 3` (anything else) | `mov eax,[m]` / `and al,0xEF` / `or al,0x0C` / `mov [m],eax`: only the bits that must change (`/G6`: `and eax,0xFFFFFFEF` / `or eax,0x0C`) |
+| `p->f = v` | `lea eax,[edx*4]` / `xor eax,[m]` / `and eax,mask` / `xor [m],eax` (top field: `and`/`shl`/`or`/`mov`) |
+| `p->f++` | `lea edx,[eax+1]` / `xor edx,eax` / `and edx,7` / `xor edx,eax` / `mov [m],edx` |
+
+Reading it backwards: `and al, 0x3F` / `cmp al, 2` is a field compared with a constant written
+`field == 2`; `and eax, 0xF` / `cmp al, 1` is `1 == field`. The existing row on 0x0049ACB0 credits the
+signed type and the order; in test compiles the order alone does it, and `int` and `unsigned` fields give
+the same bytes for one equality test (2 declarations x 4 forms). The sign shows only where the value is
+needed: a `<`/`>` test, two compares, a `switch`, a copy.
+
+#### 4. Several fields stored in a row
+
+Compiles: 4 base types x 24 cases x 2 rows, and 4 flag-word types x 32 cases x 2 rows = 414 functions.
+
+* Constant stores to bit-fields of **one storage unit** are merged into one operation, in whatever order
+  they are written: `a = 1; b = 1;` and `b = 1; a = 1;` and `a = b = 1;` are all `or dword ptr [m], 3`.
+* All true: one `or`. All false: one `and`. Mixed: `mov r,[m]` / `and` / `or` / `mov [m],r`.
+* The merge goes across an unrelated store between them. `/G7`: `or [m], 3` then the other store. `/G6`:
+  `mov eax,[m]` / `or eax,3` / the other store / `mov [m],eax`. So a load and a store of the flags with a
+  foreign store between them is the `/G6` row, not a local variable.
+* A call between them stops the merge: two separate `or`s.
+* `bool` and `char` bit-fields live in **one byte each unit**; fields in two bytes are two byte
+  instructions (`mov al,1` / `or [m],al` / `or [m+1],al`). `unsigned` fields in two bytes of one dword
+  are one `or dword ptr [m], 0x101`.
+* A constant and a run-time value in one unit: the xor-and-xor merge, then `or al, 1`, one store.
+* Flag words do the same: `f |= A; f |= B;` is `f |= A | B`; `f &= ~A; f |= B;` is `f = (f & ~A) | B`.
+* `if (a || b)` on two one-bit fields is one `test byte ptr [m], 3`. `if (a && b)` is `mov al,[m]` /
+  `test al,1` / `je` / `test al,2` / `je`.
+* `(f & (A|B)) == A` is `mov eax,[m]` / `and al,3` / `cmp al,1`; `== (A|B)` is `and eax,3` / `cmp al,3`.
+
+Corpus: 0x005A3A80 (`m_Flag2 = 0; m_Flag3 = 0; m_Flag4 = 0;` is one `and byte ptr [esi+0x60], 0xE3`),
+0x0060B330 (a constructor's 27 fields become a handful of `and`/`or`), 0x0060A250 (test then clear in
+`al`).
+
+#### 5. Byte or dword access to the same flags: what decides
+
+1. **The flag row first.** On `/G7` one bit is always touched through its own byte, whatever the
+   declaration. `test dword ptr [ecx+0x170], 0x8000` and `or dword ptr [m], 0x200` are `/G6` forms.
+2. **Then the type's size**, and only for bits 0..6 of a set or clear: `or dword ptr [m], 4` says a 4-byte
+   type; `or byte ptr [m], 4` says a 1- or 2-byte type.
+3. **A mask across two bytes** (`0x101`, `0x18000`) is the one thing that gives a dword (or word) test or
+   `or`/`and` on `/G7`. Two bits in one upper byte (`0x8100`) stay a byte: `test byte ptr [m+1], 0x81`.
+4. `^=` is never narrowed: `xor dword ptr [m], 0x200`, `xor word ptr [m], 0x200` say the member's size.
+5. A `short`-typed field: `or word ptr [m], 0x101` when the mask spans both bytes, bytes otherwise.
+
+#### 6. A comparison as a 0-or-1 value; bool returns
+
+Compiles: 52 expressions x 7 uses x 2 rows = 728 functions, plus 32 probes. `x` is an `int` member.
+
+| The source has | Bytes (`/G7`) |
+| :--- | :--- |
+| `return x != 0;`, `return !!x;`, `return x ? 1 : 0;` (bool or int function) | `xor eax,eax` / `cmp [m],eax` / `setne al` |
+| `if (x != 0) return true; return false;`, `return x ? true : false;` | `cmp [m],0` / `setne al` : no `xor` |
+| `return x == 5;` | `xor eax,eax` / `cmp [m],5` / `sete al` |
+| `return a == b;` two members, signed | `mov eax,[a]` / `xor edx,edx` / `cmp eax,[b]` / `sete dl` / `mov al,dl` (`int` function: `mov eax,edx`) |
+| `return ua < ub;` unsigned | `mov eax,[a]` / `cmp eax,[b]` / `sbb eax,eax` / `neg eax` |
+| `return ua >= ub;` | `cmp` / `sbb eax,eax` / `add eax,1` (`/G6`: `inc eax`) |
+| `if (ua < ub) return true; return false;` | `cmp` / `setb al` (`seta`, `setae`, `setbe` likewise) |
+| `return f() != 0;` (the value is already in `eax`) | `neg eax` / `sbb eax,eax` / `neg eax` |
+| `return f() == 0;`, `return !f();` | `neg eax` / `sbb eax,eax` / `add eax,1` (`/G6`: `inc eax`) |
+| `if (f()) return true; return false;`, `g(f() != 0)`, `m_Bool = f() != 0;` | `test eax,eax` / `setne al` |
+| `return true;` / `return false;` in a `bool` function | `mov al,1` / `xor al,al` |
+| `return 1;` / `return 0;` in an `int` function | `mov eax,1` / `xor eax,eax` |
+| `return a && b;` in a `bool` function | branches, then `mov eax,1` / `xor eax,eax` : the full register |
+| `if (a && b) return true; return false;` | branches, then `mov al,1` / `xor al,al` |
+| `return m_Bool;` | `mov al,[m]` (`int` function: `movzx eax, byte ptr [m]`) |
+| `return !m_Bool;` | `xor eax,eax` / `cmp byte ptr [m],al` / `sete al` |
+| `return (f & C) != 0;`, `return !!(f & C);`, `(f & C) ? 1 : 0` | `mov eax,[m]` / `shr eax,8` / `and eax,1` |
+| `if (f & C) return true; return false;` | `mov eax,[m]` / `shr eax,8` / `and al,1` |
+| `if (f & C) return false; return true;` | `shr eax,8` / `not al` / `and al,1` |
+| `return (f & C) == C;` | `and eax,C` / `xor ecx,ecx` / `cmp eax,C` / `sete cl` / `mov al,cl` (`/G6`: `sub`/`neg`/`sbb`/`inc`) |
+
+So: `mov al,1` and `xor al,al` mean a `bool` (or `char`) result; `mov eax,1` in a `bool` function means a
+`&&`/`||` expression was returned directly. `and al,1` at the end means `if (..) return true; return
+false;`, `and eax,1` means the expression was returned. Corpus: 585 matched functions contain
+`mov al, 1`; the source of all 585 has a `bool` or `char` in it. `xor r,r` / `cmp` / `setcc`: 160 on
+`/G7`, 29 on `/G6`. `neg r` / `sbb r,r`: 54 and 19.
+
+#### 7. Multiply, divide, remainder
+
+Compiles: 884 functions. `int` and `unsigned` give the same bytes for every multiplication (232 pairs).
+
+| The source has | Bytes |
+| :--- | :--- |
+| `x * 3`, `* 5`, `* 9` | `lea eax,[ecx+ecx*2]` (`*4`, `*8`) |
+| `x * 7` | `/G7`: `lea eax,[ecx*8]` / `sub eax,ecx`. `/G6`: `imul eax,eax,7` |
+| `x * 10` | `lea eax,[ecx+ecx*4]` / `add eax,eax` (`/G6`: `shl eax,1`) |
+| `x * 100` | `/G7`: `lea eax,[ecx+ecx*2]` / `lea eax,[ecx+eax*8]` / `add eax,eax` / `add eax,eax`. `/G6`: `imul eax,eax,0x64` |
+| `x * 16`, `x << 4` | `shl eax,4`. `/G7` writes a shift by 1, 2 or 3 as `add r,r` repeated, or `lea` |
+| `x / 2` signed | `cdq` / `sub eax,edx` / `sar eax,1` |
+| `x / 8` signed | `cdq` / `and edx,7` / `add eax,edx` / `sar eax,3` |
+| `x / 8` unsigned, `x >> 3` unsigned | `shr eax,3` (`x >> 3` signed: `sar eax,3`) |
+| `x / 10` signed | `mov eax,0x66666667` / `imul ecx` / `sar edx,2` / `mov eax,edx` / `shr eax,31` / `add eax,edx` |
+| `x / 10` unsigned | `mov eax,0xCCCCCCCD` / `mul ecx` / `mov eax,edx` / `shr eax,3` |
+| `x % 10` signed | `cdq` / `mov ecx,10` / `idiv ecx` / `mov eax,edx` : a real divide, no reciprocal |
+| `x % 10` unsigned | `xor edx,edx` / `mov ecx,10` / `div ecx` |
+| `x / 10` and `x % 10` both used | one `idiv` (or `div`) for both, corpus 0x0052BB80 |
+| `x % 8` signed | `and eax,0x80000007` / `jns +5` / `dec eax` / `or eax,0xFFFFFFF8` / `inc eax` (also on `/G7`) |
+| `x % 8` unsigned | `and eax,7` |
+| `x / y`, `x % y` | signed: `cdq` / `idiv`. unsigned: `xor edx,edx` / `div` |
+| a `short` or `char` divided | widened first (`movsx`, `movzx`); `unsigned short / 2` is `shr`, `unsigned short / 10` uses the signed constant (it is an `int` by then) |
+
+Reciprocal constants seen (signed: constant, then `sar edx,n`; `+` means an `add edx,ecx` first):
+3: `55555556`, none. 5: `66666667`, 1. 7: `92492493` +, 2. 10: `66666667`, 2. 60: `88888889` +, 5.
+100: `51EB851F`, 5. 1000: `10624DD3`, 6. Unsigned (`mul`, then `shr eax,n`): 3: `AAAAAAAB`, 1.
+5: `CCCCCCCD`, 2. 10: `CCCCCCCD`, 3. 60: `88888889`, 5. 100: `51EB851F`, 5. 1000: `10624DD3`, 6.
+
+The sign of the operand shows as: `cdq` or `sar` or one-operand `imul` or `idiv` (signed) against `shr` or
+`mul` or `xor edx,edx` / `div` (unsigned). Division forms are the same on both rows.
+
+Corpus: 12 of 12 matched functions with `% N` (N not a power of two) in the source have `idiv`/`div`.
+12 of 13 with an integer `/ N` have the one-operand multiply; the 13th is 0x0052BB80 above. Instruction
+counts: constant + `imul r` 54, constant + `mul r` 4, `cdq`/`sub`/`sar 1` 24, `cdq`/`idiv` 33,
+`xor edx,edx`/`div` 31.
+
+#### 8. Comparisons
+
+Compiles: 141 conditions x 2 rows = 282 functions, plus 14 probes.
+
+* The jump over the body is the **opposite** of the operator, and its family is the sign: `<` gives `jge`
+  signed and `jae` unsigned; `<=` `jg`/`ja`; `>` `jle`/`jbe`; `>=` `jl`/`jb`.
+* Two members: the **left** one is loaded. `a < b` is `mov eax,[a]` / `cmp eax,[b]` / `jge`; `b > a` is
+  `mov eax,[b]` / `cmp eax,[a]` / `jle`. Different bytes, like the float rule.
+* A constant always ends up on the right: `5 < a` and `a > 5` are the same bytes.
+* **The constant in the bytes is the constant in the source.** `x >= 1` is `cmp edx,1` / `jl`; `x > 0` is
+  `test edx,edx` / `jle`. `x > -1` is `cmp edx,-1` / `jle`; `x >= 0` is `test edx,edx` / `jl`. The compiler
+  does not turn one into the other.
+* An unsigned `u > 0` is `cmp [m],0` / `jbe`, not `je`. A `jbe` or `ja` after a compare with zero says
+  the source had `> 0` on an unsigned value; `u != 0` gives `je`.
+* A range written as two compares stays two compares: `x >= 3 && x <= 7` is `cmp edx,3` / `jl` /
+  `cmp edx,7` / `jg`. The single compare `add edx,-3` (or `sub eax,3` after a load) / `cmp edx,4` / `ja`
+  comes only from `(unsigned)(x - 3) <= 4` in the source (or from a `switch`).
+* `short` and `char`: two operands of the same narrow type are compared narrow (`mov ax,[m]` /
+  `cmp ax,[m2]`; `cmp word ptr [m],5`; `cmp byte ptr [m],5`), the jump showing the sign. Against an `int`
+  the narrow one is widened: `movsx` for `short`/`char`, `movzx` for the unsigned ones, and the jump is
+  then **signed** even for `unsigned short` (it became an `int`). Against an `unsigned`: `movzx` and an
+  unsigned jump.
+* `s == -1` on a `short` is `cmp word ptr [m], -1` with a one-byte constant (`66 83 79 xx FF`);
+  `us == 0xFFFF` on an `unsigned short` is `cmp word ptr [m], 0xFFFF` with a two-byte constant
+  (`66 81 79 xx FF FF`). `c == -1` on a `char` is `cmp byte ptr [m], 0xFF`.
+* `(short)x == -1` is `cmp dx,-1`; `(char)x == 0` is `test dl,dl`; `(x & 0xFF) == 5` is `cmp dl,5`;
+  `(x & 0xFFFF) == 0xFFFF` is `and edx,0xFFFF` / `cmp edx,0xFFFF`.
+* The sign bit: `c & 0x80` is a mask test (`test byte ptr [m],0x80` / `je` on `/G7`, `test al,al` / `jns`
+  on `/G6`); `c < 0` on a signed `char` is a compare (`cmp byte ptr [m],0` / `jge` on `/G7`,
+  `test al,al` / `jge` on `/G6`). `js`/`jns` means the source masked; `jl`/`jge` means it compared.
+
+Corpus: 13 of 13 matched functions with `== 0xFFFF` or `!= 0xFFFF` in the source have a
+`cmp .., 0xffff`. The other rules here were not tied to sources one by one; the zero-compare split of
+table 1 was counted over the whole corpus.
+
+#### 9. Small statements
+
+Compiles: 298 functions x 2 rows, plus 30 probes.
+
+| The source has | Bytes (`/G7`) |
+| :--- | :--- |
+| `return x + 1;` | `lea eax,[edx+1]` |
+| `return p->b++;` | `mov eax,[m]` / `lea edx,[eax+1]` / `mov [m],edx` |
+| `return ++p->b;` | `add [m],1` / `mov eax,[m]` (`/G6`: `mov eax,[m]` / `inc eax` / `mov [m],eax`) |
+| `if (--p->b == 0)` | `add [m],-1` / `jne` : the flags of the `add` are used |
+| `x = -x;` | `mov eax,[m]` / `neg eax` / `mov [m],eax` |
+| `x = !x;` (`int`) | `xor eax,eax` / `cmp [m],eax` / `sete al` / `mov [m],eax` |
+| `b = !b;`, `b = b ? false : true;`, `if (b) b = false; else b = true;` (`bool`) | `cmp byte ptr [m],0` / `sete al` / `mov [m],al` (`/G6`: `mov al,[m]` / `test al,al` / `sete al` / `mov [m],al`) |
+| `b ^= 1;` | `xor byte ptr [m],1` |
+| `abs(x)`, `labs(x)` | `cdq` / `xor eax,edx` / `sub eax,edx` : no branch |
+| `x < 0 ? -x : x`, `if (x < 0) x = -x;` | `test eax,eax` / `jge` / `neg eax` |
+| `x < y ? x : y`, `Min(x, y)` by value, `__min(x, y)`, `if (x < y) return x; return y;` | `mov eax,[y]` / `cmp edx,eax` / `jge` / `mov eax,edx` |
+| `x > y ? x : y`, `Max(x, y)` | the same with `jle` |
+| `if (a > 10) a = 10;` on a member | `cmp [m],10` / `jle` / `mov [m],10` : stores on one path |
+| `a = Min(a, 10);` | `mov eax,[m]` / `cmp eax,10` / `jl` / `mov eax,10` / `mov [m],eax` : always stores |
+| `a = Min(a, b);`, `a = a < b ? a : b;` | a store on each path (the compiler copies the store into both) |
+| `x < 0 ? 0 : x`, `Max(x, 0)` | `xor eax,eax` / `test edx,edx` / `setl al` / `sub eax,1` / `and eax,edx` (`/G6`: `dec eax`) |
+
+**`cmov` is never used:** 0 in 5,500 test functions and 0 in the 9,956 matched functions. A minimum or
+maximum is a compare, a conditional jump and a `mov`; the jump says which operator and which operand order
+the source had.
+
+`abs()` was not found in any matched source and its `cdq`/`xor`/`sub` form in no matched function: that
+row rests on 10 compiles only.
+
+#### 10. `c ? a : b` with integers
+
+Compiles: 62 forms x 2 rows, plus 16 probes.
+
+| The two arms | Bytes (`/G7`), condition `x != 0` in `edx` |
+| :--- | :--- |
+| `1 : 0` | `xor eax,eax` / `test edx,edx` / `setne al` |
+| constants 1, 2, 4 or 8 apart (`5 : 7`, `4 : 8`, `1 : -1`) | `xor eax,eax` / `test edx,edx` / `sete al` / `lea eax,[eax+eax+5]` |
+| `2 : 1` | `setne al` / `add eax,1` (`/G6`: `inc eax`) |
+| `A : 0` | `neg eax` / `sbb eax,eax` / `and eax,A` |
+| `-1 : 0` | `neg eax` / `sbb eax,eax` |
+| any other two constants (`12 : 30`) | `neg eax` / `sbb eax,eax` / `and al,0xEE` / `add eax,0x1E` (`/G6`: `and eax,0xFFFFFFEE`) |
+| `y : 0` | `neg eax` / `sbb eax,eax` / `and eax,[y]` |
+| `0 : x` on a signed compare | `xor eax,eax` / `test` / `setl al` / `sub eax,1` / `and eax,edx` |
+| a variable and something else (`y : 5`, `y : p->a`) | a branch: `test edx,edx` / `mov eax,[y]` / `jne` / `mov eax,5` |
+| two addresses (`flag ? "a" : "b"`) | a branch: `cmp` / `mov eax,offset A` / `jne` / `mov eax,offset B` (the existing row) |
+| two floats | a branch and two `fld` |
+
+* The condition changes the first half only: a signed compare gives `xor eax,eax` / `cmp` / `setge al`
+  and the same tail; an unsigned compare gives `cmp` / `sbb eax,eax` / `and` / `add`; a `bool` member gives
+  `mov al,[m]` / `neg al` / `sbb eax,eax`; a call returning `bool` gives `call` / `neg al` / `sbb eax,eax`.
+* `if (x) return 5; return 7;`, `if (x) r = 5; else r = 7;` and `return x ? 5 : 7;` are the same bytes.
+* `int r = 7; if (x) r = 5; return r;` is **not**: `test edx,edx` / `mov eax,7` / `je` / `mov eax,5`.
+  So an integer picked with `mov` / `jcc` / `mov` was written as a default and a conditional overwrite.
+* `(f & 4) ? 4 : 0` is just `and eax,4`; `(f & 4) ? 1 : 0` is `shr eax,2` / `and eax,1`.
+
+Corpus: instruction counts only. `neg`/`sbb` 73, `setcc`/`sub 1 or dec`/`and` 13, `setcc`/`lea` 2.
+
+#### 11. `__int64`
+
+Compiles: 110 forms x 2 rows.
+
+| The source has | Bytes or helper |
+| :--- | :--- |
+| `a + b`, `a - b` | `add eax,[lo]` / `adc edx,[hi]`; `sub` / `sbb` |
+| `a + 1`, `-a` | `add eax,1` / `adc edx,0`; `neg eax` / `adc edx,0` / `neg edx` |
+| `a++` on a member | `add [m],1` / `adc [m+4],0`; `a--`: `add [m],-1` / `adc [m+4],-1` |
+| `a * b`, `a * 10`, `a * 2`, `(i64)x * 1000` | `__allmul` (four pushes) |
+| `(i64)x * y`, both 32-bit | one-operand `imul [y]`, no call (unsigned: `mul`) |
+| `a / b`, `a / 10`, `a / 2` signed | `__alldiv` |
+| the same unsigned | `__aulldiv`; but unsigned `/ 2`, `/ 4096` are `shrd eax,edx,n` / `shr edx,n` |
+| `a % b` | `__allrem`, unsigned `__aullrem`; unsigned `% 4096` is `and eax,0xFFF` / `xor edx,edx` |
+| `a << n`, n constant 1..31 | `shld edx,eax,n` / `shl eax,n` in line |
+| `a << 32` or more, `a << x`, `(i64)1 << x` | `__allshl`, the count in `cl` (`mov cl,0x20`) |
+| `a >> n` signed, **any** n, even 1 | `__allshr` |
+| `a >> n` unsigned, n constant 1..31 | `shrd eax,edx,n` / `shr edx,n` in line |
+| `a >> 32` or more or `>> x`, unsigned | `__aullshr` |
+| `(i64)someFloat`, `(u64)someFloat` | `fld` / `__ftol2` |
+| `(float)a` | `fild qword ptr [m]`; from unsigned: `fild` and a sign fix-up |
+| `i64 = int` | `cdq`; `i64 = unsigned`: `xor edx,edx` |
+| `a == b` | low halves first: `mov eax,[lo]` / `cmp eax,[lo2]` / `jne` / `mov edx,[hi]` / `cmp edx,[hi2]` / `jne` |
+| `a == 0`, `if (a)` | `mov eax,[lo]` / `or eax,[hi]` / `jne` |
+| `a == -1` | `mov eax,[lo]` / `and eax,[hi]` / `cmp eax,-1` |
+| `a < b` signed | high halves first with a signed pair, then low halves **unsigned**: `cmp hi` / `jg` / `jl` / `cmp lo` / `jae` |
+| `a < b` unsigned | `cmp hi` / `ja` / `jb` / `cmp lo` / `jae` |
+| `a < 0` | `cmp [hi],0` / `jg` / `jl` / `cmp [lo],0` / `jae` : the full compare, not just a sign test |
+
+Corpus: `adc`/`sbb` with a carry appear in 26 matched functions; `shld`/`shrd` in none. The helper names
+could not be counted in the corpus (the registry does not name the helpers), so this table rests on the
+compiles, and on the existing rows for `__allshl` and for `mov eax,[x]` / `or eax,[x+4]`.
+
+#### 12. What stayed unsettled
+
+* Exactly when `/G6` compares a byte or dword with zero in memory: a bare register address and all 16-bit
+  compares do; two corpus cases with an index do too. No rule beyond that.
+* Where `/G7` goes back to `imul`: 1000 is still a chain, 6000 is `imul`. The boundary was not mapped.
+* Signed `short` bit-fields at the top bit give odd code (`and eax,0xFFFF8000` / `test ax,ax`). The
+  corpus has only 8 `unsigned short` bit-fields and no signed ones, so this was left alone.
+* `abs()`, inline 64-bit shifts, and the `setcc`/`lea` choice have little or no corpus behind them (0, 0
+  and 2 instructions).
+* Register choices around these forms (`sete dl` / `mov al,dl` against `sete al`) depend on what else the
+  function holds in registers. The tables show a small function with `this` in `ecx`.
+* The comparison rules of section 8 were checked by compiling only, apart from `0xFFFF` and the zero
+  compare.
 
 ### Tools
 

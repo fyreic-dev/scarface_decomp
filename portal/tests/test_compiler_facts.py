@@ -193,3 +193,42 @@ def test_a_value_read_inside_the_call_goes_in_a_scratch_register_and_a_local_tak
     local = READS.replace("float second = (float)parse(argv[2]) * 0.5f;", "float second = (float)parse(t2) * 0.5f;") \
                  .replace("    A1 = first;", "    const char* t2 = argv[2];\n    A1 = first;")
     assert "mov esi, dword ptr [esi + 8]" in lines(local % 'extern "C" float A1, C1, A2, C2;', "_f")
+
+
+ORDER = '''
+template <class T> inline T Min(const T& a, const T& b) { return a < b ? a : b; }
+inline float Abs(float value) { float copy = value; *(unsigned int*)&copy &= 0x7FFFFFFF; return copy; }
+struct Engine { char pad[0x70]; float z; };
+%s
+struct Car {
+    Engine* e; float kmh; float last; float timer; bool stuck;
+    void Check(float dt);
+};
+void Car::Check(float dt)
+{
+    if (stuck) return;
+    float desired = Min(last, kmh / 3.6f);
+    const float mySpeed = Abs(e->z);
+    float lowest = Min(10.0f, %s);
+    if (mySpeed < lowest) timer += dt; else timer = 0.0f;
+    if (timer > 0.7f) { stuck = true; timer = 1.25f; }
+}
+'''
+
+
+def mask_before_compare(decl: str, expr: str, flags: str = G7) -> bool:
+    """True when the integer `and` that takes the absolute value comes before the float compare."""
+    ins = lines(ORDER % (decl, expr), "Check", flags)
+    mask = next(i for i, x in enumerate(ins) if x.startswith("and") and "0x7fffffff" in x)
+    compare = next(i for i, x in enumerate(ins) if x.startswith("fcomp"))
+    return mask < compare
+
+
+@needs_compiler
+@pytest.mark.parametrize("flags", [G7, G6])
+def test_a_constant_the_compiler_cannot_see_changes_the_order_of_independent_instructions(flags):
+    assert mask_before_compare("", "desired * 0.125f", flags)                       # a literal
+    assert mask_before_compare("", "desired / 8.0f", flags)                         # the same literal, by division
+    assert mask_before_compare("static const float k = 0.125f;", "desired * k", flags)
+    assert not mask_before_compare("extern const float k;", "desired * k", flags)   # the game's order at 0x0054CD70
+    assert not mask_before_compare("extern float k;", "desired * k", flags)

@@ -73,6 +73,26 @@ A partial match is reported as `matched / total` bytes with a per-byte diff; use
 * **Two short arms and one shared tail after them**, often with a `push` above the branch that neither arm
   owns: the source has the tail in both arms, usually two inline helpers that end the same way, chosen with
   `?:`. Write the helpers; do not write the tail once after the branch.
+* **Settle `/G6` or `/G7` before rewriting integer code.** `inc`/`dec`, `imul r,r,N` for small N, `shl r,1`,
+  a member loaded and then `test r,r`, `or dword ptr [m],0x200`: all `/G6`. `add r,1`, `lea` chains,
+  `add r,r`, `cmp dword ptr [reg+N],0`, `or byte ptr [m+1],2`: all `/G7`. `x++`, `++x` and `x += 1` are the
+  same bytes; do not try them against each other.
+* **Flags:** a one-bit bit-field and a flag word tested with `&` give the same bytes for test, set and clear.
+  `xor`/`and mask`/`xor` against the member is a bit-field given a run-time value. `shl`/`sar` before a field
+  is used means it is signed. Constant stores to fields of one storage unit merge into one `or`/`and`, in any
+  source order; a call between them stops the merge.
+* **0 or 1 results:** `xor eax,eax; cmp; setne al` is `return x != 0;`. The same without the `xor` is
+  `if (x) return true; return false;`. `neg; sbb; neg` is `return f() != 0;`. `mov eax,1` in a `bool` function
+  is `return a && b;`.
+* **Integer compares keep the source's constant and order:** `x >= 1` is `cmp ..,1; jl`, `x > 0` is
+  `test; jle`. Of two members the left one is loaded. A range test stays two compares unless the source wrote
+  `(unsigned)(x - lo) <= n`. No `cmov` ever: min and max are compare, jump, `mov`.
+* **A constant picked with `mov; jcc; mov`** was written `int r = B; if (c) r = A;`. `c ? A : B` with two
+  constants has no jump (`setcc` + `lea`, or `neg; sbb; and; add`).
+* **Two neighbouring instructions swapped, everything else right:** swapping the statements does nothing
+  (the compiler sorts them again). If a float instruction just before reads a constant from an address
+  (`fmul dword ptr [0x00746134]`), declare it `extern const float DAT_00746134;` and use the name instead of
+  the number: a constant the compiler cannot see is costed differently and the order changes.
 * **A read or a push on the wrong side of a store to a global**, with everything else right: declare that
   global `static` in the file (`static float DAT_007B8FE8;`) instead of `extern`. The compiler moves a read
   above a store only when the stored global is file-local and its address is never taken.
