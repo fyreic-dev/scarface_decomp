@@ -55,8 +55,9 @@ function are marked with that page.
 | +0x170 … +0x178 | float, `int`, float | stuck: previous distance, time, tolerance | not written |
 | +0x17C | `AISteeringAvoidanceState` (0x5C bytes) | steering avoidance (SPEC-084) | built with `this` |
 | +0x1D8 | `int` | ticket of the "facing a wall" sight test | −1 |
-| +0x1DC, +0x1E8 | vectors | position and direction when that test was issued | cleared |
-| +0x1F4 | vector | wall normal | not written |
+| +0x1DC | vector | position when that test was issued | cleared (z, y, x) |
+| +0x1E8 | two floats | direction when that test was issued, stored flat (two words only: the constructor clears +0x1EC and then +0x1E8) | cleared |
+| +0x1F0 | vector | wall normal (filled by the store at 0x00507DBA) | not written |
 
 ## 4. Aiming and attack (+0x1FC … +0x387)
 
