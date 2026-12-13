@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/VehicleSelectionHUD.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/VehicleSelectionHUD.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 11 functions matched (90.91%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 11 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -485,6 +483,68 @@ bool VehicleSelectionHUD::vfunc_45(int a1)
     ((Object*)r_esi)->sub_004310C0(151, r_ebx, r_ebx);
     sub_004922D0((int)DAT_00750A68, r_ebx, r_ebx, r_ebx, -1);
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] VehicleSelectionHUD::vfunc_00 (0x005B3EB0, 96 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When the vehicle selection screen's checks pass, plays its effect, updates its progress values and notifies the screen it belongs to.
+// ============================================================================
+// VehicleSelectionHUD::vfunc_00 (PC 0x005B3EB0, 96 bytes)
+// Same shape as sub_005B3F10, with its own helper (0x0043BBB0) and virtual slot 2.
+extern "C" char DAT_0074FDA4[];
+
+struct Unk_005B3EB0_4 {
+    bool sub_0043AED0();
+    void sub_0043BBB0(int, int);
+};
+
+struct Unk_005B3EB0_3 {
+    void sub_005C4D90(int);
+};
+
+struct Unk_005B3EB0_2 {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02(int, int);
+    int sub_005DBF70();
+    char pad_04[0x24];  /* off 0x4 */
+    int unk28;          /* off 0x28 */
+    char pad_2C[0xc];   /* off 0x2C */
+    volatile int unk38; /* off 0x38 */
+};
+
+struct Unk_005B3EB0 {
+    char pad_00[0x4];  /* off 0x0 */
+    void *field_04;    /* off 0x4 */
+    char pad_08[0x14]; /* off 0x8 */
+    int field_1C;      /* off 0x1C */
+};
+
+/* The 0x68-byte object that ends right before self. Its field at 0x5C
+   is the pointer at self - 0xC. */
+struct Unk_005B3EB0_prev {
+    char pad_00[0x5C]; /* off 0x0 */
+    void *field_5C;    /* off 0x5C */
+    char pad_60[0x8];  /* off 0x60 */
+    void sub_005B1A50();
+};
+
+extern "C" void __fastcall sub_005B3EB0(void *self, int unused) {
+    Unk_005B3EB0 *obj = (Unk_005B3EB0 *)self;
+    Unk_005B3EB0_2 *big = (Unk_005B3EB0_2 *)obj->field_04;
+    if (big == 0)
+        return;
+    if (big->sub_005DBF70() == 0)
+        return;
+    if (!((Unk_005B3EB0_4 *)(&((Unk_005B3EB0_prev *)self)[-1])->field_5C)->sub_0043AED0())
+        return;
+    ((Unk_005B3EB0_4 *)(&((Unk_005B3EB0_prev *)self)[-1])->field_5C)->sub_0043BBB0(0xff, 0xf);
+    ((Unk_005B3EB0_2 *)obj->field_04)->vfunc_02(0, (int)DAT_0074FDA4);
+    Unk_005B3EB0_2 *b3 = (Unk_005B3EB0_2 *)obj->field_04;
+    obj->field_1C = b3->unk38;
+    ((Unk_005B3EB0_3 *)&obj->pad_08)->sub_005C4D90(b3->unk38 + b3->unk28);
+    (&((Unk_005B3EB0_prev *)self)[-1])->sub_005B1A50();
 }
 
 // ============================================================================
