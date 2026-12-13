@@ -320,6 +320,21 @@ def test_a_member_that_hands_its_own_this_on_is_one_of_the_readings(tmp_path):
     assert any(exact) and not exact[0], variants
 
 
+@needs_compiler
+def test_a_member_that_hands_this_on_may_use_ecx_after_the_call(tmp_path):
+    """`bool C::f(int a1, int a2) { return g(&a2, 1, a1, a2) > 0; }` with g a member: the arguments go through
+    eax and edx because ecx holds `this`, and ecx is only written below the call (the `xor ecx, ecx` of the
+    `setg`). That write used to rule the reading out (PC 0x0055BDB0, 0x004950C0, 0x005185C0)."""
+    code = (bytes.fromhex("8B 44 24 08 8B 54 24 04 50 52 6A 01 8D 44 24 14 50") + call(17, OTHER)
+            + bytes.fromhex("33 C9 85 C0 0F 9F C1 8A C1 C2 08 00"))
+    img = image_with(tmp_path, code)
+    import starter_synth as SS
+    variants = SS.synthesize_variants("sub_00011000", f"0x{FN:08X}", code, DS.disassemble(code),
+                                      relocs=D.find_relocations(code, FN, img))
+    exact = [bool(MV.verify_submission(cpp, code, FLAGS, "", fn_va=FN, image=img).get("is_exact")) for cpp in variants]
+    assert any(exact) and not exact[0], variants
+
+
 def test_two_returns_that_store_the_same_global_are_one_store(tmp_path):
     """A Create() that keeps what it made in a global: `if (p) { t = p->Init(); } else { t = 0; } g = t; return t;`.
     Written as two stores, the 0 goes in as a constant (mov [g], 0) instead of through eax."""

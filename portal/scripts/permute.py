@@ -12,6 +12,8 @@ same compiler, flags and address checks). Each try applies one or two random rew
   * swap the two sides of + * & | ^ == != && ||  * change a type (int / unsigned / char / bool / short ...)
   * rewrite an increment (x++ / ++x / x += 1)    * invert an if/return pair or a ?: (if (!a) X else Y)
   * pull an expression into a local first        * add or drop "const"
+  * return c ? x : y  <->  if (c) return x; ...  * a = 0; b = 0;  <->  a = b = 0;
+  * regroup a + b + c as a + (b + c)             * take the left side of an if's comparison into a local
   * turn a __stdcall function into a member function of its own class, or back, often together with the
     __stdcall functions it calls (then 'this' stays in ecx through the call, and the compiler leaves ecx
     alone: when the game loads its arguments into eax and edx and never sets ecx before a call, that is
@@ -22,6 +24,14 @@ byte strings are overall (so an instruction added or removed still counts as pro
 Nothing checks that a rewrite means the same thing: only a byte-for-byte MATCH counts, and that is the
 game's own code whatever the source looked like. Read the result before you keep it: a permuter's C++ can be
 odd, and the names and the "what it does" line are still yours to write.
+
+To run it over many files (a night's worth of near misses), loop in the shell:
+
+    for f in work/pc_*.cpp; do python portal/scripts/permute.py $f -n 500 --quiet; done      # bash
+    Get-ChildItem work/pc_*.cpp | % { python portal/scripts/permute.py $_ -n 500 --quiet }   # PowerShell
+
+The search is a walk: each try starts from where the walk stands, which moves to anything scoring as well
+and now and then a little worse, and goes back to the best so far after 60 tries without progress.
 
 The best file goes to work/<name>.perm.cpp. A MATCH is reported; `python portal/agent.py keep` it as usual.
 Only the work file is read and written: nothing here records a match.
@@ -210,6 +220,61 @@ def r_toggle_qualifier(code, masked, rng):
     return code[:m.end()] + "const " + code[m.end():]
 
 
+def r_ternary_return(code, masked, rng):
+    """return c ? x : y;  <->  if (c) return x; return y;"""
+    ms = list(re.finditer(r"\breturn\s+([^?;{}]+?)\s*\?\s*([^:;{}]+?)\s*:\s*([^;{}]+);", masked))
+    if ms and rng.random() < 0.6:
+        m = rng.choice(ms)
+        c, x, y = (code[m.start(k):m.end(k)].strip() for k in (1, 2, 3))
+        return code[:m.start()] + f"if ({c}) return {x}; return {y};" + code[m.end():]
+    ms = list(re.finditer(r"if\s*\(([^;{}]+)\)\s*return\s+([^;{}]+);\s*return\s+([^;{}]+);", masked))
+    if not ms:
+        return None
+    m = rng.choice(ms)
+    c, x, y = (code[m.start(k):m.end(k)].strip() for k in (1, 2, 3))
+    return code[:m.start()] + f"return ({c}) ? {x} : {y};" + code[m.end():]
+
+
+def r_chain_assign(code, masked, rng):
+    """a = 0; b = 0;  <->  a = b = 0;  (a chain stores the rightmost first)"""
+    ms = list(re.finditer(r"(?<![\w.>])(%s)\s*=\s*([^=;{}]+?);\s*(%s)\s*=\s*\2\s*;" % (OPERAND, OPERAND), masked))
+    if ms and rng.random() < 0.6:
+        m = rng.choice(ms)
+        a, v, b = code[m.start(1):m.end(1)], code[m.start(2):m.end(2)].strip(), code[m.start(3):m.end(3)]
+        first, second = (a, b) if rng.random() < 0.5 else (b, a)
+        return code[:m.start()] + f"{first} = {second} = {v};" + code[m.end():]
+    ms = list(re.finditer(r"(?<![\w.>])(%s)\s*=\s*(%s)\s*=\s*([^=;{}]+?);" % (OPERAND, OPERAND), masked))
+    if not ms:
+        return None
+    m = rng.choice(ms)
+    a, b, v = code[m.start(1):m.end(1)], code[m.start(2):m.end(2)], code[m.start(3):m.end(3)].strip()
+    return code[:m.start()] + f"{b} = {v}; {a} = {v};" + code[m.end():]
+
+
+def r_regroup(code, masked, rng):
+    """a + b + c  ->  a + (b + c)   (and the same for *): the compiler keeps the order the source groups in"""
+    ms = list(re.finditer(r"(?<![\w.>\])*+])(%s)\s*([+*])\s*(%s)\s*\2\s*(%s)(?![\w(\[])" % (OPERAND, OPERAND, OPERAND), masked))
+    if not ms:
+        return None
+    m = rng.choice(ms)
+    a, op, b, c = (code[m.start(k):m.end(k)] for k in (1, 2, 3, 4))
+    form = rng.choice([f"{a} {op} ({b} {op} {c})", f"({a} {op} {c}) {op} {b}", f"{c} {op} {a} {op} {b}"])
+    return code[:m.start()] + form + code[m.end():]
+
+
+def r_local_for_condition(code, masked, rng):
+    """if (EXPR op K)  ->  the left side taken into a local of its own first"""
+    ms = list(re.finditer(r"\bif\s*\(\s*(%s)\s*(==|!=|<=|>=|<|>)\s*(%s)\s*\)" % (OPERAND, OPERAND), masked))
+    ms = [m for m in ms if re.search(r"->|\.|\[", m.group(1))]
+    if not ms:
+        return None
+    m = rng.choice(ms)
+    a, op, b = code[m.start(1):m.end(1)], m.group(2), code[m.start(3):m.end(3)]
+    t = rng.choice(["int", "unsigned", "char", "float"])
+    name = "v%d" % rng.randrange(1000)
+    return code[:m.start()] + f"{t} {name} = {a}; if ({name} {op} {b})" + code[m.end():]
+
+
 def r_member_toggle(code, masked, rng):
     """A __stdcall free function  <->  a member function of a class of its own (same stack clean-up, but
     'this' in ecx changes which registers the compiler picks for the rest)."""
@@ -239,7 +304,8 @@ def r_member_toggle(code, masked, rng):
     return None
 
 
-REWRITES = [r_member_toggle, r_swap_statements, r_swap_operands, r_flip_compare, r_change_type, r_increment,
+REWRITES = [r_member_toggle, r_ternary_return, r_chain_assign, r_regroup, r_local_for_condition,
+            r_swap_statements, r_swap_operands, r_flip_compare, r_change_type, r_increment,
             r_invert_ternary, r_invert_if_return, r_pull_local, r_toggle_qualifier]
 
 
@@ -300,6 +366,7 @@ def main() -> int:
     ap.add_argument("--match", default="", help="which compiled function is the target, as for agent.py check")
     ap.add_argument("--flags", default="", help="compiler flags, as for agent.py check")
     ap.add_argument("--jobs", type=int, default=2, help="checks run at once (default 2)")
+    ap.add_argument("--quiet", action="store_true", help="print only the last line (for runs over many files)")
     a = ap.parse_args()
 
     path = Path(a.file).resolve()
@@ -311,31 +378,41 @@ def main() -> int:
         print("The starting file doesn't compile or check; fix that first (python portal/agent.py check).")
         return 1
     total = len(sc.target)
-    print(f"start: {best_score[0]}/{total} bytes in place, {best_score[1]:.0%} alike")
+    if not a.quiet:
+        print(f"start: {best_score[0]}/{total} bytes in place, {best_score[1]:.0%} alike")
     if ok:
         print("Already a MATCH.")
         return 0
     best_body, start = body, time.time()
+    cur_body, cur_score, stale = body, best_score, 0
     out = path.with_name(path.stem + ".perm.cpp")
     with ThreadPoolExecutor(max(1, a.jobs)) as ex:
         done = 0
         while done < a.tries:
-            batch = [mutate(best_body, rng) for _ in range(max(1, a.jobs))]
+            batch = [mutate(cur_body, rng) for _ in range(max(1, a.jobs))]
             results = list(ex.map(lambda p: sc.score(head + p[1], p[0] + 1), enumerate(batch)))
             done += len(batch)
+            stale += len(batch)
             for cand, (s, ok) in zip(batch, results):
-                if s >= best_score:
-                    better = s > best_score
-                    best_score, best_body = s, cand
-                    if better:
-                        out.write_text(head + best_body, encoding="utf-8")
-                        print(f"[{done}] {s[0]}/{total} bytes in place, {s[1]:.0%} alike  -> {out.name}", flush=True)
                 if ok:
                     out.write_text(head + cand, encoding="utf-8")
                     print(f"MATCH after {done} tries ({time.time() - start:.0f}s): {out}")
-                    print("Read it, tidy it, then: python portal/agent.py check / keep as usual.")
+                    if not a.quiet:
+                        print("Read it, tidy it, then: python portal/agent.py check / keep as usual.")
                     return 0
-    print(f"No match in {done} tries ({time.time() - start:.0f}s). Best: {best_score[0]}/{total} bytes in place"
+                if s[0] < 0:
+                    continue
+                # the walker takes anything as good as where it stands, and now and then a step down
+                if s >= cur_score or (s[0] >= cur_score[0] - 2 and rng.random() < 0.05):
+                    cur_body, cur_score = cand, s
+                if s > best_score:
+                    best_score, best_body, stale = s, cand, 0
+                    out.write_text(head + best_body, encoding="utf-8")
+                    if not a.quiet:
+                        print(f"[{done}] {s[0]}/{total} bytes in place, {s[1]:.0%} alike  -> {out.name}", flush=True)
+            if stale >= 60:                     # nothing new for a while: back to the best so far
+                cur_body, cur_score, stale = best_body, best_score, 0
+    print(f"{path.name}: no match in {done} tries ({time.time() - start:.0f}s). Best: {best_score[0]}/{total} bytes in place"
           + (f", saved in {out.name}" if out.exists() else ""))
     return 2
 
