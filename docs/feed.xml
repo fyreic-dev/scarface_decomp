@@ -5,8 +5,22 @@
   <link href="https://scarface-decomp.pages.dev/feed.xml" rel="self"/>
   <link href="https://scarface-decomp.pages.dev/"/>
   <id>tag:scarface-decomp.pages.dev,2026:matches</id>
-  <updated>2026-12-12T21:48:18Z</updated>
+  <updated>2026-12-12T22:25:56Z</updated>
   <author><name>Scarface decomp contributors</name></author>
+  <entry>
+    <title>sub_005E93E0 (PC, 36 bytes) by xRostro</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005E93E0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005E93E0</id>
+    <updated>2026-12-12T22:25:56Z</updated>
+    <summary>Sets flag bit 24 of the word at +0x30 when the name is not empty and not excluded. 0x005E93E0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_005E93B0 (PC, 36 bytes) by xRostro</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005E93B0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005E93B0</id>
+    <updated>2026-12-12T22:25:56Z</updated>
+    <summary>Sets flag bit 23 of the word at +0x30 when the name is not empty and not excluded. 0x005E93B0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
   <entry>
     <title>sub_0068AF00 (PC, 63 bytes) by xRostro</title>
     <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0068AF00"/>
@@ -342,19 +356,5 @@
     <id>tag:scarface-decomp.pages.dev,2026:pc:0x006F2080</id>
     <updated>2026-12-12T21:45:29Z</updated>
     <summary>Allocates and clears a 216-byte record and initializes its counters and defaults. 0x006F2080 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_006F18B0 (PC, 111 bytes) by dnb4ever</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006F18B0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006F18B0</id>
-    <updated>2026-12-12T21:45:28Z</updated>
-    <summary>Advances the current entry until its state stabilizes or handles the completed state. 0x006F18B0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_006F1490 (PC, 71 bytes) by dnb4ever</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006F1490"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006F1490</id>
-    <updated>2026-12-12T21:45:28Z</updated>
-    <summary>Applies a ratio selected by packed indices using separate quotient and remainder calculations. 0x006F1490 in the PC version, matched byte for byte with its original.</summary>
   </entry>
 </feed>

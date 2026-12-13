@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 19,099 of 23,819 functions matched (80.18%). NOT COMPLETE YET.
-// The 4,720 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 19,101 of 23,819 functions matched (80.19%). NOT COMPLETE YET.
+// The 4,718 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -470123,8 +470123,110 @@ void __cdecl sub_005E9380(Flags_005E9380* flags, const char* text)
     flags->m_Bits1 = atoi(text);
 }
 
-// [TODO] 0x005E93B0 sub_005E93B0 (36 B)
-// [TODO] 0x005E93E0 sub_005E93E0 (36 B)
+// ============================================================================
+// [VERIFIED] sub_005E93B0 (0x005E93B0, 36 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets flag bit 23 of the word at +0x30 when the name is not empty and not excluded.
+// ============================================================================
+// bin: pc
+// va: 0x005E93B0
+// what: Sets flag bit 23 of the word at +0x30 when the name is not empty and not excluded.
+// tool: claude-opus-5-5
+
+extern "C" bool __cdecl IsNonEmptyNonExcludedName(const char* name);
+
+struct Object_005E93B0
+{
+    char m_pad00[0x30];
+    unsigned int m_Flag0 : 1;
+    unsigned int m_Flag1 : 1;
+    unsigned int m_Flag2 : 1;
+    unsigned int m_Flag3 : 1;
+    unsigned int m_Flag4 : 1;
+    unsigned int m_Flag5 : 1;
+    unsigned int m_Flag6 : 1;
+    unsigned int m_Flag7 : 1;
+    unsigned int m_Flag8 : 1;
+    unsigned int m_Flag9 : 1;
+    unsigned int m_Flag10 : 1;
+    unsigned int m_Flag11 : 1;
+    unsigned int m_Flag12 : 1;
+    unsigned int m_Flag13 : 1;
+    unsigned int m_Flag14 : 1;
+    unsigned int m_Flag15 : 1;
+    unsigned int m_Flag16 : 1;
+    unsigned int m_Flag17 : 1;
+    unsigned int m_Flag18 : 1;
+    unsigned int m_Flag19 : 1;
+    unsigned int m_Flag20 : 1;
+    unsigned int m_Flag21 : 1;
+    unsigned int m_Flag22 : 1;
+    unsigned int m_Flag23 : 1;
+    unsigned int m_Flag24 : 1;
+    unsigned int m_Flag25 : 1;
+    unsigned int m_Flag26 : 1;
+    unsigned int m_Flag27 : 1;
+    unsigned int m_Flag28 : 1;
+    unsigned int m_Flag29 : 1;
+};
+
+void __cdecl sub_005E93B0(Object_005E93B0* object, const char* name)
+{
+    object->m_Flag23 = IsNonEmptyNonExcludedName(name);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005E93E0 (0x005E93E0, 36 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets flag bit 24 of the word at +0x30 when the name is not empty and not excluded.
+// ============================================================================
+// bin: pc
+// va: 0x005E93E0
+// what: Sets flag bit 24 of the word at +0x30 when the name is not empty and not excluded.
+// tool: claude-opus-5-5
+
+extern "C" bool __cdecl IsNonEmptyNonExcludedName(const char* name);
+
+struct Object_005E93E0
+{
+    char m_pad00[0x30];
+    unsigned int m_Flag0 : 1;
+    unsigned int m_Flag1 : 1;
+    unsigned int m_Flag2 : 1;
+    unsigned int m_Flag3 : 1;
+    unsigned int m_Flag4 : 1;
+    unsigned int m_Flag5 : 1;
+    unsigned int m_Flag6 : 1;
+    unsigned int m_Flag7 : 1;
+    unsigned int m_Flag8 : 1;
+    unsigned int m_Flag9 : 1;
+    unsigned int m_Flag10 : 1;
+    unsigned int m_Flag11 : 1;
+    unsigned int m_Flag12 : 1;
+    unsigned int m_Flag13 : 1;
+    unsigned int m_Flag14 : 1;
+    unsigned int m_Flag15 : 1;
+    unsigned int m_Flag16 : 1;
+    unsigned int m_Flag17 : 1;
+    unsigned int m_Flag18 : 1;
+    unsigned int m_Flag19 : 1;
+    unsigned int m_Flag20 : 1;
+    unsigned int m_Flag21 : 1;
+    unsigned int m_Flag22 : 1;
+    unsigned int m_Flag23 : 1;
+    unsigned int m_Flag24 : 1;
+    unsigned int m_Flag25 : 1;
+    unsigned int m_Flag26 : 1;
+    unsigned int m_Flag27 : 1;
+    unsigned int m_Flag28 : 1;
+    unsigned int m_Flag29 : 1;
+};
+
+void __cdecl sub_005E93E0(Object_005E93E0* object, const char* name)
+{
+    object->m_Flag24 = IsNonEmptyNonExcludedName(name);
+}
+
 // ============================================================================
 // [VERIFIED] sub_005E9410 (0x005E9410, 113 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
