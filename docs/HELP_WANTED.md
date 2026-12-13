@@ -110,9 +110,10 @@ not answer goes in its "Questions from the implementer" section.
 - **Done, any of:**
   * a pattern of VC++ 2003 (cl 13.10.3052) written down in COMPILER_NOTES.md, with a tiny test file that
     shows it, so the next person can predict it instead of guessing;
-  * a *permuter*: a script that makes small changes to a near miss's C++ (reorder statements, add or drop a
-    temporary, change a type) and keeps whatever `python portal/agent.py check` scores closer, like the
-    N64 projects' decomp-permuter;
+  * a better permuter: `portal/scripts/permute.py` exists (December 2026) and found two matches, but it only
+    knows a dozen rewrites; each new rewrite that solves a real near miss is worth adding (see
+    COMPILER_NOTES.md, "Probing the compiler itself, and a permuter");
+  * a pattern built into the portal's starter code, so every function of that shape starts out right;
   * a near miss matched, with a note on what did it.
 - Study the compiler from its behaviour (its output, its documented and hidden switches). Its licence
   restricts taking the compiler itself apart, so don't.

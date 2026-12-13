@@ -423,3 +423,48 @@ tries `/G7` by itself; the notes below are about what the source has to look lik
 | `cmp eax,4; sete al; ret` where `return button == 4;` gives `xor ecx,ecx; cmp; sete cl; mov al,cl` (0x006DED30, 0x006DE7A0) | `return button == 4 ? true : false;`, or the comparison kept in a `bool` local first. |
 | A loop whose "return false" block sits right after the loop and before a long tail that the loop jumps into (0x006DE7A0) | The loop **breaks** to that tail (`if (p == '*') break;` ... `if (p == 0) return ...;` then the tail) instead of holding the tail inside an `if` in the loop. |
 | A list append with no test of the list's head, straight after the object is set up (0x006DF220), next to a twin that has the test (0x006DF190) | Both call the same inline append; here the head was set to zero just before with nothing in between, so the test folds away. Write the zeroing and the inline call; do not write the stores by hand. |
+
+## Probing the compiler itself, and a permuter (December 2026)
+
+Everything here comes from what cl 13.10.3052 prints and produces. Nothing takes the compiler apart: its
+licence restricts that, and its output is all a match needs.
+
+### Switches: what 13.10.3052 has
+
+| Switch | What it does here |
+|---|---|
+| `/FAcs /Fa<file>.cod` | **The most useful one.** An assembly listing with each source line printed above the instructions it became, with the bytes. When a near miss has the wrong order, this shows which line of yours produced which instruction. Documented, and it changes nothing in the code. |
+| `/Bd` | Prints the commands `cl` passes to its two halves. It shows what `/O2` is: `-Og -Oi -Ot -Oy -GF -Gs` to the front end (`c1xx.dll`), `-Ob2 -Gy -Gs4096` to the code generator (`c2.dll`). |
+| `/Bv`, `/Bt` | The version of every part (all 13.10.3052, `link` 7.10.3052) and how long each took. |
+| `/d1reportSingleClassLayout<Class>`, `/d1reportAllClassLayout` | **Not in this compiler** (error C1007). The class-layout printout came later. Class layouts still have to be read from the code. |
+| `/d1<name>`, `/d2<name>` | An option the front end (`d1`) or code generator (`d2`) doesn't have stops with `fatal error C1007: unrecognized flag`, so a guess can be tested in a second. Accepted with no visible effect: `/d1PP`, `/d1Binl`, `/d2Ob2`. Refused: `/d1keepComments`, `/d1nodatetime`, `/d1reportTime`, `/d1templateStats`, `/d2Zi+`, `/d2cgsummary`, `/d2noftol3`, `/d2SSAOptimizer-`, `/d2FH4`, `/d2epilogunwind`, `/d2Qvec-report`. |
+
+The register choices below do not come from switches: `/O1`, `/Ox`, `/G5`, `/G6`, `/G7` and `/Ob0` all give
+the same registers for the same source. When a near miss differs only in registers, change the source.
+
+### Idioms found on the small PC functions (December 2026)
+
+| What the original shows | What the source was |
+|---|---|
+| The arguments go into `eax` and `edx`, never `ecx`, and nothing loads `ecx` before a call (0x0055BDB0, 0x004950C0, 0x005185C0) | **`this` passed straight through**: the function is a member, and the call is to another member of the same object (`return sub_0055BA40(&a2, 1, a1, a2) > 0;` inside the class). `ecx` holds `this` the whole time, so the compiler can't use it. A free `__stdcall` function with the same body compiles to `ecx`, and so does a member that calls a free function. No compiler switch changes this. |
+| A register other than `ecx` for the first value in a function that has no reason to avoid `ecx` (0x004AEDF0) | A member function whose `this` is unused. Same idea, weaker: try it when the one above doesn't fit. |
+| `fld [param]; fmul [constant]` where yours loads the constant first (0x0054C020, 0x004AC050, 0x004CC6B0) | The constant is a **literal** (`41.0f`, `0.1f`, km/h to m/s `0.27777779f`, degrees to radians `0.017453292f`), not an `extern` variable at its address. |
+| A constructor whose member stores come **after** the vtable store (0x004CC830, 0x004DB640, 0x00528420) | Those members are a small struct with its **own inline constructor** (`Vector(0, 1, 0)`, an identity quaternion, four zeroed words). Plain assignments are moved above the vtable store. |
+| Three zero stores in the order z, y, x (0x004DB710, 0x006C8030) | `x = y = z = 0.0f;`: a chained assignment stores the rightmost first. Separate statements store in order. |
+| `fcom; ...; mov [x], ...` that stores the value it already had (0x004E6AD0, 0x004CD230) | A conditional that assigns the member to itself: `m_v = (1.0f < m_v) ? m_v : 1.0f;`. `if (m_v <= 1.0f) m_v = 1.0f;` drops the self-store. |
+| `new (heap) T(this)` with no exception frame (0x0057DCE0) | The placement `operator new(size, heap)` has **no matching `operator delete`** declared. Declaring one, even empty, adds the frame. |
+| `dynamic_cast` of a looked-up handle with the look-up called first and one `add esp, 0x1c` (0x0050C2D0, 0x0050C2A0) | The looked-up pointer goes into a local (or an inline template helper) before the cast. Written inside the cast, the cast's own arguments are pushed first. |
+| `and edx, 0xf; cmp dl, 1` on a 4-bit field where yours shifts or masks differently (0x0049ACB0) | A **signed** bit-field (`int m_Kind : 4`), compared as `1 == x->m_Kind`. The order of the two sides changed the bytes too; the permuter found both. |
+| A bitset loop that clears words with `mov [p], 0` in a counted loop (0x004A17C0) | A plain `for` over the words; MSVC 7.1 does not turn it into `rep stosd`. |
+
+### The permuter
+
+`python portal/scripts/permute.py work/pc_XXXXXXXX.cpp` tries small rewrites of a near miss and keeps whatever
+the project's own check scores at least as well, like the N64 projects' decomp-permuter. It swaps
+neighbouring statements and the two sides of `+ * & | == !=`, flips comparisons, changes types within a
+family (`int`/`unsigned`, `char`/`bool`, ...), rewrites increments, inverts `if`/`return` pairs and `?:`,
+pulls a returned expression into a local, toggles `const`, and turns a `__stdcall` function into a member
+together with the functions it calls (the `this` pass-through above). It found 0x0055BDB0 from 30/34 in ten
+tries. It writes the best version to `work/<name>.perm.cpp` and never records anything: read the result,
+tidy it, then `check` and `keep` it as usual. `-n` sets the number of tries, `--seed` makes a run
+repeatable, `--match` and `--flags` work as for `agent.py check`.
