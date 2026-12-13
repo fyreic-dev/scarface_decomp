@@ -69,7 +69,7 @@ text stamped out many times: get one right, then copy it and change the addresse
 | `mov edi,OFFSET text; mov ecx,N; xor edx,edx; repe cmpsb; jne` (N = the text's length + 1) | `strcmp(name, "Text") == 0` against a **string literal**, with `#pragma intrinsic(strcmp)`. `memcmp` of the same length compares words (`repe cmpsd`); a call to the library `strncmp` stays a call. |
 | the same compare followed by `je Z; sbb eax,eax; sbb eax,-1; Z: test eax,eax; jne` | The `strcmp` result is kept in an **int variable** before the test: `int r = strcmp(text, "stereo"); if (r == 0) ..`. A later `push eax` where a 0 is passed is that variable handed on (`SetMode(r)`). |
 | `xor edi,edi` early and one exit `mov eax,edi`, the other exits computing their own value | One result variable set in an `if / else if` chain and a single `return count;` (also when the value is a pointer: `mov eax,[ebx+4]` with EBX still 0 is `return entry->name;` after the chain). |
-| float terms summed in the order z, y, x | The source says `x + y + z`: a sum of float products is evaluated right to left, so the order in the bytes is the source order reversed. This is also why vector lengths and camera distances read "backwards": the game's z, x, y is the source's `y*y + x*x + z*z`. Write the terms in the reverse of the order you read them. |
+| float terms summed in the order z, y, x | For operands at **fixed places** (globals, fields of one local object, struct parameters passed by value) the source says `x + y + z`: the sum is worked out right to left, so write the terms in the reverse of the order you read them (0x004BF8A0). **Through pointers and references the order in the source does not show**: all six orders of a dot product's terms give the same bytes, so do not spend builds on it (measured 13 December 2026, see "Float math: reading the expression off the bytes"). |
 
 ## Objects, constructors and destructors
 
@@ -628,7 +628,7 @@ All "pc:" (measured on PC functions that VERIFIED; not re-measured on Xbox).
 | `lea eax,[edx+1]; mov esi,eax; shl esi,5; sub esi,eax; .. [eax+esi*4]` for element n of an array of 0x7C-byte elements | Plain `block->lights[n].enabled`: the compiler folds the member's offset into the index when offset + array start equals the element size. |
 | `mov [esp+8],0; mov [esp+4],eax; jmp [edx+20Ch]` at the end of a member | An ordinary last statement `vfunc(n, 0);` whose arguments take the same bytes as the member's own: a tail call. With different argument bytes it is `push; push; call [..]; ret N`. |
 | `push args; push obj; call [vtbl+off]` on an interface pointer | COM: the interface is a struct of pure virtual `__stdcall` methods in SDK order (`m_device->SetRenderState(state, value);`). |
-| `fld [esp+8] .. fstp [mem]` for a float argument stored inside an `if`; integer `mov` when the store is unconditional | Both are `member = value;`; nothing to spell. |
+| `fld [esp+8] .. fstp [mem]` for a float copy where an integer `mov` pair is usual | Both are `member = value;`; nothing to spell. In test compiles the copy goes through the FPU when the destination has an index register (`arr[i] = v`) or when two paths join before one store; an `if` around the store alone does not do it. |
 | `mov ecx,[esp+8]; lea eax,[state+idx+4]; mov edx,[eax]; mov [ecx],edx; mov edx,[eax+4]; ..` (address formed first, three loads through it) | A plain three-float struct copied through a **pointer to the source**: `const Vector* from = &block->lights[n].position; *out = *from;`. `*out = block->lights[n].position;` loads the first word with the full address before forming the pointer. |
 | `xor ecx,ecx; mov [eax+8],ecx; mov [eax+4],ecx; mov [eax],ecx` | `out->x = out->y = out->z = 0.0f;` (the chain stores right to left). |
 | `mov [g],eax` after `test eax,eax; je Z; mov ecx,eax; call init` with the rest of the function emitted twice | The made-on-first-use shape also appears for a plain create: `g = memory ? ((T*)memory)->Init() : 0; Use(this); return g;`. |
@@ -859,6 +859,8 @@ an early return, a value picked with `?:`) and five pairs of operands: 120 compi
 * **The left side is the one loaded.** `fld a` then `fcomp b`: the compiler does not swap the two to suit
   itself, so `a < b` and `b > a` are different bytes, and so are `a < b` and `!(a >= b)`. (`==` and `!=` load
   both, the right side first, then `fucompp`.)
+* **Except when one side is an `int`.** The int is the one loaded, whichever side it is on: `if (x < p->n)` is
+  `fild n; fcomp x` with the mask and jump of `>`. Read such a compare the other way round.
 * The exception is a value picked between two things already on the float stack (an inline minimum or
   maximum): there the one that stays loaded can come first. Read the mask and the jump, then see which value
   is kept on each path.
@@ -1692,6 +1694,305 @@ also when they would not fit in 16 bytes anyway (`push esi` / an 11-byte `mov [m
 * `break`/`continue`/`return` shapes and the nested-loop rows rest on test compiles only.
 * Loop tops reached only by jumps are unpadded in all 18 corpus cases, but no test compile made one, so
   what in the source gives that layout is not known.
+
+### Float math: reading the expression off the bytes (x87)
+
+Measured on 13 December 2026 with cl 13.10.3052, `/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4` (and `/G6` where it says so):
+about 1,550 small test compiles, then every rule checked against the 1,312 matched PC functions that contain
+x87 code (`reports/verified_registry.json`), with about 860 more compiles of their sources. The rules are checked again by
+`portal/tests/test_float_math.py` (57 tests), wherever the compiler can run. "Plain" below means a value that is simply read from memory: a member, an
+argument, a global, a literal. "Computed" means anything that has to be worked out first: a sub-expression, a call
+result, an int or a float that must be converted.
+
+The short version:
+
+* **`-` and `/` keep the order of the source.** The left side is loaded. Read them straight off the bytes.
+* **`+` and `*` mostly do not.** The compiler picks which side to load by its own rule, so `a * b` and `b * a` are
+  the same bytes in 97% of the cases tried on matched functions. Do not spend builds on swapping them, except where
+  the table in section 2 says it matters.
+* **A literal is the memory operand, a variable is loaded.** `fld [x]; fmul [K]` is `x * 0.5f`; `fld [K]; fmul [x]` is
+  `x * someGlobal`. 36 matched functions that name such a constant as a variable (most of them forcing the order
+  with `volatile`) compile to the same instructions with a plain literal.
+
+#### 1. Minus and divide: the left side is the one loaded
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `a - b`, `a / b`, both plain (any mix of member, argument, global, literal) | `fld a; fsub b` / `fld a; fdiv b`. Never swapped. A literal on the left is loaded too: `1.0f - x` is `fld [1.0]; fsub [x]`. |
+| `a - (b * c)`: plain on the left, computed on the right | the right side first, then `fsubr a` (`fdivr a` for `/`) |
+| `(b * c) - a`: computed on the left, plain on the right | the left side first, then `fsub a` |
+| `(a - b) - (c - d)`: both computed | the left side, then the right side, then `fsubp st(1)` / `fdivp st(1)` |
+| `a - n`, `a / n` with `n` an `int` member | `fild n; fsubr a` / `fild n; fdivr a`: the int is loaded whichever side it is on |
+| `1.0 / x`, `1.0 - x` (a **double** literal against a float) | `fld x; fdivr qword ptr [1.0]`: the float is loaded, the literal is the 8-byte operand. With `1.0f` it is `fld [1.0]; fdiv x`. |
+| `a -= b`, `a /= b` | the same as `a = a - b`: `fld a; fsub b; fstp a`. `a -= b * c` is `...; fsubr a; fstp a`. |
+
+| You see | Write |
+| :--- | :--- |
+| `fld A; fsub B` | `A - B` |
+| a value worked out, then `fsubr M` / `fdivr M` | `M - (that value)` / `M / (that value)`. `fsqrt; fdivr [1.0]` is `1.0f / sqrtf(x)`. |
+| `fild N; fdivr M` | `M / N` with N an int; `fild N; fdiv M` is `N / M` |
+| `fld x; fdivr qword ptr [K]` | `K / x` where K is a double literal (`1.0`, not `1.0f`) |
+
+Rests on: 254 test compiles (every pair of member, argument, global and literal, returned and stored, under `/G6`
+and `/G7`: no exception). Matched functions: 87 `fsubr`/`fdivr` with a memory operand; in 78 the value on the stack
+was computed just before, 6 are a float against a double literal (libpng), 3 follow the join of two paths. None
+is `plain - plain` turned round. Where member names carry their offset, `fld [r+A]; fsub [r+B]` was `A - B` in the
+source in 7 of 7 cases that could be read mechanically (the other 182 could not be paired with names).
+`fsubrp` / `fdivrp` appear in no matched function; in tests they appear when a local is used twice
+(`float d = a - b; return c * d - d;`).
+
+**This bends the comparison rule.** "The value loaded is the left side" does not hold when one side is an `int`:
+`if (x < p->n)` is `fild n; fcomp x` with the mask and jump of `>` (`test ah, 0x41` / `jne`). Read such a compare
+the other way round.
+
+#### 2. Plus and times: which side is loaded
+
+For one `+` or `*` between two plain values, measured on 120 compiles:
+
+| The two sides | Loaded (`fld`) | Memory operand |
+| :--- | :--- | :--- |
+| anything and a **literal** | the other one | the literal, always |
+| a **global variable** and a member or argument | the global | the member or argument |
+| an **argument** (or scalar local) and a member through a pointer | the argument | the member |
+| two members of one object (`p->a`, `p->b`, also `this->`) | the one at the **higher offset** | the lower one |
+| two members through two pointers | the higher offset; the same offset: the first pointer | |
+| two float arguments | the **first** one | the second |
+| a computed value and anything plain | the computed value stays on the stack | the plain one |
+
+In every row above, **swapping the two sides in the source gives the same bytes.** So does the order of the terms
+of a sum: all six orders of `a->x*b->x + a->y*b->y + a->z*b->z` through pointers give one code (z, y, x). The
+compiler also regroups: `a + b + c + d`, `d + c + b + a` and `a + (b + (c + d))` are one code. Parentheses that
+make two groups do show: `(a + b) + (c + d)` is different.
+
+Where swapping **does** change the bytes: both sides are at fixed places. Then the **right** side is loaded and
+a sum is worked out **right to left**:
+
+| Both sides are | Swap changes the bytes? |
+| :--- | :--- |
+| two globals (`G1 * G2`), fields of global objects, elements of a global array | yes: `fld G2; fmul G1` |
+| two fields of **one** local object or local array (`v.x * v.y`), also of a local copy (`V v = *p;`) | yes |
+| fields of struct **parameters passed by value** (`Dot(Vector a, Vector b)`) | yes |
+| fields of two **different** local objects | no |
+| a local object's field and a member, argument, global or literal | no |
+
+So the existing rule "a sum of float products is evaluated right to left; z, x, y in the bytes is `y*y + x*x + z*z`
+in the source" is true for these fixed-place operands (0x004BF8A0, the by-value dot product: `a.x*b.x + a.y*b.y +
+a.z*b.z` gives z first with `b` loaded). Through pointers and references it does not apply: there the order in the
+source cannot be read from the bytes, and need not be guessed.
+
+Three statements (`d = X; d += Y; d += Z;`) keep their order exactly for fixed-place operands. Through pointers
+only the last statement's term is certain to come last.
+
+Rests on: about 610 test compiles. Matched functions: **585 swaps of a float `+` or `*` in 220 functions: 567
+left every byte the same.** Of the 18 that changed, 10 are operands the matcher had forced with a `volatile` cast,
+7 are fields of struct objects (by-value parameters, locals), 1 is two members through two pointers
+(0x005011B0). By kind: literal with anything 71 of 71 the same; plain name with plain name 145 of 146; through
+a pointer on both sides 37 of 40.
+
+**Unsettled: the key the compiler sorts by.** The table above is the plain case. The choice changes when a member
+was already used earlier in the function (`c = b * x; return a + b;` loads `a`, not `b`), when it is the target of
+the assignment (`b += a` is `fld a; fadd b`), and when the same members are used again further down (a dot
+product followed by `a->x += t * b->x; ...` comes out x, y, z instead of z, y, x). Among matched functions, two
+members of one object have the higher offset loaded in 32 of 45 places; through two pointers in 210 of 349. An
+inline getter changes nothing in a plain statement, but inside the argument of a call that is itself made on a
+call result (`Get()->Set(offset + GetHeight())`, 0x005F1D00) the getter's member is loaded first. When the bytes
+have the other order than your build, the things that move it are: another use of the operand earlier or later,
+the grouping, splitting into statements, a getter. Swapping the two sides is not one of them.
+
+#### 3. Literal or variable
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `x * 2.5f`, `2.5f * x`, `x + 2.5f` | `fld x; fmul dword ptr [const]`: the literal is never loaded for `+` or `*` |
+| `x * G` with `extern float G` or `extern const float G` | `fld [G]; fmul x`: the variable is loaded |
+| `x * K` with `static const float K = 2.5f;` or `const float K = 2.5f;` in the same file | `fld x; fmul [K]`: ordered like a literal, but it reads K's own address, not the shared constant |
+| `const float k = 2.5f;` or `float k = 2.5f;` as a local | the same as the literal |
+| `x * 0.5` (double literal) | `fmul qword ptr [const]`; a compare with `0.1` is `fcomp qword ptr` |
+| `K - x`, `K / x` | the literal is loaded: these follow section 1 |
+
+| You see | Write |
+| :--- | :--- |
+| `fld [member or argument]; fmul/fadd [address in .rdata]` | a float literal with the value at that address. Not `x * DAT_...`, and no `volatile`. |
+| `fld [address in .data]; fmul/fadd [member or argument]` | `extern float DAT_...` multiplied in |
+| `fmul qword ptr` / `fadd qword ptr` / `fcomp qword ptr` | the constant is written without `f` |
+
+Rests on: 206 test compiles. Matched functions, counting `fld; fmul/fadd` pairs by where the fixed address lies
+(`.rdata` 0x72F000-0x7B7000, `.data` above): member or argument loaded with a `.rdata` constant as operand 145
+times in 89 functions; `.data` variable loaded first 29 times in 11 functions; the other way round 7 times in 2
+functions (0x00564A60, 0x00564B40) and a `.rdata` value loaded first 13 times in 8 functions (one read, 0x004C29D0:
+the literal had been assigned to a local, `step = 3.1415927f; m += step;`). 48 matched functions name such a
+constant as a variable although the bytes have the literal order, 38 of them with `volatile` or
+`_ReadWriteBarrier` to get it. With the variable rewritten as a float literal, 36 of the 39 that could be compiled
+give the same instructions, 26 of them with every `volatile` and barrier removed.
+
+#### 4. Doubling, squares, folded constants, minus signs
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `x * 2.0f`, `2.0f * x`, `x + x` | all three: `fadd st(0), st(0)`. They cannot be told apart. |
+| `x * x`, `x` an argument, a global or a local object's field | `fld x; fmul x` (read twice) |
+| `v.x*v.x + v.y*v.y + v.z*v.z` on a local object | `fld z; fmul z; fld y; fmul y; faddp; fld x; fmul x; faddp`: right to left, each read twice |
+| `a*a + b*b (+ c*c)` through a pointer, or of locals holding computed values | every value loaded first, then `fld st(0); fmul st(1); fld st(2); fmul st(3); faddp ...`, and one `fstp st(n)` / `fstp st(0)` per value left over at the end |
+| `p->a * p->a` alone | `fld a; fld st(0); fmulp st(1)` |
+| `x * 0.5f`, `x / 2.0f`, `x / 2` | all `fmul [0.5]`. A division by a literal is always a multiplication by its reciprocal (`x / 3.0f` is `fmul [0.33333334]`). |
+| `x * 2.5f * 4.0f`, `2.5f * x * 4.0f` | one `fmul [10.0]`: literals are multiplied together wherever they stand. `x * 3.14159265f / 180.0f` is one `fmul [0.017453292]`. |
+| `x + -1.0f` | `fsub [1.0]` |
+| `x * 1.0f`, `x + 0.0f` | nothing |
+| `x * -1.0f` | `fmul [-1.0]`, not `fchs` |
+| `-x`, `0.0f - x` | `fchs` |
+| `-(a * x)`, `-a * x`, `a * -x` | all: the product, then `fchs` |
+| `-a - b` | `fld a; fchs; fsub b` |
+| `a * b / c`, `a / c * b` | both `fld b; fdiv c; fmul a` |
+| `a / b / c` | `fld [1.0]; fdiv b; fdiv c; fmul a` |
+| `a /= s; b /= s; c /= s;` | `fld [1.0]; fdiv s` once, then three multiplications: the same bytes as `float inv = 1.0f / s; a *= inv; ...` |
+
+Rests on: about 130 test compiles (both flag rows). Matched functions, by a loose text search of the source:
+`fadd st(0), st(0)` 16 times, the source has a `* 2` or an `x + x` in 16; `fchs` 127 times, a minus sign that could
+be it in 127. Counted in the bytes: `fld m; fmul m` 34 times;
+`fld st(0); fmul st(1)` 79 times in 66 functions. `fld st(0); fmulp st(1)` is in no matched function. **There is no
+`fldz` and no `fld1` for a constant:** `return 0.0f;` is `fld dword ptr [zero]`. In 1,312 matched functions `fldz`
+never appears and `fld1` appears twice, both inside an inline `atan` or `exp`.
+
+#### 5. Three-component vectors
+
+`V` is `struct { float x, y, z; }` with an inline constructor `V(a, b, c)`.
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `o->x = a->x - b->x; o->y = ...; o->z = ...;` (member by member) | `fld; fsub; fstp` three times, in statement order. Written z, y, x it comes out z, y, x. |
+| `return V(a->x - b->x, a->y - b->y, a->z - b->z);` or `return a - b;` through an inline `operator-` (the result built in the caller's place) | the three values computed **z, y, x** and left on the stack, then `fstp [eax]; fstp [eax+4]; fstp [eax+8]` |
+| `*o = V(...)`, `*o = a - b`, `m_v = a - b` (a temporary, then assigned) | `sub esp, 0xC`; each value `fstp` into the temporary, x, y, z; then copied with integer moves (`mov eax,[esp]; mov [ecx],eax` ...) |
+| `V d = a - b;` or `V d; d.x = ...;` then `use(&d)` (a named local) | `fld; fsub; fstp [esp+n]` three times, x, y, z, no copy |
+| `V r; r.x = ...; r.y = ...; r.z = ...; return r;` | built in a local, then copied to the result with integer moves |
+| a cross product member by member | per component: `fld; fmul; fld; fmul; fsubp st(1); fstp` |
+| a cross product returned through the constructor | the three components computed z, y, x, then three `fstp` x, y, z |
+| three float locals `x`, `y`, `z` computed, then three stores | all three computed first (not in declaration order), then `fstp; fxch st(1); fstp; fstp` |
+| `o->x = a->x * s; ...` with `s` an argument | `fld s; fmul [a]; fstp` three times: `s` is loaded again each time |
+| `a->x *= k; ...` with `k` a member | `fld [x]; fmul [k]; fstp [x]` three times |
+| `sqrtf(x*x + y*y + z*z)` or `(float)sqrt(...)` | the sum of squares of section 4, then `fsqrt` |
+| normalise: `inv = 1.0f / len; x *= inv; ...` or `x /= len; ...` | `fdivr [1.0]; fld st(0); fmul [x]; fstp [x]; fld st(0); fmul [y]; fstp [y]; fmul [z]; fstp [z]` |
+| a dot product of two by-value or local vectors | section 2: right to left, the right side of each product loaded |
+
+| You see | Write |
+| :--- | :--- |
+| three values computed z, y, x, then three `fstp` in a row to `[r]`, `[r+4]`, `[r+8]` | one constructor call (or an inline setter with three arguments) with the three expressions as arguments, building the object in place |
+| `fstp [esp+n]` three times, then three integer `mov` pairs to the destination | a temporary vector assigned afterwards: `dst = Vector(...)` or `dst = a - b` |
+| `fstp [dst]` after each component | member-by-member assignment, in the order of the stores |
+
+Rests on: 68 test compiles (the same under `/G6`). Matched functions: three `fstp` in a row to consecutive
+places occur in 15 functions; 12 have a three-argument constructor in the source and 1 an inline `set(a, b, c)`;
+the other 2 were not explained (0x004BEC30 copies eight locals, 0x006C7D40).
+
+#### 6. Stores and copies
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `c = d = expr;` | `fst [d]; fstp [c]`: the rightmost target first. Also seen as `fld st(0); fstp [d]; fstp [c]` (the value multiplied by a literal, or the destination pointer loaded after the arithmetic): the same order. |
+| `c = expr; d = expr;` (the same expression twice) or `v = expr; c = v; d = v;` | `fst [c]; fstp [d]`: computed once, stored in statement order |
+| `c = expr; return c;` or `c = expr; d = c + y;` | `fst [c]` and the value stays on the stack: no reload |
+| `c = a;` (a plain float copy: member, argument, global) | `mov eax,[a]; mov [c],eax`. Not the FPU. `c = 2.5f` is `mov [c], 0x40200000`. |
+| `h(a)` with a plain float | `mov eax,[a]; push eax` |
+| `h(a * x)` | `push ecx; ...; fstp [esp]` |
+| `arr[i] = v;`, `m[i] = v;` (the destination has an index register) | `fld v; fstp [base + index*4]`: this copy does go through the FPU |
+| `c = cond ? a : b;` on an int condition | two integer copies |
+| `c = (a < b) ? a : b;` as the last thing in the function | an integer copy in each arm, each with its own `ret` |
+| the same with more code after it (0x00427080, six in a row) | `fld a; jmp; fld b; fstp c`: both arms load, one store after the join |
+| `v = a; c = v; d = v;` (one local, two targets) | `fld a; fst c; fstp d` |
+| a value needed after a call (`v = a * b; h(0); c = v * x;`) | `fstp [esp+n]` before the call, `fld [esp+n]` after it. If it is only stored afterwards: `mov eax,[esp+n]; mov [c],eax`. |
+| `m += x; if (m > 1.0f) m = 1.0f;` | `fst [m]` then the compare on the stack value; the member is not read again |
+| `float r = 0.0f; if (c) r = expr; return r;` | `fld [zero]` above the branch, `fstp st(0)` at the top of the arm that replaces it |
+| `if (c) return expr; return 0.0f;` | two separate loads, no `fstp st(0)` |
+| a float result nobody uses | `call f; fstp st(0)` |
+
+Rests on: about 120 test compiles. Matched functions: a float copied through the FPU with nothing in between
+(`fld m; fstp m2`) occurs 53 times: 33 are the join of two paths, 12 have an index register in the destination,
+8 were not explained. A store followed at once by a load of the same place (`fstp m; fld m`) occurs 9 times in
+1,312 functions (the four that were read: an `__asm` helper twice, libpng, a member updated and then handed to
+an inline helper): it is not something ordinary float code does. `fxch` (93 functions) appears when two or more values are alive on the stack and are used in another
+order than they were computed (`u + v` then `u - v`; three locals stored out of order).
+
+#### 7. float and double
+
+| The source has | The bytes show |
+| :--- | :--- |
+| a `float` local, a `double` local, a `(float)` or `(double)` cast in the middle of an expression | no difference at all, as long as the value stays on the stack: there is no store-and-reload to round it |
+| a `double` local kept across a call | an 8-byte slot: `fstp qword ptr [esp+n]` ... `fmul qword ptr [esp+n]` (a float local: `dword`) |
+| a function returning `double` and one returning `float` | the same bytes: the value is left in `st(0)` |
+| `(float)gd()` stored, `h((float)gd())` | `call; fstp dword ptr [dst]`; straight into the pushed slot |
+| `float v = (float)gd(); h(v);` (a named local) | `fstp [esp]; mov eax,[esp]; push eax` |
+| a float passed to a `double` parameter | `sub esp, 8; fstp qword ptr [esp]` |
+| `gd() * 2.5f` and `gd() * 2.5` (the call returns double) | both `fmul qword ptr`; `g() * 2.5f` with a float call is `fmul dword ptr` |
+| a `double` member with a float | the float is loaded, the double is the `qword ptr` operand; on the left of `-` or `/` that gives `fsubr` / `fdivr` |
+
+Rests on: 88 test compiles (both flag rows).
+
+#### 8. Conversions
+
+| The source has | `/G7` | `/G6` |
+| :--- | :--- | :--- |
+| `(int)x`, `(unsigned)x` | inline: `fnstcw; movzx eax,..; or ah,0Ch; fldcw; fistp; fldcw` | `call __ftol2` |
+| `n = (int)x;` into an int member | `fistp dword ptr [member]` directly | call, then `mov [member], eax` |
+| `(short)x`, `(unsigned char)x`, `(__int64)x` | `call __ftol2` | `call __ftol2` |
+| `(int)floorf(x)` | `call _floor`, then as above | |
+
+| The source has | The bytes show (both flag rows) |
+| :--- | :--- |
+| `(float)n`, `n` an int member, global or stack argument | `fild dword ptr [n]` in place |
+| an int in a register (a register argument, a call result, `n + 1`) | `mov [esp], eax; fild dword ptr [esp]` |
+| a `short`, `char`, `unsigned short`, `unsigned char` | `movsx` / `movzx` into a register, then through the stack. Never `fild word ptr`. |
+| an `unsigned int` | `fild`, then `test eax,eax; jge; fadd dword ptr [4294967296.0]` |
+| an `__int64` | `fild qword ptr` |
+| `n * x`, `x * n`, `n + a`, `a - n`, `a / n` with a **plain** float | `fild n` first, then `fmul` / `fadd` / `fsubr` / `fdivr` with the float |
+| `(a * x) + n`, `(a * x) - n`, `(a * x) / n`, `n * (a * x)` with a **computed** float | the int is a memory operand: `fiadd`, `fisub`, `fidiv`, `fimul dword ptr [n]` |
+| `(a * x) * n` | regrouped: `fild n; fmul a; fmul x` |
+| `x / 3`, `3 * x` (int literal) | a float constant: `fmul [0.33333334]`, `fmul [3.0]` |
+
+Rests on: 122 test compiles. Matched functions: the inline conversion is in 62 functions and all 62 were matched
+with `/G7`; the unsigned fix-up is in 14 and the source has an unsigned type somewhere in all 14 (a text search).
+
+#### 9. Library functions (`/O2` turns intrinsics on)
+
+| The source calls | The bytes show |
+| :--- | :--- |
+| `fabs`, `fabsf` | `fabs` |
+| `sqrt`, `sqrtf` | `fsqrt` |
+| `sin`, `sinf` / `cos`, `cosf` | `fsin` / `fcos`. The sine and cosine of one angle, tried once, gave two separate loads and no `fsincos`. |
+| `tan`, `tanf` | `fptan; fstp st(0)` |
+| `atan`, `atanf` | `fld1; fpatan` |
+| `atan2(a, b)`, `atan2f(a, b)` | `fld a; fld b; fpatan`: the first argument is loaded first |
+| `exp` | a long inline run: `fldl2e; fmulp; fld st(0); frndint; ...; f2xm1; fld1; faddp; fscale; fstp st(1)` |
+| `log` | `fldln2; fxch st(1); fyl2x` |
+| `floor`, `floorf`, `ceil` | a call (`_floor`), the argument stored as a double first |
+| `acos`, `asin`, `pow`, `fmod` | a call to `__CIacos`, `__CIasin`, `__CIpow`, `__CIfmod` with the arguments on the float stack |
+| `x < 0.0f ? -x : x` | a compare and `fchs`, not `fabs` |
+
+`(float)sqrt(x)` and `sqrtf(x)` are the same bytes. A bare `extern "C" double __cdecl sin(double);` without
+`<math.h>` or a pragma is inlined too.
+
+Rests on: 68 test compiles (the same under `/G6`). Matched functions: `fsqrt` 48 times, `fcos` 21, `fsin` 2,
+`fpatan` 6, `fptan` 2; the source calls the function every time.
+
+#### 10. `/G6` or `/G7` in float code
+
+Every test above was compiled both ways unless it says otherwise. The x87 instructions differ in two places only:
+the float-to-int conversion of section 8, and the `fcompp` already in these notes. The arithmetic, the order of
+loads, `fxch`, the vector shapes, the int-to-float conversions and the library functions are the same. (26 larger
+test functions with loops, inline minimum, maximum and clamp, compares and conversions: only the float-to-int loop
+differed; one other differed in which register holds a pointer. Around the float code the usual integer differences remain: `add x, 1` against `inc`, `cmp [m], 0`
+against a load and `test`.)
+
+#### What stayed unsettled
+
+1. The key by which the compiler orders the two sides of `+` and `*` (section 2). The plain case is in the table;
+   earlier and later uses of the same operand change it, and no rule was found that predicts those cases.
+   0x004D2120 has a dot product in the order x, z, y with the loaded pointer changing from term to term; fourteen
+   natural spellings were tried and none gives it without `volatile`.
+2. In what order several float locals are computed when all are stored later (the cross product through three
+   locals came out y, z, x).
+3. The 13 places where a `.rdata` constant is loaded first, the 8 unexplained FPU copies and the 2 unexplained
+   triple stores above were not read one by one.
+4. Two members through two different pointers: "the higher offset is loaded" holds in tests but only in 210 of
+   349 places in matched functions. Treat it as a tendency.
 
 ### Tools
 

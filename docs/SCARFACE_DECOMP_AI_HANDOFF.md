@@ -108,6 +108,16 @@ A partial match is reported as `matched / total` bytes with a per-byte diff; use
   bound. `sub r,1; jne` with the register never used as an index is an ordinary up-count. A pointer bumped by
   an element size over `sub r,1; jne` is `x[i].field` by index. `movsx` of the counter: a `short` counter.
   `jmp` over `lea esp,[esp+0]` into a loop is padding. Full tables: "Reading a loop off the bytes".
+* **Float math:** `-` and `/` keep the source's order (`fld a; fsub b` is `a - b`; a value worked out and then
+  `fsubr M`/`fdivr M` is `M - value`/`M / value`). `+` and `*` through pointers do NOT show the order: swapping
+  the two sides, or the terms of a sum, gives the same bytes, so do not try it. It shows only for operands at
+  fixed places (globals, fields of one local object, by-value struct parameters): there the right side is loaded
+  and a sum runs right to left. `fld x; fmul [constant]` is a float literal, with no `volatile` and no `DAT_`
+  variable; `fld [global]; fmul x` is an `extern float`. `x * 2.0f` and `x + x` are the same. Three values
+  computed z, y, x and then three `fstp` in a row: one constructor call building the vector in place. Three
+  `fstp` to the stack and then integer moves: a temporary assigned afterwards. `c = d = e` stores `d` first.
+  Inline float-to-int (`fnstcw .. fistp`) is `/G7`; `call __ftol2` for `(int)` is `/G6`. An `int` in a float
+  compare is the side loaded, so read that compare the other way round.
 * **A read or a push on the wrong side of a store to a global**, with everything else right: declare that
   global `static` in the file (`static float DAT_007B8FE8;`) instead of `extern`. The compiler moves a read
   above a store only when the stored global is file-local and its address is never taken.
