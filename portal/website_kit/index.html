@@ -3718,6 +3718,7 @@
       'Target machine code bytes: ' + t.target_hex,
       aiGuideLine(t),
       aiNeighbours(t),
+      aiCallees(t),
       'Target disassembly:' + NL + disasmText,
       aiTipLine(t),
       aiReference(run, code),
@@ -3746,6 +3747,16 @@
     return ['Already matched in the same class (verified byte for byte). Reuse the class\'s layout, member names and types from ' +
       (near.length === 1 ? 'it' : 'them') + ' where they fit this function, and keep the same names for the same things:']
       .concat(near.map((n) => '// ' + n.symbol + ' (' + n.va + ', ' + n.size + ' bytes, ' + n.build + ')' + NL + n.code)).join(NL + NL);
+  }
+
+  /* The matched functions this one calls, as their verified C++ declares them: the argument counts are known. */
+  function aiCallees(t) {
+    const called = (t && Array.isArray(t.callees)) ? t.callees : [];
+    if (!called.length) return '';
+    return ['Functions it calls that are already matched (verified byte for byte), as their own C++ declares them. ' +
+      'Call each one exactly so: the same number of arguments, a member function on an object (its `this` in ecx), a free function without one. ' +
+      'Pushes above a call belong to the call that takes that many arguments, which may be a later one:']
+      .concat(called.map((c) => '// ' + c.va + ': ' + c.decl + (c.what ? '   (' + c.what + ')' : ''))).join(NL);
   }
 
   /* What the project's specs say this function does, for the AI's prompt ('' when they say nothing). */

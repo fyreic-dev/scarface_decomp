@@ -3315,6 +3315,28 @@ _SHAPE_DEF = re.compile(
 _SHAPE_WORD = {"int", "unsigned", "signed", "char", "short", "long", "bool", "float", "const", "void"}
 
 
+def own_definition(code: str, symbol: str, va: int):
+    """The regex match of the function's own definition in its verified C++, or None when it cannot be told
+    apart from the helpers beside it: the one named for the symbol's last part or for the address, else the
+    only definition there is. Groups: ret, cc, name, params."""
+    code = re.sub(r"/\*.*?\*/|//[^\n]*", "", code or "", flags=re.S)
+    defs = [d for d in _SHAPE_DEF.finditer(code)
+            if d.group("ret").split()[0] not in ("return", "else", "new", "delete", "typedef", "struct", "class")]
+    last = (symbol or "").split("::")[-1]
+    own = [d for d in defs if d.group("name").split("::")[-1] in (last, f"sub_{va:08X}")]
+    return own[-1] if own else defs[0] if len(defs) == 1 else None
+
+
+def callee_decl(code: str, symbol: str, va: int) -> str:
+    """How a matched function is declared, on one line, for someone about to call it:
+    `int Class_004310C0::sub_004310C0(int a1, int a2, int a3)`; "" when own_definition cannot tell."""
+    d = own_definition(code, symbol, va)
+    if d is None:
+        return ""
+    params = " ".join(d.group("params").split())
+    return " ".join((d.group("ret").strip() + " " + (d.group("cc") or "")).split()) + f" {d.group('name')}({params})"
+
+
 def callee_shape(game: str, ext: Optional[str]) -> Optional[dict]:
     """What the verified C++ of an already matched function says about how it is called:
     {"member": bool, "conv": "cdecl" | "stdcall" | "thiscall", "nargs": int, "void": bool}, read from its
@@ -3331,13 +3353,7 @@ def callee_shape(game: str, ext: Optional[str]) -> Optional[dict]:
     out: Optional[dict] = None
     try:
         e = (_report("verified_registry.json").get("entries") or {}).get(f"{game}:0x{va:08X}")
-        code = e.get("code", "") if isinstance(e, dict) else ""
-        code = re.sub(r"/\*.*?\*/|//[^\n]*", "", code, flags=re.S)
-        defs = [d for d in _SHAPE_DEF.finditer(code)
-                if d.group("ret").split()[0] not in ("return", "else", "new", "delete", "typedef", "struct", "class")]
-        last = (e.get("symbol", "") if isinstance(e, dict) else "").split("::")[-1]
-        own = [d for d in defs if d.group("name").split("::")[-1] in (last, f"sub_{va:08X}")]
-        pick = own[-1] if own else defs[0] if len(defs) == 1 else None
+        pick = own_definition(e.get("code", ""), e.get("symbol", ""), va) if isinstance(e, dict) else None
         if pick is not None:
             params = pick.group("params").strip()
             parts = [] if params in ("", "void") else [q.strip() for q in params.split(",")]

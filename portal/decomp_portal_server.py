@@ -1176,6 +1176,40 @@ def class_of(symbol: str) -> str:
     return symbol.rsplit("::", 1)[0] if "::" in symbol else ""
 
 
+CALLEES_SHOWN = 12
+
+
+def matched_callees(t: dict, tb: Optional[bytes]) -> List[dict]:
+    """The functions t calls or jumps to that are already matched, each with the line its verified C++ defines
+    it by, for the AI's prompt: how many arguments it takes, whether it is a member function and what it
+    returns are known there, and guessing them wrong was the commonest reason for a near miss (0x004EF680
+    went from 4 of 30 bytes to a match once the function it jumps to was written without an argument)."""
+    if not tb or PO.is_ps2(t["bin"]):
+        return []
+    import starter_synth as SS
+    entries, va, out, seen = REGISTRY["entries"], t["fva_int"], [], set()
+    for line in disassemble(tb):            # real instructions only: an E8 inside an operand is not a call
+        m = re.match(r"\s*\+([0-9A-Fa-f]+):\s+(E[89](?: [0-9A-Fa-f]{2}){4})\s*\|", line)
+        if not m:
+            continue
+        i = int(m.group(1), 16)
+        target = (va + i + 5 + int.from_bytes(bytes.fromhex(m.group(2))[1:], "little", signed=True)) & 0xFFFFFFFF
+        if va <= target < va + len(tb) or target in seen:
+            continue
+        e = entries.get(f"{t['bin']}:0x{target:08X}")
+        if not e or not (e.get("code") or "").strip():
+            continue
+        decl = SS.callee_decl(e["code"], str(e.get("symbol") or ""), target)
+        if not decl:
+            continue
+        seen.add(target)
+        out.append({"va": f"0x{target:08X}", "symbol": str(e.get("symbol") or ""), "decl": decl,
+                    "what": str(e.get("what") or "")[:200]})
+        if len(out) >= CALLEES_SHOWN:
+            break
+    return out
+
+
 def neighbours(t: dict) -> List[dict]:
     """Up to NEIGHBOURS matched functions of t's class, for the AI's prompt: the class's layout, member names
     and types are already worked out in them. This build's first, then the other builds'; the longest first
@@ -1327,6 +1361,9 @@ def live_task(t: dict) -> dict:
         out["compiler_label"] = f"{PV.COMPILER} on decomp.me ({PV.FLAGS})"
     else:
         out["disasm_lines"] = disassemble(tb) if tb else ["(binary not present in binaries/)"]
+        called = matched_callees(t, tb) if t["status"] != "VERIFIED" else []
+        if called:
+            out["callees"] = called
     others = LA.members(GROUPS, t)
     out["lookalikes"] = len(others)
     out["lookalike_done"] = sum(1 for m in others if m["status"] == "VERIFIED")
