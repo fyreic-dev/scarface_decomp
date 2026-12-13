@@ -3229,6 +3229,83 @@ def check_scripts(verbose: bool = True) -> dict:
     return results
 
 
+# ---------------------------------------------------------------------------
+# Searching inside the scripts (tools/script_search.py): "which scripts call SpawnVehicle, and how?" The
+# readable text of every script is worked out once, in the background, and kept beside the scripts in
+# binaries/scripts_and_data/.search_text.json (never committed), so only a changed file is read again.
+_SCRIPT_TEXT: Dict[str, object] = {"key": None, "texts": {}, "first_line": {}, "running": False, "done": 0, "total": 0}
+_SCRIPT_TEXT_LOCK = threading.Lock()
+UNREAD_SCRIPT = "\x00"                                  # kept for a file that could not be read: never found
+_SCRIPT_COMMANDS: List[object] = [None, None]          # the reports' modification times, the commands
+
+
+def build_script_texts() -> Dict[str, str]:
+    """The readable text of every script, for searching. Safe to call from any thread; one build at a time."""
+    import script_search as SS
+    with _SCRIPT_TEXT_LOCK:
+        items, _ = script_index()
+        key = _SCRIPT_INDEX["key"]
+        if _SCRIPT_TEXT["key"] == key:
+            return _SCRIPT_TEXT["texts"]
+        _SCRIPT_TEXT.update(running=True, done=0, total=len(items))
+        try:
+            files = [{"path": i["path"], "version": i["version"], "key": _check_key(SCRIPTS_DIR / i["path"])}
+                     for i in items]
+            marks = {v: SS.names_mark(script_names(v)) for v in sorted({i["version"] for i in items})}
+
+            def text_of(rel: str) -> str:
+                res = script_text(rel)
+                if not res.get("ok") or res.get("format") == "could not be read":
+                    return UNREAD_SCRIPT                      # nothing of the game's to search in it
+                return res.get("decompiled_code", "")
+
+            def progress(n: int, total: int) -> None:
+                _SCRIPT_TEXT["done"] = n
+
+            texts = SS.build_texts(files, text_of, marks, SCRIPTS_DIR / SS.CACHE_NAME, progress)
+            # The tab shows a compiled script under a note of its own (torque_script.header), which is not the
+            # game's text and is not searched: count its lines, so a hit's line number is the one on screen.
+            import torque_script as TS
+            first = {i["path"]: TS.HEADER_LINES for i in items
+                     if i["ext"] in ("CSO", "DSO") and not texts.get(i["path"], "").startswith(UNREAD_SCRIPT)}
+            _SCRIPT_TEXT.update(key=key, texts=texts, first_line=first)
+            return texts
+        finally:
+            _SCRIPT_TEXT["running"] = False
+
+
+def script_commands() -> list:
+    """The script commands the project knows, re-read when its reports change."""
+    import script_search as SS
+    stamp = tuple((REPORTS_DIR / n).stat().st_mtime_ns if (REPORTS_DIR / n).exists() else 0
+                  for n in ("script_bindings.json", "script_typed_bindings.json", "names.json", "verified_registry.json"))
+    if _SCRIPT_COMMANDS[0] != stamp:
+        _SCRIPT_COMMANDS[:] = [stamp, SS.load_commands(REPORTS_DIR, REGISTRY.get("entries") or {})]
+    return _SCRIPT_COMMANDS[1]
+
+
+def script_search(q: str, version: str = "ALL") -> dict:
+    """Files whose readable text holds q, with the lines; and, when q is a script command, what it is.
+    While the scripts are still being read for the first search: {"ready": False, "done", "total"}."""
+    import script_search as SS
+    q = (q or "").strip()
+    if len(q) < SS.SHORTEST:
+        return {"ok": False, "error": f"Type at least {SS.SHORTEST} characters."}
+    if len(q) > 200:
+        return {"ok": False, "error": "That is too long to search for."}
+    items, _ = script_index()
+    commands = [dict(c, text=SS.describe(c)) for c in SS.command_help(q, script_commands())]
+    if _SCRIPT_TEXT["key"] != _SCRIPT_INDEX["key"]:
+        if not _SCRIPT_TEXT["running"]:
+            _SCRIPT_TEXT.update(running=True, done=0, total=len(items))
+            threading.Thread(target=build_script_texts, name="script-text", daemon=True).start()
+        return {"ok": True, "ready": False, "q": q, "done": _SCRIPT_TEXT["done"],
+                "total": _SCRIPT_TEXT["total"] or len(items), "commands": commands}
+    paths = [i["path"] for i in items if version in ("", "ALL") or i["version"] == version]
+    res = SS.find(_SCRIPT_TEXT["texts"], q, paths, _SCRIPT_TEXT["first_line"])
+    return dict(res, ok=True, ready=True, q=q, commands=commands)
+
+
 def script_check_summary() -> dict:
     """{"running": bool, "versions": [{id, label, compiled, checked, exact}]} for the dashboard."""
     items, versions = script_index()
@@ -3615,6 +3692,9 @@ class Handler(BaseHTTPRequestHandler):
         if u.path == "/api/script":
             res = script_detail(q1("path"))
             return self._json(res, 200 if res["ok"] else 404)
+        if u.path == "/api/script-search":
+            res = script_search(q1("q"), q1("version", "ALL"))
+            return self._json(res, 200 if res["ok"] else 400)
         if u.path == "/api/queue":
             try:
                 page = max(1, int(q1("page", "1")))
@@ -4684,7 +4764,10 @@ def main() -> None:
         print("    would replace your verified functions. Connect it to Git once (docs/CONTRIBUTING.md,")
         print('    "Downloaded the ZIP?"), then update with: git pull')
     # Check the game's scripts in the background: the portal is usable meanwhile.
-    threading.Thread(target=check_scripts, name="script-check", daemon=True).start()
+    def scripts_at_start() -> None:
+        check_scripts()
+        build_script_texts()                     # so the first search inside the scripts doesn't wait
+    threading.Thread(target=scripts_at_start, name="script-check", daemon=True).start()
     n = catch_up_lookalikes()
     if n:
         print(f"[*] Trying earlier matches on {n:,} look-alike(s) in the background (for example the prototype's")

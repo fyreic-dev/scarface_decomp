@@ -155,6 +155,13 @@ def test_portal_scripts_tab_shows_the_text():
     assert "FUNC_DECL" in r["disasm"] and "Tony" in r["disasm"]
 
 
+def test_the_note_on_top_is_always_the_same_number_of_lines():
+    """The portal's search inside the scripts counts these lines to give the line number on screen."""
+    for exact in (True, False):
+        for names in (None, NAMES):
+            assert TS.header("tony.cso", "stxaaaaaaaa();", exact, "why", names).count("\n") == TS.HEADER_LINES
+
+
 def _game_scripts():
     if not SCRIPTS.exists():
         return []

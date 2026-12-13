@@ -62,7 +62,8 @@ Working with a coding agent (Claude Code, Codex, Cursor and the like)? Tell it: 
 
 **Game scripts:** all 635 of the game's compiled TorqueScript files (the same on PS2, Xbox and PC) and all
 864 of the April 2006 prototype's decompile to readable TorqueScript that compiles back to the identical
-file. See [docs/SCRIPTS.md](docs/SCRIPTS.md); the portal's Game Scripts tab shows them.
+file. See [docs/SCRIPTS.md](docs/SCRIPTS.md); the portal's Game Scripts tab shows them, and
+searches inside all of them for a command or a name.
 
 **Other versions (archived for now):** the Xbox game, the April 2006 Xbox prototype and the PS2 game
 (built with Metrowerks CodeWarrior, matched through decomp.me: [docs/PS2.md](docs/PS2.md)) were worked on

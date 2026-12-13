@@ -88,7 +88,8 @@ def _script(path, version, compare="", code="function init() {}"):
 SCRIPTS = [_script("xbox/scriptc/init.cso", "xbox"), _script("xbox/scriptc/missions/mission_manager.cso", "xbox"),
            _script("prototype/scriptc/init.cso", "prototype", "same"),
            _script("prototype/scriptc/missions/mission_manager.cso", "prototype", "changed", "// older"),
-           _script("prototype/scriptc/editor.cso", "prototype", "only here", "// cut from retail")]
+           _script("prototype/scriptc/editor.cso", "prototype", "only here",
+                   "// cut from retail\nfunction openEditor()\n{\n    SpawnVehicle(\"sedan\");\n}")]
 SCRIPT_LABELS = {"xbox": "Retail game (Xbox; the PS2 disc has the same files)", "prototype": "Xbox prototype, April 2006",
                  "uploads": "Files you loaded"}
 
@@ -503,6 +504,23 @@ class Handler(BaseHTTPRequestHandler):
                 hit = next((x for x in SCRIPTS if x["path"] == q.get("path")), None)
                 return self._json({"ok": True, **hit} if hit else {"ok": False, "error": "No such script file."},
                                   200 if hit else 404)
+            if u.path == "/api/script-search":
+                word = q.get("q", "").strip().lower()
+                if len(word) < 2:
+                    return self._json({"ok": False, "error": "Type at least 2 characters."}, 400)
+                hits = []
+                for sc in SCRIPTS:
+                    if q.get("version", "ALL") not in ("ALL", sc["version"]):
+                        continue
+                    lines = [{"line": n, "text": ln.strip()}
+                             for n, ln in enumerate(sc["decompiled_code"].split("\n"), 1) if word in ln.lower()]
+                    if lines:
+                        hits.append({"path": sc["path"], "count": len(lines), "lines": lines[:6]})
+                commands = [{"class": "", "name": "SpawnVehicle",
+                             "text": "SpawnVehicle: script command, 1 argument, gives nothing back."}] \
+                    if word == "spawnvehicle" else []
+                return self._json({"ok": True, "ready": True, "q": word, "files": len(hits),
+                                   "lines": sum(h["count"] for h in hits), "hits": hits, "more": 0, "commands": commands})
             if u.path == "/api/decompme":
                 t = TASKS.get(q.get("id", ""))
                 if not t:

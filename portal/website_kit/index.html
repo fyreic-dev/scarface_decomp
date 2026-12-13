@@ -651,7 +651,7 @@
       .gf-row .k, .gf-row .st { display: none; }
     }
     .script-browser { margin-bottom: 14px; }
-    .script-filters { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr) auto; gap: 10px; align-items: center; margin-bottom: 8px; }
+    .script-filters { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 190px) minmax(0, 1fr) auto; gap: 10px; align-items: center; margin-bottom: 8px; }
     .script-filters .input-box { width: 100%; }
     .script-list-count { color: var(--muted); font-size: 0.84rem; white-space: nowrap; }
     .script-list { max-height: 260px; overflow-y: auto; border: 1px solid var(--border); border-radius: 2px; background: var(--bg-input); }
@@ -672,6 +672,18 @@
     .script-tag.notexact { color: var(--error); border-color: rgba(234, 68, 77, 0.45); }
     .script-row .tags { display: flex; gap: 4px; }
     .script-list-empty { padding: 14px; color: var(--muted); font-size: 0.88rem; }
+    .script-hit { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 10px; width: 100%; padding: 3px 12px 3px 24px; border: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04); background: transparent; color: var(--text); text-align: left; cursor: pointer;
+      font-family: var(--mono); font-size: 0.8rem; }
+    .script-hit:hover { background: rgba(255, 255, 255, 0.04); }
+    .script-hit .no { color: var(--muted); text-align: right; }
+    .script-hit .txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .script-hit.more { color: var(--muted); cursor: default; font-family: var(--sans); }
+    .script-command-help { margin-bottom: 8px; padding: 10px 12px; border: 1px solid rgba(217, 164, 65, 0.35); border-radius: 2px;
+      background: rgba(217, 164, 65, 0.06); font-size: 0.86rem; line-height: 1.5; }
+    .script-command-help p { margin: 0 0 4px; }
+    .script-command-help p:last-child { margin-bottom: 0; }
+    #script-decompiled-view mark { background: rgba(217, 164, 65, 0.28); color: inherit; }
     @media (max-width: 760px) {
       .script-filters { grid-template-columns: 1fr; }
       .script-row { grid-template-columns: 40px minmax(0, 1fr) auto; }
@@ -1583,10 +1595,16 @@
               <div class="script-filters">
                 <label class="sr-only" for="script-version">Game version</label>
                 <select id="script-version" class="input-box" onchange="renderScriptList()"></select>
+                <label class="sr-only" for="script-search-in">Where to search</label>
+                <select id="script-search-in" class="input-box" onchange="scriptSearchModeChanged()" title="Search the files' names, or the text inside every script">
+                  <option value="names">File names</option>
+                  <option value="text">Inside the scripts</option>
+                </select>
                 <label class="sr-only" for="script-search">Search scripts</label>
                 <input id="script-search" class="input-box" type="search" placeholder="Search, e.g. missions" oninput="renderScriptList()" />
                 <span id="script-list-count" class="script-list-count"></span>
               </div>
+              <div id="script-command-help" class="script-command-help" hidden></div>
               <div class="script-list" id="script-file-list" role="listbox" aria-label="Script files"></div>
             </div>
 
@@ -6572,6 +6590,7 @@
       if (data.selected) {
         $('script-version').value = 'uploads';
         $('script-search').value = '';
+        $('script-search-in').value = 'names';
         selectScript(data.selected);
       }
     } catch (e) {
@@ -6625,11 +6644,153 @@
 
   function filteredScripts() {
     const ver = $('script-version').value || 'ALL';
-    const q = ($('script-search').value || '').trim().toLowerCase();
+    const q = scriptSearchInside() ? '' : ($('script-search').value || '').trim().toLowerCase();
     return SCRIPT_FILES.filter((f) => (ver === 'ALL' || f.version === ver) && (!q || f.path.toLowerCase().includes(q)));
   }
 
+  /* Searching inside the scripts: the portal looks through the readable text of every script and answers
+     with the files and the lines; a word that is a script command also gets a line on what it is. */
+  let scriptSearchSeq = 0;
+  let scriptSearchTimer = null;
+  let scriptGoToLine = 0;               // the line to show once the picked file has loaded
+  function scriptSearchInside() { return $('script-search-in').value === 'text'; }
+
+  function scriptSearchModeChanged() {
+    $('script-search').placeholder = scriptSearchInside() ? 'Search inside every script, e.g. SpawnVehicle' : 'Search, e.g. missions';
+    renderScriptList();
+  }
+
+  function scriptSearchNote(text) {
+    const list = $('script-file-list');
+    list.innerHTML = '';
+    list.setAttribute('role', 'status');
+    const d = document.createElement('div');
+    d.className = 'script-list-empty';
+    d.textContent = text;
+    list.appendChild(d);
+  }
+
+  function showScriptCommands(commands) {
+    const box = $('script-command-help');
+    box.innerHTML = '';
+    box.hidden = !commands.length;
+    commands.forEach((c) => {
+      const para = document.createElement('p');
+      para.textContent = c.text;
+      box.appendChild(para);
+    });
+  }
+
+  function renderScriptSearch() {
+    const q = ($('script-search').value || '').trim();
+    clearTimeout(scriptSearchTimer);
+    const mySeq = ++scriptSearchSeq;
+    if (q.length < 2) {
+      showScriptCommands([]);
+      $('script-list-count').textContent = '';
+      scriptSearchNote(SCRIPT_FILES.length
+        ? 'Type a word to find it in every script: a command (SpawnVehicle), a mission (S02_01), part of a file name (.p3d).'
+        : 'No script files yet. Put the game (or its download: the .7z, .zip or .iso) in the binaries folder and start the portal again: it copies the scripts out by itself.');
+      return;
+    }
+    scriptSearchTimer = setTimeout(() => runScriptSearch(q, mySeq), 250);
+  }
+
+  async function runScriptSearch(q, mySeq) {
+    const ver = $('script-version').value || 'ALL';
+    let data;
+    try {
+      data = await apiFetchJson('/api/script-search?q=' + encodeURIComponent(q) + '&version=' + encodeURIComponent(ver));
+    } catch (e) {
+      if (mySeq === scriptSearchSeq) { showScriptCommands([]); scriptSearchNote('Could not search: ' + e.message); }
+      return;
+    }
+    if (mySeq !== scriptSearchSeq) return;
+    if (!data.ok) { showScriptCommands([]); scriptSearchNote(data.error || 'Could not search.'); return; }
+    showScriptCommands(data.commands || []);
+    if (!data.ready) {
+      $('script-list-count').textContent = '';
+      scriptSearchNote('Reading the scripts for the first search: ' + fmtInt(data.done || 0) + ' of ' + fmtInt(data.total || 0) + '…');
+      scriptSearchTimer = setTimeout(() => runScriptSearch(q, mySeq), 1200);
+      return;
+    }
+    const hits = data.hits || [];
+    $('script-list-count').textContent = fmtInt(data.lines || 0) + (data.lines === 1 ? ' line in ' : ' lines in ')
+      + fmtInt(data.files || 0) + (data.files === 1 ? ' file' : ' files');
+    if (!hits.length) { scriptSearchNote('No script has "' + q + '" in it.'); return; }
+    const list = $('script-file-list');
+    list.innerHTML = '';
+    list.setAttribute('role', 'listbox');
+    const frag = document.createDocumentFragment();
+    hits.forEach((h) => {
+      const first = h.lines && h.lines.length ? h.lines[0].line : 0;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'script-row' + (h.path === selectedScriptName ? ' active' : '');
+      btn.setAttribute('role', 'option');
+      btn.setAttribute('aria-selected', h.path === selectedScriptName ? 'true' : 'false');
+      btn.dataset.path = h.path;
+      const ext = document.createElement('span'); ext.className = 'ext'; ext.textContent = h.path.split('.').pop().toUpperCase();
+      const path = document.createElement('span'); path.className = 'path';
+      path.textContent = ver === 'ALL' || h.path.indexOf('/') < 0 ? h.path : h.path.split('/').slice(1).join('/');
+      path.title = h.path;
+      const tags = document.createElement('span'); tags.className = 'tags';
+      const size = document.createElement('span'); size.className = 'size';
+      size.textContent = fmtInt(h.count) + (h.count === 1 ? ' line' : ' lines');
+      btn.append(ext, path, tags, size);
+      btn.addEventListener('click', () => selectScript(h.path, first));
+      frag.appendChild(btn);
+      (h.lines || []).forEach((ln) => {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'script-hit';
+        row.dataset.path = h.path;
+        row.dataset.line = String(ln.line);
+        const no = document.createElement('span'); no.className = 'no'; no.textContent = String(ln.line);
+        const txt = document.createElement('span'); txt.className = 'txt'; txt.textContent = ln.text;
+        row.append(no, txt);
+        row.addEventListener('click', () => selectScript(h.path, ln.line));
+        frag.appendChild(row);
+      });
+      if (h.count > (h.lines || []).length) {
+        const more = document.createElement('div');
+        more.className = 'script-hit more';
+        more.textContent = '';
+        const pad = document.createElement('span');
+        const txt = document.createElement('span');
+        txt.textContent = 'and ' + fmtInt(h.count - h.lines.length) + ' more in this file';
+        more.append(pad, txt);
+        frag.appendChild(more);
+      }
+    });
+    if (data.more) {
+      const d = document.createElement('div');
+      d.className = 'script-list-empty';
+      d.textContent = fmtInt(data.more) + ' more files are not listed: add letters to narrow the search.';
+      frag.appendChild(d);
+    }
+    list.appendChild(frag);
+  }
+
+  // Show line n of the open script: marked, and scrolled into view.
+  function markScriptLine(n) {
+    const view = $('script-decompiled-view');
+    const lines = (view.textContent || '').split(NL);
+    if (!(n >= 1 && n <= lines.length)) return;
+    view.textContent = '';
+    if (n > 1) view.appendChild(document.createTextNode(lines.slice(0, n - 1).join(NL) + NL));
+    const m = document.createElement('mark');
+    m.textContent = lines[n - 1];
+    view.appendChild(m);
+    if (n < lines.length) view.appendChild(document.createTextNode(NL + lines.slice(n).join(NL)));
+    view.scrollTop += m.getBoundingClientRect().top - view.getBoundingClientRect().top - view.clientHeight / 3;
+  }
+
   function renderScriptList() {
+    if (scriptSearchInside()) { renderScriptSearch(); return; }
+    clearTimeout(scriptSearchTimer);
+    scriptSearchSeq++;
+    showScriptCommands([]);
     const list = $('script-file-list');
     const rows = filteredScripts();
     const ver = $('script-version').value || 'ALL';
@@ -6687,14 +6848,15 @@
   }
 
   let scriptDetailSeq = 0;
-  async function selectScript(path) {
+  async function selectScript(path, line) {
     selectedScriptName = path;
+    scriptGoToLine = line || 0;
     document.querySelectorAll('#script-file-list .script-row').forEach((b) => {
       const on = b.dataset.path === path;
       b.classList.toggle('active', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    if (!document.querySelector('#script-file-list .script-row.active')) renderScriptList();
+    if (!scriptSearchInside() && !document.querySelector('#script-file-list .script-row.active')) renderScriptList();
     const mySeq = ++scriptDetailSeq;
     $('script-meta-title').textContent = 'Reading ' + path + '...';
     try {
@@ -6716,6 +6878,7 @@
       mStats.textContent = fmtInt(cur.size) + ' bytes' + (cur.opcode_count ? ' • ' + fmtInt(cur.opcode_count) + ' instructions/chunks' : '');
       $('script-decompiled-view').textContent = cur.decompiled_code || '';
       $('script-disasm-view').textContent = cur.disasm || '';
+      if (scriptGoToLine && cur.path === selectedScriptName) markScriptLine(scriptGoToLine);
     } else {
       mTitle.textContent = error || 'Load a .cso / .dso / .dtr file to begin.';
       mStats.textContent = '';
