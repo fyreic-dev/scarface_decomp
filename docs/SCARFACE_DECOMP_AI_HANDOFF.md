@@ -73,6 +73,12 @@ A partial match is reported as `matched / total` bytes with a per-byte diff; use
 * **Two short arms and one shared tail after them**, often with a `push` above the branch that neither arm
   owns: the source has the tail in both arms, usually two inline helpers that end the same way, chosen with
   `?:`. Write the helpers; do not write the tail once after the branch.
+* **A read or a push on the wrong side of a store to a global**, with everything else right: declare that
+  global `static` in the file (`static float DAT_007B8FE8;`) instead of `extern`. The compiler moves a read
+  above a store only when the stored global is file-local and its address is never taken.
+* **A value read and pushed at once**: in a scratch register (`eax`, then `ecx`) when the read is written
+  inside the call, `f(argv[2])`; in the pointer's own register (`mov esi,[esi+8]`) when it went through a
+  named local or an inline helper's parameter.
 * **An argument in a register no convention gives** (`mov edx, <value>` or `mov eax, <value>` just before
   a call that is not a member call, and a callee that uses `eax`, `edx`, `esi` or `edi` without being given
   it): the callee is a file-local function. Write it `static __declspec(noinline)`, with its real body,

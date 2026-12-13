@@ -149,3 +149,47 @@ def test_g7_pops_both_float_values_in_the_compare_and_g6_does_not():
                "if (x < lim) p->c += 1.0f; else p->c = 0.0f; }")
     assert "fcompp" in [x.split()[0] for x in lines(src, "f@", G7)]
     assert "fcompp" not in [x.split()[0] for x in lines(src, "f@", G6)]
+
+
+READS = '''
+#include <math.h>
+extern "C" double __cdecl parse(const char* text);
+%s
+extern "C" void __cdecl f(int a1, int argc, const char** argv)
+{
+    float first = (float)parse(argv[1]) * 0.5f;
+    A1 = first;
+    C1 = (float)cos((double)first);
+    float second = (float)parse(argv[2]) * 0.5f;
+    A2 = second;
+    C2 = (float)cos((double)second);
+}
+'''
+
+
+def read_then_store(decl: str) -> tuple:
+    """Where the read of argv[2] and the first store come in the function."""
+    body = lines(READS % decl, "_f")
+    read = next(i for i, x in enumerate(body) if "[esi + 8]" in x)
+    store = next(i for i, x in enumerate(body) if x.startswith("fst"))
+    return read, store, body[read].split()[1].rstrip(",")
+
+
+@needs_compiler
+def test_a_read_moves_above_a_store_only_when_the_stored_global_is_file_local():
+    read, store, reg = read_then_store("static float A1, C1, A2, C2;")
+    assert read < store and reg == "ecx"                         # read and pushed first, in a scratch register
+    read, store, _reg = read_then_store('extern "C" float A1, C1, A2, C2;')
+    assert read > store                                          # an extern global holds the read back
+    taken = "static float A1, C1, A2, C2;\nfloat* where() { return &A1; }"
+    read, store, _reg = read_then_store(taken)
+    assert read > store                                          # so does a static whose address is taken
+
+
+@needs_compiler
+def test_a_value_read_inside_the_call_goes_in_a_scratch_register_and_a_local_takes_the_dead_one():
+    inside = lines(READS % "static float A1, C1, A2, C2;", "_f")
+    assert "mov ecx, dword ptr [esi + 8]" in inside
+    local = READS.replace("float second = (float)parse(argv[2]) * 0.5f;", "float second = (float)parse(t2) * 0.5f;") \
+                 .replace("    A1 = first;", "    const char* t2 = argv[2];\n    A1 = first;")
+    assert "mov esi, dword ptr [esi + 8]" in lines(local % 'extern "C" float A1, C1, A2, C2;', "_f")

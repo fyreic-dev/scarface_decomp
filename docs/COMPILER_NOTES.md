@@ -662,6 +662,40 @@ Seen in all eleven variants of 0x0054CD70 that were compiled both ways. A helper
 for a side-by-side view must use the flag the checker settled on, or it shows differences that are not
 there.
 
+### A store to a global holds later reads back, unless the global is file-local
+
+Between two calls the compiler moves an integer instruction that is ready up into the wait behind a slow
+float instruction (`fmul`, `fcos`). One thing stops it: a read through a pointer never moves above a store
+it might overlap. A store to an ordinary global might overlap anything. A store to a `static` global whose
+address is taken nowhere in the file cannot, and the read moves past it.
+
+Found on 13 December 2026 from 0x0040B2C0 and its twin 0x0040B270, which store two angles and their
+cosines. The game reads the second text and pushes it before the first angle is stored. About 200
+compiles, `/G6` and `/G7` always agreeing:
+
+| The four floats are declared | Where `mov ecx,[esi+8]; push ecx` lands |
+| :--- | :--- |
+| `extern`, `extern "C"`, defined without `static`, in an unnamed namespace, static members of a class | after the stores (50 of 68 bytes) |
+| `static` at file level, or members of one `static` struct object | right after `fmul`, above the stores: **the game** |
+| `static`, but `&` taken of one anywhere in the file, or one passed by reference | below the store of that one |
+| elements of a `static` array | after the stores (an array counts as address-taken) |
+
+It holds for integer stores as well as float ones. So when your instructions are the game's but a read
+or a push sits on the wrong side of a store to a global, declare that global `static` in the file
+(`static float DAT_007B8FE8;`). The checker still ties a static `DAT_` variable to its address: swapping
+two of the names makes the check fail.
+
+**Which register a value that is read and pushed at once goes in** says where it was written:
+
+| The source | Register |
+| :--- | :--- |
+| the read written inside the call, `f(argv[2])` | a scratch register: `eax` for the first call, `ecx` for the second |
+| a named local of any type, or the parameter of an inline helper | the callee-saved register the pointer was in (`mov esi,[esi+8]`), when the pointer is not needed again |
+| a named local while the pointer is still needed | scratch, but `eax` |
+
+`eax` and then `ecx` means both reads are written inside their calls in the function's own body: no
+locals, no inline helper taking the text.
+
 Every table in the sections above is checked by `portal/tests/test_compiler_facts.py`, which compiles
 each case again wherever the compiler can run.
 
