@@ -565,6 +565,60 @@ What to know when writing one:
 * Neither changes anything else about a function: a near miss that is about the order of instructions,
   or a register inside one function, is not helped.
 
+### Reading a float comparison off the bytes
+
+Measured on 13 December 2026 by compiling every operator in four uses (an `if` with a store, `if`/`else`,
+an early return, a value picked with `?:`) and five pairs of operands: 120 compiles, no exceptions. After
+`fnstsw ax` the mask and the jump say which operator the source had:
+
+| The source has | Jump over the body when it is false | Jump away when it is true (`if (x) return;`, the left side of `\|\|`) |
+| :--- | :--- | :--- |
+| `a < b` | `test ah, 5` / `jp` | `test ah, 5` / `jnp` |
+| `a <= b` | `test ah, 0x41` / `jp` | `test ah, 0x41` / `jnp` |
+| `a > b` | `test ah, 0x41` / `jne` | `test ah, 0x41` / `je` |
+| `a >= b` | `test ah, 1` / `jne` | `test ah, 1` / `je` |
+| `a == b` | `fucompp`, `test ah, 0x44` / `jp` | `test ah, 0x44` / `jnp` |
+| `a != b` | `fucompp`, `test ah, 0x44` / `jnp` | `test ah, 0x44` / `jp` |
+
+* **The left side is the one loaded.** `fld a` then `fcomp b`: the compiler does not swap the two to suit
+  itself, so `a < b` and `b > a` are different bytes, and so are `a < b` and `!(a >= b)`.
+* The exception is a value picked between two things already on the float stack (an inline minimum or
+  maximum): there the one that stays loaded can come first. Read the mask and the jump, then see which value
+  is kept on each path.
+* `==` or `!=` against a constant other than zero is not a float compare at all: `cmp dword ptr [mem],
+  0x41200000` with `jne` or `je`.
+* This is how 0x0054C6E0 went from 207 to 538 of 538 bytes. Its inline maximum is "first less than second,
+  then the second, else the first" (`test ah, 5` / `jp` on the first), and its inline clamp tests "at or
+  above the low end and at or below the high end" (`test ah, 1` / `jne`, then `test ah, 0x41` / `jnp`) before
+  it picks "above the high end, then the high end, else the low end". Written with `>` and `<` the other way
+  round, the same clamp is 331 bytes away.
+
+### When two locals share stack space
+
+A function's frame can be smaller than its locals add up to: the compiler puts two of them in the same
+slot. Measured the same day with two address-taken vectors (12 bytes each):
+
+| Where the two are | Frame |
+| :--- | ---: |
+| the same block, one after the other | 24 |
+| two sibling blocks, `{ a } { b }` | **12** |
+| each in its own inline function | **12** |
+| two temporaries | **12** |
+| one in a nested block, the other in the block around it (either order) | 24 |
+| one in an inline function, the other in the caller | 24 |
+| a temporary and a named local | 24 |
+
+So a slot is shared only between two things that are both out of the function's own scope: two sibling
+blocks, the locals of two different expanded functions, or two temporaries. A local of the function itself
+never shares, however short its life.
+
+Use it backwards. When the game's frame is one local smaller than yours, two of your locals belong in
+sibling blocks or in two helpers that are expanded in place. 0x0054EAD0 was 406 of 417 bytes with a frame
+of 0x28 against the game's 0x1C: the closest point and the test vector share +0x14 in the game. With the
+part that finds the closest point in one `__forceinline` member and the part that tells which side the
+heading is on in another, it matches. (A member defined in the class is not always expanded; when the
+bytes show no call, write `__forceinline`.)
+
 ### Tools
 
 `python portal/scripts/listing.py work/pc_XXXXXXXX.cpp` prints the compiler's own listing for the target

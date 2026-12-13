@@ -59,6 +59,14 @@ A partial match is reported as `matched / total` bytes with a per-byte diff; use
   calls something that takes more stack arguments than the function itself received.
 * A jump at the end (`jmp g`) hands on only as many arguments as `g` takes, which can be none: `g();`,
   not `g(a1);`, when `g` has no parameters.
+* **A float comparison says its operator.** After `fnstsw ax`, when the jump skips the body: `test ah,5` +
+  `jp` is `a < b`; `test ah,0x41` + `jp` is `a <= b`; `test ah,0x41` + `jne` is `a > b`; `test ah,1` + `jne`
+  is `a >= b`; `fucompp` with `test ah,0x44` is `==` (`jp`) or `!=` (`jnp`). When the jump leaves on true
+  (`if (x) return;`), the jump is the opposite one (`jnp`, `jnp`, `je`, `je`). The value loaded with `fld` is
+  the **left** side: `a < b`, `b > a` and `!(a >= b)` are three different functions.
+* **A frame smaller than the locals add up to** means two of them share a slot, which the compiler does only
+  for locals of two sibling blocks or of two different functions expanded in place, never for two locals of
+  the function's own block. Put the two in `__forceinline` helpers or sibling blocks.
 * **An argument in a register no convention gives** (`mov edx, <value>` or `mov eax, <value>` just before
   a call that is not a member call, and a callee that uses `eax`, `edx`, `esi` or `edi` without being given
   it): the callee is a file-local function. Write it `static __declspec(noinline)`, with its real body,
