@@ -118,10 +118,33 @@ every computer, so a quick search finds an existing report.
 
 ### Updating
 
-In a folder made with `git clone`, run `git pull`. It brings in the new code and keeps your verified
-functions, claims and partial attempts (they live in `reports/`). Don't download a fresh ZIP over your
-folder or replace it: anything not yet synced to GitHub would be lost. If you must, copy
-`reports/verified_registry.json` out first and put it back afterwards.
+**The portal updates itself.** `START_PORTAL.bat` (or `start_portal.sh`) checks GitHub before it starts the
+portal and brings in everything new: other people's matches, names and descriptions, and newer versions of
+the portal. While the portal runs, it checks again every half hour; when GitHub has something new, a gold
+**Update** pill appears in the top bar. Click it, then **Update now**. Pressing **Submit your work** also
+updates first, so a maintainer's push isn't turned away because GitHub moved on.
+
+Nothing saved on your computer is lost. Your matches, names and descriptions that aren't on GitHub yet are
+merged with GitHub's, one function at a time. If GitHub changed a function that you changed too, GitHub's
+version is kept, and the portal says so. Every file it replaces is copied first to
+`portal/private/update_backups/`; it keeps the last five. When the update changes the portal's own code, it
+asks you to start the portal again.
+
+It stops and changes nothing when it can't do this safely, and tells you why:
+- you edited a file by hand that GitHub changed too (the portal names it: save your copy, then run
+  `git pull`);
+- your folder has commits GitHub doesn't have;
+- GitHub can't be reached (it tries again later).
+
+To update by hand, or just to see whether there is anything new:
+
+    python portal/scripts/update_portal.py            # update now
+    python portal/scripts/update_portal.py --check    # only say what's new
+
+Set `SCARFACE_NO_AUTO_UPDATE=1` to turn automatic updates off. Plain `git pull` still works when you
+haven't matched anything since your last update. Don't download a fresh ZIP over your folder or replace it:
+anything not yet on GitHub would be lost. If you must, copy `reports/verified_registry.json` out first and
+put it back afterwards.
 
 ### Downloaded the ZIP?
 

@@ -806,6 +806,10 @@
 
     /* Top-bar note while the portal still works in the background (the game-script check). */
     #bg-work[hidden] { display: none; }
+    #update-pill { cursor: pointer; color: var(--gold); border-color: rgba(217, 164, 65, 0.55); font-family: inherit; }
+    #update-pill:hover, #update-pill:focus-visible { background: rgba(217, 164, 65, 0.1); }
+    #update-pill[hidden] { display: none; }
+    #update-pill .status-dot { background: var(--gold); box-shadow: 0 0 8px rgba(217, 164, 65, 0.6); }
     #bg-work .spinner-ring { width: 11px; height: 11px; margin-right: 0; border-color: rgba(242, 239, 234, 0.2); border-top-color: var(--text); }
 
     /* ---------- Mobile: off-canvas sidebar ---------- */
@@ -940,6 +944,11 @@
             <span class="spinner-ring" aria-hidden="true"></span>
             <span id="bg-work-text">STILL LOADING…</span>
           </div>
+          <button type="button" class="status-nominal" id="update-pill" hidden onclick="openUpdateDialog()"
+                  title="GitHub has new matches or a newer portal. Click to update; nothing saved here is lost.">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="update-pill-text">UPDATE AVAILABLE</span>
+          </button>
           <div class="topbar-pill hide-sm" title="Matched functions of the released game (PC and Xbox)">Verified <strong id="top-verified-value">—</strong></div>
         </div>
 
@@ -2194,8 +2203,92 @@
     if (s.pending !== undefined) STATE.pending = s.pending;
     STATE.porting = Number(s.porting) || 0;
     if (Array.isArray(s.maintainers)) STATE.maintainers = s.maintainers;
+    if (s.update) renderUpdate(s.update);
     updateSubmitUI();
   }
+
+  /* Updates from GitHub (portal/tools/self_update.py). The launcher updates before the portal starts; while it
+   * runs, the server checks every half hour and a pill in the top bar offers the update. Updating keeps every
+   * match, name and description saved on this computer, so it is safe to press at any time. */
+  let UPDATE_INFO = {};
+  function renderUpdate(u) {
+    UPDATE_INFO = u || {};
+    const pill = $('update-pill');
+    if (!pill) return;
+    const text = $('update-pill-text');
+    if (u.restart) {
+      text.textContent = 'RESTART THE PORTAL TO FINISH UPDATING';
+      pill.title = 'The portal was updated from GitHub. Close it and start it again (START_PORTAL.bat).';
+      pill.hidden = false;
+    } else if (u.running) {
+      text.textContent = 'UPDATING FROM GITHUB…';
+      pill.hidden = false;
+    } else if (u.state === 'behind' || u.state === 'diverged') {
+      const n = Number(u.new_matches) || 0;
+      text.textContent = n ? 'UPDATE · ' + fmtInt(n) + ' NEW MATCH' + (n === 1 ? '' : 'ES') : 'UPDATE AVAILABLE';
+      pill.title = 'GitHub has new matches or a newer portal. Click to update; nothing saved here is lost.';
+      pill.hidden = false;
+    } else {
+      pill.hidden = true;
+    }
+  }
+
+  function openUpdateDialog() {
+    const u = UPDATE_INFO || {};
+    if (u.restart) {
+      showDialog('Start the portal again', [
+        'The portal was updated from GitHub, including its own code. Close this window\'s portal (the black window, or Ctrl+C) and start it again with START_PORTAL.bat.',
+        el('p', 'Everything you saved is kept. Submit your work stays off until then, so nothing is sent with the old code.', 'small'),
+      ]);
+      return;
+    }
+    if (u.state === 'diverged') {
+      showDialog('Can\'t update by itself', [u.message || 'This folder has commits GitHub doesn\'t have.',
+        el('p', 'Press Submit your work first if you are a maintainer; otherwise ask in #help on Discord.', 'small')]);
+      return;
+    }
+    const n = Number(u.new_matches) || 0;
+    const lines = [
+      'GitHub has ' + (n ? fmtInt(n) + ' new match' + (n === 1 ? '' : 'es') : 'changes') + ' since this folder was last updated'
+        + (u.portal_changed ? ', and a newer version of the portal.' : '.'),
+      'Updating brings them in and keeps everything saved on this computer: your matches, names and descriptions that aren\'t on GitHub yet. Anything it replaces is copied to portal/private/update_backups first.',
+    ];
+    if (u.portal_changed) lines.push(el('p', 'The portal\'s own code changed too, so you will be asked to start it again afterwards.', 'small'));
+    showDialog('Update from GitHub', lines, [
+      { label: 'Update now', primary: true, onClick: runUpdate },
+      { label: 'Not now' },
+    ]);
+  }
+
+  async function runUpdate() {
+    renderUpdate(Object.assign({}, UPDATE_INFO, { running: true }));
+    toast('Updating from GitHub…', 'info');
+    let data;
+    try {
+      data = await postJson('/api/update', {});
+    } catch (e) {
+      showDialog('Not updated', ['Error: ' + e.message + '. Nothing was changed.']);
+      return;
+    } finally {
+      try { renderUpdate(await apiFetchJson('/api/update')); } catch (e) { /* the next check shows it */ }
+    }
+    if (!data.ok) {
+      showDialog('Not updated', [data.message || 'Something went wrong. Nothing was changed.']);
+      return;
+    }
+    if (!data.updated) { toast(data.message || 'Already up to date.', 'ok'); return; }
+    const body = [data.message];
+    if (data.backup) body.push(el('p', 'Copies of the files it replaced are in portal/private/update_backups.', 'small'));
+    if (data.restart) body.push(el('p', 'Close the portal and start it again to finish.', 'small'));
+    showDialog('Updated from GitHub', body);
+    refreshSideState();
+    if (typeof loadQueuePage === 'function') loadQueuePage();
+  }
+
+  async function pollUpdate() {
+    try { renderUpdate(await apiFetchJson('/api/update')); } catch (e) { /* offline for now */ }
+  }
+  setInterval(pollUpdate, 5 * 60 * 1000);
 
   /* Dashboard: how many of the game's scripts decompile to TorqueScript that compiles back exactly. */
   const SCRIPT_VERSION_SHORT = { xbox: 'Xbox', ps2: 'PS2', pc: 'PC', prototype: 'Prototype', uploads: 'Loaded' };
