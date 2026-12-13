@@ -47,7 +47,20 @@ A partial match is reported as `matched / total` bytes with a per-byte diff; use
   (`push dword ptr [ecx+8]`), which the game does not do.
 * `/G7` (PC only) shows up as `add [mem], 1` instead of `inc`, `cmp [mem], 0` instead of
   load + `test`, and `lea esp,[esp+0]` padding before loops.
-* A call with no `mov ecx, ...` before it is a free function, not a member.
+* A call with no `mov ecx, ...` before it is a free function, **unless the function is itself a member
+  handing its own `this` on**. The sign: its arguments go through `eax` and `edx`, never `ecx`, before the
+  call. Then write the function as a member of a class and the callee as another member of that class
+  (`bool C::f(int a, int b) { return g(&b, 1, a, b) > 0; }`).
+* Pushes above a call can belong to a **later** call: `f()->g(a, b, c)` pushes `c`, `b`, `a`, calls `f`,
+  then `mov ecx, eax` and calls `g`. A function that ends in `call g; ret` where you would expect `jmp g`
+  calls something that takes more stack arguments than the function itself received.
+* A jump at the end (`jmp g`) hands on only as many arguments as `g` takes, which can be none: `g();`,
+  not `g(a1);`, when `g` has no parameters.
+* `fld [arg]; fmul dword ptr [constant]`: the constant is a **literal** in the source (`x * 0.01f`). With
+  an `extern` variable the compiler loads the variable first.
+* In a constructor, stores that come **after** the vtable store belong to a member object with its own
+  inline constructor (`struct V { float x, y, z; V() : x(0), y(1), z(0) {} };`); plain member
+  assignments are moved above it. `a = b = c = 0;` stores `c` first.
 * `lea esi,[ecx+N]` followed by work through `esi` is usually an inline method of the member object at
   `+N`.
 * A `bool` result of `!f()` is `neg al / sbb eax,eax / inc eax`.
