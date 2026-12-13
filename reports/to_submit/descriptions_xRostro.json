@@ -13,6 +13,10 @@
   "pc:0x00541410": {
    "what": "Adds a wait condition, holding the object a script names, to the AI command being built, in the next free wait slot.",
    "how": "read"
+  },
+  "pc:0x00540C50": {
+   "what": "Adds a wait condition, holding the object a script names, to the AI command being built, in the next free wait slot.",
+   "how": "read"
   }
  }
 }
