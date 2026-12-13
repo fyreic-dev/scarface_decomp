@@ -648,13 +648,52 @@ update.
 12. `if` (in front): 0x0054C050 (honk, called); 0x0054DA30 (taunt, called); collision state +0xB4 `= 2`;
     obstacle directly ahead +0x170 `= true`.
 
-## 12. 0x0054CD70: check for being stuck — a note to SPEC-025 A.9
+## 12. 0x0054CD70: check for being stuck — notes and answers to SPEC-025 A.9
 
-SPEC-025 A.9 still describes it. Two facts about the instructions, for an implementer whose attempt is close:
-the first minimum loads the metres-per-second value first and compares it with the last goal speed (+0x130)
-as "less than or equal"; the second loads 10.0f first and compares it with the scaled value as "less than".
-The step is read from the argument (`[esp+8]` after the one `push ecx`), and the stuck bit is set with `or
-dl, 2` on the byte read at the start of the function.
+SPEC-025 A.9 still describes it. The writing session reached 212 of 218 bytes and asked three questions
+(its questions file of 13 December 2026). The answers, each checkable on the game's instructions:
+
+**Is the clamp used anywhere but in the one compare?** No. It is a named, non-`const` float local, declared
+with its initial value on one line, and the very next statement is the test that reads it. Nothing else reads
+it. In the game it never reaches memory: it stays on the float stack from the second minimum to the compare.
+
+**Is the compare written with the clamp expression inside it?** No. The test is a plain "my speed is less
+than the clamp" between two named locals, with the speed on the left. The game loads the speed from its
+stack slot on top of the clamp and compares with the instruction that pops both.
+
+**Is "my speed" worked out before or after the clamp, and where is the absolute value taken?** The source
+declares things in this order inside the block: the desired speed; a `const` reference to the engine
+vehicle's motion state; the speed, a `const` float; the function-scope constant 8; the clamp. The absolute
+value is taken in the speed's own declaration, around the heads-up speed along z read through the reference.
+The game's instructions run in a different order from that, and the order is the compiler's:
+
+1. The first minimum. The metres-per-second value (the km/h member times 1/3.6) is loaded and compared with
+   the last goal speed in memory. The goal speed replaces it only when the goal speed is strictly the
+   smaller. In terms of the helper's two arguments, the goal speed is the first and the getter's value the
+   second, and the form is "when the first is less than the second, the first, otherwise the second".
+2. The result is multiplied by 0.125 at once (the division by the constant 8, folded) and stays on the float
+   stack.
+3. The engine vehicle pointer is read, and the raw bits of the heads-up speed are read into a register.
+4. 10.0 is loaded. The raw, still signed, speed bits are stored to the function's one stack slot. Then 10.0 is
+   compared with the scaled value and popped.
+5. The register is masked with 0x7FFFFFFF and stored to the same slot a second time. So the slot is written
+   twice, first unmasked and then masked, and the mask is done on a register holding the 32 bits as an
+   integer. This absolute-value helper is a different inline from the one inside "nearly equal" (SPEC-077
+   §3 and §6), which clears the top bit with a byte-sized mask directly in memory. The two-store shape is
+   what a helper gives that takes the float by value, treats that copy's bits as an integer to clear the sign
+   and hands the copy back.
+6. The second minimum has the same form as the first, with the literal 10.0 as the first argument and the
+   scaled value as the second: 10.0 is picked when 10.0 is strictly less than the scaled value, otherwise the
+   scaled value is kept.
+7. The masked speed is loaded from the slot and compared with the clamp, popping both. When the speed is
+   strictly less, the timer is advanced; otherwise the timer is set to zero.
+
+Other facts for a close attempt. The function's whole frame is that one 4-byte slot, made by a single push of
+a register. The step is read through the argument after the compare. The timer is advanced by loading the
+step first and adding the stuck timer to it, then storing; that is the reverse operand order from the same
+kind of statement in "process" (§1, step 2). The stuck bit is set by an "or" with 2 on the register copy of
+the byte read at the top of the function, which is then written back. The 0.7 and the 1.25 are constants,
+not guarded statics.
 
 ## 13. 0x00450190: the path manager's "build a road path to a destination" (not in the material)
 

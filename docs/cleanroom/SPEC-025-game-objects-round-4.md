@@ -288,6 +288,11 @@ Exception states: 0 for the record, 1 for the temporary, back to 0, then −1 be
 
 `if` (stuck timer (+0x128) `> 0.0f`) — a block; `else`: stuck timer `= 0.0f`; stuck bit `= false`.
 
+**Correction, 13 December 2026 (from the writing session's compile, confirmed on the game by the reading
+session):** in the game the other branch clears the stuck bit first (one "and" with 0xFD on the byte at
++0x172) and stores zero to the stuck timer second. Written in that order the branch matches. The material has
+the two statements the other way round; the game is what counts.
+
 The block:
 
 1. stuck timer `-=` step.
@@ -308,6 +313,42 @@ The block:
       (+0x08) `= 0.f`; emergency brake (+0x0C, `bool`) `= false`; want to reverse (+0x0D, `bool`) `= false`.
    6. `if` (stuck timer `<` the get-unstuck time `/ 2.0f` (folded to 0.625 at 0x00746158)): thrust `= 1.f`;
       then `if` (test.y `> 0.0f`) steering `= 1.0f`; `else` steering `= -1.0f`.
+
+### A.10, answers to the writing session (13 December 2026)
+
+The writing session reached 406 of 417 bytes; only the stack frame differed. Facts about the game's frame
+and about how the source is shaped, each checkable on the game:
+
+* **The frame.** It is 0x1C bytes. After the one saved register, the distance float is at +4, the "steer at"
+  vector at +8 and the closest point at +0x14. The second float of the shared declaration, the distance
+  along the segment, has no slot in the frame at all: the game passes the address of the function's own
+  argument slot for it (the slot that held the frame-time reference, which has already been read into a
+  register by then).
+* **One block.** The two floats, the closest point, "steer at", the motion-state reference and the test
+  vector are all declared directly in the one block that the "road path is valid" test guards. None of them
+  sits in a nested block. The two floats share one declaration, the distance first; the closest point is
+  declared next, with no initial value; then the closest-waypoint member is set to zero; then comes the call.
+* **Nothing but library inlines is expanded.** The search for the closest point is the out-of-line call
+  0x0054D110. The side test is not a separate function in the source: it is written out in this function.
+  What is expanded in place: the vector subtraction that initialises "steer at" (the game loads the three
+  differences in the order z, y, x and stores them x, y, z), and the vector type's in-place cross product, a
+  member that takes the other vector by `const` reference and overwrites its own object.
+* **The heading is a copy through a reference.** A `const` reference to the engine vehicle's motion state is
+  bound first; the test vector is then declared and initialised by copying that record's heads-up heading
+  (engine +0x21C). No getter returns it by value. The game copies all three words into the +0x14 slot, the
+  slot the closest point no longer needs after the subtraction.
+* **Only one component of the cross product exists in the game.** Of the in-place cross product the game
+  computes only y: the copied z times "steer at" x, minus "steer at" z times the copied x. That value is
+  never stored to memory. It stays on the float stack, is compared with zero without popping for the first
+  steering choice, is still there across the five stores to the intention record and the compare of the
+  stuck timer with 0.625, and is then either popped unused (when the timer is not below 0.625) or compared
+  with zero again, this time popping, for the second steering choice. So both tests read the vector's y
+  member after the in-place call, and nothing else of the test vector is read.
+* The closest point and the test vector share a slot because their lifetimes do not overlap; no source
+  construct asks for it. A frame that gives each vector its own slot suggests the attempt keeps one of them
+  live longer than the game does: for example by naming the closest point again after the subtraction, by
+  computing the cross product into a third vector, or by taking the address of the test vector for an
+  out-of-line call.
 
 ## A.11 0x00551370: update a patrolling car (171 bytes, `ret 4`)
 
