@@ -16,6 +16,18 @@ if not defined PY (
   exit /b 1
 )
 
+rem Update from GitHub first, keeping every match, name and description saved here (portal\scripts\update_portal.py;
+rem set SCARFACE_NO_AUTO_UPDATE=1 to turn it off). cmd reads this file as it goes, so the check and the restart
+rem after an update that changed this file are one block: it is read whole before either runs.
+if not defined SCARFACE_LAUNCHER_RESTARTED (
+  %PY% portal\scripts\update_portal.py --startup
+  if errorlevel 3 if not errorlevel 4 (
+    set "SCARFACE_LAUNCHER_RESTARTED=1"
+    call "%~f0"
+    exit /b
+  )
+)
+
 rem The compiler: set up by itself the first time, when VCToolkitSetup.exe is in this folder, binaries\,
 rem source_archives\ or Downloads. Says nothing when it is already there or the installer isn't.
 %PY% portal\scripts\setup_msvc71.py --auto

@@ -61,7 +61,30 @@ def test_pushes_new_verified_work(S, tmp_path):
     assert S.git_sync("someone", work)["message"].startswith("Nothing new")
 
 
-def test_github_ahead_says_pull_first(S, tmp_path):
+def test_github_ahead_is_brought_in_first_then_pushed(S, tmp_path, monkeypatch):
+    """Submit updates from GitHub first (portal/tools/self_update.py), keeping what was saved here."""
+    monkeypatch.delenv("SCARFACE_NO_AUTO_UPDATE", raising=False)
+    hub, work = make_clone(tmp_path)
+    other = tmp_path / "other"
+    git(tmp_path, "clone", "-q", str(hub), str(other))
+    git(other, "config", "user.email", "o@example.invalid")
+    git(other, "config", "user.name", "o")
+    (other / "README.md").write_text("someone else's change\n")
+    (other / "reports" / "verified_registry.json").write_text('{"entries": {"theirs": 2}}\n')
+    git(other, "add", "-A")
+    git(other, "commit", "-q", "-m", "other")
+    git(other, "push", "-q")
+    (work / "reports" / "verified_registry.json").write_text('{"entries": {"x": 1}}\n')
+    res = S.git_sync("someone", work)
+    assert res["ok"], res
+    import json
+    pushed = json.loads(git(hub, "show", "HEAD:reports/verified_registry.json"))
+    assert pushed["entries"] == {"theirs": 2, "x": 1}
+    assert git(hub, "show", "HEAD:README.md") == "someone else's change\n"
+
+
+def test_commits_github_lacks_still_say_pull_first(S, tmp_path, monkeypatch):
+    monkeypatch.delenv("SCARFACE_NO_AUTO_UPDATE", raising=False)
     hub, work = make_clone(tmp_path)
     other = tmp_path / "other"
     git(tmp_path, "clone", "-q", str(hub), str(other))
@@ -71,6 +94,9 @@ def test_github_ahead_says_pull_first(S, tmp_path):
     git(other, "add", "-A")
     git(other, "commit", "-q", "-m", "other")
     git(other, "push", "-q")
+    (work / "notes.md").write_text("a commit of my own\n")
+    git(work, "add", "-A")
+    git(work, "commit", "-q", "-m", "mine")
     (work / "reports" / "verified_registry.json").write_text('{"entries": {"x": 1}}\n')
     res = S.git_sync("someone", work)
     assert not res["ok"] and "git pull" in res["error"]

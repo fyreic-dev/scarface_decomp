@@ -7,6 +7,11 @@ if ! command -v python3 >/dev/null 2>&1; then
   echo "Python 3 is not installed. Get it from https://www.python.org/downloads/ or your package manager."
   exit 1
 fi
+# Update from GitHub first, keeping every match, name and description saved here (portal/scripts/update_portal.py;
+# SCARFACE_NO_AUTO_UPDATE=1 turns it off). One compound command, read whole before it runs, so an update that
+# changes this file starts it again from its new text.
+{ if [ -z "$SCARFACE_LAUNCHER_RESTARTED" ]; then python3 portal/scripts/update_portal.py --startup
+  if [ $? -eq 3 ]; then SCARFACE_LAUNCHER_RESTARTED=1 exec sh "$0" "$@"; fi; fi; }
 # The compiler: set up by itself the first time, when VCToolkitSetup.exe is in this folder, binaries/,
 # source_archives/ or Downloads (needs msitools). Says nothing otherwise.
 python3 portal/scripts/setup_msvc71.py --auto

@@ -75,6 +75,7 @@ import ps2_binary as PB  # noqa: E402
 import ps2_shapes as PSH  # noqa: E402
 import ps2_overlay as PO  # noqa: E402
 import registry_store as RS  # noqa: E402
+import self_update as SU  # noqa: E402
 import ps2_verify as PV  # noqa: E402
 from cpp_policy import check_genuine_cpp, format_violations  # noqa: E402
 
@@ -2602,6 +2603,17 @@ def git_sync(user: str, base: Path = BASE_DIR) -> dict:
         rc, top = run(["rev-parse", "--show-toplevel"])
         if rc or not _same_folder(top, base):       # no .git here (a ZIP download), or a folder inside another repo
             return {"ok": False, "error": NOT_A_CLONE}
+        if base == BASE_DIR and UPDATE.get("restart"):
+            return {"ok": False, "error": RESTART_FIRST}
+        # GitHub moved on since this folder was updated: bring its changes in first (keeping everything saved
+        # here), so the push below goes straight on top instead of being turned away.
+        if not SU.disabled() and SU.status(base, fetch=True)["state"] == "behind":
+            up = apply_update(base)
+            if not up.get("ok"):
+                return {"ok": False, "error": "GitHub has newer changes, and they couldn't be brought in first. "
+                        + str(up.get("message", ""))}
+            if up.get("portal_changed") and base == BASE_DIR:
+                return {"ok": False, "error": UPDATED_RESTART}
         # Background runs (look-alikes, the easy pass) record matches in memory and save in batches. Write the
         # registry and everything generated from it together, and stage them before anything else is recorded,
         # or the commit can hold generated files that are one match ahead of the registry.
@@ -2629,6 +2641,120 @@ def git_sync(user: str, base: Path = BASE_DIR) -> dict:
         return {"ok": False, "error": "git is not installed or not on PATH."}
     except subprocess.TimeoutExpired:
         return {"ok": False, "error": "git timed out."}
+
+
+# =========================================================================== #
+# Updating from GitHub (portal/tools/self_update.py): the launchers update before the portal starts; while it
+# runs it checks every half hour and offers an Update button, and Submit updates first.
+# =========================================================================== #
+
+UPDATE_LOCK = threading.Lock()
+UPDATE_CHECK_SECONDS = max(60, int(float(os.environ.get("SCARFACE_UPDATE_CHECK_MINUTES", "30")) * 60))
+UPDATE: Dict[str, object] = {"state": "unknown", "behind": 0, "ahead": 0, "new_matches": 0, "portal_changed": False,
+                             "message": "", "checked": 0.0, "running": False, "restart": False, "last": ""}
+UPDATE_REGEN_MARK = PRIVATE_DIR / "update_regenerate.json"     # written by portal/scripts/update_portal.py
+RESTART_FIRST = ("The portal was updated from GitHub while it was running. Close it and start it again "
+                 "(START_PORTAL.bat), then press the button again. Everything you saved is kept.")
+UPDATED_RESTART = ("This folder was brought up to date with GitHub first, and that updated the portal itself. Close "
+                   "the portal and start it again, then press Submit your work again. Your matches were kept.")
+
+
+def update_summary() -> dict:
+    with UPDATE_LOCK:
+        return {k: UPDATE[k] for k in ("state", "behind", "ahead", "new_matches", "portal_changed", "message",
+                                       "checked", "running", "restart", "last")}
+
+
+def check_for_update(fetch: bool = True) -> dict:
+    """Ask GitHub whether there is anything new (a fetch; nothing in the folder changes)."""
+    st = SU.status(BASE_DIR, fetch=fetch)
+    with UPDATE_LOCK:
+        UPDATE.update({k: st.get(k, UPDATE[k]) for k in ("state", "behind", "ahead", "new_matches", "portal_changed",
+                                                         "message", "checked")})
+    return st
+
+
+def _update_checker() -> None:
+    time.sleep(30)                      # let the portal finish starting first
+    while True:
+        if not UPDATE["running"]:
+            try:
+                check_for_update()
+            except Exception as e:  # noqa: BLE001 - a failed check is tried again next time
+                print(f"[!] Couldn't check GitHub for updates: {e}")
+        time.sleep(UPDATE_CHECK_SECONDS)
+
+
+def update_busy() -> str:
+    """Background work that is writing the registry: an update waits until it has finished."""
+    if IMPORT_STATUS.get("running"):
+        return "a submission is being imported"
+    if EASY.get("running") or PS2EASY.get("running"):
+        return "the easy pass is running"
+    if porting_left():
+        return "look-alikes of a new match are still being tried"
+    return ""
+
+
+def apply_update(base: Path = BASE_DIR) -> dict:
+    """Update the folder from GitHub while the portal runs, then read the registry and the work list again so
+    the new matches show at once. When the portal's own code changed, it asks to be started again."""
+    if base != BASE_DIR:
+        return SU.update(base)            # another folder (the tests): its own portal/private/update_backups
+    busy = update_busy()
+    if busy:
+        return {"ok": False, "updated": False, "message": f"Not now: {busy}. Update when it has finished."}
+    with UPDATE_LOCK:
+        if UPDATE["running"]:
+            return {"ok": False, "updated": False, "message": "An update is already running."}
+        UPDATE["running"] = True
+    res: dict = {"ok": False, "updated": False, "message": ""}
+    try:
+        with STATE_LOCK:
+            timer = _OUTPUTS.get("timer")
+            if timer is not None:
+                timer.cancel()
+                _OUTPUTS["timer"] = None
+            res = SU.update(BASE_DIR, PRIVATE_DIR / "update_backups")
+            if res.get("updated"):
+                load_registry()
+                load_tasks()
+                if res.get("portal_changed"):
+                    # this process still runs the old code: the generated files are written by the new one
+                    UPDATE["restart"] = True
+                    UPDATE_REGEN_MARK.parent.mkdir(parents=True, exist_ok=True)
+                    UPDATE_REGEN_MARK.write_text(json.dumps({"regenerate": True}), encoding="utf-8")
+                    res["message"] = str(res.get("message", "")) + " The portal itself was updated: close it and " \
+                        "start it again to finish."
+                elif res.get("regenerate") or _OUTPUTS.get("stale"):
+                    _write_outputs_now()
+                print("[*] " + str(res.get("message", "")))
+        return res
+    except Exception as e:  # noqa: BLE001
+        return {"ok": False, "updated": False, "message": f"The update stopped: {e}"}
+    finally:
+        with UPDATE_LOCK:
+            UPDATE["running"] = False
+            UPDATE["last"] = str(res.get("message", ""))
+        try:
+            check_for_update(fetch=False)
+        except Exception:  # noqa: BLE001
+            pass
+
+
+def regenerate_after_update() -> None:
+    """The launcher updated the folder and merged work saved here: write the generated files again."""
+    if not UPDATE_REGEN_MARK.exists():
+        return
+    try:
+        _write_outputs_now()
+        print("[*] Wrote the generated files again after the update.")
+    except Exception as e:  # noqa: BLE001 - written again with the next match anyway
+        print(f"[!] Couldn't write the generated files after the update: {e}")
+    try:
+        UPDATE_REGEN_MARK.unlink()
+    except OSError:
+        pass
 
 
 # =========================================================================== #
@@ -3420,6 +3546,8 @@ class Handler(BaseHTTPRequestHandler):
                                "binaries": {k: bool(image_for(k)) for k in BINARIES}})
         if u.path == "/api/setup":
             return self._json({"ok": True, "items": setup_checklist()})
+        if u.path == "/api/update":
+            return self._json(dict(update_summary(), ok=True))
         if u.path == "/api/state":
             with STATE_LOCK:
                 listed = [t for t in ALL_TASKS if in_default_queue(t)]
@@ -3438,7 +3566,7 @@ class Handler(BaseHTTPRequestHandler):
                                    "archived": sorted(RS.archived_groups(REGISTRY_JSON)),
                                    "proto_in_retail": {"same_code": copies["code"], "same_method": copies["method"]},
                                    "pending": pending_count(), "porting": porting_left(),
-                                   "maintainers": sorted(MAINTAINERS)})
+                                   "maintainers": sorted(MAINTAINERS), "update": update_summary()})
         if u.path == "/api/source":
             name = q1("name")
             p = (RECON_DIR / name).resolve()
@@ -3655,6 +3783,7 @@ class Handler(BaseHTTPRequestHandler):
             "/api/verify": self.post_verify, "/api/fast-synthesize": self.post_synth, "/api/ai-proxy": self.post_ai,
             "/api/git-sync": self.post_git, "/api/upload-script": self.post_upload,
             "/api/submit": self.post_submit, "/api/import-submission": self.post_import,
+            "/api/update": self.post_update,
             "/api/decompme": self.post_decompme, "/api/easy-pass": self.post_easy_pass, "/api/ps2-easy-pass": self.post_ps2_easy_pass, "/api/ps2-probe": self.post_ps2_probe, "/api/name": self.post_name,
             "/api/game-files/start": self.post_game_files_start, "/api/game-files/stop": self.post_game_files_stop,
             "/api/game-files/blender": self.post_game_files_blender,
@@ -4413,6 +4542,19 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"ok": False, "error": f"Couldn't open the folder: {e}"}, 500)
         self._json({"ok": True, "folder": GA._show_path(folder)})
 
+    def post_update(self, body):
+        """Check GitHub now ({"check": true}), or update from it. Anyone at this computer may: it is what
+        `git pull` does, and nothing saved here is lost (portal/tools/self_update.py)."""
+        if body.get("check"):
+            check_for_update()
+            return self._json(dict(update_summary(), ok=True))
+        if UPDATE.get("restart"):
+            return self._json(dict(update_summary(), ok=False, message=RESTART_FIRST))
+        res = apply_update()
+        self._json(dict(update_summary(), ok=bool(res.get("ok")), updated=bool(res.get("updated")),
+                        message=str(res.get("message", "")), conflicts=len(res.get("conflicts") or []),
+                        backup=bool(res.get("backup"))))
+
     def post_import(self, body):
         user = self._auth(body)
         if not user:
@@ -4470,6 +4612,7 @@ def main() -> None:
     except Exception as e:  # noqa: BLE001 - the scripts are a bonus; never stop the portal over them
         print(f"[!] Could not copy the game's scripts out: {e}")
     load_tasks()
+    regenerate_after_update()
     if not MV.find_msvc71_bin():
         print("[!] The 2003 compiler is not installed yet. You can still browse functions and use decomp.me;")
         print("    to verify here, put VCToolkitSetup.exe in the project folder and run, from that folder:")
@@ -4515,6 +4658,8 @@ def main() -> None:
         else:
             import webbrowser
             threading.Timer(1.0, lambda: webbrowser.open(url)).start()
+    if not SU.disabled() and (BASE_DIR / ".git").exists():
+        threading.Thread(target=_update_checker, name="update-check", daemon=True).start()
     if CLAIMS.enabled():
         print(f"  Shared claims: {CLAIMS.url()} (checked before every claim)")
         CLAIMS.start_polling()

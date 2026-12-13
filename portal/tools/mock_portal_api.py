@@ -43,6 +43,14 @@ SCRATCHES: list = []      # fields of each fake decomp.me scratch created
 CALLS: list = []          # (endpoint, payload-summary) for tests
 
 
+def update_info() -> dict:
+    """What the real portal's update_summary() says (portal/tools/self_update.py), per the test's reset flag."""
+    mode = CONFIG.get("update", "current")
+    return {"state": "behind" if mode == "behind" else "current", "behind": 2 if mode == "behind" else 0, "ahead": 0,
+            "new_matches": 1290 if mode == "behind" else 0, "portal_changed": False, "message": "", "checked": 0,
+            "running": False, "restart": mode == "restart", "last": ""}
+
+
 def make_tasks(n=200):
     tasks = {}
     for i in range(n):
@@ -378,7 +386,9 @@ class Handler(BaseHTTPRequestHandler):
                                    "repo_url": "https://github.com/example-org/scarface_decomp",
                                    "pending": sum(1 for t in TASKS.values() if t["status"] == "VERIFIED"),
                                    "porting": CONFIG.get("porting", 0),
-                                   "maintainers": ["Founder"]})
+                                   "maintainers": ["Founder"], "update": update_info()})
+            if u.path == "/api/update":
+                return self._json(dict(update_info(), ok=True))
             if u.path == "/api/import-status":
                 return self._json(IMPORT)
             if u.path == "/api/game-files":
@@ -554,6 +564,16 @@ class Handler(BaseHTTPRequestHandler):
         summary = {k: (v if k not in ("hex_data", "prompt", "cpp_code") else f"<{len(str(v))} chars>") for k, v in body.items()}
         with LOCK:
             CALLS.append((u.path, summary))
+        if u.path == "/api/update":
+            if body.get("check"):
+                return self._json(dict(update_info(), ok=True))
+            if CONFIG.get("update") == "restart":
+                return self._json(dict(update_info(), ok=False, message="Close it and start it again."))
+            was = CONFIG.get("update") == "behind"
+            CONFIG["update"] = "current"
+            return self._json(dict(update_info(), ok=True, updated=was, conflicts=0, backup=was,
+                                   message="Updated from GitHub (2 new commits, 1,290 new matches). Your own unsent "
+                                           "work was kept." if was else "Already up to date."))
         if u.path == "/__reset":
             with LOCK:
                 TASKS.clear(); TASKS.update(make_tasks()); USERS.clear(); AUDIT.clear(); CALLS.clear()
@@ -576,6 +596,7 @@ class Handler(BaseHTTPRequestHandler):
                 CONFIG["bad_glb"] = bool(body.get("bad_glb"))
                 CONFIG["cant_show"] = bool(body.get("cant_show"))
                 CONFIG["porting"] = int(body.get("porting") or 0)
+                CONFIG["update"] = str(body.get("update") or "current")      # current, behind or restart
                 CONFIG["gf_missing"] = bool(body.get("gf_missing"))
                 CONFIG["gf_interrupted"] = bool(body.get("gf_interrupted"))
                 DELAYS.update(body.get("delays", {}))

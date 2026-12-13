@@ -32,7 +32,7 @@ def server():
 
 
 GF_FLAGS = ("gf_missing", "gf_interrupted", "no_blender", "no_ffmpeg", "model_error", "partial_city", "cant_show", "bad_glb",
-            "porting", "no_fog")
+            "porting", "no_fog", "update")
 
 
 def reset(lease_sec=900, no_login=False, legacy_claim=False, dme_browser_fail=False, **delays):
@@ -1897,3 +1897,39 @@ def test_a_name_one_letter_off_asks_did_you_mean(page):
     page.once("dialog", lambda d: d.dismiss())
     sign_in(page, "RRutherrford (Founder)", "pin-1234")
     assert page.inner_text("#auth-user-label") == "RRutherrford (Founder)" and sent[-1].get("confirm_new") is True
+
+
+def test_update_pill_updates_and_goes_away(browser, server):
+    reset(update="behind")
+    ctx, pg = fresh_page(browser)
+    pg.goto(BASE + "#workbench")
+    wait_until_loaded(pg)
+    pg.wait_for_selector("#update-pill", state="visible")
+    assert "1,290 NEW MATCHES" in pg.text_content("#update-pill")
+    pg.click("#update-pill")
+    assert "keeps everything saved on this computer" in pg.text_content("#sd-body")
+    pg.click("#sd-actions button:has-text('Update now')")
+    pg.wait_for_function("document.getElementById('sd-title').textContent === 'Updated from GitHub'")
+    assert "Your own unsent work was kept" in pg.text_content("#sd-body")
+    pg.wait_for_selector("#update-pill", state="hidden")
+    assert [c for c in calls("/api/update")]
+    assert not pg.errors, pg.errors
+    ctx.close()
+
+
+def test_restart_pill_explains_and_does_not_update(browser, server):
+    reset(update="restart")
+    ctx, pg = fresh_page(browser)
+    pg.goto(BASE + "#workbench")
+    wait_until_loaded(pg)
+    pg.wait_for_selector("#update-pill", state="visible")
+    assert "RESTART THE PORTAL" in pg.text_content("#update-pill")
+    pg.click("#update-pill")
+    assert pg.text_content("#sd-title") == "Start the portal again"
+    assert pg.query_selector("#sd-actions button:has-text('Update now')") is None    # nothing to press but Close
+    assert not pg.errors, pg.errors
+    ctx.close()
+
+
+def test_no_pill_when_up_to_date(page):
+    assert page.is_hidden("#update-pill")
