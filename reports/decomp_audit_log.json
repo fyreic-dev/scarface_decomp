@@ -1,5 +1,125 @@
 [
   {
+    "time": "2026-12-12 20:48:07",
+    "user": "RRutherrfordd (Founder)",
+    "action": "PARTIAL",
+    "symbol": "sub_0050F070",
+    "va": "PC 0x0050F070",
+    "bytes": "10/23 B"
+  },
+  {
+    "time": "2026-12-12 20:48:07",
+    "user": "RRutherrfordd (Founder)",
+    "action": "PARTIAL",
+    "symbol": "sub_006459A0",
+    "va": "PC 0x006459A0",
+    "bytes": "14/22 B"
+  },
+  {
+    "time": "2026-12-12 20:46:58",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_004F76A0",
+    "va": "PC 0x004F76A0",
+    "bytes": "24/24 B"
+  },
+  {
+    "time": "2026-12-12 20:44:15",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "1 look-alike(s) of sub_00635500",
+    "va": "PC 0x00635500",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-12 20:44:14",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00635500",
+    "va": "PC 0x00635500",
+    "bytes": "21/21 B"
+  },
+  {
+    "time": "2026-12-12 20:42:41",
+    "user": "RRutherrfordd (Founder)",
+    "action": "PARTIAL",
+    "symbol": "sub_006ED0A0",
+    "va": "PC 0x006ED0A0",
+    "bytes": "15/21 B"
+  },
+  {
+    "time": "2026-12-12 20:41:41",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "CompletedConversationsTracker::vfunc_00",
+    "va": "PC 0x004A17C0",
+    "bytes": "23/23 B"
+  },
+  {
+    "time": "2026-12-12 20:40:18",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00492DC0",
+    "va": "PC 0x00492DC0",
+    "bytes": "82/82 B"
+  },
+  {
+    "time": "2026-12-12 20:37:15",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "2 look-alike(s) of sub_00492E20",
+    "va": "PC 0x00492E20",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-12 20:37:14",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00492E20",
+    "va": "PC 0x00492E20",
+    "bytes": "21/21 B"
+  },
+  {
+    "time": "2026-12-12 20:35:33",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_004DCDC0",
+    "va": "PC 0x004DCDC0",
+    "bytes": "17/17 B"
+  },
+  {
+    "time": "2026-12-12 20:34:22",
+    "user": "RRutherrfordd (Founder)",
+    "action": "PARTIAL",
+    "symbol": "sub_00495C80",
+    "va": "PC 0x00495C80",
+    "bytes": "15/17 B"
+  },
+  {
+    "time": "2026-12-12 20:32:41",
+    "user": "RRutherrfordd (Founder)",
+    "action": "PARTIAL",
+    "symbol": "sub_006ED5B0",
+    "va": "PC 0x006ED5B0",
+    "bytes": "5/16 B"
+  },
+  {
+    "time": "2026-12-12 20:32:32",
+    "user": "RRutherrfordd (Founder)",
+    "action": "PARTIAL",
+    "symbol": "sub_00492E20",
+    "va": "PC 0x00492E20",
+    "bytes": "20/21 B"
+  },
+  {
+    "time": "2026-12-12 20:31:14",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_004B4410",
+    "va": "PC 0x004B4410",
+    "bytes": "11/11 B"
+  },
+  {
     "time": "2026-12-12 19:20:40",
     "user": "RRutherrfordd (Founder)",
     "action": "NAMED",
@@ -1878,125 +1998,5 @@
     "symbol": "sub_005CC310",
     "va": "PC 0x005CC310",
     "bytes": "448/448 B"
-  },
-  {
-    "time": "2026-12-11 01:47:16",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_005CC200",
-    "va": "PC 0x005CC200",
-    "bytes": "88/88 B"
-  },
-  {
-    "time": "2026-12-11 01:47:14",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00518740",
-    "va": "PC 0x00518740",
-    "bytes": "80/80 B"
-  },
-  {
-    "time": "2026-12-11 01:47:13",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_005186F0",
-    "va": "PC 0x005186F0",
-    "bytes": "80/80 B"
-  },
-  {
-    "time": "2026-12-11 01:47:11",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00511460",
-    "va": "PC 0x00511460",
-    "bytes": "247/247 B"
-  },
-  {
-    "time": "2026-12-11 01:47:08",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_005103F0",
-    "va": "PC 0x005103F0",
-    "bytes": "189/189 B"
-  },
-  {
-    "time": "2026-12-11 01:47:06",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00510270",
-    "va": "PC 0x00510270",
-    "bytes": "106/106 B"
-  },
-  {
-    "time": "2026-12-11 01:47:04",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_004C5AC0",
-    "va": "PC 0x004C5AC0",
-    "bytes": "56/56 B"
-  },
-  {
-    "time": "2026-12-11 01:47:02",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_004A5110",
-    "va": "PC 0x004A5110",
-    "bytes": "107/107 B"
-  },
-  {
-    "time": "2026-12-11 01:47:00",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_004014E0",
-    "va": "PC 0x004014E0",
-    "bytes": "72/72 B"
-  },
-  {
-    "time": "2026-12-10 22:51:13",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "2 function(s) submitted by RRutherrfordd (Founder)",
-    "va": "",
-    "bytes": "checked again on import"
-  },
-  {
-    "time": "2026-12-10 22:40:58",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "43 function(s) submitted by RRutherrfordd (Founder)",
-    "va": "",
-    "bytes": "checked again on import"
-  },
-  {
-    "time": "2026-12-10 22:18:19",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "18 function(s) submitted by RRutherrfordd (Founder)",
-    "va": "",
-    "bytes": "checked again on import"
-  },
-  {
-    "time": "2026-12-10 21:48:38",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "19 function(s) submitted by RRutherrfordd (Founder)",
-    "va": "",
-    "bytes": "checked again on import"
-  },
-  {
-    "time": "2026-12-10 21:09:02",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "4 function(s) submitted by RRutherrfordd (Founder)",
-    "va": "",
-    "bytes": "checked again on import"
-  },
-  {
-    "time": "2026-12-10 20:10:55",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "6 function(s) submitted by RRutherrfordd (Founder)",
-    "va": "",
-    "bytes": "checked again on import"
   }
 ]

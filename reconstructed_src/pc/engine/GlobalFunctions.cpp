@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11985 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11994 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11,985 of 16,952 functions matched (70.70%). NOT COMPLETE YET.
-// The 4,967 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11,994 of 16,952 functions matched (70.75%). NOT COMPLETE YET.
+// The 4,958 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -89511,6 +89511,170 @@ L_1B:
 }
 
 // ============================================================================
+// [VERIFIED] sub_00492DC0 (0x00492DC0, 82 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Counts how many fields a piece of text has, given the characters that separate them.
+// ============================================================================
+// Counts the fields of a string: one more than the separators it holds, the last field
+// counted only when the string doesn't end in a separator. File-local, so the compiler
+// passes the text in EAX.
+static int sub_00492DC0(const char* text, const char* separators)
+{
+    int count = 0;
+    char c = *text;
+    if (c) {
+        char first = *separators;
+        unsigned char last;
+        do {
+            text++;
+            last = c;
+            if (first) {
+                const char* s = separators;
+                c = first;
+                do {
+                    if (last == c) {
+                        count++;
+                        last = 0;
+                        break;
+                    }
+                    c = *++s;
+                } while (c);
+            }
+            c = *text;
+        } while (c);
+        if (last) {
+            count++;
+        }
+    }
+    return count;
+}
+
+extern "C" char DAT_0073A264[];
+
+class SimObject;
+
+// Script::getWordCount, the caller that gives the function its convention.
+int __cdecl sub_00492E20(SimObject* object, int argc, const char** argv)
+{
+    return sub_00492DC0(argv[1], DAT_0073A264);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00492E20 = Script::getWordCount (0x00492E20, 21 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Counts the fields of a string: one more than the separators it holds, the last field
+// counted only when the string doesn't end in a separator.
+static int sub_00492DC0(const char* text, const char* separators)
+{
+    int count = 0;
+    if (*text) {
+        unsigned char last;
+        do {
+            last = *text++;
+            for (const char* s = separators; *s; s++) {
+                if (last == *s) {
+                    count++;
+                    last = 0;
+                    break;
+                }
+            }
+        } while (*text);
+        if (last) {
+            count++;
+        }
+    }
+    return count;
+}
+
+extern "C" char DAT_0073A264[];
+
+class SimObject;
+
+int __cdecl sub_00492E20(SimObject* object, int argc, const char** argv)
+{
+    return sub_00492DC0(argv[1], DAT_0073A264);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00492E40 = Script::getFieldCount (0x00492E40, 21 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00492E20 (PC 0x00492E20), which was matched first;
+// its addresses and names were swapped for this function's.
+// Counts the fields of a string: one more than the separators it holds, the last field
+// counted only when the string doesn't end in a separator.
+static int sub_00492DC0(const char* text, const char* separators)
+{
+    int count = 0;
+    if (*text) {
+        unsigned char last;
+        do {
+            last = *text++;
+            for (const char* s = separators; *s; s++) {
+                if (last == *s) {
+                    count++;
+                    last = 0;
+                    break;
+                }
+            }
+        } while (*text);
+        if (last) {
+            count++;
+        }
+    }
+    return count;
+}
+
+extern "C" char DAT_0073A268[];
+
+class SimObject;
+
+int __cdecl sub_00492E40(SimObject* object, int argc, const char** argv)
+{
+    return sub_00492DC0(argv[1], DAT_0073A268);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00492E60 = Script::getRecordCount (0x00492E60, 21 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00492E20 (PC 0x00492E20), which was matched first;
+// its addresses and names were swapped for this function's.
+// Counts the fields of a string: one more than the separators it holds, the last field
+// counted only when the string doesn't end in a separator.
+static int sub_00492DC0(const char* text, const char* separators)
+{
+    int count = 0;
+    if (*text) {
+        unsigned char last;
+        do {
+            last = *text++;
+            for (const char* s = separators; *s; s++) {
+                if (last == *s) {
+                    count++;
+                    last = 0;
+                    break;
+                }
+            }
+        } while (*text);
+        if (last) {
+            count++;
+        }
+    }
+    return count;
+}
+
+extern "C" char DAT_007399DC[];
+
+class SimObject;
+
+int __cdecl sub_00492E60(SimObject* object, int argc, const char** argv)
+{
+    return sub_00492DC0(argv[1], DAT_007399DC);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00492E80 (0x00492E80, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -106086,6 +106250,18 @@ extern "C" unsigned char __cdecl sub_004B43F0()
 char sub_004B4400(void)
 {
     return 2;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004B4410 (0x004B4410, 11 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+extern "C" char DAT_007C68A4;
+
+char __cdecl sub_004B4410(void)
+{
+    char c = DAT_007C68A4 + 5;
+    return c + 10;
 }
 
 // ============================================================================
@@ -127763,6 +127939,24 @@ void Class_004DCD90::sub_004DCD90()
 }
 
 // ============================================================================
+// [VERIFIED] sub_004DCDC0 (0x004DCDC0, 17 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+class Class_004DCDC0
+{
+public:
+    void sub_004DCDC0(bool enable);
+    char m_pad00[0x8];
+    int m_Field08; // +0x08
+    bool m_Field0C; // +0x0C
+};
+
+void Class_004DCDC0::sub_004DCDC0(bool enable)
+{
+    m_Field0C = m_Field08 ? enable : false;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004DCE50 (0x004DCE50, 26 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Resets this object's counters to zero and its float field to negative 1.0, then returns it.
@@ -142741,6 +142935,34 @@ bool Class_004F7680::sub_004F7680()
     }
 L_0F:
     return true;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004F76A0 (0x004F76A0, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+struct Settings
+{
+    char m_pad00[0x24];
+    int m_Field24; // +0x24
+    float m_Field28; // +0x28
+};
+
+struct Source
+{
+    char m_pad00[0x8];
+    int m_Field08; // +0x08
+};
+
+extern "C" Settings* DAT_00823508;
+
+int __cdecl sub_004F76A0(Source* source)
+{
+    int value = source->m_Field08;
+    Settings* settings = DAT_00823508;
+    settings->m_Field28 = 0.5f;
+    settings->m_Field24 = value;
+    return value;
 }
 
 // ============================================================================
@@ -331859,6 +332081,24 @@ void __cdecl VehicleObject_Explode(Class_00636650* object)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00635500 (0x00635500, 21 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+struct Object
+{
+    Object* sub_00636650();
+    void sub_00639120();
+};
+
+void __cdecl sub_00635500(Object* object)
+{
+    Object* found = object->sub_00636650();
+    if (found) {
+        found->sub_00639120();
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_00635520 = Script::VehicleObject_SetZoneDamageScaler (0x00635520, 91 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command VehicleObject_SetZoneDamageScaler: hands +0x20 of argument 1 cast to VehicleDamageTransmitProperties to 0xB8760 of part +0x504.
@@ -332275,6 +332515,26 @@ void __cdecl VehicleObject_ApplyDamage(Class_00217380_00216660* object, int argc
     }
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] sub_006358B0 (0x006358B0, 21 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00635500 (PC 0x00635500), which was matched first;
+// its addresses and names were swapped for this function's.
+struct Object
+{
+    Object* sub_00636650();
+    void sub_00638FF0();
+};
+
+void __cdecl sub_006358B0(Object* object)
+{
+    Object* found = object->sub_00636650();
+    if (found) {
+        found->sub_00638FF0();
+    }
 }
 
 // ============================================================================
