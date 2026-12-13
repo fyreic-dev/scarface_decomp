@@ -123,12 +123,12 @@ They cannot match until something else is fixed. Skip them and say why in one wo
 - **Half functions.** The function list sometimes records the last instruction or two of a function
   (`ret`, `xor eax,eax; ret`) as a function of its own. If a conditional jump goes to the entry's end or
   past it, the entry is one of these: neither half can match.
-- **Register arguments.** A callee that reads EAX, EDX or EDI it was never given on the stack, and the
-  functions that call it. They need whole-program optimisation (/GL, link /LTCG). `--flags "... /GL"` checks a
-  file that way (`portal/tools/ltcg_verify.py`: compiled with /GL, linked with /LTCG into a DLL, the function read
-  back and compared like any other). On Linux it needs a wibo newer than 1.2.0 (link.exe calls `lstrcmpiA`);
-  on Windows it runs as it is. Calls to functions the file does not define follow the usual conventions there:
-  put a callee's body in the file when the caller depends on how it uses registers.
+- **Register arguments: now matchable.** A callee that reads EAX, EDX or EDI it was never given on the
+  stack, and the functions that call it, come from whole-program optimisation (/GL, link /LTCG).
+  `--flags "... /GL"` checks a file that way (`portal/tools/ltcg_verify.py`: compiled with /GL, linked with
+  /LTCG into a DLL, the function read back and compared like any other). See "Functions that take an
+  argument in a register" below for how to write one. It runs on Windows as it is, and on Linux under Wine
+  (`SCARFACE_USE_WINE=1`); wibo 1.2.0 cannot run the 2003 linker (it calls `lstrcmpiA`).
 
 ## Solved (December 2026)
 
@@ -498,8 +498,52 @@ new readings differ from the old ones for 242 of them, and four of those match o
 one kept. A callee that is not matched, is variadic, or takes a `double`,
 an `__int64` or an object by value is left to the old readings.
 
-The `/GL` check itself (portal/tools/ltcg_verify.py) runs on Windows; it needs the `pefile` package, now in
-`portal/requirements.txt`. Under wibo 1.2.0 on Linux the 2003 linker stops at `lstrcmpiA`.
+The `/GL` check itself (portal/tools/ltcg_verify.py) needs the `pefile` package, now in
+`portal/requirements.txt`. It runs on Windows, and on Linux under Wine: `apt install wine wine32:i386`
+(with the i386 architecture added), then `SCARFACE_USE_WINE=1`. Under wibo 1.2.0 the 2003 linker stops at
+`lstrcmpiA`. Wine 9.0, like wibo, fails at once with "free(): invalid pointer" when `TMPDIR` is set: unset it.
+
+### Functions that take an argument in a register
+
+Proved on 13 December 2026. The script commands getWord (0x00493800), getField (0x004938E0) and getRecord
+(0x004939C0) each do this:
+
+```
+push  atoi(argv[2])
+push  argv[1]
+mov   edx, <the separators>      ; a third argument, in a register
+call  0x00493510
+add   esp, 0xC                   ; two arguments on the stack, plus atoi's
+```
+
+and 0x00493510 uses `edx` without ever being given it on the stack. No calling convention a programmer
+can write does that. The whole-program build does: a function that nothing outside the program can call
+has no convention to keep, so the build picks one, and a value every caller has ready in a register
+stays there. Written as an ordinary three-argument function with one caller under it, and checked with
+`/GL`, all four come out byte for byte:
+
+```cpp
+__declspec(noinline) const char* sub_00493510(const char* s, int index, const char* sep) { ... }
+
+extern "C" const char* __cdecl sub_00493800(int a1, int argc, const char** argv)
+{
+    const char* a2 = argv[2];
+    return sub_00493510(argv[1], atoi(a2), DAT_0073A264);
+}
+```
+
+What to know when writing one:
+
+* **The caller**: put the callee's body above it, `__declspec(noinline)` so it stays a call, and check the
+  caller with `--flags "... /GL"`. The callee has no convention of its own: do not write `__fastcall`.
+* **The callee**: it needs a caller in the same file, below it. The check first builds the function as
+  the program's root, where it takes its arguments the usual way; when that does not match and the file
+  has other functions, it builds once more from those, and the function is then only what they call.
+  The result says so ("built as a function only the file's other functions call").
+* Which argument lands in which register is the build's choice and depends on the callers it sees. One
+  real caller was enough here; when a register differs, add the game's other callers.
+* `/GL` changes nothing else about a function: a near miss that is about the order of instructions or a
+  register inside one function is not helped by it.
 
 ### Tools
 

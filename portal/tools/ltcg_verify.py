@@ -16,7 +16,12 @@ How a check runs (verify_ltcg):
    global. It is not part of the link-time program, so calls to them follow the usual conventions:
    what a callee does to the registers matters only when its body is in the C++ itself. Give it there
    (`__declspec(noinline)`, so it stays a call) when the function relies on it.
-4. link /LTCG builds a DLL from both, with a map file.
+4. link /LTCG builds a DLL from both, with a map file. The function under test is the program's root
+   (kept with /INCLUDE), so it takes its arguments the usual way. When that does not match and the C++
+   has other functions, the program is built once more from those instead: the function is then only
+   what they call, and the build may hand it arguments in registers, as it does in the game for
+   functions nothing outside the program calls (0x00493510 gets its third argument in edx from the
+   three script commands that call it). Give such a function with a caller below it.
 5. The function's bytes are read from the DLL. Every address in them (the base relocations, and calls
    and jumps that leave the function) is turned back into the symbol it points at, and the result is
    compared with the original exactly as a compiled object is (msvc_verify.compare_function): the same
@@ -158,15 +163,26 @@ class _Coff:
         self.sections: List[MV.CoffSection] = []
 
 
-def link(gl_obj: bytes, stubs: bytes, keep: str, bin_dir: Path, tmp: Path) -> Tuple[Optional[bytes], str, str]:
-    """(DLL bytes, map text, error) for the /GL object and the stubs."""
+def other_functions(coff: "MV.CoffObject", own: str) -> List[str]:
+    """The functions the object defines for others to call (external linkage), apart from `own`."""
+    out: List[str] = []
+    for s in coff.symbols.values():
+        if (s.type & 0xF0) == 0x20 and s.section > 0 and s.storage == 2 and s.name != own and s.name not in out:
+            out.append(s.name)
+    return out
+
+
+def link(gl_obj: bytes, stubs: bytes, keep, bin_dir: Path, tmp: Path) -> Tuple[Optional[bytes], str, str]:
+    """(DLL bytes, map text, error) for the /GL object and the stubs. keep: the function, or functions, the
+    program is built from (its roots): they are reachable from outside, so they keep the usual conventions."""
+    roots = [keep] if isinstance(keep, str) else list(keep)
     (tmp / "cand.obj").write_bytes(gl_obj)
     (tmp / "stubs.obj").write_bytes(stubs)
     runner = MV._runner(bin_dir)
     runner = runner[:-1] + [str(bin_dir / "link.exe")]
     env = MV._env(bin_dir, [])
     cmd = runner + ["/nologo", "/LTCG", "/DLL", "/NOENTRY", "/NODEFAULTLIB", "/OPT:NOREF", "/OPT:NOICF",
-                    "/MAP:out.map", "/OUT:out.dll", f"/INCLUDE:{keep}", "cand.obj", "stubs.obj"]
+                    "/MAP:out.map", "/OUT:out.dll"] + [f"/INCLUDE:{r}" for r in roots] + ["cand.obj", "stubs.obj"]
     try:
         rc, out, err = MV._run_cl(cmd, tmp, env, LINK_TIMEOUT_SEC)
     except subprocess.TimeoutExpired:
@@ -304,8 +320,29 @@ def verify_ltcg(cpp_code: str, target: bytes, flags: str, match_substr: str = ""
     cf, fn = got
     res = MV.compare_function(target, fn, cf, fn_va=fn_va, image=image, known_symbols=known_symbols,
                               known_names=known_names)
-    out = {"ok": True, **res.as_dict(), "compiled_sym": fn.name, "ltcg": True,
+    root = "itself"
+    if not res.is_exact:
+        # The function was the program's root: reachable from outside, so it took its arguments the usual way.
+        # In the game some functions are only called from inside the program, and the whole-program build
+        # hands them arguments in registers (0x00493510 gets its third in edx). Build once more from the
+        # file's other functions, so this one is only what they call, as in the game.
+        callers = other_functions(coff, fn0.name)
+        if callers:
+            with tempfile.TemporaryDirectory(prefix="sfl_") as tmp:
+                dll2, map2, _err = link(gl.obj, stub_object(funcs, data, absolute), callers, bin_dir, Path(tmp))
+            got2 = linked_function(dll2, map2, fn0.name, len(target)) if dll2 is not None else (None, "")
+            if got2[0] is not None:
+                cf2, fn2 = got2[0]
+                res2 = MV.compare_function(target, fn2, cf2, fn_va=fn_va, image=image,
+                                           known_symbols=known_symbols, known_names=known_names)
+                if res2.is_exact or res2.matched > res.matched:
+                    cf, fn, res, root = cf2, fn2, res2, "its callers in the file"
+    out = {"ok": True, **res.as_dict(), "compiled_sym": fn.name, "ltcg": True, "ltcg_root": root,
            "compiled_hex": " ".join(f"{b:02X}" for b in fn.code)}
+    if root != "itself":
+        out["notes"] = list(out.get("notes") or []) + [
+            "built as a function only the file's other functions call (whole-program build): it may take "
+            "arguments in registers"]
     if fn_va is not None and hasattr(image, "uses_copy") and image.uses_copy(fn_va, len(target)):
         out["ref"] = "unprotected"
     return out
