@@ -2397,3 +2397,100 @@ together with the functions it calls (the `this` pass-through above). It found 0
 tries. It writes the best version to `work/<name>.perm.cpp` and never records anything: read the result,
 tidy it, then `check` and `keep` it as usual. `-n` sets the number of tries, `--seed` makes a run
 repeatable, `--match` and `--flags` work as for `agent.py check`.
+
+**Moves added on 13 December 2026.** Each comes from one of the experiments above. They work on the
+function under test (the one `--match` names, else `sub_<the address>`, else the last function in the
+file); one time in seven they pick another function of the file instead. A move that cannot read the
+source changes nothing, so odd C++ never stops a run.
+
+* **Braces round a run of statements, and off again** (`r_wrap_block`, `r_unwrap_block`). `a; b; c;`
+  becomes `a; { b; c; }`. It is for a frame that is one local too big: two locals share a stack slot only
+  when they sit in sibling blocks ("When two locals share stack space"). A run is only wrapped when nothing
+  it declares is used after it, and four times in ten a second run of the same block is wrapped in the same
+  try, which gives the two siblings at once. Braces come off only when no name inside would clash with, or
+  be seen by, the rest of the block.
+* **A run of statements into a `__forceinline` helper** (`r_extract_helper`), **or two runs into two
+  helpers** (`r_extract_two_helpers`). The helper is a member, written into the class just before the
+  function's own declaration, when the function is a member; otherwise it goes above the function. It is
+  given the locals the run reads (plain values for numbers and pointers, `const T&` for anything else, `T&`
+  when the run assigns to it) and returns the one local of the run that is used afterwards. Only runs that
+  declare a local of their own and hand on at most one, or that end by assigning one local of the function,
+  are taken, and never one with a `return`, `break` or `continue` in it. Runs that end in the declaration
+  of what they hand on (`T x = ...;` becomes `return ...;`) and need little passed in are chosen most often.
+  It is for the same near miss as the braces, where the braces cannot say it: the locals of a helper that
+  is expanded in place are laid out apart from the function's own. 0x0054EAD0 goes from 406 to 417 of 417
+  this way. One helper is enough there, the one that finds the closest point and returns
+  `closestPoint - position` directly; the same helper written as `Vector steerAt = ...; return steerAt;`
+  scores 152.
+* **A call inside another call's arguments, or in a local before it** (`r_nest_call`, `r_unnest_call`).
+  `T* o = f(a); g(o);` becomes `g(f(a));` when `o` is read once, and back, with the local's type taken from
+  the declaration of `f` in the file (or from the cast, for `dynamic_cast<T*>(x)` and its kin). It is for
+  a stack clean-up in the wrong place: one `add esp` after both calls means a local between them, an
+  `add esp` after each means one nested expression ("When the stack is cleaned up after a call").
+* **The four spellings of a float comparison** (`r_float_compare`). `a < b`, `b > a`, `!(a >= b)` and
+  `!(b <= a)`, and the same for `<=`, `>` and `>=`, with the whole of each operand moved (`p->x * 2.0f`,
+  not just `x`). It is for a `test ah` mask or a jump that differs, or the wrong side loaded first
+  ("Reading a float comparison off the bytes"). Comparisons that look like floats (a float literal, a name
+  the file declares `float` or `double`) are picked most of the time, any other comparison otherwise. The
+  older `flip a comparison` move only knew `a < b -> b > a` on single names.
+* **Two arms given one ending** (`r_ternary_tails`). `T x = c ? f(a) : g(b); U y = h(x);` becomes
+  `U y = c ? PermTail1(a) : PermTail2(b);` with two inline helpers that each make their call and then do
+  `h`. It is for the sign described under "Two arms that end the same way are given one ending": something
+  pushed before the conditional jump, two short arms, one long shared tail, and one `add esp` for the lot.
+  0x0056A580 goes from 52 to 78 of 78 with it. It is only tried when both arms are single calls to
+  functions the file declares (the helpers' parameter types come from those declarations), the next
+  statement uses the result and no other local, and the result is not used again. When the next statement
+  does use other locals, the tail is the widest call or cast round the result that uses none of them
+  (`obj->Use(dynamic_cast<T*>(x), 0)` gives helpers that end in the cast), and the rest of the statement
+  stays where it is.
+* **An argument read into a local before an earlier statement, and back** (`r_hoist_arg`,
+  `r_inline_local`). `a(); b(argv[2]);` becomes `const char* t1 = argv[2]; a(); b(t1);`, with the local
+  put up to four statements earlier, never above the declaration of anything it reads. It is for a read or
+  a push that the game does before the code of an earlier statement. The way back puts a local that is read
+  once into the place where it is read (not into a loop, and not into the body of an `if`).
+* **A stored value kept in a local too** (`r_local_for_store`). `G = e; f(G);` becomes
+  `T v1 = e; G = v1; f(v1);` for a global or a member whose type the file declares. It is for a value the
+  game keeps in hand (on the float stack, in a register) where yours is loaded again from memory. With the
+  move above it gives the 66 of 68 form of 0x0040B2C0.
+* **`static` on a `__declspec(noinline)` helper, on and off** (`r_static_helper`). A function nothing
+  outside the file can call has no calling convention to keep, so the compiler hands it arguments in
+  registers ("Functions that take an argument in a register"). It is for a call site that loads `edx` or
+  `eax` where yours pushes, or the other way round. An `extern "C"` on the helper and on its earlier
+  declaration is taken off when `static` goes on.
+* **`extern` or `static` for address-named data** (`r_data_linkage`). `extern "C" float DAT_007B8FE8,
+  DAT_007FD314;` becomes `static float DAT_007B8FE8, DAT_007FD314;` and back, one declaration or all of
+  them at once. A store to an extern global holds back later reads through pointers, so the compiler will
+  not move such a read above the store; a file-static global whose address is never taken does not hold
+  anything back. It is for a read (`mov eax, [argv+8]`, a push) that the game does before a store and you
+  do after. 0x0040B2C0 goes from 50 to 68 of 68 on this alone. Arrays, initialised data and anything the
+  file takes the address of (`&DAT_...`) are left as they are: the move has no effect there.
+* **A float literal given a name** (`r_named_constant`). `desired * 0.125f` becomes
+  `desired * PERM_CONST_1` with `extern const float PERM_CONST_1;` near the top of the file, and
+  `x / 8.0f` becomes either `x / PERM_CONST_1` or a multiply by the reciprocal. The compiler orders
+  independent instructions by how slow it takes the float instruction before them to be, and a constant
+  whose value it cannot see is costed differently from a literal. It is for one float instruction and one
+  integer instruction in the other order, as in 0x0054CD70 (212 to 218 of 218, `fcomp` before an `and`).
+  The check counts the constant's four address bytes as alike and says which address the game reads at
+  that place, so the permuter renames `PERM_CONST_1` to `DAT_<that address>` by itself and checks once
+  more; the literal's value stays in a comment on the declaration. When the check cannot give the address,
+  the name stays, the permuter says so, and the result is not a match until a person renames it. Read a
+  result that has such a constant: where the bytes are the same either way, the literal is the better C++.
+
+**The walk changed with them.** One try in three now starts from the best version so far, or (half of
+those) from the file as it was given, instead of from where the walk stands. The walk takes every equal
+score, and the new moves give many of those (a block, a helper, a local that changes no byte), so within a
+few tries it stood on a version where the one move that was needed no longer applied: on 0x0056A580 a
+first run walked off after its first try and was stopped after ten minutes without a match. Starting
+again from the best so far was not enough either: with seed 3 the second try scored 59 of 78, a shape the
+two-arms move does not fit, and 300 tries from there found nothing. The file as given is the one place
+every reshaping move was written for.
+
+**What a result looks like.** Helpers are named `PermHelper1`, `PermTail1`, locals `t1`, `v1`: rename
+them. A match can also carry a change that did nothing (a pair of braces, a returned value pulled into a
+local in some other function): take those out and check again before `keep`.
+
+The moves are unit-tested without the compiler in `portal/tests/test_permute_moves.py` (48 tests). Run on
+the four near misses they were written for, the permuter finds each match by itself: 0x0054EAD0 from 406 of 417
+in 5 tries, 0x0056A580 from 52 of 78 in 36, 0x0040B2C0 from 50 of 68 in 1, 0x0054CD70 from 212 of 218 in 39
+(seed 7, one check at a time).
+

@@ -129,6 +129,10 @@ A partial match is reported as `matched / total` bytes with a per-byte diff; use
   (`sub r,a; je; sub r,b; je`), the order you write the cases in does not matter: do not try it. `sub reg,0`
   before `je` is always a switch whose lowest case is 0. `cmp; jne next; body; jmp end` repeated is an
   `if`/`else if` chain, not a switch. The jump table and byte table count in the function's size.
+* **A near miss within about ten bytes, instructions right but shifted:** before more hand edits, run
+  `python portal/scripts/permute.py work/pc_XXXXXXXX.cpp -n 300`. It tries the reshapings these rules describe
+  (blocks, `__forceinline` helpers, nested calls, float comparison spellings, two arms with one ending, a local
+  between calls, `static` helpers and data, a named float constant) and writes the best version beside the file.
 * **A read or a push on the wrong side of a store to a global**, with everything else right: declare that
   global `static` in the file (`static float DAT_007B8FE8;`) instead of `extern`. The compiler moves a read
   above a store only when the stored global is file-local and its address is never taken.
