@@ -691,6 +691,18 @@
    "va": "0x0067EBD0",
    "value": "0x0054494C",
    "why": "A three-letter tag, not an address: `cmp eax, 0x54494c` and `push 0x54494c` compare a shader parameter read from the file with the character constant 'TIL' and pass it on; the same chain compares four-letter tags such as 'MULA', 'DMLB' and 'TSTA' (the shader loader)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x005E93B0",
+   "value": "0x00800000",
+   "why": "Bit-field mask, not an address: `and edx, 0x800000` keeps bit 23 when the function stores a bool into one bit of the flags word at +0x30 (its twin 0x005E91F0 does the same with bit 25)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x005E93E0",
+   "value": "0x01000000",
+   "why": "Bit-field mask, not an address: `and edx, 0x1000000` keeps bit 24 when the function stores a bool into one bit of the flags word at +0x30 (its twin 0x005E91F0 does the same with bit 25)."
   }
  ]
 }
