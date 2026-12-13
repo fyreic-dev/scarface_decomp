@@ -93,6 +93,13 @@ A partial match is reported as `matched / total` bytes with a per-byte diff; use
   (the compiler sorts them again). If a float instruction just before reads a constant from an address
   (`fmul dword ptr [0x00746134]`), declare it `extern const float DAT_00746134;` and use the name instead of
   the number: a constant the compiler cannot see is costed differently and the order changes.
+* **Exception frames** (the function starts `push -1; push handler` or `mov eax, fs:[0]`): the small numbers
+  stored to the slot `push -1` made are one per object with a destructor, numbered in source order, bases then
+  members in declaration order in a constructor. A frame you have and the game lacks: a callee needs
+  `extern "C"` or `throw()`, or a destructor should be empty and inline, or a call belongs before the object is
+  built. `mov eax, fs:[0]` first and then `sub esp`: nothing with a destructor is built before the first branch.
+  A function-local `static` with a run-time start value wants `/G7`. Full rules: "PC build: reading an
+  exception frame" in `docs/COMPILER_NOTES.md`.
 * **A read or a push on the wrong side of a store to a global**, with everything else right: declare that
   global `static` in the file (`static float DAT_007B8FE8;`) instead of `extern`. The compiler moves a read
   above a store only when the stored global is file-local and its address is never taken.

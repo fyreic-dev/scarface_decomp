@@ -343,6 +343,280 @@ another way.
 What the starter does not write yet: objects whose constructor is inline (plain stores, then the state),
 arrays of objects, `try` blocks.
 
+## PC build: reading an exception frame (compiler study, 13 December 2026)
+
+A function with a frame starts `push -1; push handler; mov eax, fs:[0]; push eax; mov fs:[0], esp`. The `push -1`
+makes a dword on the stack, the **state slot**. The compiler writes a small number into it whenever an object
+with a destructor comes to life or dies. If something throws, the run-time reads the number and runs the
+clean-up code ("funclets") listed for it in the function's table. So the stores to that slot, read in order,
+say which objects the source has, in what order, and which is inside which.
+
+How this was measured. About 260 small sources were compiled with cl 13.10.3052 and the game's flags
+(`/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4`), 158 of them a second time with `/G6`. Every rule was then checked
+against the game: its 2,737 functions with a frame (`reports/eh_frames_pc.json`), of which 1,784 are matched
+byte for byte (`reports/verified_registry.json`). Each rule below gives both counts and every exception found.
+Each rule is checked by `portal/tests/test_eh_frames.py` (30 tests, 38 with the `/G6` and `/G7` variants), which
+compiles the cases again wherever the compiler can run.
+
+The words used below: **S=k** is a store of k to the state slot. A **dword** store is
+`mov dword ptr [esp+N], k` (8 bytes); a **byte** store is `mov byte ptr [esp+N], k` (5 bytes). The value can
+also come from a register that holds 0 or -1 (`mov [esp+N], ebx` after `xor ebx, ebx`).
+
+### 1. Finding the state slot
+
+* Right after the set-up the slot is at `[esp + locals + 8]`, plus 4 for every register pushed since.
+* At an exit, `mov ecx, [esp+N]` reads the saved `fs:[0]`. The slot is 8 bytes above it: `[esp+N+8]`.
+* `eh_frames.py` counts from the frame: the slot is `[ebp-4]`, the saved `this` of a constructor is
+  `[ebp-0x10]`, a local is `[ebp-0x10]` or lower, an argument is `[ebp+4]` or higher.
+
+### 2. The set-up
+
+| After `mov fs:[0], esp` comes | The function starts with | In the game |
+| :--- | :--- | ---: |
+| `push ecx` (the function has exactly four bytes of locals) | `push -1` | 1,956 of 1,956 |
+| `sub esp, N`, and the first block writes to the frame | `push -1` | 341 of 341 |
+| `sub esp, N`, and the first block does not write to the frame | `mov eax, fs:[0]` | 259 of 259 |
+| neither: no locals at all | `mov eax, fs:[0]` | 146 of 147 |
+
+* "The first block" is the code up to the first jump or jump target. "Writes to the frame" means a store
+  `mov [esp+N], ..` there: a state store, a local, the saved `this`. Pushes do not count.
+* Use it backwards. **`mov eax, fs:[0]` first and then `sub esp`: nothing with a destructor is built before the
+  first branch.** The first object is inside an `if`, a loop or behind an early return. **`push -1` first and
+  `sub esp`: something is stored before the first branch**, usually the first object's state.
+* With `mov eax, fs:[0]` first, the next load may slip in before the link:
+  `push eax; mov eax, [esp+0x10]; mov fs:[0], esp`. 97 game functions show this, and in 18 more one
+  instruction (`test byte ptr [guard], 1`, `cmp [esp+N], 0`) stands even before the `mov eax, fs:[0]`.
+* The four-byte local of `push ecx` is very often the saved `this` of a constructor or destructor:
+  `push ecx; push esi; mov esi, ecx; mov [esp+4], esi`. The funclets read it back (`mov ecx, [ebp-0x10]`).
+* Registers are saved after the locals, always in the order `ebx, ebp, esi, edi` (1,784 of 1,784 matched).
+* Free functions, members, constructors and destructors have the same set-up (19 kinds compiled).
+* `/G6` and `/G7` give the same set-up, the same state stores and the same table in 158 of 158 sources.
+  The one difference found is a function-local static (section 9).
+* Rests on 69 sources compiled both ways, and on the 600 game functions with `sub esp` (154 matched, 446
+  open): no exception. The one exception in the last row is 0x0046E420, whose locals are over a page
+  (`mov eax, 0x1A8C; call __chkstk`); a test with such a frame came out the other way. Not settled for frames
+  over a page.
+* 13 game functions start `push ebp; mov ebp, esp; and esp, 0xfffffff8` before the `push -1`. A test with an
+  eight-byte object inside a loop did the same. What exactly asks for it was not studied.
+
+### 3. The way out
+
+Every exit is `mov ecx, [esp+N]` .. `mov fs:[0], ecx` .. `add esp, locals + 12; ret`, with the register pops and
+the result in between. `push ecx` counts as four bytes of locals, so `add esp, 0x10` means four bytes, `add
+esp, 0xC` means none. 1,783 of 1,783 matched functions; 1,915 exits read.
+
+### 4. The state number: what the source has and what the bytes show
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `A a; g();` | `call A::A; S=0; call g; S=-1; call A::~A` |
+| `A a; B b(1); C c; g();` | `S=0` after a, `S=1` after b, `S=2` after c; then `S=1; ~C; S=0; ~B; S=-1; ~A` |
+| `A a; { B b; g(); } g();` | b is state 1 and goes back to 0: `S=0 .. S=1 .. S=0; ~B .. S=-1; ~A` |
+| `{ A a; g(); } { B b; g(); }` | two states that both go back to -1: `S=0; S=-1; S=1; S=-1`. A number is never used twice. |
+| `if (x) { A a; .. } else { B b; .. }` | the same: state 0 and state 1, both back to -1 |
+| a loop body with a local | one state for it, set and set back on every pass |
+| `use(T(1));` (a temporary) | like a local that dies at the end of the statement: `T::T; S=k; use; S=back; T::~T` |
+| `use(mk(1));` (a call that returns an object) | the same, the state store comes after `call mk` |
+| two temporaries in one statement | the second goes back to the first |
+| `const T& t = mk(1);` | a state that lasts to the end of the block |
+| `new A(1)` | a state for the fresh memory (section 7) |
+| a function-local `static` with a run-time start value | a state for it (section 9) |
+| a `try` block | two states with no funclet (section 8) |
+
+* **Numbers follow the source text, top to bottom.** The table (`back_to` in `eh_frames_pc.json`) gives the
+  nesting: a state goes back to the state of the object it lives inside, or to -1.
+* **The numbers follow the source even when the compiler moves the code.** In a `switch` whose last case was
+  laid out first, the first store in the bytes is `S=2`. So the state numbers give back the source order of
+  blocks that the bytes show in another order.
+* A store sits after the constructor's call. It can slide down past the next instructions (pushes for the next
+  call), but it is always before the next call.
+* Rests on 38 sources. On the game: in 780 pairs of stores that follow each other in straight-line code of
+  matched functions, 771 move one step (into a child, or back to the parent), 7 go to a sibling at once, and 2
+  skip states whose stores were removed (0x0045D9A0, 0x005FB9E0). For 73 matched functions that mix locals,
+  `new` and statics, the source was compiled again and the first mention of each in the text compared with
+  its state number: 73 of 73 in order.
+
+### 5. Dword or byte, and stores that are missing
+
+| You see | It means |
+| :--- | :--- |
+| a dword store of 0 or more | the slot held -1 just before (in the source's order): an object at the outermost level, not inside another |
+| a byte store | the slot held another number from 0 to 255: the object is inside another, or a destructor of an inner object follows |
+| a dword store of -1 | the last object alive dies |
+| `S=0` then, later, a **dword** `S=1` with no `S=-1` between | two blocks side by side at the top level. The `S=-1` between them was removed as a dead store. |
+| no `S=-1` before the last destructor | that destructor cannot throw (declared `throw()`, or inline without a call that can throw) |
+| the function returns with the slot not at -1 | normal for a constructor, for `return new T;` and for a function that returns an object |
+| fewer stores than states in the table | a store that nothing could observe was removed: `I a; I b; I c;` with inline constructors gives `S=0; S=2`, and still three states |
+
+* The width follows from the path the value takes through the tree of states: a dword when that path
+  touches -1 (or passes 255), else a byte. 780 of 780 pairs in the matched functions; 14 sources.
+* The first store of a function is always a dword (1,781 of 1,781).
+
+### 6. When there is NO frame, and when an object gets no state
+
+An object gets a state only if something that can throw runs **while it is alive**: after its constructor has
+returned and before its destructor starts. A function gets a frame only if at least one object has a state.
+
+| The source | Frame? |
+| :--- | :--- |
+| `A a;` and nothing else; `A a; G = 1;`; `g(); A a;` | no |
+| `A a; g();` with `g` an ordinary C++ function | yes |
+| the same with `g` declared `throw()`, `__declspec(nothrow)` or `extern "C"` | no |
+| arithmetic, division, float code, pointer writes, `memcpy`, an inline function without calls | no |
+| a call through a pointer or a virtual call, even one declared `throw()` or `extern "C"` | yes |
+| `new`, `delete` of a plain pointer, `dynamic_cast` while the object is alive | yes |
+| `A a; A b;` and nothing else | yes, but **one** state: a's. b's constructor can throw while a is alive; nothing can while b is. |
+| a class with an empty inline destructor (`~T() {}`) or none | no state, whatever happens |
+| a class whose inline destructor does something (`~T() { G = v; }`) | a state; its funclet calls the compiler's own copy of the destructor, the function has the code in place |
+| the whole function declared `throw()` | no frame at all, even with `A a; g();` |
+| `delete p;` | no frame |
+
+So when your build has a frame and the game has none, look for: an `extern "C"` or `throw()` missing on a
+callee, a destructor that should be empty and inline, or a call that belongs before the object's constructor
+or after its destructor. When the game has a frame and yours has none, the reverse.
+
+Rests on 50 sources. On the game it agrees with the rows already in these notes (0x006F05B0, 0x0042DBE0, the
+`om::EntityType<T>` constructors); no new count was made, because the registry does not say which calls of a
+matched source can throw.
+
+### 7. Constructors and destructors
+
+**A constructor.**
+
+| The source has | The bytes show |
+| :--- | :--- |
+| a base class with a destructor | `call Base::Base; S=0`. Its funclet is `mov ecx, [ebp-0x10]; jmp Base::~Base` (no `add`). |
+| members with destructors | one state each **in the order they are declared in the class**, after the bases. Funclet: `mov ecx, [ebp-0x10]; add ecx, offset; jmp ~Member`. The first member of a class without a base has no `add` either. |
+| an initialiser list in another order (`: b(2), a(1)`) | no difference: declaration order |
+| virtual functions | the vtable store comes after the base's constructor and its state store, and before the first member's constructor. Without a base it is the first thing. |
+| plain fields in the initialiser list | their stores sit **between** the member constructors' calls, in declaration order |
+| plain fields assigned in the body | their stores come **after** the last member's constructor and its state store |
+| an empty body, or one that cannot throw | the last base or member gets **no** state. One part only: no frame at all. |
+| a local, a temporary or a `new` in the body | more states after the members', going back to the last member's |
+
+* The states only go up: 0, 1, .., n-1, the first a dword, the rest bytes. A constructor never stores -1.
+  632 of 633 matched constructors have exactly these stores (the other one, 0x005FB9E0, has an array of
+  members and stores left out). Every state goes back to the one before (633 of 633) and the offsets in
+  `this` rise with the state (633 of 633). 22 sources.
+
+**A destructor.**
+
+| The source has | The bytes show |
+| :--- | :--- |
+| bases and members, a body that can throw | (vtable store,) `S=n-1` as a dword, the body, then for each member, last declared first: a byte store one lower and its destructor; `S=-1` and the base's destructor last |
+| an empty body | one state fewer: the member destroyed first needs none. One part only: no frame. |
+| a base or member whose destructor the compiler wrote itself (its class declares none) | that destructor is expanded in place and brings its own states. For a base: after the members a **dword** store of a new number that goes back to -1 (0x00514E00, 0x0052FB20, 0x0052FC40). For a member: a state more, with a second saved pointer at `[ebp-0x10]` and the outer `this` at `[ebp-0x14]` (0x0045D9A0, 0x0042C420). |
+| a base or member whose destructor is inline and cannot throw | the store before it is left out (0x00441130: one store, no `S=-1`) |
+
+* 274 of 300 matched destructors have exactly n-1, .., 0, -1. Of the other 26, 21 start at n-1 and fall with
+  stores left out, and 5 have an expanded destructor of a base or member as in the row above. 15 sources.
+
+**An array of members or a local array** goes through `eh vector constructor iterator` and one state for the
+whole array. Its funclet is `push ~A; push count; push size; (lea or mov) eax, ..; push eax; call eh vector
+destructor iterator; ret`.
+
+### 8. `new`, temporaries, objects by value, `try`
+
+**`new T(args)`.**
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `new A(1)` | `call operator new; add esp, 4; mov [slot], eax; test eax, eax; S=k; je null; .. call A::A`. The state store is the last thing before the jump. Funclet: `mov eax, [ebp-N]; push eax; call operator delete; pop ecx; ret`. |
+| code after it | `S=back` at the join of the two paths |
+| `return new A(1);` | no store after it: the function leaves with the state still set |
+| a class with its own `operator new` and `operator delete` | the same shape; the funclet calls the class's delete |
+| a constructor declared `throw()`, or inline without a call that can throw | **no state**, no frame from this `new` |
+| `new (heap) A(1)` with no matching `operator delete(void*, Heap*)` | no state, no frame |
+| `new (7) A(1)` with a matching delete | a state; funclet `push 7; mov eax, [ebp-N]; push eax; call operator delete; add esp, 8; ret` |
+| `new A[n]` | one state around the `eh vector constructor iterator` call; the funclet frees the memory |
+| `delete p;` | nothing |
+
+In the game, 469 `new` states in matched functions are all stored at the null test (432 ordinary, 37
+placement). 25 sources.
+
+**Temporaries and objects by value.**
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `byval(T(1));` or `byval(mk(1));` | no state: the object is built in the argument's place and the callee destroys it |
+| `T t(1); byval(t);` | a copy constructor call into the argument's place; only `t` has a state |
+| a function that **takes** an object by value | `S=0` as its very first store, before any call; `S=-1; call ~T` at the end; funclet `lea ecx, [ebp+4]` or higher |
+| `return T(1);` or `return mk(1);` | no state: built straight into the caller's place |
+| `T t(1); ..; return t;` | the returned object is **state 0** and the local state 1, so the first store is `S=1`. After the copy: `S=0` (a byte) and `~T` of the local; the function leaves in state 0. Funclet 0 tests a flag: `mov eax, [ebp-N]; and eax, 1; je skip; and [ebp-N], 0xfffffffe; mov ecx, [ebp+4]; jmp ~T`. |
+| a temporary that may not be built (`x ? val(T(1)) : 0`, the right side of `&&`) | the same flag test in its funclet, with `lea ecx, [local]`; the function sets the flag bit when it builds the object |
+
+* A funclet `lea ecx, [ebp+N]` with N positive is not always a parameter. The compiler also puts a local or
+  temporary of a nested block into the place of an argument that is no longer needed (130 of the game's 974
+  local funclets are at a positive offset). A parameter by value has its state set at the very start.
+* 110 funclets in the game test a flag first. 24 sources.
+
+**`try` / `catch`.** The game has none (0 of its 2,737 frames have a try block). For completeness: the function
+gets `push ebp; mov ebp, esp` before the `push -1`, always saves `ebx, esi, edi`, stores `esp` at
+`[ebp-0x10]`, and uses `[ebp-4]` as the state slot. Each `try` takes two states without a funclet (one for
+the block, one for its handlers). The catch block's code is placed right behind the function's `ret` and ends
+`mov eax, <where to go on>; ret`. 12 sources.
+
+### 9. Function-local statics, and one more `/G6` or `/G7` tell
+
+`static A s;` or `static int s = f();` gives `test [guard], 1; jne done; or [guard], 1; S=k; <start it>; S=back`
+with a funclet that clears the guard's bit again. That funclet differs by flag:
+
+| Flag | Funclet | Guard test |
+| :--- | :--- | :--- |
+| `/G7` | `mov eax, [guard]; and al, 0xfe; mov [guard], eax; ret` | `mov eax, 1; test byte ptr [guard], al` |
+| `/G6` | `mov eax, [guard]; and eax, 0xfffffffe; mov [guard], eax; ret` | `mov cl, [guard]; mov eax, 1; test al, cl` |
+
+All 377 static funclets in the game that clear one of the low 16 bits have the `/G7` form (`and al` 359,
+`and ah` 18). The 72 matched functions among them were all matched with `/G7`. So a function with a
+function-local static wants `/G7`. 5 sources, both flags.
+
+### 10. The funclets and the tables behind the function
+
+* In the object file each function has a `.text$x` section: its funclets, then its handler stub
+  `mov eax, <record>; jmp ___CxxFrameHandler`. A `.xdata$x` section holds the unwind map (8 bytes a state:
+  the state to go back to, the funclet) and then the 28-byte record (magic 0x19930520, number of states, the
+  map, the try blocks).
+* In the game all funclets and stubs lie at the end of the code, 0x00709FF8 to 0x007197EB; the records are in
+  `.rdata`. For 1,177 of 1,188 functions with a frame of their own, the funclets are packed one after
+  another in state order and the stub follows the last one.
+* **Funclets come in the order the code was laid out, not in state order.** Nearly always that is the same.
+  It differs for 18 game functions; for 16 of them the funclet order equals the order of the first state
+  stores in the code (the other two could not be read). So when the funclets are out of state order, the
+  compiler moved blocks, and the state numbers still give the source's order (section 4).
+* 1,546 of the 2,737 functions push a handler stub that another function pushes too. The linker folded
+  frames that are identical. Two functions with the same handler address therefore hold the same objects:
+  same destructors, same places in the frame, same nesting.
+
+### 11. Reading a frame off the bytes: a short recipe
+
+1. `reports/eh_frames_pc.json` gives the number of states, what each funclet destroys and `back_to`.
+2. Read the stores to the state slot in order (section 1). The first positive number says which object is
+   built first **in the code**; the numbers themselves say the order **in the source**.
+3. Funclet kinds: `lea ecx, [ebp-N]` a local or temporary; `mov ecx, [ebp-0x10]` (`add ecx, off`) a base or
+   member of `this`; `mov eax, [ebp-N]; push eax; call delete` a `new`; a flag test first, a temporary that
+   may not exist or the returned object; a guard bit cleared, a static.
+4. A state whose `back_to` is another state is inside that one: a nested block, a later declaration in the
+   same block, or a temporary in an expression that uses the outer object's life.
+5. States that go back to the same parent and follow each other are side by side: two statements with a
+   temporary each, two blocks, the arms of an `if`.
+6. Count the stores against the states (section 5) before deciding an object is missing: a store can be gone
+   while the state is still in the table.
+7. If the sizes differ by a whole frame (`A a; g();` is 74 bytes with it and 24 without), go to section 6.
+
+### What stayed unsettled
+
+* Why the first block decides between `push -1` first and `mov eax, fs:[0]` first. The rule is measured
+  (600 of 600 game functions with `sub esp`), not explained. For frames over a page it does not hold as
+  stated: one game function and one test disagree.
+* What asks for the aligned frame (`and esp, 0xfffffff8`) seen in 13 game functions.
+* How many copies of the exit a function with several `return`s gets. Tests gave one or several.
+* `new A[n]` called the plain `operator new` and `operator delete` in these tests (no headers). Whether the
+  game uses the array forms was not looked at.
+* The "no frame" rules of section 6 rest on test compiles and on single game functions named in older rows
+  of these notes, not on a count over the registry.
+* 937 open functions were read only up to their first `ret` (their sizes are not on record). There the walk
+  and width rules hold for 814 of 825 pairs of stores; the 11 others were not looked at one by one.
+
 ## PC build: idioms from the Direct3D context class (rounds 1235, 1236)
 
 All "pc:" (measured on PC functions that VERIFIED; not re-measured on Xbox).
