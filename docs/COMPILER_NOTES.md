@@ -123,12 +123,9 @@ They cannot match until something else is fixed. Skip them and say why in one wo
 - **Half functions.** The function list sometimes records the last instruction or two of a function
   (`ret`, `xor eax,eax; ret`) as a function of its own. If a conditional jump goes to the entry's end or
   past it, the entry is one of these: neither half can match.
-- **Register arguments.** A callee that reads EAX, EDX or EDI it was never given on the stack, and the
-  functions that call it. They need whole-program optimisation (/GL, link /LTCG). `--flags "... /GL"` checks a
-  file that way (`portal/tools/ltcg_verify.py`: compiled with /GL, linked with /LTCG into a DLL, the function read
-  back and compared like any other). On Linux it needs a wibo newer than 1.2.0 (link.exe calls `lstrcmpiA`);
-  on Windows it runs as it is. Calls to functions the file does not define follow the usual conventions there:
-  put a callee's body in the file when the caller depends on how it uses registers.
+- **Register arguments: matchable, and no longer on this list.** A callee that reads EAX, EDX or EDI it
+  was never given on the stack is a file-local (`static`) function, and the ordinary compile gives it its
+  registers: see "Functions that take an argument in a register" below.
 
 ## Solved (December 2026)
 
@@ -498,8 +495,75 @@ new readings differ from the old ones for 242 of them, and four of those match o
 one kept. A callee that is not matched, is variadic, or takes a `double`,
 an `__int64` or an object by value is left to the old readings.
 
-The `/GL` check itself (portal/tools/ltcg_verify.py) runs on Windows; it needs the `pefile` package, now in
-`portal/requirements.txt`. Under wibo 1.2.0 on Linux the 2003 linker stops at `lstrcmpiA`.
+The `/GL` check itself (portal/tools/ltcg_verify.py) needs the `pefile` package, now in
+`portal/requirements.txt`. It runs on Windows, and on Linux under Wine: `apt install wine wine32:i386`
+(with the i386 architecture added), then `SCARFACE_USE_WINE=1`. Under wibo 1.2.0 the 2003 linker stops at
+`lstrcmpiA`. Wine 9.0, like wibo, fails at once with "free(): invalid pointer" when `TMPDIR` is set: unset it.
+
+### Functions that take an argument in a register
+
+Worked out on 13 December 2026. The script commands getWord (0x00493800), getField (0x004938E0) and
+getRecord (0x004939C0) each do this:
+
+```
+push  atoi(argv[2])
+push  argv[1]
+mov   edx, <the separators>      ; a third argument, in a register
+call  0x00493510
+add   esp, 0xC                   ; two arguments on the stack, plus atoi's
+```
+
+and 0x00493510 uses `edx` without ever being given it on the stack. No calling convention a programmer
+can write does that. The compiler does it by itself for a function with internal linkage: nothing outside
+the file can call a `static` function, so it has no convention to keep, and a value the callers have ready
+in a register stays there. It needs nothing special: the ordinary flags, under wibo or on Windows.
+
+```cpp
+static __declspec(noinline) const char* sub_00493510(const char* s, int index, const char* sep)
+{
+    const char* start;
+    unsigned len;
+    sub_004C0DB0(s, index, sep, &start, &len);
+    if (len == 0)
+        return DAT_0072FC64;
+    char* buf = sub_0048AA00(len + 1);
+    strncpy(buf, start, len);
+    buf[len] = 0;
+    return buf;
+}
+
+extern "C" const char* __cdecl sub_00493800(int a1, int argc, const char** argv)
+{
+    const char* a2 = argv[2];
+    return sub_00493510(argv[1], atoi(a2), DAT_0073A264);
+}
+```
+
+All four match byte for byte from this one file (the callee with `--match 'sub_00493510@'`).
+
+What to know when writing one:
+
+* **The caller** needs the callee's real body above it: which register an argument lands in comes from
+  the callee's code. `__declspec(noinline)` keeps it a call. Never write `__fastcall`.
+* **The callee** needs a caller below it in the same file: a `static` function nobody calls is not
+  compiled at all. One real caller was enough here; when a register differs, add the game's other callers.
+* So a callee and its callers are one piece of work. Match the callee first, then every caller reuses
+  its body.
+* Others had found the caller half already: 22 matched functions call such a callee, each with a
+  `static __declspec(noinline)` copy of it. For 28 open functions a body is therefore already in the
+  registry, inside a matched caller's file. Most are stand-ins that only give the caller its shape, but
+  0x004E4950 matches as it stands (from 0x004E52A0's file) and 0x004E6FC0 is 116 of 122 bytes.
+* **How many:** 113 open PC functions read a register they were not given the usual way (a few of them
+  are the C runtime's own helpers, which do it by design), and 102 more open functions call one: about
+  213 functions and 115 KB, 6% of the code still open.
+* **Whole-program builds** (`--flags "... /GL"`) give the same registers to a function that is not
+  `static`, when nothing outside the program calls it. The check builds the function under test as the
+  program's root first; when that does not match and the file has other functions, it builds once more
+  from those, so the function is only what they call ("built as a function only the file's other
+  functions call"). Use it for what `static` cannot say, such as a class's member; for a plain function,
+  `static` is simpler and runs everywhere.
+* Neither changes anything else about a function: a near miss that is about the order of instructions,
+  or a register inside one function, is not helped.
 
 ### Tools
 
