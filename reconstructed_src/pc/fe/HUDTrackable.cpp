@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDTrackable.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDTrackable.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 11 functions matched (90.91%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -170,6 +170,33 @@ void Class_005CF5C0::sub_005CF5C0()
 {
     sub_006DE9B0((int)(&m_Field6C), (int)DAT_0072FC64, 4);
     sub_006DE9B0((int)this + 112, (int)DAT_0072FC64, 4);
+}
+
+// ============================================================================
+// [VERIFIED] HUDTrackable::vfunc_54 (0x005CF5F0, 124 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates two linked components while active and clears the active flag on completion.
+// ============================================================================
+// bin: pc
+// va: 0x005CF5F0
+// what: Updates two linked components while active and clears the active flag on completion.
+// how: read
+// tool: gpt-6-luna
+extern "C" void __stdcall sub_005A3990(int a);
+struct V2 { virtual void v0(int a)=0; virtual void v1(int a)=0; virtual unsigned char v2()=0; };
+struct V3 { virtual void v0(int a)=0; virtual unsigned char v1()=0; virtual void v2(unsigned char a)=0; };
+struct Obj { char pad0[0x60]; unsigned char f60; char pad1[0x84-0x61]; V2* f84; V3* f88; void sub_005CF5F0(int a); };
+void Obj::sub_005CF5F0(int a) {
+ unsigned char bl=1;
+ if (f60&1) {
+  sub_005A3990(a);
+  if (f84->v2()) f84->v1(a); else bl=0;
+  if (f88) {
+   f88->v2(!bl);
+   if (!bl && f88->v1()) { f60 &= 0xfe; return; }
+   f88->v0(a);
+  } else if (!bl) f60 &= 0xfe;
+ }
 }
 
 // ============================================================================

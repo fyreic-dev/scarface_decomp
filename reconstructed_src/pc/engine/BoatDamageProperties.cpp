@@ -1,13 +1,60 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BoatDamageProperties.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BoatDamageProperties.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] BoatDamageProperties::vfunc_04 (0x0061C6C0, 137 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Refreshes a reference by name and stores its data pointer or null.
+// ============================================================================
+// bin: pc
+// va: 0x0061C6C0
+// what: Refreshes a reference by name and stores its data pointer or null.
+// how: read
+// tool: claude-haiku
+extern "C" char DAT_007B8C70[];
+extern "C" char DAT_007E02D0[];
+extern "C" int __cdecl sub_00443A00(int);
+extern "C" int __cdecl sub_00444540(int, int);
+extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
+
+struct FieldD8
+{
+    int v;
+    void sub_004BF5B0(int);
+};
+
+class Class_0061C6C0
+{
+public:
+    void sub_0061C6C0(int a1);
+    void sub_0062EB10(int);
+    char pad00[0xD4];
+    int m_d4;
+    FieldD8 m_d8;
+    int m_dc;
+};
+
+void Class_0061C6C0::sub_0061C6C0(int a1)
+{
+    sub_0062EB10(a1);
+    char* p = (char*)m_dc;
+    int result = 0;
+    if (p != 0 && *p != 0) {
+        int r = sub_00444540((int)p, 0);
+        r = sub_007027CC(r, 0, (int)DAT_007B8C70, (int)DAT_007E02D0, 0);
+        m_d8.sub_004BF5B0(r);
+        if (sub_00443A00(m_d8.v) != 0) {
+            result = sub_00443A00(m_d8.v) + 0x20;
+        }
+    }
+    m_d4 = result;
+}
 
 // ============================================================================
 // [VERIFIED] BoatDamageProperties::vfunc_00 (0x0061CA30, 6 B)

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dVehicleShader.cpp (17 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dVehicleShader.cpp (18 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 17 of 20 functions matched (85.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 18 of 20 functions matched (90.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -541,6 +541,46 @@ void Col210::sub_00708210(void* arg) {
     int v = p->unk00 & 0xff;
     self->unkEC = 1.0f;
     self->unkE8 = (float)v * DAT_007359b0;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dVehicleShader::vfunc_35 (0x007082E0, 104 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores the red, green and blue bytes of a packed color as floats from 0 to 1, and sets alpha to 1.
+// ============================================================================
+// bin: pc
+// va: 0x007082E0
+// what: Stores the red, green and blue bytes of a packed color as floats from 0 to 1, and sets alpha to 1.
+// how: read
+// tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_007082E0.cpp --va 0x007082E0 --bin pc --match 'sub_007082E0'
+// origin-what: Stores the three colours of a packed RGB (red, green, blue, each 0-255) as floats from 0 to 1, with an alpha of 1.
+// origin-how: twin
+// unit: byte twin of xb 0x002EE180 (sub_002EE180): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// sub_007082E0 (0x002EE180, 104 bytes)
+
+class Class_007082E0
+{
+public:
+    void sub_007082E0(unsigned int packed);
+    char m_pad00[0xB0];
+    float m_FieldB0; // +0xB0
+    float m_FieldB4; // +0xB4
+    float m_FieldB8; // +0xB8
+    float m_FieldBC; // +0xBC
+};
+
+void Class_007082E0::sub_007082E0(unsigned int packed)
+{
+    int r = (packed >> 16) & 0xFF;
+    int g = (packed >> 8) & 0xFF;
+    int b = packed & 0xFF;
+    m_FieldBC = 1.0f;
+    m_FieldB0 = (float)r * (1.0f / 255.0f);
+    m_FieldB4 = (float)g * (1.0f / 255.0f);
+    m_FieldB8 = (float)b * (1.0f / 255.0f);
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_PossibleMildInterest.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_PossibleMildInterest.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -81,6 +81,100 @@ int AITask_PossibleMildInterest::vfunc_47()
 {
     static int id = sub_004920B0("gAITW_PossibleMildInterest", 0);
     return id;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_PossibleMildInterest::vfunc_45 (0x00535490, 225 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks a condition and resets a stored position before marking the operation complete.
+// ============================================================================
+// bin: pc
+// va: 0x00535490
+// what: Checks a condition and resets a stored position before marking the operation complete.
+// how: read
+// tool: gpt-6.1-sol
+// verify: python portal/verify.py reports/to_submit/pc_00535490.cpp --va 0x00535490 --bin pc --match 'sub_00535490' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// unit: same source as xb 0x00127B00 (sub_00127B00): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// sub_00535490 (0x00127B00, 224 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field54 {
+    bool sub_005292E0(int);
+};
+
+struct Field5C {
+    int sub_0051EBA0();
+};
+
+struct FieldC0 {
+    void sub_00401490();
+    int sub_00401240();
+};
+
+struct Object {
+    int sub_005733B0(int);
+    bool sub_005733D0();
+};
+
+extern "C" float DAT_0072FA30;
+extern "C" float __cdecl sub_004C0880(int);
+extern "C" float __cdecl sub_004C10F0(void);
+extern "C" int __cdecl sub_00534D80(void);
+extern "C" float __cdecl sub_00534DF0(void);
+
+class Class_00535490 {
+  public:
+    int sub_0050D6B0();
+    char m_pad00[0x54]; /* off 0x0 */
+    bool sub_00535490();
+    char m_Field54;     // +0x54
+    char m_pad55[0x7];  /* off 0x55 */
+    char m_Field5C;     // +0x5C
+    char m_pad5D[0x4F]; /* off 0x5D */
+    int m_FieldAC;      // +0xAC
+    char m_padB0[0x10]; /* off 0xB0 */
+    char m_FieldC0;     // +0xC0
+};
+
+bool Class_00535490::sub_00535490() {
+    int value, value2, value3, value4;
+    bool result;
+    float f, f2, f3;
+
+    result = false;
+    if (((Field54 *)&m_Field54)->sub_005292E0(3000)) {
+        bool blocked = false;
+        if (((Object *)sub_0050D6B0())->sub_005733D0()) {
+            if (((Object *)sub_0050D6B0())->sub_005733B0(65535) == 2)
+                blocked = true;
+        }
+        if (!blocked) {
+            value = ((Field5C *)&m_Field5C)->sub_0051EBA0();
+            value2 = value + 36;
+            f2 = sub_00534DF0();
+            if (*(unsigned char *)value2) {
+                f2 = sub_004C0880(value2) * DAT_0072FA30;
+            }
+            f3 = sub_004C10F0();
+            value3 = sub_00534D80();
+            value4 = value3;
+            value = ((FieldC0 *)&m_FieldC0)->sub_00401240();
+            if (value >= value3) {
+                value = value3;
+            }
+            if (((float)value / (float)value4) * f2 >= f3) {
+                result = true;
+            } else {
+                result = false;
+            }
+            ((FieldC0 *)&m_FieldC0)->sub_00401490();
+            m_FieldAC = 1;
+        }
+    }
+    return result;
 }
 
 // ============================================================================

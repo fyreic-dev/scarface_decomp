@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FloatUnaryExprNode.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FloatUnaryExprNode.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 2 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -49,5 +47,50 @@ int FloatUnaryExprNode::vfunc_03(int type)
         return size + 2;
     }
     return size + 1;
+}
+
+// ============================================================================
+// [VERIFIED] FloatUnaryExprNode::vfunc_04 (0x0048E2D0, 145 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Writes the operand followed by an operator and any required type conversion.
+// ============================================================================
+// bin: pc
+// va: 0x0048E2D0
+// what: Writes the operand followed by an operator and any required type conversion.
+// how: read
+// tool: claude-haiku
+struct Field14
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual int vfunc_04(unsigned short* buf, int a, int b);
+};
+
+class Class_0048E2D0
+{
+public:
+    int sub_0048E2D0(unsigned short* a1, int a2, int a3);
+    char m_pad00[0x14];
+    Field14* m_Field14;
+};
+
+int Class_0048E2D0::sub_0048E2D0(unsigned short* a1, int a2, int a3)
+{
+    unsigned short k = (unsigned short)m_Field14->vfunc_04(a1, a2, 2);
+    a1[k] = 0x23;
+    unsigned short n = k + 1;
+    if (a3 == 2)
+        return n;
+    unsigned short c;
+    switch ((unsigned int)a3) {
+      case 0: c = 0x41; break;
+      case 1: c = 0x3f; break;
+      case 3: c = 0x40; break;
+      default: c = 0x59; break;
+    }
+    a1[n] = c;
+    return (unsigned short)(n + 1);
 }
 

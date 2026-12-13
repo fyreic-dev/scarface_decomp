@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dSpecularShader.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dSpecularShader.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -269,5 +269,49 @@ d3dSpecularShader* d3dSpecularShader::vfunc_03(int a1)
     return this;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dSpecularShader::vfunc_25 (0x007072C0, 77 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Selects a shared setting and applies the cached value through the device interface.
+// ============================================================================
+// bin: pc
+// va: 0x007072C0
+// what: Selects a shared setting and applies the cached value through the device interface.
+// how: read
+// tool: gpt-6.1-sol
+extern "C" unsigned char DAT_00830a19;
+extern "C" int DAT_0085d750;
+extern "C" int DAT_0085d754;
+
+typedef void (__stdcall *Fn72)(void* obj, int val);
+
+struct X72 {
+    char p0[4];
+    void* f4;
+    char p8[0x11c - 8];
+    volatile int f11c;
+};
+
+struct Obj72 {
+    char p0[0x14];
+    X72* f14;
+    void sub_00706E90();
+    void sub_007066B0();
+    void sub_007072C0();
+};
+
+void Obj72::sub_007072C0() {
+    sub_00706E90();
+    if(!DAT_00830a19)sub_007066B0();
+    int value;
+    if(DAT_00830a19)value=DAT_0085d750;else value=DAT_0085d754;
+    X72* ptr = f14;
+    ptr->f11c = value;
+    void* obj = ptr->f4;
+    unsigned val = ptr->f11c;
+    Fn72* vt = *(Fn72**)obj;
+    vt[0x1ac / 4](obj, val);
 }
 

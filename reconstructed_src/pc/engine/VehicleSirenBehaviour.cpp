@@ -1,13 +1,58 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/VehicleSirenBehaviour.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/VehicleSirenBehaviour.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] VehicleSirenBehaviour::vfunc_00 (0x004DA890, 91 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Selects one of three states and optionally formats the value for a second handler.
+// ============================================================================
+// bin: pc
+// va: 0x004DA890
+// what: Selects one of three states and optionally formats the value for a second handler.
+// how: read
+// tool: claude-haiku
+extern "C" char DAT_0073BA20[];
+extern "C" int __cdecl sub_004A6450(int, char *);
+
+extern "C" __declspec(dllimport) int __cdecl sprintf(char *, const char *, ...);
+
+struct Sub_004DA890 {
+    int sub_004AD050(int v);
+};
+
+class Class_004DA890 {
+  public:
+    int sub_004DA890(bool arg0);
+    char m_pad00[0x1C]; /* off 0x0 */
+    int m_Field1C;      /* off 0x1C */
+    char m_pad20[0x8];  /* off 0x20 */
+    int m_Field28;      /* off 0x28 */
+    bool m_Field2C;     /* off 0x2C */
+};
+
+int Class_004DA890::sub_004DA890(bool arg0) {
+    char buf[0x10];
+    int value;
+
+    if (m_Field2C) {
+        value = 2;
+    } else {
+        value = (arg0 != 0);
+    }
+    int result = ((Sub_004DA890 *)&m_Field1C)->sub_004AD050(value);
+    if (m_Field28) {
+        value += 1;
+        sprintf(buf, (const char *)DAT_0073BA20, value);
+        result = sub_004A6450(m_Field28, buf);
+    }
+    return result;
+}
 
 // ============================================================================
 // [VERIFIED] VehicleSirenBehaviour::vfunc_01 (0x004DA8F0, 66 B)

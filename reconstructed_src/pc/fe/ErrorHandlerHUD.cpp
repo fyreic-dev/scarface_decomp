@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ErrorHandlerHUD.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ErrorHandlerHUD.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -30,6 +30,34 @@ public:
 void* ErrorHandlerHUD::vfunc_00()
 {
     return DAT_008290E4;
+}
+
+// ============================================================================
+// [VERIFIED] ErrorHandlerHUD::vfunc_35 (0x005C3850, 180 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Registers or removes two event listeners when the base handler leaves work to do.
+// ============================================================================
+// bin: pc
+// va: 0x005C3850
+// what: Registers or removes two event listeners when the base handler leaves work to do.
+// how: read
+// tool: gpt-6.1-sol
+struct Listener{int value;};
+struct Event{void sub_00430920(int,Listener*,int);void sub_004309D0(int,Listener*);};
+extern "C" Event* __cdecl sub_00430570();
+struct Base{char pad[0x64];bool sub_005A3AF0(int,int,int);};
+struct Obj:Base,Listener{bool sub_005C3850(int,int,int);};
+bool Obj::sub_005C3850(int a,int b,int c){
+ if(sub_005A3AF0(a,b,0))return true;
+ Event* event=sub_00430570();
+ if((unsigned char)a){
+  event->sub_00430920(225,this,0);
+  event->sub_00430920(226,this,0);
+ }else{
+  event->sub_004309D0(226,this);
+  event->sub_004309D0(225,this);
+ }
+ return false;
 }
 
 // ============================================================================

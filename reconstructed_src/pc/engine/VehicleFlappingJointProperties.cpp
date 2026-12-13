@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/VehicleFlappingJointProperties.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/VehicleFlappingJointProperties.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -59,6 +57,73 @@ VehicleFlappingJointProperties* VehicleFlappingJointProperties::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] VehicleFlappingJointProperties::vfunc_04 (0x0062BBB0, 179 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Resolves a stored key and passes the referenced object's data or null to a member.
+// ============================================================================
+// bin: pc
+// va: 0x0062BBB0
+// what: Resolves a stored key and passes the referenced object's data or null to a member.
+// how: read
+// tool: gpt-6.1-sol
+struct Field20 {
+    int value;
+    void sub_004CD930(int);
+};
+
+struct Field3C {
+    int value;
+    void sub_004BF5B0(int);
+};
+
+extern "C" char DAT_007B8C70[];
+extern "C" char DAT_007E9078[];
+extern "C" int __cdecl sub_00443A00(int);
+extern "C" void __stdcall sub_004444D0(int);
+extern "C" int __cdecl sub_004447B0(int);
+extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
+
+class Class_0062BBB0 {
+  public:
+    void sub_0062BBB0(int a1);
+    char m_pad00[0x20];
+    Field20 m_Field20; // +0x20
+    char m_pad24[8];
+    int m_Field2C; // +0x2C
+    char m_pad30[0x4];
+    int m_Field34;     // +0x34
+    int m_Field38;     // +0x38
+    Field3C m_Field3C; // +0x3C
+};
+
+void Class_0062BBB0::sub_0062BBB0(int a1) {
+    int value, value2, value3;
+
+    sub_004444D0(a1);
+    value = 0;
+    value2 = 0;
+    value3 = m_Field38;
+    if (m_Field38) {
+        value3 = sub_004447B0(value3);
+        int value4 = sub_007027CC(value3, 0, (int)DAT_007B8C70, (int)DAT_007E9078, 0);
+        m_Field3C.sub_004BF5B0(value4);
+        if (sub_00443A00(m_Field3C.value)) {
+            value = sub_00443A00(m_Field3C.value);
+            value += 32;
+            value2 = sub_00443A00(m_Field3C.value);
+            value2 += 60;
+        }
+    }
+    m_Field2C = value2;
+    m_Field20.value = value;
+    if (sub_00443A00(m_Field34)) {
+        m_Field20.sub_004CD930(sub_00443A00(m_Field34) + 52);
+        return;
+    }
+    m_Field20.sub_004CD930(0);
 }
 
 // ============================================================================

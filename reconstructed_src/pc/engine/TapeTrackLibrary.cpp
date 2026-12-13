@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/TapeTrackLibrary.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/TapeTrackLibrary.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -127,5 +125,38 @@ public:
 int TapeTrackLibrary::vfunc_01(short index)
 {
     return (*(int**)((char*)this - 0x10))[index];
+}
+
+// ============================================================================
+// [VERIFIED] TapeTrackLibrary::vfunc_02 (0x005F1A30, 73 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Finds the first matching table value and returns its index or minus one.
+// ============================================================================
+// bin: pc
+// va: 0x005F1A30
+// what: Finds the first matching table value and returns its index or minus one.
+// how: read
+// tool: claude-haiku
+class Class_005F1A30
+{
+public:
+    virtual unsigned int vfunc_00();
+    int sub_005F1A30(int v);
+};
+
+int Class_005F1A30::sub_005F1A30(int v)
+{
+    int r = -1;
+    int i = 0;
+    unsigned int n = vfunc_00();
+    if (n > 0) {
+        do {
+            int* tbl = *(int**)((char*)this - 16);
+            if (v == tbl[(short)i]) { r = i; break; }
+            i++;
+            n = vfunc_00();
+        } while ((unsigned int)i < n);
+    }
+    return r;
 }
 

@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqEventChannelSendVolumes.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqEventChannelSendVolumes.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -131,6 +129,46 @@ SeqEventChannelSendVolumes* SeqEventChannelSendVolumes::vfunc_04(int a1)
     return this;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] audio::SeqEventChannelSendVolumes::vfunc_01 (0x006F70A0, 88 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Runs the base step and three further checks, returning 1 only when all pass and 0 otherwise.
+// ============================================================================
+// bin: pc
+// va: 0x006F70A0
+// what: Runs the base step and three further checks, returning 1 only when all pass and 0 otherwise.
+// how: read
+// tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_006F70A0.cpp --va 0x006F70A0 --bin pc --match 'vfunc_02@MultiController' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// origin-what: Runs the base step and, when that and three further checks pass, sets the controller up and returns 1; otherwise 0.
+// origin-how: twin
+// unit: same source as xb 0x002D99F0 (xb_002D99F0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" int __cdecl sub_006EE9B0();
+extern "C" bool __cdecl sub_006F33F0(int a1, int a2);
+extern "C" bool __cdecl sub_006ECBD0(int a1, int a2);
+extern "C" bool __cdecl sub_006F7000(int a1, int a2);
+
+class MultiController
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual int vfunc_02(int a1);
+    bool sub_006F5760(int a1);   // the base class step
+    char m_pad04[0x44];
+    int m_Field48;               // +0x48
+};
+
+int MultiController::vfunc_02(int a1)
+{
+    if (sub_006F5760(a1) && sub_006F33F0(a1, m_Field48) && sub_006ECBD0(a1, sub_006EE9B0()) && sub_006F7000(a1, (int)this + 8)) {
+        return 1;
+    }
+    return 0;
 }
 
 // ============================================================================

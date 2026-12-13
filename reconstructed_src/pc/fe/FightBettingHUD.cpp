@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/FightBettingHUD.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/FightBettingHUD.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 8 functions matched (37.50%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 8 functions matched (50.00%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -89,5 +89,37 @@ void Class_005A0870::sub_005A0870() {
         m1e0[m18c] -= m190;
     }
     ((Tgt_005A0870*)((char*)this - 0x28))->sub_005A00D0();
+}
+
+// ============================================================================
+// [VERIFIED] FightBettingHUD::vfunc_30 (0x005A1310, 222 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Propagates a value to seven controls and updates optional linked components.
+// ============================================================================
+// bin: pc
+// va: 0x005A1310
+// what: Propagates a value to seven controls and updates optional linked components.
+// how: read
+// tool: gpt-6.1-sol
+struct Check{bool sub_005688B0();};
+struct Iface{
+ virtual void v0();virtual void v1(void*,int);virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6(void*);virtual void v7();virtual void v8();virtual void v9(void*);
+ Check* sub_00655AA0();void sub_005609C0(int,int,int,int);
+};
+extern "C" Iface* DAT_008251A8;
+struct Obj{
+ char p[0x2c];Iface a;char p30[0x20];Iface b;char p54[0x28];Iface c;char p80[0x28];Iface d;char pac[0x28];Iface e;char pd8[0x28];Iface f;char p104[0x28];Iface g;char p130[0x28];Iface* q;char p15c[0x48];unsigned char flag1,flag2;
+ void sub_005A0C90(void*);void sub_005A0050();void sub_005A1310(void*);
+};
+void Obj::sub_005A1310(void*x){
+ a.v6(x);b.v6(x);c.v6(x);d.v6(x);e.v6(x);f.v6(x);g.v6(x);
+ if(flag1){
+  sub_005A0C90(x);Iface* p=DAT_008251A8;
+  if(p)p->v9(x);
+  if(flag2&&p&&p->sub_00655AA0()->sub_005688B0()){
+   p->sub_005609C0(0,0,0,0);sub_005A0050();
+  }
+ }
+ if(q)q->v1(x,0);
 }
 

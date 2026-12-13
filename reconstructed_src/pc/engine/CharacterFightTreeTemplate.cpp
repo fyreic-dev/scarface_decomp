@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CharacterFightTreeTemplate.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CharacterFightTreeTemplate.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -96,5 +94,55 @@ CharacterFightTreeTemplate* CharacterFightTreeTemplate::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] CharacterFightTreeTemplate::vfunc_10 (0x00615BC0, 104 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Resolves configured names and marks the object initialized.
+// ============================================================================
+// bin: pc
+// va: 0x00615BC0
+// what: Resolves configured names and marks the object initialized.
+// how: read
+// tool: claude-haiku
+extern "C" void sub_00435380(void);
+extern "C" void *sub_0047E690(void *p);
+extern "C" void *sub_004357E0(void *a, void *b);
+extern "C" void sub_00434DA0(void *a);
+extern "C" void _ReadWriteBarrier(void);
+
+struct Unk_00615BC0 {
+    char pad_00[0x22];   /* off 0x0 */
+    unsigned char unk22; /* off 0x22 */
+    char pad_23[0x1];    /* off 0x23 */
+    void *unk24;         /* off 0x24 */
+    void *unk28;         /* off 0x28 */
+    void *unk2c;         /* off 0x2C */
+};
+
+struct Unk_00615BC0_2 {
+    char unk00; /* off 0x0 */
+};
+
+class Obj {
+  public:
+    void sub_00615BC0();
+};
+
+void Obj::sub_00615BC0() {
+    Unk_00615BC0 *self = (Unk_00615BC0 *)this;
+    if (self->unk24 != 0 && ((Unk_00615BC0_2 *)self->unk24)->unk00 != 0) {
+        sub_00435380();
+        void *ptr = sub_0047E690(self->unk24);
+        _ReadWriteBarrier();
+        if (self->unk28 != 0 && ((Unk_00615BC0_2 *)self->unk28)->unk00 != 0) {
+            sub_00434DA0(sub_004357E0(self->unk28, ptr));
+        }
+        if (self->unk2c != 0 && ((Unk_00615BC0_2 *)self->unk2c)->unk00 != 0) {
+            sub_00434DA0(sub_004357E0(self->unk2c, ptr));
+        }
+    }
+    self->unk22 = 1;
 }
 

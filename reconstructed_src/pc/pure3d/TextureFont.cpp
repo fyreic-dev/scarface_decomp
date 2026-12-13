@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/TextureFont.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/TextureFont.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 13 functions matched (53.85%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 13 functions matched (61.54%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -42,6 +42,47 @@ int ControllerInputPointXBox::vfunc_04()
     return m_Field24;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::TextureFont::vfunc_12 (0x00699C90, 65 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Computes the height of multiline text including spacing after each newline.
+// ============================================================================
+// bin: pc
+// va: 0x00699C90
+// what: Computes the height of multiline text including spacing after each newline.
+// how: read
+// tool: claude-haiku
+extern "C" float DAT_0072F994;
+
+class Class_00699C90
+{
+public:
+    float sub_00699C90(const unsigned short *p);
+    char m_pad00[0x14];
+    float m_Field14;
+    char m_pad18[0x4];
+    float m_Field1C;
+};
+
+float Class_00699C90::sub_00699C90(const unsigned short *p)
+{
+    if (p == 0) {
+        return DAT_0072F994;
+    }
+    float sum = m_Field14;
+    float t = m_Field1C + m_Field14;
+    const unsigned short *q = p;
+    unsigned short c = *q;
+    while (c != 0) {
+        if (c == 10) {
+            sum = sum + t;
+        }
+        q++;
+        c = *q;
+    }
+    return sum;
 }
 
 // ============================================================================

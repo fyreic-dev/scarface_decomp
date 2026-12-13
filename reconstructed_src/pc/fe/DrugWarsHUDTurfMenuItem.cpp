@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/DrugWarsHUDTurfMenuItem.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/DrugWarsHUDTurfMenuItem.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -107,5 +105,220 @@ DrugWarsHUDTurfMenuItem* DrugWarsHUDTurfMenuItem::vfunc_00(int a1)
     return this;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] DrugWarsHUD::DrugWarsHUDTurfMenuItem::vfunc_01 (0x005B3390, 185 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as DrugWarsHUD::DrugWarsHUDTurfMenuItem::vfunc_02 (PC 0x005B3450), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x005B3390
+// what: Initializes controls and sets display parameters from packed color components.
+// how: read
+// tool: gpt-6.1-sol
+extern "C" int DAT_00753b38;
+extern "C" int DAT_00753b34;
+extern "C" int DAT_00753b3c;
+struct Color{unsigned char r,g,b,a;};
+extern "C" Color DAT_007d597c;
+extern "C" unsigned char DAT_007d597e;
+extern "C" unsigned int DAT_007d5988;
+extern "C" unsigned char DAT_007d598a;
+extern "C" unsigned int DAT_007d598c;
+extern "C" unsigned char DAT_007d598e;
+
+struct VT
+{
+    virtual void s00();
+    virtual void s01();
+    virtual void s02(int);
+    virtual void s03();
+    virtual void s04();
+    virtual void s05();
+    virtual void s06();
+    virtual void s07();
+    virtual void s08();
+    virtual void s09();
+    virtual void s10(int);
+    virtual void s11(int, int, int);
+    virtual void s12();
+    virtual void s13();
+    virtual void s14();
+    virtual void s15();
+    virtual void s16();
+    virtual void s17();
+    virtual void s18();
+    virtual void s19();
+    virtual void s20();
+    virtual void s21();
+    virtual void s22();
+    virtual void s23();
+    virtual void s24();
+    virtual void s25();
+    virtual void s26();
+    virtual void s27();
+    virtual void s28();
+    virtual void s29(int);
+    virtual void s30();
+    virtual void s31(unsigned char, unsigned char, unsigned char);
+    void sub_005DB220(int, int, int, int);
+};
+
+struct VTC
+{
+    virtual void s00();
+    virtual void s01();
+    virtual void s02(int);
+    virtual void s03();
+    virtual void s04();
+    virtual void s05();
+    virtual void s06();
+    virtual void s07();
+    virtual void s08();
+    virtual void s09();
+    virtual void s10(int);
+    virtual void s11(int, int, int);
+    void sub_005A2750(int,int,int);
+    void sub_005A2720(int);
+};
+
+extern "C" void __cdecl sub_005A2750(int);
+extern "C" void __cdecl sub_005A2720(int);
+
+class Class_005B3390
+{
+public:
+    void sub_005B3390();
+    char m_pad00[0x30];
+    VT* m_Field30;
+    VT* m_Field34;
+    VT* m_Field38;
+};
+
+void Class_005B3390::sub_005B3390()
+{
+    VT* c = (VT*)((char*)this + 0x0c);
+    c->sub_005DB220(DAT_00753b38, DAT_00753b34, DAT_00753b3c, 0);
+    c->s02(1);
+    if (m_Field34) {
+        m_Field34->s31(DAT_007d597e,DAT_007d597c.g,DAT_007d597c.r);
+    }
+    if (m_Field30) m_Field30->s29(0);
+    unsigned int g = DAT_007d5988;
+    VTC* d = (VTC*)((char*)this + 0x38);
+    d->s11(DAT_007d598a, (g >> 8) & 0xff, g & 0xff);
+    unsigned int h = DAT_007d598c;
+    d->sub_005A2750(DAT_007d598e,(h>>8)&0xff,h&0xff);
+    d->sub_005A2720(0);
+    d->s10(0);
+}
+
+// ============================================================================
+// [VERIFIED] DrugWarsHUD::DrugWarsHUDTurfMenuItem::vfunc_02 (0x005B3450, 185 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Initializes controls and sets display parameters from packed color components.
+// ============================================================================
+// bin: pc
+// va: 0x005B3450
+// what: Initializes controls and sets display parameters from packed color components.
+// how: read
+// tool: gpt-6.1-sol
+extern "C" int DAT_00753b34;
+extern "C" int DAT_00753b38;
+extern "C" int DAT_00753b3c;
+struct Color{unsigned char r,g,b,a;};
+extern "C" Color DAT_007d597c;
+extern "C" unsigned char DAT_007d597e;
+extern "C" unsigned int DAT_007d59a0;
+extern "C" unsigned char DAT_007d59a2;
+extern "C" unsigned int DAT_007d59a4;
+extern "C" unsigned char DAT_007d59a6;
+
+struct VT
+{
+    virtual void s00();
+    virtual void s01();
+    virtual void s02(int);
+    virtual void s03();
+    virtual void s04();
+    virtual void s05();
+    virtual void s06();
+    virtual void s07();
+    virtual void s08();
+    virtual void s09();
+    virtual void s10(int);
+    virtual void s11(int, int, int);
+    virtual void s12();
+    virtual void s13();
+    virtual void s14();
+    virtual void s15();
+    virtual void s16();
+    virtual void s17();
+    virtual void s18();
+    virtual void s19();
+    virtual void s20();
+    virtual void s21();
+    virtual void s22();
+    virtual void s23();
+    virtual void s24();
+    virtual void s25();
+    virtual void s26();
+    virtual void s27();
+    virtual void s28();
+    virtual void s29(int);
+    virtual void s30();
+    virtual void s31(unsigned char, unsigned char, unsigned char);
+    void sub_005DB220(int, int, int, int);
+};
+
+struct VTC
+{
+    virtual void s00();
+    virtual void s01();
+    virtual void s02(int);
+    virtual void s03();
+    virtual void s04();
+    virtual void s05();
+    virtual void s06();
+    virtual void s07();
+    virtual void s08();
+    virtual void s09();
+    virtual void s10(int);
+    virtual void s11(int, int, int);
+    void sub_005A2750(int,int,int);
+    void sub_005A2720(int);
+};
+
+extern "C" void __cdecl sub_005A2750(int);
+extern "C" void __cdecl sub_005A2720(int);
+
+class Class_005B3450
+{
+public:
+    void sub_005B3450();
+    char m_pad00[0x30];
+    VT* m_Field30;
+    VT* m_Field34;
+    VT* m_Field38;
+};
+
+void Class_005B3450::sub_005B3450()
+{
+    VT* c = (VT*)((char*)this + 0x0c);
+    c->sub_005DB220(DAT_00753b34, DAT_00753b38, DAT_00753b3c, 0);
+    c->s02(1);
+    if (m_Field34) {
+        m_Field34->s31(DAT_007d597e,DAT_007d597c.g,DAT_007d597c.r);
+    }
+    if (m_Field30) m_Field30->s29(0);
+    unsigned int g = DAT_007d59a0;
+    VTC* d = (VTC*)((char*)this + 0x38);
+    d->s11(DAT_007d59a2, (g >> 8) & 0xff, g & 0xff);
+    unsigned int h = DAT_007d59a4;
+    d->sub_005A2750(DAT_007d59a6,(h>>8)&0xff,h&0xff);
+    d->sub_005A2720(0);
+    d->s10(0);
 }
 

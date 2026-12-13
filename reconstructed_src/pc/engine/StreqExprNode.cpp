@@ -1,0 +1,87 @@
+// ============================================================================
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/StreqExprNode.cpp (1 verified)
+// GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
+// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
+// Blocks marked 'excerpt' are cut from the named source file and are built from that file;
+// every other block compiles on its own. The file as a whole is not one translation unit.
+// ============================================================================
+
+// ============================================================================
+// [VERIFIED] StreqExprNode::vfunc_04 (0x0048DF20, 194 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably writes a short run of 16-bit codes into a buffer, picked by two virtual lookups, and returns its length.
+// ============================================================================
+// bin: pc
+// va: 0x0048DF20
+// what: Probably writes a short run of 16-bit codes into a buffer, picked by two virtual lookups, and returns its length.
+// how: read
+// tool: claude-haiku
+// verify: python portal/verify.py reports/to_submit/pc_0048DF20.cpp --va 0x0048DF20 --bin pc --match 'sub_0048DF20' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+
+struct Field14
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual unsigned int vfunc_04(int, int, int);
+};
+
+struct Field18
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual unsigned int vfunc_04(int, int, int);
+};
+
+class Class_0048DF20
+{
+public:
+    char m_pad00[0x14];
+    unsigned int sub_0048DF20(int a1, int a2, int a3);
+    Field14* m_Field14; // +0x14
+    Field18* m_Field18; // +0x18
+    bool m_Field1C; // +0x1C
+};
+
+unsigned int Class_0048DF20::sub_0048DF20(int a1, int a2, int a3)
+{
+    unsigned short* buf = (unsigned short*)a1;
+    unsigned int r;
+    unsigned int c;
+
+    r = m_Field14->vfunc_04(a1, a2, 3);
+    buf[(unsigned short)r] = 0x50;
+    r = m_Field18->vfunc_04(a1, r + 1, 3);
+    buf[(unsigned short)r] = 0x53;
+    r++;
+    if (!m_Field1C) {
+        buf[(unsigned short)r] = 0x18;
+        r++;
+    }
+    if (a3 != 1) {
+        switch (a3) {
+        case 0:
+            c = 0x44;
+            break;
+        case 2:
+            c = 0x42;
+            break;
+        case 3:
+            c = 0x43;
+            break;
+        default:
+            c = 0x59;
+            break;
+        }
+        buf[(unsigned short)r] = (unsigned short)c;
+        r++;
+    }
+    return (unsigned short)r;
+}
+

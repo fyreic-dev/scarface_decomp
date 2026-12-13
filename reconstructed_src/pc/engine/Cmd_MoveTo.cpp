@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Cmd_MoveTo.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Cmd_MoveTo.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -81,6 +79,37 @@ int Class_0053D0F0::sub_0053D0F0(int a1, int a2)
     }
 L_4C:
     return 1;
+}
+
+// ============================================================================
+// [VERIFIED] AICommands::Cmd_MoveTo::vfunc_06 (0x0053D150, 207 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Computes a position and dispatches a configured request in one of two modes.
+// ============================================================================
+// bin: pc
+// va: 0x0053D150
+// what: Computes a position and dispatches a configured request in one of two modes.
+// how: read
+// tool: gpt-6.1-sol
+struct Vec {int x,y,z;};
+struct Pair {int x,y;void sub_00570980(int,int,float);};
+struct Info {Pair pair;int tag;char p[20];void*fn;void*data;int tail;void sub_004FA510();};
+struct Out {void sub_00501D00(Vec*,Info*);void sub_00501A30(Vec*,Info*);};
+struct Actor {Out*sub_00574010();};
+extern "C" Pair* sub_005709A0(Pair*,int,float);
+extern "C" float DAT_00763FFC;
+extern "C" void sub_004FA480();
+struct Self {char p[0x14];float value;int tag;char b1c,b1d;char data[2];void sub_0053CE10(int,Actor*,Vec*);void sub_0053D150(int,Actor*,int);};
+void Self::sub_0053D150(int a1,Actor*a2,int a3) {
+ Out*out=a2->sub_00574010();
+ Pair temp;Vec vec;Info info;
+ sub_0053CE10(a1,a2,&vec);
+ info.sub_004FA510();
+ if(value>DAT_00763FFC)info.pair=*sub_005709A0(&temp,3,value);
+ else {temp.sub_00570980(1,0,value);info.pair=temp;}
+ info.tag=tag;info.fn=(void*)sub_004FA480;info.data=data;
+ if(b1d)out->sub_00501D00(&vec,&info);
+ else out->sub_00501A30(&vec,&info);
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/PersistentSpawnObject.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/PersistentSpawnObject.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -125,6 +125,54 @@ PersistentSpawnObject* PersistentSpawnObject::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] PersistentSpawnObject::vfunc_49 (0x005FCA40, 222 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks squared distance against configured radii and updates distance flags.
+// ============================================================================
+// bin: pc
+// va: 0x005FCA40
+// what: Checks squared distance against configured radii and updates distance flags.
+// how: read
+// tool: gpt-6.1-sol
+extern "C" float DAT_007495E8;
+extern "C" float DAT_0072F994;
+
+class Class_005FCA40
+{
+public:
+    void sub_005FCA40(const float* a1);
+    char m_pad00[0x64];
+    float m_Field64; // +0x64
+    float m_Field68; // +0x68
+    float m_Field6C; // +0x6C
+    char m_pad70[0x7];
+    unsigned char m_Field77; // +0x77
+    char m_pad78[0x78];
+    int m_FieldF0; // +0xF0
+    int m_FieldF4; // +0xF4
+    char m_padF8[0x100];
+    float m_Field1F8; // +0x1F8
+    float m_Field1FC; // +0x1FC
+};
+
+void Class_005FCA40::sub_005FCA40(const float* a1)
+{
+    float d=-1.f;
+    if(m_Field1F8>=0.f){
+        float dx=m_Field64-a1[0],dy=m_Field68-a1[1],dz=m_Field6C-a1[2];
+        d=dz*dz+dy*dy+dx*dx;
+        if(d>=m_Field1F8*m_Field1F8 &&m_FieldF4==0)m_FieldF0=0;
+    }
+    if(m_Field1FC>=0.f){
+        if(d<0.f){
+            float dx=m_Field64-a1[0],dy=m_Field68-a1[1],dz=m_Field6C-a1[2];
+            d=dz*dz+dy*dy+dx*dx;
+        }
+        if(d>=m_Field1FC*m_Field1FC)m_Field77|=0x10;
+    }
 }
 
 // ============================================================================

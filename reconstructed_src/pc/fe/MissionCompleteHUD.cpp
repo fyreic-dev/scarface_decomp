@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/MissionCompleteHUD.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/MissionCompleteHUD.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -195,6 +195,75 @@ bool Class_005C90D0::sub_005C90D0(int a1)
     sub_004922D0((int)DAT_007396A8, 0, 0, 0, -1);
     ((Object*)sub_004F1010())->sub_004F0D90(1);
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] MissionCompleteHUD::vfunc_29 (0x005C9560, 158 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Fills an eight-entry table and a six-slot array from named lookups, notifying each non-null object in the array.
+// ============================================================================
+// bin: pc
+// va: 0x005C9560
+// what: Fills an eight-entry table and a six-slot array from named lookups, notifying each non-null object in the array.
+// how: read
+// tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
+extern "C" char DAT_00754764[];
+extern "C" char DAT_00754758[];
+extern "C" char DAT_00754748[];
+extern "C" char DAT_00754738[];
+extern "C" char DAT_0074FD60[];
+extern "C" int __cdecl sub_004C0D70(char*, int);
+extern "C" int __cdecl sub_00438F20(int);
+
+class VObj_005C9560 {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38();
+    virtual void v39(int, int, int);
+};
+
+class Class_005C9560 {
+public:
+    void sub_005C9560();
+    void sub_005A3870();
+    char m_pad00[0x7c];
+    int m_Field7C[6];
+    int m_Field94;
+    char m_pad98[0x28];
+    int m_FieldC0[8];
+    int m_FieldE0;
+};
+
+void Class_005C9560::sub_005C9560() {
+    sub_005A3870();
+    int i = 0;
+    int* p = m_FieldC0;
+    do {
+        int r = sub_004C0D70(DAT_00754764, i + 1);
+        *p = sub_00438F20(r);
+        p++;
+        i++;
+    } while (i < 8);
+    m_FieldE0 = sub_00438F20((int)DAT_00754758);
+    m_Field94 = sub_00438F20((int)DAT_00754748);
+    i = 0;
+    p = m_Field7C;
+    do {
+        int r = sub_004C0D70(DAT_00754738, i + 1);
+        int q = sub_00438F20(r);
+        *p = q;
+        if (q) {
+            ((VObj_005C9560*)q)->v39((int)DAT_0074FD60, 0, 1);
+        }
+        p++;
+        i++;
+    } while (i < 6);
 }
 
 // ============================================================================

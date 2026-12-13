@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_MonitorCustomLoopState.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_MonitorCustomLoopState.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -207,6 +207,92 @@ extern "C" int __fastcall sub_005340F0(char* value, int unused)
     int result = *(int*)((char*)ptr2 + 8);
     *(int*)((char*)(int)value + 0x178) = result;
     return result;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_MonitorCustomLoopState::vfunc_41 (0x00534260, 278 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably updates a tracked target each frame, issuing a follow-up action when far and a timed signal when near.
+// ============================================================================
+// bin: pc
+// va: 0x00534260
+// what: Probably updates a tracked target each frame, issuing a follow-up action when far and a timed signal when near.
+// how: read
+// tool: claude-haiku
+struct Unk_00534260_3 {
+    float unk00; /* off 0x0 */
+    float unk04; /* off 0x4 */
+    float unk08; /* off 0x8 */
+};
+struct Unk_00534260_2 {
+    int unk00;         /* off 0x0 */
+    int unk04;         /* off 0x4 */
+    float unk08;       /* off 0x8 */
+    char pad_0C[9];    /* off 0xC */
+    char unk15;        /* off 0x15 */
+    char pad_16[0x14]; /* off 0x16 */
+};
+struct Unk_00534260_4 {
+    void sub_00401200(unsigned v);
+};
+struct Unk_00534260;
+struct Unk_00534260 {
+    char pad_00[0x58];           /* off 0x0 */
+    int unk58;                   /* off 0x58 */
+    char pad_5C[0x164 - 0x5c];   /* off 0x5C */
+    Unk_00534260_3 unk164;       /* off 0x164 */
+    char pad_170[0x180 - 0x170]; /* off 0x170 */
+    int unk180;                  /* off 0x180 */
+    char pad_184[4];             /* off 0x184 */
+    char unk188;                 /* off 0x188 */
+    void *sub_0050D6C0(Unk_00534260_3 *e, Unk_00534260_2 *l);
+    void sub_004F8070(int arg);
+};
+
+extern "C" char sub_0050F040(void);
+extern "C" float DAT_00763FFC;
+extern "C" void *__fastcall sub_0050D6B0(Unk_00534260 *self);
+extern "C" void __fastcall sub_004F7C00(Unk_00534260 *self);
+extern "C" char __fastcall sub_0050EDE0(Unk_00534260 *self);
+extern "C" void __fastcall sub_004FA510(Unk_00534260_2 *self);
+extern "C" int *sub_005709A0(void *p, int n, float s);
+extern "C" void __fastcall sub_00501A30(void *self);
+extern "C" int __fastcall sub_004F7C40(Unk_00534260 *self);
+
+extern "C" void __fastcall sub_00534260(Unk_00534260 *s) {
+    Unk_00534260_2 loc;
+    int values[2];
+    if (!s->unk188) {
+        if (sub_0050F040())
+            s->unk188 = 1;
+    }
+    Unk_00534260_3 *e = &s->unk164;
+    Unk_00534260_3 *q = (Unk_00534260_3 *)((char *)sub_0050D6B0(s) + 0x64);
+    float dx = q->unk00 - e->unk00;
+    float dy = q->unk04 - e->unk04;
+    float dz = q->unk08 - e->unk08;
+    float sx = dx * dx;
+    float S = sx + dz * dz + dy * dy;
+    if (S > DAT_00763FFC) {
+        sub_004F7C00(s);
+        if (sub_0050EDE0(s)) {
+            sub_004FA510(&loc);
+            int *r = sub_005709A0(values, 1, 1.0f);
+            loc.unk00 = r[0];
+            loc.unk04 = r[1];
+            loc.unk08 = 0.75f;
+            loc.unk15 = 1;
+            void *x = s->sub_0050D6C0(e, &loc);
+            sub_00501A30(x);
+        }
+    } else {
+        if (s->unk58 == 0)
+            s->sub_004F8070(s->unk180 + 0x38);
+        if (sub_004F7C40(s) != 1) {
+            unsigned v = s->unk188 ? 0xF423Fu : 0x7D0u;
+            ((Unk_00534260_4 *)&s->pad_184)->sub_00401200(v);
+        }
+    }
 }
 
 // ============================================================================

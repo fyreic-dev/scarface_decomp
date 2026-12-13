@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/NISSequencePlayAction.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/NISSequencePlayAction.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -234,5 +232,72 @@ extern "C" bool __fastcall sub_00592AB0(char* value, int unused, int unused2)
         return (bool)true;
     }
     return (bool)false;
+}
+
+// ============================================================================
+// [VERIFIED] NISSequencePlayAction::vfunc_12 (0x00592B10, 106 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Waits for a time limit or pending work and marks completion when both checks finish.
+// ============================================================================
+// bin: pc
+// va: 0x00592B10
+// what: Waits for a time limit or pending work and marks completion when both checks finish.
+// how: read
+// tool: claude-haiku
+struct B_00592B10 {
+    char pad0[0x14];
+    int m14;
+};
+
+struct A_00592B10 {
+    char pad0[0x1c];
+    B_00592B10* m1c;
+};
+
+class Sub_00592B10 {
+public:
+    float sub_00440FA0();
+};
+
+struct X_00592B10 {
+    char pad0[0xc8];
+    int mc8;
+    int mcc;
+};
+
+struct G_00592B10 {
+    char pad0[0xa8];
+    Sub_00592B10 sub;
+    char pad1[0xac - 0xa9];
+    X_00592B10* mac;
+};
+
+extern "C" bool sub_00592930(void* p);
+extern "C" G_00592B10* DAT_0080ecf4;
+
+class Obj_00592B10 {
+public:
+    bool sub_00592B10(int a);
+    char pad0[0x10];
+    A_00592B10* m10;
+    unsigned char m14;
+};
+
+bool Obj_00592B10::sub_00592B10(int a) {
+    if (m10 != 0) {
+        float r = DAT_0080ecf4->sub.sub_00440FA0();
+        if (r < (float)m10->m1c->m14) {
+            return true;
+        }
+    }
+    if (sub_00592930(&m10)) {
+        return true;
+    }
+    X_00592B10* x = DAT_0080ecf4->mac;
+    if ((unsigned int)x->mcc < (unsigned int)x->mc8) {
+        return true;
+    }
+    m14 = 1;
+    return false;
 }
 

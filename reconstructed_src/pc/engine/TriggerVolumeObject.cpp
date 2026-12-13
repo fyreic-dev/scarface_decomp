@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/TriggerVolumeObject.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/TriggerVolumeObject.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -59,5 +57,46 @@ TriggerVolumeObject* TriggerVolumeObject::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] TriggerVolumeObject::vfunc_04 (0x00631D40, 212 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Validates the mode and replaces the current loader, binding the new one to its owner.
+// ============================================================================
+// bin: pc
+// va: 0x00631D40
+// what: Validates the mode and replaces the current loader, binding the new one to its owner.
+// how: read
+// tool: gpt-6.1-sol
+// verify: python portal/verify.py reports/to_submit/pc_00631D40.cpp --va 0x00631D40 --bin pc --match sub_00631D40@Manager
+struct Vec { float x,y,z; Vec(float a,float b,float c):x(a),y(b),z(c){} };
+struct Matrix {float data[9];};
+struct Data {
+ Vec pos;Matrix matrix;Vec size;
+ Data(const Vec&p,const Matrix&m,const Vec&s):pos(p),matrix(m),size(s){}
+};
+struct Loader {
+ char pad[0x70];void* owner;
+ void sub_004BEB30(void*);
+};
+extern "C" void sub_004BDAF0(Loader*);
+extern "C" Loader* sub_004BD9F0(Data*,int);
+extern "C" float DAT_007644EC;
+extern "C" Matrix DAT_007F1F48;
+struct Manager {
+ char pad0[0x54];int f54;char pad58[12];Vec pos;int f70;Loader* loader;
+ float x,y,z;char pad84[16];int mode;
+ void sub_004444D0(int);
+ void sub_00631D40(int);
+};
+void Manager::sub_00631D40(int a) {
+ sub_004444D0(a);
+ int mode2=0;if(mode>=0 && mode<4)mode2=mode;
+ if(loader){sub_004BDAF0(loader);loader=0;}
+ Data data(pos,DAT_007F1F48,Vec(x*0.5f,y*0.5f,z*0.5f));
+ Loader* made=sub_004BD9F0(&data,mode2);
+ loader=made;
+ if(made){made->owner=this;loader->sub_004BEB30(&f54);}
 }
 

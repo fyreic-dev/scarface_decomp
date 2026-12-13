@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ReactToVisibleGun.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ReactToVisibleGun.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -218,6 +218,59 @@ void AITask_ReactToVisibleGun::vfunc_50()
     }
     sub_00511EE0(r_eax);
     m_FieldB0 = 0;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_ReactToVisibleGun::vfunc_45 (0x00534E60, 103 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns true when a state flag is set, a counter is below six and two queries pass, then marks a flag.
+// ============================================================================
+// bin: pc
+// va: 0x00534E60
+// what: Returns true when a state flag is set, a counter is below six and two queries pass, then marks a flag.
+// how: read
+// tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
+extern "C" char DAT_00743EC8[];
+
+class Obj_00534E60
+{
+public:
+    bool sub_00401220();
+    bool sub_005292E0(int a);
+    bool sub_005747B0(int a);
+};
+
+class Class_00534E60
+{
+public:
+    bool sub_00534E60();
+    int sub_0050D6B0();
+    bool sub_0050F040();
+    char m_pad00[0x58];
+    int m_Field58; // +0x58
+    char m_pad5C[0x54];
+    int m_FieldB0; // +0xB0
+    char m_padB4[0x10];
+    int m_FieldC4; // +0xC4
+};
+
+bool Class_00534E60::sub_00534E60()
+{
+    bool r = false;
+    int p = sub_0050D6B0();
+    if (((Obj_00534E60*)&m_FieldC4)->sub_00401220()) {
+        if (!sub_0050F040()) {
+            if (*(int*)(p + 0xac) < 6) {
+                if (((Obj_00534E60*)&m_Field58)->sub_005292E0(0xbb8)) {
+                    if (((Obj_00534E60*)p)->sub_005747B0((int)DAT_00743EC8)) {
+                        r = true;
+                        m_FieldB0 = 1;
+                    }
+                }
+            }
+        }
+    }
+    return r;
 }
 
 // ============================================================================

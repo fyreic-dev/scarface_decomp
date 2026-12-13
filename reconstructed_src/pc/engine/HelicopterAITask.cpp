@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/HelicopterAITask.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/HelicopterAITask.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -172,5 +170,76 @@ int HelicopterAITask::vfunc_31()
         m_Field5D = false;
     }
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] HelicopterAITask::vfunc_33 (0x00558110, 175 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably updates a state machine from an object's value, switching handlers and clearing a pending flag by state.
+// ============================================================================
+// bin: pc
+// va: 0x00558110
+// what: Probably updates a state machine from an object's value, switching handlers and clearing a pending flag by state.
+// how: read
+// tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
+extern "C" int __cdecl sub_00443A00(int);
+extern "C" float DAT_00763FFC;
+
+struct Unk_00558110_2 {
+    char pad_00[0x284]; /* off 0x0 */
+    float unk284;       /* off 0x284 */
+};
+
+struct Unk_00558110 {
+    char pad_00[0x40]; /* off 0x0 */
+    int unk40;         /* off 0x40 */
+    Unk_00558110_2 *sub_00636650();
+};
+
+class Class_00558110 {
+  public:
+    void sub_00558110(int arg0);
+    void sub_00557EC0(int);
+    void sub_005580C0(int);
+    char m_pad00[0x28]; /* off 0x0 */
+    int m_Field28;      /* off 0x28 */
+    int m_Field2C;      /* off 0x2C */
+    char m_pad30[0x24]; /* off 0x30 */
+    int m_Field54;      /* off 0x54 */
+    int m_Field58;      /* off 0x58 */
+    bool m_Field5C;     /* off 0x5C */
+    bool m_Field5D;     /* off 0x5D */
+};
+
+void Class_00558110::sub_00558110(int arg0) {
+    int ptr = sub_00443A00(m_Field2C);
+    if (ptr == 0) {
+        return;
+    }
+    Unk_00558110 *obj = (Unk_00558110 *)ptr;
+    if (obj->unk40 == 0) {
+        return;
+    }
+    float value = ((Unk_00558110 *)sub_00443A00(m_Field28))->sub_00636650()->unk284;
+    if (m_Field5D) {
+        sub_00557EC0(1);
+        if (value < DAT_00763FFC) {
+            m_Field5D = false;
+        }
+    } else if (m_Field58 != m_Field54) {
+        sub_00557EC0(m_Field58);
+    }
+    switch (m_Field54) {
+    case 2:
+        sub_005580C0(arg0);
+        return;
+    case 3:
+        return;
+    case 4:
+        if (m_Field5C) {
+            sub_00443A00(m_Field2C);
+        }
+        return;
+    }
 }
 

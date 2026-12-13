@@ -1,13 +1,52 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqEventContainer.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqEventContainer.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 4 functions matched (50.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] audio::SeqEventContainer::vfunc_00 (0x006F5A60, 90 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Reads an entry count and appends each decoded item, failing on the first missing record.
+// ============================================================================
+// bin: pc
+// va: 0x006F5A60
+// what: Reads an entry count and appends each decoded item, failing on the first missing record.
+// how: read
+// tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
+extern "C" bool __cdecl sub_006F33D0(int a, int* p);
+extern "C" int* __cdecl sub_006F59E0(int a);
+
+struct Mgr {
+    void sub_006F15D0(int* p);
+};
+
+class Obj {
+public:
+    bool sub_006F5A60(int a);
+    char m_pad00[8];
+    Mgr m_08;
+};
+
+bool Obj::sub_006F5A60(int a) {
+    int cnt;
+    if (!sub_006F33D0(a, &cnt)) {
+        return false;
+    }
+    for (unsigned int i = 0; i < (unsigned int)cnt; i++) {
+        int* p = sub_006F59E0(a);
+        if (!p) {
+            return false;
+        }
+        m_08.sub_006F15D0(p + 1);
+    }
+    return true;
+}
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventContainer::vfunc_05 (0x006F5B70, 59 B)

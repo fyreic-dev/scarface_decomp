@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenu.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenu.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 8 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -200,6 +198,54 @@ void PauseMenu::vfunc_32(int a1)
     }
 L_4B:
     ;
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenu::vfunc_44 (0x005E1620, 309 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Creates a widget and updates the HUD meter during element activation.
+// ============================================================================
+// bin: pc
+// va: 0x005E1620
+// what: Creates a widget and updates the HUD meter during element activation.
+// how: read
+// tool: gpt-6.1-sol
+struct Widget { virtual void f0(); virtual void f1(); virtual void f2(float); virtual void f3(); virtual void f4(float); virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11(int,int,int); virtual void f12(const char*,const char*); Widget* sub_005A24A0(); void sub_005A2750(int,int,int); };
+struct HUDElement2 { bool ActivateElement(int); };
+struct Self : HUDElement2 { char pad[0x9c]; Widget* w; void sub_005E1570(); };
+struct Manager { int sub_00430580(int,int); void sub_004310C0(int,int,int); };
+struct Other { void sub_005D7530(int); };
+namespace Con { void __cdecl evaluate(const char*,int,int,int,int); }
+extern "C" {
+extern char DAT_007393E4[],DAT_007576B4[],DAT_007576A0[],DAT_00757680[],DAT_00757660[];
+extern Other* DAT_00829E88;
+int __cdecl sub_0043CC30(const char*);
+Widget* __cdecl sub_0043CE20(int,int);
+Manager* __cdecl sub_00430570();
+int __cdecl sub_00431790(int);
+int __cdecl sub_00431810();
+void __cdecl sub_00491A70(const char*);
+bool __fastcall sub_005E1620(Self* s,int,int arg) {
+if(s->ActivateElement(arg)) return true;
+Widget* w=sub_0043CE20(0x2c,sub_0043CC30(DAT_007393E4));
+if(w) w=w->sub_005A24A0(); else w=0;
+s->w=w;
+w->f12(DAT_007576A0,DAT_007576B4);
+int n=sub_00430570()->sub_00430580(0x56,0);
+int a=sub_00431790(n+1);
+int v=sub_00430570()->sub_00430580(0x5a,n);
+int b=sub_00431810()-v;
+s->w->f11(0x96,0,0);
+s->w->sub_005A2750(0x32,0,0);
+s->w->f4((float)a);
+s->w->f2((float)b);
+Con::evaluate(DAT_00757680,0,0,0,-1);
+sub_00430570()->sub_004310C0(0xd0,-1,0);
+s->sub_005E1570();
+if(DAT_00829E88) DAT_00829E88->sub_005D7530(1);
+sub_00491A70(DAT_00757660);
+return false;
+}
 }
 
 // ============================================================================

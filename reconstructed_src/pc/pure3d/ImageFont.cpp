@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ImageFont.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ImageFont.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 9 functions matched (55.56%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -179,6 +179,56 @@ int Class_00699490::sub_00699490(const unsigned short *s)
         s++;
     }
     return r;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::ImageFont::vfunc_13 (0x00699540, 170 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Steps through a multiline string and advances the drawing position after each line.
+// ============================================================================
+// bin: pc
+// va: 0x00699540
+// what: Steps through a multiline string and advances the drawing position after each line.
+// how: read
+// tool: gpt-6.1-sol
+struct Obj {
+  virtual void s0();
+  virtual void s1();
+};
+
+struct Owner {
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+  virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10();
+  virtual int s11(const short* s);
+  virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16();
+  virtual void v17(); virtual void v18();
+  virtual int s19(Obj* a1, int a2, int a3, const short* a4, int a5);
+  char pad[0x14 - 4];
+  int i14;
+  char pad2[4];
+  int i1c;
+
+  void Func(Obj* a1, int a2, int a3, const short* a4, int a5);
+};
+
+void Owner::Func(Obj* a1, int a2, int a3, const short* a4, int a5) {
+  const short* str = a4;
+  if (str == 0) return;
+  if (a1 == 0) return;
+  a1->s0();
+  a4 = (const short*)(i1c + i14);
+  unsigned int q = (a5 & 2) ? (unsigned int)s11(str) >> 1 : 0;
+  int x = a3 - (int)q;
+  int i = 0;
+  if (str[0] != 0) {
+    do {
+      s19(a1, a2, x, str, a5);
+      while (str[i] != 0 && str[i] != 0xa) i++;
+      if (str[i] == 0xa) i++;
+      x += (int)a4;
+    } while (str[i] != 0);
+  }
+  a1->s1();
 }
 
 // ============================================================================

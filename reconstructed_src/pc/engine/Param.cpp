@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Param.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Param.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 2 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -42,5 +40,40 @@ Param* Param::vfunc_03(int a1)
     return this;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] fight::Param::vfunc_11 (0x006434A0, 175 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Checks the reader's name against the expected ID before loading the named record.
+// ============================================================================
+// bin: pc
+// va: 0x006434A0
+// what: Checks the reader's name against the expected ID before loading the named record.
+// how: read
+// tool: gpt-6.1-sol
+extern "C" int __cdecl sub_006683B0(const char*);
+extern "C" int DAT_007EB870;
+namespace choreo {struct ScriptReader{
+ virtual void v0();virtual void v1();virtual void v2();virtual void v3();
+ virtual bool ready();virtual const char* name();virtual void v6();
+ virtual void start(const char*);virtual void end();virtual void v9();virtual void v10();
+ virtual void read(int,char*,int,int);
+ bool HandleError();
+};}
+struct Obj{
+ virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();
+ virtual void setName(char*);virtual int id();virtual void v8();virtual void v9();virtual void v10();virtual void v11();
+ virtual void read(choreo::ScriptReader*);
+ bool sub_006434A0(choreo::ScriptReader*);
+};
+bool Obj::sub_006434A0(choreo::ScriptReader* r){
+ if(!r->ready())return false;
+ const char* n=r->name();int h=sub_006683B0(n);
+ if(h!=id())return false;
+ r->start(n);
+ __declspec(align(8)) char buffer[256]="";
+ r->read(DAT_007EB870,buffer,256,0);
+ setName(buffer);read(r);r->end();return r->HandleError();
 }
 

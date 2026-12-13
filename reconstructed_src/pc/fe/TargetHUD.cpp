@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/TargetHUD.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/TargetHUD.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 9 functions matched (55.56%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -30,6 +30,94 @@ public:
 void* TargetHUD::vfunc_00()
 {
     return DAT_00829D9C;
+}
+
+// ============================================================================
+// [VERIFIED] TargetHUD::vfunc_29 (0x005D3FA0, 344 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Looks up named controls and loads a resource for the display.
+// ============================================================================
+// bin: pc
+// va: 0x005D3FA0
+// what: Looks up named controls and loads a resource for the display.
+// how: read
+// tool: gpt-6.1-sol
+struct Item {
+virtual void f0();
+virtual void f1();
+virtual void f2();
+virtual void f3();
+virtual void f4();
+virtual void f5();
+virtual void f6();
+virtual void f7();
+virtual void f8();
+virtual void f9();
+virtual void f10();
+virtual void f11();
+virtual void load(const char*,int);
+virtual void f13();
+virtual void f14();
+virtual void f15();
+virtual void f16();
+virtual void f17();
+virtual void f18();
+virtual void f19();
+virtual void f20();
+virtual void f21();
+virtual void f22();
+virtual void f23();
+virtual void f24();
+virtual void f25();
+virtual void f26();
+virtual void f27();
+virtual void f28();
+virtual void alpha(int);
+ Item* sub_005A24A0();
+ void sub_00703300(int);
+};
+extern "C" Item* __cdecl sub_00438F20(const char*);
+extern "C" const char* __cdecl sub_004C0D70(const char*,...);
+extern "C" void* __cdecl sub_0043CE20(int,int);
+extern "C" {
+extern char DAT_007560D8[],DAT_007560C8[],DAT_007560BC[],DAT_007560AC[],DAT_007560A0[],DAT_00756090[],DAT_00756084[],DAT_00756078[],DAT_00756064[],DAT_00756058[],DAT_00756048[],DAT_00756038[];
+}
+struct Pair { Item* p; int other; };
+struct Self {
+ char pad[0x68];
+ Item *a68,*a6c,*a70,*a74,*a78,*a7c;
+ Item* a80[2];
+ Item *a88,*a8c;
+ Item* a90[4];
+ Item* aa0;
+ char padA4[0x1c];
+ Pair ac0[8];
+ void sub_005A3870();
+ void sub_005D3FA0();
+};
+void Self::sub_005D3FA0() {
+ sub_005A3870();
+ a68=sub_00438F20(DAT_007560D8);
+ a6c=sub_00438F20(DAT_007560C8);
+ a74=sub_00438F20(DAT_007560BC);
+ a78=sub_00438F20(DAT_007560AC);
+ a7c=sub_00438F20(DAT_007560A0);
+ a70=sub_00438F20(DAT_00756090);
+ a8c=sub_00438F20(DAT_00756084);
+ a88=sub_00438F20(DAT_00756078);
+ for(int i=0;i<2;i++) a80[i]=sub_00438F20(sub_004C0D70(DAT_00756064,i+1));
+ for(int j=0;j<4;j++) a90[j]=sub_00438F20(sub_004C0D70(DAT_00756058,j));
+ for(int k=0;k<8;k++) {
+  ac0[k].p=sub_00438F20(sub_004C0D70(DAT_00756048,k+1));
+  ac0[k].p->alpha(170);
+ }
+ if(!aa0) {
+  Item* p=(Item*)sub_0043CE20(44,22);
+  if(p) p=p->sub_005A24A0(); else p=0;
+  aa0=p;
+  p->load(DAT_00756038,0);
+  aa0->sub_00703300(1);
+ }
 }
 
 // ============================================================================
@@ -388,5 +476,56 @@ void TargetHUD::vfunc_04(int a1)
         sub_005D48C0(8);
         m_Field60 |= 1;
     }
+}
+
+// ============================================================================
+// [VERIFIED] TargetHUD::vfunc_44 (0x005D5220, 174 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Activates a HUD element and subscribes it to manager events.
+// ============================================================================
+// bin: pc
+// va: 0x005D5220
+// what: Activates a HUD element and subscribes it to manager events.
+// how: read
+// tool: gpt-6.1-sol
+struct HUDElement2
+{
+    bool ActivateElement(int);
+};
+
+struct Ifc
+{
+    int sub_00430580(int, int);
+    void sub_00430920(int, int, int);
+};
+
+extern "C" void* __cdecl sub_00430570(void);
+extern "C" void __stdcall sub_005D48C0(int);
+
+struct Prefix {char pad[0x60]; unsigned char m_60; char rest[3];};
+struct Listener {int m_64;char rest[0x54];int m_BC;};
+class HUDThing : public Prefix, public Listener
+{
+public:
+    bool sub_005D5220(int a);
+    int sub_005D44A0(int);
+
+};
+
+bool HUDThing::sub_005D5220(int a)
+{
+    if (((HUDElement2*)this)->ActivateElement(a)) return true;
+    Ifc* m = (Ifc*)sub_00430570();
+    int r = m->sub_00430580(0x7c, 0);
+    int v = sub_005D44A0(r);
+    if (v > -1 && v != m_BC) {
+        m_BC = v;
+        sub_005D48C0(v);
+        m_60 |= 1;
+    }
+    m->sub_00430920(0xde, (int)(Listener*)this, 0);
+    m->sub_00430920(0x7a, (int)(Listener*)this, 0);
+    m->sub_00430920(0x7c, (int)(Listener*)this, 0);
+    return false;
 }
 

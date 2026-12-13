@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/VehicleContainer.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/VehicleContainer.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -207,6 +207,57 @@ float VehicleContainer::vfunc_20()
     return m_FieldD0;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] renderer::VehicleContainer::vfunc_10 (0x00478FE0, 215 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the target's position from a transformed offset and a reference point before forwarding the request.
+// ============================================================================
+// bin: pc
+// va: 0x00478FE0
+// what: Sets the target's position from a transformed offset and a reference point before forwarding the request.
+// how: read
+// tool: claude-haiku
+struct Inner { char pad[0x10]; int m_10; };
+
+struct Vec3 { float x, y, z; };
+
+struct Obj {
+    int sub_0067E7E0();
+    int sub_004979D0();
+    void sub_006606D0(int);
+    void sub_00438400(int);
+};
+
+extern "C" int DAT_0083168C;
+
+class Class_00478FE0 {
+public:
+    void sub_00478FE0(int a1, int a2);
+    void sub_006834C0(int a1, int a2);
+    char m_pad00[0xC0];
+    Inner* m_c0;
+};
+
+void Class_00478FE0::sub_00478FE0(int a1, int a2)
+{
+    if (a1 && ((Obj*)a1)->sub_004979D0()) {
+        Vec3 L;
+        L.x = 0.0f;
+        L.y = 0.0f;
+        L.z = 0.0f;
+        Obj* o = *(Obj**)(DAT_0083168C + 4);
+        Vec3 P = *(Vec3*)((char*)o->sub_0067E7E0() + 0x30);
+        ((Obj*)&L)->sub_006606D0(m_c0->m_10);
+        L.x = P.x + L.x;
+        L.y = P.y + L.y;
+        L.z = P.z + L.z;
+        Vec3* dst = (Vec3*)((char*)((Obj*)a1)->sub_004979D0() + 0x3c);
+        *dst = L;
+        ((Obj*)((Obj*)a1)->sub_004979D0())->sub_00438400((int)this);
+    }
+    this->sub_006834C0(a1, a2);
 }
 
 // ============================================================================

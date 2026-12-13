@@ -1,13 +1,47 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GameLoadingManager.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GameLoadingManager.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] GameLoadingManager::vfunc_02 (0x004EF340, 208 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances a state machine and switches the game to state 64 when the readiness checks pass.
+// ============================================================================
+// bin: pc
+// va: 0x004EF340
+// what: Advances a state machine and switches the game to state 64 when the readiness checks pass.
+// how: read
+// tool: gpt-6.1-sol
+extern "C" void sub_005EEB40();
+extern "C" bool sub_0047F9C0(int),sub_004B4BE0(int,int),sub_005EE6D0();
+extern "C" void sub_005720B0(),sub_0056F830(void*);
+struct Manager {void sub_00436610(int);};
+extern "C" int DAT_0073BD14;
+extern "C" void* DAT_00825A78;
+extern "C" Manager*DAT_0080AC04;
+extern "C" char DAT_0073D020[],DAT_0073D030[];
+extern "C" const char*DAT_007C7B84[];
+namespace Con {const char*evaluate(const char*,int,int,int,int);}
+struct Root {int pad,state;void sub_004EF340(int,int,int);};
+void Root::sub_004EF340(int,int,int) {
+ sub_005EEB40();
+ if(state<13){
+ if(sub_0047F9C0(255)&&sub_004B4BE0(15,DAT_0073BD14)){
+ char*p=DAT_0073D020;
+ do{if(*(int*)(p-4)==state)(*(void(__cdecl**)())p)();p+=8;}while((int)p<(int)DAT_0073D030);
+ Con::evaluate(DAT_007C7B84[state],0,0,0,-1);++state;
+ }
+ }else {
+ if(sub_0047F9C0(255)&&sub_004B4BE0(15,DAT_0073BD14)&&sub_005EE6D0()){
+ sub_005720B0();sub_0056F830(DAT_00825A78);DAT_0080AC04->sub_00436610(64);state=0;
+ }
+ }
+}
 
 // ============================================================================
 // [VERIFIED] GameLoadingManager::vfunc_00 (0x004EF700, 30 B)

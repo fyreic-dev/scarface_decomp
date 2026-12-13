@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ReactToDangerReaction.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ReactToDangerReaction.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 10 functions matched (90.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 10 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -299,6 +297,46 @@ public:
 void AITask_ReactToDangerReaction::vfunc_00(int a1)
 {
     m_Field1C = true;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_ReactToDangerReaction::vfunc_48 (0x005345B0, 315 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably combines several timed operations for the same position handle.
+// ============================================================================
+// bin: pc
+// va: 0x005345B0
+// what: Probably combines several timed operations for the same position handle.
+// how: read
+// tool: gpt-6.1-sol
+// verify: python portal/verify.py reports/to_submit/pc_005345B0.cpp --va 0x005345B0 --bin pc --match sub_005345B0@Self
+struct Pos;
+struct Manager{
+ int sub_00529BE0(int);int sub_00529F10(const Pos*,float,int);int sub_00529DD0(const int*,int);int sub_00529600(int,int,int);
+};
+extern "C" int __cdecl sub_00511610(int,float);
+extern "C" float __cdecl sub_005709D0();
+extern "C" int __cdecl sub_004013C0(int);
+struct Vec{float x,y,z;};
+struct Pos{
+ int handle;Vec pos;int callback;
+ void sub_004015D0();
+ Pos(int h){handle=h;callback=0;sub_004015D0();}
+ int apply(Manager* m,int x)const{return m->sub_00529F10(this,sub_005709D0(),x);}
+ bool valid()const{return callback==0 && sub_004013C0(handle)!=0;}
+};
+struct Self{char pad0[88];int f58;Pos pos;int handle;int sub_005345B0(Manager*);};
+int Self::sub_005345B0(Manager* m) {
+ int n0=m->sub_00529BE0(sub_00511610(1000,0.5f));
+ int a=Pos(handle).apply(m,n0);
+ int n1=m->sub_00529BE0(sub_00511610(1500,0.5f));
+ int b=pos.apply(m,n1);
+ int c=m->sub_00529BE0(100);
+ int d=m->sub_00529DD0(&f58,0);
+ int n2=m->sub_00529BE0(sub_00511610(1600,0.5f));
+ int e=(pos.valid()?(const Pos&)pos:(const Pos&)Pos(handle)).apply(m,n2);
+ int ab=m->sub_00529600(a,b,c);
+ return m->sub_00529600(ab,d,e);
 }
 
 // ============================================================================

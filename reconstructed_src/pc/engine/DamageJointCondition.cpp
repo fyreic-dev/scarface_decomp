@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DamageJointCondition.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DamageJointCondition.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -77,5 +75,44 @@ DamageJointCondition* DamageJointCondition::vfunc_03(int a1)
         sub_006E9810((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] DamageJointCondition::vfunc_15 (0x00593660, 60 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Looks up an object from a field of the argument and checks it against a table entry picked by a stored index.
+// ============================================================================
+// bin: pc
+// va: 0x00593660
+// what: Looks up an object from a field of the argument and checks it against a table entry picked by a stored index.
+// how: read
+// tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
+extern "C" int DAT_007D1AB8[];
+extern "C" int __cdecl sub_00443A00(int);
+
+class Class_00571860
+{
+public:
+    bool sub_00571860(int);
+};
+
+class Class_00593660
+{
+public:
+    bool sub_00593660(int a1, int a2);
+    char m_pad00[0x10];
+    int m_Field10; // +0x10
+};
+
+bool Class_00593660::sub_00593660(int a1, int a2)
+{
+    bool r = false;
+    if (a1) {
+        int p = sub_00443A00(*(int*)(a1 + 0x1c));
+        if (p) {
+            r = ((Class_00571860*)p)->sub_00571860(DAT_007D1AB8[m_Field10]);
+        }
+    }
+    return r;
 }
 

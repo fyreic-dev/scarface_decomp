@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Image8.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Image8.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 13 functions matched (84.62%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 12 of 13 functions matched (92.31%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -222,6 +222,52 @@ extern "C" void __fastcall sub_0068BD80(char* value, int unused, int value2, int
     sub_0043CE70((unsigned int)value4);
     *(int*)((char*)(int)value + 0x20) = (int)sub_0043CE00((unsigned int)(*(int*)((char*)(int)value + 0x10) * *(int*)((char*)(int)value + 0xc)));
     return;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::Image8::vfunc_09 (0x0068BDC0, 191 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Resizes a two-dimensional buffer and preserves the overlapping rectangle.
+// ============================================================================
+// bin: pc
+// va: 0x0068BDC0
+// what: Resizes a two-dimensional buffer and preserves the overlapping rectangle.
+// how: read
+// tool: gpt-6.1-sol
+extern "C" void* __cdecl OperatorNew(unsigned int n);
+extern "C" void __cdecl OperatorDelete(void* p);
+extern "C" void* memset(void* d, int c, unsigned int n);
+extern "C" void* memcpy(void* d, const void* s, unsigned int n);
+
+struct Grid {
+    char p0[0xc];
+    int w;
+    int h;
+    char p1[0xc];
+    char* data;
+};
+
+extern "C" void __fastcall sub_0068BDC0(Grid* self, void* dummy, int a1, int a2) {
+    int v14 = self->w;
+    if (v14 >= a1) v14 = a1;
+    int v10 = self->h;
+    if (v10 >= a2) v10 = a2;
+    char* nd = (char*)OperatorNew(a1 * a2);
+    memset(nd, 0, a1 * a2);
+    char* old = self->data;
+    if (old) {
+        char* src = old;
+        char* dst = nd;
+        for (int count=v10; count>0; --count) {
+                memcpy(dst, src, v14);
+                dst += a1;
+                src += self->w;
+            }
+        self->w = a1;
+        self->h = a2;
+        OperatorDelete(self->data);
+    }
+    self->data = nd;
 }
 
 // ============================================================================

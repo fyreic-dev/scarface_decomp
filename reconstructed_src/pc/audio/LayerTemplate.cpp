@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/LayerTemplate.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/LayerTemplate.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -70,5 +68,32 @@ int LayerTemplate::vfunc_12()
     return DAT_00811D7C;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] audio::LayerTemplate::vfunc_03 (0x006F0610, 99 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Unregisters a member, runs cleanup and optionally frees the object.
+// ============================================================================
+// bin: pc
+// va: 0x006F0610
+// what: Unregisters a member, runs cleanup and optionally frees the object.
+// how: read
+// tool: gpt-6-luna
+struct Scar; struct Part { void sub_006EBBD0(); }; struct Mid { void sub_006F2C40(void*); };
+extern "C" int DAT_00811d7c; extern "C" char DAT_0085d13c; extern "C" char DAT_007728e0;
+extern "C" void __cdecl sub_006EE890(int,Scar*);
+struct Scar { int vt; char pad[0x24]; void sub_006ED0C0(); Scar* sub_006F0610(int); };
+Scar* Scar::sub_006F0610(int flag) {
+ vt=(int)&DAT_007728e0;
+ ((Mid*)&DAT_0085d13c)->sub_006F2C40((char*)this+0x28);
+ ((Part*)((char*)this+0x3c))->sub_006EBBD0();
+ ((Part*)((char*)this+0x30))->sub_006EBBD0();
+ sub_006ED0C0();
+ if(flag&1) {
+  int p=DAT_00811d7c;
+  sub_006EE890(p ? p+4 : 0,this);
+ }
+ return this;
 }
 

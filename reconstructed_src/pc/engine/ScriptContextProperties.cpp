@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ScriptContextProperties.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ScriptContextProperties.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -70,6 +68,51 @@ int ScriptContextProperties::vfunc_04(int a1)
         m_Field49 = true;
     }
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] ScriptContextProperties::vfunc_29 (0x00499440, 59 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably passes two mapped field values from the arguments to a helper together with a fixed table pointer.
+// ============================================================================
+// bin: pc
+// va: 0x00499440
+// what: Probably passes two mapped field values from the arguments to a helper together with a fixed table pointer.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_00499440.cpp --va 0x00499440 --bin pc --match 'sub_00499440'
+// unit: byte twin of xb 0x000770D0 (sub_000770D0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// sub_00499440 (0x000770D0, 59 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_0073AB48[];
+extern "C" void __cdecl sub_00492520(int, int, int, int, int);
+extern "C" int __cdecl sub_004C0CE0(int);
+
+struct Unk_00499440 {
+    char pad_00[0x10]; /* off 0x0 */
+    int unk10;         /* off 0x10 */
+};
+
+struct Unk_00499440_2 {
+    char pad_00[0x10]; /* off 0x0 */
+    int unk10;         /* off 0x10 */
+};
+
+class Class_00499440 {
+  public:
+    void sub_00499440(int a1, int a2);
+};
+
+void Class_00499440::sub_00499440(int a1, int a2) {
+    int value_a2, value_a1;
+
+    value_a2 = ((Unk_00499440 *)a2)->unk10;
+    value_a1 = ((Unk_00499440_2 *)a1)->unk10;
+    sub_00492520((int)this, 3, (int)DAT_0073AB48, sub_004C0CE0(value_a1), sub_004C0CE0(value_a2));
 }
 
 // ============================================================================

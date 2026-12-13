@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/InvSelectionHUD.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/InvSelectionHUD.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -69,6 +69,137 @@ void Class_005D03D0::sub_005D03D0()
     m_Field1A8 = sub_00438F20((int)DAT_007559E0);
     m_Field1AC = sub_00438F20((int)DAT_007559CC);
     m_Field1B0 = sub_00438F20((int)DAT_007559B8);
+}
+
+// ============================================================================
+// [VERIFIED] InvSelectionHUD::vfunc_54 (0x005D0410, 106 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates child elements and sets a flag once the delay has elapsed.
+// ============================================================================
+// bin: pc
+// va: 0x005D0410
+// what: Updates child elements and sets a flag once the delay has elapsed.
+// how: read
+// tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
+extern "C" float DAT_007558A8;
+
+struct VBase_005D0410
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(int a1);
+};
+
+struct VBase2_005D0410
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(int a1, bool a2);
+};
+
+struct Arg_005D0410
+{
+    char m_pad00[8];
+    float m_Field08; // +0x08
+};
+
+class Class_005D0410
+{
+public:
+    void sub_005D0410(int a1);
+    char m_pad00[0x60];
+    unsigned char m_Field60; // +0x60
+    char m_pad61[0x153];
+    bool m_Field1B4; // +0x1B4
+    char m_pad1B5[3];
+    float m_Field1B8; // +0x1B8
+    char m_pad1BC[0x8];
+    VBase_005D0410* m_Field1C4; // +0x1C4
+    VBase2_005D0410* m_Field1C8; // +0x1C8
+};
+
+void Class_005D0410::sub_005D0410(int a1)
+{
+    if (m_Field60 & 8) {
+        Arg_005D0410* arg = (Arg_005D0410*)a1;
+        VBase_005D0410* p = m_Field1C4;
+        if (p) {
+            p->vfunc_01(a1);
+        }
+        VBase2_005D0410* q = m_Field1C8;
+        if (q) {
+            q->vfunc_01(a1, !m_Field1B4);
+        }
+        if (!m_Field1B4) {
+            m_Field1B8 = arg->m_Field08 + m_Field1B8;
+            if (m_Field1B8 > DAT_007558A8) {
+                m_Field1B4 = true;
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] InvSelectionHUD::vfunc_42 (0x005D04B0, 201 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Tests whether a control is enabled after checking console and game state.
+// ============================================================================
+// bin: pc
+// va: 0x005D04B0
+// what: Tests whether a control is enabled after checking console and game state.
+// how: read
+// tool: claude-haiku
+struct Object
+{
+    bool sub_0055F0B0();
+    bool sub_0055F0C0();
+};
+struct Unk_005D04B0
+{
+    char pad_00[0x58]; /* off 0x0 */
+    unsigned char field_58; /* off 0x58 */
+    bool sub_005A5190();
+};
+struct Unk_005D04B0_2
+{
+    char pad_00[0x1AC]; /* off 0x0 */
+    int field_1AC; /* off 0x1AC */
+    bool sub_005728B0();
+};
+struct Con { static int evaluate(char*, int, int, int, int); };
+extern "C" bool __cdecl IsNonEmptyNonExcludedName(int);
+extern "C" char DAT_0073E34C[];
+extern "C" bool DAT_00822BFC;
+extern "C" int DAT_00822C18;
+extern "C" int DAT_008251A8;
+extern "C" int DAT_00825A78;
+extern "C" int DAT_00827508;
+extern "C" bool __cdecl sub_005865E0(void);
+extern "C" bool __cdecl sub_005AC0D0(void);
+extern "C" int __cdecl sub_005A41E0(void);
+class Class_005D04B0
+{
+public:
+    bool sub_005D04B0();
+    char m_pad00[0x60];
+    unsigned char m_Field60;
+};
+bool Class_005D04B0::sub_005D04B0()
+{
+    if ((unsigned char)sub_005A41E0()) {
+        if (IsNonEmptyNonExcludedName(Con::evaluate(DAT_0073E34C, 0, 0, 0, -1))) return false;
+        if (!(((Unk_005D04B0*)DAT_00827508)->field_58 & 1)) return false;
+        Unk_005D04B0_2* ptr = (Unk_005D04B0_2*)DAT_00825A78;
+        if (ptr && ptr->field_1AC && ptr->sub_005728B0()) return false;
+        if (sub_005AC0D0()) return false;
+        if (DAT_00822C18 && DAT_00822BFC) return false;
+        Unk_005D04B0* ptr2 = (Unk_005D04B0*)DAT_00827508;
+        if (ptr2 && ptr2->sub_005A5190()) return false;
+        int ptr3 = DAT_008251A8;
+        if (ptr3 && (((Object*)ptr3)->sub_0055F0B0() || ((Object*)ptr3)->sub_0055F0C0())) return false;
+        if (sub_005865E0()) return false;
+        unsigned char v = (m_Field60 >> 2) & 1;
+        return v;
+    }
+    return false;
 }
 
 // ============================================================================

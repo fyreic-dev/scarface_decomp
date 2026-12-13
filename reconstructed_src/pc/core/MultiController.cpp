@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/MultiController.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/MultiController.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 15 functions matched (73.33%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 12 of 15 functions matched (80.00%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -224,6 +224,66 @@ extern "C" int __fastcall sub_00692880(char* value, int unused, int value2)
         *(unsigned char*)((char*)(int)value + 0x38) = (unsigned char)result;
     }
     return result;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::MultiController::vfunc_18 (0x00692AC0, 91 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Propagates a changed mode to all children and refreshes the cached state.
+// ============================================================================
+// bin: pc
+// va: 0x00692AC0
+// what: Propagates a changed mode to all children and refreshes the cached state.
+// how: read
+// tool: claude-haiku
+class VB_692AC0 {
+public:
+  virtual void v0();
+  virtual void v1();
+  virtual void v2();
+  virtual void v3();
+  virtual void v4();
+  virtual void v5();
+  virtual void v6();
+  virtual void v7();
+  virtual void v8();
+  virtual void v9();
+  virtual void v10();
+  virtual void v11();
+  virtual void v12();
+  virtual void v13();
+  virtual void v14();
+  virtual void v15();
+  virtual void v16();
+  virtual void v17();
+  virtual void v18(int a);
+  virtual void v19();
+  virtual void v20();
+  virtual void v21();
+  virtual float v22();
+};
+
+class Self_692AC0 : public VB_692AC0 {
+public:
+  char pad_04[0x28];
+  float m_2c;
+  int m_30;
+  int m_34;
+  bool m_38;
+  char pad_39[3];
+  unsigned int m_3c;
+  VB_692AC0** m_40;
+  void sub_00692AC0(int a1);
+};
+
+void Self_692AC0::sub_00692AC0(int a1) {
+  if (m_34 == a1) return;
+  m_34 = a1;
+  for (unsigned int i = 0; i < m_3c; i++) {
+    m_40[i]->v18(a1);
+  }
+  m_2c = v22();
+  m_38 = !(m_34 == 3 || m_34 == 5);
 }
 
 // ============================================================================

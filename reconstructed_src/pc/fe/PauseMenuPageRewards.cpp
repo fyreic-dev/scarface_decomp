@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageRewards.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageRewards.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 12 functions matched (75.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 12 functions matched (91.67%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -459,6 +459,154 @@ void sub_005E4DB0_Obj::sub_005E4DB0()
     }
     ((DS7c*)*(int*)(s + 0x7c))->sub_005C5320();
     FrontendPlaySound((int)DAT_0074d020);
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageRewards::vfunc_60 (0x005E4E40, 136 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably cycles a character selector through space, A-Z and 0-9 with a sound in one mode, and runs list actions in the other.
+// ============================================================================
+// bin: pc
+// va: 0x005E4E40
+// what: Probably cycles a character selector through space, A-Z and 0-9 with a sound in one mode, and runs list actions in the other.
+// how: read
+// tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
+extern "C" char DAT_0074D020[];
+extern "C" void __cdecl FrontendPlaySound(char*);
+
+class Unk_005E4E40_3 {
+  public:
+    char pad_00[0x8]; /* off 0x0 */
+    int unk08;        /* off 0x8 */
+};
+
+class Unk_005E4E40_2 {
+  public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual Unk_005E4E40_3 *vfunc_07();
+    void sub_005C5320();
+};
+
+class Unk_005E4E40 {
+  public:
+    int sub_005DBF70();
+};
+
+class Class_005E4E40 {
+  public:
+    void sub_005E4E40();
+    void sub_005E1DD0();
+    void sub_005E4AD0();
+    char pad_00[0x68]; /* off 0x0 */
+    void *unk68;       /* off 0x68 */
+    char pad_6C[0x10]; /* off 0x6C */
+    void *unk7C;       /* off 0x7C */
+    int unk80;         /* off 0x80 */
+};
+
+void Class_005E4E40::sub_005E4E40() {
+    if (unk7C == 0 || unk68 == 0) {
+        return;
+    }
+    if (unk80 == 1) {
+        if (((Unk_005E4E40 *)unk68)->sub_005DBF70() > 0) {
+            sub_005E1DD0();
+            sub_005E4AD0();
+        }
+        return;
+    }
+    if (unk80 == 2) {
+        Unk_005E4E40_3 *ptr = ((Unk_005E4E40_2 *)unk7C)->vfunc_07();
+        if (ptr != 0) {
+            int value = ptr->unk08;
+            if (value == 0x20) {
+                value = 0x41;
+            } else if (value == 0x39) {
+                value = 0x20;
+            } else if (value == 0x5A) {
+                value = 0x30;
+            } else {
+                value = value + 1;
+            }
+            ptr->unk08 = value;
+        }
+        ((Unk_005E4E40_2 *)unk7C)->sub_005C5320();
+        FrontendPlaySound(DAT_0074D020);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageRewards::vfunc_61 (0x005E4ED0, 147 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably runs a menu step: in one mode validates an entry name and clears the list, in the other it forwards a selection.
+// ============================================================================
+// bin: pc
+// va: 0x005E4ED0
+// what: Probably runs a menu step: in one mode validates an entry name and clears the list, in the other it forwards a selection.
+// how: read
+// tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
+extern "C" char DAT_00759098[];
+extern "C" char DAT_00759238[];
+extern "C" char DAT_00759278[];
+extern "C" int __cdecl sub_00491A70(int, int);
+extern "C" bool __cdecl IsNonEmptyNonExcludedName(int);
+
+struct Unk_005E4ED0_2 {
+    char pad_00[0x8]; /* off 0x0 */
+    int unk08;        /* off 0x8 */
+};
+
+struct Unk_005E4ED0 {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02(int, int);
+    virtual void vfunc_03();
+    virtual void vfunc_04(int, int);
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual Unk_005E4ED0_2 *vfunc_07();
+    int sub_005DBF70();
+    void sub_005C5320();
+};
+
+class Class_005E4ED0 {
+  public:
+    void sub_005E4ED0();
+    char m_pad00[0x68];        /* off 0x0 */
+    Unk_005E4ED0 *m_Field68;  /* off 0x68 */
+    char m_pad6C[0x10];        /* off 0x6C */
+    Unk_005E4ED0 *m_Field7C;  /* off 0x7C */
+    int m_Field80;             /* off 0x80 */
+};
+
+void Class_005E4ED0::sub_005E4ED0() {
+    Unk_005E4ED0 *ptr;
+    Unk_005E4ED0_2 *obj;
+    int value;
+
+    if (m_Field7C && m_Field68) {
+        m_Field68->vfunc_04(0, (int)DAT_00759098);
+        value = m_Field80;
+        if (value == 1) {
+            if (m_Field68->sub_005DBF70() > 0) {
+                obj = m_Field68->vfunc_07();
+                if (IsNonEmptyNonExcludedName(sub_00491A70((int)DAT_00759238, obj->unk08))) {
+                    sub_00491A70((int)DAT_00759278, obj->unk08);
+                    m_Field68->sub_005C5320();
+                    return;
+                }
+            }
+        } else if (value == 2) {
+            ptr = m_Field7C;
+            ptr->vfunc_02(0, (int)DAT_00759098);
+        }
+    }
 }
 
 // ============================================================================

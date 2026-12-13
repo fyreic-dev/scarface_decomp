@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Branch.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Branch.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -61,6 +59,66 @@ void Branch::vfunc_07()
     }
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] fight::Branch::vfunc_10 (0x00645520, 72 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Releases two lists of objects in reverse order and resets their counts.
+// ============================================================================
+// bin: pc
+// va: 0x00645520
+// what: Releases two lists of objects in reverse order and resets their counts.
+// how: read
+// tool: claude-haiku
+// sub_00645520 (Proto 0x00645520, 72 bytes)
+
+struct Object {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    char pad_04[0x4]; /* off 0x4 */
+};
+
+struct Unk_00645520_2 {
+    int unk00; /* off 0x0 */
+};
+
+struct Unk_00645520_3 {
+    int unk00; /* off 0x0 */
+};
+
+class Class_00645520 {
+  public:
+    void sub_00645520();
+    char m_pad00[0x14];     /* off 0x0 */
+    volatile int m_Field14; /* off 0x14 */
+    int m_Field18;          /* off 0x18 */
+    char m_pad1C[0x4];      /* off 0x1C */
+    volatile int m_Field20; /* off 0x20 */
+    int m_Field24;          /* off 0x24 */
+};
+
+void Class_00645520::sub_00645520() {
+    int index;
+
+    index = m_Field14;
+    index -= 1;
+    if (index >= 0) {
+        do {
+            ((Object *)((Unk_00645520_2 *)m_Field18)[index].unk00)->vfunc_01();
+            index -= 1;
+        } while (index >= 0);
+    }
+    m_Field14 = 0;
+    index = m_Field20;
+    index -= 1;
+    if (index >= 0) {
+        do {
+            ((Object *)((Unk_00645520_3 *)m_Field24)[index].unk00)->vfunc_01();
+            index -= 1;
+        } while (index >= 0);
+    }
+    m_Field20 = 0;
 }
 
 // ============================================================================

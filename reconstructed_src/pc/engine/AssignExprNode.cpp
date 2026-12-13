@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AssignExprNode.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AssignExprNode.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 3 functions matched (33.33%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -49,5 +49,83 @@ public:
 void AssignExprNode::vfunc_05()
 {
     m_Field18->vfunc_05();
+}
+
+// ============================================================================
+// [VERIFIED] AssignExprNode::vfunc_03 (0x0048FC30, 155 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably computes an expression's encoded length including optional operands and type conversion.
+// ============================================================================
+// bin: pc
+// va: 0x0048FC30
+// what: Probably computes an expression's encoded length including optional operands and type conversion.
+// how: read
+// tool: claude-haiku
+// verify: python portal/verify.py reports/to_submit/pc_0048FC30.cpp --va 0x0048FC30 --bin pc --match 'sub_0048FC30' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// sub_0048FC30 (155 bytes): thiscall with one stack arg, returns int.
+
+struct Field18
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual int vfunc_03(int);
+    virtual void vfunc_04();
+    virtual int vfunc_05();
+};
+
+struct Field1C
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual int vfunc_03(int);
+};
+
+struct Object
+{
+    void sub_0048F890(char*, int, int);
+};
+
+extern "C" Object DAT_00815068;
+extern "C" char* __cdecl sub_00498A00(unsigned int v);
+
+class Class_0048FC30
+{
+public:
+    int sub_0048FC30(int a1);
+    char m_pad00[0x10];
+    int m_Field10;
+    char m_pad14[0x4];
+    Field18* m_Field18;
+    Field1C* m_Field1C;
+    int m_Field20;
+};
+
+int Class_0048FC30::sub_0048FC30(int a1)
+{
+    int ebx, edi;
+    m_Field20 = m_Field18->vfunc_05();
+    if (!m_Field20) {
+        m_Field20 = a1;
+    }
+    if (m_Field20 == 0) {
+        m_Field20 = 3;
+    }
+    ebx = 0;
+    if (a1 != m_Field20) {
+        ebx = 1;
+    }
+    edi = m_Field18->vfunc_03(m_Field20);
+    if (m_Field10) {
+        DAT_00815068.sub_0048F890(sub_00498A00(m_Field10), 1, 0);
+    }
+    if (m_Field1C) {
+        if (m_Field20 == 3) {
+            return m_Field1C->vfunc_03(3) + edi + ebx + 9;
+        }
+        return m_Field1C->vfunc_03(3) + edi + ebx + 7;
+    }
+    return edi + ebx + 4;
 }
 

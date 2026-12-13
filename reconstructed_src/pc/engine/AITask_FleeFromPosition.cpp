@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_FleeFromPosition.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_FleeFromPosition.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -129,6 +129,87 @@ public:
 void AITask_FleeFromPosition::vfunc_37()
 {
     sub_0050EFB0(1);
+}
+
+// ============================================================================
+// [VERIFIED] AITask_FleeFromPosition::vfunc_41 (0x0050F9D0, 159 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Builds a request using the current settings and sends it with a target and limits.
+// ============================================================================
+// bin: pc
+// va: 0x0050F9D0
+// what: Builds a request using the current settings and sends it with a target and limits.
+// how: read
+// tool: claude-haiku
+extern "C" float DAT_00746614;
+
+struct Unk_0050F9D0 {
+    char pad_00[0xac]; /* off 0x0 */
+    int unkAC; /* off 0xac */
+};
+
+struct Obj4C {
+    void sub_004FB120(int a, int b, int c);
+};
+
+struct Unk_0050F9D0_3 {
+    int unk00; /* off 0x0 */
+    float unk04; /* off 0x4 */
+    float unk08; /* off 0x8 */
+    unsigned char unk0C; /* off 0xc */
+};
+
+struct Unk_0050F9D0_4 {
+    int unk00; /* off 0x0 */
+    int unk04; /* off 0x4 */
+    Unk_0050F9D0_3 unk08; /* off 0x8 */
+    void sub_00570980(int a, int b, int c);
+};
+
+struct Unk_0050F9D0_5 {
+    int unk00; /* off 0x0 */
+    int unk04; /* off 0x4 */
+    char pad_08[0x0d]; /* off 0x8 */
+    unsigned char unk15; /* off 0x15 */
+    char pad_16[0x16]; /* off 0x16 */
+    void sub_004FA510();
+};
+
+union Unk_0050F9D0_6 {
+    float unk00; /* off 0x0 */
+    int field_00; /* off 0x0 */
+};
+
+struct Obj0050F9D0 {
+    char m_pad00[0x4c];
+    char m_4c;
+    char m_pad4d[0x13];
+    int m_60;
+    float m_64;
+    Obj4C* sub_0050D6C0();
+    char* sub_0050D6B0();
+    void sub_0050F9D0();
+};
+
+void Obj0050F9D0::sub_0050F9D0() {
+    Obj4C* a = sub_0050D6C0();
+    Unk_0050F9D0* b = (Unk_0050F9D0*)sub_0050D6B0();
+    Unk_0050F9D0_5 s2;
+    s2.sub_004FA510();
+    Unk_0050F9D0_4 s1;
+    s1.sub_00570980(1, 0, m_60);
+    s2.unk00 = s1.unk00;
+    s2.unk04 = s1.unk04;
+    if (b->unkAC == 6)
+        s2.unk15 = 1;
+    float value2 = (m_64 < DAT_00746614) ? m_64 : DAT_00746614;
+    s1.unk08.unk04 = value2;
+    Unk_0050F9D0_6 value;
+    value.unk00 = m_64;
+    s1.unk08.unk00 = value.field_00;
+    s1.unk08.unk08 = 100.0f;
+    s1.unk08.unk0C = 0;
+    a->sub_004FB120((int)&m_4c, (int)&s2, (int)&s1.unk08);
 }
 
 // ============================================================================

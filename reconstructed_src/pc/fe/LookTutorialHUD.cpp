@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/LookTutorialHUD.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/LookTutorialHUD.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 7 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -307,6 +305,131 @@ bool LookTutorialHUD::vfunc_45(int a1)
     }
     sub_005B62E0();
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] LookTutorialHUD::vfunc_54 (0x005B89C0, 309 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks pending state before sending a packet to a shared manager or clearing the request.
+// ============================================================================
+// bin: pc
+// va: 0x005B89C0
+// what: Checks pending state before sending a packet to a shared manager or clearing the request.
+// how: read
+// tool: gpt-6.1-sol
+extern "C" char DAT_00751650[];
+struct Unk_005B89C0_vec {
+    float unk00; /* off 0x0 */
+    float unk04; /* off 0x4 */
+    float unk08; /* off 0x8 */
+};
+struct Unk_005B89C0_pkt {
+    float unk00;            /* off 0x0 */
+    float unk04;            /* off 0x4 */
+    Unk_005B89C0_vec unk08; /* off 0x8 */
+    Unk_005B89C0_vec unk14; /* off 0x14 */
+    int unk20;              /* off 0x20 */
+    void sub_0043E920();
+};
+extern "C" int __cdecl sub_004F1010(void);
+extern "C" int DAT_0080AC04;
+extern "C" int DAT_0080ECF4;
+extern "C" Unk_005B89C0_vec DAT_00831664;
+extern "C" float DAT_007D48A4;
+
+/* view of the global object at DAT_0080AC04: the two ints at 0x44 and 0x48 */
+struct Unk_005B89C0_g {
+    char pad_00[0x44]; /* off 0x0 */
+    int unk44;         /* off 0x44 */
+    int unk48;         /* off 0x48 */
+};
+/* view of the object pointed to by m_64: its flag byte at 0x60 */
+struct Unk_005B89C0_ob {
+    char pad_00[0x60];   /* off 0x0 */
+    unsigned char unk60; /* off 0x60 */
+};
+/* view of the int argument: the float at 0x18 */
+struct Unk_005B89C0_arg {
+    char pad_00[0x18]; /* off 0x0 */
+    float unk18;       /* off 0x18 */
+};
+
+struct Unk_004F16E0 {
+    bool sub_004F16E0();
+};
+struct Unk_0043E950 {
+    void sub_0043E950(const char *arg0, Unk_005B89C0_pkt *arg1);
+};
+
+class Class_005B89C0 {
+  public:
+    void sub_005B89C0(int arg0);
+    void sub_005B76B0();
+    bool sub_005B7890();
+    char m_pad00[0x60];      /* off 0x0 */
+    unsigned char m_Field60; /* off 0x60 */
+    char m_pad61[3];         /* off 0x61 */
+    int m_Field64;           /* off 0x64 */
+    int m_Field68;           /* off 0x68 */
+    char m_pad6c[8];         /* off 0x6c */
+    float m_Field74;         /* off 0x74 */
+    char m_pad78[0x10];      /* off 0x78 */
+    unsigned char m_Field88; /* off 0x88 */
+};
+
+void Class_005B89C0::sub_005B89C0(int arg0) {
+    Unk_005B89C0_pkt packet;
+    float value0;
+    int value;
+    Unk_005B89C0_ob *ob;
+    Unk_005B89C0_g *obj;
+
+    if (m_Field88)
+        return;
+    obj = (Unk_005B89C0_g *)DAT_0080AC04;
+    if (!(obj->unk48 == 0x40 && obj->unk44 == 0x40)) {
+        if (m_Field68 != 0)
+            return;
+    }
+    if (!(m_Field60 & 8))
+        return;
+    if (m_Field68 == -2) {
+        sub_005B76B0();
+        return;
+    }
+    if (m_Field68 == 0) {
+        value = sub_004F1010();
+        if (!((Unk_004F16E0 *)value)->sub_004F16E0())
+            return;
+        sub_005B76B0();
+        return;
+    }
+    if (!sub_005B7890()) {
+        ob = (Unk_005B89C0_ob *)m_Field64;
+        if (!ob || !(ob->unk60 & 8)) {
+            value0 = ((Unk_005B89C0_arg *)arg0)->unk18 + m_Field74;
+            m_Field74 = value0;
+            if (!(value0 >= DAT_007D48A4))
+                return;
+            m_Field74 = 0;
+            m_Field88 = 1;
+            packet.sub_0043E920();
+            float vx = DAT_00831664.unk00, vy = DAT_00831664.unk04, vz = DAT_00831664.unk08;
+            packet.unk08.unk00 = vx;
+            packet.unk00 = 0;
+            packet.unk04 = 0;
+            packet.unk08.unk04 = vy;
+            packet.unk08.unk08 = vz;
+            packet.unk14.unk00 = 0;
+            packet.unk14.unk04 = 0;
+            packet.unk14.unk08 = 1.0f;
+            packet.unk20 = 0xbb;
+            ((Unk_0043E950 *)DAT_0080ECF4)->sub_0043E950(DAT_00751650, &packet);
+            return;
+        }
+    }
+    m_Field74 = 0;
+    return;
 }
 
 // ============================================================================

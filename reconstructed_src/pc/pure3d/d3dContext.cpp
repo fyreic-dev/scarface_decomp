@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dContext.cpp (100 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dContext.cpp (105 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 100 of 122 functions matched (81.97%). NOT COMPLETE YET.
-// The 22 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 105 of 122 functions matched (86.07%). NOT COMPLETE YET.
+// The 17 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -1439,6 +1439,30 @@ namespace pure3d
 void pure3d::d3dContext::sub_0064B8C0(bool value)
 {
     m_Field538 = value;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_64 (0x0064B8D0, 95 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Packs four switches into a mask and applies it to render state.
+// ============================================================================
+// bin: pc
+// va: 0x0064B8D0
+// what: Packs four switches into a mask and applies it to render state.
+// how: read
+// tool: gpt-6.1-sol
+// verify: python portal/verify.py x --match sub_0064B8D0
+struct Obj;
+struct Table {void*pad[57];void(__stdcall*call)(Obj*,int,unsigned);};
+struct Obj{Table*vt;};
+struct Self{char pad[0x230];Obj*obj;void sub_00659B20(int,int,int,int);void sub_0064B8D0(int,int,int,int);};
+void Self::sub_0064B8D0(int a,int b,int c,int d){
+ sub_00659B20(a,b,c,d);
+ unsigned flags=0;if((unsigned char)a)flags=1;
+ if((unsigned char)b)flags|=2;
+ if((unsigned char)c)flags|=4;
+ if((unsigned char)d)flags|=8;
+ Obj*o=obj;o->vt->call(o,0xA8,flags);
 }
 
 // ============================================================================
@@ -5871,6 +5895,74 @@ extern "C" int __fastcall sub_00658F70(unsigned char* self, int unused, int idx,
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_112 (0x00658FD0, 136 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Builds a scaled identity matrix, multiplies it into a table slot, then calls a virtual notification hook.
+// ============================================================================
+// bin: pc
+// va: 0x00658FD0
+// what: Builds a scaled identity matrix, multiplies it into a table slot, then calls a virtual notification hook.
+// how: read
+// tool: glm
+// sub_00658FD0 v1.00 - thiscall 4-arg: identity+scale matrix, sub_006614D0 transform, memcpy, vt129
+#include <string.h>
+
+namespace math {
+    class Matrix {
+    public:
+        float m[16];
+        void Identity();
+    };
+}
+
+class Class_006614D0 {
+public:
+    void sub_006614D0(void* a, int b);
+};
+
+class T {
+public:
+    virtual void vfunc_00();
+    #define V virtual void
+    V vfunc_01(); V vfunc_02(); V vfunc_03(); V vfunc_04(); V vfunc_05(); V vfunc_06(); V vfunc_07();
+    V vfunc_08(); V vfunc_09(); V vfunc_10(); V vfunc_11(); V vfunc_12(); V vfunc_13(); V vfunc_14();
+    V vfunc_15(); V vfunc_16(); V vfunc_17(); V vfunc_18(); V vfunc_19(); V vfunc_20(); V vfunc_21();
+    V vfunc_22(); V vfunc_23(); V vfunc_24(); V vfunc_25(); V vfunc_26(); V vfunc_27(); V vfunc_28();
+    V vfunc_29(); V vfunc_30(); V vfunc_31(); V vfunc_32(); V vfunc_33(); V vfunc_34(); V vfunc_35();
+    V vfunc_36(); V vfunc_37(); V vfunc_38(); V vfunc_39(); V vfunc_40(); V vfunc_41(); V vfunc_42();
+    V vfunc_43(); V vfunc_44(); V vfunc_45(); V vfunc_46(); V vfunc_47(); V vfunc_48(); V vfunc_49();
+    V vfunc_50(); V vfunc_51(); V vfunc_52(); V vfunc_53(); V vfunc_54(); V vfunc_55(); V vfunc_56();
+    V vfunc_57(); V vfunc_58(); V vfunc_59(); V vfunc_60(); V vfunc_61(); V vfunc_62(); V vfunc_63();
+    V vfunc_64(); V vfunc_65(); V vfunc_66(); V vfunc_67(); V vfunc_68(); V vfunc_69(); V vfunc_70();
+    V vfunc_71(); V vfunc_72(); V vfunc_73(); V vfunc_74(); V vfunc_75(); V vfunc_76(); V vfunc_77();
+    V vfunc_78(); V vfunc_79(); V vfunc_80(); V vfunc_81(); V vfunc_82(); V vfunc_83(); V vfunc_84();
+    V vfunc_85(); V vfunc_86(); V vfunc_87(); V vfunc_88(); V vfunc_89(); V vfunc_90(); V vfunc_91();
+    V vfunc_92(); V vfunc_93(); V vfunc_94(); V vfunc_95(); V vfunc_96(); V vfunc_97(); V vfunc_98();
+    V vfunc_99(); V vfunc_100(); V vfunc_101(); V vfunc_102(); V vfunc_103(); V vfunc_104(); V vfunc_105();
+    V vfunc_106(); V vfunc_107(); V vfunc_108(); V vfunc_109(); V vfunc_110(); V vfunc_111(); V vfunc_112();
+    V vfunc_113(); V vfunc_114(); V vfunc_115(); V vfunc_116(); V vfunc_117(); V vfunc_118(); V vfunc_119();
+    V vfunc_120(); V vfunc_121(); V vfunc_122(); V vfunc_123(); V vfunc_124(); V vfunc_125(); V vfunc_126();
+    V vfunc_127(); V vfunc_128(); V vfunc_129(int a);
+    #undef V
+    char pad[0x120];
+    int* arr;             // 0x124
+    void sub_00658FD0(int a1, float a2, float a3, float a4);
+};
+
+void T::sub_00658FD0(int a1, float a2, float a3, float a4) {
+    math::Matrix A;
+    A.Identity();
+    A.m[0] = a2;
+    A.m[5] = a3;
+    A.m[10] = a4;
+    int* s = ((int**)((char*)this + 0x124))[a1];
+    math::Matrix B;
+    ((Class_006614D0*)&B)->sub_006614D0(&A, s[2] * 64 + s[3]);
+    memcpy((void*)(s[2] * 64 + s[3]), &B, 0x40);
+    vfunc_129(a1);
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_21 (0x00659060, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: pure3d::d3dContext slot 21: copies two 4x4 matrices into +0x0C and +0x4C (label: store the context view and projection matrices).
@@ -7947,6 +8039,71 @@ void pure3d::d3dContext::sub_006591C0(float* a, float* b, float* c, float* d)
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_40 (0x00659360, 72 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets a unit factor and forwards parameters with a scaled global value.
+// ============================================================================
+// bin: pc
+// va: 0x00659360
+// what: Sets a unit factor and forwards parameters with a scaled global value.
+// how: read
+// tool: gpt-6.1-sol
+struct F{void sub_0065F630(int,int,int,float,int);};
+extern "C" float DAT_008315C0,DAT_00746138;
+extern "C" void sub_0065F870(int,float);
+struct O{char pad[512];F*p;void sub_00659360(int,int,int,int,int);};
+void O::sub_00659360(int a,int b,int c,int d,int e){sub_0065F870(e,1.0f);p->sub_0065F630(a,b,c,DAT_00746138*DAT_008315C0,d);}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_41 (0x006593B0, 94 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Restores settings from global defaults, updates the linked object and clears a flag.
+// ============================================================================
+// bin: pc
+// va: 0x006593B0
+// what: Restores settings from global defaults, updates the linked object and clears a flag.
+// how: read
+// tool: gpt-6-luna
+extern "C" volatile int DAT_008315B0;
+extern "C" volatile int DAT_008315B4;
+extern "C" volatile int DAT_008315B8;
+extern "C" volatile int DAT_008315BC;
+extern "C" volatile int DAT_008315C0;
+struct Field200 { void sub_0065F850(); };
+struct Sub24 { int m_00, m_04, m_08, m_0C; };
+struct Field14C { char m_pad[0x24]; Sub24 m_Field24; };
+class Class_006593B0
+{
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(int);
+    virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25();
+    virtual void v26(int);
+    void sub_006593B0();
+    char m_pad04[0x148]; Field14C* m_Field14C; char m_pad150[0xB0];
+    Field200* m_Field200; unsigned char m_Field204, m_Field205;
+};
+void Class_006593B0::sub_006593B0()
+{
+    if (m_Field200) m_Field200->sub_0065F850();
+    v18(0);
+    int c0 = DAT_008315C0;
+    int b0 = DAT_008315B0;
+    Sub24* f = &m_Field14C->m_Field24;
+    f->m_00 = c0;
+    f->m_08 = DAT_008315B4;
+    int bc = DAT_008315BC;
+    f->m_04 = b0;
+    f->m_0C = DAT_008315B8;
+    v26(bc);
+    m_Field205 = 0;
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_44 (0x00659430, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: pure3d::d3dContext slot 44: returns the ambient colour (+0x3E4 of the block +0x154) by value (label: get context ambient light).
@@ -9271,6 +9428,178 @@ pure3d::d3dContext_Colour pure3d::d3dContext::sub_00659740(int light)
         return m_Field154->m_Field04[light].m_Field74;
     }
     return d3dContext_Colour(0);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_52 (0x00659770, 119 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Writes a four-component value with a final component of one and enables the indexed slot.
+// ============================================================================
+// bin: pc
+// va: 0x00659770
+// what: Writes a four-component value with a final component of one and enables the indexed slot.
+// how: read
+// tool: gpt-6.1-sol
+struct Vec {int x,y,z;};
+struct Unk_00659770 {
+ char pad_00[4];   /* off 0x0 */
+ int unk04;        /* off 0x4 */
+ char pad_08[116]; /* off 0x8 */
+};
+class Class_00659770 {
+public:
+ virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17();
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual void v24();
+virtual void v25();
+virtual void v26();
+virtual void v27();
+virtual void v28();
+virtual void v29();
+virtual void v30();
+virtual void v31();
+virtual void v32();
+virtual void v33();
+virtual void v34();
+virtual void v35();
+virtual void v36();
+virtual void v37();
+virtual void v38();
+virtual void v39();
+virtual void v40();
+virtual void v41();
+virtual void v42();
+virtual void v43();
+virtual void v44();
+virtual void v45();
+virtual void v46();
+virtual void v47();
+virtual void v48();
+virtual void v49();
+virtual void v50();
+virtual void v51();
+virtual void v52();
+virtual void v53();
+virtual void v54();
+virtual void v55();
+virtual void v56();
+virtual void v57();
+virtual void v58();
+virtual void v59();
+virtual void v60();
+virtual void v61();
+virtual void v62();
+virtual void v63();
+virtual void v64();
+virtual void v65();
+virtual void v66();
+virtual void v67();
+virtual void v68();
+virtual void v69();
+virtual void v70();
+virtual void v71();
+virtual void v72();
+virtual void v73();
+virtual void v74();
+virtual void v75();
+virtual void v76();
+virtual void v77();
+virtual void v78();
+virtual void v79();
+virtual void v80();
+virtual void v81();
+virtual void v82();
+virtual void v83();
+virtual void v84();
+virtual void v85();
+virtual void v86();
+virtual void v87();
+virtual void v88();
+virtual void v89();
+virtual void v90();
+virtual void v91();
+virtual void v92();
+virtual void v93();
+virtual void v94();
+virtual void v95();
+virtual void v96();
+virtual void v97();
+virtual void v98();
+virtual void v99();
+virtual void v100();
+virtual void v101();
+virtual void v102();
+virtual void v103();
+virtual void v104();
+virtual void v105();
+virtual void v106();
+virtual void v107();
+virtual void v108();
+virtual void v109();
+virtual void v110();
+virtual void v111();
+virtual void v112();
+virtual void v113();
+virtual void v114();
+virtual void v115();
+virtual void v116();
+virtual void v117();
+virtual void v118();
+virtual void v119();
+virtual void v120();
+virtual void v121();
+virtual void v122();
+virtual void v123();
+virtual void v124();
+virtual void v125();
+virtual void v126();
+virtual void v127();
+virtual void v128();
+virtual void v129();
+virtual void v130();
+ virtual int set(int,int);
+
+ char pad_04[0x150]; /* off 0x4 */
+ Unk_00659770* unk154; /* off 0x154 */
+ int sub_00659770(int,const Vec*);
+};
+int Class_00659770::sub_00659770(int i,const Vec*v) {
+ struct Unk_00659770_2 { int unk00; /* off 0x0 */ int unk04; /* off 0x4 */ int unk08; /* off 0x8 */ int unk0C; /* off 0xC */ };
+ union {
+  Unk_00659770_2 field_00;          /* off 0x0 */
+  volatile Unk_00659770_2 field_01; /* off 0x0 */
+ } t;
+ if(i>=8)return i;
+ t.field_00.unk00=v->x;t.field_00.unk04=v->y;t.field_00.unk08=v->z;
+ int* dest=&unk154[i].unk04;
+ dest[0]=t.field_01.unk00;
+ dest[1]=t.field_01.unk04;
+ dest[2]=t.field_01.unk08;
+ t.field_00.unk0C=0x3f800000;
+ dest[3]=t.field_01.unk0C;
+ return set(i,1);
 }
 
 // ============================================================================

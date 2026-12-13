@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/BusinessDetailHUD.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/BusinessDetailHUD.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 8 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -50,6 +48,61 @@ bool HUDElement2::sub_005B2340(int a1)
     }
     Con::evaluate((int)DAT_0075030C, 0, 0, 0, -1);
     *(unsigned char*)(*(char**)DAT_00827514 + 0x164) = 0;
+    return false;
+}
+
+// ============================================================================
+// [VERIFIED] BusinessDetailHUD::vfunc_44 (0x005B4490, 111 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably returns true if a check passes; otherwise resets state, triggers a manager call, and returns false.
+// ============================================================================
+// bin: pc
+// va: 0x005B4490
+// what: Probably returns true if a check passes; otherwise resets state, triggers a manager call, and returns false.
+// how: read
+// tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
+extern "C" char DAT_00750B78[];
+extern "C" int DAT_00827508;
+extern "C" int DAT_00827514;
+extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
+
+struct Obj_005B4490
+{
+    char m_pad00[0x59];
+    unsigned char m_Field59;
+    char m_pad5A[0x69 - 0x5A];
+    unsigned char m_Field69;
+    bool sub_005A3D20(int);
+    void sub_005B25F0();
+    void sub_005B2560();
+};
+
+struct Mgr_005B4490
+{
+    char m_pad00[0x164];
+    unsigned char m_Field164;
+    int sub_00430570(int, int, int);
+};
+
+struct Tgt_005B4490
+{
+    void sub_004310C0();
+};
+
+extern "C" bool __fastcall sub_005B4490(Obj_005B4490* self, int unused, int a1)
+{
+    *(unsigned char*)(DAT_00827508 + 0x59) |= 0x20;
+    if (self->sub_005A3D20(a1)) {
+        return true;
+    }
+    self->sub_005B25F0();
+    self->sub_005B2560();
+    sub_004922D0((int)DAT_00750B78, 0, 0, 0, -1);
+    self->m_Field69 = 0;
+    Mgr_005B4490* m = (Mgr_005B4490*)DAT_00827514;
+    m->m_Field164 = 1;
+    Tgt_005B4490* t = (Tgt_005B4490*)m->sub_00430570(0x9a, 0, 0);
+    t->sub_004310C0();
     return false;
 }
 

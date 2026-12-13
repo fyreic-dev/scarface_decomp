@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/Win32Drive.cpp (14 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/Win32Drive.cpp (15 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 14 of 17 functions matched (82.35%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 15 of 17 functions matched (88.24%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -351,6 +351,34 @@ L_43:
     return !m_FieldCC;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] core::Win32Drive::vfunc_10 (0x006E7930, 265 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Opens a file with the requested access and reports its size or a translated error.
+// ============================================================================
+// bin: pc
+// va: 0x006E7930
+// what: Opens a file with the requested access and reports its size or a translated error.
+// how: read
+// tool: gpt-6.1-sol
+extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char*,unsigned long,unsigned long,void*,unsigned long,unsigned long,void*);
+extern "C" __declspec(dllimport) unsigned long __stdcall GetFileSize(void*,unsigned long*);
+extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError();
+namespace core{struct Win32Drive{
+ char pad[0xcc];int error;char q[12];int count;char r[0x14];int value;
+ int TranslateError(unsigned long);void sub_006E75D0(const char*,char*,int);int sub_006E74F0();int sub_006E7930(const char*,int,unsigned char,void**,unsigned long*);
+};}
+int core::Win32Drive::sub_006E7930(const char*file,int mode,unsigned char flag,void**out,unsigned long*size){
+ char buf[257];unsigned long disp;
+ sub_006E75D0(file,buf,257);
+ unsigned long access=flag?0xc0000000:0x80000000;
+ unsigned long share=flag?3:1;
+ switch(mode){case 0:disp=3;break;case 1:disp=4;break;case 3:disp=2;break;}
+ void*h=CreateFileA(buf,access,share,0,disp,0x80,0);*out=h;
+ if(h!=(void*)-1){if(count==0)value=sub_006E74F0();++count;*size=GetFileSize(*out,0);error=0;return 1;}
+ error=TranslateError(GetLastError());return 0;
 }
 
 // ============================================================================

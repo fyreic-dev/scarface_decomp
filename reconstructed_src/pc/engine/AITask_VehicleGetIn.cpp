@@ -1,13 +1,56 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_VehicleGetIn.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_VehicleGetIn.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 6 functions matched (50.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] AITask_VehicleGetIn::vfunc_37 (0x005163C0, 74 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Looks up an object from a stored handle, notifies it unless a flag is set, and then sets a status byte to 255.
+// ============================================================================
+// bin: pc
+// va: 0x005163C0
+// what: Looks up an object from a stored handle, notifies it unless a flag is set, and then sets a status byte to 255.
+// how: read
+// tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
+extern "C" char DAT_007B8C70[];
+extern "C" char DAT_007C9160[];
+extern "C" int __cdecl sub_00443A00(int);
+extern "C" int __cdecl sub_00443A30(int, int);
+extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
+
+struct Obj_005163C0 {
+    void sub_006383E0(int);
+};
+
+class Class_005163C0 {
+  public:
+    void sub_005163C0();
+    char m_pad00[0x20];
+    int m_Field20;
+    char m_pad24[0x2C];
+    int m_Field50;
+    char m_pad54[0xF];
+    bool m_Field63;
+    unsigned char m_Field64;
+};
+
+void Class_005163C0::sub_005163C0() {
+    int value1 = sub_00443A00(m_Field20);
+    int value2 = m_Field50;
+    int value3 = sub_00443A30(value2, 0);
+    int ptr = sub_007027CC(value3, 0, (int)DAT_007B8C70, (int)DAT_007C9160, 0);
+    if (ptr && !m_Field63) {
+        ((Obj_005163C0 *)ptr)->sub_006383E0(value1);
+    }
+    m_Field64 = 255;
+}
 
 // ============================================================================
 // [VERIFIED] AITask_VehicleGetIn::vfunc_39 (0x00516410, 98 B)

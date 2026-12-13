@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/LockerWeaponHUD.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/LockerWeaponHUD.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 8 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -253,6 +251,74 @@ public:
 void Class_005B9EF0::sub_005B9EF0()
 {
     ((Base_005B9EF0*)((char*)this - 0x64))->vf_63(4);
+}
+
+// ============================================================================
+// [VERIFIED] LockerWeaponHUD::vfunc_44 (0x005BBB30, 154 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Attempts to activate a control and plays a sound and updates the display on the fallback path.
+// ============================================================================
+// bin: pc
+// va: 0x005BBB30
+// what: Attempts to activate a control and plays a sound and updates the display on the fallback path.
+// how: read
+// tool: claude-haiku
+extern "C" int __cdecl sub_00491A70(int);
+extern "C" int (__cdecl* DAT_0072F1F0)(int);
+extern "C" void __cdecl FrontendPlaySound(int);
+extern "C" char DAT_00751EEC[];
+extern "C" char DAT_00751F90[];
+extern "C" char DAT_00751D7C[];
+
+#define R10(b) virtual void b##0(); virtual void b##1(); virtual void b##2(); virtual void b##3(); virtual void b##4(); virtual void b##5(); virtual void b##6(); virtual void b##7(); virtual void b##8(); virtual void b##9();
+
+class VA {
+public:
+    R10(a) R10(b) R10(c)
+    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4();
+    virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8();
+    virtual int call39(int a, int b, int c);
+};
+
+class VB {
+public:
+    R10(a)
+    virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4();
+    virtual void b5(); virtual void b6();
+    virtual void b7(int v);
+};
+
+class Sub438190 {
+public:
+    void sub_00438190(int v);
+};
+
+class GenericWeaponHUD {
+public:
+    R10(a) R10(b) R10(c) R10(d) R10(e) R10(f)
+    virtual void g0(); virtual void g1();
+    virtual void vf62();
+    bool ActivateElement(int a);
+    bool sub_005BBB30(int a1);
+};
+
+bool GenericWeaponHUD::sub_005BBB30(int a1)
+{
+    if (ActivateElement(a1)) {
+        return true;
+    }
+    int n = DAT_0072F1F0(sub_00491A70((int)DAT_00751EEC));
+    ((VA*)*(char**)((char*)this + 0x78))->call39((int)DAT_00751F90, 0, 0);
+    if (n > 0) {
+        for (int i = 0; i < n; i++) {
+            (*(VB**)((char*)this + 0xd0 + i * 4))->b7(1);
+        }
+    }
+    ((Sub438190*)*(char**)((char*)this + 0xac))->sub_00438190(1);
+    ((Sub438190*)*(char**)((char*)this + 0xb0))->sub_00438190(0);
+    FrontendPlaySound((int)DAT_00751D7C);
+    vf62();
+    return false;
 }
 
 // ============================================================================

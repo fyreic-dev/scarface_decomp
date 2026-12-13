@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/String.cpp (21 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/String.cpp (22 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 21 of 23 functions matched (91.30%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 22 of 23 functions matched (95.65%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -248,6 +248,66 @@ void String::vfunc_23(int a1)
     }
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] core::String::vfunc_07 (0x006E0140, 160 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Grows a string buffer when needed and copies the input or marks the string null.
+// ============================================================================
+// bin: pc
+// va: 0x006E0140
+// what: Grows a string buffer when needed and copies the input or marks the string null.
+// how: read
+// tool: gpt-6.1-sol
+extern "C" void __cdecl sub_006DC430(int, void*);
+extern "C" void* __cdecl radMemoryAlloc(int,unsigned);
+extern "C" unsigned __cdecl strlen(const char*);
+extern "C" char* __cdecl strcpy(char*,const char*);
+struct S {
+virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17();
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual unsigned v24();
+int pad4; int allocator; int padc; char* data; unsigned size:31; unsigned isnull:1;
+void sub_006E0140(const char*);
+};
+void S::sub_006E0140(const char* src) {
+ if(src) {
+  unsigned len=strlen(src)+1;
+  if(len>v24()) {
+   size=len;
+   if(data) sub_006DC430(allocator,data);
+   int alloc=allocator;
+   data=(char*)radMemoryAlloc(alloc,v24());
+  } else if(!data) {
+   int alloc=allocator;
+   data=(char*)radMemoryAlloc(alloc,v24());
+  }
+  strcpy(data,src);
+  isnull=0;
+ } else isnull=1;
 }
 
 // ============================================================================

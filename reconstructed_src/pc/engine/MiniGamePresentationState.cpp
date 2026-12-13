@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MiniGamePresentationState.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MiniGamePresentationState.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -354,6 +354,68 @@ L_B4:
     m_Field08 = 3;
 L_BB:
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] MiniGamePresentationState::vfunc_07 (0x004F31E0, 244 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Runs a script command picked by a stored index when two state counters match, then sets the index to five.
+// ============================================================================
+// bin: pc
+// va: 0x004F31E0
+// what: Runs a script command picked by a stored index when two state counters match, then sets the index to five.
+// how: read
+// tool: claude-haiku
+namespace Con {
+void __cdecl evaluate(const char* s, int a, int b, int c, int d);
+}
+
+extern "C" char DAT_0073DED0;
+extern "C" char DAT_0073DEB0;
+extern "C" char DAT_0073DEF0;
+extern "C" char DAT_0073DF10;
+extern "C" char DAT_0073DF2C;
+extern "C" char DAT_0073DF4C;
+extern "C" int DAT_00822C18;
+
+class Class_004F31E0
+{
+public:
+    void sub_004F31E0();
+    char m_pad00[0x8];
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+};
+
+void Class_004F31E0::sub_004F31E0()
+{
+    int* st = (int*)DAT_00822C18;
+    if (st[5] != st[6]) {
+        return;
+    }
+    switch ((unsigned int)m_Field0C) {
+    case 0:
+        Con::evaluate((const char*)&DAT_0073DF4C, 0, 0, 0, -1);
+        break;
+    case 1:
+        Con::evaluate((const char*)&DAT_0073DF2C, 0, 0, 0, -1);
+        break;
+    case 2:
+        Con::evaluate((const char*)&DAT_0073DF10, 0, 0, 0, -1);
+        break;
+    case 3:
+        Con::evaluate((const char*)&DAT_0073DEF0, 0, 0, 0, -1);
+        break;
+    case 4:
+        Con::evaluate((const char*)&DAT_0073DED0, 0, 0, 0, -1);
+        break;
+    case 5:
+        Con::evaluate((const char*)&DAT_0073DEB0, 0, 0, 0, -1);
+        break;
+    default:
+        break;
+    }
+    m_Field08 = 5;
 }
 
 // ============================================================================

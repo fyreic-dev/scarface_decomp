@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/WeaponHUD.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/WeaponHUD.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 8 functions matched (50.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -30,6 +30,64 @@ public:
 void* WeaponHUD::vfunc_00()
 {
     return DAT_00829E20;
+}
+
+// ============================================================================
+// [VERIFIED] WeaponHUD::vfunc_29 (0x005D5590, 166 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably looks up named resources and stores the results in seven fields and a three-entry array of slots.
+// ============================================================================
+// bin: pc
+// va: 0x005D5590
+// what: Probably looks up named resources and stores the results in seven fields and a three-entry array of slots.
+// how: read
+// tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
+extern "C" int __cdecl sub_00438F20(int);
+extern "C" int __cdecl sub_004C0D70(int, int);
+extern "C" char DAT_007562F8[];
+extern "C" char DAT_00756308[];
+extern "C" char DAT_00756318[];
+extern "C" char DAT_00756328[];
+extern "C" char DAT_00756338[];
+extern "C" char DAT_00756348[];
+extern "C" char DAT_00756358[];
+extern "C" char DAT_00756360[];
+
+class Class_005D5590
+{
+public:
+    void sub_005D5590();
+    void sub_005A3870();
+    char m_pad00[0x68];
+    int m_Field68; // +0x68
+    int m_Field6C; // +0x6C
+    int m_Field70; // +0x70
+    int m_Field74; // +0x74
+    int m_Field78; // +0x78
+    int m_Field7C; // +0x7C
+    int m_Field80; // +0x80
+    int m_Field84; // +0x84
+    int m_Field88; // +0x88
+    int m_Field8C; // +0x8C
+};
+
+void Class_005D5590::sub_005D5590()
+{
+    sub_005A3870();
+    m_Field68 = sub_00438F20((int)DAT_00756360);
+    m_Field6C = sub_00438F20((int)DAT_00756358);
+    m_Field70 = sub_00438F20((int)DAT_00756348);
+    m_Field80 = sub_00438F20((int)DAT_00756338);
+    m_Field88 = sub_00438F20((int)DAT_00756328);
+    m_Field84 = sub_00438F20((int)DAT_00756318);
+    m_Field8C = sub_00438F20((int)DAT_00756308);
+    int i = 0;
+    int* p = &m_Field74;
+    do {
+        *p = sub_00438F20(sub_004C0D70((int)DAT_007562F8, i + 1));
+        i = i + 1;
+        p++;
+    } while (i < 3);
 }
 
 // ============================================================================
@@ -136,6 +194,50 @@ void WeaponHUD::vfunc_04(int a1)
     m_Field8C->vfunc_17(0);
     m_Field84->vfunc_17(0);
     m_Field60 |= 1;
+}
+
+// ============================================================================
+// [VERIFIED] WeaponHUD::vfunc_45 (0x005D5680, 188 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Tries to deactivate a HUD element; if that fails, sends an inner field pointer for six message ids and returns false.
+// ============================================================================
+// bin: pc
+// va: 0x005D5680
+// what: Tries to deactivate a HUD element; if that fails, sends an inner field pointer for six message ids and returns false.
+// how: read
+// tool: claude-haiku
+struct HUDElement2
+{
+    bool DeactivateElement(int);
+};
+
+struct Obj
+{
+    void sub_004309D0(int, int);
+};
+
+extern "C" void* __cdecl sub_00430570(void);
+
+class Class_005D5680
+{
+public:
+    char m_pad00[0x64];
+    bool sub_005D5680(int a1);
+};
+
+bool Class_005D5680::sub_005D5680(int a1)
+{
+    if (((HUDElement2*)this)->DeactivateElement(a1)) {
+        return true;
+    }
+    Obj* o = (Obj*)sub_00430570();
+    o->sub_004309D0(0x7c, this ? (int)(m_pad00 + 0x64) : 0);
+    o->sub_004309D0(0x7d, this ? (int)(m_pad00 + 0x64) : 0);
+    o->sub_004309D0(0x7e, this ? (int)(m_pad00 + 0x64) : 0);
+    o->sub_004309D0(0x7f, this ? (int)(m_pad00 + 0x64) : 0);
+    o->sub_004309D0(0x80, this ? (int)(m_pad00 + 0x64) : 0);
+    o->sub_004309D0(0xd9, this ? (int)(m_pad00 + 0x64) : 0);
+    return false;
 }
 
 // ============================================================================

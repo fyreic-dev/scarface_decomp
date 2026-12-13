@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtWin32Control.cpp (36 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtWin32Control.cpp (38 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 36 of 43 functions matched (83.72%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 38 of 43 functions matched (88.37%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -2377,6 +2377,112 @@ void Class_0065EF40::sub_0065EF40()
     sub_0065EC50(t2);
     m_Field10->sub_0064B220(1);
     sub_0065E450(t2, 1);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_10 (0x0065EFA0, 139 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Initializes render flags, uploads a constant vector and configures the device.
+// ============================================================================
+// bin: pc
+// va: 0x0065EFA0
+// what: Initializes render flags, uploads a constant vector and configures the device.
+// how: read
+// tool: claude-haiku
+extern "C" {
+    extern unsigned char DAT_00830A25;
+    extern unsigned char DAT_00830A26;
+    extern unsigned char DAT_00830A27;
+    extern unsigned char DAT_00830A29;
+}
+
+class ManagerClass {
+public:
+    void sub_0064B220(int arg);
+};
+
+class TargetClass {
+public:
+    char pad[0x10];
+    ManagerClass* field_10;
+
+    void sub_0065E080(void* obj);
+    void sub_0065EC50(void* obj);
+    void sub_0065E450(void* obj, int arg);
+    void sub_0065EFA0();
+};
+
+typedef void (__stdcall *VFn)(void* self, int a, float* b, int c);
+
+void TargetClass::sub_0065EFA0()
+{
+    DAT_00830A25 = 0;
+    DAT_00830A27 = 1;
+    DAT_00830A26 = 1;
+    DAT_00830A29 = 1;
+
+    void* p21c = *(void**)((char*)field_10 + 0x21c);
+    void* edi = *(void**)((char*)p21c + 0x10);
+
+    float buf[4] = { 0.0f, 0.5f, 1.0f, 0.003921568627f };
+    ((VFn*)(*(void***)edi))[94](edi, 0, buf, 1);
+
+    sub_0065E080(edi);
+    sub_0065EC50(edi);
+    field_10->sub_0064B220(1);
+    sub_0065E450(edi, 1);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_12 (0x0065F030, 105 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets two render flags and uploads zero, one half, one and one over 255 as a vector.
+// ============================================================================
+// bin: pc
+// va: 0x0065F030
+// what: Sets two render flags and uploads zero, one half, one and one over 255 as a vector.
+// how: read
+// tool: gpt-6.1-sol
+// sub_0065F030 (PC 0x0065F030, 105 bytes)
+
+extern "C" unsigned char DAT_00830A25;
+extern "C" unsigned char DAT_00830A29;
+
+class Iface_0065F030
+{
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79(); virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84(); virtual void v85(); virtual void v86(); virtual void v87(); virtual void v88(); virtual void v89(); virtual void v90(); virtual void v91(); virtual void v92(); virtual void v93();
+    virtual void v94(void* a, int b, float* c, int d); // +0x178
+};
+
+class Obj1_0065F030 { public: char m_pad[0x10]; Iface_0065F030* m_Field10; };
+class Obj2_0065F030 { public: char m_pad[0x21c]; Obj1_0065F030* m_Field21C; };
+class Class_0065E080 { public: void sub_0065E080(void* a); };
+class Class_0065EC50 { public: void sub_0065EC50(void* a); };
+
+class Class_0065F030
+{
+public:
+    void sub_0065F030();
+    char m_pad00[0x10];
+    Obj2_0065F030* m_Field10; // +0x10
+};
+
+void Class_0065F030::sub_0065F030()
+{
+    float arr[4];
+    DAT_00830A25 = 0;
+    DAT_00830A29 = 1;
+    Obj1_0065F030* o1 = m_Field10->m_Field21C;
+    Iface_0065F030* o2 = o1->m_Field10;
+    arr[0] = 0.0f;
+    arr[1] = 0.5f;
+    arr[2] = 1.0f;
+    arr[3] = 0.00392156886f;
+    typedef void (__stdcall *F)(void*,int,float*,int);
+    ((F)((*(void***)o2)[94]))(o2,0,arr,1);
+    ((Class_0065E080*)this)->sub_0065E080(o2);
+    ((Class_0065EC50*)this)->sub_0065EC50(o2);
 }
 
 // ============================================================================

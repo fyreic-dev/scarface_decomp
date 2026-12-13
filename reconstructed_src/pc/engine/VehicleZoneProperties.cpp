@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/VehicleZoneProperties.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/VehicleZoneProperties.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -59,6 +57,85 @@ VehicleZoneProperties* VehicleZoneProperties::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] VehicleZoneProperties::vfunc_04 (0x0062CE10, 231 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Refreshes references and binds embedded data from the resolved objects.
+// ============================================================================
+// bin: pc
+// va: 0x0062CE10
+// what: Refreshes references and binds embedded data from the resolved objects.
+// how: read
+// tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
+extern "C" char DAT_007E91DC[];
+extern "C" char DAT_007E90A8[];
+extern "C" char DAT_007B8C70[];
+extern "C" void* __cdecl sub_00443A00(void* p);
+extern "C" void* __cdecl sub_004447B0(void* p);
+extern "C" void* __cdecl sub_007027CC(void* a, int b, char* c, char* d, int e);
+
+class Obj50 {
+public:
+    void* m_00;
+    void sub_004BF5B0(void* p);
+};
+
+class Obj44 {
+public:
+    void sub_004CD840(void* p);
+};
+
+struct Unk_0062CE10_2 {
+    char pad_00[0x14]; /* off 0x0 */
+    int unk14;         /* off 0x14 */
+};
+
+class Class_0062CE10 {
+public:
+    void sub_0062CE10(int a1);
+    void sub_004444D0(int a1);
+    char m_pad00[0x34];
+    unsigned char m_34;
+    char m_pad35[3];
+    void* m_38;
+    void* m_3c;
+    char m_pad40[4];
+    Obj44 m_44;
+    char m_pad45[7];
+    void* m_4c;
+    Obj50 m_50;
+    void* m_54;
+    Obj50 m_58;
+    void* m_5c;
+};
+
+void Class_0062CE10::sub_0062CE10(int a1) {
+    this->sub_004444D0(a1);
+    unsigned char value = 0;
+    if (m_4c != 0) {
+        void* ptr = sub_004447B0(m_4c);
+        void* result = sub_007027CC(ptr, 0, DAT_007B8C70, DAT_007E91DC, 0);
+        m_50.sub_004BF5B0(result);
+        if (sub_00443A00(m_50.m_00) != 0) {
+            Unk_0062CE10_2* v = (Unk_0062CE10_2*)((char*)sub_00443A00(m_50.m_00) + 0x20);
+            m_38 = v;
+            value = (v->unk14 != 0);
+        }
+    }
+    m_34 = value;
+    if (m_54 != 0) {
+        void* ptr2 = sub_004447B0(m_54);
+        void* result2 = sub_007027CC(ptr2, 0, DAT_007B8C70, DAT_007E90A8, 0);
+        m_58.sub_004BF5B0(result2);
+        if (sub_00443A00(m_58.m_00) != 0) {
+            m_3c = (char*)sub_00443A00(m_58.m_00) + 0x20;
+        }
+    }
+    if (sub_00443A00(m_5c) != 0) {
+        m_44.sub_004CD840((char*)sub_00443A00(m_5c) + 0x34);
+    }
 }
 
 // ============================================================================

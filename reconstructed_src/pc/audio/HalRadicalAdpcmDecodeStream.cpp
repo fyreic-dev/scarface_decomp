@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/HalRadicalAdpcmDecodeStream.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/HalRadicalAdpcmDecodeStream.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 10 functions matched (70.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 10 functions matched (90.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -233,6 +233,83 @@ int Class_006F5560::sub_006F5560()
     r_esi += 8;
     r_eax = sub_006F13E0(r_esi, r_eax);
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] audio::HalRadicalAdpcmDecodeStream::vfunc_07 (0x006F55A0, 82 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Computes a block's starting position and size and forwards them to the linked object.
+// ============================================================================
+// bin: pc
+// va: 0x006F55A0
+// what: Computes a block's starting position and size and forwards them to the linked object.
+// how: read
+// tool: gpt-6.1-sol
+// verify: python portal/verify.py reports/to_submit/pc_006F55A0.cpp --va 0x006F55A0 --bin pc --match sub_006F55A0@Self
+extern "C" unsigned __cdecl sub_006F1490(void*,int);
+struct Obj {
+ virtual void v0();virtual void v1();virtual void v2();virtual void v3();
+ virtual void v4();virtual void v5();virtual void v6();virtual void v7(int,int,unsigned);
+};
+struct Format {
+ unsigned word;
+ __forceinline unsigned size(int n) {unsigned r=sub_006F1490(this,n);return((word>>4)&31)*(r>>5)*20;}
+};
+struct Self {
+ int pad;Obj*obj;Format fmt;int value,start;unsigned bytes;
+ void sub_006F55A0(int,int,int);
+};
+void Self::sub_006F55A0(int a,int b,int c) {
+ unsigned n=fmt.size(c);
+ value=a;
+ bytes=n;
+ start=a-n+c;
+ obj->v7(start,b,n);
+}
+
+// ============================================================================
+// [VERIFIED] audio::HalRadicalAdpcmDecodeStream::vfunc_06 (0x006F5600, 89 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Derives a block length from packed settings and starts a transfer from the computed position.
+// ============================================================================
+// bin: pc
+// va: 0x006F5600
+// what: Derives a block length from packed settings and starts a transfer from the computed position.
+// how: read
+// tool: gpt-6.1-sol
+extern "C" unsigned int __cdecl sub_006F1490(void* p, int n);
+
+struct Obj2 {
+  virtual void v0();
+  virtual void v1();
+  virtual void v3();
+  virtual void v5();
+  virtual void v2();
+  virtual void v4();
+  virtual void v6(int a, int b,unsigned c);
+};
+
+struct Self {
+  char pad[4];
+  Obj2* f4;
+  unsigned int f8;
+  int fc;
+  int f10;
+  int f14;
+  int f18;
+  int f1c;
+  void sub_006F5600(int p1, int p2, int p3);
+};
+
+void Self::sub_006F5600(int p1, int p2, int p3) {
+  unsigned int r = sub_006F1490(&f8, p3);
+  unsigned int k = ((f8 >> 4) & 0x1f) * (r >> 5) * 20;
+  fc = p1;
+  int m = p1 - k;
+  f14 = k;
+  f10 = m + p3;
+  f1c = 3;
+  f4->v6(m + p3, p2,k);
 }
 
 // ============================================================================

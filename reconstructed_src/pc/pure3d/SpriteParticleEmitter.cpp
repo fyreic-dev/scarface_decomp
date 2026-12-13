@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/SpriteParticleEmitter.cpp (12 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/SpriteParticleEmitter.cpp (14 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12 of 17 functions matched (70.59%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 14 of 17 functions matched (82.35%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -53,6 +53,136 @@ int SpriteParticleEmitter::vfunc_19()
     return m_Field148;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::SpriteParticleEmitter::vfunc_08 (0x00686A90, 288 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Draws this object when enabled, temporarily applying its alpha and blend settings to the renderer and restoring them afterward.
+// ============================================================================
+// bin: pc
+// va: 0x00686A90
+// what: Draws this object when enabled, temporarily applying its alpha and blend settings to the renderer and restoring them afterward.
+// how: read
+// tool: gpt-6.1-sol
+struct Object;
+struct Hook {
+ virtual void v0();virtual void v1();virtual void v2();virtual void v3();
+ virtual void v4();virtual void v5();
+};
+struct Draw {
+ virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();
+ virtual void v5(Object*);
+};
+struct Renderer {
+virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17();
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual void v24();
+virtual void v25();
+virtual void v26();
+virtual void v27();
+virtual void v28();
+virtual void v29();
+virtual void v30();
+virtual void v31();
+virtual void v32();
+virtual void v33();
+virtual void v34();
+virtual void v35();
+virtual void v36();
+virtual void v37();
+virtual void v38();
+virtual void v39();
+virtual void v40();
+virtual void v41();
+virtual void v42();
+virtual void v43();
+virtual void v44();
+virtual void v45();
+virtual void v46();
+virtual void v47();
+virtual void v48();
+virtual void v49();
+virtual void v50();
+virtual void v51();
+virtual void v52();
+virtual void v53();
+virtual void v54();
+virtual void v55();
+virtual void v56();
+virtual void v57();
+virtual void v58();
+virtual void v59();
+virtual void v60();
+virtual void v61();
+virtual void v62();
+virtual void v63();
+virtual void v64();
+virtual void v65();
+virtual void v66();
+virtual void v67();
+virtual void v68(int);
+virtual int v69();
+virtual void v70(bool);
+virtual bool v71();
+virtual void v72();
+virtual void v73();
+virtual void v74();
+virtual void v75();
+virtual void v76();
+virtual void v77();
+virtual void v78();
+virtual void v79();
+virtual void v80();
+virtual void v81();
+virtual void v82();
+virtual void v83();
+virtual void v84();
+virtual void v85();
+virtual void v86(bool);
+virtual bool v87();
+};
+extern "C" Renderer* DAT_00831684;
+struct Object {
+ char p0[120];Hook* hook;char p7c[12];Draw* draw;char p8c[17];bool blend;bool alpha;char p9f[145];char enabled;
+ void sub_00686A90();
+};
+void Object::sub_00686A90(){
+ if(enabled!=1 || !draw)return;
+ if(hook)hook->v4();
+ bool oldalpha=DAT_00831684->v71();
+ if(oldalpha!=alpha)DAT_00831684->v70(alpha);
+ int oldblend=DAT_00831684->v69();
+ if(!blend && oldblend!=1)DAT_00831684->v68(1);
+ bool oldflag=DAT_00831684->v87();
+ if(oldflag)DAT_00831684->v86(false);
+ draw->v5(this);
+ if(oldflag)DAT_00831684->v86(true);
+ if(!blend && oldblend!=1)DAT_00831684->v68(oldblend);
+ if(oldalpha!=alpha)DAT_00831684->v70(oldalpha);
+ if(hook)hook->v5();
 }
 
 // ============================================================================
@@ -351,6 +481,69 @@ extern "C" int __fastcall sub_00686D10(char* value, int unused, int obj)
     ((C_006614d0*)(int)&v_l64)->sub_006614D0((unsigned int)((int)value + 56), (unsigned int)((int)value + 232));
     memcpy((void*)obj, (void*)(int)&v_l64, (unsigned int)64);
     return obj;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::SpriteParticleEmitter::vfunc_21 (0x00688080, 89 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably moves nonzero array entries into a target buffer and clears them, then resets a counter and calls a method.
+// ============================================================================
+// bin: pc
+// va: 0x00688080
+// what: Probably moves nonzero array entries into a target buffer and clears them, then resets a counter and calls a method.
+// how: read
+// tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
+// Same machine code as sub_00217490 (Proto 0x00217490), which was matched first;
+// its addresses and names were swapped for this function's.
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
+
+// sub_00688080 (Proto 0x00688080, 89 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object {
+    void sub_006608C0();
+};
+
+struct Unk_00688080 {
+    char pad_00[0x7C]; /* off 0x0 */
+    void *unk7C;       /* off 0x7C */
+    char pad_80[0xC8]; /* off 0x80 */
+    unsigned int unk148; /* off 0x148 */
+    char pad_14C[0x78];  /* off 0x14C */
+    int *unk1C4;         /* off 0x1C4 */
+};
+
+struct Unk_00688080_2 {
+    char pad_00[0x8]; /* off 0x0 */
+    int unk08;        /* off 0x8 */
+    int *unk0C;       /* off 0xC */
+};
+
+class Class_00688080 {
+  public:
+    void sub_00688080();
+};
+
+void Class_00688080::sub_00688080() {
+    Unk_00688080 *self = (Unk_00688080 *)this;
+    Unk_00688080_2 *obj = (Unk_00688080_2 *)self->unk7C;
+    unsigned int i;
+    int value;
+    int *slot;
+
+    for (i = 0; i < self->unk148; i++) {
+        value = self->unk1C4[i];
+        slot = &self->unk1C4[i];
+        if (value) {
+            obj->unk0C[obj->unk08] = value;
+            obj->unk08 += 1;
+            *slot = 0;
+        }
+    }
+    self->unk148 = 0;
+    ((Object *)self + 0xA8)->sub_006608C0();
 }
 
 // ============================================================================

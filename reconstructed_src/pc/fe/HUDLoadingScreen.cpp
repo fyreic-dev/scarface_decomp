@@ -1,13 +1,94 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDLoadingScreen.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDLoadingScreen.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] HUDLoadingScreen::vfunc_29 (0x005D5E00, 164 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably looks up named resources into a three-entry array, resets three named objects, then stores three more lookups.
+// ============================================================================
+// bin: pc
+// va: 0x005D5E00
+// what: Probably looks up named resources into a three-entry array, resets three named objects, then stores three more lookups.
+// how: read
+// tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
+extern "C" int __cdecl sub_004C0D70(const char* name, int idx);
+extern "C" void* __cdecl sub_00438F20(int h);
+extern "C" char DAT_007563B4[];
+extern "C" char DAT_007563A4[];
+extern "C" char DAT_00756398[];
+extern "C" char DAT_00756388[];
+extern "C" char DAT_0075637C[];
+
+struct Obj_005D5E00
+{
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17(int a);
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29(int a);
+};
+
+class Class_005D5E00
+{
+public:
+    void sub_005D5E00();
+    void sub_005A3870();
+    char m_pad00[0x70];
+    int m_Field70[3];
+    int m_Field7C;
+    int m_Field80;
+    int m_Field84;
+};
+
+void Class_005D5E00::sub_005D5E00()
+{
+    sub_005A3870();
+    int i;
+    for (i = 0; i < 3; i++) {
+        m_Field70[i] = (int)sub_00438F20(sub_004C0D70(DAT_007563B4, i + 1));
+    }
+    for (i = 1; i <= 3; i++) {
+        Obj_005D5E00* o = (Obj_005D5E00*)sub_00438F20(sub_004C0D70(DAT_007563A4, i));
+        o->v17(0);
+        o->v29(0);
+    }
+    m_Field7C = (int)sub_00438F20((int)DAT_00756398);
+    m_Field80 = (int)sub_00438F20((int)DAT_00756388);
+    m_Field84 = (int)sub_00438F20((int)DAT_0075637C);
+}
 
 // ============================================================================
 // [VERIFIED] HUDLoadingScreen::vfunc_35 (0x005D5EB0, 107 B)
@@ -333,5 +414,85 @@ bool Class_005D65A0::sub_005D65A0(int a1)
     ((Object*)DAT_00827508)->sub_005A5B60(71, 0);
     sub_005D62E0(0);
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] HUDLoadingScreen::vfunc_45 (0x005D6680, 223 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Handles HUD deactivation and restores two other elements when required.
+// ============================================================================
+// bin: pc
+// va: 0x005D6680
+// what: Handles HUD deactivation and restores two other elements when required.
+// how: read
+// tool: gpt-6.1-sol
+struct VB {
+    virtual void v0(int); virtual void v1(int); virtual void v2(int); virtual void v3(int); virtual void v4(int);
+    virtual void v5(int); virtual void v6(int); virtual void v7(int); virtual void v8(int); virtual void v9(int);
+    virtual void v10(int); virtual void v11(int); virtual void v12(int); virtual void v13(int); virtual void v14(int);
+    virtual void v15(int); virtual void v16(int); virtual void v17(int); virtual void v18(int); virtual void v19(int);
+    virtual void v20(int); virtual void v21(int); virtual void v22(int); virtual void v23(int); virtual void v24(int);
+    virtual void v25(int); virtual void v26(int); virtual void v27(int); virtual void v28(int); virtual void v29(int);
+    virtual void v30(int); virtual void v31(int); virtual void v32(int); virtual void v33(int); virtual void v34(int);
+    virtual void v35(int); virtual void v36(int); virtual void v37(int); virtual void v38(int); virtual void v39(int, int, int);
+};
+
+struct HUDElement2 {
+    bool DeactivateElement(int);
+};
+
+struct HUDLoadingScreen {
+    void sub_005D62E0(int);
+    char pad_00[0x60];
+    unsigned char m_flags60;     // +0x60
+    char pad_61[0x0f];
+    VB* m_p70;                   // +0x70
+    VB* m_p74;                   // +0x74
+    VB* m_p78;                   // +0x78
+    VB* m_p7c;                   // +0x7c
+    VB* m_p80;                   // +0x80
+    VB* m_p84;                   // +0x84
+    char pad_88[4];
+    int m_8c;                    // +0x8c
+    int m_90;                    // +0x90
+};
+
+extern "C" char DAT_00822C02;
+extern "C" char DAT_00829E58;
+struct Manager {void sub_005A5B60(int,int);};
+extern "C" Manager* DAT_00827508;
+extern "C" char DAT_0074FD60[];
+extern "C" void __cdecl sub_0042CBC0(void);
+extern "C" void __fastcall sub_005A5B60(void* self, void* dummy, int a, int b);
+extern "C" void __fastcall sub_005D62E0(void* self, void* dummy, int a);
+
+extern "C" unsigned char __fastcall sub_005D6680(HUDLoadingScreen* self, void* dummy, int a1)
+{
+    VB** p;
+    int n;
+    if (!DAT_00822C02 && !DAT_00829E58) {
+        self->m_flags60 |= 2;
+        return 1;
+    }
+    if (((HUDElement2*)self)->DeactivateElement(a1)) return 1;
+    self->m_8c = 0;
+    self->m_90 = 0;
+    p = (VB**)&self->m_p70;
+    for (n = 3; n != 0; n--) {
+        (*p)->v29(0);
+        p++;
+    }
+    self->m_p7c->v29(0);
+    if (self->m_p80) self->m_p80->v29(0);
+    if (self->m_p84) {
+        self->m_p84->v39((int)DAT_0074FD60, 0, 0);
+        self->m_p84->v29(0);
+    }
+    sub_0042CBC0();
+    DAT_00827508->sub_005A5B60(0x46,1);
+    DAT_00827508->sub_005A5B60(0x47,1);
+    DAT_00829E58 = 0;
+    self->sub_005D62E0(1);
+    return 0;
 }
 

@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CameraManager.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CameraManager.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -59,6 +57,38 @@ CameraManager* CameraManager::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] CameraManager::vfunc_04 (0x0055F2B0, 371 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Looks up several named objects and stores the results of runtime type checks.
+// ============================================================================
+// bin: pc
+// va: 0x0055F2B0
+// what: Looks up several named objects and stores the results of runtime type checks.
+// how: read
+// tool: gpt-6.1-sol
+extern "C" char DAT_00745E04[], DAT_007CE700[], DAT_007B8C70[], DAT_00746F14[], DAT_00746F08[], DAT_00746EFC[], DAT_00730B2C[];
+extern "C" void* __cdecl sub_00444540(const char*,int);
+extern "C" void* __cdecl sub_007027CC(void*,int,void*,void*,int);
+struct Object {
+ char pad[0xC4];
+ void *c4,*c8,*cc,*d0,*d4,*d8,*dc,*e0,*e4;
+ void sub_004444D0(int);
+ void sub_0055F2B0(int);
+};
+void Object::sub_0055F2B0(int arg) {
+ sub_004444D0(arg);
+ { void* p=sub_00444540(DAT_00745E04,0); d0=sub_007027CC(p,0,DAT_007B8C70,DAT_007CE700,0); }
+ { void* p=sub_00444540(DAT_00745E04,0); c4=sub_007027CC(p,0,DAT_007B8C70,DAT_007CE700,0); }
+ { void* p=sub_00444540(DAT_00745E04,0); c8=sub_007027CC(p,0,DAT_007B8C70,DAT_007CE700,0); }
+ { void* p=sub_00444540(DAT_00745E04,0); cc=sub_007027CC(p,0,DAT_007B8C70,DAT_007CE700,0); }
+ { void* p=sub_00444540(DAT_00745E04,0); d4=sub_007027CC(p,0,DAT_007B8C70,DAT_007CE700,0); }
+ { void* p=sub_00444540(DAT_00746F14,0); d8=sub_007027CC(p,0,DAT_007B8C70,DAT_007CE700,0); }
+ { void* p=sub_00444540(DAT_00746F08,0); dc=sub_007027CC(p,0,DAT_007B8C70,DAT_007CE700,0); }
+ { void* p=sub_00444540(DAT_00746EFC,0); e0=sub_007027CC(p,0,DAT_007B8C70,DAT_007CE700,0); }
+ { void* p=sub_00444540(DAT_00730B2C,0); e4=sub_007027CC(p,0,DAT_007B8C70,DAT_007CE700,0); }
 }
 
 // ============================================================================

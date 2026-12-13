@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/NISVehicleAnimationAction.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/NISVehicleAnimationAction.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 5 functions matched (40.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -104,5 +104,61 @@ NISVehicleAnimationAction* NISVehicleAnimationAction::vfunc_03(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] NISVehicleAnimationAction::vfunc_12 (0x00592F20, 196 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Tests a time range and checks whether the current sequence has remaining entries.
+// ============================================================================
+// bin: pc
+// va: 0x00592F20
+// what: Tests a time range and checks whether the current sequence has remaining entries.
+// how: read
+// tool: gpt-6.1-sol
+extern "C" char* DAT_0080ecf4;
+extern "C" float __fastcall sub_00440FA0(void* self);
+extern "C" float __cdecl sub_00591A50(float a, void* b, int c);
+extern "C" bool __fastcall sub_00592610(void* self);
+
+struct Q {
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+  virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+  virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+  virtual void v12(); virtual void v13(); virtual void v14(float a);
+  virtual void v15(); virtual void v16(); virtual void v17(float* a, float* b);
+  virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
+  virtual void v22(); virtual void v23(); virtual void v24(); virtual bool v25();
+  virtual void v26(); virtual int v27();
+};
+
+struct X {
+  char pad0[0x50];
+  void* p50;
+  char pad1[4];
+  Q* p58;
+  char sub_00592F20(int unused);
+};
+
+char X::sub_00592F20(int unused) {
+  if (!p58) return false;
+  float a = sub_00440FA0((char*)DAT_0080ecf4 + 0xa8);
+  a = sub_00591A50(a, p50, p58->v27());
+  float lo;
+  float hi;
+  bool bl = false;
+  p58->v17(&hi, &lo);
+  if (a <= lo) {
+    if (p50) {
+      p58->v14(a);
+      bl = true;
+    }
+  } else {
+    bl = sub_00592610(this);
+  }
+  p58->v9();
+  if (bl) return true;
+  char* p = *(char**)(DAT_0080ecf4 + 0xac);
+  return *(unsigned*)(p + 0xcc) < *(unsigned*)(p + 0xc8);
 }
 
