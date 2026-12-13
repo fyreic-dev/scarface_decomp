@@ -547,6 +547,8 @@ What to know when writing one:
   the callee's code. `__declspec(noinline)` keeps it a call. Never write `__fastcall`.
 * **The callee** needs a caller below it in the same file: a `static` function nobody calls is not
   compiled at all. One real caller was enough here; when a register differs, add the game's other callers.
+* How many arguments travel in registers is the compiler's choice: 0x00493510 gets one of its three in
+  `edx`; a small test helper gets all three (`ecx`, `edx`, `eax`) and is reached with a jump.
 * So a callee and its callers are one piece of work. Match the callee first, then every caller reuses
   its body.
 * Others had found the caller half already: 22 matched functions call such a callee, each with a
@@ -581,7 +583,8 @@ an early return, a value picked with `?:`) and five pairs of operands: 120 compi
 | `a != b` | `fucompp`, `test ah, 0x44` / `jnp` | `test ah, 0x44` / `jp` |
 
 * **The left side is the one loaded.** `fld a` then `fcomp b`: the compiler does not swap the two to suit
-  itself, so `a < b` and `b > a` are different bytes, and so are `a < b` and `!(a >= b)`.
+  itself, so `a < b` and `b > a` are different bytes, and so are `a < b` and `!(a >= b)`. (`==` and `!=` load
+  both, the right side first, then `fucompp`.)
 * The exception is a value picked between two things already on the float stack (an inline minimum or
   maximum): there the one that stays loaded can come first. Read the mask and the jump, then see which value
   is kept on each path.
@@ -658,6 +661,9 @@ compares, reads the flags and pops afterwards (`fcomp st(1)`, `fnstsw ax`, `fstp
 Seen in all eleven variants of 0x0054CD70 that were compiled both ways. A helper that compiles your file
 for a side-by-side view must use the flag the checker settled on, or it shows differences that are not
 there.
+
+Every table in the sections above is checked by `portal/tests/test_compiler_facts.py`, which compiles
+each case again wherever the compiler can run.
 
 ### Tools
 
