@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11983 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11985 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11,983 of 16,952 functions matched (70.69%). NOT COMPLETE YET.
-// The 4,969 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11,985 of 16,952 functions matched (70.70%). NOT COMPLETE YET.
+// The 4,967 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -32229,6 +32229,31 @@ void Class_0042EB50::sub_0042EB50()
         ((Object*)m_Field14)->vfunc_01();
         return;
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0042EBA0 = GetListTail (0x0042EBA0, 9 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_0042EBA0 (PC 0x0042EBA0, 9 bytes)
+
+struct Node_0042E950
+{
+    Node_0042E950* m_Next;
+    int m_Field04;
+    int m_Field08;
+};
+
+static __declspec(noinline) Node_0042E950* sub_0042E950(Node_0042E950* node)
+{
+    while (node->m_Next)
+        node = node->m_Next;
+    return node;
+}
+
+Node_0042E950* sub_0042EBA0(Node_0042E950* node)
+{
+    return sub_0042E950(node);
 }
 
 // ============================================================================
@@ -408901,6 +408926,33 @@ extern "C" int __cdecl sub_006FE510(int a4)
     }
     t1008 = (int)(t1004 - t1003);
     return (int)(t1008);
+}
+
+// ============================================================================
+// [VERIFIED] sub_006FE670 (0x006FE670, 9 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0042EBA0 (PC 0x0042EBA0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_006FE670 (PC 0x006FE670, 9 bytes)
+
+struct Node_006FE630
+{
+    Node_006FE630* m_Next;
+    int m_Field04;
+    int m_Field08;
+};
+
+static __declspec(noinline) Node_006FE630* sub_006FE630(Node_006FE630* node)
+{
+    while (node->m_Next)
+        node = node->m_Next;
+    return node;
+}
+
+Node_006FE630* sub_006FE670(Node_006FE630* node)
+{
+    return sub_006FE630(node);
 }
 
 // ============================================================================

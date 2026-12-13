@@ -1,14 +1,14 @@
 {
   "schema": "scarface_progress_v1",
-  "updated_at": "2026-12-12 04:32:11",
+  "updated_at": "2026-12-12 19:20:30",
   "compiler": "Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86",
   "verified": {
-    "pc": 17801,
+    "pc": 17803,
     "xb": 13805,
     "proto": 12776,
     "ps2": 3793,
-    "total": 31606,
-    "bytes": 1799556,
+    "total": 31608,
+    "bytes": 1799574,
     "ps2_bytes": 36032,
     "stubs": 2230
   },
@@ -33,10 +33,10 @@
       "total": 3032
     },
     "named": {
-      "pc": 5900,
+      "pc": 5901,
       "xb": 2928,
       "proto": 2395,
-      "total": 8828
+      "total": 8829
     }
   },
   "described": {
@@ -54,49 +54,49 @@
     }
   },
   "size_buckets": {
-    "1-9 B": 3655,
+    "1-9 B": 3657,
     "10-19 B": 4281,
     "20-39 B": 10525,
     "40-79 B": 7526,
     "80+ B": 5619
   },
   "contributors": {
-    "RRutherrfordd (Founder)": 39407,
+    "RRutherrfordd (Founder)": 39409,
     "NoahBPeterson": 6198,
     "dnb4ever": 2448,
     "lemiur": 122
   },
   "unattributed": 0,
   "queue": {
-    "pc": 6018,
+    "pc": 6016,
     "xb": 0,
     "proto": 0,
     "ps2": 0,
-    "total": 6018,
+    "total": 6016,
     "tiers": {
-      "TIER_1_QUICK": 14,
+      "TIER_1_QUICK": 12,
       "TIER_2_SMALL": 110,
       "TIER_3_MEDIUM": 549,
       "TIER_4_LARGE": 5345
     },
-    "bytes": 1987132,
+    "bytes": 1987114,
     "stubs": 0
   },
   "good_first": [
-    {
-      "id": "pc_006ED680",
-      "bin": "pc",
-      "va": "PC 0x006ED680",
-      "symbol": "om::TRbTree<audio::SeqBuss, 0>::Comp<audio::SeqBuss, 0, om::Name<om::CaseSensitive32BitKey>>::vfunc_00",
-      "size": 29,
-      "why": "the game's class information names it",
-      "kind": "named"
-    },
     {
       "id": "pc_006ED660",
       "bin": "pc",
       "va": "PC 0x006ED660",
       "symbol": "om::TRbTree<audio::SeqTrack, 0>::Comp<audio::SeqTrack, 0, om::Name<om::CaseSensitive32BitKey>>::vfunc_00",
+      "size": 29,
+      "why": "the game's class information names it",
+      "kind": "named"
+    },
+    {
+      "id": "pc_006ED680",
+      "bin": "pc",
+      "va": "PC 0x006ED680",
+      "symbol": "om::TRbTree<audio::SeqBuss, 0>::Comp<audio::SeqBuss, 0, om::Name<om::CaseSensitive32BitKey>>::vfunc_00",
       "size": 29,
       "why": "the game's class information names it",
       "kind": "named"
@@ -121,9 +121,9 @@
     }
   ],
   "pc_game": {
-    "verified": 17801,
+    "verified": 17803,
     "functions": 23819,
-    "verified_bytes": 1104438,
+    "verified_bytes": 1104456,
     "bytes": 3091570,
     "described": 5170,
     "readable": 219

@@ -5,8 +5,22 @@
   <link href="https://scarface-decomp.pages.dev/feed.xml" rel="self"/>
   <link href="https://scarface-decomp.pages.dev/"/>
   <id>tag:scarface-decomp.pages.dev,2026:matches</id>
-  <updated>2026-12-12T04:32:11Z</updated>
+  <updated>2026-12-12T19:20:30Z</updated>
   <author><name>Scarface decomp contributors</name></author>
+  <entry>
+    <title>sub_006FE670 (PC, 9 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006FE670"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006FE670</id>
+    <updated>2026-12-12T19:20:30Z</updated>
+    <summary>0x006FE670 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_0042EBA0 (PC, 9 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0042EBA0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0042EBA0</id>
+    <updated>2026-12-12T19:19:12Z</updated>
+    <summary>0x0042EBA0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
   <entry>
     <title>AirplaneObject::vfunc_57 (PC, 128 bytes) by RRutherrfordd (Founder)</title>
     <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063A0A0"/>
@@ -342,19 +356,5 @@
     <id>tag:scarface-decomp.pages.dev,2026:pc:0x005D52D0</id>
     <updated>2026-12-12T03:13:44Z</updated>
     <summary>Tears down the vice cop screen. 0x005D52D0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005D3F20 (PC, 107 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005D3F20"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005D3F20</id>
-    <updated>2026-12-12T03:13:41Z</updated>
-    <summary>Tears down the target screen. 0x005D3F20 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005D0830 (PC, 161 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005D0830"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005D0830</id>
-    <updated>2026-12-12T03:13:39Z</updated>
-    <summary>Makes an inventory menu item with its animation. 0x005D0830 in the PC version, matched byte for byte with its original.</summary>
   </entry>
 </feed>

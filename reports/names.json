@@ -79592,6 +79592,11 @@
       "name": "pure3d::Image8::GetPalette",
       "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
       "why": "Paired with xb:0x002D64A0 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tImage8 is this game's pure3d::Image8: after their base class (tImage there with 11 slots, pure3d::Image here with 15), each has 8 slots of its own. Slot 16 of tImage8 is GetPalette in that map, which lines up with slot 20 here."
+    },
+    "pc:0x0042EBA0": {
+      "name": "GetListTail",
+      "by": "RRutherrfordd (Founder)",
+      "why": "It only forwards to the helper that follows `m_Next` until it hits null and returns that node, i.e. the last node of the singly linked list. (suggested by claude-opus-5-5)"
     }
   },
   "members": {

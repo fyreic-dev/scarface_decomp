@@ -1,5 +1,29 @@
 [
   {
+    "time": "2026-12-12 19:20:40",
+    "user": "RRutherrfordd (Founder)",
+    "action": "NAMED",
+    "symbol": "GetListTail",
+    "va": "PC 0x0042EBA0",
+    "bytes": "sub_0042EBA0"
+  },
+  {
+    "time": "2026-12-12 19:20:30",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "1 look-alike(s) of sub_0042EBA0",
+    "va": "PC 0x0042EBA0",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-12 19:20:23",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_0042EBA0",
+    "va": "PC 0x0042EBA0",
+    "bytes": "9/9 B"
+  },
+  {
     "time": "2026-12-12 04:32:11",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1972,30 +1996,6 @@
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
     "symbol": "6 function(s) submitted by RRutherrfordd (Founder)",
-    "va": "",
-    "bytes": "checked again on import"
-  },
-  {
-    "time": "2026-12-10 19:43:20",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "2 function(s) submitted by RRutherrfordd (Founder)",
-    "va": "",
-    "bytes": "checked again on import"
-  },
-  {
-    "time": "2026-12-10 19:05:43",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "19 function(s) submitted by RRutherrfordd (Founder)",
-    "va": "",
-    "bytes": "checked again on import"
-  },
-  {
-    "time": "2026-12-10 18:38:35",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "57 function(s) submitted by RRutherrfordd (Founder)",
     "va": "",
     "bytes": "checked again on import"
   }
