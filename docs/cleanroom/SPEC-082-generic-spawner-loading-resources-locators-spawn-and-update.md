@@ -44,7 +44,7 @@ When resources acquired (+0xE8) is false, the result is false. Otherwise:
 2. A loop with a signed index from 0 while less than the count: the counter goes up by one when all three
    hold, tested in this order: the element is not null; its bit in the acquired-characters field (+0xA8) is
    set; the element is loaded.
-3. When the most-characters limit (+0x80) is less than or equal to 0 and the counter is less than the count,
+3. When the most-characters limit (+0x80) is at most 0 and the counter is less than the count,
    the result is true.
 4. Otherwise (written as an `else if`, so it is also reached when the limit is not positive but the counter
    is not below the count): when the counter is less than the minimum of (the size of the character
@@ -77,7 +77,7 @@ bytes. One 4-byte local (the usage).
    The game computes (usage or 1) once before the loop and shares the bit-setting code between the two arms.
 
    **Block B, otherwise.** For the characters:
-   - When the limit (+0x80) is less than or equal to 0: a local count is the size; a loop from 0 while less
+   - When the limit (+0x80) is at most 0: a local count is the size; a loop from 0 while less
      than the count calls 0x005F7980 on each element with the usage and sets its bit.
    - Otherwise: a local "chosen" counter 0; a local "to choose" is the minimum of (the size converted to
      `int`, the limit); while chosen is less than to choose: a local choice is 0x00401330 (0, size minus 1)
@@ -109,7 +109,7 @@ test of the bit.
    16 (+0x40) returns.
 6. A local vector is the camera position minus the locator. A local distance is its length (z product, then
    y, then x; then the square root).
-7. When the distance is less than or equal to the spawn distance (+0xE0):
+7. When the distance is at most the spawn distance (+0xE0):
    - When "allow spawning on camera" (+0x13A) is true, found becomes true.
    - Otherwise, with three constant statics 15.0, 25.0 and 10.0 folded into the code: a local smallest
      distance is the minimum of (25.0, spawn distance minus 10.0) — the float minimum: the first tested
@@ -124,7 +124,7 @@ test of the bit.
       the index narrowed to 16 bits). Two constant statics, 3.0 and 4.0, are declared inside the loop and
       folded.
    3. Found becomes false and the loop ends when both hold: (the character is not dead, 0x00572C30 on it,
-      or its slot 48 (+0xC0) returns a time less than or equal to 3.0); and the squared length of (the
+      or its slot 48 (+0xC0) returns a time at most 3.0); and the squared length of (the
       character's position (+0x64) minus the locator) is less than 4.0.
    4. When found is still true: the position argument's target takes the locator; the direction argument's
       target takes the camera-minus-locator vector; its y is set to 0; `math::Vector::NormalizeSafe` is
@@ -208,14 +208,14 @@ Otherwise, when the character templates are not empty:
       count is the time-of-day count. A loop from 0 while less than the count:
       - a local turn-on is the record's first byte times 10 and a local turn-off its second byte times 10,
         both as `int`;
-      - a local flag: when turn-on is less than turn-off, it is (turn-on less than or equal to the time, and
-        the time less than or equal to turn-off); otherwise it is (turn-on less than or equal to the time,
-        or the time less than or equal to turn-off);
+      - a local flag: when turn-on is less than turn-off, it is (turn-on at most the time, and
+        the time at most turn-off); otherwise it is (turn-on at most the time,
+        or the time at most turn-off);
       - when the flag is true: the current multiplier becomes the record's third byte, as `int` then float,
         divided by 10.0 (the game multiplies by 0.1 at 0x00730C8C); on time and off time take the record's
         first and second bytes; the loop ends.
 4. When the enabled bit (bit 0 of +0x77) is clear, or nest allows is false, or the current multiplier is
-   less than or equal to 0, tested in that order: resources acquired (+0xE8) takes the result of 0x005FB120
+   at most 0, tested in that order: resources acquired (+0xE8) takes the result of 0x005FB120
    with (centre, resources acquired, true), and the function returns.
 
 ### 5.2 Resources
@@ -237,8 +237,7 @@ Otherwise, when the character templates are not empty:
 5. A local flag, **timer expired**, the result of the static 0x006043D0 (caller cleans up) with (address of
    the respawn timer (+0x104), time before respawn (+0x100)).
 6. A local flag, **need to respawn**, false.
-   - When the count before respawn (+0xFC) is greater than 0: it becomes true when alive now is less than or
-     equal to that count and (the respawn timer equals 0xFFFFFFFF or timer expired is true).
+   - When the count before respawn (+0xFC) is greater than 0: it becomes true when alive now is at most that count and (the respawn timer equals 0xFFFFFFFF or timer expired is true).
    - Otherwise it becomes true when the respawn timer equals 0xFFFFFFFF or timer expired is true.
 7. When need to respawn is true and alive now is less than 0x005F9E80 (), done respawning (+0x108) is
    cleared.

@@ -591,7 +591,7 @@ update.
    steering heading +0x88) `+` (my reach `*` the last steering heading `* 0.5f`); axis `=` the last steering
    heading; half length `=` my reach `* 0.5f`; radius `=` block's half width `*` width scale. (A debug
    rectangle follows; compiled out.)
-10. `for` (`int` i `= 0`; i `<` cars; `++`i) — the set is fetched again through 0x004BF5D0 each time; element
+10. A loop over the cars, with a signed counter that starts at 0, runs while it is less than the count, and is stepped with the pre-increment form — the set is fetched again through 0x004BF5D0 each time; element
     [i] is read from the set's array (+0x30) with the index as a `short`, and `static_cast` to
     `VehicleObject*` **other**:
     1. `if` (other `!=` the vehicle +0x94 `&&` other's vehicle type +0xC8 `== 1`) — a block:

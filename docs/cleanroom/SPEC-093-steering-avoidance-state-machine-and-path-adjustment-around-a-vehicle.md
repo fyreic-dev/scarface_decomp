@@ -61,13 +61,16 @@ stack (§1.3 step 4).
 - Update: the state 1 is asked for (0x004ABE50 with 1) when all four of these hold, tested in this order:
   1. the squared length of the wanted direction (`math::Vector::MagnitudeSqr` on +0x18, a call) is greater
      than 0.00001 (the float at 0x0073F05C);
-  2. the push-out y is less than 0.9;
+  2. the push-out y is less than 0.9 (the float at 0x0075F8FC);
   3. the push-out length is greater than 0.00001;
-  4. the dot product of the push-out and the wanted direction is less than −0.9. It is summed z, y, x, each
-     product with the push-out's component as the first factor.
+  4. the dot product of the push-out and the wanted direction is less than −0.9 (the float at 0x0073C5A4).
+     It is summed z, y, x, each product with the push-out's component as the first factor.
 
   Return true either way.
 - Any other event: return false.
+
+The game tests the event against 1 first, then 0, then 2. A negative state returns false before any of
+this.
 
 ### 1.3 State 1, active
 
@@ -88,11 +91,15 @@ stack (§1.3 step 4).
 
 1. When the squared distance from +0x3C to the process data's position (0x0044E9A0 called on +0x3C) is
    greater than 100.0 (a float in the file's data at 0x007C8D2C): the state 2 is asked for; return true.
-2. A float **scale**: 1 shifted left by the failure count (+0x54), converted from `int` to float.
+2. A float **scale**: 1 shifted left by the failure count (+0x54), converted from `int` to float. For the
+   conversion the shifted value is stored in the stack slot of the function's own first argument (the
+   event), not in a local.
 3. When +0x48 is greater than twice the scale: the state 2 is asked for; return true. The game forms the
-   "twice" by adding the scale to itself and compares that with the member.
+   "twice" by adding the scale to itself and compares that with the member, as "twice the scale is less than
+   +0x48". Steps 1 and 3 share the one copy of "ask for state 2 and return".
 4. Otherwise:
-   1. When +0x50 is greater than the scale: +0x58 is turned over (true becomes false and false true); +0x30
+   1. When +0x50 is greater than the scale (tested as "the scale is less than +0x50", with the scale still
+      on the float stack from step 3): +0x58 is turned over (true becomes false and false true); +0x30
       is multiplied by −1.0; +0x50 is set to 0.
    2. **When the push-out length is greater than 0.00001** (still colliding): +0x4C is set to 0. Then:
       - A first dot product, of the push-out and the wanted direction (summed z, y, x, the push-out's
@@ -148,8 +155,9 @@ The vehicle is `LookUpHandle` of the id. Return false when it is null or its typ
 not 1, a wheeled vehicle. (The source finds the script object by id and converts it with a checked
 conversion; the game has just the handle look-up.)
 
-The vehicle's active object is 0x00636650 on the vehicle; its engine is the object at +0x48 of that; the
-engine's transform is the matrix at +0x34 of the engine, whose address is kept in a local. A local **box**
+The vehicle's active object is 0x00636650 on the vehicle; its engine is the object embedded at +0x48 of
+that (its address is formed by adding, nothing is loaded); the engine's transform is the matrix at +0x34 of
+the engine, whose address is kept in a local. A local **box**
 record is filled by 0x004D0B30 on the engine; return false when that returns false.
 
 ### 2.2 The box in world space
@@ -162,7 +170,7 @@ transform, in a loop of three.
 
 Locals: a **current node**, the path node index (the signed 8-bit +0x544) minus 1; two **face numbers**,
 both −1; an array of two **crossing points**, built by the compiler's array-construction helper 0x00401A90
-with (its address, 12, 2, the empty function 0x0046D130); a **found count**, 0; two points, **from** and
+with (its address, 12, 2, the empty function 0x0046D130), which removes its own four arguments; a **found count**, 0; two points, **from** and
 **to**. "To" starts as the position of the node at the current node. Every node is fetched with the index
 cut to 16 bits and sign-extended.
 
@@ -174,15 +182,14 @@ Then a loop:
    they go with (+0x08 and +0x0C). 0x004BF3D0 (plain, caller cleans up) with (the address of "from", of the
    ray direction, of the box, of the result) returns whether the ray meets the box.
 4. When it does:
-   - When the first distance is greater than or equal to 0.0 and less than or equal to the length: the face
+   - When the first distance is greater than or equal to 0.0 and at most the length: the face
      number at the found count takes the first face; the crossing point at the found count takes "from"
      plus (the ray direction times the first distance; 0x004015A0 into a temporary); the found count goes
      up by 1.
-   - Otherwise, when the first distance is less than or equal to 0.0 and the current node equals the path
+   - Otherwise, when the first distance is at most 0.0 and the current node equals the path
      node index minus 1 (the member read again): the face number takes the first face, the crossing point
      takes "from", and the found count goes up by 1.
-   - Then, in either case or neither: when the second distance is greater than or equal to 0.0 and less than
-     or equal to the length: the face number at the found count takes the second face; the crossing point
+   - Then, in either case or neither: when the second distance is greater than or equal to 0.0 and at most the length: the face number at the found count takes the second face; the crossing point
      takes "from" plus (the ray direction times the second distance, into a second temporary); the found
      count goes up by 1.
 5. When the found count is 2 or more, leave the loop. Otherwise the current node goes up by 1; the loop goes
@@ -201,14 +208,18 @@ face numbers are equal. The divisions are signed.
 1. When the path node index is not greater than the current node: the node at the path node index is removed
    (0x0044D3E0) once for each index from the path node index to the current node inclusive. The member is
    read again for every call.
-2. The box's first half-size has 0.25 added and its third has 0.75 added.
+2. The box's first half-size has 0.25 added (the float at 0x007652E4) and its third has 0.75 added (the
+   float at 0x00746138).
 3. For an index of 1 and then 0: the face number at the index is divided by 3 (signed). A local **amount**
    is 0.25 when the remainder is 0, otherwise 0.75. A local **sign** is 1.0 when the quotient is 0,
    otherwise −1.0. The box's axis vector numbered by the remainder is multiplied by the sign (0x004015A0)
    and the result by the amount (0x004015A0 again); that is added to the crossing point at the index
    (0x00401910); and the crossing point is inserted in the path at the path node index (0x0044DA30 with the
-   point's address, the index, 0 and 0xFFFD).
-4. A local **ground height**: the float at +0x34 of the transform (the y of its position row).
+   point's address, the index, 0 and 0xFFFD). The amount is pushed before the first call's three arguments
+   and stays on the stack to be the second call's last argument; the two products go into two separate
+   temporaries.
+4. A local **ground height**: the float at +0x34 of the transform (the y of its position row), copied as
+   raw bits.
 
 ### 2.6 Which corners to walk round
 
@@ -279,6 +290,7 @@ one is 0 or more.
    in the path at the path node index plus 1 (0x0044DA30 with 0 and 0xFFFD as before).
 3. Corner one's point is inserted at the path node index plus 1.
 4. 0x00500CC0 on `this` with (the process data, the address of a local float that is not used afterwards).
+   The local sits in the stack slot that held the transform's address until now.
 5. The steering-avoidance member's wanted direction is set: 0x0050BC60 on +0x17C with the process data's
    move vector (+0x104) passed by value.
 6. The byte +0x548 goes up by 1. Return true.

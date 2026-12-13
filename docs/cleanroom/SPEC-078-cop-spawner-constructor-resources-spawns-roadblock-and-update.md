@@ -221,7 +221,7 @@ centre below; two vectors declared together with no initial value, the spawn pos
    1. Two spawn-data records are constructed, the car's and then the driver's.
    2. When the DEA argument is true: the car's name is "SpawnedDEAVan", its script class "CubeVan" and its
       template name the DEA van template's; the driver's name is "DEA", its script class "Cop", its weapon
-      "WeaponTemplateShotgun"; an index comes from the DEA picker, and when it is at least zero the driver's
+      "WeaponTemplateShotgun"; an index comes from the DEA picker, and, if it is at least zero the driver's
       template name is DEA template [index]'s, otherwise the function returns false.
    3. Otherwise: the car's name is "SpawnedPoliceCar", its script class "CopTrafficCar", its template name
       the patrol car template's. The difficulty is fetched (0x005F4080); the driver's name is "CopHard" for

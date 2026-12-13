@@ -29,7 +29,7 @@ All of these are expanded in place in the three functions unless a section says 
   times.
 - **Squash** (value, gain, low, high), an engine inline that the material uses but does not define. As the
   game has it at every use here: when the value is not less than high, the result is 1.0; otherwise, when the
-  value is less than or equal to low, the result is −1.0; otherwise the result is the value times the gain.
+  value is at most low, the result is −1.0; otherwise the result is the value times the gain.
   With gain 2.0 the multiplication is the value added to itself; with gain 4.0 it is a multiplication by the
   constant at 0x0074660C.
 - **Dot product** of two vectors: the y and z products are added first and the x product last, except where a

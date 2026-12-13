@@ -221,8 +221,7 @@ The step is added to the elapsed fight time. When the result is greater than 2.0
 
 [SPEC-050](SPEC-050-hud-menu-items-meters-and-small-hud-members.md) already describes this function from the
 game. What the material adds about its shape: a local `int` limit starts at 25000 and becomes 250000 on the
-same script test as §2 step 6; the bet for the chosen fighter goes up by the bet step when it is less than
-or equal to (limit minus step) and less than the cash; then the bet for the other fighter — the index
+same script test as §2 step 6; the bet for the chosen fighter goes up by the bet step when it is at most (limit minus step) and less than the cash; then the bet for the other fighter — the index
 (chosen plus 1) modulo 2 — is set to 0; then the class's private "set the text elements" member is called.
 The same "set the text elements" call ends the "left" function.
 

@@ -58,7 +58,8 @@ A name and an allocator; the callee removes 8 bytes; returns `this`. No exceptio
 One argument, a pointer to the flow-time record (not used); the callee removes it. 0xC bytes of locals.
 
 1. Progress (§0). The index is the level (+0x128). A local **end width** is the pair's width for that index,
-   converted to float; a local **end x** is the pair's x, converted to float.
+   converted to float; a local **end x** is the pair's x, converted to float. In the game only the progress and
+   the end width are stored in the frame; the end x stays on the floating-point stack until it is used.
 2. Two locals, the current x and the current width. When finished, they are the end x and the end width.
    Otherwise:
    - current x = the first x (+0x138, as a float) plus ((end x minus the first x) times progress);
@@ -104,7 +105,7 @@ One argument, a pointer to the flow-time record (not used); the callee removes i
 2. When "confirm" (+0x11C) is true, it is set to false and the step below runs. Otherwise the step runs
    only when the float is greater than or equal to 1.0; if not, return.
 3. A jump on the information step (+0x120) through a table of four entries for −1, 0, 1 and 2; any other
-   value goes straight to step 4.
+   value goes straight to step 4. The range test is one unsigned compare of (the step plus 1) against 3.
    - **−1:** when the backing's fade-in (+0x114) is not null, its virtual slot 2 (+0x08) with 0. The
      backing layer (+0xCC) and then the information layer (+0xD0) are made visible. The title text's
      (+0xD8) text is set to the print of "[REPGAIN_TITLE] %i!" with the level plus 1. The HUD sound

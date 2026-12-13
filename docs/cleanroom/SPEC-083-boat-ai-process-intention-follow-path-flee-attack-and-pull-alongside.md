@@ -51,7 +51,7 @@ cases.
 
 1. A reference to the intention record (boat engine (+0x3C) plus 0x18); its reset is called (0x004C8F10).
 2. The step is added to the state time (+0x48) and to the attack-state time (+0x54).
-3. When the active boat's health (0x006365F0 on +0x38) is less than or equal to 0, "set state" is called
+3. When the active boat's health (0x006365F0 on +0x38) is at most 0, "set state" is called
    with 7. That member is defined later in the same file and is expanded here: when the state (+0x44) is not already 7, the state becomes 7, the state
    time becomes 0, and "set attack state" (also a member defined later in the file) is applied with 0 — when the attack state (+0x50) is not
    already 0, it becomes 0 and the attack-state time becomes 0.
@@ -89,7 +89,7 @@ bytes. 0x20 bytes of locals.
    distance is the value the 2-D safe normalise 0x004E8C80 returns for it.
 3. A local 2-D velocity is the projection of the active boat's velocity (0x00636EF0 on +0x38).
 4. A reference to the motion state. A constant local **speed** is its +0x84.
-5. A local **steering speed**: when the speed is less than or equal to the wanted speed in metres per second,
+5. A local **steering speed**: when the speed is at most the wanted speed in metres per second,
    it is that wanted speed; otherwise it is the square root of (the wanted speed squared plus the highest
    cornering acceleration (+0x7C) times the distance). The source calls the wanted-speed inline four times
    in this function; the game computes it once here, and squares it as the km/h value times itself times
@@ -120,7 +120,7 @@ The game keeps the steering speed in the first argument's stack slot.
 `void (float seconds)`, a member; the callee removes 4 bytes. 0x2C bytes of locals. The argument is not
 used.
 
-### 3.1 The closest point on the path
+### 3.1 The nearest point of the path
 
 1. A local 2-D position, the projection of the boat's position.
 2. A local closest squared distance, 1,000,000.0 (the square of 1000.0, folded; bit pattern 0x49742400). A
@@ -138,7 +138,7 @@ used.
       the second node times the projection.
    4. A local 2-D vector is the position on the path minus the position; a local squared distance is its
       squared length.
-   5. When it is less than or equal to the closest squared distance: the closest squared distance, the
+   5. When it is at most the closest squared distance: the closest squared distance, the
       closest node and the closest position take the new values; and when the projection equals 1.0 exactly,
       the closest node goes up by one.
 

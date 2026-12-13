@@ -210,5 +210,7 @@ same three tests on one float passed by value.
   corner offset and the local matrix are separate locals. The game keeps the corner point in the stack
   slot of the secondary target, which is dead by then.
 - §2.2: only the corner array has a guard bit; the three "last" floats are plain statics.
-- §3: the shake values, the vector and the matrix are three separate locals.
+- §3: the shake values, the vector and the matrix are three separate locals. Of the two bools, the game
+  keeps "in use" in a register and "rotates" on the stack; the flow-time argument is read again in every
+  pass of the loop.
 - §4 belongs in the source file of the camera objects' base class.

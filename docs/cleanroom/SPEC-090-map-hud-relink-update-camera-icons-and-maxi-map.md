@@ -57,8 +57,7 @@ No arguments. Exception frame with handler 0x00715D2B, for the `new` in step 5.
 4. When the pulse (+0x84) is not null it is freed with `OperatorDelete` (no destructor call) and the pointer
    is set to null.
 5. "DL_map circle" is found and stored at +0x80; its alpha is read into a local byte. A local description
-   record of ten words is filled: the circle; null; 0.5; the alpha byte widened; 255; the alpha again; 0.0;
-   0.0; 0.0; 1.0. A new object of 0x40 bytes (`OperatorNew`) is constructed by
+   record of ten words is filled: the circle; null; 0.5; the alpha byte widened; 255; the alpha again; zero for each of the three scale values; 1.0. A new object of 0x40 bytes (`OperatorNew`) is constructed by
    `BehaviourAnimPulse::BehaviourAnimPulse` with the record passed by value (copied onto the stack, ten
    words); the result, or null when the allocation failed, is stored at +0x84.
 6. "MapLegendHelp" is found; when it is not null it is made invisible.
@@ -139,9 +138,9 @@ When the player is null everything up to step 6 is skipped.
       data, with no guard.
    4. Otherwise: when the player's weapon is not null and "indoors" is false, the least height is
       multiplied by 0.5. 0x00572E60 on the player is called and its result not used. When the y of the
-      camera's position is less than or equal to the least height, the speed is the same static.
+      camera's position is at most the least height, the speed is the same static.
    5. The ratio is the speed times 0.0357143 (the float at 0x0074F1E4; the source divides by a local
-      constant of 28.0), clamped between 0.0 and 1.0 with the float form of the clamp of §0.
+      constant of 28.0), clamped in the range 0.0 to 1.0 with the float form of the clamp of §0.
    6. A local **new height** is (the greatest minus the least) times the ratio, plus the least.
    7. 0x00566980 (caller cleans up) with (the address of +0x150, the address of the new height, the address
       of a second function static, 75.0, the elapsed time read through the argument); its float result

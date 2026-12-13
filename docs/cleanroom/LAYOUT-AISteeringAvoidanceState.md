@@ -19,7 +19,9 @@ the member at +0x17C of `AIBehavior` ([LAYOUT-AIBehavior](LAYOUT-AIBehavior.md))
   0x5C bytes after this one.
 * **Constructor** 0x0050BBF0 (`AISteeringAvoidanceState::AISteeringAvoidanceState`, already matched): one
   argument, the owning `AIBehavior`; `ret 4`; no exception frame. It runs `StateMachine::StateMachine`,
-  stores the starting values of §3 and the table, and clears each of the four vectors z first.
+  stores the starting values of §3 and the table, and clears each of the four vectors z first. The order of
+  the stores is +0x10, +0x14, +0x4C, +0x50, +0x54, +0x58, the table, +0x48, then the vectors at +0x18, +0x24,
+  +0x30 and +0x3C.
 * **Destructor** 0x0050BC50 (already matched): it only stores the `StateMachine` table. `AIStrafeState`
   shares this body and also the scalar deleting destructor 0x0050D0F0 (slot 0 of both tables).
 
@@ -30,7 +32,7 @@ the member at +0x17C of `AIBehavior` ([LAYOUT-AIBehavior](LAYOUT-AIBehavior.md))
 | +0x00 | table pointer | |
 | +0x04 | `int` | the current state; the getter is the shared 0x00673C00 |
 | +0x08 | `int` | the state asked for; 0x004ABE50 with one `int` asks for a state |
-| +0x0C | byte | set to 0 by the base constructor |
+| +0x0C | byte | "a state has been asked for": set to 0 by the base constructor and to 1 by 0x004ABE50, which stores this byte before the state |
 
 The states: 0 inactive, 1 active, 2 failed.
 

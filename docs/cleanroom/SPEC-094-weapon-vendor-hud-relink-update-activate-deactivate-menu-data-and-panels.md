@@ -53,10 +53,13 @@ No arguments, no exception frame.
    detail text (+0x94), "Panel%i_Name" into the name text (+0x8C), "Panel%i_ClipSizeVal" into the clip size
    (+0x9C), "Panel%i_ClipCostVal" into the clip cost (+0xA4), "Panel%i_Rect" into the frame (+0xB4),
    "Panel%i_Icon" into the icon (+0xAC), in that order. The game walks one pointer from +0x8C in steps of
-   4 and stores at fixed distances from it.
+   4 and stores at fixed distances from it. Within a round the arguments of the first five finds and of
+   all six prints stay on the stack and are removed together (0x44 bytes) just before the last find; the
+   last find's own argument is removed after the store.
 4. For a number from 1 to 5: the object named by "TonySlot_WeapRect0%i" with that number is stored in the
-   slot frame for (the number minus 1), and made invisible through the stored pointer, with no test for
-   null. (The source counts from 0 and adds 1 for the name.)
+   slot frame for (the number minus 1), and made invisible, with no test for null; the call uses the
+   value the find returned, not a re-read of the member. The three stack words of a round are removed
+   before the store. (The source counts from 0 and adds 1 for the name.)
 
 ## 2. 0x005A36B0: update the element (slot 54)
 
@@ -103,7 +106,8 @@ One argument, a bool; the callee removes it. Returns a bool. No exception frame.
         and "Panel%i_WeapRect%02i" with the slot number plus 1 (the sixth down to the second).
 
       When the allocation gives null none of the finds is made and null is handed to 0x005C50B0. The game
-      counts the loop from 1 to 5 and takes the slot number as the counter minus 1.
+      counts the loop from 1 to 5 and takes the slot number as the counter minus 1. Unlike §1, the four
+      stack words of each print-and-find are removed straight after that find.
    3. This element's slot 61 (§5) with the panel number.
    4. 0x005C5ED0 on the menu; 0x005C5320 on the list.
    5. A new scroll bar (0x28 bytes, constructor 0x005C4710, no arguments) is stored in the panel's
@@ -112,7 +116,9 @@ One argument, a bool; the callee removes it. Returns a bool. No exception frame.
       number; the list's number of entries (0x005DBF70); 5; 1. They are worked out last to first.
 6. Bit 0x01 of +0x60 is set. The error layer (+0x74) is made invisible.
 7. A new scroller (0x4C bytes, constructor 0x005C45F0, no arguments) is stored at +0xCC. On it: 0x005C4670
-   with (true, false, true); its byte at +0x3E is set to false; 0x005C4700 with the address of this
+   with (true, false, true), called on the new pointer itself with the store to +0xCC placed between the
+   pushes and the call; then, with the pointer read back from +0xCC each time, its byte at +0x3E is set to
+   false; 0x005C4700 with the address of this
    object's +0x64 (the conversion to the interface is done without a null test, since `this` is never
    null).
 8. 0x005B96A0 on `this` (set the detail panels). Return false.
@@ -131,6 +137,11 @@ One argument, a bool; the callee removes it. Returns a bool. No exception frame.
      builds it in the stack slot of the function's own argument, which is not needed any more;
    - 0x004A45C0 (caller cleans up) with six arguments: the address of the first temporary, the address of
      the second, the mix, 0, 0, 1. The last three are defaults.
+
+   The three default values are pushed before the mix is fetched, so the order of events is: first
+   temporary, push 1, 0, 0, the mix call, push the mix, second temporary, push its address, push the first
+   temporary's address, the call. The six words are removed together (0x18 bytes). The test of +0xFC comes
+   before the push of "se_gunvendor", and the branch is taken after that push.
 
    The game keeps the two forms as two separate copies of the whole sequence.
 3. **Otherwise, when the screen kind is 2** (locker): `FrontendPlaySound` with
@@ -186,6 +197,12 @@ locals.
    satellite-phone entry, is made with (the weapon number, the new price, the ammunition, the ammunition
    kind, the ammunition price, the clip size, the count, the upgrade level plus 1, true) and added to the
    top panel's list.
+   Where the values live: the weapon number and the price are kept in registers for the whole round (the
+   upgrade price of step 5 replaces the price in its register); the ammunition, the ammunition kind, the
+   ammunition price, the clip size and the count are five separate stack locals; the upgrade level is kept
+   in the stack slot of the function's own argument, the panel number having been copied to a register at
+   the start; the row number, `this` and the allocator are locals too. The text-to-integer import pointer
+   is loaded into a register once, before the loop, and every conversion calls through that register.
 6. After the loop: when the panel's scroll bar is not null, 0x005C4DB0 on it with the list's number of
    entries (0x005DBF70). Then 0x005C5320 on the list.
 

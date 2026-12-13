@@ -44,8 +44,9 @@ No arguments, no result, no exception frame.
      (the negated static is loaded and compared with x), the state becomes 2. The static is a float at
      0x007DDE28, 0.75 in the data, with no guard.
    - **State 1.** When the centred time plus the flick time is greater than the game time: when the stick
-     is centred, the state becomes 0 and "flick right" (0x0082CD81) becomes true. Otherwise (the time has
-     run out) the state becomes 0.
+     is centred, the state becomes 0 and "flick right" (0x0082CD81) becomes true; when it is not centred,
+     nothing is changed. When the sum is not greater than the game time (the time has run out), the state
+     becomes 0 and nothing else is written.
    - **State 2.** The same with "flick left" (0x0082CD80).
 
    The sum is always formed as the member plus the static timer.
@@ -56,7 +57,8 @@ No arguments; returns a bool. No exception frame.
 
 1. A local unsigned time: the hold seconds (+0x11C) times 1000.0, added to the death time (+0x114)
    converted from unsigned to floating point (with the usual add of 2 to the 32nd when the top bit is set),
-   then truncated to a 32-bit integer by the inline conversion. The product is formed first.
+   then truncated to a 32-bit integer by the inline conversion. The product is formed first. The player
+   pointer is not tested for null in this function.
 2. When 0x00575670 on the player with 5 (the chain saw is the weapon in hand) is true, 4000 is added.
 3. Return true when the dead target (+0x110) is not null, `LookUpHandle` of the target (+0xE0) equals it,
    and the time is less than the game time. Otherwise false.
@@ -164,14 +166,19 @@ No arguments, no result, no exception frame. 0x58 bytes of locals.
 6. **When behind is false:**
    1. A local reticle record is default-constructed in place (both vectors zero, the bool false). A
       temporary vector receives the main reticle's camera-space position (+0x30) plus the secondary offset
-      (+0x40), through the vector-add member 0x004018E0; 0x00613B10 on the local record with its address.
+      (+0x40), through the vector-add member 0x004018E0 (called on +0x30 with the temporary's address and
+      the address of +0x40); 0x00613B10 is then called on the local record with the address that member
+      returned.
    2. 0x00613970 on the local record with the same four addresses as step 4. 0x005D4190 on the target HUD
       with the addresses of x and y.
    3. When 0x00610E00 on the targeting object is true: three local arrays, four floats of corner x, four
       floats of corner y and four bools; and an inner pair of floats separate from the outer x and y. For
       each of the four corner records in turn: 0x00613970 with the addresses of (inner x, inner y, behind,
       off screen); the corner's x and y are stored; its bool is true when behind is false and off screen is
-      false. Then 0x005D4A10 on the target HUD with (the x array, the y array, the bool array).
+      false. Then 0x005D4A10 on the target HUD with (the x array, the y array, the bool array). The loop steps a
+      pointer through the corner records by 0x1C and counts 0 to 3. On the stack, the bool array is
+      lowest, then the y array, then the x array; the y array lies over the temporary vector of step 6.1,
+      which is dead by then.
 7. **When behind is true:** 0x00611070 on the targeting object with null.
 8. 0x00614C70 on `this` with the player. 0x006143D0 on `this`.
 9. Locals: the weapon type (0x00572CC0), the weapon (0x00575CE0), the data broker (0x00430570, no

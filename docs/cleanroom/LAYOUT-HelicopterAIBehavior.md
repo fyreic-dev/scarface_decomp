@@ -40,7 +40,7 @@ gives, which differs from the order of the offsets.
 | +0x60 | 4 | float | strafe timer | 0 | 13 |
 | +0x64 | 4 | float | collision-avoidance timer | 0 | 14 |
 | +0x68 | 1 | `bool` | avoiding a collision | false | 15 |
-| +0x69 | 1 | bit field, bit 0 | reached the end of the path | cleared with an "and 0xFE" | 8 |
+| +0x69 | 1 | bit field, bit 0 | got to the last point of the path | cleared with an "and 0xFE" | 8 |
 
 The bit at +0x69 is declared as a one-bit `bool` field directly after the plain `bool` at +0x68, and it gets
 its own byte.

@@ -133,6 +133,16 @@ found or when the dock's ray missed.
 16. **Left probe.** The same with the target being the position row minus (the first row times the width).
 17. The big "if" ends. `return false`.
 
+Where the game keeps the folded constants of steps 9 to 14 (all in the file's read-only data, next to one another): 1.3 at 0x0076400C, 2.0 at 0x00764008, 2.5 at 0x00764004, 8.0
+at 0x00764000, 1.0 at 0x00763FFC, 0.875 at 0x00763FF8. The two uses of 2.5 (step 9 and step 12) read the
+same word.
+
+In each probe the scaled vector is formed with the scalar (the length or the width) as the first factor of
+every product, x, then y, then z; the way is then target minus ray start, x, y, z. The ray call's arguments are pushed
+as: 1, the record's address, the mask's high word, its low word, the float, the way's address, the ray
+start's address; the caller removes seven words. The first two probes go on to the next probe when any of
+the three tests fails; the third goes to the final `return false`.
+
 The game shares one copy of "the argument takes the hit point, return true" among the three probes. The
 float that carries "length plus 1.0" reuses the stack slot of the **length** local of step 9.
 

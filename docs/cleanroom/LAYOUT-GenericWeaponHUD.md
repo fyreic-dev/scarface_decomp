@@ -25,9 +25,10 @@ scroll functions 0x005BB2E0 and 0x005BB380 are in
 * **Bases**, from the game's type information: `HUDElement2` at +0x00 (it in turn: `ScriptObject`,
   `ConsoleObject`, at 0) and `GenericScrollerInterface` at +0x64. Two tables: 0x0074DC54 at +0x00 and
   0x0074DC3C at +0x64. The empty interface table stored first at +0x64 is 0x0074C860.
-* **Size:** 0x110 (272) bytes; the last member is the four-byte colour at +0x10C. The class is never created
-  on its own: its three derived classes (`StreetWeaponHUD`, `SatPhoneWeaponHUD`, `LockerWeaponHUD`) are
-  each 0x114 bytes in `reports/pc_class_sizes.json`.
+* **Size:** 0x110 (272) bytes; the last member is the four-byte colour at +0x10C.
+  `reports/pc_class_sizes.json` agrees: one place creates the class on its own (the function at 0x005BFBA0
+  asks `AllocateInHeap` for 0x110 bytes and calls the constructor). Its three derived classes
+  (`StreetWeaponHUD`, `SatPhoneWeaponHUD`, `LockerWeaponHUD`) are each 0x114 bytes there.
 * **Constructor** 0x005A3500 (`GenericWeaponHUD::GenericWeaponHUD`, already matched): a name and an
   allocator, `ret 8`, no exception frame. **Destructor** 0x005A35F0 (SPEC-060); scalar deleting destructor
   0x005A3790.
@@ -78,8 +79,12 @@ scroll functions 0x005BB2E0 and 0x005BB380 are in
 
 In a colour word, blue is the byte at +0, green at +1, red at +2, and the top byte is 0xFF.
 
-The constructor stores the single members in rising order of offset, then clears the paired members in one
-loop of two rounds, then the five slot frames.
+The constructor stores the empty interface table at +0x64, then the table at +0x00, then the table at
++0x64, then the single members in rising order of offset (+0x6C to +0x88, +0xCC, +0xE4, +0xF8, +0xFC, +0x100,
++0x104, +0x108, +0x10C). Then it clears the paired members in one loop of two rounds; inside a round the
+stores go to +0xE8, +0xF0, +0x94, +0x8C, +0xB4, +0xBC, +0xC4, +0xAC, +0xA4 and +0x9C, in that order, through
+one pointer that starts at +0xF0 and steps by 4. Then the five slot frames, +0xD0 to +0xE0, as five separate
+stores.
 
 On a `GenericMenuClient`: the embedded menu starts at +0x14; the byte at +0x3C is "wrap around".
 On a `GenericScroller`: the byte at +0x3E is "accumulate the select button".
@@ -104,8 +109,9 @@ Slots this class fills itself:
 | 61 | 0x005BADF0 | build one panel's list entries | open, SPEC-094 §5 |
 | 62 | 0x005BB420 | set the panel display | open, SPEC-094 §6 |
 
-The three derived classes keep slots 29, 45, 54 and 61 and replace slots 44 and 62; their own versions call
-the ones here (three callers each).
+The three derived classes keep slots 4, 29, 45, 54, 59, 60 and 61 and replace slots 44 and 62; their own
+versions call the ones here (three callers each). Slots 59 and 60 each test the current panel, and when it
+changes they store it, play the sound "toggle", call slot 62 and end with a tail jump to 0x005B96A0.
 
 ### 4.2 Scroller-interface table (0x0074DC3C, at +0x64, five slots)
 

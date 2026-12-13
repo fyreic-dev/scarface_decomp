@@ -40,7 +40,7 @@ horizontal angle and returns it; 0x00566FF0 applies the right stick (SPEC-025 E.
 Small maths helpers this function **calls** (they are not expanded here): clamp 0x00402990, minimum 0x004029D0,
 maximum 0x004029F0. Each takes addresses of floats, so every constant bound is first stored in a stack
 temporary. Nearly-equal 0x00402A40 takes (a, b, tolerance) by value and is true when the absolute difference is
-less than or equal to the tolerance. Vector helpers called: scalar times vector 0x00402A70 (result address,
+at most the tolerance. Vector helpers called: scalar times vector 0x00402A70 (result address,
 float, vector address); vector plus vector 0x004018E0 and vector minus vector 0x004012A0 (members; result
 address, right-hand address); add-in-place 0x00401910 (member; right-hand address); cross product 0x00401840
 (member of the result; two addresses); vector divided by float 0x004496F0 (result address, vector address,
@@ -238,7 +238,7 @@ there is no weapon. In the game the test is always made, against 1.0 in that cas
 
 ## 10. Field of view
 
-1. When the category's curve exponent (+0x3C) is less than or equal to 0, the game writes 1.0 into it (into
+1. When the category's curve exponent (+0x3C) is at most 0, the game writes 1.0 into it (into
    the properties object itself).
 2. A speed ratio is the speed in km/h divided by the top speed. The same local is then replaced by the
    minimum of itself and 1.0 (expanded; shape in section 0). The game keeps the unclamped quotient as well and
