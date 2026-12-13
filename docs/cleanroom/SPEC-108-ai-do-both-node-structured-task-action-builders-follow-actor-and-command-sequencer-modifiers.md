@@ -177,7 +177,8 @@ No arguments; returns a bool. No exception frame. The result starts false.
    1. The player's pointer and its id are read. The stimulus's source id is fetched.
    2. When the source id equals the player's id, and the behaviour's attitude is "respects", and 0x004F9AE0
       on the behaviour with 4000 is true: the stimulus is acknowledged and the function returns false from
-      here (its own copy of the ending).
+      here (its own copy of the ending). The behaviour getter is called twice, once for the attitude and
+      once for 0x004F9AE0.
    3. Otherwise the result is true. When `CharacterObject::CanShootPeds` on the player is true: the game
       set of henchmen is looked up (0x004BF5D0 on the static pointer object at 0x0082FEE8 with the word at
       0x0082FEEC); when its count (the 16-bit value at +0x38) is greater than 0, the result becomes whether
@@ -324,7 +325,8 @@ No arguments, no exception frame. 0x50 bytes of locals.
    - Standing still, and +0x5A false: stop when the distance is less than +0x50.
    - Not standing still: stop when (+0x50 minus 1.0) is greater than the distance.
 7. **Stopping:** +0x5A becomes true, +0x59 false, and `AIBehavior::Stop` is called with (true, 0).
-8. **Not stopping:** nothing when 0x004F9BB0 on the behaviour (a move is being processed) is true.
+8. **Not stopping:** when 0x004F9BB0 on the behaviour (a move is being processed) is true, the rest of
+   this step is skipped and the function goes on to step 9.
    Otherwise +0x5A becomes false and a move-options record is built by 0x004FA510. Its speed request (the
    first two words) comes from 0x00570980 on a temporary with (1, 0, +0x54) when +0x59 is true, and
    otherwise from the plain function 0x005709A0 with (a temporary, ring 1, 1.0). Its tolerance (+0x08) is
@@ -334,7 +336,8 @@ No arguments, no exception frame. 0x50 bytes of locals.
 9. When +0x58 is true: a position record is made from the word at +0x4C. 0x004FB550 on the behaviour with
    (the record, 1). A look request is built by the plain function 0x00571310 with (a local, the record,
    the fast look blend time), and 0x0051EB30 is called on the character's member at +0x26C with (4, that
-   request).
+   request). The look request is built in the stack slot the move-options record of step 8 used; the
+   position record has a slot of its own.
 
 The material finds the target by id and converts it; the game reads it straight through `LookUpHandle`.
 
@@ -435,6 +438,9 @@ Tables 0x0074454C, 0x0074464C, 0x00744744, 0x0074483C. One argument F. Exception
 9. C = "then" of (A, B). The position record is made from T again. The result is 0x00529F10 with (it, the
    fast look blend time, C). The record is destroyed.
 
+Stack slots: the temporary name of step 7 is built where the position record of step 3 was; the position
+record of step 9 is a second local in a slot of its own, just above it.
+
 ## 11. 0x00536FB0: `AITask_CarjackingResponse`, slot 48
 
 Table 0x00744A4C. One argument F. Exception frame with handler 0x00713220. "The effect part" is the
@@ -493,16 +499,19 @@ always returns true. No exception frame. Members: +0x08 the object's id (−1 me
    1. A local **wanted distance**: the smaller of (least plus 2.0) and ((greatest plus least) times 0.5).
       The first is tested as less than the second; when it is, the first is taken, otherwise the second.
    2. A move-options record (0x004FA510) whose speed request comes from 0x00570980 with (1, 0, 1.0).
-   3. A local record of five words: the wanted distance; the smaller of the wanted distance and 20.0 (the
-      wanted distance tested as less than 20.0, taken when it is); 100.0; a byte 0; a word 0.
-   4. A separate 16-byte local: a copy of the object's position, then a word 0.
-   5. 0x004FB120 on the behaviour with (the address of that 16-byte local, the options record, the
-      five-word record).
+   3. A local record of four words (0x10 bytes): the wanted distance; the smaller of the wanted distance
+      and 20.0 (the wanted distance tested as less than 20.0, taken when it is); 100.0; a byte 0.
+   4. Directly above it, a separate local of 0x14 bytes laid out like the position record of §1.1 with
+      the position filled in: a word 0, then a copy of the object's position (three floats at +0x04),
+      then a word 0 at +0x10.
+   5. 0x004FB120 on the behaviour with (the address of that 0x14-byte local, the options record, the
+      four-word record). The 100.0, the byte and the two zero words are stored after the three
+      addresses have been pushed.
 5. **Otherwise, when it is greater than the greatest distance squared:**
    1. The wanted distance is the larger of (greatest minus 2.0) and ((least plus greatest) times 0.5): the
       first is tested as less than the second; when it is, the second is taken, otherwise the first.
    2. A move-options record whose tolerance (+0x08) is the wanted distance and whose speed request is as
-      above. 0x00501A30 on the behaviour with (the address of the object's position, the record).
+      above; the tolerance is stored before the speed request is built. 0x00501A30 on the behaviour with (the address of the object's position, the record).
 
 The wanted distance lives in the stack slot of the third argument.
 
@@ -539,13 +548,15 @@ true. No exception frame. "Allowed" below is the behaviour's byte at +0x541.
    false, when 0x00575460 on G (its owner) is not null, or when 0x0060E7F0 on G (the character trying to
    mount it) is neither null nor this character.
 6. A local copy of G's position. A local difference vector is (that copy minus the character's position),
-   and its squared length (`math::Vector::MagnitudeSqr`) is kept in the slot of the first argument.
+   and its squared length (`math::Vector::MagnitudeSqr`) is kept in the stack slot of the second argument,
+   which held D until now. G itself is kept in the slot of the first argument.
 7. When 0x004FE480 on the behaviour (it has an engage target) is true: the set of attackers is
    `LookUpHandle` of the handle at +0xE4 of the object 0x004FE4A0 returns. When that set is not null, for
    each member (count: the 16-bit value at +0x38; array: the pointer at +0x30): skip this character; skip
    a member whose behaviour is not null and either has "allowed" false or is itself on a mounted gun; for
    the others, the difference vector is reused for (the gun copy minus the member's position), and when its
-   squared length is less than the kept one, the function returns at once.
+   squared length is less than the kept one, the function returns at once. The loop index is a 16-bit
+   value, sign-extended for the array read, and the count is read from the set again on every pass.
 8. "Allowed" is set to true and 0x004FDA10 on the behaviour is called with G.
 
 ## 17. 0x00544170: `Mod_Shoot`, slot 2, update
@@ -573,7 +584,9 @@ true. No exception frame. Members: +0x0C "shoot", +0x0D "attack any attacking en
       for whom 0x004FF030 on B is false; for the first one left for whom 0x0060E2F0 on G with the address
       of its position is true, the loop ends: the difference (gun position minus its position, by the
       subtract member 0x004012A0) has its squared length compared with the largest float (0x00732B88),
-      and when it is less, best is that member. Then 0x004FB760 on B with best.
+      and when it is less, best is that member. Then 0x004FB760 on B with best. The count is read once
+      before the loop and kept in a local; the index is sign-extended from 16 bits for the array read.
+      (Step 4.4's loop has the same two properties.)
    4. 0x004FF480 on B with (0x004FB7D0 on B).
 4. **Otherwise:**
    1. When T is null: when the responder is not null and its alert status is greater than 0, set both to
@@ -595,7 +608,8 @@ true. No exception frame. Members: +0x0C "shoot", +0x0D "attack any attacking en
    object is 0x006112E0; when it has a locked target (0x00610E00), its target is 0x005724F0 on it. When
    that is not null:
    - when the checked cast from `GameSimObject` to `CharacterObject` succeeds: set both to it when its
-     alert status is greater than 0;
+     alert status is greater than 0 (the cast's result is only tested; the alert status and both calls use
+     the uncast pointer);
    - otherwise, when the plain function 0x005143A0 with it is false: 0x004FF6C0 on B with (it, 0, 1).
 
 In step 3.3 the material keeps a running least distance; because the loop ends at the first possible

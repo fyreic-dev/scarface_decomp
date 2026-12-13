@@ -159,7 +159,7 @@ counter, +0x84 a timer value, +0x88 a "stop reading" byte.
 3. +0x28 goes up by the bytes read. +0x5C takes +0x64. +0x78 goes up by the bytes read, and when it is then
    not below +0x70 (unsigned) it is set to +0x6C. +0x7C goes down by the bytes read. +0x4C goes up by the
    bytes read, and when it is then greater than +0x44 (unsigned), +0x44 takes +0x4C (read again from the
-   record).
+   record). In the game's order the add to +0x78 comes between the read of +0x64 and its store to +0x5C.
 4. The timer function behind the import at 0x0072F2F4 (called through the thunk 0x0070271E) is read; +0x84
    becomes that minus the old +0x84; +0x30 goes up by the new +0x84.
 5. When +0x80 is not 0 or +0x2C is not 0, +0x3C goes up by +0x84; otherwise +0x38 goes up by +0x84.
@@ -224,6 +224,9 @@ The display object is the one whose pointer is at 0x00831680: its slot +0x38 giv
    times the movie shape), times the factor.
 6. When both scales are within 0.001 of 1.0, both are set to exactly 1.0. Each test takes the absolute
    value of (the scale minus 1.0) by clearing the sign bit of a stored copy and passes when that is not above 0.001.
+   The horizontal scale is tested first, from the value still on the floating-point stack; the vertical one
+   is tested only when the first passed, from a copy kept in a local. The mask 0x7FFFFFFF is held in a
+   register for both.
 7. +0x14 is the truncation of ((the display's width, fetched again and converted as signed) minus (the
    movie's width times +0x24)) times 0.5. +0x18 is the same with the display's height, the movie's height
    and +0x28.
@@ -237,11 +240,15 @@ The display object is the one whose pointer is at 0x00831680: its slot +0x38 giv
     in order:
     - when the tile's texture is not null, it is released (slot +0x04) and the pointer set to null;
     - a new texture: `OperatorNew_Lib` with 0x10 and `pure3d::Texture::Texture`, or null when there is no
-      memory; stored in the tile; its slot 0 (add a reference) is called;
+      memory; stored in the tile; its slot 0 (add a reference) is called, on the null path as well;
     - 0x0069BC70 on the texture with (0x100, 0x100, 0x20, 0, 0, 0, 0, 1);
     - the tile's place is (x, y);
     - the tile's width is 0x100, unless x + 0x100 is greater than the movie's width (unsigned), when it is
-      the movie's width masked with 0xFF; its height likewise from y and the movie's height.
+      the movie's width masked with 0xFF; its height likewise from y and the movie's height. The movie's
+      width and height are read back from +0x1C and +0x20 for these tests.
+
+    Nothing is done when the number of rows is 0, and a row with no columns is skipped; both loops count
+    down a copy of their count.
 
 Against 2003: there the counts are the size divided by the tile size, plus one, and the remainders are taken
 with a modulo; the create call is written with fewer values.
@@ -268,6 +275,9 @@ colour (a packed colour and 0), slot +0x14 a texture coordinate (u, v, 0), slot 
    - **x** is the tile's x times +0x24, plus +0x14; **y** is the tile's y times +0x28, plus +0x18; **z** is
      the near distance plus 0.01;
    - **x2** is the tile's width times +0x24, plus x; **y2** is the tile's height times +0x28, plus y;
+     the tile's x and y are converted as signed values and +0x14 and +0x18 are added as integers; the
+     tile's width is converted to float twice (for u2 and again for x2), but the height only once: the
+     float made for v2 stays on the floating-point stack and is the one multiplied for y2;
    - the shader's word at +0x10 takes the tile's texture, and the inner object's slot +0x14 is called with
      ('TEX', the word 0x00584554, and the texture's inner object or null when the texture is null);
    - a batch is started with (the shader's inner object, 0, 0x2021, 6, 0);

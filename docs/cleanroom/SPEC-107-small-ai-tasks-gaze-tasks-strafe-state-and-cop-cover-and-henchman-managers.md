@@ -113,7 +113,8 @@ it is true) or the bool at +0x158 is false. Otherwise:
    reserved on the stack and 0x00529C40 (caller cleans up) is called with their address. Frame state 1.
 5. A local `AIActionSendStimulus` is constructed (`AIActionSendStimulus::AIActionSendStimulus`) with (the
    character's id, read from +0x10 of the character fetched a third time; the source character id that
-   0x0050C1F0 returns for the stimulus record at +0xF4; 0x1D; the finish-time value). Frame state 2.
+   0x0050C1F0 returns for the stimulus record at +0xF4; 0x1D; the finish-time value). The frame state is set back to 0 just before the constructor is called
+   (the finish-time value now belongs to the callee) and becomes 2 once it returns.
 6. The action's virtual slot 1 (+0x04) is called, then 0x00529520 on it.
 7. The timer at +0x15C is set by 0x00401200 with 4000. The bool at +0x158 becomes false.
 8. The action is destroyed (`AIActionSendStimulus::~AIActionSendStimulus`, frame state 0), then the vocal
@@ -145,11 +146,14 @@ bool "the list is up to date". The pedestrians' collection is at +0x00 of the ar
    - the squared distance from the candidate to the owner is summed z, then x, then y, each difference
      taken as candidate minus owner;
    - the task's slot 9 (+0x24) is called with (the candidate, the address of its position);
-   - when that is true, the ratchet step runs, expanded in place: a local **new best** is the smaller of
-     the best so far and the distance — the best so far is tested as less than the distance; when it is,
-     the best so far is taken, otherwise the distance — and then, when the best so far differs from the new
-     best, the winner becomes the candidate. The best so far itself is never updated, so every candidate
-     nearer than the starting range replaces the winner.
+   - when that is true, the ratchet step runs, expanded in place, in two parts. First the distance is
+     tested as less than the best so far and, when it is, the distance is stored over the best so far (the
+     best is a stack local and it is updated). Then the best so far is read back and compared with the
+     distance for equality, and when they are equal the winner becomes the candidate. So the winner ends as
+     the nearest accepted candidate inside the starting range, and a later candidate at exactly the same
+     distance replaces an earlier one. The distance sits in its own stack local, written before slot 9 is
+     called. (Corrected on the re-read of 13 December 2026: an earlier wording said the best was never
+     updated.)
 6. When the winner is not null it is assigned to the script pointer at +0x10 (0x004BF5B0).
 7. Return whether the winner is not null.
 
@@ -247,7 +251,9 @@ Start, for every state:
    becomes 0.
 3. A negative state returns false.
 
-**State 0 (inactive).** On enter the strafe vector is cleared (z, y, x) and the function returns true. On
+**State 0 (inactive).** On enter the strafe vector is cleared (z, y, x) and the function returns true; on
+this one path the game does not load 1 but leaves the low byte of the event, which is 1, in the result
+register. On
 update and on exit it returns true. Any other event returns false.
 
 **State 1 (strafing to clear the line of fire).**
@@ -440,14 +446,16 @@ declared. The callback is the function 0x004FA480 and its user data is the addre
 A speed request for the "stick" form is 0x00570980 called on an 8-byte temporary with (1, 0, the speed),
 whose two words are then copied into the record. The absolute height difference is (the y of the position
 copy minus the y of the destination), stored, read back as an integer, masked with 0x7FFFFFFF and stored
-again in a second slot.
+again. The first time (step 2) both stores go to the one slot; the second time (step 5) the raw value goes to
+a neighbouring slot and the masked value to the first slot.
 
 1. Character, behaviour and path group as in §12 step 1 (the behaviour is kept this time). Return when the
    group is null or the node count is 0.
 2. A local copy of the character's position. A local **destination**, a copy of the node position for (the
    version, the next node index sign-extended). The absolute height difference.
 3. **When "arrived" is false:**
-   1. 0x00501E90 on the behaviour with (the destination by value, true); when it is true, 0x004F9C20 on
+   1. 0x00501E90 on the behaviour with (the destination by value, true) — the three words are read again
+      through the pointer the node-position call returned, not from the local copy; when it is true, 0x004F9C20 on
       the behaviour with the address of the destination; when that is true too, `AIBehavior::Stop` with
       (true, 0).
    2. The options record is built. When the move speed is greater than 1.0, the speed request is what
@@ -527,6 +535,10 @@ bits in the word at 0x008237C8:
 | 0x4 | float at 0x008237BC | the cosine, taken at run time, of the double at 0x00730DA8 (a quarter of pi) |
 | 0x8 | float at 0x008237B8 | 225.0, stored as a constant |
 
+The last three are made where they are first used, not at the top: the second just after the call in step
+6.3 below, the third after the normalise in step 6.4, and the fourth inside the loop of step 6.5, where its
+guard is tested on every pass.
+
 **When the task is active (0x0050D660 on it is true):**
 1. When "begging" is false, return 0x7FFFFFFF.
 2. A local copy of the player's direction. A local vector from the player to the character (character
@@ -589,7 +601,7 @@ static.
    a value; when it is above 0 (unsigned), return 0.
 4. When the distance is less than 6.0 and greater than 1.0 (tested in that order): a function static `int`
    at 0x008237CC, guard bit 0x1 of the word at 0x008237D0, is 0x004920B0 with ("$gAITW_ChallengeTony", 0);
-   return it. Otherwise return 0.
+   the frame state is 0 while it is made and is not set back afterwards; return it. Otherwise return 0.
 
 ## 17. 0x0050E230: `AITask_ChallengeTony`, "execute"
 
@@ -1047,6 +1059,6 @@ returning the result's address.
   cover manager's "clear the reservation" (§25), the small fixed-buffer string (§23) and the position
   holder built from an id (§14, §22).
 - **Loops the compiler unrolled.** §24 and §27; write the plain loop.
-- **Game against material.** §2: the ratchet never updates its best value in the game. §10: the listening
+- **Game against material.** §2: the ratchet does update its best value (see the corrected step 5). §10: the listening
   animation branch is gone. §14 and §15: the low-violence build switch is off. §19: the "priority" is
   fetched with the source getter. §22: the empty vocal member leaves nothing. §28: no "none" state test.

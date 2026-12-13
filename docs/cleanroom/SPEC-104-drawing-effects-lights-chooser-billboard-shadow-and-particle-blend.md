@@ -59,8 +59,8 @@ effect manager are new. §0 gives a verdict for every function; §1 to §5 descr
 | 0x006895F0 | 170 | `pure3d::PointLight` | explained | §1: the light's update; the game adds one argument |
 | 0x0045F110 | 593 | `pure3d::ShadowGenerator` | no counterpart | not a drawing-library function: the constructor of the game renderer's display list (table 0x00737738), which builds a shadow generator, a light group and a directional light inside itself |
 | 0x0067F4D0 | 1110 | `pure3d::ShadowMeshImpl` | explained | §4.3: update the edge and cap lists |
-| 0x0067F930 | 1347 | `pure3d::ShadowMeshImpl` | explained, not written up | §4.4: draw the front and rear caps from the cap list |
-| 0x0067FE80 | 929 | `pure3d::ShadowMeshImpl` | explained, not written up | §4.4: draw the shadow volume from the edge list |
+| 0x0067F930 | 1347 | `pure3d::ShadowMeshImpl` | explained, written up | §4.5: draw the front and rear caps from the cap list |
+| 0x0067FE80 | 929 | `pure3d::ShadowMeshImpl` | explained, written up | §4.4: draw the shadow volume from the edge list |
 | 0x00680230 | 333 | `pure3d::ShadowMeshImpl` | explained | §4.2: guess the volume length |
 | 0x00681670 | 2128 | `pure3d::ShadowMeshImpl` | no counterpart | builds the prebuilt buffer used by §4.1's extra mode |
 | 0x00681EE0 | 360 | `pure3d::ShadowMeshImpl` | explained | §4.1: display; the game adds a prebuilt-buffer mode |
@@ -99,7 +99,7 @@ effect manager are new. §0 gives a verdict for every function; §1 to §5 descr
 | 0x006A0E60 | 203 | `pure3d::win32OceanRenderer` | no counterpart | the ocean and its PC renderer and reflection; no ocean code in the 2003 drawing library |
 | 0x006A0FB0 | 523 | `pure3d::win32OceanRenderer` | no counterpart | the ocean and its PC renderer and reflection; no ocean code in the 2003 drawing library |
 
-Counts: 11 explained and written up; 2 explained, not written up; 44 changed; 21 no counterpart; no
+Counts: 13 explained and written up; 44 changed; 21 no counterpart; no
 public-library code.
 
 Not compared step by step, and so only "changed" by role: 0x00697E60, the four quad-group display
@@ -338,22 +338,69 @@ and the normals are read once at the top into registers and locals.
 
 This is the 2003 function statement for statement; only the count's width and the array sizes differ.
 
-### 4.4 0x0067FE80 and 0x0067F930: explained, not written up
+### 4.4 0x0067FE80: draw the shadow volume from the edge list
 
-Both follow their 2003 counterparts (draw the volume's side quads from the edge list; draw the front and
-rear caps from the cap list). Facts read in the game, for whoever writes them up:
+Added on a second pass, 13 December 2026. No arguments, no exception frame, 0x5C bytes of locals. The
+"volume shader" is the object whose pointer is at 0x00859B48; its inner shader is the pointer at +0x0C of
+it. The colour is the word at 0x007F2E70, read from memory afresh for every call that takes it.
 
-- 0x0067FE80 opens a primitive stream through the context's slot 32 (+0x80) with (the inner shader, at
-  +0x0C of the object whose pointer is at 0x00859B48; 0; 0x2020; six times the edge count; 0), then sets
-  the shader's diffuse colour through its slot 8 (+0x20) with (the four-character code 0x46464944, the
-  colour at 0x007F2E70). It has two loops, one for each kind of light, and each sends six vertices an edge
-  through the stream's slot 14 (+0x38), each with that colour. It closes with the context's slot 33
-  (+0x84).
-- 0x0067F930 opens its stream the same way with six times the cap count. It also has two loops; each
-  sends six vertices a cap triangle, and every vertex is one call of the stream's slot 0 (the colour at
-  0x007F2E70) followed by one of its slot 4 (+0x10, the three coordinates). It closes with the context's
-  slot 33.
-- The edge and cap indices are read sign-extended in the draw loops.
+1. A primitive stream is opened: slot 32 (+0x80) of the context (the object at 0x00831684) with (the inner
+   shader, 0, 0x2020, six times the edge count, 0). The count is read before the registers are saved.
+2. The inner shader, fetched again, has its slot 8 (+0x20) called with (the four-character code
+   0x46464944, the colour).
+3. The positions array (+0x10 of the vertex object) is kept in a register and also in a stack local.
+4. **Not a point light** (+0x4C false):
+   1. A local **shift** vector is the light (+0x50) times the volume length (+0x44). The length is copied
+      to a stack local first and is the first factor of each product.
+   2. For each edge record, with a 16-bit counter that is zero-extended for the compare against the edge
+      count: the record's first and second 16-bit values, both read sign-extended, pick two positions P
+      and Q. Four separate local vertices are filled: a copy of P; a copy of Q; P plus the shift; Q plus
+      the shift. Each sum has the shift as its first term and is worked out z, then y, then x.
+   3. Six calls of the stream's slot 14 (+0x38), each with (the address of a vertex, the colour), in the
+      order: P's copy; P shifted; Q's copy; Q's copy; P shifted; Q shifted.
+5. **A point light:** the light's x and y are copied to locals (z was copied before the test of +0x4C).
+   The counter is a 32-bit stack local that is truncated to 16 bits for the compare. For each edge:
+   1. Copies of P and Q as above, in two separate locals.
+   2. Two more locals: P minus the light and Q minus the light, each x, then y, then z.
+   3. 0x00660640 (normalise in place, no result used) on the first and then on the second.
+   4. Each is multiplied by the volume length (+0x44), read from the member once for each vector; the
+      component is the first factor.
+   5. Two more local vertices: the first scaled vector plus P, and the second plus Q (the scaled vector is
+      the first term; z, then y, then x).
+   6. The same six calls in the same order. The two arguments of the first call are pushed while step 4
+      is being worked out.
+6. Slot 33 (+0x84) of the context with the stream.
+
+Against 2003: the same statements, except that the point-light branch scales by the volume length where
+2003 scales by a constant 5.0, and the stream is opened with five values.
+
+### 4.5 0x0067F930: draw the front and rear caps from the cap list
+
+No arguments, no exception frame, 0x4C bytes of locals. A cap record is three 16-bit vertex numbers, read
+sign-extended. On the stream, slot 4 (+0x10) with (the colour, 0) sets the colour and slot 0 with (x, y,
+z) sends a position; every vertex below is that pair of calls, colour first.
+
+1. When the cap count (0x00831B3C) is 0, return at once. 2003 has no such test.
+2. A local **shift** vector: the light (+0x50) is copied to the local and each component is then multiplied
+   by the volume length (+0x44), the component being the first factor.
+3. The stream is opened as in §4.4 step 1 with six times the cap count. No colour is set on the shader
+   here.
+4. **Not a point light:** for each cap record (16-bit counter, zero-extended for the compare): three
+   separate local copies A, B and C of the positions picked by the record's first, second and third
+   values. The front cap is sent in the order C, B, A. Then the shift is added to A, to B and to C in
+   place (the shift is the first term; x, then y, then z), and the rear cap is sent in the order A, B, C.
+5. **A point light:** the counter is a 32-bit stack local truncated for the compare. For each record:
+   1. A, B and C are copied and the front cap is sent C, B, A, as above.
+   2. Three more locals: A minus the light, B minus the light, C minus the light, the light read through
+      a pointer to +0x50 kept in a register.
+   3. 0x00660640 on each of the three, in that order.
+   4. Each is multiplied by the volume length, read from the member once for each vector.
+   5. Each is added to its position in place (the scaled vector is the first term).
+   6. The rear cap is sent A, B, C.
+6. Slot 33 of the context with the stream.
+
+Against 2003: the same statements, plus the early return of step 1 and the three normalise calls of step
+5.3, which the old routine does not have.
 
 ## 5. Setting a blend ratio: `pure3d::ParticleGenerator` slot 12, 0x006AC2A0, and `pure3d::ParticleEmitter` slot 25, 0x00687000
 

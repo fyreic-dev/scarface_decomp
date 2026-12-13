@@ -123,6 +123,9 @@ No arguments. Exception frame with handler 0x00715B28, for the local camera-tran
    the transition). 0x00560E90 on the camera manager with true.
 8. The transition's destructor (0x005611F0).
 
+The frame's state is 0 from the end of the transition's constructor and goes back to −1 just before its
+destructor is called. The record is at the higher address of the two locals and the offset vector below it.
+
 ### 1.2 0x005A1CC0: update the element (slot 54)
 
 One argument, the flow-time pointer; the callee removes it. No exception frame.
@@ -154,6 +157,9 @@ One argument, the flow-time pointer; the callee removes it. No exception frame.
      becomes 9; the timer 0.
    - **9:** 0x005A1B00; the state becomes 10.
    - **10:** nothing.
+
+   State 1 stores the new timer and loads it again for the compare; states 5 and 8 store it without popping
+   and compare the value still on the float stack.
    - **11:** bit 0x80 of the HUD manager's byte at +0x59 is cleared; 0x005A1B40; then this element's slot
      +0x90 with (false, true).
 
@@ -230,7 +236,7 @@ One argument, an allocator; the callee removes it; returns `this`. Exception fra
 5. Room for 128 pointers is reserved in the array: `OperatorNew` of 0x200 bytes. When it succeeds, begin and
    end take the block and capacity end the block plus 0x200; when it fails, end and capacity end are zeroed
    (begin already holds the null).
-6. `ScopedHeap::~ScopedHeap`.
+6. State back to 1; `ScopedHeap::~ScopedHeap`.
 
 ### 3.2 0x005C5230: move the menu
 
@@ -274,7 +280,8 @@ Function statics without guards: two floats with data values, 30.0 at 0x007D59F0
 
 1. The elapsed time becomes itself plus the flow time's raw milliseconds.
 2. When the requested action is not −1: the threshold is (greatest minus ((greatest minus least) times the
-   multiplier)). When the elapsed time is greater than or equal to it:
+   multiplier)), with the two statics read from memory (the greatest twice). When the elapsed time is not
+   less than it:
    - when the callback for the requested action is not null, it is called with the callbacks' object (caller
      cleans up);
    - when the interface is not null, a jump table of five entries calls its slot for the action;
@@ -294,6 +301,8 @@ Function statics without guards: two floats with data values, 30.0 at 0x007D59F0
 | 0x20 | 0x008288C0 | "AutoScrollY" |
 | 0x40 | 0x008288BC | "AutoScrollSelect" |
 
+   While each is made the frame's state is 0, 1, 2, 3, 4, 5 and 6 in that order, and −1 again after each.
+
 5. Five button states are read with 0x0042C740 on the action map (one key each), in the order up, down, left,
    right, select. Two floats are read with 0x0042C690, x and then y.
 6. When all five states are 0 and the requested action is −1: the five held times are zeroed and the
@@ -303,16 +312,17 @@ Function statics without guards: two floats with data values, 30.0 at 0x007D59F0
 7. When the elapsed time is less than the time between samples, or the requested action is not −1, return.
 8. **When the interface is not null**, the first of these that applies runs. "Pressed" means the state is 2
    or 3.
-   - Up pressed: when the up held time is less than 300.0, the interface's slot 0 is called if the held time
-     is at most 0.0; otherwise the requested action becomes 0. Then the held time becomes
-     itself plus the raw milliseconds.
+   - Up pressed. There are three outcomes. When the up held time is less than 300.0 and at most 0.0, the
+     interface's slot 0 is called. When it is less than 300.0 and greater than 0.0, nothing is called. When
+     it is not less than 300.0, the requested action becomes 0. In all three the held time then becomes
+     itself plus the raw milliseconds. The 300.0 here is a literal (0x00765278), not the static of step 2.
    - Down, left, right pressed: the same with held times +0x28, +0x2C, +0x30, slots 1, 2, 3 and actions 1,
      2, 3.
    - Select pressed. When +0x3E is true: as above with held time +0x34, slot 4 and action 4. When +0x3E is
      false: slot 4 is called if the held time equals 0.0 exactly. Either way the held time then grows by
      the raw milliseconds.
 
-   Then, whether or not anything was pressed: the accumulated multiplier becomes itself plus 0.1, then the
+   Then, still only when the interface is not null, and whether or not anything was pressed: the accumulated multiplier becomes itself plus 0.1, then the
    smaller of itself and 1.0 (it is tested as less than 1.0; when it is, it stays, otherwise 1.0 is stored),
    and +0x08 takes it.
 9. When +0x3C is true and the bool argument is false: a float **m** is y when the absolute value of y is not
@@ -320,7 +330,8 @@ Function statics without guards: two floats with data values, 30.0 at 0x007D59F0
    - When the requested action is −1, the absolute value of m is greater than 0.2 and not greater than 1.0:
      when m equals x, the action becomes 3 if m is greater than 0.0 and 2 if not; otherwise, when m equals
      y, the action becomes 0 if m is greater than 0.0 and 1 if not.
-   - When the absolute value of m is greater than 0.2, +0x08 takes it.
+   - When the absolute value of m is greater than 0.2, +0x08 takes that absolute value (the masked copy),
+     not m itself. This test is made whatever the requested action is.
 
 ## 5. `MissionCompleteHUD` (table 0x007545A4, 0xF8 bytes)
 
@@ -368,7 +379,10 @@ One bool; the callee removes it; returns a bool. No exception frame. 0x18 bytes 
 
 1. The base activate; when true, return true. The data broker is fetched into a local.
 2. "mcOK" is found and, when not null, made invisible. 0x005C93C0 on `this` (set the reputation letters).
-3. A local bool **mansion**: the bool made from `Con::evaluate` of "IsInMansionMission();".
+3. A local bool **mansion**: the bool made from `Con::evaluate` of "IsInMansionMission();". It is kept in
+   the function's own argument slot; the same slot is the round counter of step 9 once mansion is no longer
+   needed. The 0x18 bytes of locals are the allocator of step 5, the countdown of step 6 and the array of
+   step 4.
 4. "mcText3" is found. When it is not null: the integer made from `Con::evaluate` of "TOM_GetActiveTurf();";
    a local array of four text pointers is filled ("[TURFTITLE_LittleHavana]", "[TURFTITLE_Downtown]",
    "[TURFTITLE_SouthBeach]", "[TURFTITLE_NorthBeach]"); when mansion is true the text is set to "[TURF]",
@@ -429,7 +443,9 @@ One argument, the flow-time pointer; the callee removes it. No exception frame.
 3. For each of the six fields: when it is not null and is counting: when force is true, its slot +0x10 is
    called with its own target value (slot +0x18); otherwise busy becomes true and its slot +0x04 is called
    with the flow time.
-4. A local **stage**: the update stage, with 7 replaced by 6 and 5 replaced by 4 (7 is tested first).
+4. A local **stage**: the update stage, with 7 replaced by 6 and 5 replaced by 4 (7 is tested first). It is
+   kept in the function's own argument slot as well as in a register; the flow-time pointer has been copied
+   to a register before that.
 5. **When force is true:**
    1. 0x005DB1F0 on the bar's fade with 0. Slot +0x0C on the fade animation for the stage.
    2. When the sub-state is 0: 0x005CA860; then the loop of step 3 again in its "force" form.
@@ -512,7 +528,7 @@ Class statics: the action map pointer at 0x0082A2A4; the instance pointer at 0x0
 1. `HUDElement2::HUDElement2`. State 0. The table.
 2. The scrolling text box's constructor on +0x64. State 1.
 3. The option array is constructed with the array-construction helper 0x0070284D with (+0xE8, 0x14, 4, the
-   empty function 0x0046D130, the empty function 0x005E1BB0).
+   empty function 0x0046D130, the empty function 0x005E1BB0). The helper removes its own five arguments.
 4. +0x138 and +0x13C become 0; +0x140 becomes −1; the four bools false; +0x150 and +0x154 become 0; +0x158
    becomes 255.0.
 5. The restore record's constructor, expanded: 0xCE words of zero from +0x15C. State 2.
@@ -683,7 +699,9 @@ One argument, the flow-time pointer; the callee removes it. No exception frame.
      (+0x3C) is made visible.
    - When nothing is dealing and the result code is not 0: §8.2.
 
-95·i is formed as (3·i shifted left by 5) minus i.
+95·i is formed as (3·i shifted left by 5) minus i. The 16-bit x of the house case and the layer-name
+temporary both use the function's own argument slot; the flow-time pointer is held in a register until the
+house case reuses that register for the card.
 
 ## 9. `ExoticsHUD2` (table 0x0074CC14)
 

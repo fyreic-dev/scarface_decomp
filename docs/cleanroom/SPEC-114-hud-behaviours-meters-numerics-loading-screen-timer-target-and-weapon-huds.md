@@ -37,7 +37,7 @@ nothing here is confirmed by a match.
 | 0x005A6F60 | 726 | `NumericTextField` | slot 1, update | §9.2 |
 | 0x005D60D0 | 519 | `HUDLoadingScreen` | slot 54, update the element | §10.1 |
 | 0x005D62E0 | 692 | `HUDLoadingScreen` | make or destroy the image streamers | §10.2 |
-| 0x005BD420 | 1,092 | `HUDTapePlayer` | slot 59, handle a button press | §11, outline only; **not yet written** |
+| 0x005BD420 | 1,092 | `HUDTapePlayer` | slot 59, handle a button press | §11 |
 | 0x005CF150 | 537 | `HUDTimer` | slot 54, update the element | §12 |
 | 0x005CF430 | 320 | `HUDTrackable` (also slot 29 of `HUDCashReadout` and `HUDDrugsReadout`) | slot 29, relink | §13 |
 | 0x00656274 | — | none | **not code** (see below) | — |
@@ -218,7 +218,7 @@ Layout used: +0x64 a pointer to an array of four subtitle records of 0xD0 bytes 
 2. When all eight bools are false — tested in the order record 0 in use, record 0 dying, record 1 in use,
    and so on — slot +0x90 with (false, true), and return.
 3. **Paused** means: the flow manager's state is not 0x20, and 0x0049A980 with 1 (caller cleans up) is not
-   0. (The source compares that count as "less than or equal to 0"; the game's test is unsigned, so it is
+   0. (The source compares that count as "at most 0"; the game's test is unsigned, so it is
    "equals 0".)
 4. When paused: the static becomes true. The backing, when not null, is made invisible. Each record's text
    object, when not null, is made invisible, in order; the last of these calls is a tail jump with the
@@ -245,8 +245,9 @@ pointers; +0x78 an iterator (a pointer into the array) kept as a member; +0x7C a
    5. The iterator steps back by one pointer, and the array's erase is expanded in place: every pointer
       after the erased place is moved down by one, and the end steps back by one pointer.
    6. With a local bool "others exist" false: for every pointer in the array that is not null and has the
-      same kind, the bool becomes true and 0x005D7160 is called on it with (the result of 0x00673EA0 on
-      the object at +0x28 of the callout's first member, 0). When the bool is still false, every entry of
+      same kind, the bool becomes true and 0x005D7160 is called on it with (the result of 0x00673EA0, which
+      takes no arguments, called on the pointer at +0x28 of the object the callout's first word points
+      to; and 0). When the bool is still false, every entry of
       the table at +0x7C that equals the kind is set to −1 (twenty entries).
    7. The iterator steps forward by one pointer.
 2. When the array is empty (begin equals end): slot +0x90 with (false, true).
@@ -615,7 +616,9 @@ One argument, the flow-time pointer; the callee removes it. No exception frame.
 2. +0x9C takes `FindObjectByName` of "SC_ballsMeterMesh", through the checked cast from `ScriptObject` to
    `FEP3DObject`. +0x98 takes `FindObjectByName` of "Rage_Available", through the checked cast to
    `FETextObject`; it is made invisible.
-3. A byte takes the alpha of +0x9C (its slot +0x9C). The byte lives in the first argument's stack slot.
+3. A byte takes the alpha of +0x9C (its slot +0x9C). The byte lives in the second argument's stack slot
+   (the allocator's); the first argument's slot later holds the result of the allocation in step 5. The
+   five arguments of the first find-and-cast are pushed before the member stores of step 1.
 4. The pulse description: +0x9C; +0x98; 0.5; (alpha minus 50); 255; alpha; zero for each of the three scale values; 1.0.
 5. A new `BehaviourAnimPulse`; state 1. The result, or 0, goes to +0xA0. Return `this`.
 
@@ -636,9 +639,12 @@ One argument; the callee removes it. No exception frame. Objects A and B are alw
       greatest distance).
    4. The data broker (fetched afresh) posts the clamped distance as a float for key 0x81.
    5. 0x005C7740 with (A, B).
-   6. When the text object (+0xB4) is not null: its slot +0x9C with (the string 0x00437A40 makes from (the
-      distance through 0x00437550, the empty text 0x0072FC64, the text at 0x00754520, "m"), 0, true).
-   7. The meter's colour (slot +0x2C). When "reversed": when (the greatest times 0.4) is less than the
+   6. When the text object (+0xB4) is not null: its slot +0x9C with (the string 0x00437A40 makes from three
+      values — the clamped distance through 0x00437550, the empty text 0x0072FC64, and the one-letter
+      text "m" at 0x00754520 — then 0, then true).
+   7. The meter's colour (slot +0x2C); "the distance" here and in step 6 is the clamped one, read back
+      from the slot the unclamped distance was in. The third colour value, 0, is pushed once before the
+      tests. When "reversed": when (the greatest times 0.4) is less than the
       distance, (0, 150, 0); otherwise, when (the greatest times 0.2) is less than it, (150, 100, 0);
       otherwise (100, 0, 0). When not reversed: when (the greatest times 0.8) is less than the distance,
       (100, 0, 0); otherwise, when (the greatest times 0.4) is less than it, (150, 100, 0); otherwise
@@ -716,7 +722,9 @@ One argument (the flow-time pointer, not used); the callee removes it. No except
      greater than 0: S goes down by 1 and both digits are fetched again. Inside the loop the digit member
      is expanded in place: the text of the number, its length; when S is greater than the length the digit
      is 0; otherwise it is the text-to-integer of a two-character buffer holding the character at (length
-     − S).
+     − S). The two expansions use two separate two-character buffers, and the second reads C back from
+     the local it was saved in at the top. Before the loop the places of C are worked out first and the
+     places of T second.
 4. 0x005A6C90 with (S, 1 when the difference is greater than 0, otherwise −1). +0x5C takes S.
 5. "Write the text" with a fresh 0x005A6DA0. The sound "counter_click". "A sound is due" becomes true.
 
@@ -788,7 +796,9 @@ A local bool takes "the opening sequence is on" at the top.
    that starts as "textbible/HINTS_textbible_" with the rest zeroed; the language text is appended to it
    (0x006DEA00 with a size of 0x100), then ".p3d". Then, all with the 16-bit number at +0x8A first:
    0x0047FD90 with the file text; 0x0047FD90 with "script/gui/hints.cs"; 0x0047F3C0 with (the function
-   0x005D5F20, 0); 0x004801D0. All of these are plain functions and the caller cleans up. Return.
+   0x005D5F20, 0); 0x004801D0. All of these are plain functions and the caller cleans up: nothing pushed
+   from the 0x0047E690 call on is removed until one adjustment of 0x44 bytes just before the argument of
+   0x004801D0 is pushed. Return.
 8. The "finished loading" static becomes true. Return.
 
 **When the streamer is not null and destroy is true:**
@@ -802,27 +812,80 @@ In the two other cases (null with destroy, not null without) nothing happens.
 
 ---------------------------------------------------------------------------------------------------
 
-## 11. 0x005BD420: `HUDTapePlayer` slot 59, handle a button press — outline only
+## 11. 0x005BD420: `HUDTapePlayer` slot 59, handle a button press
 
-**Not yet written.** One argument, the button number; the callee removes it. The material's function for
-this slot is in the second modal overlay source, not in the tape player's own file, and is a plain switch
-that calls one small member per button. In the game four of those members are expanded in place, which is
-why the function is 1,092 bytes. What was read:
+One argument, the button number; the callee removes it. No exception frame. 12 bytes of locals.
 
-- A jump table of eleven entries at 0x005BD838; numbers above 10 return.
-- Buttons 0 and 1 (move up, move down) are the same block twice: the current menu (pointer at 0x00828960)
-  and the current scroll bar (0x00828964) must both be not null and 0x005DBF70 on the menu must not be
-  null; then the menu's slot +0x08 (button 0) or +0x0C (button 1) with (0, "toggle"); the scroll bar's
-  +0x14 takes the menu's +0x38; 0x005C4D90 on the scroll bar with (the menu's +0x28 plus its +0x38); and
-  0x005BA0A0 on the element with the menu.
-- Button 2: 0x005BD150 with 0.
-- Button 3 (about 690 bytes, from 0x005BD50A to 0x005BD7BA) is the "contract the list" member expanded in
-  place, with the cursor block above expanded twice more inside it. It reads the element's +0xA4 and
-  +0xA8, the static at 0x007D5C9C, casts the menu's current data (slot +0x1C) to the tape player's own
-  item-data class, and calls 0x005BC8F0, 0x005CD6D0 and `FrontendPlaySound`. It was not read step by
-  step.
-- Buttons 4, 5 and 6 call 0x005BA5E0, 0x005BD130 and 0x005BA590 with no arguments.
-- Buttons 7 and 8 call 0x005BCAB0 with 0 and with 1. Buttons 9 and 10 call 0x005BA440 with 1 and with 2.
+The material's function for this slot is in the second modal overlay source, not in the tape player's own
+file, and is a plain switch that calls one small member per button. In the game two of those members are
+expanded in place — "move the cursor" (five copies in all) and "resize the menu" (once, for button 3) —
+which is why the function is 1,092 bytes.
+
+Layout and statics used: +0xA4 the mix menu client; +0xA8 the library menu client. Class statics: the
+current menu client, a pointer at 0x00828960 (**M** below); the current scroll bar, a pointer at 0x00828964
+(**B**); the expanded mix's number, an `int` at 0x007D5C9C that starts at −1 (**E**). On a menu client:
+virtual slot +0x08 is "up" and +0x0C "down", each with (a bool, a sound name); slot +0x1C returns the
+selected item's data; slot +0x20 with a number returns that item's data; +0x28 and +0x38 are two `int`s
+whose sum is the selected data number, +0x38 alone being the number of the topmost item shown; 0x005DBF70
+on it returns its count of data. An item-data record of the tape player has the mix number at +0x08, the
+song's text number at +0x0C and the song's place in the mix at +0x10.
+
+A jump table of eleven entries at 0x005BD838 picks the case; numbers above 10 return.
+
+**"Move the cursor", as expanded** (direction up or down): M and B are read from the statics; when M is
+not null, B is not null and 0x005DBF70 on M is not 0 — M's slot +0x08 (up) or +0x0C (down) with (false,
+"toggle"); B's +0x14 takes M's +0x38; 0x005C4D90 on B with (M's +0x28 plus M's +0x38); and 0x005BA0A0 on
+the element with M (set the detail panel).
+
+- **Button 0:** move the cursor up. **Button 1:** move the cursor down. Each is its own full copy.
+- **Button 2:** 0x005BD150 with 0.
+- **Button 3:** "resize the menu" for the "contract" size, in the steps below.
+- **Buttons 4, 5 and 6:** 0x005BA5E0, 0x005BD130 and 0x005BA590, no arguments.
+- **Buttons 7 and 8:** 0x005BCAB0 with 0 and with 1. **Buttons 9 and 10:** 0x005BA440 with 1 and with 2.
+
+### 11.1 Button 3, step by step
+
+Locals: a bool **expanded**; an `int` **wanted**, the mix number; an `int` **before**, the old topmost
+number; and a bool **moved**, which lives in the function's argument slot.
+
+1. When M equals the library menu client (+0xA8), or M is null, return (tested in that order).
+2. The selected data D is M's slot +0x1C, converted with the run-time checked cast from
+   `GenericMenuItemData` to `HUDTapePlayer::HUDTapePlayerMenuItemData`. Wanted is D's mix number. When
+   wanted differs from E, return; when E is −1, return. (The source's test has a third part, for the
+   "expand" size; nothing of it is left here.)
+3. Before is the mix menu client's +0x38. A bool **top was a mix**: the mix menu client's slot +0x20 with
+   before gives a record, and the bool is whether that record's place in the mix (+0x10) is −1. Expanded
+   becomes false. (The source also reads the menu's selected place into a local that is never used; no
+   call is left for it.)
+4. The menu data is rebuilt by 0x005BC8F0 on the element, whose second argument, 1, is pushed before the
+   tests:
+   - when D's song text number (+0x0C) is −1 and wanted differs from E (read again): 0x005BC8F0 with (D's
+     mix number read from the record again, 1); E takes wanted; expanded becomes true;
+   - in every other case: 0x005BC8F0 with (−1, 1) and E becomes −1. The two source branches that collapse
+     share this one copy.
+5. A current number **cur** is the mix menu client's +0x38 (the client pointer is read from +0xA4 again).
+   Moved becomes false.
+6. Only when "top was a mix" is true and cur differs from before, a loop:
+   1. M is read. When moved is true and cur is 0, leave the loop.
+   2. Move the cursor down.
+   3. Cur is read again from the mix menu client. Moved becomes true when it already was, or when cur is
+      not 0 (the game stores false and then true for the second case).
+   4. Repeat while cur differs from before.
+7. A direction: up when moved is true, otherwise down. (When step 6 did not run, it is down.)
+8. A second loop, with M read from the static at each pass: the selected data is fetched and cast as in
+   step 2; when its mix number equals wanted and its place in the mix is −1, the loop ends. Otherwise move
+   the cursor in the direction of step 7 — here the expansion tests the direction as "0, then 1", calling
+   slot +0x08 with (the direction register, "toggle") for up and slot +0x0C with (0, "toggle") for down —
+   and go round again. When M or B is null in this copy the game goes straight back to the top of the
+   loop.
+9. When expanded is true: 0x005CD6D0 (no arguments) returns the mixes object; when the byte at (0x0C plus
+   wanted times 0x6C) in it is not 0xFF, move the cursor down. In this last copy a null M skips to step 10
+   with B already loaded, and a null B skips to the sound of step 10. (The source works out a second mix
+   number in a local here; nothing of it is left.)
+10. M and B are read again. When B is not null: 0x005C4D90 on it with (M's +0x38 plus M's +0x28 — the
+    two terms in the other order from the cursor copies). Then `FrontendPlaySound` with "toggle" (the
+    text at 0x0074D020, a different copy from the one the cursor uses at 0x00751908; caller cleans up).
+    Then 0x005BA0A0 on the element with M, read once more from the static.
 
 ---------------------------------------------------------------------------------------------------
 
@@ -1061,4 +1124,5 @@ call followed by the return, not a tail jump.
   minus 0x64, and calls back into the object subtract 0x64 from `this`.
 - **Divisions by constants are multiplications** in §10.1 (0.002) and nowhere else on this page; §14
   really divides.
-- §11 is an outline. Its third case needs a page of its own.
+- §11: "move the cursor" is expanded five times and "resize the menu" once; both are ordinary members
+  in the source.

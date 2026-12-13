@@ -116,7 +116,7 @@ clearly different. "No counterpart" means nothing in the 2003 libraries matches.
 | 0x00704920 | 226 | `d3dErrorShader` | slot 15: set up the pass | explained | 3.4 |
 | 0x00655870 | 228 | `d3dDevice` | pick a pixel format (a file-local helper of the texture file) | explained | 5.3 |
 | 0x00655B50 | 747 | `d3dDevice` | the texture's "create" (a `d3dTexture` member) | explained | 5.4 |
-| 0x00655E40 | 655 | `d3dDevice` | the texture's "create volume" (a `d3dTexture` member) | explained; written up in outline | 5.5 |
+| 0x00655E40 | 655 | `d3dDevice` | the texture's "create volume" (a `d3dTexture` member) | explained | 5.5 |
 | 0x00656220 | 257 | `d3dTexture` | constructor from the context | explained | 5.1 |
 | 0x00655960 | 267 | `d3dTexture` | constructor from the context and an existing texture | explained | 5.1 |
 | 0x006560E0 | 182 | `d3dTexture` | slot 13: lock a level | explained | 5.2 |
@@ -136,8 +136,8 @@ clearly different. "No counterpart" means nothing in the 2003 libraries matches.
 | 0x00654CE0 | 1,178 | `d3dDisplay` | re-create it after the reset | no counterpart | 8.2 |
 | 0x00653560 | 2,695 | `d3dDisplay` | classify the video card from its identifier | no counterpart | 8.2 |
 
-Counts: 44 explained and written up (two of them only by reference to SPEC-014); 1 explained and written up in
-outline (§5.5); 3 changed and not written up; 6 with no counterpart, of which 3 are described (§1.9, the second
+Counts: 45 explained and written up (two of them only by reference to SPEC-014; §5.5 was completed in a later
+re-read from the game); 3 changed and not written up; 6 with no counterpart, of which 3 are described (§1.9, the second
 function of §1.10, §6.6) and 3 are not (§8.2). No public-library code is on this list.
 
 ---------------------------------------------------------------------------------------------------
@@ -177,7 +177,8 @@ No arguments. No exception frame. Five times over, for the pointers +0x124 (capa
 2. The matrix stack's constructor is expanded in place: the base table 0x007683F4 is stored; the array is
    `OperatorNew` of (capacity × 0x40) bytes — 0x800 or 0x80; +0x0C takes it; +0x08 (top) is 0; +0x04 takes the
    capacity; the table 0x00768638 is stored; then a loop from 0 while the counter is less than the capacity
-   read back from +0x04 calls `math::Matrix::Identity` on each element.
+   read back from +0x04 calls `math::Matrix::Identity` on each element. The loop's body runs before its first
+   test (the capacity is a constant that is not 0).
 3. The pointer member is stored.
 
 The last stack's two outcomes each have their own function ending. In 2003 this member was not virtual.
@@ -372,7 +373,9 @@ Against 2003: the pass argument is now handed on, and the light upload takes a v
 
 ### 2.4 0x0064BC30: set the render target (slot 104)
 
-`(texture)`; removes 4 bytes; returns 0. Two local surface pointers.
+`(texture)`; removes 4 bytes; returns 0. Two surface pointers: the first is the function's one local (made
+by a single push of a register); the second lives in the texture argument's own stack slot, which is
+overwritten once the argument has been read into a register.
 
 1. The device's get-depth-surface slot fills the first local.
 2. **Texture null:** the second local is set to null; the device's get-render-target slot with (0, its
@@ -453,13 +456,18 @@ by step 4. Width is the display's slot 14 as a float and height its slot 13, fet
      right − 1)) / (window right − window left); bottom = 1 + (2 × (window bottom − 1)) / (window top − window
      bottom); top = 1 − (2 × window top) / (window top − window bottom). Then r = right factor × half-width,
      l = −(left factor × half-width), t = top factor × half-height, b = −(bottom factor × half-height). The
-     matrix rows are (2·near/(r − l), 0, 0, 0), (0, 2·near/(t − b), 0, 0), (−(r + l)/(r − l), −(t + b)/(t − b),
+     matrix rows are (2·near/(r − l), 0, 0, 0), (0, 2·near/(t − b), 0, 0), (−(l + r)/(r − l), −(b + t)/(t − b),
      far/(far − near), 1) and (0, 0, −(far/(far − near)) × near, 0). Then the view window is clamped in place:
      left to 0 when it is less than 0; right to 1.0 when greater than 1.0; bottom to 1.0 when greater than
      1.0; top to 0 when less than 0. Then step 2.
    - any other value: nothing.
+
+   In the perspective case the sums are formed with l loaded first and r added, and with b first and t
+   added; far/(far − near) is far minus near divided into far (a reversed divide).
 2. For modes 0 and 1: §2.2 with (window left × width, window top × height, (window right − window left) ×
-   width, (window bottom − window top) × height).
+   width, (window bottom − window top) × height). The four are worked out last argument first; in the first
+   two the width or height is the value loaded and the window value is the multiplier, in the last two the
+   window difference is formed first and multiplied by the height or width.
 3. The device's set-transform slot with (3, the matrix).
 4. **New in Scarface.** When the byte +0x544 is true, a second matrix is built and set with the same slot.
    With p, q, u, v the floats at +0x548, +0x54C, +0x550, +0x554:
@@ -468,7 +476,11 @@ by step 4. Width is the display's slot 14 as a float and height its slot 13, fet
      −half-height − B × v, half-height − B, near, far);
    - mode 1: X = p / width and Y = q / height; the import behind 0x00702F2E is called with (the second matrix,
      X − width × 0.5, X × u + width × 0.5, height × −0.5 − Y × v, height × 0.5 − Y, near, far);
-   - mode 2: no call; the second matrix is passed as it is.
+   - mode 2: no call; the second matrix is passed as it is. It is never initialised (only the first matrix
+     is set to identity), so in mode 2 the device receives whatever the stack held.
+
+   The set-transform call for the second matrix uses the same transform number, 3. In both calls the last
+   two arguments, near and far, are pushed first (far, then near), before the four computed floats.
 
 Against 2003: steps 1 to 3 are the same function, expression for expression. The float code is x87 (the 2003
 library was built for SSE), so only the expressions carry over, not the instructions.
@@ -671,6 +683,10 @@ cleans up). Returns a Direct3D format or 0.
    - 1: row 6; 2: row 7; 3: row 8;
    - 4, 5, 6, 7, 8: return 0x31545844, 0x32545844, 0x33545844, 0x34545844, 0x35545844 at once;
    - 9 and 10: the row stays −1; 11: row 4.
+
+   Row −1 is not tested for: the row address is formed all the same (row number shifted left 5, plus the
+   table's address), so for types 9, 10 and anything above 11 the search of step 2 reads the 32 bytes just
+   before the table, at 0x007EC638.
 2. The row is 32 bytes (eight formats) in the table at 0x007EC658. Its entries are tried in order until a 0
    entry: each is passed to 0x0064AC20 on the context (is the format usable); the first usable one is
    returned. When none is, return 0.
@@ -711,27 +727,55 @@ The table's nine rows are: (0x17, 0x18, 0x19, 0x1A, 0x14, 0x16, 0x15, 0), (0x19,
 10. Memory used: +0xE8 starts at 0. The factor is 0.5 when compressed, otherwise (bits per pixel divided by 8
     as a signed integer division, then converted to float). For each of (mip-map count + 1) levels: (width ×
     height, as an unsigned product converted to float) times the factor, truncated, is added to +0xE8, and
-    the width and height are each shifted right by one (unsigned).
-11. `pddiMemRegAlloc` with (the texture pointer, the memory used). Return true.
+    the width and height are each shifted right by one (unsigned). The product is formed as height times
+    width, both read from the members once before the loop; the level count (mip-map count + 1) is read from
+    the member again on every pass, and the loop is skipped when it is not greater than 0.
+11. `pddiMemRegAlloc` (caller cleans up) with (the Direct3D texture held at +0x14, not this object, and the
+    memory used). Return true.
 
 Against 2003: the same function. The render-target creation has moved into 0x00655180; the statistics at the
 end are gone; type 11 reaches the format picker through its own case.
 
 ### 5.5 0x00655E40: create a volume texture
 
-`(x, y, z, bit depth, alpha depth, mip-map count, type, usage hint)`; removes 32 bytes. Read in outline only:
+`(x, y, z, bit depth, alpha depth, mip-map count, type, usage hint)`; removes 32 bytes; returns a bool. 0x1C
+bytes of locals, all of them the level-0 volume description of step 6. No exception frame.
 
-1. All three sizes must be powers of two (error 0xC8) and none greater than the context's slot 95 (error
-   0xC9); slot 95 is called three times.
-2. The format is §5.3 and is stored at +0x6C; 0 gives error 0xCA.
-3. The same stores as §5.4 step 6 (the game writes the mip-map count, type, hint, pixel format 0, width and
-   height in that order).
-4. The device's slot +0x60 with (x, y, z, mip-map count + 1, the usage hint, the format, 1, the address of
-   +0x18, null), checked.
-5. The level-0 volume description into a local (slot +0x44, checked); slot 18 with the priority; 0x006566D0
-   with (the local, null, the address of +0x70, true).
-6. The rest follows §5.4 steps 9 to 11 with the depth as a third factor (not read instruction by
-   instruction).
+1. Each of x, y and z, in that order, must pass the power-of-two test of §5.4 ("value and (value − 1) is 0");
+   the first that fails sets the last error (+0x08) to 0xC8 and the function returns false.
+2. The context's slot 95 (+0x17C) is called three times, the context being read from +0x0C before each call;
+   x, then y, then z is compared with the result, and the first that is greater (signed) sets the last error
+   to 0xC9 and returns false.
+3. The format is §5.3, with the type in `ecx`, the bit depth in `edx`, the context in `edi` and the alpha
+   depth pushed. The result is stored at +0x6C before it is tested; when it is 0 the last error is 0xCA and
+   the function returns false. Unlike §5.4 there is no render-target case and type 1 is not turned into
+   type 0.
+4. Stores, in the game's order: the mip-map count (+0xE4), the type (+0xC8), the usage hint (+0xCC), pixel
+   format 0 (+0xD0), x as the width (+0xD4), y as the height (+0xD8). z is not stored in the object.
+   "Compressed" (+0xEC) is whether the type is 4, 5, 6, 7 or 8 (five compares in that order); "linear" (+0xED)
+   is whether it is 11.
+5. The volume texture is created through slot +0x60 of the Direct3D device (the device is +0x10 of the
+   display at +0x21C of the context) with (x, y, z, mip-map count + 1, the usage hint, the format, 1, the
+   address of +0x18, null), checked. The usage hint itself is passed where §5.4 passes its usage word.
+6. The level-0 description is read into the local (the volume texture's slot +0x44 with (0, the local's
+   address), checked). The object's own slot 18 (+0x48) with the priority (+0xF4). 0x006566D0 (caller cleans
+   up) with (the local's address, null, the address of +0x70, true).
+7. The pixel format is copied from +0x80 to +0xD0 and the depth from +0x78 to +0xDC. The alpha depth (+0xE0)
+   is `BitCount` of the alpha mask (+0xB4, passed in `edx`).
+8. Memory used: +0xE8 is set to 0. The factor is 0.5 when "compressed" is true; otherwise the bits per pixel
+   just copied, divided by 8 as a signed integer division, converted to float. The width and height are read
+   from the members once, and the depth is read from the z argument's stack slot. When (mip-map count + 1) is
+   greater than 0, a loop with a counter from 0: the product depth × height × width (formed in that order,
+   as integers) is converted to float as an unsigned value (2³² is added when it reads as negative), times
+   the factor, truncated and added to +0xE8; the width, the height and the depth are each shifted right by
+   one (unsigned); the loop goes on while the counter is less than (mip-map count + 1), the count being read
+   from the member again on every pass. The integer product and the saved control word use the y argument's
+   stack slot, and the truncated value uses the z argument's slot.
+9. `pddiMemRegAlloc` (caller cleans up) with (the Direct3D volume texture held at +0x18, the memory used).
+   Return true.
+
+The three error exits are three separate function endings, in the order 0xCA (inside the body), 0xC9, 0xC8
+at the end.
 
 ---------------------------------------------------------------------------------------------------
 
@@ -790,10 +834,10 @@ No arguments; returns a buffer stream.
 
 `(base, vertex program, capacity, an unused offset, owning buffer)`; removes 20 bytes.
 
-1. +0x0C takes the base; +0x10 becomes 0; +0x14 takes the capacity. Zero into +0x28, +0x30, +0x44, +0x34,
+1. In the game's order: +0x14 takes the capacity, +0x0C the base, and +0x10 becomes 0. Zero into +0x28, +0x30, +0x44, +0x34,
    +0x38, +0x3C, +0x40, +0x48, +0x4C, +0x54, +0x50. +0x58 takes the owner and +0x08 the vertex program.
-2. With F the program's format: the number of colour sets into +0x1C and (F and 0x0F) into +0x20; +0x24 takes
-   the base; +0x18 takes the program's stride.
+2. With F the program's format, stored in this order: +0x24 takes the base; the number of colour sets goes
+   into +0x1C and (F and 0x0F) into +0x20; +0x18 takes the program's stride.
 3. A cursor starts at base + 12 and each present component takes the cursor and moves it on, in this order:
    bit 0x100 → +0x54, 12 bytes; bit 0x80 → +0x50, 4; bit 0x10 → +0x28, 12; bit 0x20 → +0x30, 4, or else, when
    bit 0x4000 is set and the colour-set count is greater than 0, +0x30 and 8 bytes; bit 0x40 → +0x34, 4; a
@@ -880,8 +924,9 @@ at 0x007F0174 (4, 5, 2, 3, 1) and the carry-over table at 0x007F0188 (0, 2, 0, 1
    the shader.
 5. Colour sets (§6) into +0x148; (format and 0x0F) into +0x14C.
 6. +0x18 takes ((the buffer size divided by the program's stride, unsigned) divided by 6, signed) times 6.
-7. +0x138 from the primitive-type table; +0x140 the format; +0x13C the type; +0x20 from the carry-over table;
-   +0x1C becomes 0; +0x150 takes the shader.
+7. In the game's order: +0x140 takes the format; +0x138 the entry of the primitive-type table; +0x13C the
+   type; +0x20 the entry of the carry-over table; +0x1C becomes 0; +0x150 takes the shader. The format is
+   read from its argument slot again for step 5 (after the calls of steps 2 to 4).
 8. The shader's slot 12 with the pass.
 9. The stream's own slot 15 (§7.2) with false.
 
@@ -985,7 +1030,9 @@ whole record to 0x00653560 instead. Many members are new.
 
 ## 10. Not verified
 
-- §5.5 was read only as far as step 5.
+- A later pass re-read §1.1, §1.3 to §1.6, §1.8 to §1.10 (the first print), §2.1 to §2.8, §3.1 to §3.4, §4.1
+  to §4.4, §5.1 to §5.5, §6.1 to §6.6, §7.1 to §7.3 and §8.1 against full listings, from the game alone. The
+  second print function of §1.10, the tail of §1.2 and the two functions of §1.7 were only spot-checked.
 - The roles given to context slots by number (27, 26, 23, 18, 55, 68 to 73, 95, 107, 108, 120, 123, 127 to
   131, 134) come from how these functions use them and from the matching 2003 calls; their bodies were not
   read here.

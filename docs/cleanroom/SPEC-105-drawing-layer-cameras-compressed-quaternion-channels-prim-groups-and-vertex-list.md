@@ -38,9 +38,9 @@ function was not compared step by step).
 | 0x006A4E00 | 195 | `pure3d::PrimGroupSkinnedOptimized`, slot 8 | explained | §5 |
 | 0x006AF6F0 | 771 | `pure3d::VertexList`, callers | explained, with many additions | §6 |
 | 0x00693C20 | 116 | `pure3d::CompositeDrawable`, slot 12 | explained, with differences | §7 |
-| 0x006A61A0 | 2,776 | `pure3d::MatrixPaletteList` (vtable store) | not examined | §8 |
-| 0x006A6C80 | 2,008 | the same | not examined | §8 |
-| 0x006A7460 | 1,896 | the same | not examined | §8 |
+| 0x006A61A0 | 2,776 | the prim-group loader (filed under `pure3d::MatrixPaletteList`) | changed; written up from the game | §8.2 |
+| 0x006A6C80 | 2,008 | the same | changed; written up from the game | §8.1 |
+| 0x006A7460 | 1,896 | the same | changed; written up from the game | §8.3 |
 | 0x00693840 | 209 | `pure3d::CompositeDrawable`, slot 8 | changed | the 2003 class keeps its own array of element objects; here the elements sit in a shared record at +0x44 or +0x48 and each gets its slot +0x20 called with the two arguments |
 | 0x00686060 | 548 | `pure3d::DisplayList`, slot 7 | changed | the 2003 list is a plain array of (drawable, matrix, sort keys) sorted by the C library; here it is an `Entity` with 0x48-byte records holding two counted pointers, and it hands every primitive to a set of bins |
 | 0x00686290 | 382 | `pure3d::DisplayList`, slot 8 | changed | the same |
@@ -68,7 +68,8 @@ function was not compared step by step).
 | 0x00695010 | 44 | `pure3d::PolySkin`, slot 8 | no counterpart | the same shape with +0x6C |
 | 0x006A4F80 | 326 | `pure3d::PrimGroupStreamed`, slot 13 | no counterpart | computes a box and sphere from the vertex positions |
 
-Counts: 16 explained and written up (two of them in part); 3 not examined; 10 changed; 16 no counterpart.
+Counts: 16 explained and written up (two of them in part); 13 changed, of which the three loading routines
+of §8 are written up from the game; 16 no counterpart.
 
 ## 1. 0x0069E760: camera, view point to two camera-space points (slot 29)
 
@@ -325,14 +326,239 @@ One argument, the pose; the callee removes 4 bytes.
 Steps 1 and 3 are the 2003 routine (assign with counting, then pass the pose to every element that
 exists). Step 2 is new, and the elements have moved out of the object into the shared record.
 
-## 8. The three prim-group loading routines (not examined)
+## 8. The three prim-group loading routines: 0x006A6C80, 0x006A61A0 and 0x006A7460
 
-0x006A61A0, 0x006A6C80 and 0x006A7460 are filed under `pure3d::MatrixPaletteList` only because they store
-that table. They are the three loading routines of the prim-group loader, which the 2003 library also has
-as three routines. The outline agrees: 0x006A6C80, for example, creates a `pure3d::PrimGroupStreamed` and
-then walks the sub-chunks with a switch whose cases start at chunk 0x00010003. They are large, the chunk
-set has grown, and they were not compared step by step, so nothing more is claimed here. They are the best
-candidates on this list for a later page.
+Added on a second pass, 13 December 2026. The three are filed under `pure3d::MatrixPaletteList` only because
+they store that table when they make a palette. They are members of the prim-group loader. The 2003 library
+has the same three jobs: a "streamed" loader, a loader for a software-skinned PC group, and the body of the
+general load routine that fills a device primitive buffer. In Scarface the third is a routine of its own
+and the general routine (near 0x006A7E53, not on this list) only chooses between the three.
+
+**Verdict for all three: the 2003 skeleton survives; the details have changed.** The loop over sub-chunks,
+the chunk numbers the old library already had, the format-bit tests, the "channel must be below the number
+of sets" tests, the byte-reversed bone indices and the temporary 16-bit index array are the 2003 code. What
+is new is listed in §8.5. Each routine below is described from the game's instructions.
+
+### 8.0 Shared facts
+
+- **The loader** (`this`): +0x08 the shader (reference counted); +0x0C the primitive type; +0x10 a byte
+  whose low bit goes into the buffer description; +0x12 a 16-bit kind (§8.1 step 4); +0x14 a word of
+  vertex-offset flags; +0x1C the vertex format; +0x20 the vertex count; +0x24 the index count; +0x28 a
+  word copied into the buffer description.
+- **Arguments**, the same five for all three; the callee removes 0x14 bytes: (A1, a value handed on to
+  0x006838D0 and 0x006839E0; the chunk file; A3, handed on to 0x006839E0; the bone-matrix list, a
+  reference-counted object whose count is at +0x1C, or null; A5, a name or null). None of the three sets a
+  return value.
+- **The chunk file:** 0x006EB110 is "more sub-chunks remain" (bool); 0x006EB150 enters the next sub-chunk
+  and returns its number; 0x006EB300 leaves it; 0x006EB350 returns the current number again. 0x004494E0
+  reads one 32-bit value and returns it; 0x00449540 reads three floats to an address; 0x00449520 reads one
+  float and returns it on the floating-point stack. The raw read is 0x006EB050 on the object at +0x284 of
+  the file, with (destination, element count, 4, 1); 0x0047BF90 on the file with (destination, byte count,
+  1) reads bytes.
+- **Two counts worked out first, in every routine:** the number of colour sets is 1 when the format has
+  bit 0x20; otherwise, when it has bit 0x4000, bits 15 to 17 of the format; otherwise 0. The number of
+  texture-coordinate sets is the low four bits of the format.
+- **The switch:** a chunk number above 0x1001C goes to the "high" tests; equal to 0x1001C is its own case;
+  otherwise 0x10003 is subtracted and values 0 to 19 go through a 20-entry jump table (0x006A7408,
+  0x006A6C28 and 0x006A7B78 for the three routines). Numbers the table sends straight to "leave the
+  sub-chunk": 0x10009 and 0x1000E to 0x10014 in the streamed and PC-skin routines; 0x10009 and 0x1000E to
+  0x10011 in the buffered one.
+- **Registering the group:** 0x006838D0 on the loader with (A1, the group). **Chunk 0x00121204:**
+  0x006839E0 on the loader with (A1, the file, A3).
+- **The vertex-program extension** is the object returned by slot +0x190 of the object at 0x00831684 with
+  0x106. On it: slot +0x10 with (the shader's type name, the pointer at +0x0C of the shader; a bool) asks
+  whether a program exists; slot +0x08 with (that name, the primitive type, a format, a value, a bool)
+  returns a handle; slot +0x14 with (a primitive buffer, a handle) attaches it.
+- **Making a palette** (chunk 0x1000D, same code in all three): one value N is read; a new
+  `pure3d::MatrixPaletteList` of 0x14 bytes comes from `OperatorNew` and is built in place (+0x04 zero, the
+  table 0x0076C29C, +0x08 and +0x0C zero; null when the allocation failed); its array at +0x08 is sized to
+  N; N 32-bit bone numbers are read one at a time into the array. Then the bone-matrix list argument gets a
+  reference (slot 0) when it is not null, the group's old list is released (slot 1) when not null, and the
+  argument is stored; the same three steps follow for the new palette. The stores are +0x54 and +0x58 in
+  the streamed skinned group, +0x50 and +0x54 in the other two.
+- **Bounds chunks**, the same in all three: 0x10003 reads three floats to +0x10 of the group and three to
+  +0x1C; 0x10004 reads three floats to +0x28 and one float to +0x34.
+
+### 8.1 0x006A6C80 (2,008 bytes): the streamed loader
+
+0x5C bytes of locals; no exception frame.
+
+1. The two counts of §8.0.
+2. When the bone-matrix list is not null and its count is above 0: a block of 0x5C bytes from 0x006E97D0;
+   when it is not null, `pure3d::PrimGroupStreamed::PrimGroupStreamed` with (the format, the vertex count,
+   the index count), then the table 0x0076C1BC and zero at +0x54 and +0x58. This is the skinned group, kept
+   in a second local as well. Otherwise: a block of 0x54 bytes and the same constructor; the second local
+   stays null.
+3. The group's slot +0x28 with the loader's shader. +0x3C of the group takes the primitive type.
+4. The 16-bit kind at +0x12 of the loader:
+   - **1:** a wrapper of 0x54 bytes (0x006E97D0) is built by 0x006A5350 with the group. A vertex-offset
+     list of 0x30 bytes (`OperatorNew`) is built by 0x006AF480 with the vertex count; it is stored at +0x50
+     of the wrapper and given a reference. +0x48 of the wrapper takes the loader's +0x14. Then, by the bits
+     of +0x14: bit 0x10, 0x006AF4C0 on the list; bit 0x20, 0x006AF510; for i from 0 to 3, when bit
+     (1 shifted left by i) is set, 0x006AF560 with i; for i from 0 to 1, when bit (0x40 shifted left by i)
+     is set, 0x006AF5C0 with i. Then 0x006AE7D0 on the list. The wrapper is what gets registered. The
+     wrapper pointer is not tested before use.
+   - **2:** +0x48 of the group takes the loader's +0x14; the group is registered.
+   - **anything else:** a new shader of 0x18 bytes (0x006E97D0) is built by `pure3d::Shader::Shader` with
+     ("error", 0) and given a reference; the loader's old shader is released; the loader's +0x08 takes the
+     new one; the group's slot +0x28 is called with it; the group is registered.
+5. The extension of §8.0. When it is not null and its slot +0x10 with (the shader's type name, 0) is true:
+   +0x4C of the group takes its slot +0x08 with (the type name, the primitive type, the format with bits
+   0x180 cleared, 0, 0).
+6. A local **list** is the group's vertex list, the pointer at +0x50 of the group.
+7. While sub-chunks remain, enter one and switch on its number:
+   - **0x10003, 0x10004:** the bounds of §8.0.
+   - **0x10005 (positions),** only when the format has bit 0x2000: a count is read; then count times three
+     floats are read in ONE call into the list's array at +0x18. Then, when the format has bit 0x80 and
+     the list's pointer at +0x20 is not null: (the list's +0x0C times 12) bytes are copied from +0x18's
+     array to +0x20's, a block copy expanded in place.
+   - **0x10006 (normals),** bit 0x10: a count, then count times three floats in one call into +0x1C.
+   - **0x10016,** bit 0x800: the same into +0x28. **0x10015,** bit 0x1000: the same into +0x30.
+   - **0x10008 (colours),** bit 0x20: a count, then count 32-bit values in one call into +0x48.
+   - **0x10007 (texture coordinates),** only when the low four format bits are not 0: a count and a
+     channel are read; when the channel is below the number of sets (unsigned), count times two floats are
+     read in one call into the array at +0x38 plus four times the channel.
+   - **0x1000A (indices):** a count; then one 32-bit value is read per index and its low 16 bits stored
+     into the array at +0x14.
+   - **0x1000C (weights),** bit 0x100: a count; then three floats per vertex, one call each, into the
+     array at +0x54 at 12 bytes a vertex.
+   - **0x1000B (bone indices),** bit 0x80: a count; per vertex one 32-bit value is read and its four bytes
+     stored highest first into the array at +0x50 at four bytes a vertex. The game reads the list's
+     pointer again before each byte store.
+   - **0x1000D (palette),** bit 0x80: §8.0, on the skinned group.
+   - **0x1001C (extra colour sets),** bit 0x4000: a count and a channel are read; when the channel is
+     below the number of colour sets, count 32-bit values are read in one call into the array at +0x48
+     plus four times the channel.
+   - **0x00121204:** §8.0.
+   Then leave the sub-chunk.
+
+### 8.2 0x006A61A0 (2,776 bytes): the loader that fills a primitive buffer
+
+0xE0 bytes of locals; no exception frame.
+
+1. The two counts of §8.0.
+2. When the bone-matrix list is not null and its count is above 0: 0x58 bytes from 0x006E97D0 and
+   `pure3d::PrimGroupSkinnedOptimized::PrimGroupSkinnedOptimized` with (the format, the vertex count); kept
+   in a second local too. Otherwise: 0x50 bytes, and the plain optimised group's constructor expanded in
+   place: `pure3d::DrawablePrimitive::DrawablePrimitive`; +0x38 and +0x3C zero; +0x40 the format; +0x44 the
+   vertex count; +0x48 −1; the table 0x0076C0DC; +0x4C zero.
+3. The group's slot +0x28 with the shader; +0x3C takes the primitive type; the group is registered (§8.0).
+4. A local **buffer description** is filled. Read from the stores, relative to its start: two zero words;
+   a name field of 0x18 bytes of which only the first eight are written, seven spaces and a terminator
+   (as single bytes: the fourth, third, second and first, then the fifth to the eighth); four zero words; the format; the vertex count; the
+   index count; a zero word; a word that step 5 fills; then a byte holding the primitive type and a flag
+   byte in which bits 1 and 2 are cleared and bit 0 is set. When A5 is not null, 0x0046D160 is called on
+   the name with A5.
+5. Bit 1 of the flag byte is made equal to the low bit of the loader's byte +0x10. The word left open
+   takes the loader's +0x28.
+6. The primitive buffer is slot +0x2C of the device (the object at 0x0083167C) with the description's
+   address. It gets a reference when not null; the group's old buffer (+0x4C) is released when not null;
+   the new one is stored at +0x4C.
+7. The extension of §8.0. A local bool **skinned** is "the bone-matrix list is not null". When the
+   extension is not null and its slot +0x10 with (the shader's type name, skinned) is true, and either bit
+   0x02 of the byte at +0x16 of the shader is clear or the format has bit 0x10: the handle is slot +0x08
+   with (the type name, the primitive type, the format, 1, skinned), and slot +0x14 is called with (the
+   buffer, the handle).
+8. While sub-chunks remain, enter one and switch. "A stream pass" below means: a count is read with
+   0x004494E0; the buffer's slot +0x10 gives a stream; for each element the data is read into a local, a
+   stream slot is called with it, and then the stream's slot +0x60 (next vertex); afterwards the buffer's
+   slot +0x14 is called with the stream. Each kind of element has its own local for the read.
+   - **0x10003, 0x10004:** the bounds of §8.0.
+   - **0x10005 (positions),** bit 0x2000: a stream pass with three floats and stream slot 0 with (x, y,
+     z), but WITHOUT the "next vertex" call.
+   - **0x10006 (normals),** bit 0x10: three floats, slot +0x04.
+   - **0x10016,** bit 0x800: three floats, slot +0x24. **0x10015,** bit 0x1000: three floats, slot +0x28.
+   - **0x10008 (colours),** bit 0x20: one 32-bit value, slot +0x2C with (the value, 0).
+   - **0x10007 (texture coordinates),** low four bits not 0: a count and a channel are read with
+     0x004494E0; when the channel is not below the number of sets the case ends without locking;
+     otherwise a stream pass with two floats and slot +0x34 with (u, v, the channel).
+   - **0x1000A (indices):** a count N; a temporary block of 2N bytes from `radMemoryAlloc` with (1, 2N);
+     N 32-bit values are read and their low 16 bits stored; the buffer's slot +0x24 with (the block, N);
+     `FreeMemory` with the block.
+   - **0x1000C (weights),** bit 0x100: three floats, slot +0x48.
+   - **0x1000B (bone indices),** bit 0x80: one 32-bit value, slot +0x44 with its four bytes, the highest
+     byte first.
+   - **0x1000D (palette),** bit 0x80: §8.0, on the skinned group of step 2.
+   - **0x1001C (extra colour sets),** bit 0x4000: a count and a channel are read with the raw read; when
+     the channel is below the number of colour sets, a stream pass with one 32-bit value and slot +0x2C
+     with (the value, the channel).
+   - **0x10022,** only when the format has bit 0x100000: a count by the raw read, then a stream pass with
+     three floats and slot +0x1C. **0x10023,** same bit: slot +0x20.
+   - **0x10012 and 0x10014 (a memory image of vertices):** three values are read with 0x004494E0; the
+     second is P and the third is S. The buffer's slot +0x34 with (the current chunk number from
+     0x006EB350, P); its slot +0x2C with S gives an address; S bytes are read there (0x0047BF90 with
+     (the address, S, 1)); its slot +0x30. The two table entries are two copies of the reading part that
+     join before the slot +0x34 call.
+   - **0x10013 (a memory image of indices):** the same three reads and the slot +0x34 call; slot +0x1C
+     gives the address; S bytes are read; slot +0x20 with the loader's index count.
+   - **0x00121204:** §8.0.
+   Then leave the sub-chunk. The constant 0x100000 is reloaded into a register at the top of every pass.
+9. After the loop (also when it never ran): the buffer's slot +0x18.
+
+### 8.3 0x006A7460 (1,896 bytes): the software-skinned PC loader
+
+0x6C bytes of locals; no exception frame.
+
+1. The two counts of §8.0.
+2. A block of 0x5C bytes from 0x006E97D0 and `pure3d::PrimGroupSkinnedPC::PrimGroupSkinnedPC` with (the
+   format, the vertex count, the index count); null when the allocation failed, and not tested again.
+3. The group's slot +0x28 with the shader; +0x3C takes the primitive type; +0x48 takes the loader's
+   +0x14; the group is registered.
+4. The buffer description as in §8.2 step 4, with two differences: the format stored in it has bits 0x180
+   cleared, and bit 1 of the flag byte is cleared outright. Its open word takes the loader's +0x28. The
+   name is set from A5 when A5 is not null.
+5. The primitive buffer is made, referenced and stored at +0x4C as in §8.2 step 6. The game keeps the
+   buffer pointer in A5's stack slot from here on.
+6. The extension: when it is not null and slot +0x10 with (the type name, skinned) is true, the handle is
+   slot +0x08 with (the type name, the primitive type, the masked format, 1, skinned) and slot +0x14 is
+   called with (the buffer, the handle). There is no test of the shader's +0x16 here.
+7. A local **list** is the pointer at +0x58 of the group.
+8. While sub-chunks remain, enter one and switch. Every vertex case reads its count with 0x004494E0 and
+   then reads ONE ELEMENT PER CALL straight into the list's array (the streamed loader reads the whole
+   array in one call):
+   - **0x10003, 0x10004:** the bounds of §8.0.
+   - **0x10005,** bit 0x2000: three floats each into +0x18's array. **0x10006,** bit 0x10: into +0x1C's.
+     **0x10016,** bit 0x800: into +0x28's. **0x10015,** bit 0x1000: into +0x30's.
+   - **0x10008,** bit 0x20: one 32-bit value each into +0x48's array.
+   - **0x10007,** low four bits not 0: a count and a channel; when the channel is below the number of
+     sets, two floats each into the array at +0x38 plus four times the channel.
+   - **0x1000A:** the temporary 16-bit block exactly as in §8.2, handed to the buffer's slot +0x24.
+   - **0x1000C,** bit 0x100: three floats each into +0x54's array.
+   - **0x1000B,** bit 0x80: byte-reversed into +0x50's array as in §8.1.
+   - **0x1000D,** bit 0x80: §8.0.
+   - **0x1001C,** bit 0x4000: a count and a channel by the raw read; when the channel is below the number
+     of colour sets, one 32-bit value each into the array at +0x48 plus four times the channel.
+   - **0x00121204:** §8.0.
+   Then leave the sub-chunk.
+9. After the loop: the number of palette entries is (the palette's +0x0C minus its +0x08), shifted right
+   by 2 (arithmetic), the palette being the group's +0x54. The buffer's slot +0x10 gives a stream. When
+   the number is not 0, 0x006B7570 is called on the list with (the stream, the group's +0x50, the group's
+   +0x54); when it is 0, with (the stream, 0, 0). Then the buffer's slot +0x14 with the stream. The game
+   has two copies of this ending, one for each case.
+
+### 8.4 Stack and shape notes
+
+- In all three, `this` is saved in a stack slot and reloaded from it inside the cases; the group and the
+  skinned group are separate locals.
+- Every count, channel and element read has its own stack local; they are not shared between cases.
+- §8.1 and §8.3 pass the destination address computed from the list each time round a loop; §8.1's
+  one-call reads compute (count times 3) or (count times 2) with an address calculation, not a multiply.
+- The palette's array is sized by 0x00468D60 with (N, the address of a zero local) in §8.1 and by
+  0x004242F0 with N in §8.2 and §8.3.
+
+### 8.5 What differs from the 2003 routines
+
+- Streamed: the whole-array reads replace per-vertex loops; the skinned copy of positions is a block copy
+  into a second array of the list; weights are not preset to (1, 0, 0) here (the list's allocation does
+  it, §6); the kind word, the vertex-offset wrapper and the "error" shader replacement are new; the
+  vertex-program handle is taken on PC too.
+- Buffered: the buffer is made once before the loop from a description with a name, not lazily at the
+  first vertex chunk; there are no temporary positions for deformation; chunks 0x10015, 0x10016, 0x1001C,
+  0x10022, 0x10023 and 0x00121204 and the bounds chunks are handled; the instance-information chunk is
+  not; the palette is a list of bone numbers held by reference, with the bone-matrix list held beside it.
+- PC skin: the 2003 routine keeps its own per-vertex records; here the data goes into the shared vertex
+  list and one call (0x006B7570) writes the buffer after the loop.
+- The assertions on counts leave nothing.
 
 ## 9. 0x006A4100: `pure3d::Language`, constructor (changed)
 

@@ -157,7 +157,7 @@ them; returns an error number.
    (tested in that order): the first byte of the record's name is set to 0, the kind is set to 2, and 0 is
    returned. Otherwise the result of §1.4 on that error is returned.
 2. Otherwise: `strncpy` with (the record's name, the find-data's file name at +0x2C, 0x100); the byte at
-   +0x104 of the record is set to 0; the kind is (the find-data's attribute word shifted right by 4, and 1),
+   +0x104 of the record is set to 0; the kind is (the low byte of the find-data's attribute word, read as a byte and widened without sign, shifted right by 4, and 1),
    which is 1 for a directory and 0 for a file — the source has an if and an else, the game has no branch.
    Return 0.
 
@@ -186,12 +186,16 @@ pointer to the count written, pointer to the file's size, memory space). Returns
 and 9 are not used.
 
 1. When bit 0x01 of +0xD4 is clear, return 0.
-2. When (position plus byte count) is greater than the size pointed to: `SetFilePointer` with (handle, that
+2. When (position plus byte count) is greater than the size pointed to (an unsigned compare): `SetFilePointer` with (handle, that
    sum, 0, 0), then `SetEndOfFile` with the handle.
 3. `SetFilePointer` with (handle, position, 0, 0). When its result equals the position: `WriteFile` with
    (handle, data, byte count, the pointer to the count written, 0); when that is not zero: the size pointed
    to takes `GetFileSize` with (handle, 0); +0xCC is set to 0; return 1.
 4. Otherwise +0xCC takes §1.4 of `GetLastError`, and 0 is returned.
+
+The address of `SetFilePointer` is loaded into a register once and both calls go through it. `this` is
+saved in the function's one stack slot (made by a push of a register) and read back from there for the
+stores to +0xCC.
 
 ### 1.8 0x006E7C00: find the next directory entry (slot 21)
 
@@ -276,7 +280,7 @@ position; +0x44 (one value); +0x48 cancel; +0x4C add a completion callback (call
 1. The four tables.
 2. When the status is 0: the data file's cancel (+0x48).
 3. Otherwise, when the status is 1:
-   - when +0x58 is greater than 0: a record R is 0x006E6420 on the drive (no arguments). When the `int` at
+   - when +0x58 is greater than 0 (unsigned): a record R is 0x006E6420 on the drive (no arguments). When the `int` at
      +0x34 of R is 1: 0x006DC450 with (the word at +0x38 of R, the word at +0x2C of R), and +0x2C and +0x30
      of R are set to 0. Then +0x34 of R goes down by 1.
    - 0x006E6410 on the drive with `this`.
@@ -360,7 +364,9 @@ sets the cooperative level.
 8. For each input point from +0x264, following +0x174, with a counter of byte offsets starting at 0 and
    going up by 4: in the array entry, the first word is 0; the second word is the offset; the fourth word
    is 0; the third word is 0 and then takes the point's virtual slot 13 (+0x34). The array pointer is read
-   from the record for every store.
+   from the record for every store. The offset counter is kept in the stack slot of the first argument
+   (the record pointer, which is dead by then), not in a register or a new local; the same slot held the
+   device pointer in step 6 and holds the "exclusive" bool in step 12 and the text pointer in step 13.
 9. The device's slot 11 with (the device, the address of the data-format record). When the result is not
    negative: +0x14 takes `radMemoryAlloc` with (the system's allocator, the data size), and +0x10 takes the
    data size.
@@ -461,7 +467,8 @@ exclusive-or; the top bit is cleared by a byte "and" with 0x7F at +0x17).
 2. When "is null" is set: this object's virtual slot 7 (+0x1C, copy text) with the argument, and return.
 3. A local **needed** is the string length of the argument plus the string length of the buffer plus 1
    (both lengths in place, the argument's first).
-4. When needed is greater than this object's virtual slot 24 (+0x60, the reserved size):
+4. When needed is greater than this object's virtual slot 24 (+0x60, the reserved size), compared
+   unsigned:
    - the size bits take needed;
    - a new buffer from `radMemoryAlloc` with (+0x08, the reserved size from a second call of slot 24);
    - the old buffer is copied into it (string copy in place) and the argument is appended (string append in
@@ -612,7 +619,8 @@ forms above, partly through small helpers that are already matched (0x006E1680, 
   one bit set is rounded up to the next single-bit value, counting up from 16 by doubling.
 - 0x006E2280 returns 0 for a null block; otherwise the block's size with the two low bits cleared, minus 8
   when bit 1 of the size word is set, or minus 4 when the next chunk's size word has bit 0 set, and 0
-  otherwise. The size helper is expanded five times.
+  otherwise. The next chunk's 16-bit value is read at (the block, plus the size word with only bit 0
+  cleared, minus 2). The size helper is expanded five times.
 
 These three are to be built from the public source with the compact accessors, not from the 2003 tree,
 which has no such variant.

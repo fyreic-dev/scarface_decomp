@@ -84,23 +84,31 @@ arguments; +0xEC the cached result argument; +0xFC four cached texture-transform
    the order 0, 1, 2, 3. After them, for stage N: when the cached colour operation is not 1, store 1 and
    set kind 1 of stage N to 1; then, when the cached alpha operation is not 1, store 1 and set kind 4 of
    stage N to **the cached colour operation of stage N, read back from the cache**, not to the alpha
-   operation. (The 2003 source passes the colour value in the alpha call too; the game still does.)
+   operation. (The 2003 source passes the colour value in the alpha call too; the game still does.) The
+   colour value is read from the cache before the 1 is stored in the alpha slot. Every one of these device
+   calls takes the device from +0x04 of the cache afresh.
 2. **Combine for one stage.** Two calls on the cache, each with (stage, operation, first argument, second
    argument): 0x0065B150 for colour and 0x0065B220 for alpha. Where the source asks for both at once the
    game makes the colour call and then the alpha call with the same four values.
 3. **Texture sampling for one stage:** the shader member 0x0065B510 with (stage, transform flags). It sets
    the stage's texture-coordinate index to the stage number and its transform flags to the second
-   argument, each through the cache with a compare first, then calls 0x0065AFB0 on the cache with (stage,
-   +0x40 of the shader) and 0x0065B020 with (stage, +0x44). The layered shader has its own three-argument
-   variant, 0x00705360, with (stage, coordinate set, transform flags).
+   argument, each through the cache with a compare first (when the cached value differs it is stored and
+   the device's +0x10C is called for that stage with kind 0xB for the index and kind 0x18 for the flags),
+   then calls 0x0065AFB0 on the cache with (stage, +0x40 of the shader) and 0x0065B020 with (stage, +0x44).
+   The callee removes 8 bytes; the cache pointer (+0x14) is read again from the shader before each step. The layered shader has its own three-argument
+   variant, 0x00705360, with (stage, coordinate set, transform flags): the same body, with the second
+   argument compared with and stored as the index, and 0xC bytes removed.
 4. **Shade mode** (expanded in place): when +0x4C of the shader differs from +0x48 of the cache, it is
    stored there and render state 9 is set to the entry for that mode in the table of words at 0x007EC924.
 5. **Material:** the cache member 0x0065B2A0 with four values (callee removes 0x10 bytes): lit, two-sided,
    the address of the shader's +0x50 record, and one more bool. The other shaders pass the bytes +0x48 and
    +0x7C and the global byte at 0x00830A37 as the fourth. In the game this member keeps only the two cached
-   bools and the cull mode: it treats "two-sided" as (two-sided or the fourth value); when that or the
-   lit value differs from the cached bool, it stores the new two-sided value and either sets render state
-   0x16 to 1 (two-sided) or calls 0x0064B880 on the context (not two-sided); and it stores the lit flag. It sets no lighting render state and no device material, unlike its 2003 form.
+   bools and the cull mode, and never reads its third argument: it treats "two-sided" as (two-sided or
+   the fourth value), worked out as 0 or 1; when that differs from the cached two-sided byte
+   (zero-extended), or the lit value differs from the cached lit byte, it works the value out a second
+   time, stores it, and either sets render state 0x16 to 1 (two-sided) or calls 0x0064B880 on the context
+   (not two-sided). Then it stores the lit flag in the cached lit byte on every path except when the
+   cached byte and the new value are both false. It sets no lighting render state and no device material, unlike its 2003 form.
 6. **Alpha blend and alpha test:** the shader member 0x0065B4A0 (no arguments). It indexes a table of
    16-byte rows at 0x007EC848 with the blend mode (+0x1C) and calls 0x0065B340 on the cache with the row's
    four values (a bool, an operation, a source factor, a destination factor); then it calls 0x0065B3F0 on
@@ -158,16 +166,25 @@ One line each on what differs; none is written up from the 2003 source, because 
   branches on one bool and a table that turns a blend mode into a stage operation. The game binds the two
   textures (+0x80, +0x84) in an order chosen by the lit byte, uses operation 3 on both stages, switches on
   the blend mode (+0x1C, values 1 to 7, a jump table at 0x00705F30) to build a third stage from the value
-  at +0x38, and ends by setting a pixel shader (0x0085D748 or 0x0085D74C) and, when not lit, one float
-  constant. The blend-mode chooser of 2003 is not called.
+  at +0x38 — the switch is reached only when +0x38 is not 0 and the shader is not lit — and after the
+  shade-mode and material steps it has two alpha paths: when lit with +0x38 not 0, its own blend call
+  (0x0065B340 with (true, 1, 0xB, 0xC)), render state 0xC1 set to a colour packed from (255 minus +0x38),
+  and its own alpha-test call; otherwise shape 6. It ends by setting a pixel shader through the cache's
+  +0x11C and the device's +0x1AC (the word at 0x0085D748 when not lit, 0x0085D74C when lit) and, when not
+  lit, one float constant through the device's +0x1B4. The blend-mode chooser of 2003 is not called.
 - **0x00704C70, `pure3d::d3dReflShader` pass set-up (slot 15), and 0x00704B40 (slot 14).** The 2003 pass
   set-up is thirteen cache calls with a fixed texture factor, and its before-and-after members push and
   pop a texture matrix. The game computes the texture factor from +0x38 and three global floats
   (0x007EC4CC, 0x007EC4D0, 0x007EC4D4) with a clamp at 255; saves render states 27, 19 and 20 into +0x8C,
-  +0x90 and +0x94 and sets them to 1, 8 and 2; clears the pixel shader; installs a material record built
-  on the stack (the device's +0xC4); and toggles render state 0x1D through the global byte 0x008315AC.
-  Slot 14 first calls the context's virtual slot +0x48 with 2, then puts the three saved states back. No
-  texture matrix is loaded in slot 15.
+  +0x90 and +0x94 (the device's +0xE8, in that order) and sets them to 1, 8 and 2 (the sets run in the
+  order 27, 20, 19); clears the pixel shader straight on the device (+0x1AC with null, not through the
+  cache); sets render state 0x89 to 1; installs a material record built on the stack (four colours made by
+  0x006495D0 from 0xFFC8C8C8, 0xFF808080, 0xFFC8C8C8 and 0xFF202020, then a float 10.0; the device's
+  +0xC4); and, when the global byte 0x008315AC is not 1, sets it to 1 and sets render state 0x1D to 1.
+  Slot 14 first calls the context's virtual slot +0x48 with 2, then puts the three saved states back
+  (27, 19, 20, in that order); then, when the global byte 0x008315AC is not 0, it clears the byte and sets
+  render state 0x1D to 0; last, when the cache's +0xEC is not 1, it stores 1 there and sets kind 0x1C of
+  stage 0 to 1. No texture matrix is loaded in slot 15.
 - **0x0064DDF0 and 0x00649D60, `pure3d::d3dExtFramebufferEffects` constructor and destructor.** The 2003
   class is a small motion-blur helper with seven members (a context, a shader, a texture, a bool, two
   floats, a bool) and three methods. The game's object is at least 0x140 bytes with some sixty members and

@@ -1,4 +1,4 @@
-# SPEC-103: drawing layer, images and loading: the image-file handlers, the image classes, the image converter, the texture builder, the fonts, and two small loaders
+# SPEC-103: drawing layer, images and loading: the image-file handlers, the image classes, the image converter, the texture builder, the fonts, the sprite, the lights' loaders and the font loaders
 
 Written by a reading session (examiner), separate from the writing session.
 **Outside material:** the leaked 2003 development tree of *The Simpsons: Hit & Run*, on the founder's
@@ -29,7 +29,7 @@ by step; **none** = nothing in the 2003 libraries corresponds; **not code** = th
 | 0x0068CE50 | 294 | `pure3d::BMPHandler` | written | §1.4, the 8-bit reader |
 | 0x0068CF80 | 194 | `pure3d::BMPHandler` | written | §1.1, slot 10 |
 | 0x00706D62 | – | `pure3d::BMPHandler` | not code | the word after the table's last slot (the table 0x00737934 has slots 0 to 16); the address is inside another function |
-| 0x00698CE0 | 1,772 | `pure3d::BillboardObjectLoader` | lead only | the billboard quad group loader's load; the game also builds a cut-off quad group, which 2003 lacks |
+| 0x00698CE0 | 1,772 | `pure3d::BillboardObjectLoader` | changed | §15: the billboard quad group loader's load; only the opening is 2003's |
 | 0x0069BA80 | 430 | `pure3d::CameraLoader` | written | §10.1 |
 | 0x006682B0 | 184 | `pure3d::CompositeDrawableLoader` | none | walks a pointer hash table with a checked cast to `pure3d::Entity`; the 2003 loader has no such step |
 | 0x006A8B80 | 472 | `pure3d::DXTNHandler` | written | §5 |
@@ -55,12 +55,12 @@ by step; **none** = nothing in the 2003 libraries corresponds; **not code** = th
 | 0x006994D0 | 107 | `pure3d::ImageFont` | written | §9.1, slot 12 |
 | 0x00699690 | 92 | `pure3d::ImageFont` | written | §9.2, slot 18 |
 | 0x006996F0 | 376 | `pure3d::ImageFont` | written | §9.3, slot 19 |
-| 0x00699870 | 884 | `pure3d::ImageFontLoader` | lead only | 2003 has the loader's load; the game's uses the new loader interface of §10 |
+| 0x00699870 | 884 | `pure3d::ImageFontLoader` | written | §14.1 |
 | 0x006680D0 | 99 | `pure3d::ImageHandler` | none | copies the part of a path after its last slash or backslash; 2003 asks the file for its name instead |
 | 0x0068AF80 | 553 | `pure3d::ImageHandler` | changed | the handler's load (slot 4, shared by all handlers). The three builder branches are 2003's; the stream, inventory and sprite-object handling around them are new |
-| 0x0069B730 | 380 | `pure3d::LightGroupLoader` | lead only | |
-| 0x00688E10 | 284 | `pure3d::LightLoader` | lead only | |
-| 0x0069B1A0 | 1,352 | `pure3d::LightLoader` | lead only | |
+| 0x0069B730 | 380 | `pure3d::LightGroupLoader` | written | §13.3 |
+| 0x00688E10 | 284 | `pure3d::LightLoader` | written | §13.1; it is `pure3d::Light`'s "set the decay range", called from the loader |
+| 0x0069B1A0 | 1,352 | `pure3d::LightLoader` | written | §13.2, slot 6 |
 | 0x0069B8B0 | 384 | `pure3d::LocatorLoader` | written | §10.2 |
 | 0x00676E70 | – | `pure3d::PNGHandler` | not code | as 0x00706D62: the word after slot 16 of table 0x0076A52C |
 | 0x006A8510 | 150 | `pure3d::PNGHandler` | written | §3.4 |
@@ -70,15 +70,15 @@ by step; **none** = nothing in the 2003 libraries corresponds; **not code** = th
 | 0x006951D0 | 139 | `pure3d::PolySkinLoader` | changed | constructor: as 0x0069C720 |
 | 0x006A8AC0 | 149 | `pure3d::RawImageHandler` | written | §4, slot 10 |
 | 0x0067E850 | 94 | `pure3d::ShaderLoader` | none | compares a shader's type name with "layered" and "lightmap"; neither word is in the 2003 shader loader |
-| 0x00680F50 | 1,753 | `pure3d::ShadowMeshLoader` | lead only | 2003 has the loader; the game builds a `pure3d::ShadowMeshTopology`, which 2003 lacks |
-| 0x00682A30 | 2,197 | `pure3d::ShadowSkinLoader` | lead only | likewise, with `pure3d::ShadowSkinTopology` |
+| 0x00680F50 | 1,753 | `pure3d::ShadowMeshLoader` | changed | §15 |
+| 0x00682A30 | 2,197 | `pure3d::ShadowSkinLoader` | changed | §15 |
 | 0x0068D680 | 199 | `pure3d::Sprite` | changed | draws one quad of the sprite through a primitive stream; in 2003 this is the body of the display loop, not a function |
-| 0x0068DF20 | 299 | `pure3d::Sprite` | outline | builds one quad's corners and texture coordinates from a rectangle; float code |
-| 0x0068E120 | 744 | `pure3d::Sprite` | lead only | the constructor that takes ready textures |
-| 0x0068E410 | 726 | `pure3d::Sprite` | lead only | splits an image into sections and builds their textures |
-| 0x0068E7E0 | 294 | `pure3d::Sprite` | outline | the constructor that takes an image: same statements in the same order as 2003, on a `pure3d::DrawablePrimitive` base |
-| 0x0068DA60 | 490 | `pure3d::SpriteLoader` | lead only | slot 9 |
-| 0x0068DC50 | 544 | `pure3d::SpriteLoader` | lead only | slot 10 |
+| 0x0068DF20 | 299 | `pure3d::Sprite` | written | §11.2 |
+| 0x0068E120 | 744 | `pure3d::Sprite` | written | §11.3 |
+| 0x0068E410 | 726 | `pure3d::Sprite` | written | §11.4 |
+| 0x0068E7E0 | 294 | `pure3d::Sprite` | written | §11.1 |
+| 0x0068DA60 | 490 | `pure3d::SpriteLoader` | written | §12.1, slot 9 |
+| 0x0068DC50 | 544 | `pure3d::SpriteLoader` | written | §12.2, slot 10 |
 | 0x00616774 | – | `pure3d::TargaHandler` | not code | as 0x00706D62: the word after slot 16 of table 0x007378BC |
 | 0x00689E20 | 307 | `pure3d::TargaHandler` | written | §2.2 |
 | 0x0068A080 | 325 | `pure3d::TargaHandler` | written | §2.4 |
@@ -98,10 +98,10 @@ by step; **none** = nothing in the 2003 libraries corresponds; **not code** = th
 | 0x0069A560 | 178 | `pure3d::TextureFont` | none | slot 19: a bit mask of the texture numbers a text uses |
 | 0x0069A6A0 | 486 | `pure3d::TextureFont` | changed | slot 11: a width measure with kerning and a scale argument |
 | 0x0069A8C0 | 109 | `pure3d::TextureFont` | written | §9.4, slot 26 |
-| 0x0069AA20 | 1,908 | `pure3d::TextureFontLoader` | lead only | |
+| 0x0069AA20 | 1,908 | `pure3d::TextureFontLoader` | written | §14.2 |
 | 0x0068F290 | 2,888 | `pure3d::prop::StatePropDataLoader` | none | the 2003 run-time libraries have no state props |
 
-Counts: written 36; outline 2; changed 10; lead only 12; none 14; not code 3.
+Counts: written 47; outline 0; changed 13; lead only 0; none 14; not code 3.
 
 ## 0. Things the written functions share
 
@@ -681,7 +681,362 @@ the next sub-chunk" (it returns the chunk's id) and 0x006EB300 "leave it".
    are read with one call and copied (through a second local) to +0x18 … +0x24; the sub-chunk is left.
 5. The object pointer and the key are stored through the first two arguments.
 
-## 11. What to check first when building
+## 11. The sprite
+
+`pure3d::Sprite` (table 0x0076A8EC) is built on `pure3d::DrawablePrimitive`. Members the functions below
+touch, read from the game: the quad count +0x38; the vertex array +0x3C, four records of 0x18 bytes for each
+quad (position, three floats, +0x00; colour +0x0C; two texture coordinates +0x10 and +0x14); the texture
+pointer array +0x40; the shader +0x44; the colour +0x48; the height +0x4C; the width +0x50; the border
++0x54; the two native sizes +0x58 and +0x5C; the greatest section size +0x60; the least section size
++0x64; the two scales +0x68 and +0x6C; the box, low corner +0x70 and high corner +0x7C; the sphere, centre
++0x88 and radius +0x94; "one linear texture" (byte) +0x98; a byte at +0x99 that both constructors clear.
+A section rectangle is six `int`s: top +0x00, left +0x04, bottom +0x08, right +0x0C, height +0x10, width
++0x14. A texture object keeps its back-end texture at +0x0C; on that, slot +0x14 gives the width and slot
++0x18 the height.
+
+Members called and not described here: 0x0068D7A0 with (a blend flag, a shader or null), which returns
+the shader to use (the game shares two default shaders through statics; the 2003 code made a new one each
+time); 0x0068D640 with one colour, "set the colour of every vertex"; 0x0068D050 with (a section table or
+null, the address of the column count, the address of the row count), "work out the sections"; 0x0068D260
+with seven arguments, "build one section's texture"; 0x0068D900, the vertex writer of §11.2.
+
+### 11.1 0x0068E7E0: the constructor that takes an image
+
+Six arguments (the image, a shader or null, a border, the first native size, the second native size, an
+image converter or null); the callee removes 0x18 bytes; returns `this`. No exception frame. It follows
+the 2003 constructor statement for statement; what differs is named.
+
+1. `pure3d::DrawablePrimitive::DrawablePrimitive`; the table; the byte +0x99 is cleared.
+2. +0x98 takes the class's "create linear" static, the byte at 0x00859BAC.
+3. The border, a member expanded in place: when +0x98 is true the border becomes 0; otherwise, when the
+   border argument is not negative it is stored, and when it is negative the member is stored onto itself
+   (it has not been written yet). Then +0x60 becomes (slot +0x17C of the display interface at 0x00831684,
+   no arguments) minus twice the border, and +0x64 becomes 32 minus twice the border. Twice the border is
+   worked out before the interface call.
+4. +0x58 and +0x5C take the two native sizes. One reciprocal, 1.0 divided by the first native size as a
+   float, is stored in both +0x68 and +0x6C; the second native size is not used for a scale.
+5. The box: the words +0x84, +0x78, +0x74 and +0x70 are zeroed, in that order. The high corner's x (+0x7C)
+   is the image's width, as a float, times the scale; its y (+0x80) is the scale times the image's height.
+6. The sphere: +0x88 is the high x times 0.5 and +0x8C the high y times 0.5 (multiplications, where 2003
+   divides by 2); +0x90 is 0; the radius is the square root of (x times x, plus y times y).
+7. The shader (+0x44) is the result of 0x0068D7A0 with (the image's "has alpha" byte widened through the
+   argument's own stack slot, the shader argument). **In 2003 the choice was written out here.**
+8. +0x4C takes the image's height and +0x50 its width.
+9. §11.4 with (the image, the converter). 0x0068D640 with 0xFFFFFFFF.
+
+### 11.2 0x0068DF20: build one quad
+
+Six arguments (the quad number, the address of a section rectangle, the texture's width, the texture's
+height, a border for the horizontal direction, a border for the vertical direction); the callee removes
+0x18 bytes. Two float locals; the other values are kept in the argument slots as they stop being needed.
+**The 2003 member has four arguments and one border, and fills the vertices itself; the game passes two
+borders and hands the vertices to 0x0068D900.**
+
+1. The four texture coordinates. When +0x98 is true: the left one is 0.0, the right one is the
+   rectangle's width as a float, the upper one is the rectangle's height as a float, the lower one 0.0.
+   Otherwise, with W and H the texture's width and height as floats:
+   - a horizontal nudge, 1.0 divided by (W plus W);
+   - a vertical nudge, 1.0 divided by (H times 4.0, the float at 0x0074660C);
+   - left: (horizontal border as a float, divided by W) plus the horizontal nudge;
+   - right: ((rectangle width plus horizontal border), added as `int`s, divided by W) plus the same nudge;
+   - upper: 1.0 minus (vertical border divided by H), minus the vertical nudge;
+   - lower: 1.0 minus ((rectangle height plus vertical border) divided by H), minus the vertical nudge.
+
+   W stays on the floating-point stack for both horizontal divisions; H is stored as a float and the two
+   vertical divisions read it from memory.
+2. Four positions, each an `int` converted to float and scaled: x0 is the rectangle's left times +0x68;
+   y0 is (the height member minus the rectangle's top) times +0x6C; the quad's width is (the rectangle's
+   right times +0x68) minus x0; the quad's height is ((the height member minus the rectangle's bottom)
+   times +0x6C) minus y0.
+3. 0x0068D900 with (the quad number, x0, y0, the quad's width, the quad's height, left, upper, right,
+   lower); it removes 0x24 bytes. It writes the four vertices of that quad: colour 0xFFFFFFFF in all four;
+   vertex 0 at (x0 plus width, y0 plus height) with (right, lower); vertex 1 at (x0, y0 plus height) with
+   (left, lower); vertex 2 at (x0 plus width, y0) with (right, upper); vertex 3 at (x0, y0) with (left,
+   upper); every z is 0. That is the 2003 vertex order.
+
+### 11.3 0x0068E120: the constructor that takes ready textures
+
+Nine arguments (the texture array, a width, a height, the texture count, a shader or null, a border, the
+two native sizes, an image converter that is not used); the callee removes 0x24 bytes; returns `this`. The
+whole frame, 0x18 bytes, is one section rectangle. It follows the 2003 constructor; the differences are
+in steps 4, 7 and 8.
+
+1. The base constructor; the table; +0x99 and +0x98 are cleared.
+2. The border as in §11.1 step 3 without the "linear" case; +0x60 and +0x64 likewise; +0x58, +0x5C and
+   the two scales as in §11.1 step 4.
+3. The shader is 0x0068D7A0 with (1, the shader argument).
+4. **New:** when the height argument is 0 it is replaced by the first texture's height, and when the width
+   argument is 0 by the first texture's width. +0x4C and +0x50 take the results.
+5. The box and the sphere as in §11.1 steps 5 and 6, from the width and the height. +0x40 takes the
+   texture array.
+6. The vertex array is `OperatorNew` of (count times 4 times 0x18) bytes, with no construction of the
+   elements; +0x38 takes the count.
+7. Two locals take the border, one for each direction. When the first texture's height is not less than
+   the height and its width is not less than the width, the border member and both locals become 0.
+   **(2003 tests for equality.)**
+8. y starts at minus the vertical border; the texture index starts at 0. While y is less than (height
+   minus 1) **and the index is less than the count**: x starts at minus the horizontal border; while x is
+   less than (width minus 1) and the index is less than the count:
+   - the texture's width and height are fetched (the width is fetched a second time for the test below,
+     the height likewise);
+   - the rectangle's left is x plus the horizontal border and its top is y plus the vertical border;
+   - its width is the whole width when the texture's width is greater than the whole width, otherwise the
+     texture's width minus twice the horizontal border; its height likewise with the vertical border;
+   - its right is left plus width and its bottom top plus height;
+   - §11.2 with (the index, the rectangle, the texture's width, the texture's height, the horizontal
+     border, the vertical border);
+   - the index goes up by 1 and x by (the texture's width minus twice the horizontal border).
+
+   After the inner loop y goes up by (the last texture height read, minus twice the vertical border).
+9. 0x0068D640 with 0xFFFFFFFF.
+
+### 11.4 0x0068E410: split an image into sections and build their textures
+
+Two arguments (the image, an image converter or null); the callee removes 8 bytes. No exception frame. It
+is the 2003 member statement for statement.
+
+1. The section counter is 0. +0x38 takes 0x0068D050 with (null, the address of the column count, the
+   address of the row count).
+2. A table of column pointers is `radMemoryAlloc` with (1, columns times 4); each column is
+   `radMemoryAlloc` with (1, rows times 0x18). 0x0068D050 again with (the table, the two addresses).
+3. +0x40 is `OperatorNew` of (quad count times 4) bytes and +0x3C `OperatorNew` of (quad count times 4
+   times 0x18) bytes; the two size arguments are removed from the stack together.
+4. When the converter argument is null it becomes the address of a function static converter at
+   0x00859BC0: guard bit 0x1 of the word at 0x00859BC4, built by
+   `pure3d::ImageConverter::ImageConverter`, destructor stub 0x0072E960 registered with `atexit`.
+5. A working image. When +0x98 is true: a new `pure3d::Image32` (`OperatorNew_Lib` with 0x28), and its
+   "the key is on" byte is copied from the image's. Otherwise by the image's depth: 8 gives a new
+   `pure3d::Image8` (0x42C bytes) whose slot +0x48 is called with (the image's palette from its slot
+   +0x50, 256); 32 gives a new `pure3d::Image32` with the key byte copied; any other depth leaves it null.
+   The game does not test the working image for null anywhere.
+6. The working image's "has alpha" byte and alpha depth are copied from the image's; its slot 0 (add a
+   reference).
+7. Twice the border is taken once. For each column, and in it each row, with R the section's rectangle:
+   the texture's width is R's width plus twice the border when R's width is greater than +0x64, otherwise
+   32; the texture's height likewise from R's height. 0x0068D260 with (the counter, R, those two sizes,
+   the image, the working image, the converter); §11.2 with (the counter, R, the two sizes, the border,
+   the border), the border member being read afresh for this call; the counter goes up by 1. Both loops
+   count down from their totals.
+8. The working image's slot +0x04 (release). Each column is freed with `FreeMemory`, then the table.
+
+## 12. The sprite loader's two image readers
+
+Slots 9 and 10 of table 0x0076A93C. Each takes (the chunk file, a depth that is not used) and removes 8
+bytes; no exception frame; 0x18C bytes of locals holding a name buffer of 128 characters and a file-name
+buffer. The loader's image factory is the pointer at +0x1C; its wanted depth is the word at +0x8C of it.
+Reads and names go as in §10. Both are the 2003 members with the differences named.
+
+### 12.1 0x0068DA60: read an image (slot 9)
+
+1. The name is read. Then seven 32-bit values, into two locals only: the version, the width, the height
+   and the depth one after another into the first (so only the depth survives), then the "has a palette"
+   value and the "has alpha" value into the second. A bool is set when that last value is 1; then the
+   format is read into the second local.
+2. The factory's wanted depth takes the depth.
+3. While sub-chunks remain, the next is entered:
+   - id 0x19002: the data size is read (into the first local); the inner file is 0x006EB360 on the chunk
+     file; the image is 0x0068B260 on the factory with (the inner file, the format); then 0x00438400, an
+     empty function, is called on the chunk file with the inner file. **2003 also passes the name here.**
+   - id 0x19003: a file name is read into the second buffer; the image is 0x0068B1B0 on the factory with
+     the file name only.
+   - then the sub-chunk is left.
+4. When an image was made: its slot +0x18 with the name (**new: the name is set here**), and its "has
+   alpha" byte takes the bool. The image, or null, is returned.
+
+### 12.2 0x0068DC50: read a texture (slot 10)
+
+1. The name and the same seven values are read, without the bool. The factory's wanted depth takes the depth.
+2. A jump on the format (a table of five entries at 0x0068DE5C for formats 11 to 15):
+   `tImageFactory::SetTextureHints` with (8, 0, T, 0), where T is 13 for format 11, 14 for 12, 16 for 14
+   and 17 for 15; format 13 and every other format make no call.
+3. The loop of §12.1 step 3, with the texture from 0x0068B3C0 on the factory with (the inner file, the
+   data size, the format) for id 0x19002, and from 0x0068B2D0 with the file name for id 0x19003.
+4. When a texture was made, its slot +0x18 with the name. It, or null, is returned.
+
+## 13. The lights
+
+### 13.1 0x00688E10: `pure3d::Light`, set the decay range
+
+Filed under the light loader, but it is a member of the light: two arguments (the address of the inner
+range, the address of the outer range); the callee removes 8 bytes. It is the 2003 member.
+
+1. Each component of the outer range goes to +0x38, +0x3C, +0x40 through a maximum with 0.0, expanded in
+   place: 0.0 is loaded and compared with the component; when 0.0 is less than the component, the
+   component is taken, otherwise 0.0.
+2. Each component of the inner range goes to +0x2C, +0x30, +0x34 through a clamp between 0.0 and the outer
+   value just stored, expanded in place: when the component is not less than 0.0 and not greater than the
+   outer value, the component; otherwise, when it is greater than the outer value, the outer value;
+   otherwise 0.0. The last component is moved as an integer word in its "in range" and "above" cases.
+
+### 13.2 0x0069B1A0: the light loader (slot 6 of table 0x0076B21C)
+
+The four-argument interface of §10. 0x174 bytes of locals. It follows the 2003 loader; **the game has no
+spot light case, gives the direction a starting value, and reads vectors with one call each.**
+
+1. The name is read; its key (0x006DC230 with (the name, 0)) is stored through the second argument at
+   once.
+2. Seven 32-bit reads: the version, the kind, the colour, the three attenuation floats, and "enabled",
+   which becomes a bool (not equal to 0). The version's local is reused for the first attenuation float.
+3. Starting values: the direction (0, −1.0, 0); the position, the inner range and the outer range all
+   zeros; the rotation 0.0; "casts shadows" false (it lives in the byte that held the name's length); the
+   illumination kind 0; the decay kind 0.
+4. While sub-chunks remain: the next is entered and its id fetched with 0x006EB350. A jump on (id minus
+   0x13001), a table of eight entries at 0x0069B6C8:
+   - 0x13001: the direction, one read of three floats;
+   - 0x13002: the position, one read of three floats;
+   - 0x13003: four floats are read one at a time and not used;
+   - 0x13004: one value; "casts shadows" is whether it is 1;
+   - 0x13006: one value gives the decay kind (1, 2 and 3 are kept; anything else gives 0); the inner
+     range and the outer range are each one read of three floats; then, while this chunk has sub-chunks,
+     each is entered, and when its id is 0x13007 one float is read into the rotation, and it is left;
+   - 0x13008: one value gives the illumination kind (1 and 2 are kept; anything else gives 0);
+   - 0x13005 and 0x13007 do nothing here.
+
+   Then the sub-chunk is left.
+5. By the kind:
+   - **0:** a new `pure3d::AmbientLight` (`OperatorNew_Lib` with 0x54, constructor 0x00689450);
+   - **1:** a new `pure3d::PointLight` (0x64 bytes, constructor 0x006894F0);
+   - **2:** a new `pure3d::DirectionalLight` (0x60 bytes, constructor 0x006892A0);
+   - **anything else:** null is stored through the first argument and the function returns.
+
+   None of the three tests the allocation before using it.
+6. On the new light, in this order: slot +0x18 with the name; 0x00688C20 with the colour, and then the
+   colour is also stored at +0x14 directly; the position (slot +0x28 with its address for kinds 0 and 2,
+   slot +0x24 with its three floats by value for kind 1); for kind 2, 0x00689310 with the direction's
+   three floats by value; 0x00688C80 with "enabled"; for kind 1, 0x00689580 with the three attenuation
+   floats; 0x0068A6F0 with the decay kind (a one-word setter of +0x28); §13.1 with (the address of the
+   inner range, the address of the outer range); for kinds 1 and 2, the byte +0x0E takes "casts shadows";
+   `pure3d::Light::SetDecayRotationY` with the rotation; 0x00517CE0 with the illumination kind (a one-word
+   setter of +0x4C). Kinds 1 and 2 share the instructions from the decay kind onward.
+7. The light is stored through the first argument.
+
+### 13.3 0x0069B730: the light group loader (slot 6 of table 0x0076B23C)
+
+The four-argument interface of §10; here the fourth argument, the inventory, is used. It follows the 2003
+loader; **the group's "current count" ends as the number of lights found.**
+
+1. A new `pure3d::LightGroup` (`OperatorNew_Lib` with 0x20, `pure3d::LightGroup::LightGroup`), or null; it
+   is stored through the first argument straight away and not tested.
+2. The name is read; the group's slot +0x18 with it; its key is stored through the second argument.
+3. The count is read and stored at +0x0C and +0x10. 0x00468D60 on the pointer array at +0x14 with (the
+   count, the address of a local word holding 0).
+4. A found counter and an index, both locals, start at 0. While the index is less than +0x0C (signed): a
+   name is read into the same buffer; its key is 0x006683B0 with the name; the inventory's slot +0x10 is
+   called with (the address of a local caster object whose table is 0x00768FB8, the key) and the result
+   stored in the array at the index; when the stored pointer, read back, is not null, the found counter
+   goes up and the light's slot 0 is called.
+5. +0x10 takes the found counter (0 when the count was not positive).
+
+## 14. The font loaders
+
+Both are slot 6 with the four-argument interface of §10. Both fetch another loader the same way: 0x006EA150
+on the object whose pointer is at 0x0085CE58, with a chunk id, then the run-time checked cast from
+`content::ObjectLoader`; its slot 0 is called at once and its slot +0x04 after the chunk loop.
+
+### 14.1 0x00699870: the image font loader (table 0x0076B130)
+
+It is the 2003 loader, with the font's constructor expanded in place.
+
+1. The version is read and not used.
+2. A new `pure3d::ImageFont` (`OperatorNew_Lib` with 0x34): `pure3d::Entity::Entity`, the table
+   0x0076B0DC, +0x0C to +0x1C zeroed, +0x20 set to −1, +0x24 to +0x30 zeroed. Not tested for null later.
+3. The name is read; the font's slot +0x18 with it. Four 32-bit reads into one local go to +0x0C, +0x10,
+   +0x14 and +0x18.
+4. The image loader is fetched with id 0x19001 (cast to `pure3d::ImageLoader`).
+5. While sub-chunks remain, the next is entered:
+   - id 0x19001: the image is 0x0068C4D0 on the image loader with (the chunk file, 32). When it is not
+     null its slot 0 is called; when the font's image (+0x24) is not null, that one's slot +0x04; then
+     +0x24 takes the new image.
+   - id 0x22003: when the glyph array (+0x30) is not null it is freed with `OperatorDelete` of (the
+     pointer minus 4). The count is read and stored at +0x2C. The new array is `OperatorNew` of (count
+     times 12, plus 4) bytes: the count is stored in the first word and each record's six 16-bit words
+     are zeroed in a loop (the glyph record has a constructor); +0x30 takes the address after the count,
+     or null. Then for each glyph: five 16-bit reads, each into its own local, go to +0x00, +0x02, +0x04,
+     +0x06 and +0x08 of the record; one 32-bit read goes, as its low 16 bits, to +0x0A. The array pointer
+     is read again from the font before every store, and the loop's count test is unsigned.
+   - then the sub-chunk is left.
+6. The image loader is released. The font is stored through the first argument and the name's key
+   through the second.
+
+### 14.2 0x0069AA20: the texture font loader (table 0x0076B1E0)
+
+The 2003 loader is the skeleton; **the test for an existing font, the two extra chunks and the stand-in
+glyph search are new.** 0x260 bytes of locals with two buffers of 256 characters. Glyph records are 0x30
+bytes: four floats at +0x00 (left bearing), +0x04 (right bearing), +0x08 (width) and +0x0C (advance); the
+16-bit code +0x10; a 16-bit value +0x12; a word at +0x14 whose low 31 bits are the texture number; four
+texture-coordinate floats +0x18 to +0x24; a pair count +0x28; a first-pair index +0x2C. Font members: the
+four size floats +0x0C to +0x18; the texture count +0x28; the texture array +0x2C; the stand-in glyph's
+index +0x30; the glyph count +0x34; the glyph array +0x38; a parallel array of 16-bit codes +0x3C; the
+pair table +0x40.
+
+1. The version is read and not used. The name is read.
+2. **New:** the inventory (the fourth argument) is asked for a font of that name: its slot +0x10 with (the
+   address of a local caster object whose table is 0x007694B8, the name's key from 0x006DC230 with (the
+   name, 0)). When one is found the function returns at once and stores nothing through its arguments.
+3. A new `pure3d::TextureFont` (`OperatorNew_Lib` with 0x44, `pure3d::TextureFont::TextureFont`), not
+   tested for null; its slot +0x18 with the name.
+4. The shader's name is read into the second buffer and looked up: the key is 0x006683B0 with the name,
+   and the inventory's slot +0x10 is called with a caster whose table is 0x00737850. When nothing is
+   found: a new `pure3d::Shader` (0x18 bytes, constructor 0x0067E8E0), and on its back-end shader (+0x0C)
+   slot +0x18 is called four times with a four-character code and a value: (0x0054494C, 0), (0x444D4C42,
+   1), (0x444D4946, 1), (0x54535441, 0).
+5. The font's slot +0x64 with the shader.
+6. Four 32-bit reads into one local go to +0x0C, +0x10, +0x14 and +0x18 as plain words. A fifth gives the
+   texture count (+0x28). The texture array is `OperatorNew` of (count times 4) bytes, stored at +0x2C
+   and cleared with a memory-set expanded in place.
+7. The texture loader is fetched with id 0x19000 (cast to `pure3d::TextureLoader`).
+8. While sub-chunks remain (a local byte offset into the texture array is set to 0 on entering the loop),
+   the next is entered:
+   - **id 0x19000:** the texture is 0x0069C2A0 on the texture loader with the chunk file. When it is not
+     null its slot 0 is called; when the array's entry at the offset is not null, that one's slot +0x04;
+     the offset goes up by 4; the entry takes the new texture.
+   - **id 0x22001, the glyphs:** when the glyph array is not null it is deleted as an array of objects
+     with destructors (the empty function 0x005E1BB0 is called for each record from the last to the first,
+     then `OperatorDelete` of the pointer minus 4), and the code array is freed. The count is read
+     (+0x34). The new glyph array is `OperatorNew` of (count times 0x30, plus 4) bytes with the count in
+     front, its records built by the array-construction helper 0x00401A90 with (the first record, 0x30,
+     the count, `pure3d::Glyph::Glyph`); +0x38 takes it or null. The code array is `OperatorNew` of (count
+     times 2) bytes. Then for each glyph, ten reads, each through its own local: the texture number, which
+     is put into the low 31 bits of +0x14 leaving the top bit (the game does the bit-field store twice in
+     a row); four floats to +0x18, +0x1C, +0x20, +0x24; four floats to +0x00, +0x04, +0x08, +0x0C; the
+     code, whose low 16 bits go to +0x10 and are then read back from the record into the code array.
+   - **id 0x22006 (new):** a count is read; for each entry two 32-bit values are read, a code and a value.
+     The code is looked up in the code array by a binary search expanded in place (low starts at 0 and
+     high at the glyph count minus 1; the middle is the sum shifted right by one, arithmetically; the
+     16-bit compare is unsigned; an equal entry ends it). When it is found, the value's low 16 bits are
+     stored at +0x12 of that glyph.
+   - **id 0x22007 (new):** a count N is read. A table of N records of two 16-bit words is `OperatorNew` of
+     (N times 4) bytes. A "last code" local starts at −1 and a glyph index at 0. For each i below N, four
+     32-bit values are read: a first code, a second code, an amount, and a fourth that is not used. When
+     the second code differs from the last code: the glyph index becomes the font's glyph search
+     (0x00699DB0 with the second code), the last code becomes the second code, and that glyph's +0x2C
+     takes i (sign-extended from 16 bits). The table's record i takes (the first code, the amount), 16
+     bits each, and the current glyph's +0x28 goes up by 1. After the loop +0x40 takes the table.
+   - then the sub-chunk is left.
+9. The texture loader is released.
+10. **New, in place of 2003's fixed stand-in character:** 0x00677DA0 (no arguments) returns a 16-bit code,
+    the word at 0x00831B10. The same binary search finds it in the code array; when it is found, +0x30
+    takes its index.
+11. The font is stored through the first argument and the name's key through the second.
+
+## 15. Three loaders the 2003 source no longer explains
+
+Compared with the 2003 loaders this time, not only by name.
+
+- **0x00698CE0, the billboard quad group loader's load.** 2003 reads a header and a list of quad chunks
+  through a second member. The game's function reads the quads in place and handles chunk ids 2003's does
+  not (0x17005, 0x17007, 0x1700A to 0x1700C, 0x121204, 0x122000, 0x10003), builds rotation and translation
+  matrices, tests four-character codes (0x48544F42, 0x54524556, 0x545A5248) and can make a
+  `pure3d::BillboardCutOffQuadGroup`. Only the opening (name, shader lookup, four header values) is
+  shared.
+- **0x00680F50, the shadow mesh loader.** The header reads and the chunk loop (ids read with 0x006EB350)
+  are 2003's, but the data goes into two shared, reference-counted objects (`pure3d::ShadowMeshTopology`
+  and `pure3d::ShadowMeshVertices`) that 2003 lacks, and about two thirds of the function, after the
+  loop, has no 2003 counterpart beyond the face-normal idea.
+- **0x00682A30, the shadow skin loader.** Likewise, with `pure3d::ShadowSkinTopology`, a skeleton lookup,
+  a pose and a matrix array built in the function.
+
+## 16. What to check first when building
 
 - The readers of §1 to §3 and the copy helpers of §6 are file-local helpers with register arguments; a
   static helper is enough to get that shape. The handlers' slot 10 functions are ordinary members.
@@ -691,3 +1046,8 @@ the next sub-chunk" (it returns the chunk's id) and 0x006EB300 "leave it".
 - §7.2 really has no test for null before the lock; §9.1 really does not step over the line break.
 - In §8.1 the type groups share the tail of one call: the game pushes the differing values in each group
   and jumps to common pushes of the height and the width.
+- §11: the sprite's two constructors use one reciprocal of the first native size for both scales, and
+  the shader choice is a call. §11.2 takes two borders and leaves the vertices to 0x0068D900.
+- §12 to §14: the loaders use the four-argument interface, read whole vectors with one call, and do not
+  test their allocations for null. The light loader has no fourth kind.
+- §14.2 returns without storing anything when a font of the same name is already in the inventory.
