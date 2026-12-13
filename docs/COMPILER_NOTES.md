@@ -473,10 +473,22 @@ A function whose last statement is a call normally ends in `jmp callee`. Fourtee
 | callee returns a struct by value | `call; add esp, 8; ret` |
 | a local object with a destructor, or a `try` block | the frame's epilogue after the call |
 
-None gives a bare `call; ret`, which is what the game has at the end of 0x004F1DF0 (44/45 bytes, the
-one byte being `E8` against `E9`). That shape is most likely the link-time code generator's (`/GL`): check
-such functions with `--flags "... /GL"` (portal/tools/ltcg_verify.py). **That check needs Windows**: under
-wibo 1.2.0 the 2003 linker stops at `lstrcmpiA`, which wibo only gained after that release.
+None of these gives a bare `call; ret`, and neither does `/GL`. The answer for 0x004F1DF0 was simpler,
+and it is the rule to remember: **a call cannot become a jump when the callee pops more stack arguments
+than the caller received.** The three pushes above the first call belonged to the *second* call: the code
+was `sub_00430570()->sub_004310C0(0xD8, on != 0, 0)`, a member function taking three arguments (it returns
+with `ret 0xC`), called on the object a no-argument function returns. Read as `f(0xD8, on, 0)->g()` it
+matched 44 of 45 bytes.
+
+**Before writing a call, look up what it calls.** When the callee is already matched, its verified C++ in
+`reports/verified_registry.json` says how many arguments it takes, whether it is a member function and what
+it returns (`python portal/agent.py packet` prints its code when you ask for the callee's address). Four
+near misses were wrong only in that: 0x004F1DF0 (44/45), 0x004EF680 (4/30: the last callee takes no
+argument), 0x00491E50 (7/33: the same) and 0x005DCB40 (36/49: the callee is a member function of the object
+at +0xC, not a free function).
+
+The `/GL` check itself (portal/tools/ltcg_verify.py) runs on Windows; it needs the `pefile` package, now in
+`portal/requirements.txt`. Under wibo 1.2.0 on Linux the 2003 linker stops at `lstrcmpiA`.
 
 ### Tools
 
