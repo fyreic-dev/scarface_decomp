@@ -41,6 +41,8 @@ may come from and how AI tools may be used.
      portal. Later clicks reopen the same scratch.
    * **AI**: you can also draft it with your own AI key. The key goes from your browser through the portal to the provider; the portal never
      stores or logs it, and the browser keeps it only for the session unless you tick "Remember key".
+     **Have Claude Pro or Max?** That plan includes Claude Code, so Claude can match functions for you with no
+     API key and no API credits: see [Using a Claude Pro or Max plan](#using-a-claude-pro-or-max-plan-no-api-key-needed).
      **No key, or rather not pay?** **Copy AI prompt** (above the editor) works with any free chat app (ChatGPT,
      Claude, Gemini, Copilot): paste the prompt there, paste the C++ it gives back into the editor and press
      **Compile & Verify**. **Match the easy ones** needs no AI at all. Free keys exist too: OpenRouter's
@@ -136,6 +138,44 @@ git branch --set-upstream-to=origin/main
 
 `git reset origin/main` leaves your files exactly as they are; afterwards `git status` lists only what
 you changed. Do this with a fresh download: files older than GitHub's would show up as changes.
+
+## Using a Claude Pro or Max plan (no API key needed)
+
+API credits and a Claude subscription are billed separately, and you only need one of them. Claude Code is
+included with Claude **Pro** and **Max**: it uses your plan's usage limits, the same ones your Claude chats
+use, and costs nothing extra ([Anthropic's help article](https://support.claude.com/en/articles/11145838)).
+On the free plan, use **Copy AI prompt** in the portal instead (above).
+
+1. **Set up the project** as above and run `python portal/doctor.py` until it says *All good*.
+2. **Get Claude Code.** The easiest way: install the Claude desktop app, sign in with your Pro or Max
+   account and open the **Code** tab. (The terminal version works too: log in with the same account.)
+3. **Make sure no API key is set.** If an `ANTHROPIC_API_KEY` environment variable exists on your computer,
+   Claude Code uses it instead of your plan and you are billed for API usage. In PowerShell,
+   `echo $env:ANTHROPIC_API_KEY` should print nothing. If it prints a key, remove it from your environment
+   variables (Windows: search *environment variables* in Settings) and restart Claude.
+4. **Connect it to the portal.** Start the portal, sign in once with your name and PIN, then add the portal
+   as tools for Claude: [MCP.md](MCP.md) has the one command. Matches are then recorded under your name on
+   your computer.
+5. **Open the `scarface_decomp` folder in Claude Code and give it the job**, for example:
+
+   > Read AGENTS.md and follow it. You are a writing session: never open or search for leaked source.
+   > Use the scarface-decomp tools: take the next PC function with `next_function`, `claim` it, read it with
+   > `get_function`, and `compile` until it says MATCH, then `save_and_release`. Do about 10 functions, then
+   > tell me how many matched and leave a note on any you gave up on.
+
+6. **Press Submit your work** in the portal when you are done, and post the file in the Discord or a GitHub
+   issue, as with any other match.
+
+**Making your plan's usage last.** Pro has a five-hour limit and a weekly limit.
+* Work in short batches (about 10 functions), and start a new Claude session for each batch rather than
+  keeping one long one going: a long session re-reads everything it has done so far.
+* Stick to small functions and to *Good first functions*: they match in a few tries.
+* Let Claude give up on a function after a few failed tries and note it, instead of spending your limit on
+  the last byte or two. Someone else may know the trick.
+
+**Know someone on Max?** Max subscribers can send a limited number of guest passes: a free 7-day trial of
+Claude, Claude Code included ([guest passes](https://support.claude.com/en/articles/12875061)). Handy for
+trying this before paying for anything.
 
 ## Without the portal
 

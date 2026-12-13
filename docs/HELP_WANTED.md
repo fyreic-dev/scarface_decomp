@@ -100,6 +100,23 @@ not answer goes in its "Questions from the implementer" section.
   `sub_00042AB0`, `occlude::OccluderLoader::vfunc_06`).
 - SPEC-007 section 7 (billboards), starting in `p3d.py`.
 
+### 1.12 Near misses stuck on the compiler's choices
+- **Wrong:** many open functions compile to all but one or two bytes of the game's. What is left is the
+  compiler's decision, not what the code does: which register it picks, the order of two loads, whether it
+  ends with a call or a jump. Each one is found by trial and error today, and the bigger the function, the
+  more of these decisions stack up. By size, most of the PC code left is in big functions.
+- **See it:** `reports/parked/near_misses/`, and the patterns already worked out in
+  [COMPILER_NOTES.md](COMPILER_NOTES.md).
+- **Done, any of:**
+  * a pattern of VC++ 2003 (cl 13.10.3052) written down in COMPILER_NOTES.md, with a tiny test file that
+    shows it, so the next person can predict it instead of guessing;
+  * a *permuter*: a script that makes small changes to a near miss's C++ (reorder statements, add or drop a
+    temporary, change a type) and keeps whatever `python portal/agent.py check` scores closer, like the
+    N64 projects' decomp-permuter;
+  * a near miss matched, with a note on what did it.
+- Study the compiler from its behaviour (its output, its documented and hidden switches). Its licence
+  restricts taking the compiler itself apart, so don't.
+
 ---
 
 ## 2. AI runs (your own key)
