@@ -1481,13 +1481,17 @@ def test_the_ai_sees_its_classmates_and_the_run_is_metered(page):
     page.route("**/api/verify", lambda r: r.fulfill(json={"ok": True, "is_exact": False, "matched_bytes": 2, "total_bytes": 12,
                                                            "match_percent": 16.7, "diff_details": [], "compiled_hex": "90"}))
     page.evaluate("""() => { currentTask.neighbours = [{symbol: 'core::Timer::vfunc_02', va: '0x00401200', size: 31,
-        build: 'the retail Xbox game', code: 'class Timer { public: int m_ticks; };'}]; }""")
+        build: 'the retail Xbox game', code: 'class Timer { public: int m_ticks; };'}];
+        currentTask.callees = [{va: '0x004310C0', symbol: 'sub_004310C0', what: 'Adds a node.',
+                                decl: 'int Class_004310C0::sub_004310C0(int a1, int a2, int a3)'}]; }""")
     page.fill("#ai-key", "test-key")
     page.fill("#ai-price-in", "2")
     page.fill("#ai-price-out", "10")
     page.click("#btn-step2-ai")
     page.wait_for_function("document.getElementById('verify-status').textContent.includes('The AI stopped')", timeout=30000)
     assert "Already matched in the same class" in prompts[0]
+    assert "Functions it calls that are already matched" in prompts[0]
+    assert "// 0x004310C0: int Class_004310C0::sub_004310C0(int a1, int a2, int a3)   (Adds a node.)" in prompts[0]
     assert "// core::Timer::vfunc_02 (0x00401200, 31 bytes, the retail Xbox game)" in prompts[0] and "int m_ticks;" in prompts[0]
     meter = page.inner_text("#ai-meter")
     sent = round(sum(len(p) for p in prompts) / 4)

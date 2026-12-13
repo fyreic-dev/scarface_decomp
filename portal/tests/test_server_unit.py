@@ -457,6 +457,32 @@ def test_a_wrong_pin_says_where_pins_are_kept_and_how_to_start_over(S, monkeypat
     assert "first-pin" not in why and "another-pin" not in why
 
 
+def test_the_ai_is_shown_how_the_matched_functions_it_calls_are_declared(S, monkeypatch):
+    """A call and a jump to matched functions: each is listed with its own definition line. One that is not
+    matched, one whose definition cannot be told apart from its helpers, and an E8 inside an operand are not."""
+    import struct
+    fn = 0x00401000
+
+    def rel(op, at, target):
+        return bytes([op]) + struct.pack("<i", target - (fn + at + 5))
+    # mov eax, 0x000000E8 ; call 0x402000 ; call 0x403000 ; call 0x404000 ; jmp 0x405000
+    code = bytes.fromhex("B8 E8 00 00 00") + rel(0xE8, 5, 0x402000) + rel(0xE8, 10, 0x403000) + rel(0xE8, 15, 0x404000) \
+        + rel(0xE9, 20, 0x405000)
+    monkeypatch.setattr(S, "REGISTRY", {"entries": {
+        "pc:0x00402000": {"bin": "pc", "symbol": "sub_00402000", "what": "Adds a node.",
+                          "code": "class Class_00402000 { public: int sub_00402000(int a1, int a2, int a3); };\n"
+                                  "int Class_00402000::sub_00402000(int a1,\n    int a2, int a3)\n{\n    return a1;\n}\n"},
+        "pc:0x00404000": {"bin": "pc", "symbol": "Named", "code": "int a(int x) {\n return x; }\nint b(int x) {\n return x; }\n"},
+        "pc:0x00405000": {"bin": "pc", "symbol": "sub_00405000", "code": "void __cdecl sub_00405000(void)\n{\n}\n"}}})
+    t = {"bin": "pc", "fva_int": fn, "size": len(code), "status": "OPEN", "symbol": "sub_00401000"}
+    called = S.matched_callees(t, code)
+    assert [(c["va"], c["decl"]) for c in called] == [
+        ("0x00402000", "int Class_00402000::sub_00402000(int a1, int a2, int a3)"),
+        ("0x00405000", "void __cdecl sub_00405000(void)")]
+    assert called[0]["what"] == "Adds a node." and called[1]["what"] == ""
+    assert S.matched_callees(t, None) == []
+
+
 def test_the_ai_is_shown_matched_functions_of_the_same_class(S, monkeypatch):
     reg = {"entries": {
         "xb:0x00000010": {"bin": "xb", "va": "0x00000010", "size": 40, "symbol": "core::Timer::vfunc_02", "code": "class Timer { int m_ticks; };"},

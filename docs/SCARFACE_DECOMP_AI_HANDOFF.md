@@ -10,7 +10,10 @@ as a function in the 2006 game. The portal at `http://localhost:8085` serves thi
   in bytes;
 * the original bytes and their disassembly;
 * a symbol name, such as `content::Stats::vfunc_03` (class and vtable slot from RTTI) or
-  `sub_001CDC80` (no name known).
+  `sub_001CDC80` (no name known);
+* where the function calls or jumps to functions that are already matched, **how each of those is
+  declared** in its own verified C++ (`int Class_004310C0::sub_004310C0(int a1, int a2, int a3)`): the
+  number of arguments, member or free function, and the return type are known, not to be guessed.
 
 ## What to return
 
