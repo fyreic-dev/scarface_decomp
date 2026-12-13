@@ -1365,6 +1365,7 @@ class Lifter:
                 writes.setdefault(reg, []).append(k)
         self.writes = writes
         self.ecx_explicit = any(ins[k].mn != "call" for k in writes.get("ecx", []))
+        self.ecx_explicit_at = sorted(k for k in writes.get("ecx", []) if ins[k].mn != "call")
         self.entry_live = live_in[0] if blocks else set()
         self.thiscall = self.is_method or ("ecx" in self.entry_live and "ecx" in self._read_before_write())
         if getattr(self, "pass_this", False) and not self.thiscall:
@@ -2738,6 +2739,14 @@ class Lifter:
             self.used_pushes = kept + list(taken)
         return args, cleanup is not None and n > 0
 
+    def ecx_written_before(self, x: Insn) -> bool:
+        """True when an instruction other than a call sets ecx above this call. A write below it (the
+        `xor ecx, ecx` of a `setg`, the `mov ecx, eax` for a later method call) says nothing about what ecx
+        holds here: 0x0055BDB0, 0x004950C0 and 0x005185C0 hand `this` on in their first call and use ecx
+        afterwards."""
+        at = self.index.get(x.off, 0)
+        return any(k < at for k in self.ecx_explicit_at)
+
     def do_call(self, x: Insn, tail: bool = False) -> bool:
         op = x.ops[0] if x.ops else None
         if tail:
@@ -2750,7 +2759,7 @@ class Lifter:
         method_obj = ecx if (self.ecx_set and not caller_pops and ecx is not None
                              and not isinstance(ecx, (Unknown, Num))) else None
         if (method_obj is None and getattr(self, "pass_this", False) and not self.ecx_set and not caller_pops
-                and x.ext and not self.ecx_explicit):
+                and x.ext and not self.ecx_written_before(x)):
             method_obj = This()         # ecx still holds this function's own `this`: a call to another method
         call: Optional[Call] = None
         eh_owner = None
