@@ -67,6 +67,12 @@ A partial match is reported as `matched / total` bytes with a per-byte diff; use
 * **A frame smaller than the locals add up to** means two of them share a slot, which the compiler does only
   for locals of two sibling blocks or of two different functions expanded in place, never for two locals of
   the function's own block. Put the two in `__forceinline` helpers or sibling blocks.
+* **One `add esp` after two `__cdecl` calls** where the first call's result goes to the second means two
+  statements with a local between them (`T* o = f(a); g(o);`). An `add esp` between the two means the call
+  is written inside the other's arguments (`g(f(a))`).
+* **Two short arms and one shared tail after them**, often with a `push` above the branch that neither arm
+  owns: the source has the tail in both arms, usually two inline helpers that end the same way, chosen with
+  `?:`. Write the helpers; do not write the tail once after the branch.
 * **An argument in a register no convention gives** (`mov edx, <value>` or `mov eax, <value>` just before
   a call that is not a member call, and a callee that uses `eax`, `edx`, `esi` or `edi` without being given
   it): the callee is a file-local function. Write it `static __declspec(noinline)`, with its real body,

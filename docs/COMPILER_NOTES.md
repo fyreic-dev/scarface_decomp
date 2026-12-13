@@ -619,6 +619,46 @@ part that finds the closest point in one `__forceinline` member and the part tha
 heading is on in another, it matches. (A member defined in the class is not always expanded; when the
 bytes show no call, write `__forceinline`.)
 
+### When the stack is cleaned up after a call
+
+The caller of a `__cdecl` function takes the arguments off the stack (`add esp, N`), and the compiler
+often waits and does several calls' worth at once. Where it waits says how the source was written.
+Measured on 13 December 2026:
+
+| The source | What comes out |
+| :--- | :--- |
+| `v2(x, 1); v2(x, 2); v2(x, 3);` | three calls, then one `add esp, 0x18` |
+| `int r = a2(x, 1); v2(r, 2);` (the result in a local, used in the next statement) | two calls, then one `add esp, 0x10` |
+| `v2(a2(x, 1), 2);` (the call inside the other call's arguments) | `call; add esp, 8; call; add esp, 8` |
+| a `__cdecl` call, then a member call | cleaned up before the member call |
+| a `__cdecl` call, then an `if` or a loop | cleaned up before the branch |
+
+So one `add esp` after two calls where the first feeds the second means two statements with a local
+between them, and an `add esp` between them means one nested expression.
+
+### Two arms that end the same way are given one ending
+
+When both arms of an `if` or a `?:` end in the same instructions, the compiler keeps one copy after the
+join, and lifts an instruction both arms start with above the branch. The sign in the bytes: something
+pushed before the conditional jump that neither arm seems to own yet, two short arms, and one long shared
+tail. The source has the whole tail in each arm, usually because each arm calls an inline helper that ends
+the same way.
+
+0x0056A580 (the script command `CameraManager::Request_ObjectControl`) finds an object by number or by
+name and casts it. Written as one lookup picked with `?:` and one cast after it, it stayed at 59 of 78
+bytes whatever was tried: the cleanup came out as `add esp, 8` and `add esp, 0x14` where the game has one
+`add esp, 0x1C`. Written as two inline helpers, one that looks up by number and casts and one that looks
+up by name and casts, with `?:` choosing between them, it matches: each arm then holds a lookup and a
+cast in one statement, the two casts are identical, and the compiler folds them into one.
+
+### /G6 or /G7: one more way to tell
+
+Comparing two values that are both on the float stack, `/G7` pops both in the compare (`fcompp`) and `/G6`
+compares, reads the flags and pops afterwards (`fcomp st(1)`, `fnstsw ax`, `fstp st(0)`), two bytes longer.
+Seen in all eleven variants of 0x0054CD70 that were compiled both ways. A helper that compiles your file
+for a side-by-side view must use the flag the checker settled on, or it shows differences that are not
+there.
+
 ### Tools
 
 `python portal/scripts/listing.py work/pc_XXXXXXXX.cpp` prints the compiler's own listing for the target
