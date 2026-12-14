@@ -733,6 +733,12 @@
    "va": "0x00518D20",
    "value": "0x0098967F",
    "why": "The number 9999999, not an address: `mov ebx, 0x98967f` starts a search for the smallest value."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x004B7020",
+   "value": "0x01000000",
+   "why": "A bit-field mask, not an address: `or eax, 0x1000000` sets bit 24 of a member word."
   }
  ]
 }
