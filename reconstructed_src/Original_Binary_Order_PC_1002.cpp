@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 19,152 of 23,819 functions matched (80.41%). NOT COMPLETE YET.
-// The 4,667 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 19,174 of 23,819 functions matched (80.50%). NOT COMPLETE YET.
+// The 4,645 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -8584,8 +8584,65 @@ int Class_0040B260::sub_0040B260()
     return m_Field220 < 300u;
 }
 
-// [TODO] 0x0040B270 sub_0040B270 (68 B)
-// [TODO] 0x0040B2C0 sub_0040B2C0 (68 B)
+// ============================================================================
+// [VERIFIED] sub_0040B270 = Script::SetMaxNPCTwoHandedWeaponUpperBodyTwistAngles (0x0040B270, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command SetMaxNPCTwoHandedWeaponUpperBodyTwistAngles: turns its two arguments from degrees to radians, keeps them at 0x007B8FE0 and 0x007B8FDC and their
+// ============================================================================
+// bin: pc
+// va: 0x0040B270
+// what: Script command SetMaxNPCTwoHandedWeaponUpperBodyTwistAngles: turns its two arguments from degrees to radians, keeps them at 0x007B8FE0 and 0x007B8FDC and their cosines at 0x007FD30C and 0x007FD308.
+// how: written from the game's own disassembly; the file-local floats come from a compiler experiment (the order of the read of the second text and the first stores)
+// tool: claude-fable-5-2
+
+#include <math.h>
+extern "C" double __cdecl sub_004C0880(const char* text);
+
+// File-local on purpose. The game reads argv[2] and pushes it before the first angle and its cosine
+// are stored. The compiler only moves that read above the stores when the four floats are `static`
+// and nothing in the file takes their address. Declared `extern`, the read comes after the stores.
+static float DAT_007B8FE0, DAT_007FD30C, DAT_007B8FDC, DAT_007FD308;
+
+extern "C" void __cdecl sub_0040B270(int a1, int argc, const char** argv)
+{
+    float first = (float)sub_004C0880(argv[1]) * 0.017453292f;
+    DAT_007B8FE0 = first;
+    DAT_007FD30C = (float)cos((double)first);
+    float second = (float)sub_004C0880(argv[2]) * 0.017453292f;
+    DAT_007B8FDC = second;
+    DAT_007FD308 = (float)cos((double)second);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0040B2C0 = Script::SetMaxNPCOneHandedWeaponUpperBodyTwistAngles (0x0040B2C0, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0040B270 (PC 0x0040B270), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x0040B2C0
+// what: Script command SetMaxNPCTwoHandedWeaponUpperBodyTwistAngles: turns its two arguments from degrees to radians, keeps them at 0x007B8FE8 and 0x007B8FE4 and their cosines at 0x007FD314 and 0x007FD310.
+// how: written from the game's own disassembly; the file-local floats come from a compiler experiment (the order of the read of the second text and the first stores)
+// tool: claude-fable-5-2
+
+#include <math.h>
+extern "C" double __cdecl sub_004C0880(const char* text);
+
+// File-local on purpose. The game reads argv[2] and pushes it before the first angle and its cosine
+// are stored. The compiler only moves that read above the stores when the four floats are `static`
+// and nothing in the file takes their address. Declared `extern`, the read comes after the stores.
+static float DAT_007B8FE8, DAT_007FD314, DAT_007B8FE4, DAT_007FD310;
+
+extern "C" void __cdecl sub_0040B2C0(int a1, int argc, const char** argv)
+{
+    float first = (float)sub_004C0880(argv[1]) * 0.017453292f;
+    DAT_007B8FE8 = first;
+    DAT_007FD314 = (float)cos((double)first);
+    float second = (float)sub_004C0880(argv[2]) * 0.017453292f;
+    DAT_007B8FE4 = second;
+    DAT_007FD310 = (float)cos((double)second);
+}
+
 // ============================================================================
 // [VERIFIED] content::LoadInventory::DynamicCaster<pure3d::Animation>::vfunc_00 (0x0040B310, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -39858,7 +39915,48 @@ CollidableTemplate* CollidableTemplate::vfunc_03(int a1)
 }
 
 // [TODO] 0x00422320 sub_00422320 (202 B)
-// [TODO] 0x004223F0 sub_004223F0 (55 B)
+// ============================================================================
+// [VERIFIED] sub_004223F0 (0x004223F0, 55 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Looks its argument up in the list at 0x0080099C: 0x006683B0 turns the argument into a key, then the list is walked from its last entry down; returns the index o
+// ============================================================================
+// bin: pc
+// va: 0x004223F0
+// what: Looks its argument up in the list at 0x0080099C: 0x006683B0 turns the argument into a key, then the list is walked from its last entry down; returns the index of the entry whose value at +0x5C equals the key, or -1.
+// how: written from the game's own disassembly; `static` on the list pointer was found by the permuter (the game reads it before it moves the key out of eax)
+// tool: claude-fable-5-2
+
+struct Class_004223F0_Entry
+{
+    char m_Pad00[0x5C];
+    int m_Key;                      // +0x5C
+};
+
+// The list: a table of entry pointers and a 16-bit count.
+struct Class_004223F0_List
+{
+    Class_004223F0_Entry** m_Entries;   // +0x00
+    int m_Field04;
+    short m_Count;                      // +0x08
+};
+
+// File-local on purpose: declared `extern`, the compiler copies the key out of eax before it reads this.
+static Class_004223F0_List* DAT_0080099C;
+extern "C" int __cdecl sub_006683B0(int a1);
+
+int __cdecl sub_004223F0(int a1)
+{
+    int key = sub_006683B0(a1);
+    Class_004223F0_List* list = DAT_0080099C;
+    int i = list->m_Count;
+    while (i)
+    {
+        i--;
+        if (list->m_Entries[(short)i]->m_Key == key) return i;
+    }
+    return -1;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00422430 (0x00422430, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -40245,8 +40343,62 @@ void __cdecl sub_00424390(Target* target, const char* name)
     target->vfunc_04(&visitor, key);
 }
 
-// [TODO] 0x004243C0 sub_004243C0 (1115 B)
-// [TODO] 0x00424820 sub_00424820 (120 B)
+// ============================================================================
+// [VERIFIED] sub_004243C0 (0x004243C0, 1115 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: The standard library's _Unguarded_partition, a helper of std::sort, for 16-byte records ordered by their leading float.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004243C0.cpp --va 0x004243C0 --bin pc --match '??$_Unguarded_partition@PAUClass_004243C0@@@std@@YA?AU?$pair@PAUClass_004243C0@@PAU1@@0@PAUClass_004243C0@@0@Z' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x004243C0
+// what: The standard library's _Unguarded_partition, a helper of std::sort, for 16-byte records ordered by their leading float.
+// how: the compiler's own <algorithm> header, instantiated for an element of this size and key; the other members of the element are not known
+// tool: portal/scripts/stdlib_sweep.py (no AI)
+#include <algorithm>
+
+struct Class_004243C0
+{
+    float m_Key;
+    int m_Field04;
+    int m_Field08;
+    int m_Field0C;
+};
+
+inline bool operator<(const Class_004243C0& left, const Class_004243C0& right)
+{
+    return left.m_Key < right.m_Key;
+}
+
+template void std::sort<Class_004243C0*>(Class_004243C0*, Class_004243C0*);
+
+// ============================================================================
+// [VERIFIED] sub_00424820 (0x00424820, 120 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: The standard library's _Insertion_sort, a helper of std::sort, for 16-byte records ordered by their leading float.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00424820.cpp --va 0x00424820 --bin pc --match '??$_Insertion_sort@PAUClass_00424820@@@std@@YAXPAUClass_00424820@@0@Z' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x00424820
+// what: The standard library's _Insertion_sort, a helper of std::sort, for 16-byte records ordered by their leading float.
+// how: the compiler's own <algorithm> header, instantiated for an element of this size and key; the other members of the element are not known
+// tool: portal/scripts/stdlib_sweep.py (no AI)
+#include <algorithm>
+
+struct Class_00424820
+{
+    float m_Key;
+    int m_Field04;
+    int m_Field08;
+    int m_Field0C;
+};
+
+inline bool operator<(const Class_00424820& left, const Class_00424820& right)
+{
+    return left.m_Key < right.m_Key;
+}
+
+template void std::sort<Class_00424820*>(Class_00424820*, Class_00424820*);
+
 // ============================================================================
 // [VERIFIED] sub_004248A0 (0x004248A0, 92 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -52690,7 +52842,46 @@ float Class_004348D0::sub_004348D0(float arg0) {
     return (DAT_00763FFC - result) * m_Field14 + result * m_Field18;
 }
 
-// [TODO] 0x00434910 sub_00434910 (62 B)
+// ============================================================================
+// [VERIFIED] sub_00434910 (0x00434910, 62 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Takes the size of the input over the scale at +8, caps the ratio at 1, and blends the two floats at +0x1C and +0x20 by it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00434910.cpp --va 0x00434910 --bin pc --match 'sub_00434910'
+// bin: pc
+// va: 0x00434910
+// what: Takes the size of the input over the scale at +8, caps the ratio at 1, and blends the two floats at +0x1C and +0x20 by it.
+// how: the same code as 0x004348D0 apart from numbers (offsets, constants, the function it calls): that function's matched C++, by dnb4ever, with the numbers changed to this function's and checked against the game
+// tool: claude-fable-5-2
+
+extern "C" float DAT_00763FFC;
+
+class Class_00434910 {
+  public:
+    float sub_00434910(float arg0);
+    char m_pad00[0x8]; /* off 0x0 */
+    float m_Field08;   // +0x08
+    char m_pad0C[0x10]; /* off 0xC */
+    float m_Field1C;   // +0x14
+    float m_Field20;   // +0x18
+};
+
+union Unk_00434910 {
+    float field_00;     /* off 0x0 */
+    unsigned int unk00; /* off 0x0 */
+};
+
+float Class_00434910::sub_00434910(float arg0) {
+    Unk_00434910 value;
+    value.field_00 = arg0;
+    value.unk00 &= 0x7fffffff;
+    float result = value.field_00 / m_Field08;
+    if (!(result < DAT_00763FFC)) {
+        result = DAT_00763FFC;
+    }
+    return (DAT_00763FFC - result) * m_Field1C + result * m_Field20;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00434950 = FightAction::FightAction (0x00434950, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -56313,7 +56504,23 @@ void __cdecl sub_00436A00(int a1, int a2, int a3, int a4)
     }
 }
 
-// [TODO] 0x00436A60 sub_00436A60 (113 B)
+// ============================================================================
+// [VERIFIED] sub_00436A60 (0x00436A60, 113 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: The standard library's _Adjust_heap, a helper of std::sort_heap, for pointers, with the comparison function it is given.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00436A60.cpp --va 0x00436A60 --bin pc --match '??$_Adjust_heap@PAPAUClass_00436A60@@HPAU1@P6A_NPAU1@0@Z@std@@YAXPAPAUClass_00436A60@@HHPAU1@P6A_N11@Z@Z' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x00436A60
+// what: The standard library's _Adjust_heap, a helper of std::sort_heap, for pointers, with the comparison function it is given.
+// how: the compiler's own <algorithm> header, instantiated for an element of this size and key; the other members of the element are not known
+// tool: portal/scripts/stdlib_sweep.py (no AI)
+#include <algorithm>
+
+struct Class_00436A60;
+
+template void std::sort_heap<Class_00436A60**, bool (__cdecl*)(Class_00436A60*, Class_00436A60*)>(Class_00436A60**, Class_00436A60**, bool (__cdecl*)(Class_00436A60*, Class_00436A60*));
+
 // [TODO] 0x00436AE0 sub_00436AE0 (95 B)
 // ============================================================================
 // [VERIFIED] sub_00436B40 (0x00436B40, 239 B)
@@ -56373,7 +56580,23 @@ typedef bool (*Class_000EAA10Less)(Class_00436C30 *, Class_00436C30 *);
 // std::_Median with a predicate (pivot selection of std::sort), instantiated for an array of Class_00436C30 pointers.
 template void std::_Median<Class_00436C30 **, Class_000EAA10Less>(Class_00436C30 **, Class_00436C30 **, Class_00436C30 **, Class_000EAA10Less);
 
-// [TODO] 0x00436CE0 sub_00436CE0 (404 B)
+// ============================================================================
+// [VERIFIED] sub_00436CE0 (0x00436CE0, 404 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: The standard library's _Unguarded_partition, a helper of std::sort, for pointers, with the comparison function it is given.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00436CE0.cpp --va 0x00436CE0 --bin pc --match '??$_Unguarded_partition@PAPAUClass_00436CE0@@P6A_NPAU1@0@Z@std@@YA?AU?$pair@PAPAUClass_00436CE0@@PAPAU1@@0@PAPAUClass_00436CE0@@0P6A_NPAU2@1@Z@Z' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x00436CE0
+// what: The standard library's _Unguarded_partition, a helper of std::sort, for pointers, with the comparison function it is given.
+// how: the compiler's own <algorithm> header, instantiated for an element of this size and key; the other members of the element are not known
+// tool: portal/scripts/stdlib_sweep.py (no AI)
+#include <algorithm>
+
+struct Class_00436CE0;
+
+template void std::sort<Class_00436CE0**, bool (__cdecl*)(Class_00436CE0*, Class_00436CE0*)>(Class_00436CE0**, Class_00436CE0**, bool (__cdecl*)(Class_00436CE0*, Class_00436CE0*));
+
 // ============================================================================
 // [VERIFIED] sub_00436E80 (0x00436E80, 238 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 3 external relocation(s) unchecked
@@ -136419,7 +136642,71 @@ extern "C" const char* __cdecl sub_00493800(int a1, int argc, const char** argv)
     return sub_00493510(argv[1], atoi(a2), DAT_0073A264);
 }
 
-// [TODO] 0x00493570 sub_00493570 (156 B)
+// ============================================================================
+// [VERIFIED] sub_00493570 (0x00493570, 156 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Helper of the getWords, getFields and getRecords script commands: skips `first` delimited pieces of a text, then copies pieces `first` to `last` into a new buff
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00493570.cpp --va 0x00493570 --bin pc --match 'sub_00493570@'
+// bin: pc
+// va: 0x00493570
+// what: Helper of the getWords, getFields and getRecords script commands: skips `first` delimited pieces of a text, then copies pieces `first` to `last` into a new buffer and returns it (an empty text when there are not enough pieces).
+// how: the helper's body is the one already inside the matched file for 0x00493910 (another contributor's match), kept unchanged; here it is checked as its own function at its own address
+// tool: claude-fable-5-2
+
+// Same machine code as sub_00493910 (PC 0x00493910), which was matched first;
+// its addresses and names were swapped for this function's.
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+extern "C" __declspec(dllimport) unsigned int __cdecl strcspn(const char*, const char*);
+extern "C" __declspec(dllimport) char* __cdecl strncpy(char*, const char*, unsigned int);
+extern "C" void* __cdecl sub_0048AA00(int);
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007399DC[];
+
+static __declspec(noinline) const char* sub_00493570(const char* str, int first, int last, const char* delim)
+{
+    int i = first;
+    if (i)
+    {
+        do {
+            i--;
+            if (*str == 0) return DAT_0072FC64;
+            unsigned int n = strcspn(str, delim);
+            if (str[n] == 0) return DAT_0072FC64;
+            str += n + 1;
+        } while (i);
+    }
+    const char* start = str;
+    while (first <= last)
+    {
+        last--;
+        str += strcspn(str, delim);
+        if (*str == 0) goto L_done;
+        str++;
+    }
+    if (*str == 0)
+    {
+L_done:
+        str++;
+    }
+    int len = (int)(str - start);
+    char* buf = (char*)sub_0048AA00(len);
+    strncpy(buf, start, len - 1);
+    buf[len - 1] = 0;
+    return buf;
+}
+
+extern "C" const char* __cdecl sub_004939F0(int a1, int argc, const char** argv)
+{
+    int last;
+    if (argc == 3)
+        last = 1000000;
+    else
+        last = atoi(argv[3]);
+    const char* a2 = argv[2];
+    return sub_00493570(argv[1], atoi(a2), last, DAT_007399DC);
+}
+
 // [TODO] 0x00493610 sub_00493610 (293 B)
 // [TODO] 0x00493740 sub_00493740 (188 B)
 // ============================================================================
@@ -137387,7 +137674,51 @@ void Class_00493DA0::sub_00493DA0(int a1)
     m_Field0C = -3;
 }
 
-// [TODO] 0x00493E10 sub_00493E10 (111 B)
+// ============================================================================
+// [VERIFIED] sub_00493E10 (0x00493E10, 111 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets a value of type 6 through the typed setter when the slot has a type, or else frees a stored text and keeps the value given, marking the slot -2.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00493E10.cpp --va 0x00493E10 --bin pc --match 'sub_00493E10'
+// bin: pc
+// va: 0x00493E10
+// what: Sets a value of type 6 through the typed setter when the slot has a type, or else frees a stored text and keeps the value given, marking the slot -2.
+// how: the same code as 0x00493DA0 apart from numbers (offsets, constants, the function it calls): that function's matched C++, by dnb4ever, with the numbers changed to this function's and checked against the game
+// tool: claude-fable-5-2
+
+extern "C" int __cdecl sub_004926A0(int a, int* p, int b, int c);
+extern "C" void __cdecl sub_00492670(int c, void* p, int b, int d, int* out, int e);
+extern "C" void __cdecl OperatorDelete(void* p);
+extern "C" char* DAT_007C2558;
+
+class Class_00493E10
+{
+public:
+    char m_pad00[4];
+    void sub_00493E10(int a1);
+    char* m_Field4; // +0x04
+    char m_pad08[4];
+    signed char m_Field0C; // +0x0c
+};
+
+void Class_00493E10::sub_00493E10(int a1)
+{
+    int x;
+    if (m_Field0C > -1) {
+        x = sub_004926A0(6, &a1, 0, 0);
+        sub_00492670(m_Field0C, m_Field4, 0, 1, &x, 0);
+        return;
+    }
+    if (m_Field0C == -1) {
+        if (m_Field4 != DAT_007C2558) {
+            OperatorDelete(m_Field4);
+            m_Field4 = DAT_007C2558;
+        }
+    }
+    m_Field4 = (char*)a1;
+    m_Field0C = -2;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00493E80 (0x00493E80, 49 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -176348,8 +176679,54 @@ void __cdecl sub_004C9930(int a1, int a2, int a3, int a4)
     sub_004C96F0(a1, a2, a3, a4);
 }
 
-// [TODO] 0x004C99F0 sub_004C99F0 (117 B)
-// [TODO] 0x004C9A70 sub_004C9A70 (1225 B)
+// ============================================================================
+// [VERIFIED] sub_004C99F0 (0x004C99F0, 117 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: The standard library's _Make_heap, a helper of std::make_heap, for 20-byte records, with the comparison function it is given.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004C99F0.cpp --va 0x004C99F0 --bin pc --match '??$_Make_heap@PAUClass_004C99F0@@HU1@P6A_NABU1@0@Z@std@@YAXPAUClass_004C99F0@@0P6A_NABU1@1@ZPAH0@Z' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x004C99F0
+// what: The standard library's _Make_heap, a helper of std::make_heap, for 20-byte records, with the comparison function it is given.
+// how: the compiler's own <algorithm> header, instantiated for an element of this size and key; the other members of the element are not known
+// tool: portal/scripts/stdlib_sweep.py (no AI)
+#include <algorithm>
+
+struct Class_004C99F0
+{
+    int m_Key;
+    int m_Field04;
+    int m_Field08;
+    int m_Field0C;
+    int m_Field10;
+};
+
+template void std::make_heap<Class_004C99F0*, bool (__cdecl*)(const Class_004C99F0&, const Class_004C99F0&)>(Class_004C99F0*, Class_004C99F0*, bool (__cdecl*)(const Class_004C99F0&, const Class_004C99F0&));
+
+// ============================================================================
+// [VERIFIED] sub_004C9A70 (0x004C9A70, 1225 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: The standard library's _Unguarded_partition, a helper of std::sort, for 20-byte records, with the comparison function it is given.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004C9A70.cpp --va 0x004C9A70 --bin pc --match '??$_Unguarded_partition@PAUClass_004C9A70@@P6A_NABU1@0@Z@std@@YA?AU?$pair@PAUClass_004C9A70@@PAU1@@0@PAUClass_004C9A70@@0P6A_NABU2@1@Z@Z' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x004C9A70
+// what: The standard library's _Unguarded_partition, a helper of std::sort, for 20-byte records, with the comparison function it is given.
+// how: the compiler's own <algorithm> header, instantiated for an element of this size and key; the other members of the element are not known
+// tool: portal/scripts/stdlib_sweep.py (no AI)
+#include <algorithm>
+
+struct Class_004C9A70
+{
+    int m_Key;
+    int m_Field04;
+    int m_Field08;
+    int m_Field0C;
+    int m_Field10;
+};
+
+template void std::sort<Class_004C9A70*, bool (__cdecl*)(const Class_004C9A70&, const Class_004C9A70&)>(Class_004C9A70*, Class_004C9A70*, bool (__cdecl*)(const Class_004C9A70&, const Class_004C9A70&));
+
 // ============================================================================
 // [VERIFIED] sub_004C9F40 (0x004C9F40, 148 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -176391,8 +176768,54 @@ extern "C" void sub_004C9F40(E* first, E* last, Cmp cmp) {
     } while (i != last);
 }
 
-// [TODO] 0x004C9FE0 sub_004C9FE0 (139 B)
-// [TODO] 0x004CA070 sub_004CA070 (325 B)
+// ============================================================================
+// [VERIFIED] sub_004C9FE0 (0x004C9FE0, 139 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: The standard library's std::sort_heap for 20-byte records, with the comparison function it is given.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004C9FE0.cpp --va 0x004C9FE0 --bin pc --match '??$sort_heap@PAUClass_004C9FE0@@P6A_NABU1@0@Z@std@@YAXPAUClass_004C9FE0@@0P6A_NABU1@1@Z@Z' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x004C9FE0
+// what: The standard library's std::sort_heap for 20-byte records, with the comparison function it is given.
+// how: the compiler's own <algorithm> header, instantiated for an element of this size and key; the other members of the element are not known
+// tool: portal/scripts/stdlib_sweep.py (no AI)
+#include <algorithm>
+
+struct Class_004C9FE0
+{
+    int m_Key;
+    int m_Field04;
+    int m_Field08;
+    int m_Field0C;
+    int m_Field10;
+};
+
+template void std::sort_heap<Class_004C9FE0*, bool (__cdecl*)(const Class_004C9FE0&, const Class_004C9FE0&)>(Class_004C9FE0*, Class_004C9FE0*, bool (__cdecl*)(const Class_004C9FE0&, const Class_004C9FE0&));
+
+// ============================================================================
+// [VERIFIED] sub_004CA070 (0x004CA070, 325 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: The standard library's _Sort, a helper of std::sort, for 20-byte records, with the comparison function it is given.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004CA070.cpp --va 0x004CA070 --bin pc --match '??$_Sort@PAUClass_004CA070@@HP6A_NABU1@0@Z@std@@YAXPAUClass_004CA070@@0HP6A_NABU1@1@Z@Z' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x004CA070
+// what: The standard library's _Sort, a helper of std::sort, for 20-byte records, with the comparison function it is given.
+// how: the compiler's own <algorithm> header, instantiated for an element of this size and key; the other members of the element are not known
+// tool: portal/scripts/stdlib_sweep.py (no AI)
+#include <algorithm>
+
+struct Class_004CA070
+{
+    int m_Key;
+    int m_Field04;
+    int m_Field08;
+    int m_Field0C;
+    int m_Field10;
+};
+
+template void std::sort<Class_004CA070*, bool (__cdecl*)(const Class_004CA070&, const Class_004CA070&)>(Class_004CA070*, Class_004CA070*, bool (__cdecl*)(const Class_004CA070&, const Class_004CA070&));
+
 // ============================================================================
 // [VERIFIED] sub_004CA1C0 (0x004CA1C0, 110 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -190435,7 +190858,29 @@ void Class_004DD950::sub_004DD950()
 
 // [TODO] 0x004DD960 sub_004DD960 (104 B)
 // [TODO] 0x004DD9D0 sub_004DD9D0 (78 B)
-// [TODO] 0x004DDA20 sub_004DDA20 (139 B)
+// ============================================================================
+// [VERIFIED] sub_004DDA20 (0x004DDA20, 139 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: The standard library's _Push_heap, a helper of std::push_heap, for 16-byte records, with the comparison function it is given.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004DDA20.cpp --va 0x004DDA20 --bin pc --match '??$_Push_heap@PAUClass_004DDA20@@HU1@P6A_NABU1@0@Z@std@@YAXPAUClass_004DDA20@@HHU1@P6A_NABU1@2@Z@Z' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x004DDA20
+// what: The standard library's _Push_heap, a helper of std::push_heap, for 16-byte records, with the comparison function it is given.
+// how: the compiler's own <algorithm> header, instantiated for an element of this size and key; the other members of the element are not known
+// tool: portal/scripts/stdlib_sweep.py (no AI)
+#include <algorithm>
+
+struct Class_004DDA20
+{
+    int m_Key;
+    int m_Field04;
+    int m_Field08;
+    int m_Field0C;
+};
+
+template void std::push_heap<Class_004DDA20*, bool (__cdecl*)(const Class_004DDA20&, const Class_004DDA20&)>(Class_004DDA20*, Class_004DDA20*, bool (__cdecl*)(const Class_004DDA20&, const Class_004DDA20&));
+
 // ============================================================================
 // [VERIFIED] sub_004DDAB0 (0x004DDAB0, 51 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -192347,8 +192792,72 @@ L_44:
     ;
 }
 
-// [TODO] 0x004E0580 sub_004E0580 (1015 B)
-// [TODO] 0x004E0980 sub_004E0980 (148 B)
+// ============================================================================
+// [VERIFIED] sub_004E0580 (0x004E0580, 1015 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: The standard library's _Unguarded_partition, a helper of std::sort, for 16-byte records, with the comparison function it is given.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004E0580.cpp --va 0x004E0580 --bin pc --match '??$_Unguarded_partition@PAUClass_004E0580@@P6A_NABU1@0@Z@std@@YA?AU?$pair@PAUClass_004E0580@@PAU1@@0@PAUClass_004E0580@@0P6A_NABU2@1@Z@Z' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x004E0580
+// what: The standard library's _Unguarded_partition, a helper of std::sort, for 16-byte records, with the comparison function it is given.
+// how: the compiler's own <algorithm> header, instantiated for an element of this size and key; the other members of the element are not known
+// tool: portal/scripts/stdlib_sweep.py (no AI)
+#include <algorithm>
+
+struct Class_004E0580
+{
+    int m_Key;
+    int m_Field04;
+    int m_Field08;
+    int m_Field0C;
+};
+
+template void std::sort<Class_004E0580*, bool (__cdecl*)(const Class_004E0580&, const Class_004E0580&)>(Class_004E0580*, Class_004E0580*, bool (__cdecl*)(const Class_004E0580&, const Class_004E0580&));
+
+// ============================================================================
+// [VERIFIED] sub_004E0980 (0x004E0980, 148 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sorts a range of 16-byte elements by inserting each one into the ordered part before it, with the comparison function given (0x00420B70 moves the elements).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004E0980.cpp --va 0x004E0980 --bin pc --match 'sub_004E0980'
+// bin: pc
+// va: 0x004E0980
+// what: Sorts a range of 16-byte elements by inserting each one into the ordered part before it, with the comparison function given (0x00420B70 moves the elements).
+// how: the same code as 0x004C9F40 apart from numbers (offsets, constants, the function it calls): that function's matched C++, by dnb4ever, with the numbers changed to this function's and checked against the game
+// tool: claude-fable-5-2
+
+struct E { int d[4]; };
+typedef char (__cdecl *Cmp)(E*, E*);
+
+extern "C" void __cdecl sub_00420B70(E* a, E* b, E* c, int d, int e);
+
+extern "C" void sub_004E0980(E* first, E* last, Cmp cmp) {
+    if (first == last) return;
+    E* i = first + 1;
+    if (i == last) return;
+    do {
+        E* next = i + 1;
+        if (cmp(i, first)) {
+            if (first != i && i != next)
+                sub_00420B70(first, i, next, 0, 0);
+        } else {
+            E* j = i - 1;
+            if (cmp(i, j)) {
+                E* b;
+                E* k = j;
+                do {
+                    b = k;
+                    k = b - 1;
+                } while (cmp(i, k));
+                if (b != i && i != next)
+                    sub_00420B70(b, i, next, 0, 0);
+            }
+        }
+        ++i;
+    } while (i != last);
+}
+
 // ============================================================================
 // [VERIFIED] sub_004E0A20 (0x004E0A20, 53 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -296043,7 +296552,400 @@ void Cls::sub_0054C610()
     }
 }
 
-// [TODO] 0x0054C6E0 sub_0054C6E0 (538 B)
+// ============================================================================
+// [VERIFIED] sub_0054C6E0 (0x0054C6E0, 538 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Car AI: the speed in km/h a racing car should hold, from how far ahead of or behind the player it is. Faster when behind, slower when far ahead, blended in betw
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0054C6E0.cpp --va 0x0054C6E0 --bin pc --match 'sub_0054C6E0'
+// bin: pc
+// va: 0x0054C6E0
+// what: Car AI: the speed in km/h a racing car should hold, from how far ahead of or behind the player it is. Faster when behind, slower when far ahead, blended in between; the bands move with the race difficulty and the car's fourth-gear speed.
+// how: written from SPEC-077 section 4 and LAYOUT-CarAIBehavior (docs/cleanroom), by a writing session that has not seen the material they were written from, and checked against the game's own code
+// tool: claude-fable-5-2
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector operator-(const Vector& o) const { return Vector(x - o.x, y - o.y, z - o.z); }
+    Vector& operator*=(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    float MagnitudeSquared() const { return x * x + y * y + z * z; }
+    float Dot(const Vector& o) const { return x * o.x + y * o.y + z * o.z; }
+    void CrossProduct(const Vector& o)
+    {
+        float cx = y * o.z - z * o.y;
+        float cy = z * o.x - x * o.z;
+        float cz = x * o.y - y * o.x;
+        x = cx;
+        y = cy;
+        z = cz;
+    }
+    float sub_006605D0();                                           // normalise safely
+    bool sub_00660770(const Vector& other, float tolerance) const;  // equal within a tolerance
+};
+template <class T> inline T Min(const T& a, const T& b) { return a < b ? a : b; }
+template <class T> inline T Max(const T& a, const T& b) { return a < b ? b : a; }
+template <class T> inline T Clamp(const T& v, const T& lo, const T& hi) { return (v >= lo && v <= hi) ? v : (v > hi ? hi : lo); }
+inline float Sqr(float v) { return v * v; }
+inline float Abs(float value)
+{
+    float copy = value;
+    *(unsigned int*)&copy &= 0x7FFFFFFF;
+    return copy;
+}
+}
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+// The frame-time record.
+struct Class_00437770
+{
+    Class_00437770(unsigned int microseconds = 0, float scale = 1.0f);
+    unsigned int m_Microseconds;    // +0x00
+    unsigned int m_Milliseconds;    // +0x04
+    int m_Field08;
+    float m_Seconds;                // +0x0C
+    char m_Pad10[0x18];
+};
+
+class NavMesh;
+
+// One element of a road path (0x14 bytes).
+struct Class_RoadPathElement
+{
+    math::Vector m_Position;    // +0x00
+    NavMesh* m_NavMesh;         // +0x0C
+    int m_Field10;
+};
+
+// The road path (0x48 bytes).
+class Class_RoadPath
+{
+public:
+    virtual void vfunc_00();
+    virtual bool vfunc_01();        // is valid
+    int Size() const { return m_Count; }
+    const Class_RoadPathElement& operator[](short i) const { return m_Elements[i]; }
+    Class_RoadPathElement* m_Elements;  // +0x04
+    int m_Field08;
+    short m_Count;                  // +0x0C
+    char m_Pad0E[0x3A];
+};
+
+// The engine vehicle's object-collision record (at engine +0x88).
+struct Class_ObjectCollisionState
+{
+    class Class_EngineVehicle* sub_004DE6E0() const;   // the other vehicle
+    char m_Pad00[0x44];
+    math::Vector m_PreviousNormal;          // +0x44
+    char m_Pad50[0xC];
+    math::Vector m_PreviousOtherVelocity;   // +0x5C
+    int m_Field68;
+    float m_PreviousTangentialSpeed;        // +0x6C
+    float m_PreviousNormalSpeed;            // +0x70
+    char m_Pad74[4];
+    unsigned char m_Bit0 : 1;               // +0x78
+    unsigned char m_WasInCollision : 1;
+};
+
+// The engine vehicle's motion state.
+struct Class_MotionState
+{
+    char m_Pad00[0x58];
+    math::Vector m_HeadsUpHeading;      // +0x58 (engine +0x21C)
+    char m_Pad64[0xC];
+    math::Vector m_HeadsUpSpeed;        // +0x70 (engine +0x234)
+};
+
+class Class_RigidBody
+{
+public:
+    void sub_006C81F0(const math::Vector& velocity);     // set the linear velocity
+    void sub_006C8230(const math::Vector& velocity);     // set the angular velocity
+};
+
+class GameSimObject;
+
+class Class_EngineVehicle
+{
+public:
+    GameSimObject* sub_004D1690() const;     // the game object
+    int sub_004D08A0() const;                // the AI state type
+    int GetDestructionState() const { return m_DestructionState; }
+    bool IsPlayerControlled() const { return m_PlayerControlled; }
+    const Class_ObjectCollisionState& GetCollisionState() const { return m_Collision; }
+    const Class_MotionState& GetMotionState() const { return m_Motion; }
+    Class_RigidBody* GetRigidBody() const { return m_RigidBody; }
+    char m_Pad00[0x28];
+    Class_RigidBody* m_RigidBody;           // +0x28
+    char m_Pad2C[0x5C];
+    Class_ObjectCollisionState m_Collision; // +0x88
+    char m_Pad10[0x1C4 - 0x88 - sizeof(Class_ObjectCollisionState)];
+    Class_MotionState m_Motion;             // +0x1C4
+    char m_Pad240[0x578 - 0x1C4 - sizeof(Class_MotionState)];
+    int m_DestructionState;                 // +0x578
+    char m_Pad57C[0x3E];
+    bool m_PlayerControlled;                // +0x5BA
+};
+
+struct Class_PhysicsAttributes { char m_Pad00[0x1C]; float m_FourthGearSpeed; };
+class Class_WheeledEngine
+{
+public:
+    float sub_004E6080();       // the roll dot product
+    Class_PhysicsAttributes* sub_004C6B90();    // the physics attributes
+};
+
+// The wheeled intention record.
+struct Class_WheeledIntention
+{
+    float m_Steering;           // +0x00
+    float m_Thrust;             // +0x04
+    float m_Brake;              // +0x08
+    bool m_EmergencyBrake;      // +0x0C
+    bool m_WantReverse;         // +0x0D
+};
+
+class CharacterObject;
+class GameObject;
+class ActiveVehicleObject
+{
+public:
+    GameObject* sub_00637370(int role);     // the character with a role
+};
+
+class ScriptObject
+{
+public:
+    virtual ~ScriptObject();
+    char m_Pad04[0x1C];
+};
+
+class WheeledVehicleObject : public ScriptObject
+{
+public:
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual bool vfunc_18();
+    ActiveVehicleObject* sub_00636650();        // the active object
+    const math::Vector& GetPosition() const { return m_Position; }
+    char m_Pad20[0x44];
+    math::Vector m_Position;    // +0x64
+};
+
+// The engine's expiry timer.
+class Class_ExpiryTimer
+{
+public:
+    bool sub_00401220() const;                      // is expired
+    int sub_00401240() const;                       // time since expiry
+    void sub_00401230();                            // ensure expired
+    void sub_00401460(int minimum, int maximum);    // set randomly within range
+    int m_Time;
+};
+
+class VehicleAI : public ScriptObject
+{
+public:
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual bool vfunc_30(const Class_00437770& time);
+    virtual bool vfunc_31(const Class_00437770& time);
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35(NavMesh* mesh);
+    virtual int vfunc_36() const;
+    virtual void vfunc_37();
+    float GetDesiredSpeedMPS() const { return m_DesiredSpeedKMH / 3.6f; }
+    unsigned int m_VehicleId;       // +0x20
+    unsigned int m_EngageTargetId;  // +0x24
+    float m_DesiredSpeedKMH;        // +0x28
+    int m_LOD;                      // +0x2C
+};
+
+class CarAIBehavior : public VehicleAI
+{
+public:
+    void sub_00551370(const Class_00437770& time);
+    float sub_0054C6E0(float distance);
+    void sub_0054F390(const Class_00437770& time, bool avoidObstacles, int lookAhead);     // follow the road path
+    void sub_0054C2B0(int oldWaypoint, int newWaypoint);     // arrive-at-waypoint callbacks
+    bool sub_0054D110(const math::Vector& position, const int lookAhead, int& closest, float& distance, math::Vector& closestPoint, float& distanceAlong);
+    int GetState() const { return m_State; }
+    CharacterObject* GetDriver() const { return (CharacterObject*)m_Vehicle->sub_00636650()->sub_00637370(0); }
+    int m_AvoidanceMode;                        // +0x030
+    Class_RoadPath m_RoadPath;                  // +0x034
+    math::Vector m_Destination;                 // +0x07C
+    math::Vector m_LastHeading;                 // +0x088
+    WheeledVehicleObject* m_Vehicle;            // +0x094
+    Class_EngineVehicle* m_EngineVehicle;       // +0x098
+    Class_WheeledEngine* m_WheeledEngine;       // +0x09C
+    Class_WheeledIntention* m_Intention;        // +0x0A0
+    unsigned int m_HeadedIntersection;          // +0x0A4
+    int m_State;                                // +0x0A8
+    int m_StateBeforeCrash;                     // +0x0AC
+    int m_EvasionState;                         // +0x0B0
+    int m_CollisionState;                       // +0x0B4
+    int m_CollisionFlags;                       // +0x0B8
+    int m_EvasionFlags;                         // +0x0BC
+    int m_ClosestWaypoint;                      // +0x0C0
+    bool m_StopForMainCharacter;                // +0x0C4
+    unsigned int m_Field0C8;                    // +0x0C8
+    unsigned int m_ScriptedWaypoints;           // +0x0CC
+    unsigned int m_WaypointsVersion;            // +0x0D0
+    int m_Laps;                                 // +0x0D4
+    int m_CurrentLap;                           // +0x0D8
+    int m_RaceWaypoint;                         // +0x0DC
+    float m_RaceDifficulty;                     // +0x0E0
+    char m_RaceSolution[0x10];                  // +0x0E4
+    int m_RaceNode;                             // +0x0F4
+    float m_LaneShift;                          // +0x0F8
+    float m_MaxCornering;                       // +0x0FC
+    float m_ApproachDistance;                   // +0x100
+    float m_DistanceLeft;                       // +0x104
+    float m_SpeedVariance;                      // +0x108
+    float m_EvasionTimer;                       // +0x10C
+    float m_ChangeLaneTimer;                    // +0x110
+    float m_LowestSpeedCap;                     // +0x114
+    float m_StateTimer;                         // +0x118
+    float m_CrashedControlsTime;                // +0x11C
+    float m_CollisionStunTime;                  // +0x120
+    float m_StunImpactScale;                    // +0x124
+    float m_StuckTimer;                         // +0x128
+    float m_RamTimer;                           // +0x12C
+    float m_LastGoalSpeed;                      // +0x130
+    float m_TrafficJamTimer;                    // +0x134
+    float m_StoppedTimer;                       // +0x138
+    float m_HornTimer;                          // +0x13C
+    int m_OverrideStopUntil;                    // +0x140
+    int m_NextRayCast;                          // +0x144
+    int m_SleepStartCell;                       // +0x148
+    int m_SleepEndCell;                         // +0x14C
+    int m_WakeUpCounter;                        // +0x150
+    Class_ExpiryTimer m_HonkTimer;              // +0x154
+    char m_SpeedCaps[0x10];                     // +0x158
+    unsigned int m_CollisionMask[2];            // +0x168
+    bool m_ObstacleAhead;                       // +0x170
+    bool m_AtEndOfPath : 1;                     // +0x171
+    bool m_Avoiding : 1;
+    bool m_PullingOverStarted : 1;
+    bool m_ObeyingSpeedLimits : 1;
+    bool m_GoingToDestination : 1;
+    bool m_Arrived : 1;
+    bool m_ApproachingDestination : 1;
+    bool m_Sleeping : 1;
+    bool m_DoneScream : 1;                      // +0x172
+    bool m_Stuck : 1;
+    bool m_TrafficFleeing : 1;
+    bool m_FleeingGunfire : 1;
+    bool m_BurningAhead : 1;
+    bool m_BurningBehind : 1;
+};
+
+class CharacterObject : public ScriptObject { public: const math::Vector& GetPosition() const { return m_Position; } char m_Pad20[0x44]; math::Vector m_Position; };
+extern "C" CharacterObject* DAT_00825A78;
+float CarAIBehavior::sub_0054C6E0(float distance)
+{
+    float top = m_WheeledEngine->sub_004C6B90()->m_FourthGearSpeed;
+    static const float s_Far = 150.0f;
+    static const float s_Near = 10.0f;
+    float farDistance = s_Far;
+    float nearDistance = s_Near;
+    float fastestBehind = top + 25.0f;
+    float fastest = top;
+    float slowest = math::Max(top - 75.0f, 50.0f);
+    static const float s_AbsoluteMinimum = 50.0f;
+    static const float s_FastestBehindRange = 25.0f;
+    static const float s_FastestRange = 25.0f;
+    static const float s_SlowestRange = 25.0f;
+    static const float s_NearRange = 30.0f;
+    static const float s_FarRange = 50.0f;
+    float tweak = (m_RaceDifficulty - 0.5f) * 2.0f;
+    fastestBehind += tweak * s_FastestBehindRange;
+    fastest += tweak * s_FastestRange;
+    slowest += tweak * s_SlowestRange;
+    nearDistance += tweak * s_NearRange;
+    farDistance += tweak * s_FarRange;
+    nearDistance = math::Clamp(nearDistance, 0.0f, 1000.0f);
+    farDistance = math::Clamp(farDistance, 0.0f, 1000.0f);
+    float desired = 0.0f;
+    math::Vector apart = m_Vehicle->GetPosition() - DAT_00825A78->GetPosition();
+    float apartSquared = apart.MagnitudeSquared();
+    if (distance > 200.0f && apartSquared < math::Sqr(80.0f)) {
+        desired = fastest;
+    } else if (distance < 0.0f) {
+        static const float s_BehindRange = 50.0f;
+        float behind = -distance;
+        if (behind > s_BehindRange) {
+            desired = fastestBehind;
+        } else {
+            desired = (1.0f - behind / s_BehindRange) * (fastestBehind - fastest) + fastest;
+        }
+    } else {
+        if (distance > farDistance) {
+            desired = slowest;
+        } else if (distance < nearDistance) {
+            desired = fastest;
+        } else {
+            desired = (1.0f - ((distance - nearDistance) / (farDistance - nearDistance))) * (fastest - slowest) + slowest;
+        }
+    }
+    return desired;
+}
+
 // [TODO] 0x0054C900 sub_0054C900 (1102 B)
 // ============================================================================
 // [VERIFIED] sub_0054CD50 (0x0054CD50, 21 B)
@@ -296080,7 +296982,363 @@ void Class_0054CD50::sub_0054CD50()
     obj->sub_00637370(0);
 }
 
-// [TODO] 0x0054CD70 sub_0054CD70 (218 B)
+// ============================================================================
+// [VERIFIED] sub_0054CD70 (0x0054CD70, 218 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Car AI: checks whether the car is stuck. While racing, chasing, tailing, fleeing or patrolling, time below a speed floor (an eighth of the goal speed, at most 1
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0054CD70.cpp --va 0x0054CD70 --bin pc --match 'sub_0054CD70'
+// bin: pc
+// va: 0x0054CD70
+// what: Car AI: checks whether the car is stuck. While racing, chasing, tailing, fleeing or patrolling, time below a speed floor (an eighth of the goal speed, at most 10) adds up; past 0.7 seconds the stuck flag is set and the timer is given 1.25 seconds to get unstuck.
+// how: written from SPEC-025 Part A and SPEC-077 (docs/cleanroom); the one remaining instruction order was settled by compiler experiments against this function's own instructions
+// tool: claude-fable-5-2
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector operator-(const Vector& o) const { return Vector(x - o.x, y - o.y, z - o.z); }
+    Vector& operator*=(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    float MagnitudeSquared() const { return x * x + y * y + z * z; }
+    float Dot(const Vector& o) const { return x * o.x + y * o.y + z * o.z; }
+    void CrossProduct(const Vector& o)
+    {
+        float cx = y * o.z - z * o.y;
+        float cy = z * o.x - x * o.z;
+        float cz = x * o.y - y * o.x;
+        x = cx;
+        y = cy;
+        z = cz;
+    }
+    float sub_006605D0();                                           // normalise safely
+    bool sub_00660770(const Vector& other, float tolerance) const;  // equal within a tolerance
+};
+template <class T> inline T Min(const T& a, const T& b) { return a < b ? a : b; }
+inline float Abs(float value)
+{
+    float copy = value;
+    *(unsigned int*)&copy &= 0x7FFFFFFF;
+    return copy;
+}
+}
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+extern const float DAT_00746134;     // 0.125f, the share of the goal speed below which a car counts as not moving
+// The frame-time record.
+struct Class_00437770
+{
+    Class_00437770(unsigned int microseconds = 0, float scale = 1.0f);
+    unsigned int m_Microseconds;    // +0x00
+    unsigned int m_Milliseconds;    // +0x04
+    int m_Field08;
+    float m_Seconds;                // +0x0C
+    char m_Pad10[0x18];
+};
+
+class NavMesh;
+
+// One element of a road path (0x14 bytes).
+struct Class_RoadPathElement
+{
+    math::Vector m_Position;    // +0x00
+    NavMesh* m_NavMesh;         // +0x0C
+    int m_Field10;
+};
+
+// The road path (0x48 bytes).
+class Class_RoadPath
+{
+public:
+    virtual void vfunc_00();
+    virtual bool vfunc_01();        // is valid
+    int Size() const { return m_Count; }
+    const Class_RoadPathElement& operator[](short i) const { return m_Elements[i]; }
+    Class_RoadPathElement* m_Elements;  // +0x04
+    int m_Field08;
+    short m_Count;                  // +0x0C
+    char m_Pad0E[0x3A];
+};
+
+// The engine vehicle's object-collision record (at engine +0x88).
+struct Class_ObjectCollisionState
+{
+    class Class_EngineVehicle* sub_004DE6E0() const;   // the other vehicle
+    char m_Pad00[0x44];
+    math::Vector m_PreviousNormal;          // +0x44
+    char m_Pad50[0xC];
+    math::Vector m_PreviousOtherVelocity;   // +0x5C
+    int m_Field68;
+    float m_PreviousTangentialSpeed;        // +0x6C
+    float m_PreviousNormalSpeed;            // +0x70
+    char m_Pad74[4];
+    unsigned char m_Bit0 : 1;               // +0x78
+    unsigned char m_WasInCollision : 1;
+};
+
+// The engine vehicle's motion state.
+struct Class_MotionState
+{
+    char m_Pad00[0x58];
+    math::Vector m_HeadsUpHeading;      // +0x58 (engine +0x21C)
+    char m_Pad64[0xC];
+    math::Vector m_HeadsUpSpeed;        // +0x70 (engine +0x234)
+};
+
+class Class_RigidBody
+{
+public:
+    void sub_006C81F0(const math::Vector& velocity);     // set the linear velocity
+    void sub_006C8230(const math::Vector& velocity);     // set the angular velocity
+};
+
+class GameSimObject;
+
+class Class_EngineVehicle
+{
+public:
+    GameSimObject* sub_004D1690() const;     // the game object
+    int sub_004D08A0() const;                // the AI state type
+    int GetDestructionState() const { return m_DestructionState; }
+    bool IsPlayerControlled() const { return m_PlayerControlled; }
+    const Class_ObjectCollisionState& GetCollisionState() const { return m_Collision; }
+    const Class_MotionState& GetMotionState() const { return m_Motion; }
+    Class_RigidBody* GetRigidBody() const { return m_RigidBody; }
+    char m_Pad00[0x28];
+    Class_RigidBody* m_RigidBody;           // +0x28
+    char m_Pad2C[0x5C];
+    Class_ObjectCollisionState m_Collision; // +0x88
+    char m_Pad10[0x1C4 - 0x88 - sizeof(Class_ObjectCollisionState)];
+    Class_MotionState m_Motion;             // +0x1C4
+    char m_Pad240[0x578 - 0x1C4 - sizeof(Class_MotionState)];
+    int m_DestructionState;                 // +0x578
+    char m_Pad57C[0x3E];
+    bool m_PlayerControlled;                // +0x5BA
+};
+
+class Class_WheeledEngine
+{
+public:
+    float sub_004E6080();       // the roll dot product
+};
+
+// The wheeled intention record.
+struct Class_WheeledIntention
+{
+    float m_Steering;           // +0x00
+    float m_Thrust;             // +0x04
+    float m_Brake;              // +0x08
+    bool m_EmergencyBrake;      // +0x0C
+    bool m_WantReverse;         // +0x0D
+};
+
+class CharacterObject;
+class GameObject;
+class ActiveVehicleObject
+{
+public:
+    GameObject* sub_00637370(int role);     // the character with a role
+};
+
+class ScriptObject
+{
+public:
+    virtual ~ScriptObject();
+    char m_Pad04[0x1C];
+};
+
+class WheeledVehicleObject : public ScriptObject
+{
+public:
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual bool vfunc_18();
+    ActiveVehicleObject* sub_00636650();        // the active object
+    const math::Vector& GetPosition() const { return m_Position; }
+    char m_Pad20[0x44];
+    math::Vector m_Position;    // +0x64
+};
+
+// The engine's expiry timer.
+class Class_ExpiryTimer
+{
+public:
+    bool sub_00401220() const;                      // is expired
+    int sub_00401240() const;                       // time since expiry
+    void sub_00401230();                            // ensure expired
+    void sub_00401460(int minimum, int maximum);    // set randomly within range
+    int m_Time;
+};
+
+class VehicleAI : public ScriptObject
+{
+public:
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual bool vfunc_30(const Class_00437770& time);
+    virtual bool vfunc_31(const Class_00437770& time);
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35(NavMesh* mesh);
+    virtual int vfunc_36() const;
+    virtual void vfunc_37();
+    float GetDesiredSpeedMPS() const { return m_DesiredSpeedKMH / 3.6f; }
+    unsigned int m_VehicleId;       // +0x20
+    unsigned int m_EngageTargetId;  // +0x24
+    float m_DesiredSpeedKMH;        // +0x28
+    int m_LOD;                      // +0x2C
+};
+
+class CarAIBehavior : public VehicleAI
+{
+public:
+    void sub_00551370(const Class_00437770& time);
+    void sub_0054CD70(const Class_00437770& time);
+
+    void sub_0054F390(const Class_00437770& time, bool avoidObstacles, int lookAhead);     // follow the road path
+    void sub_0054C2B0(int oldWaypoint, int newWaypoint);     // arrive-at-waypoint callbacks
+    bool sub_0054D110(const math::Vector& position, const int lookAhead, int& closest, float& distance, math::Vector& closestPoint, float& distanceAlong);
+    int GetState() const { return m_State; }
+    CharacterObject* GetDriver() const { return (CharacterObject*)m_Vehicle->sub_00636650()->sub_00637370(0); }
+    int m_AvoidanceMode;                        // +0x030
+    Class_RoadPath m_RoadPath;                  // +0x034
+    math::Vector m_Destination;                 // +0x07C
+    math::Vector m_LastHeading;                 // +0x088
+    WheeledVehicleObject* m_Vehicle;            // +0x094
+    Class_EngineVehicle* m_EngineVehicle;       // +0x098
+    Class_WheeledEngine* m_WheeledEngine;       // +0x09C
+    Class_WheeledIntention* m_Intention;        // +0x0A0
+    unsigned int m_HeadedIntersection;          // +0x0A4
+    int m_State;                                // +0x0A8
+    int m_StateBeforeCrash;                     // +0x0AC
+    int m_EvasionState;                         // +0x0B0
+    int m_CollisionState;                       // +0x0B4
+    int m_CollisionFlags;                       // +0x0B8
+    int m_EvasionFlags;                         // +0x0BC
+    int m_ClosestWaypoint;                      // +0x0C0
+    bool m_StopForMainCharacter;                // +0x0C4
+    unsigned int m_Field0C8;                    // +0x0C8
+    unsigned int m_ScriptedWaypoints;           // +0x0CC
+    unsigned int m_WaypointsVersion;            // +0x0D0
+    int m_Laps;                                 // +0x0D4
+    int m_CurrentLap;                           // +0x0D8
+    int m_RaceWaypoint;                         // +0x0DC
+    float m_RaceDifficulty;                     // +0x0E0
+    char m_RaceSolution[0x10];                  // +0x0E4
+    int m_RaceNode;                             // +0x0F4
+    float m_LaneShift;                          // +0x0F8
+    float m_MaxCornering;                       // +0x0FC
+    float m_ApproachDistance;                   // +0x100
+    float m_DistanceLeft;                       // +0x104
+    float m_SpeedVariance;                      // +0x108
+    float m_EvasionTimer;                       // +0x10C
+    float m_ChangeLaneTimer;                    // +0x110
+    float m_LowestSpeedCap;                     // +0x114
+    float m_StateTimer;                         // +0x118
+    float m_CrashedControlsTime;                // +0x11C
+    float m_CollisionStunTime;                  // +0x120
+    float m_StunImpactScale;                    // +0x124
+    float m_StuckTimer;                         // +0x128
+    float m_RamTimer;                           // +0x12C
+    float m_LastGoalSpeed;                      // +0x130
+    float m_TrafficJamTimer;                    // +0x134
+    float m_StoppedTimer;                       // +0x138
+    float m_HornTimer;                          // +0x13C
+    int m_OverrideStopUntil;                    // +0x140
+    int m_NextRayCast;                          // +0x144
+    int m_SleepStartCell;                       // +0x148
+    int m_SleepEndCell;                         // +0x14C
+    int m_WakeUpCounter;                        // +0x150
+    Class_ExpiryTimer m_HonkTimer;              // +0x154
+    char m_SpeedCaps[0x10];                     // +0x158
+    unsigned int m_CollisionMask[2];            // +0x168
+    bool m_ObstacleAhead;                       // +0x170
+    bool m_AtEndOfPath : 1;                     // +0x171
+    bool m_Avoiding : 1;
+    bool m_PullingOverStarted : 1;
+    bool m_ObeyingSpeedLimits : 1;
+    bool m_GoingToDestination : 1;
+    bool m_Arrived : 1;
+    bool m_ApproachingDestination : 1;
+    bool m_Sleeping : 1;
+    bool m_DoneScream : 1;                      // +0x172
+    bool m_Stuck : 1;
+    bool m_TrafficFleeing : 1;
+    bool m_FleeingGunfire : 1;
+    bool m_BurningAhead : 1;
+    bool m_BurningBehind : 1;
+};
+
+void CarAIBehavior::sub_0054CD70(const Class_00437770& time)
+{
+    if (m_Stuck) return;
+    if (m_State == 3 || m_State == 4 || m_State == 5 || m_State == 6 || m_State == 7) {
+        float desired = math::Min(m_LastGoalSpeed, GetDesiredSpeedMPS());
+        const Class_MotionState& state = m_EngineVehicle->GetMotionState();
+        const float mySpeed = math::Abs(state.m_HeadsUpSpeed.z);
+        // An eighth of the goal speed, at most 10. The eighth is the constant at 0x00746134, read as a
+        // variable: with a literal the compiler makes itself (`desired / 8.0f`, `desired * 0.125f`) the
+        // same instructions come out with `and eax` before `fcomp st(1)`.
+        float clamp = math::Min(10.0f, desired * DAT_00746134);
+        if (mySpeed < clamp) m_StuckTimer += time.m_Seconds; else m_StuckTimer = 0.0f;
+        static const float s_Time = 0.7f;
+        if (m_StuckTimer > s_Time) { m_Stuck = true; m_StuckTimer = 1.25f; }
+    }
+}
+
 // [TODO] 0x0054CE50 sub_0054CE50 (399 B)
 // ============================================================================
 // [VERIFIED] sub_0054CFE0 (0x0054CFE0, 40 B)
@@ -297792,7 +299050,394 @@ void CarAIBehavior::vfunc_35(NavMesh* mesh)
 }
 
 // [TODO] 0x0054E5B0 sub_0054E5B0 (1297 B)
-// [TODO] 0x0054EAD0 sub_0054EAD0 (417 B)
+// ============================================================================
+// [VERIFIED] sub_0054EAD0 (0x0054EAD0, 417 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Car AI: getting unstuck. While the stuck timer runs, the car reverses, steering away from the closest point on its road path; in the second half of the time it
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0054EAD0.cpp --va 0x0054EAD0 --bin pc --match 'sub_0054EAD0'
+// bin: pc
+// va: 0x0054EAD0
+// what: Car AI: getting unstuck. While the stuck timer runs, the car reverses, steering away from the closest point on its road path; in the second half of the time it drives forward with the steering turned the other way. When the timer runs out the stuck flag is cleared.
+// how: written from SPEC-025 Part A section A.10 (docs/cleanroom), by a writing session that has not seen the material it was written from, and checked against the game's own code. The two expanded-in-place helpers are this session's: the game keeps the closest point and the test vector in one stack slot, which this compiler only does for locals of two different inline functions
+// tool: claude-fable-5-2
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector operator-(const Vector& o) const { return Vector(x - o.x, y - o.y, z - o.z); }
+    Vector& operator*=(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    float MagnitudeSquared() const { return x * x + y * y + z * z; }
+    float Dot(const Vector& o) const { return x * o.x + y * o.y + z * o.z; }
+    void CrossProduct(const Vector& o)
+    {
+        float cx = y * o.z - z * o.y;
+        float cy = z * o.x - x * o.z;
+        float cz = x * o.y - y * o.x;
+        x = cx;
+        y = cy;
+        z = cz;
+    }
+    float sub_006605D0();                                           // normalise safely
+    bool sub_00660770(const Vector& other, float tolerance) const;  // equal within a tolerance
+};
+template <class T> inline T Min(const T& a, const T& b) { return a < b ? a : b; }
+inline float Abs(float value)
+{
+    float copy = value;
+    *(unsigned int*)&copy &= 0x7FFFFFFF;
+    return copy;
+}
+}
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+// The frame-time record.
+struct Class_00437770
+{
+    Class_00437770(unsigned int microseconds = 0, float scale = 1.0f);
+    unsigned int m_Microseconds;    // +0x00
+    unsigned int m_Milliseconds;    // +0x04
+    int m_Field08;
+    float m_Seconds;                // +0x0C
+    char m_Pad10[0x18];
+};
+
+class NavMesh;
+
+// One element of a road path (0x14 bytes).
+struct Class_RoadPathElement
+{
+    math::Vector m_Position;    // +0x00
+    NavMesh* m_NavMesh;         // +0x0C
+    int m_Field10;
+};
+
+// The road path (0x48 bytes).
+class Class_RoadPath
+{
+public:
+    virtual void vfunc_00();
+    virtual bool vfunc_01();        // is valid
+    int Size() const { return m_Count; }
+    const Class_RoadPathElement& operator[](short i) const { return m_Elements[i]; }
+    Class_RoadPathElement* m_Elements;  // +0x04
+    int m_Field08;
+    short m_Count;                  // +0x0C
+    char m_Pad0E[0x3A];
+};
+
+// The engine vehicle's object-collision record (at engine +0x88).
+struct Class_ObjectCollisionState
+{
+    class Class_EngineVehicle* sub_004DE6E0() const;   // the other vehicle
+    char m_Pad00[0x44];
+    math::Vector m_PreviousNormal;          // +0x44
+    char m_Pad50[0xC];
+    math::Vector m_PreviousOtherVelocity;   // +0x5C
+    int m_Field68;
+    float m_PreviousTangentialSpeed;        // +0x6C
+    float m_PreviousNormalSpeed;            // +0x70
+    char m_Pad74[4];
+    unsigned char m_Bit0 : 1;               // +0x78
+    unsigned char m_WasInCollision : 1;
+};
+
+// The engine vehicle's motion state.
+struct Class_MotionState
+{
+    char m_Pad00[0x58];
+    math::Vector m_HeadsUpHeading;      // +0x58 (engine +0x21C)
+    char m_Pad64[0xC];
+    math::Vector m_HeadsUpSpeed;        // +0x70 (engine +0x234)
+};
+
+class Class_RigidBody
+{
+public:
+    void sub_006C81F0(const math::Vector& velocity);     // set the linear velocity
+    void sub_006C8230(const math::Vector& velocity);     // set the angular velocity
+};
+
+class GameSimObject;
+
+class Class_EngineVehicle
+{
+public:
+    GameSimObject* sub_004D1690() const;     // the game object
+    int sub_004D08A0() const;                // the AI state type
+    int GetDestructionState() const { return m_DestructionState; }
+    bool IsPlayerControlled() const { return m_PlayerControlled; }
+    const Class_ObjectCollisionState& GetCollisionState() const { return m_Collision; }
+    const Class_MotionState& GetMotionState() const { return m_Motion; }
+    Class_RigidBody* GetRigidBody() const { return m_RigidBody; }
+    char m_Pad00[0x28];
+    Class_RigidBody* m_RigidBody;           // +0x28
+    char m_Pad2C[0x5C];
+    Class_ObjectCollisionState m_Collision; // +0x88
+    char m_Pad10[0x1C4 - 0x88 - sizeof(Class_ObjectCollisionState)];
+    Class_MotionState m_Motion;             // +0x1C4
+    char m_Pad240[0x578 - 0x1C4 - sizeof(Class_MotionState)];
+    int m_DestructionState;                 // +0x578
+    char m_Pad57C[0x3E];
+    bool m_PlayerControlled;                // +0x5BA
+};
+
+class Class_WheeledEngine
+{
+public:
+    float sub_004E6080();       // the roll dot product
+};
+
+// The wheeled intention record.
+struct Class_WheeledIntention
+{
+    float m_Steering;           // +0x00
+    float m_Thrust;             // +0x04
+    float m_Brake;              // +0x08
+    bool m_EmergencyBrake;      // +0x0C
+    bool m_WantReverse;         // +0x0D
+};
+
+class CharacterObject;
+class GameObject;
+class ActiveVehicleObject
+{
+public:
+    GameObject* sub_00637370(int role);     // the character with a role
+};
+
+class ScriptObject
+{
+public:
+    virtual ~ScriptObject();
+    char m_Pad04[0x1C];
+};
+
+class WheeledVehicleObject : public ScriptObject
+{
+public:
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual bool vfunc_18();
+    ActiveVehicleObject* sub_00636650();        // the active object
+    const math::Vector& GetPosition() const { return m_Position; }
+    char m_Pad20[0x44];
+    math::Vector m_Position;    // +0x64
+};
+
+// The engine's expiry timer.
+class Class_ExpiryTimer
+{
+public:
+    bool sub_00401220() const;                      // is expired
+    int sub_00401240() const;                       // time since expiry
+    void sub_00401230();                            // ensure expired
+    void sub_00401460(int minimum, int maximum);    // set randomly within range
+    int m_Time;
+};
+
+class VehicleAI : public ScriptObject
+{
+public:
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual bool vfunc_30(const Class_00437770& time);
+    virtual bool vfunc_31(const Class_00437770& time);
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35(NavMesh* mesh);
+    virtual int vfunc_36() const;
+    virtual void vfunc_37();
+    float GetDesiredSpeedMPS() const { return m_DesiredSpeedKMH / 3.6f; }
+    unsigned int m_VehicleId;       // +0x20
+    unsigned int m_EngageTargetId;  // +0x24
+    float m_DesiredSpeedKMH;        // +0x28
+    int m_LOD;                      // +0x2C
+};
+
+class CarAIBehavior : public VehicleAI
+{
+public:
+    void sub_00551370(const Class_00437770& time);
+    void sub_0054EAD0(const Class_00437770& time);
+    __forceinline math::Vector ToClosestPointOnPath()
+    {
+        float distance, distanceAlong;
+        math::Vector closestPoint;
+        m_ClosestWaypoint = 0;
+        sub_0054D110(m_Vehicle->GetPosition(), m_RoadPath.Size(), m_ClosestWaypoint, distance, closestPoint, distanceAlong);
+        return closestPoint - m_Vehicle->GetPosition();
+    }
+    __forceinline float SideOfHeading(const math::Vector& steerAt) const
+    {
+        const Class_MotionState& state = m_EngineVehicle->GetMotionState();
+        math::Vector test = state.m_HeadsUpHeading;
+        test.CrossProduct(steerAt);
+        return test.y;
+    }
+
+    void sub_0054F390(const Class_00437770& time, bool avoidObstacles, int lookAhead);     // follow the road path
+    void sub_0054C2B0(int oldWaypoint, int newWaypoint);     // arrive-at-waypoint callbacks
+    bool sub_0054D110(const math::Vector& position, const int lookAhead, int& closest, float& distance, math::Vector& closestPoint, float& distanceAlong);
+    int GetState() const { return m_State; }
+    CharacterObject* GetDriver() const { return (CharacterObject*)m_Vehicle->sub_00636650()->sub_00637370(0); }
+    int m_AvoidanceMode;                        // +0x030
+    Class_RoadPath m_RoadPath;                  // +0x034
+    math::Vector m_Destination;                 // +0x07C
+    math::Vector m_LastHeading;                 // +0x088
+    WheeledVehicleObject* m_Vehicle;            // +0x094
+    Class_EngineVehicle* m_EngineVehicle;       // +0x098
+    Class_WheeledEngine* m_WheeledEngine;       // +0x09C
+    Class_WheeledIntention* m_Intention;        // +0x0A0
+    unsigned int m_HeadedIntersection;          // +0x0A4
+    int m_State;                                // +0x0A8
+    int m_StateBeforeCrash;                     // +0x0AC
+    int m_EvasionState;                         // +0x0B0
+    int m_CollisionState;                       // +0x0B4
+    int m_CollisionFlags;                       // +0x0B8
+    int m_EvasionFlags;                         // +0x0BC
+    int m_ClosestWaypoint;                      // +0x0C0
+    bool m_StopForMainCharacter;                // +0x0C4
+    unsigned int m_Field0C8;                    // +0x0C8
+    unsigned int m_ScriptedWaypoints;           // +0x0CC
+    unsigned int m_WaypointsVersion;            // +0x0D0
+    int m_Laps;                                 // +0x0D4
+    int m_CurrentLap;                           // +0x0D8
+    int m_RaceWaypoint;                         // +0x0DC
+    float m_RaceDifficulty;                     // +0x0E0
+    char m_RaceSolution[0x10];                  // +0x0E4
+    int m_RaceNode;                             // +0x0F4
+    float m_LaneShift;                          // +0x0F8
+    float m_MaxCornering;                       // +0x0FC
+    float m_ApproachDistance;                   // +0x100
+    float m_DistanceLeft;                       // +0x104
+    float m_SpeedVariance;                      // +0x108
+    float m_EvasionTimer;                       // +0x10C
+    float m_ChangeLaneTimer;                    // +0x110
+    float m_LowestSpeedCap;                     // +0x114
+    float m_StateTimer;                         // +0x118
+    float m_CrashedControlsTime;                // +0x11C
+    float m_CollisionStunTime;                  // +0x120
+    float m_StunImpactScale;                    // +0x124
+    float m_StuckTimer;                         // +0x128
+    float m_RamTimer;                           // +0x12C
+    float m_LastGoalSpeed;                      // +0x130
+    float m_TrafficJamTimer;                    // +0x134
+    float m_StoppedTimer;                       // +0x138
+    float m_HornTimer;                          // +0x13C
+    int m_OverrideStopUntil;                    // +0x140
+    int m_NextRayCast;                          // +0x144
+    int m_SleepStartCell;                       // +0x148
+    int m_SleepEndCell;                         // +0x14C
+    int m_WakeUpCounter;                        // +0x150
+    Class_ExpiryTimer m_HonkTimer;              // +0x154
+    char m_SpeedCaps[0x10];                     // +0x158
+    unsigned int m_CollisionMask[2];            // +0x168
+    bool m_ObstacleAhead;                       // +0x170
+    bool m_AtEndOfPath : 1;                     // +0x171
+    bool m_Avoiding : 1;
+    bool m_PullingOverStarted : 1;
+    bool m_ObeyingSpeedLimits : 1;
+    bool m_GoingToDestination : 1;
+    bool m_Arrived : 1;
+    bool m_ApproachingDestination : 1;
+    bool m_Sleeping : 1;
+    bool m_DoneScream : 1;                      // +0x172
+    bool m_Stuck : 1;
+    bool m_TrafficFleeing : 1;
+    bool m_FleeingGunfire : 1;
+    bool m_BurningAhead : 1;
+    bool m_BurningBehind : 1;
+};
+
+static const float s_GetUnstuckTime = 1.25f;
+
+void CarAIBehavior::sub_0054EAD0(const Class_00437770& time)
+{
+    if (m_StuckTimer > 0.0f) {
+        m_StuckTimer -= time.m_Seconds;
+        if (m_RoadPath.vfunc_01()) {
+            math::Vector steerAt = ToClosestPointOnPath();
+            steerAt.sub_006605D0();
+            float side = SideOfHeading(steerAt);
+            if (side > 0.0f) {
+                m_Intention->m_Steering = -1.0f;
+            } else {
+                m_Intention->m_Steering = 1.0f;
+            }
+            m_Intention->m_Thrust = -1.f;
+            m_Intention->m_Brake = 0.f;
+            m_Intention->m_EmergencyBrake = false;
+            m_Intention->m_WantReverse = false;
+            if (m_StuckTimer < s_GetUnstuckTime / 2.0f) {
+                m_Intention->m_Thrust = 1.f;
+                if (side > 0.0f) {
+                    m_Intention->m_Steering = 1.0f;
+                } else {
+                    m_Intention->m_Steering = -1.0f;
+                }
+            }
+        }
+    } else {
+        m_Stuck = false;
+        m_StuckTimer = 0.0f;
+    }
+}
+
 // [TODO] 0x0054EC80 sub_0054EC80 (224 B)
 // [TODO] 0x0054ED60 sub_0054ED60 (1583 B)
 // [TODO] 0x0054F390 sub_0054F390 (911 B)
@@ -307469,7 +309114,49 @@ L_18:
     return r_eax;
 }
 
-// [TODO] 0x0055BD10 sub_0055BD10 (50 B)
+// ============================================================================
+// [VERIFIED] sub_0055BD10 (0x0055BD10, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Removes the first entry equal to the value from the array at +0x10: the last entry takes its place and the end at +0x14 moves back one.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0055BD10.cpp --va 0x0055BD10 --bin pc --match 'sub_0055BD10'
+// bin: pc
+// va: 0x0055BD10
+// what: Removes the first entry equal to the value from the array at +0x10: the last entry takes its place and the end at +0x14 moves back one.
+// how: the same code as 0x0055BD70 apart from numbers (offsets, constants, the function it calls): that function's matched C++, by dnb4ever, with the numbers changed to this function's and checked against the game
+// tool: claude-fable-5-2
+
+struct Unk_0055BD10
+{
+    char pad_00[0x10]; /* off 0x0 */
+    int* field_10; /* off 0x20 */
+    union {
+        int* field_14; /* off 0x24 */
+        int* volatile field_14_v; /* off 0x24 */
+    };
+    void erase(int* slot)
+    {
+        field_14 = field_14 - 1;
+        if (slot < field_14) {
+            *slot = *field_14;
+        }
+    }
+    void sub_0055BD10(int value);
+};
+
+void Unk_0055BD10::sub_0055BD10(int value)
+{
+    int* p = field_10;
+    int* q = field_14_v;
+    while (p < q) {
+        if (*p == value) {
+            erase(p);
+            return;
+        }
+        ++p;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_0055BD50 (0x0055BD50, 27 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -320523,7 +322210,28 @@ int __cdecl sub_0056A550(int a1, int a2, int a3)
     return r_eax;
 }
 
-// [TODO] 0x0056A580 sub_0056A580 (78 B)
+// ============================================================================
+// [VERIFIED] sub_0056A580 = Script::CameraManager_Request_ObjectControl (0x0056A580, 78 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command CameraManager_Request_ObjectControl: finds the object its argument names, by number when it is one above 0 and by name otherwise, and hands it as
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0056A580.cpp --va 0x0056A580 --bin pc --match '_sub_0056A580'
+// bin: pc
+// va: 0x0056A580
+// what: Script command CameraManager_Request_ObjectControl: finds the object its argument names, by number when it is one above 0 and by name otherwise, and hands it as a GameSimObject, with 0, to 0x00561180 of the camera manager.
+// how: written from the game's own disassembly
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+class ScriptObject { public: virtual ~ScriptObject(); };
+class GameSimObject : public ScriptObject { public: virtual ~GameSimObject(); };
+extern "C" ScriptObject* __cdecl sub_00443A30(int handle, int flags);
+extern "C" ScriptObject* __cdecl sub_00444540(const char* name, int flags);
+class Class_00561180 { public: void sub_00561180(GameSimObject* a1, int a2); };
+template<class T> inline T* ById(int h) { ScriptObject* o = sub_00443A30(h, 0); return dynamic_cast<T*>(o); }
+template<class T> inline T* ByName(const char* n) { ScriptObject* o = sub_00444540(n, 0); return dynamic_cast<T*>(o); }
+extern "C" void __cdecl sub_0056A580(Class_00561180* obj, int argc, const char** argv) { int id = atoi(argv[2]); GameSimObject* g = id > 0 ? ById<GameSimObject>(id) : ByName<GameSimObject>(argv[2]); obj->sub_00561180(g, 0); }
+
 // ============================================================================
 // [VERIFIED] sub_0056A5D0 = ConcreteClassRep<CameraManager>::ConcreteClassRep (0x0056A5D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
