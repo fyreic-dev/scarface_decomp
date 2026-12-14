@@ -97,8 +97,7 @@ A scoped object makes the allocator argument current for the whole body.
    each is made.
 8. The random locomotion speed multiplier (+0x100) is the first static plus (a random float times (the
    second static minus the first)).
-9. +0x551 false; +0x11C 0; +0x554 false; +0x553 true; the wall-test ticket (+0x1D8) −1; the two vectors at
-   +0x1DC and +0x1E8 cleared.
+9. +0x551 false; +0x11C 0; +0x554 false; +0x553 true; the wall-test ticket (+0x1D8) −1; the vector at +0x1DC cleared (three stores, z, y, x) and the two words at +0x1EC and +0x1E8 cleared, in that order.
 10. +0x556, +0x555, +0x557, +0x558 and +0x559 false; the head-tracking time 0; the head-track location
     cleared; the crouch time 0; +0x55A and +0x55B false.
 11. The last attacker (+0x244) is assigned null (the script-pointer assignment 0x004BF5B0 with 0); the last
