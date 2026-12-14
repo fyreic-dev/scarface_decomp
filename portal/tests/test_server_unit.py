@@ -606,6 +606,32 @@ def test_better_names_travel_in_submissions(S, monkeypatch, tmp_path):
     assert not (tmp_path / "names_added.json").read_text(encoding="utf-8").count("xb:0x00011000") > 1
 
 
+def test_an_import_of_many_revisions_saves_the_registry_once(S, monkeypatch):
+    """Saving the registry (and its generated files) after every kept revision took over a minute each: an
+    import of 3,158 revisions would have run for days. The import now saves once at the end."""
+    tasks, entries, revisions = [], {}, {}
+    for i in range(5):
+        va = 0x11000 + 0x10 * i
+        key = f"xb:0x{va:08X}"
+        tasks.append({"id": f"xb_{va:08X}", "bin": "xb", "fva_int": va, "va": f"0x{va:08X}", "symbol": f"sub_{va:08X}",
+                      "status": "VERIFIED", "size": 6, "flags": "/O2", "lookalike_group": ""})
+        entries[key] = {"bin": "xb", "va": f"0x{va:08X}", "size": 6, "symbol": f"sub_{va:08X}",
+                        "code": f"int f{i}(int a1);", "verified_by": "Bo", "source": "portal"}
+        revisions[key] = {"code": f"int f{i}(int count);", "revised_by": "Cy"}
+    reg = {"entries": entries}
+    saves = []
+    monkeypatch.setattr(S, "REGISTRY", reg)
+    monkeypatch.setattr(S, "ALL_TASKS", tasks)
+    monkeypatch.setattr(S, "save_registry", lambda: saves.append(1))
+    monkeypatch.setattr(S, "append_audit", lambda e: None)
+    monkeypatch.setattr(S, "run_verify", lambda task, code: {"ok": True, "verified": True, "reloc_unverified": 0})
+    st = S.import_submission({"format": "scarface-decomp-submission", "from": "Cy", "entries": {}, "revisions": revisions},
+                             "Maint")
+    assert st["revised"] == 5 and st["error"] == ""
+    assert all("count" in e["code"] for e in entries.values())
+    assert len(saves) == 1
+
+
 def test_starter_code_uses_the_names_recorded_for_the_class(S, monkeypatch, tmp_path):
     import json
     (tmp_path / "names.json").write_text(json.dumps({"schema": "scarface_names_v1", "names": {}, "members": {
