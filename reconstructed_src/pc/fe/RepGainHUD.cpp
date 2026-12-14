@@ -126,50 +126,83 @@ void RepGainHUD::vfunc_29()
 
 // ============================================================================
 // [VERIFIED] RepGainHUD::vfunc_04 (0x005CADF0, 130 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Runs the base update, then clears the state of several linked child objects.
 // ============================================================================
 // bin: pc
 // va: 0x005CADF0
 // what: Runs the base update, then clears the state of several linked child objects.
-// tool: claude-haiku
-class Ifc_005CADF0
-{
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17(int a); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
-    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005CADF0.cpp --va 0x005CADF0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@RepGainHUD@@|vfunc_04@RepGainHUD@' --size 130
+
+class Ifc_005CADF0 {
+  public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17(int a);
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
 };
 
-class Obj_005CADF0
-{
-public:
+struct Unk_005CADF0 {
+    char pad_00[0xCC];      /* off 0x0 */
+    Ifc_005CADF0 *unkCC;    /* off 0xCC */
+    Ifc_005CADF0 *unkD0;    /* off 0xD0 */
+    Ifc_005CADF0 *unkD4;    /* off 0xD4 */
+    char pad_D8[0x4];       /* off 0xD8 */
+    Ifc_005CADF0 *unkDC[3]; /* off 0xDC */
+    char pad_E8[0x14];      /* off 0xE8 */
+    Ifc_005CADF0 *unkFC[3]; /* off 0xFC */
+};
+
+class Obj_005CADF0 {
+  public:
     void sub_005CADF0(int flag);
     void sub_004444D0(int flag);
 };
 
-void Obj_005CADF0::sub_005CADF0(int flag)
-{
-    char* self = (char*)this;
-    sub_004444D0(flag);
-    ((Ifc_005CADF0*)this)->v29();
-    if (*(void**)(self + 0xCC) != 0) {
-        ((Ifc_005CADF0*)*(void**)(self + 0xCC))->v17(0);
+void Obj_005CADF0::sub_005CADF0(int arg0) {
+    Unk_005CADF0 *self = (Unk_005CADF0 *)this;
+    sub_004444D0(arg0);
+    ((Ifc_005CADF0 *)this)->v29();
+    if (self->unkCC != 0) {
+        self->unkCC->v17(0);
     }
-    if (*(void**)(self + 0xD0) != 0) {
-        ((Ifc_005CADF0*)*(void**)(self + 0xD0))->v17(0);
+    if (self->unkD0 != 0) {
+        self->unkD0->v17(0);
     }
-    if (*(void**)(self + 0xD4) != 0) {
-        ((Ifc_005CADF0*)*(void**)(self + 0xD4))->v17(0);
+    if (self->unkD4 != 0) {
+        self->unkD4->v17(0);
     }
-    char* p = self + 0xFC;
-    for (int k = 3; k != 0; k--) {
-        ((Ifc_005CADF0*)*(void**)(p - 0x20))->v17(0);
-        ((Ifc_005CADF0*)*(void**)p)->v17(0);
-        p += 4;
+    for (int i = 0; i < 3; i++) {
+        self->unkDC[i]->v17(0);
+        self->unkFC[i]->v17(0);
     }
 }
 
@@ -457,18 +490,21 @@ void __cdecl sub_005CBDB0(void)
 
 // ============================================================================
 // [VERIFIED] RepGainHUD::vfunc_44 (0x005CBF50, 226 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005CBF50
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005CBF50.cpp --va 0x005CBF50 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_44@RepGainHUD@@|vfunc_44@RepGainHUD@' --size 226
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_005CBF50 (PC 0x005CBF50, 226 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct FieldC4
-{
+struct FieldC4 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -508,8 +544,7 @@ struct FieldC4
     virtual void vfunc_36(int, int);
 };
 
-struct FieldC8
-{
+struct FieldC8 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -530,8 +565,7 @@ struct FieldC8
     virtual void vfunc_17(int);
 };
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -580,9 +614,8 @@ extern "C" void __cdecl sub_0043CC30(int);
 extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
 extern "C" bool __stdcall sub_005A3D20(int);
 
-class Class_005CBF50
-{
-public:
+class Class_005CBF50 {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -636,36 +669,37 @@ public:
     virtual void vfunc_50();
     bool sub_005CBF50(int a1);
     bool sub_005CBE40(int);
-    char m_pad04[0xC0];
-    FieldC4* m_FieldC4; // +0xC4
-    FieldC8* m_FieldC8; // +0xC8
-    char m_padCC[0x58];
-    int m_Field124; // +0x124
-    int m_Field128; // +0x128
-    char m_pad12C[0x8];
-    int m_Field134; // +0x134
-    int m_Field138; // +0x138
+    char m_pad04[0xC0]; /* off 0x4 */
+    FieldC4 *m_FieldC4; // +0xC4
+    FieldC8 *m_FieldC8; // +0xC8
+    char m_padCC[0x58]; /* off 0xCC */
+    int m_Field124;     // +0x124
+    int m_Field128;     // +0x128
+    char m_pad12C[0x8]; /* off 0x12C */
+    short m_Field134;   // +0x134
+    short m_Field136;   // +0x136
+    short m_Field138;   // +0x138
+    short m_Field13A;   // +0x13A
 };
 
-bool Class_005CBF50::sub_005CBF50(int a1)
-{
-    int t4;
-    FieldC4* t8;
+bool Class_005CBF50::sub_005CBF50(int a1) {
+    int value;
+    FieldC4 *ptr;
 
     if (sub_005A3D20(a1)) {
         return true;
     }
-    ((Object*)DAT_0080AC04)->sub_004366C0(0, (int)DAT_00754C78);
-    t4 = ((Object*)sub_00430570())->sub_00430580(86, 0);
-    m_Field128 = t4 - 1;
+    ((Object *)DAT_0080AC04)->sub_004366C0(0, (int)DAT_00754C78);
+    value = ((Object *)sub_00430570())->sub_00430580(86, 0);
+    m_Field128 = value - 1;
     vfunc_50();
     if (!sub_005CBE40(1)) {
         m_Field124 = 0x457A0000;
     }
-    t8 = m_FieldC4;
+    ptr = m_FieldC4;
     if (m_FieldC4) {
-        ((Object*)(int)t8)->vfunc_34((int)(&m_Field138), (int)(((char*)this + 0x13A)));
-        m_FieldC4->vfunc_36((int)(&m_Field134), (int)(((char*)this + 0x136)));
+        ((Object *)(int)ptr)->vfunc_34((int)(&m_Field138), (int)(&m_Field13A));
+        m_FieldC4->vfunc_36((int)(&m_Field134), (int)(&m_Field136));
         m_FieldC4->vfunc_31(100, 0, 0);
     }
     m_FieldC8->vfunc_17(0);

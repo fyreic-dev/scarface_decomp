@@ -37,16 +37,29 @@ GenericTextScroller* GenericTextScroller::vfunc_00(int a1)
 
 // ============================================================================
 // [VERIFIED] GenericTextScroller::vfunc_01 (0x005A3280, 128 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Advances a timed effect by an input step and fires a callback when its timer passes the limit.
 // ============================================================================
 // bin: pc
 // va: 0x005A3280
 // what: Advances a timed effect by an input step and fires a callback when its timer passes the limit.
-// tool: claude-haiku
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005A3280.cpp --va 0x005A3280 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@GenericTextScroller@@|vfunc_01@GenericTextScroller@' --size 128
+
 extern "C" float DAT_0073eb60;
 extern "C" float DAT_0074db44;
 extern "C" float DAT_00763ffc;
+
+struct Unk_005A3280 {
+    char pad_00[0x48];      /* off 0x0 */
+    float unk48;            /* off 0x48 */
+    volatile float unk4C;   /* off 0x4c */
+    unsigned short unk50;   /* off 0x50 */
+    unsigned char unk52;    /* off 0x52 */
+    unsigned char unk53;    /* off 0x53 */
+    float unk54;            /* off 0x54 */
+};
 
 class Foo {
 public:
@@ -56,28 +69,28 @@ public:
 
 void Foo::fn(const float* p)
 {
-    char* self = (char*)this;
-    if (*(unsigned char*)(self + 0x52) == 0)
+    Unk_005A3280* self = (Unk_005A3280*)this;
+    if (self->unk52 == 0)
         return;
-    float t = p[2] + *(float*)(self + 0x4c);
-    *(float*)(self + 0x4c) = t;
-    if (*(unsigned char*)(self + 0x53) != 0) {
-        if (t > DAT_0073eb60) {
-            sub_005A2F60(*(unsigned short*)(self + 0x50));
-            *(float*)(self + 0x4c) = 0;
+    float val = p[2];
+    float sum = val + self->unk4C;
+    self->unk4C = sum;
+    if (self->unk53 != 0) {
+        if (sum > DAT_0073eb60) {
+            sub_005A2F60(self->unk50);
+            self->unk4C = 0;
         }
         return;
     }
-    if (t >= *(float*)(self + 0x48)) {
-        *(unsigned char*)(self + 0x53) = 1;
-        *(float*)(self + 0x4c) = 0;
-        *(float*)(self + 0x54) = 1.0f;
+    if (sum >= self->unk48) {
+        self->unk53 = 1;
+        self->unk4C = 0;
+        self->unk54 = 1.0f;
     }
-    float x = *(volatile float*)(self + 0x4c);
-    float v = *(float*)(self + 0x54) - x * DAT_0074db44;
-    *(float*)(self + 0x54) = v;
-    if (v < DAT_00763ffc)
-        *(float*)(self + 0x54) = 1.0f;
+    float value = self->unk54 - self->unk4C * DAT_0074db44;
+    self->unk54 = value;
+    if (value < DAT_00763ffc)
+        self->unk54 = 1.0f;
 }
 
 // ============================================================================

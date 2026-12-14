@@ -61,17 +61,25 @@ VehicleAITask* VehicleAITask::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] VehicleAITask::vfunc_29 (0x00559380, 25 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00559380
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00559380.cpp --va 0x00559380 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_29@VehicleAITask@@|vfunc_29@VehicleAITask@' --size 25
+
 // Same machine code as VehicleAITask::vfunc_27 (Proto 0x0012DC60), which was matched first;
 // its addresses and names were swapped for this function's.
 // VehicleAITask::vfunc_29 (Proto 0x00559380, 25 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-class VehicleAITask
-{
-public:
+struct Unk_00559380 {
+    char pad_00[0x10]; // +0x00
+    int field_10;      // +0x10
+};
+
+class VehicleAITask {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -107,17 +115,17 @@ public:
     int m_Field24; // +0x24
 };
 
-int VehicleAITask::vfunc_29(int a1)
-{
-    int r_eax;
+int VehicleAITask::vfunc_29(int arg0) {
+    int result;
 
-    r_eax = a1;
+    result = arg0;
     m_Field24 = 0;
     m_Field20 = 0;
-    if (a1) {
-        r_eax = *(int*)(r_eax + 16);
-        m_Field24 = r_eax;
+    if (arg0) {
+        Unk_00559380 *ptr = (Unk_00559380 *)arg0;
+        result = ptr->field_10;
+        m_Field24 = result;
     }
-    return r_eax;
+    return result;
 }
 

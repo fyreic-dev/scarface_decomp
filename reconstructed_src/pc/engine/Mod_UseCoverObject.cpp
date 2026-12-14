@@ -9,16 +9,21 @@
 
 // ============================================================================
 // [VERIFIED] AICommandMods::Mod_UseCoverObject::vfunc_05 (0x00543310, 46 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00543310
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00543310.cpp --va 0x00543310 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@Mod_UseCoverObject@AICommandMods@@|vfunc_05@Mod_UseCoverObject@AICommandMods@' --size 46
+
 // Same machine code as AICommandMods::Mod_UseCoverObject::vfunc_05 (0x00134B30), which was matched first;
 // its addresses and names were swapped for this function's.
 // AICommandMods::Mod_UseCoverObject::vfunc_05 (0x00543310, 46 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_004F9D40(int, int);
     int sub_00574010();
 };
@@ -27,9 +32,8 @@ extern "C" int __cdecl sub_00443A00(int);
 
 namespace AICommandMods {
 
-class Mod_UseCoverObject
-{
-public:
+class Mod_UseCoverObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -40,16 +44,15 @@ public:
     int m_Field08; // +0x08
 };
 
-void Mod_UseCoverObject::vfunc_05(int a1, int a2, int a3)
-{
-    int t1, t3;
+void Mod_UseCoverObject::vfunc_05(int arg0, int arg1, int arg2) {
+    int value, result;
 
-    t1 = ((Object*)a2)->sub_00574010();
-    t3 = sub_00443A00(m_Field08);
-    if (t3) {
-        ((Object*)t1)->sub_004F9D40(t3, 1);
+    value = ((Object *)arg1)->sub_00574010();
+    result = sub_00443A00(m_Field08);
+    if (result) {
+        ((Object *)value)->sub_004F9D40(result, 1);
     }
 }
 
-}
+} // namespace AICommandMods
 

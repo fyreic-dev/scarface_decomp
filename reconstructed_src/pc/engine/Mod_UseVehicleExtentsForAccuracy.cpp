@@ -9,24 +9,30 @@
 
 // ============================================================================
 // [VERIFIED] AICommandMods::Mod_UseVehicleExtentsForAccuracy::vfunc_01 (0x00543360, 34 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00543360
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00543360.cpp --va 0x00543360 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@Mod_UseVehicleExtentsForAccuracy@AICommandMods@@|vfunc_01@Mod_UseVehicleExtentsForAccuracy@AICommandMods@' --size 34
+
 // Same machine code as AICommandMods::Mod_UseVehicleExtentsForAccuracy::vfunc_01 (0x00134B80), which was matched first;
 // its addresses and names were swapped for this function's.
-// AICommandMods::Mod_UseVehicleExtentsForAccuracy::vfunc_01 (0x00543360, 34 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_00574010();
+};
+
+struct Unk_00543360 {
+    char pad_00[0x567]; /* off 0x0 */
+    bool unk567;        /* off 0x567 */
 };
 
 namespace AICommandMods {
 
-class Mod_UseVehicleExtentsForAccuracy
-{
-public:
+class Mod_UseVehicleExtentsForAccuracy {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01(int a1, int a2);
     char m_pad04[0x4];
@@ -34,18 +40,17 @@ public:
     bool m_Field09; // +0x09
 };
 
-void Mod_UseVehicleExtentsForAccuracy::vfunc_01(int a1, int a2)
-{
-    int t1;
-    bool t2;
+void Mod_UseVehicleExtentsForAccuracy::vfunc_01(int a1, int a2) {
+    Unk_00543360 *obj;
+    bool value;
 
-    t1 = ((Object*)a2)->sub_00574010();
-    t2 = m_Field08;
-    m_Field09 = *(bool*)(t1 + 1383);
-    *(bool*)(t1 + 1383) = t2;
+    obj = (Unk_00543360 *)((Object *)a2)->sub_00574010();
+    value = m_Field08;
+    m_Field09 = obj->unk567;
+    obj->unk567 = value;
 }
 
-}
+} // namespace AICommandMods
 
 // ============================================================================
 // [VERIFIED] AICommandMods::Mod_UseVehicleExtentsForAccuracy::vfunc_03 (0x00543390, 25 B)

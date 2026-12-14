@@ -94,11 +94,15 @@ AddressSpawnObject* AddressSpawnObject::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] AddressSpawnObject::vfunc_52 (0x005F1E80, 64 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005F1E80
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005F1E80.cpp --va 0x005F1E80 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_52@AddressSpawnObject@@|vfunc_52@AddressSpawnObject@' --size 64
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_005F1E80 (PC 0x005F1E80, 64 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -106,9 +110,8 @@ AddressSpawnObject* AddressSpawnObject::vfunc_01(int a1)
 
 extern "C" float DAT_0072F994;
 
-class Class_005F1E80
-{
-public:
+class Class_005F1E80 {
+  public:
     int sub_005F1E80();
     char m_pad00[0xDC];
     float m_FieldDC; // +0xDC
@@ -118,15 +121,11 @@ public:
     float m_Field218; // +0x218
 };
 
-int Class_005F1E80::sub_005F1E80()
-{
-    if (!(m_FieldDC < DAT_0072F994)) {
-        if (m_Field218 < (m_FieldDC * m_FieldDC)) goto L_3A;
-        if (m_FieldF4 > 0) goto L_3A;
-        return 0;
+int Class_005F1E80::sub_005F1E80() {
+    if (m_FieldDC < DAT_0072F994 || m_Field218 < (m_FieldDC * m_FieldDC) || m_FieldF4 > 0) {
+        return 1;
     }
-L_3A:
-    return 1;
+    return 0;
 }
 
 // ============================================================================
@@ -155,17 +154,18 @@ int Class_005F1EC0::sub_005F1EC0()
 
 // ============================================================================
 // [VERIFIED] AddressSpawnObject::vfunc_45 (0x005F9D80, 69 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005F9D80.cpp --va 0x005F9D80 --bin pc --match 'vfunc_45@AddressSpawnObject@@|vfunc_45@AddressSpawnObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005F9D80
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005F9D80.cpp --va 0x005F9D80 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_45@AddressSpawnObject@@|vfunc_45@AddressSpawnObject@' --size 69
+
 // unit: same source as xb 0x001E0AD0 (AddressSpawnObject::vfunc_45): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // AddressSpawnObject::vfunc_45 (0x001E0AD0, 72 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 struct Field10C
 {
@@ -231,34 +231,37 @@ public:
 
 int AddressSpawnObject::vfunc_45()
 {
-    int r_eax;
+    int result;
 
     if (m_Field10C) {
-        r_eax = m_Field10C->sub_006936A0();
+        result = m_Field10C->sub_006936A0();
     } else {
-        r_eax = 64;
+        result = 64;
     }
     if (m_Field1F0) {
-        r_eax = 4;
+        result = 4;
     }
     if (m_Field1F1) {
-        r_eax = 16;
+        result = 16;
     }
     if (m_Field1F2) {
-        r_eax = 32;
+        result = 32;
     }
-    return r_eax;
+    return result;
 }
 
 // ============================================================================
 // [VERIFIED] AddressSpawnObject::vfunc_13 (0x005FA010, 105 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005FA010.cpp --va 0x005FA010 --bin pc --match 'vfunc_13@AddressSpawnObject@@|vfunc_13@AddressSpawnObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005FA010
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005FA010.cpp --va 0x005FA010 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_13@AddressSpawnObject@@|vfunc_13@AddressSpawnObject@' --size 105
+
 // unit: same source as xb 0x001E0B80 (AddressSpawnObject::vfunc_13): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // AddressSpawnObject::vfunc_13 (0x001E0B80, 110 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -270,9 +273,8 @@ extern "C" char DAT_007DB4E4[];
 extern "C" int __cdecl sub_004447B0(int);
 extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
 
-class AddressSpawnObject
-{
-public:
+class AddressSpawnObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -295,18 +297,18 @@ public:
     int m_FieldD8; // +0xD8
 };
 
-void AddressSpawnObject::vfunc_13()
-{
-    int t1, t4;
+void AddressSpawnObject::vfunc_13() {
+    int value;
+    int value2;
 
-    t1 = m_FieldD0;
+    value = m_FieldD0;
     m_Field1E = (unsigned char)(m_Field1E | 2);
     if (m_FieldD0) {
-        m_FieldD0 = sub_007027CC(sub_004447B0(t1), 0, (int)DAT_007B8C70, (int)DAT_007DB4C0, 0);
+        m_FieldD0 = sub_007027CC(sub_004447B0(value), 0, (int)DAT_007B8C70, (int)DAT_007DB4C0, 0);
     }
-    t4 = m_FieldD8;
+    value2 = m_FieldD8;
     if (m_FieldD8) {
-        m_FieldD8 = sub_007027CC(sub_004447B0(t4), 0, (int)DAT_007B8C70, (int)DAT_007DB4E4, 0);
+        m_FieldD8 = sub_007027CC(sub_004447B0(value2), 0, (int)DAT_007B8C70, (int)DAT_007DB4E4, 0);
     }
 }
 
@@ -1172,14 +1174,18 @@ extern "C" void __fastcall sub_005FB6E0(Self* self, int unused)
 
 // ============================================================================
 // [VERIFIED] AddressSpawnObject::vfunc_44 (0x00604480, 29 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00604480
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00604480.cpp --va 0x00604480 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_44@AddressSpawnObject@@|vfunc_44@AddressSpawnObject@' --size 29
+
 // Same machine code as AddressSpawnObject::vfunc_44 (0x001EA110), which was matched first;
 // its addresses and names were swapped for this function's.
-// bin: xb
-// va: 0x00604480
-// what: 
-// tool: the portal's starter code (no AI)
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
 // AddressSpawnObject::vfunc_44 (0x00604480, 29 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -1187,9 +1193,8 @@ extern "C" void __fastcall sub_005FB6E0(Self* self, int unused)
 
 extern "C" int __cdecl sub_0063ED80(void);
 
-class AddressSpawnObject
-{
-public:
+class AddressSpawnObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -1239,18 +1244,18 @@ public:
     bool m_Field77; // +0x77
 };
 
-int AddressSpawnObject::vfunc_44()
-{
-    bool t1;
+int AddressSpawnObject::vfunc_44() {
+    bool value;
 
-    t1 = m_Field77;
+    value = m_Field77;
     if (m_Field77 & 1) {
-        if (t1 & 2) {
-            if (sub_0063ED80() <= 0) goto L_1A;
+        if (value & 2) {
+            if (sub_0063ED80() <= 0) {
+                return 0;
+            }
         }
         return 1;
     }
-L_1A:
     return 0;
 }
 

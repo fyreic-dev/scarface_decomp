@@ -1,13 +1,88 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/AnimationFrameController.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/AnimationFrameController.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 2 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] pure3d::AnimationFrameController::vfunc_22 (0x00669DD0, 328 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Computes remaining playback span from mode, loop count, range, and current value, returning a sentinel for unbounded playback.
+// ============================================================================
+// bin: pc
+// va: 0x00669DD0
+// what: Computes remaining playback span from mode, loop count, range, and current value, returning a sentinel for unbounded playback.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" float DAT_00768D7C,DAT_0072F994;
+struct Related{char pad[0x14];unsigned char flag;};
+struct Self {virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual float v15();
+virtual void v16();
+virtual void v17(float*,float*);
+virtual void v18();
+virtual unsigned v19();
+virtual void v20();
+virtual unsigned v21();
+virtual void v22();
+virtual void v23();
+virtual void v24();
+virtual void v25();
+virtual void v26();
+virtual Related* v27();
+ float sub_00669DD0();
+};
+float Self::sub_00669DD0() {
+    float value2, value3;
+    v17(&value2, &value3);
+    float value4 = value3 - value2;
+    unsigned count = v21();
+    float value = v15();
+    Related* ptr;
+
+    switch (v19()) {
+    case 4:
+        if (count) return (float)count * value4 * 2 - (value - value2);
+        return DAT_00768D7C;
+    case 5:
+        if (count) return (float)count * value4 * 2 - (value3 - value);
+        return DAT_00768D7C;
+    case 2:
+        if (count) return (float)count * value4 - (value - value2);
+        return DAT_00768D7C;
+    case 3:
+        if (count) return (float)count * value4 - (value3 - value);
+        return DAT_00768D7C;
+    case 0:
+        ptr = v27();
+        if (!ptr) return DAT_0072F994;
+        if (ptr->flag == 1) {
+            return DAT_00768D7C;
+        }
+        return value4;
+    default:
+        return DAT_0072F994;
+    }
+    return DAT_00768D7C;
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::AnimationFrameController::vfunc_25 (0x00669F20, 8 B)

@@ -32,21 +32,23 @@ void* FEBoxObject::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] FEBoxObject::vfunc_34 (0x00437DF0, 25 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00437DF0.cpp --va 0x00437DF0 --bin pc --match 'vfunc_34@FEBoxObject@@|vfunc_34@FEBoxObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00437DF0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00437DF0.cpp --va 0x00437DF0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_34@FEBoxObject@@|vfunc_34@FEBoxObject@' --size 25
+
 // unit: same source as xb 0x00022F40 (FEBoxObject::vfunc_34): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // FEBoxObject::vfunc_34 (0x00022F40, 25 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-class FEBoxObject
-{
-public:
+class FEBoxObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -87,32 +89,30 @@ public:
     unsigned short m_Field32; // +0x32
 };
 
-void FEBoxObject::vfunc_34(int a1, int a2)
-{
-    unsigned short t1;
-
-    *(unsigned short*)a1 = m_Field30;
-    t1 = m_Field32;
-    *(unsigned short*)a2 = m_Field32;
+void FEBoxObject::vfunc_34(int a1, int a2) {
+    *(unsigned short *)a1 = m_Field30;
+    *(unsigned short *)a2 = m_Field32;
 }
 
 // ============================================================================
 // [VERIFIED] FEBoxObject::vfunc_36 (0x00437E10, 25 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00437E10.cpp --va 0x00437E10 --bin pc --match 'vfunc_36@FEBoxObject@@|vfunc_36@FEBoxObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00437E10
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00437E10.cpp --va 0x00437E10 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_36@FEBoxObject@@|vfunc_36@FEBoxObject@' --size 25
+
 // unit: same source as xb 0x00022F60 (FEBoxObject::vfunc_36): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // FEBoxObject::vfunc_36 (0x00022F60, 25 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-class FEBoxObject
-{
-public:
+class FEBoxObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -155,13 +155,17 @@ public:
     unsigned short m_Field2E; // +0x2E
 };
 
-void FEBoxObject::vfunc_36(int a1, int a2)
-{
-    unsigned short t1;
+struct Unk_00437E10 {
+    unsigned short unk00; /* off 0x0 */
+};
 
-    *(unsigned short*)a1 = m_Field2C;
-    t1 = m_Field2E;
-    *(unsigned short*)a2 = m_Field2E;
+struct Unk_00437E10_2 {
+    unsigned short unk00; /* off 0x0 */
+};
+
+void FEBoxObject::vfunc_36(int arg0, int arg1) {
+    ((Unk_00437E10 *)arg0)->unk00 = m_Field2C;
+    ((Unk_00437E10_2 *)arg1)->unk00 = m_Field2E;
 }
 
 // ============================================================================

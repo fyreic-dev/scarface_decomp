@@ -11,8 +11,14 @@
 
 // ============================================================================
 // [VERIFIED] pure3d::ParticleSphereGenerator::vfunc_09 (0x006AC210, 34 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006AC210
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006AC210.cpp --va 0x006AC210 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_09@ParticleSphereGenerator@pure3d@@|vfunc_09@ParticleSphereGenerator@pure3d@' --size 34
+
 // Same machine code as pure3d::ParticleSphereGenerator::vfunc_09 (Proto 0x002572D0), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::ParticleSphereGenerator::vfunc_09 (Proto 0x006AC210, 34 bytes)
@@ -21,9 +27,8 @@
 
 namespace pure3d {
 
-class ParticleSphereGenerator
-{
-public:
+class ParticleSphereGenerator {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -39,23 +44,19 @@ public:
     int m_Field3C; // +0x3C
 };
 
-int ParticleSphereGenerator::vfunc_09(int a1, int a2)
-{
-    int r_eax;
-
-    r_eax = a1;
+int ParticleSphereGenerator::vfunc_09(int a1, int a2) {
     if (a1 != 3) {
-        if (a1 != 6) goto L_1F;
-        r_eax = a2;
-        m_Field38 = a2;
-        return r_eax;
+        if (a1 == 6) {
+            m_Field38 = a2;
+            return a2;
+        }
+    } else {
+        m_Field3C = a2;
     }
-    m_Field3C = a2;
-L_1F:
-    return r_eax;
+    return a1;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::ParticleSphereGenerator::vfunc_10 (0x006AC240, 22 B)
@@ -201,22 +202,22 @@ void S::sub_006AC590(int a) {
 
 // ============================================================================
 // [VERIFIED] pure3d::ParticleSphereGenerator::vfunc_05 (0x006ACBD0, 31 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006ACBD0.cpp --va 0x006ACBD0 --bin pc --match 'vfunc_05@ParticleSphereGenerator@pure3d@@|vfunc_05@ParticleSphereGenerator@pure3d@'
 // bin: pc
 // va: 0x006ACBD0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006ACBD0.cpp --va 0x006ACBD0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@ParticleSphereGenerator@pure3d@@|vfunc_05@ParticleSphereGenerator@pure3d@' --size 31
+
 // unit: byte twin of xb 0x002A6890 (pure3d::ParticleSphereGenerator::vfunc_05): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as pure3d::ParticleSphereGenerator::vfunc_05 (Proto 0x00257CA0), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::ParticleSphereGenerator::vfunc_05 (Proto 0x002A6890, 31 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_006ACA60(int);
 };
 
@@ -224,9 +225,8 @@ extern "C" int __cdecl sub_006E97D0(int);
 
 namespace pure3d {
 
-class ParticleSphereGenerator
-{
-public:
+class ParticleSphereGenerator {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -235,18 +235,17 @@ public:
     virtual int vfunc_05();
 };
 
-int ParticleSphereGenerator::vfunc_05()
-{
-    int t1;
+int ParticleSphereGenerator::vfunc_05() {
+    Object *value;
 
-    t1 = sub_006E97D0(64);
-    if (t1) {
-        return ((Object*)t1)->sub_006ACA60((int)this);
+    value = (Object *)sub_006E97D0(64);
+    if (value) {
+        return value->sub_006ACA60((int)this);
     }
     return 0;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::ParticleSphereGenerator::vfunc_03 (0x006ACC30, 30 B)

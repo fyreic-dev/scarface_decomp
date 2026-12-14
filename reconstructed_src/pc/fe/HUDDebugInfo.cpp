@@ -77,11 +77,15 @@ void Class_005C2EC0::sub_005C2EC0()
 
 // ============================================================================
 // [VERIFIED] HUDDebugInfo::vfunc_04 (0x005C2F20, 72 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005C2F20
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005C2F20.cpp --va 0x005C2F20 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@HUDDebugInfo@@|vfunc_04@HUDDebugInfo@' --size 72
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_005C2F20 (PC 0x005C2F20, 72 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -146,11 +150,11 @@ public:
 
 void Class_005C2F20::sub_005C2F20(int a1)
 {
-    char local_20[32];
+    char buffer[32];
 
     sub_005A38A0(a1);
-    ((void (__cdecl*)(int, int, int))DAT_0072F200)((int)(&local_20), (int)DAT_007533F0, DAT_0080AB68);
-    m_Field80->vfunc_39((int)(&local_20), 0, 1);
+    ((void (__cdecl*)(int, int, int))DAT_0072F200)((int)(&buffer), (int)DAT_007533F0, DAT_0080AB68);
+    m_Field80->vfunc_39((int)(&buffer), 0, 1);
 }
 
 // ============================================================================

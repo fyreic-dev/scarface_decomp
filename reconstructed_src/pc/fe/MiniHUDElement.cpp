@@ -32,16 +32,21 @@ void* MiniHUDElement::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] MiniHUDElement::vfunc_29 (0x005AF720, 33 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005AF720
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005AF720.cpp --va 0x005AF720 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_29@MiniHUDElement@@|vfunc_29@MiniHUDElement@' --size 33
+
 // Same machine code as MiniHUDElement::vfunc_29 (0x001ACE10), which was matched first;
 // its addresses and names were swapped for this function's.
 // MiniHUDElement::vfunc_29 (0x005AF720, 33 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -64,9 +69,8 @@ struct Object
 
 extern "C" int __cdecl sub_00438F20(int);
 
-class MiniHUDElement
-{
-public:
+class MiniHUDElement {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -102,17 +106,16 @@ public:
     int m_Field24; // +0x24
 };
 
-int MiniHUDElement::vfunc_29()
-{
-    int r_eax;
+int MiniHUDElement::vfunc_29() {
+    int value;
 
-    r_eax = m_Field24;
-    if (r_eax) {
-        r_eax = sub_00438F20(r_eax);
-        m_Field20 = r_eax;
-        r_eax = ((Object*)r_eax)->vfunc_17(1);
+    value = m_Field24;
+    if (value) {
+        value = sub_00438F20(value);
+        m_Field20 = value;
+        value = ((Object *)value)->vfunc_17(1);
     }
-    return r_eax;
+    return value;
 }
 
 // ============================================================================

@@ -43,25 +43,36 @@ int Class_004F8990::sub_004F8990()
 
 // ============================================================================
 // [VERIFIED] GlanceAbsentMindedly::vfunc_02 (0x004F89A0, 51 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x004F89A0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004F89A0.cpp --va 0x004F89A0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_02@GlanceAbsentMindedly@@|vfunc_02@GlanceAbsentMindedly@' --size 51
+
 // Same machine code as GlanceAbsentMindedly::vfunc_02 (0x000EFDF0), which was matched first;
 // its addresses and names were swapped for this function's.
-// bin: xb
-// va: 0x004F89A0
-// what: Glance absent-mindedly: points the given character's head toward a target position computed from this behaviour's settings.
-// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
-// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+// origin-what: Glance absent-mindedly: points the given character's head toward a target position computed from this behaviour's settings.
+// origin-how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// origin-tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
 
-struct C_0051eb30 { int sub_0051EB30(unsigned int, unsigned int); };
-struct C_005709d0 { double sub_005709D0(); };
+struct C_0051eb30 {
+    int sub_0051EB30(unsigned int, unsigned int);
+};
+struct Unk_004F89A0 {
+    char pad_00[0x14]; /* off 0x0 */
+    int unk14;         /* off 0x14 */
+    double sub_005709D0();
+};
 extern "C" int __cdecl sub_00571270(unsigned int, unsigned int, float);
 
-extern "C" void __fastcall sub_004F89A0(char* value, int unused, int obj)
-{
-    int v_l36[9];
-    ((C_0051eb30*)obj)->sub_0051EB30((unsigned int)0, (unsigned int)(int)sub_00571270((int)&v_l36, (int)value + 20, (float)(double)((C_005709d0*)(int)value)->sub_005709D0()));
-    return;
+extern "C" void __fastcall sub_004F89A0(char *arg0, int arg1, int arg2) {
+    int local_array[9];
+    ((C_0051eb30 *)arg2)
+        ->sub_0051EB30((unsigned int)0,
+                       (unsigned int)(int)sub_00571270((int)&local_array, (int)&((Unk_004F89A0 *)arg0)->unk14,
+                                                       (float)((Unk_004F89A0 *)arg0)->sub_005709D0()));
 }
 
 // ============================================================================

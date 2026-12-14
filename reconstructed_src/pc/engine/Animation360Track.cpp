@@ -96,13 +96,16 @@ int Animation360Track::vfunc_08(int a1)
 
 // ============================================================================
 // [VERIFIED] Animation360Track::vfunc_20 (0x0041B9A0, 42 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0041B9A0.cpp --va 0x0041B9A0 --bin pc --match 'vfunc_20@Animation360Track@@|vfunc_20@Animation360Track@'
 // bin: pc
 // va: 0x0041B9A0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0041B9A0.cpp --va 0x0041B9A0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_20@Animation360Track@@|vfunc_20@Animation360Track@' --size 42
+
 // unit: byte twin of xb 0x000E73A0 (Animation360Track::vfunc_20): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as Animation360Track::vfunc_20 (Proto 0x000D4D20), which was matched first;
 // its addresses and names were swapped for this function's.
@@ -110,16 +113,14 @@ int Animation360Track::vfunc_08(int a1)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_00415080(int, int);
 };
 
 extern "C" int __cdecl sub_0043CE20(int, int);
 
-class Animation360Track
-{
-public:
+class Animation360Track {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -143,39 +144,47 @@ public:
     virtual int vfunc_20(int a1);
 };
 
-int Animation360Track::vfunc_20(int a1)
-{
-    int t1;
+int Animation360Track::vfunc_20(int a1) {
+    int value;
 
-    t1 = sub_0043CE20(40, 10);
-    if (t1) {
-        return ((Object*)t1)->sub_00415080((int)this, a1);
+    value = sub_0043CE20(40, 10);
+    if (value) {
+        return ((Object *)value)->sub_00415080((int)this, a1);
     }
     return 0;
 }
 
 // ============================================================================
 // [VERIFIED] Animation360Track::vfunc_22 (0x0041B9D0, 39 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0041B9D0.cpp --va 0x0041B9D0 --bin pc --match 'vfunc_22@Animation360Track@@|vfunc_22@Animation360Track@'
 // bin: pc
 // va: 0x0041B9D0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0041B9D0.cpp --va 0x0041B9D0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_22@Animation360Track@@|vfunc_22@Animation360Track@' --size 39
+
 // unit: byte twin of xb 0x000E73D0 (Animation360Track::vfunc_22): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // Animation360Track::vfunc_22 (0x000E73D0, 39 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_0040D400(int);
 };
 
-class Animation360Track
-{
-public:
+struct Unk_0041B9D0 {
+    char pad_00[0x10]; /* off 0x00 */
+    Object *field_10;  /* off 0x10 */
+};
+
+struct Unk_0041B9D0_2 {
+    char pad_00[0x1C]; /* off 0x00 */
+    int field_1C;      /* off 0x1C */
+};
+
+class Animation360Track {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -201,16 +210,17 @@ public:
     virtual bool vfunc_22(int a1);
 };
 
-bool Animation360Track::vfunc_22(int a1)
-{
-    int t1;
+bool Animation360Track::vfunc_22(int arg0) {
+    Unk_0041B9D0 *ptr = (Unk_0041B9D0 *)arg0;
+    Unk_0041B9D0_2 *self = (Unk_0041B9D0_2 *)this;
+    Object *obj;
 
-    if (a1) {
-        t1 = *(int*)(a1 + 16);
-        if (!*(int*)(a1 + 16)) goto L_22;
-        return ((Object*)t1)->sub_0040D400((int)this + 28);
+    if (ptr) {
+        obj = ptr->field_10;
+        if (obj) {
+            return obj->sub_0040D400((int)&self->field_1C);
+        }
     }
-L_22:
     return true;
 }
 
@@ -345,24 +355,32 @@ int FightTrack::vfunc_18(int a1)
 
 // ============================================================================
 // [VERIFIED] Animation360Track::vfunc_19 (0x00435D80, 18 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00435D80.cpp --va 0x00435D80 --bin pc --match 'vfunc_19@?$FightActionController@VEnterExitScriptTrack@fight@@@FightTree@@|vfunc_19@?$FightActionController@'
 // bin: pc
 // va: 0x00435D80
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00435D80.cpp --va 0x00435D80 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_19@?$FightActionController@VEnterExitScriptTrack@fight@@@FightTree@@|vfunc_19@?$FightActionController@' --size 18
+
 // unit: byte twin of xb 0x000226C0 (FightTree::FightActionController<fight::EnterExitScriptTrack>::vfunc_19): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // FightTree::FightActionController<fight::EnterExitScriptTrack>::vfunc_19 (0x000226C0, 18 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-namespace fight { class EnterExitScriptTrack; }
+namespace fight {
+class EnterExitScriptTrack;
+}
 
-namespace FightTree { 
-template <class T0> class FightActionController
-{
-public:
+struct Unk_00435D80 {
+    int(__cdecl **vtable)(void); /* off 0x0 */
+};
+
+namespace FightTree {
+template <class T0> class FightActionController {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -384,18 +402,18 @@ public:
     virtual void vfunc_18();
     virtual int vfunc_19(int a1);
 };
-}
+} // namespace FightTree
 
-template <> int FightTree::FightActionController<fight::EnterExitScriptTrack>::vfunc_19(int a1)
-{
-    int r_eax;
+template <> int FightTree::FightActionController<fight::EnterExitScriptTrack>::vfunc_19(int arg0) {
+    Unk_00435D80 *obj;
+    int result;
 
-    r_eax = 0;
-    if (a1) {
-        r_eax = *(int*)a1;
-        r_eax = ((int (__cdecl*)(void))*(int*)(r_eax + 16))();
+    result = 0;
+    if (arg0) {
+        obj = (Unk_00435D80 *)arg0;
+        result = obj->vtable[4]();
     }
-    return r_eax;
+    return result;
 }
 
 // ============================================================================

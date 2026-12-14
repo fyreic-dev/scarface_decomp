@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/WeaponHUD.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/WeaponHUD.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 8 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -270,19 +268,185 @@ WeaponHUD* WeaponHUD::vfunc_01(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] WeaponHUD::vfunc_54 (0x005D5980, 545 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Refreshes dirty HUD item icons, counts, and visibility by type, advances a temporary fade, and clears the dirty flag when finished.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005D5980.cpp --va 0x005D5980 --bin pc --match sub_005D5980@Obj
+// bin: pc
+// what: Refreshes dirty HUD item icons, counts, and visibility by type, advances a temporary fade, and clears the dirty flag when finished.
+// va: 0x005D5980
+// tool: gpt-6.1-sol
+// how: read
+
+struct UI {virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void show(bool);
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual void v24();
+virtual void v25();
+virtual void v26();
+virtual void v27();
+virtual void v28();
+virtual void v29();
+virtual void v30();
+virtual void v31();
+virtual void alpha(int);
+virtual void v33();
+virtual void v34();
+virtual void v35();
+virtual void v36();
+virtual void v37();
+virtual void v38();
+virtual void text(const char*,int,int);};
+struct Array {void**begin;void**end;int size()const{return end-begin;}};
+struct Model {char pad[0x34];Array values;Array& get(){return values;}};
+struct Label:UI {char pad[0x24];Model* model;int count(){return model->get().size();}void sub_00438190(int);};
+struct Manager {bool sub_005729B0();};
+extern "C" {extern Manager* DAT_00825A78;extern char DAT_00756370[];extern const float DAT_0072F9B4;const char* __cdecl sub_004C0D70(const char*,int,int);}
+struct Event {char pad[8];float delta;};
+struct Obj {char pad[0x44];void* object;char pad1[0x18];unsigned char flags;char pad2[7];Label* label;UI* numbers;UI* numberLabel;UI* icons[3];UI* image;UI* iconLabel;UI* panel;UI* flash;float time;unsigned char fading;char pad3[3];int type;int numA;int numB;unsigned iconCount;void sub_005D5980(Event*);__declspec(noinline) int sub_005D5770(int);};
+__declspec(noinline) int Obj::sub_005D5770(int value){
+switch((unsigned)(value-1)){case 0:case 3:return 0;case 1:case 2:return 1;case 4:return 2;case 6:return 3;case 5:return 4;case 7:return 5;case 16:return 6;case 17:case 18:return 7;case 8:return 8;case 9:return 9;case 10:case 11:return 10;case 12:case 13:return 11;case 21:case 22:return 12;case 14:case 15:return 13;case 19:return 14;case 20:return 15;case 23:case 24:case 25:return 16;}return -1;}
+void Obj::sub_005D5980(Event* ev){
+if(flags&1){
+if(object && label){
+if(type>0){
+int index=sub_005D5770(type);
+if(index<=label->count()){image->show(true);label->sub_00438190(index);}else image->show(false);
+}else {image->show(false);panel->show(false);iconLabel->show(false);}
+if(type>5){
+Manager* manager=DAT_00825A78;
+if(numA!=999 && numB!=999 && (!manager || !manager->sub_005729B0())){
+numberLabel->show(true);numbers->show(true);numbers->text(sub_004C0D70(DAT_00756370,numA,numB),0,1);
+}else{numbers->show(false);numberLabel->show(false);}
+panel->show(true);iconLabel->show(false);
+if(type==14||type==12){
+for(int i=0;i<3;++i){if((unsigned)i<iconCount)icons[i]->show(true);else icons[i]->show(false);}
+iconLabel->show(true);
+}
+}else {panel->show(false);iconLabel->show(false);}
+if(fading){
+time+=ev->delta;
+if(time<DAT_0072F9B4){flash->show(true);image->alpha(100);}
+else {flash->show(false);image->alpha(255);fading=0;}
+if(fading)return;
+}
+flags&=~1;
+}else flags&=~1;
+}
+}
+
+// ============================================================================
+// [VERIFIED] WeaponHUD::vfunc_00 (0x005D5BB0, 274 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Routes six event codes to type or count setters, marks changed values dirty, and starts a timed flash for event 0xD9.
+// ============================================================================
+// bin: pc
+// va: 0x005D5BB0
+// what: Routes six event codes to type or count setters, marks changed values dirty, and starts a timed flash for event 0xD9.
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005D5BB0.cpp --va 0x005D5BB0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_005D5BB0
+
+struct Unk_005D5BB0 {
+    void sub_005D5740(int);
+    void sub_005D5880(int);
+    void sub_005D58B0(int);
+    char pad_00[0x60];   /* off 0x00 */
+    unsigned char unk60; /* off 0x60 */
+    char pad_61[3];      /* off 0x61 */
+};
+
+struct Unk_005D5BB0_2 {
+    char pad_00[8]; /* off 0x00 */
+    int unk08;      /* off 0x08 */
+};
+
+class Class_005D5BB0 {
+  public:
+    void sub_005D5BB0(int arg0, int arg1);
+    char pad_00[0x2C];   /* off 0x00 */
+    int unk2C;           /* off 0x2C */
+    unsigned char unk30; /* off 0x30 */
+    char pad_31[0x0F];   /* off 0x31 */
+    int unk40;           /* off 0x40 */
+    int unk44;           /* off 0x44 */
+};
+
+void Class_005D5BB0::sub_005D5BB0(int arg0, int arg1) {
+    Unk_005D5BB0 *ptr_end = (Unk_005D5BB0 *)this;
+    Unk_005D5BB0_2 *ptr = (Unk_005D5BB0_2 *)arg1;
+    int value;
+    switch (arg0) {
+    case 0x7c:
+        ptr_end[-1].sub_005D5740(ptr->unk08);
+        return;
+    case 0x7d:
+        ptr_end[-1].sub_005D5880(ptr->unk08);
+        return;
+    case 0x7e:
+        ptr_end[-1].sub_005D58B0(ptr->unk08);
+        return;
+    case 0x7f:
+        value = ptr->unk08;
+        if (value != unk40) {
+            unk40 = value;
+            ptr_end[-1].unk60 |= 1;
+        }
+        return;
+    case 0x80:
+        value = ptr->unk08;
+        if (value != unk44) {
+            unk44 = value;
+            ptr_end[-1].unk60 |= 1;
+        }
+        return;
+    case 0xd9:
+        ptr_end[-1].unk60 |= 1;
+        unk30 = 1;
+        unk2C = 0;
+        return;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] WeaponHUD::vfunc_44 (0x005D5CD0, 300 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005D5CD0
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005D5CD0.cpp --va 0x005D5CD0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_44@WeaponHUD@@|vfunc_44@WeaponHUD@' --size 300
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_005D5CD0 (PC 0x005D5CD0, 300 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_00430580(int, int);
     void sub_00430920(int, int, int);
 };
@@ -290,65 +454,74 @@ struct Object
 extern "C" int __cdecl sub_00430570(void);
 extern "C" int __stdcall sub_005A3D20(int);
 
-class Class_005D5CD0
-{
-public:
-    bool sub_005D5CD0(int a1);
+class Class_005D5CD0 {
+  public:
+    bool sub_005D5CD0(int arg0);
+    char pad_00[0x60];   /* off 0x0 */
+    unsigned char unk60; /* off 0x60 */
+    char pad_61[3];      /* off 0x61 */
+    int unk64;           /* off 0x64 */
+    char pad_68[0x28];   /* off 0x68 */
+    int unk90;           /* off 0x90 */
+    char pad_94[4];      /* off 0x94 */
+    int unk98;           /* off 0x98 */
+    int unk9C;           /* off 0x9C */
+    int unkA0;           /* off 0xA0 */
+    int unkA4;           /* off 0xA4 */
+    int unkA8;           /* off 0xA8 */
 };
 
-bool Class_005D5CD0::sub_005D5CD0(int a1)
-{
-    int r_eax, r_edi, r_esi;
-    unsigned char r_ebx;
+bool Class_005D5CD0::sub_005D5CD0(int arg0) {
+    int value, ptr2, ptr;
+    unsigned char flags;
 
-    r_eax = a1;
-    r_edi = (int)this;
-    r_eax = sub_005A3D20(a1);
-    if ((unsigned char)r_eax) {
+    value = arg0;
+    value = sub_005A3D20(arg0);
+    if ((unsigned char)value) {
         return true;
     }
-    r_eax = sub_00430570();
-    r_esi = r_eax;
-    r_eax = ((Object*)r_esi)->sub_00430580(124, 0);
-    r_ebx = 1;
-    if (r_eax != *(int*)(r_edi + 152)) {
-        *(unsigned char*)(r_edi + 96) |= 1;
-        *(int*)(r_edi + 152) = r_eax;
-        *(int*)(r_edi + 144) = 0x447A0000;
+    value = sub_00430570();
+    ptr = value;
+    value = ((Object *)ptr)->sub_00430580(124, 0);
+    flags = 1;
+    if (value != unk98) {
+        unk60 |= 1;
+        unk98 = value;
+        unk90 = 0x447A0000;
     }
-    r_eax = ((Object*)r_esi)->sub_00430580(125, 0);
-    if ((unsigned int)r_eax > (unsigned int)999) {
-        r_eax = 999;
+    value = ((Object *)ptr)->sub_00430580(125, 0);
+    if ((unsigned int)value > (unsigned int)999) {
+        value = 999;
     }
-    if (r_eax != *(int*)(r_edi + 156)) {
-        *(unsigned char*)(r_edi + 96) |= (unsigned char)r_ebx;
-        *(int*)(r_edi + 156) = r_eax;
+    if (value != unk9C) {
+        unk60 |= (unsigned char)flags;
+        unk9C = value;
     }
-    r_eax = ((Object*)r_esi)->sub_00430580(126, 0);
-    if ((unsigned int)r_eax > (unsigned int)999) {
-        r_eax = 999;
+    value = ((Object *)ptr)->sub_00430580(126, 0);
+    if ((unsigned int)value > (unsigned int)999) {
+        value = 999;
     }
-    if (r_eax != *(int*)(r_edi + 160)) {
-        *(unsigned char*)(r_edi + 96) |= (unsigned char)r_ebx;
-        *(int*)(r_edi + 160) = r_eax;
+    if (value != unkA0) {
+        unk60 |= (unsigned char)flags;
+        unkA0 = value;
     }
-    r_eax = ((Object*)r_esi)->sub_00430580(127, 0);
-    if (r_eax != *(int*)(r_edi + 164)) {
-        *(unsigned char*)(r_edi + 96) |= (unsigned char)r_ebx;
-        *(int*)(r_edi + 164) = r_eax;
+    value = ((Object *)ptr)->sub_00430580(127, 0);
+    if (value != unkA4) {
+        unk60 |= (unsigned char)flags;
+        unkA4 = value;
     }
-    r_eax = ((Object*)r_esi)->sub_00430580(128, 0);
-    if (r_eax != *(int*)(r_edi + 168)) {
-        *(unsigned char*)(r_edi + 96) |= (unsigned char)r_ebx;
-        *(int*)(r_edi + 168) = r_eax;
+    value = ((Object *)ptr)->sub_00430580(128, 0);
+    if (value != unkA8) {
+        unk60 |= (unsigned char)flags;
+        unkA8 = value;
     }
-    r_edi += 100;
-    ((Object*)r_esi)->sub_00430920(124, r_edi, 0);
-    ((Object*)r_esi)->sub_00430920(125, r_edi, 0);
-    ((Object*)r_esi)->sub_00430920(126, r_edi, 0);
-    ((Object*)r_esi)->sub_00430920(127, r_edi, 0);
-    ((Object*)r_esi)->sub_00430920(128, r_edi, 0);
-    ((Object*)r_esi)->sub_00430920(217, r_edi, 0);
+    ptr2 = (int)&unk64;
+    ((Object *)ptr)->sub_00430920(124, ptr2, 0);
+    ((Object *)ptr)->sub_00430920(125, ptr2, 0);
+    ((Object *)ptr)->sub_00430920(126, ptr2, 0);
+    ((Object *)ptr)->sub_00430920(127, ptr2, 0);
+    ((Object *)ptr)->sub_00430920(128, ptr2, 0);
+    ((Object *)ptr)->sub_00430920(217, ptr2, 0);
     return false;
 }
 

@@ -9,13 +9,17 @@
 
 // ============================================================================
 // [VERIFIED] pure3d::Skeleton::Partition::vfunc_00 (0x00668680, 47 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00668680
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00668680.cpp --va 0x00668680 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@Partition@Skeleton@pure3d@@|vfunc_00@Partition@Skeleton@pure3d@' --size 47
+
 // Same machine code as pure3d::Skeleton::Partition::vfunc_00 (Proto 0x0022A330), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::Skeleton::Partition::vfunc_00 (Proto 0x00668680, 47 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 extern "C" char DAT_00768C10[];
 extern "C" void __cdecl sub_0043CE70(int);
@@ -32,12 +36,12 @@ public:
 
 Partition* Partition::vfunc_00(int a1)
 {
-    int t1;
+    int value;
 
-    t1 = m_Field08;
+    value = m_Field08;
     *(int*)this = (int)DAT_00768C10;
     if (m_Field08) {
-        sub_0043CE70(t1);
+        sub_0043CE70(value);
     }
     if (a1 & 1) {
         sub_0043CE70((int)this);

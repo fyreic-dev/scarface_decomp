@@ -147,8 +147,14 @@ Class_006ED900* Class_006ED900::sub_006ED900(int a1)
 
 // ============================================================================
 // [VERIFIED] audio::Sequence::vfunc_07 (0x006ED960, 64 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006ED960
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006ED960.cpp --va 0x006ED960 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_07@Sequence@audio@@|vfunc_07@Sequence@audio@' --size 64
+
 // Same machine code as audio::Sequence::vfunc_09 (Proto 0x002947D0), which was matched first;
 // its addresses and names were swapped for this function's.
 // audio::Sequence::vfunc_07 (Proto 0x006ED960, 64 bytes)
@@ -159,9 +165,8 @@ extern "C" bool __cdecl sub_006F33F0(int, int);
 
 namespace audio {
 
-class Sequence
-{
-public:
+class Sequence {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -174,16 +179,12 @@ public:
     bool sub_006ED820(int);
 };
 
-int Sequence::vfunc_07(int a1)
-{
-    if (sub_006F33F0(a1, 1)) {
-        if (!sub_006ED820(a1)) goto L_39;
-        if (!sub_006ED5C0(a1)) goto L_39;
+int Sequence::vfunc_07(int arg0) {
+    if (sub_006F33F0(arg0, 1) && sub_006ED820(arg0) && sub_006ED5C0(arg0)) {
         return 1;
     }
-L_39:
     return 0;
 }
 
-}
+} // namespace audio
 

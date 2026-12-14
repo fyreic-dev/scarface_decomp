@@ -252,13 +252,16 @@ return false;
 
 // ============================================================================
 // [VERIFIED] GameMemorySegmentCollection::vfunc_14 (0x0043C4C0, 30 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0043C4C0.cpp --va 0x0043C4C0 --bin pc --match 'vfunc_14@GameMemorySegmentCollection@@|vfunc_14@GameMemorySegmentCollection@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x0043C4C0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0043C4C0.cpp --va 0x0043C4C0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_14@GameMemorySegmentCollection@@|vfunc_14@GameMemorySegmentCollection@' --size 30
+
 // unit: same source as xb 0x00026C80 (GameMemorySegmentCollection::vfunc_14): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // GameMemorySegmentCollection::vfunc_14 (0x00026C80, 27 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -266,9 +269,8 @@ return false;
 
 extern "C" int __cdecl sub_006DEBB0(int, int);
 
-class GameMemorySegmentCollection
-{
-public:
+class GameMemorySegmentCollection {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -291,42 +293,41 @@ public:
     int m_Field1C; // +0x1C
 };
 
-int GameMemorySegmentCollection::vfunc_14()
-{
-    int t2;
+int GameMemorySegmentCollection::vfunc_14() {
+    int result;
 
-    t2 = m_Field10;
-    return sub_006DEBB0(m_Field14 << 3, m_Field1C) + t2;
+    result = m_Field10;
+    return sub_006DEBB0(m_Field14 << 3, m_Field1C) + result;
 }
 
 // ============================================================================
 // [VERIFIED] GameMemorySegmentCollection::vfunc_15 (0x0043C4E0, 45 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Computes the total byte size for this object's entries, rounding each entry to alignment.
 // ============================================================================
 // bin: pc
 // va: 0x0043C4E0
 // what: Computes the total byte size for this object's entries, rounding each entry to alignment.
-// tool: claude-haiku
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0043C4E0.cpp --va 0x0043C4E0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_15@GameMemorySegmentCollection@@|vfunc_15@GameMemorySegmentCollection@' --size 45
+
 extern "C" int __cdecl radMemoryRoundUp(int, int);
 
-class Class_0043C4E0
-{
-public:
+class Class_0043C4E0 {
+  public:
     int sub_0043C4E0();
-    char m_pad00[0x10];
-    int m_Field10;
-    int m_Field14;
-    int m_Field18;
-    int m_Field1C;
+    char m_pad00[0x10]; /* off 0x0 */
+    int m_Field10;      /* off 0x10 */
+    int m_Field14;      /* off 0x14 */
+    int m_Field18;      /* off 0x18 */
+    int m_Field1C;      /* off 0x1C */
 };
 
-int Class_0043C4E0::sub_0043C4E0()
-{
-    int t1 = m_Field10;
-    int t2 = m_Field14 * 8;
-    int t3 = radMemoryRoundUp(m_Field14 << 3, m_Field1C);
-    return t3 + (m_Field18 * m_Field14) + t1;
+int Class_0043C4E0::sub_0043C4E0() {
+    int value = m_Field10;
+    int rounded = radMemoryRoundUp(m_Field14 << 3, m_Field1C);
+    return rounded + (m_Field18 * m_Field14) + value;
 }
 
 // ============================================================================

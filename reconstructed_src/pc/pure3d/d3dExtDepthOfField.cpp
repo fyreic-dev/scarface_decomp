@@ -122,34 +122,35 @@ d3dExtDepthOfField* d3dExtDepthOfField::vfunc_00(int a1)
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtDepthOfField::vfunc_03 (0x0065DD10, 71 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Doubles the input and clamps it to a fixed range, storing the result (0 below the range, 2 above it).
 // ============================================================================
 // bin: pc
 // va: 0x0065DD10
 // what: Doubles the input and clamps it to a fixed range, storing the result (0 below the range, 2 above it).
 // tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0065DD10.cpp --va 0x0065DD10 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@d3dExtDepthOfField@pure3d@@|vfunc_03@d3dExtDepthOfField@pure3d@' --size 71
+
 extern "C" float DAT_0072F994;
 extern "C" float DAT_00764008;
 
-class Class_0065DD10
-{
-public:
-    void sub_0065DD10(float a1);
-    char m_pad00[0x28];
-    float m_Field28;
+class Class_0065DD10 {
+  public:
+    void sub_0065DD10(float arg0);
+    char m_pad00[0x28]; /* off 0x0 */
+    float m_Field28;    /* off 0x28 */
 };
 
-void Class_0065DD10::sub_0065DD10(float a1)
-{
-    float t1 = a1 + a1;
-    if (t1 >= DAT_0072F994) {
-        if (t1 <= DAT_00764008) {
-            m_Field28 = t1;
+void Class_0065DD10::sub_0065DD10(float arg0) {
+    float value = arg0 + arg0;
+    if (value >= DAT_0072F994) {
+        if (value <= DAT_00764008) {
+            m_Field28 = value;
             return;
         }
     }
-    if (t1 > DAT_00764008) {
+    if (value > DAT_00764008) {
         m_Field28 = 2.0f;
         return;
     }

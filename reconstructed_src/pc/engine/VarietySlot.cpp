@@ -32,16 +32,19 @@ void* VarietySlot::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] VarietySlot::vfunc_29 (0x004BB7F0, 65 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x004BB7F0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004BB7F0.cpp --va 0x004BB7F0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_29@VarietySlot@@|vfunc_29@VarietySlot@' --size 65
+
 // Same machine code as VarietySlot::vfunc_29 (0x00096520), which was matched first;
 // its addresses and names were swapped for this function's.
 // VarietySlot::vfunc_29 (0x004BB7F0, 65 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_004B9D70(int);
     int sub_004BA080(int, int, int);
     int sub_00673C00();
@@ -49,12 +52,11 @@ struct Object
 
 extern "C" int DAT_0081D6A8;
 extern "C" int DAT_0081D6AC;
-extern "C" int __cdecl sub_00443700(void);
-extern "C" int __cdecl sub_004B9900(void);
+extern "C" Object *__cdecl sub_00443700(void);
+extern "C" Object *__cdecl sub_004B9900(void);
 
-class VarietySlot
-{
-public:
+class VarietySlot {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -88,28 +90,28 @@ public:
     int sub_00673C00();
 };
 
-void VarietySlot::vfunc_29()
-{
-    int t1, t4, t5;
-
-    t1 = sub_004B9900();
-    t4 = ((Object*)t1)->sub_004B9D70(((Object*)sub_00443700())->sub_00673C00());
-    t5 = sub_00673C00();
-    DAT_0081D6AC = ((Object*)t1)->sub_004BA080(t4, DAT_0081D6A8, t5);
+void VarietySlot::vfunc_29() {
+    Object *ptr = sub_004B9900();
+    int value0 = ptr->sub_004B9D70(sub_00443700()->sub_00673C00());
+    int value1 = sub_00673C00();
+    DAT_0081D6AC = ptr->sub_004BA080(value0, DAT_0081D6A8, value1);
 }
 
 // ============================================================================
 // [VERIFIED] VarietySlot::vfunc_30 (0x004BB840, 88 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x004BB840
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004BB840.cpp --va 0x004BB840 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_30@VarietySlot@@|vfunc_30@VarietySlot@' --size 88
+
 // Same machine code as VarietySlot::vfunc_30 (0x00096570), which was matched first;
 // its addresses and names were swapped for this function's.
 // VarietySlot::vfunc_30 (0x004BB840, 88 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_004B9D70(int);
     void sub_004BA130(int, int, int);
     int sub_00673C00();
@@ -121,9 +123,8 @@ extern "C" int DAT_0081D6AC;
 extern "C" int __cdecl sub_00443700(void);
 extern "C" int __cdecl sub_004B9900(void);
 
-class VarietySlot
-{
-public:
+class VarietySlot {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -158,18 +159,16 @@ public:
     int sub_00444310(int, int);
 };
 
-void VarietySlot::vfunc_30()
-{
-    int t1, t5;
+void VarietySlot::vfunc_30() {
+    Object *ptr;
+    const char *str;
 
-    t1 = sub_004B9900();
-    ((Object*)t1)->sub_004B9D70(((Object*)sub_00443700())->sub_00673C00());
-    t5 = sub_00444310((int)DAT_0073C1B0, 0);
-    if (t5) {
-        if (!*(char*)t5) goto L_4B;
-        ((Object*)t1)->sub_004BA130(DAT_0081D6A8, DAT_0081D6AC, t5);
+    ptr = (Object *)sub_004B9900();
+    ptr->sub_004B9D70(((Object *)sub_00443700())->sub_00673C00());
+    str = (const char *)sub_00444310((int)DAT_0073C1B0, 0);
+    if (str && *str) {
+        ptr->sub_004BA130(DAT_0081D6A8, DAT_0081D6AC, (int)str);
     }
-L_4B:
     DAT_0081D6AC = 0;
 }
 

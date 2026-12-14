@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_SharkInteractWithSwimmer.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_SharkInteractWithSwimmer.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 11 functions matched (90.91%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 11 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -421,26 +419,25 @@ AITask_SharkInteractWithSwimmer* AITask_SharkInteractWithSwimmer::vfunc_01(int a
 
 // ============================================================================
 // [VERIFIED] AITask_SharkInteractWithSwimmer::vfunc_39 (0x005134D0, 12 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005134D0.cpp --va 0x005134D0 --bin pc --match 'vfunc_39@AITask_SharkInteractWithSwimmer@@|vfunc_39@AITask_SharkInteractWithSwimmer@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005134D0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005134D0.cpp --va 0x005134D0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_39@AITask_SharkInteractWithSwimmer@@|vfunc_39@AITask_SharkInteractWithSwimmer@' --size 12
+
 // unit: same source as xb 0x0010A800 (AITask_SharkInteractWithSwimmer::vfunc_39): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (transplanted from xb:0x00050DA0, nearest by portal/tools/similar.py) (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (transplanted from xb:0x00050DA0, nearest by portal/tools/similar.py) (the xb match), carried over by port_twins.py
 
 // Same machine code as AITask_SharkInteractWithSwimmer::vfunc_36 (Proto 0x000F3920), which was matched first;
 // its addresses and names were swapped for this function's.
 // AITask_SharkInteractWithSwimmer::vfunc_39
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 extern "C" int __cdecl sub_00513340(void);
 
-
-class AITask_SharkInteractWithSwimmer
-{
-public:
+class AITask_SharkInteractWithSwimmer {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -485,25 +482,126 @@ public:
     int m_Field4C; // +0x4C
 };
 
-void AITask_SharkInteractWithSwimmer::vfunc_39()
-{
-    int r_eax;
-
-    r_eax = m_Field4C;
-    if (r_eax) {
+void AITask_SharkInteractWithSwimmer::vfunc_39() {
+    if (m_Field4C) {
         sub_00513340();
     }
 }
 
 // ============================================================================
-// [VERIFIED] AITask_SharkInteractWithSwimmer::vfunc_40 (0x00513700, 42 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// [VERIFIED] AITask_SharkInteractWithSwimmer::vfunc_41 (0x005134E0, 185 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Lazily resolves a target, derives a float from its shared count and virtual parameters, chooses a random flag, and runs an update.
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00513700.cpp --va 0x00513700 --bin pc --match 'vfunc_40@AITask_SharkInteractWithSwimmer@@|vfunc_40@AITask_SharkInteractWithSwimmer@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005134E0
+// what: Lazily resolves a target, derives a float from its shared count and virtual parameters, chooses a random flag, and runs an update.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" int* __cdecl sub_00443A00(int);
+extern "C" float __cdecl sub_004C10F0();
+extern "C" float DAT_007644EC;
+extern "C" char DAT_006CD7C0[];
+extern "C" char DAT_00823868[];
+
+struct Global
+{
+    void* sub_006E8E00(char* name, int* x);
+};
+
+class Class_005134E0
+{
+public:
+    virtual void vf00();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void vf03();
+    virtual void vf04();
+    virtual void vf05();
+    virtual void vf06();
+    virtual void vf07();
+    virtual void vf08();
+    virtual void vf09();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual void vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual void vf46();
+    virtual void vfunc47(float* a, float* b);
+    virtual void vfunc48();
+    void sub_005134E0();
+    void sub_005132C0(int a);
+    char m_pad04[0x48];
+    int m_Field4C;
+    float m_Field50;
+    int m_Field54;
+    int m_Field58;
+};
+
+void Class_005134E0::sub_005134E0()
+{
+    if (m_Field4C == 0) {
+        sub_005132C0((int)sub_00443A00(m_Field58));
+        float La;
+        float Lc;
+        vfunc47(&Lc, &La);
+        int X = sub_00443A00(m_Field4C)[4];
+        int* r3 = (int*)((Global*)DAT_00823868)->sub_006E8E00(DAT_006CD7C0, &X);
+        int t = (int)r3;
+        if (r3)
+            t = r3[5];
+        X = t - 1;
+        m_Field50 = (float)X * La + Lc;
+        m_Field54 = (sub_004C10F0() > DAT_007644EC) ? 0 : 1;
+    }
+    vfunc48();
+}
+
+// ============================================================================
+// [VERIFIED] AITask_SharkInteractWithSwimmer::vfunc_40 (0x00513700, 42 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
 // bin: pc
 // va: 0x00513700
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00513700.cpp --va 0x00513700 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_40@AITask_SharkInteractWithSwimmer@@|vfunc_40@AITask_SharkInteractWithSwimmer@' --size 42
+
 // unit: same source as xb 0x0010AA40 (AITask_SharkInteractWithSwimmer::vfunc_40): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // AITask_SharkInteractWithSwimmer::vfunc_40 (0x0010AA40, 44 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -511,9 +609,8 @@ void AITask_SharkInteractWithSwimmer::vfunc_39()
 
 extern "C" void __cdecl sub_00513680(void);
 
-class AITask_SharkInteractWithSwimmer
-{
-public:
+class AITask_SharkInteractWithSwimmer {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -565,15 +662,12 @@ public:
     int m_Field58; // +0x58
 };
 
-int AITask_SharkInteractWithSwimmer::vfunc_40()
-{
+int AITask_SharkInteractWithSwimmer::vfunc_40() {
     m_Field58 = 0;
     sub_00513680();
-    if (!m_Field4C) {
-        if (m_Field58) goto L_21;
-        return 0;
+    if (m_Field4C || m_Field58) {
+        return vfunc_44();
     }
-L_21:
-    return vfunc_44();
+    return 0;
 }
 

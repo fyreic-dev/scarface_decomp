@@ -108,26 +108,30 @@ bool Class_00546FA0::sub_00546FA0(int arg0, int arg1) {
 
 // ============================================================================
 // [VERIFIED] AICommandWaits::Wait_AimingAtMe::vfunc_02 (0x00547700, 123 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x00547700
-// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00547700.cpp --va 0x00547700 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_02@Wait_AimingAtMe@AICommandWaits@@|vfunc_02@Wait_AimingAtMe@AICommandWaits@' --size 123
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Fable 5.2
 
 // AICommandWaits::Wait_AimingAtMe::vfunc_02 (PC 0x00547700, 123 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 // Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00(int);
 };
 
-class Class_0043C820
-{
-public:
-    Class_0043C820(int a1) { sub_0043C800(a1); }
+class Class_0043C820 {
+  public:
+    Class_0043C820(int a1) {
+        sub_0043C800(a1);
+    }
     void sub_0043C800(int);
     ~Class_0043C820();
     char m_pad00[0x4];
@@ -135,9 +139,8 @@ public:
 
 namespace AICommandWaits {
 
-class Wait_AimingAtMe
-{
-public:
+class Wait_AimingAtMe {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02(int a1, int a2);
@@ -146,22 +149,21 @@ public:
     int m_Field10; // +0x10
 };
 
-void Wait_AimingAtMe::vfunc_02(int a1, int a2)
-{
-    int t1, t3;
+void Wait_AimingAtMe::vfunc_02(int a1, int a2) {
+    int ptr, ptr2;
 
-    Class_0043C820 local_10(10);
-    t1 = m_Field10;
+    Class_0043C820 scope(10);
+    ptr = m_Field10;
     if (m_Field10) {
-        ((Object*)t1)->vfunc_00(1);
+        ((Object *)ptr)->vfunc_00(1);
     }
-    t3 = m_Field0C;
+    ptr2 = m_Field0C;
     m_Field10 = 0;
     if (m_Field0C) {
-        ((Object*)(t3 + 4))->vfunc_00(1);
+        ((Object *)(ptr2 + 4))->vfunc_00(1);
     }
     m_Field0C = 0;
 }
 
-}
+} // namespace AICommandWaits
 

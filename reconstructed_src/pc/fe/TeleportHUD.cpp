@@ -116,13 +116,16 @@ void* TeleportHUD::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] TeleportHUD::vfunc_29 (0x005C1D00, 49 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Creates a helper object from game data and runs its setup routine.
 // ============================================================================
 // bin: pc
 // va: 0x005C1D00
 // what: Creates a helper object from game data and runs its setup routine.
-// tool: x86-msvc71-r001 (fine-tuned local model)
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005C1D00.cpp --va 0x005C1D00 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_29@TeleportHUD@@|vfunc_29@TeleportHUD@' --size 49
+
 // Same machine code as sub_001955F0 (0x001955F0), which was matched first;
 // its addresses and names were swapped for this function's.
 // sub_005C1D00 (0x005C1D00, 49 bytes)
@@ -179,12 +182,12 @@ public:
 
 void Class_005C1D00::sub_005C1D00()
 {
-    Field78* t3;
+    Field78* ptr;
 
     sub_005A3870();
     m_Field78 = (Field78*)sub_00438F20((int)DAT_00752B88);
     m_Field74 = sub_00438F20((int)DAT_00752B78);
-    t3 = m_Field78;
+    ptr = m_Field78;
     m_Field78->vfunc_29(0);
 }
 
@@ -345,8 +348,14 @@ bool TeleportHUD::sub_005C1DE0(bool show, int x)
 
 // ============================================================================
 // [VERIFIED] TeleportHUD::vfunc_48 (0x005C1E40, 49 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005C1E40
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005C1E40.cpp --va 0x005C1E40 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_48@TeleportHUD@@|vfunc_48@TeleportHUD@' --size 49
+
 // Same machine code as TeleportHUD::vfunc_48 (0x001C1D00), which was matched first;
 // its addresses and names were swapped for this function's.
 // TeleportHUD::vfunc_48 (0x005C1E40, 49 bytes)
@@ -358,9 +367,8 @@ extern "C" int DAT_00827514;
 extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
 extern "C" void __cdecl sub_005A3C60(void);
 
-class TeleportHUD
-{
-public:
+class TeleportHUD {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -416,31 +424,31 @@ public:
     int m_Field8C; // +0x8C
 };
 
-int TeleportHUD::vfunc_48()
-{
-    int t3;
+int TeleportHUD::vfunc_48() {
+    int result;
 
     sub_005A3C60();
     sub_004922D0((int)DAT_00752B98, 0, 0, 0, -1);
-    t3 = DAT_00827514;
+    result = DAT_00827514;
     m_Field8C = DAT_00827514;
     m_Field70 = 1;
-    return t3;
+    return result;
 }
 
 // ============================================================================
 // [VERIFIED] TeleportHUD::vfunc_54 (0x005C1E80, 82 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005C1E80.cpp --va 0x005C1E80 --bin pc --match 'vfunc_54@TeleportHUD@@|vfunc_54@TeleportHUD@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005C1E80
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005C1E80.cpp --va 0x005C1E80 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_54@TeleportHUD@@|vfunc_54@TeleportHUD@' --size 82
+
 // unit: same source as xb 0x001C1D40 (TeleportHUD::vfunc_54): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // TeleportHUD::vfunc_54 (0x001C1D40, 83 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 struct Field8C
 {
@@ -528,15 +536,13 @@ void TeleportHUD::vfunc_54(int a1)
         m_FieldA4->sub_0043B870(0);
     }
     sub_005B08F0();
-    if (m_Field8C) {
-        if (m_Field8C->sub_005A9840(0)) goto L_4F;
+    if (m_Field8C && !m_Field8C->sub_005A9840(0)) {
         sub_005B27F0();
-        if (!m_FieldA0) goto L_4F;
-        m_Field70 = 2;
-        m_FieldA0 = false;
+        if (m_FieldA0) {
+            m_Field70 = 2;
+            m_FieldA0 = false;
+        }
     }
-L_4F:
-    ;
 }
 
 // ============================================================================

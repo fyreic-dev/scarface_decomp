@@ -35,66 +35,66 @@ return p;
 
 // ============================================================================
 // [VERIFIED] SlotAccessNode::vfunc_03 (0x0048FDC0, 89 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x0048FDC0
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0048FDC0.cpp --va 0x0048FDC0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@SlotAccessNode@@|vfunc_03@SlotAccessNode@' --size 89
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_0048FDC0 (PC 0x0048FDC0, 89 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field10
-{
+struct Field10 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
     virtual int vfunc_03(int);
 };
 
-struct Field14
-{
+struct Field14 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
     virtual int vfunc_03(int);
 };
 
-struct Object
-{
+struct Object {
     void sub_0048F890(int, int, int);
 };
 
 extern "C" Object DAT_00815068;
 extern "C" int __cdecl sub_00498A00(int);
 
-class Class_0048FDC0
-{
-public:
-    int sub_0048FDC0(int a1);
-    char m_pad00[0x10];
-    Field10* m_Field10; // +0x10
-    Field14* m_Field14; // +0x14
-    int m_Field18; // +0x18
+class Class_0048FDC0 {
+  public:
+    int sub_0048FDC0(int arg0);
+    char m_pad00[0x10]; /* off 0x0 */
+    Field10 *m_Field10; /* off 0x10 */
+    Field14 *m_Field14; /* off 0x14 */
+    int m_Field18;      /* off 0x18 */
 };
 
-int Class_0048FDC0::sub_0048FDC0(int a1)
-{
-    int r_esi, t1;
+int Class_0048FDC0::sub_0048FDC0(int arg0) {
+    int value;
+    int field_18;
 
-    if (!a1) {
+    if (!arg0) {
         return 0;
     }
-    r_esi = 0;
-    t1 = m_Field18;
+    value = 0;
+    field_18 = m_Field18;
     if (m_Field18) {
-        DAT_00815068.sub_0048F890(sub_00498A00(t1), 1, 0);
+        DAT_00815068.sub_0048F890(sub_00498A00(field_18), 1, 0);
     }
     if (m_Field14) {
-        r_esi = m_Field14->vfunc_03(3);
-        r_esi += 3;
+        value = m_Field14->vfunc_03(3);
+        value += 3;
     }
-    return m_Field10->vfunc_03(3) + r_esi + 5;
+    return m_Field10->vfunc_03(3) + value + 5;
 }
 

@@ -497,25 +497,29 @@ int ParticleEmitter::vfunc_38()
 
 // ============================================================================
 // [VERIFIED] pure3d::ParticleEmitter::vfunc_29 (0x00687170, 38 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00687170
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00687170.cpp --va 0x00687170 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_29@ParticleEmitter@pure3d@@|vfunc_29@ParticleEmitter@pure3d@' --size 38
+
 // Same machine code as pure3d::ParticleEmitter::vfunc_28 (Proto 0x002588B0), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::ParticleEmitter::vfunc_29 (Proto 0x00687170, 38 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
 };
 
 namespace pure3d {
 
-class ParticleEmitter
-{
-public:
+class ParticleEmitter {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -550,162 +554,143 @@ public:
     int m_Field78; // +0x78
 };
 
-void ParticleEmitter::vfunc_29(int a1)
-{
-    int t2;
+void ParticleEmitter::vfunc_29(int arg0) {
+    int value;
 
-    if (a1) {
-        ((Object*)a1)->vfunc_00();
+    if (arg0) {
+        ((Object *)arg0)->vfunc_00();
     }
-    t2 = m_Field78;
+    value = m_Field78;
     if (m_Field78) {
-        ((Object*)t2)->vfunc_01();
+        ((Object *)value)->vfunc_01();
     }
-    m_Field78 = a1;
+    m_Field78 = arg0;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::ParticleEmitter::vfunc_31 (0x006871A0, 43 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Swaps a held object pointer for a new one, taking a reference on the new one and releasing the old.
 // ============================================================================
 // bin: pc
 // va: 0x006871A0
 // what: Swaps a held object pointer for a new one, taking a reference on the new one and releasing the old.
-// tool: x86-msvc71-r001 (fine-tuned local model)
-// verify: python portal/verify.py reports/to_submit/pc_006871A0.cpp --va 0x006871A0 --bin pc --match 'sub_006871A0'
-// bin: pc
-// va: 0x006871A0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006871A0.cpp --va 0x006871A0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_31@ParticleEmitter@pure3d@@|vfunc_31@ParticleEmitter@pure3d@' --size 43
+
 // unit: byte twin of xb 0x00264650 (sub_00264650): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
-// sub_006871A0 (0x00264650, 43 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
 };
 
-class Class_006871A0
-{
-public:
-    void sub_006871A0(int a1);
-    char m_pad00[0x7C];
-    int m_Field7C; // +0x7C
+class Class_006871A0 {
+  public:
+    void sub_006871A0(int arg0);
+    char m_pad00[0x7C]; /* off 0x0 */
+    int m_Field7C;      /* off 0x7C */
 };
 
-void Class_006871A0::sub_006871A0(int a1)
-{
-    int t2;
+void Class_006871A0::sub_006871A0(int arg0) {
+    int value;
 
-    if (a1 != m_Field7C) {
-        if (a1) {
-            ((Object*)a1)->vfunc_00();
+    if (arg0 != m_Field7C) {
+        if (arg0) {
+            ((Object *)arg0)->vfunc_00();
         }
-        t2 = m_Field7C;
+        value = m_Field7C;
         if (m_Field7C) {
-            ((Object*)t2)->vfunc_01();
+            ((Object *)value)->vfunc_01();
         }
-        m_Field7C = a1;
+        m_Field7C = arg0;
     }
 }
 
 // ============================================================================
 // [VERIFIED] pure3d::ParticleEmitter::vfunc_35 (0x006871D0, 52 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Swaps a second held object pointer for a new one, releasing the old and taking a reference on the new.
 // ============================================================================
 // bin: pc
 // va: 0x006871D0
 // what: Swaps a second held object pointer for a new one, releasing the old and taking a reference on the new.
-// tool: x86-msvc71-r001 (fine-tuned local model)
-// Same machine code as sub_00218640 (Proto 0x00218640), which was matched first;
-// its addresses and names were swapped for this function's.
-// sub_006871D0 (Proto 0x006871D0, 52 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006871D0.cpp --va 0x006871D0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_35@ParticleEmitter@pure3d@@|vfunc_35@ParticleEmitter@pure3d@' --size 52
 
-struct Object
-{
+// sub_006871D0 (Proto 0x006871D0, 52 bytes)
+
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
 };
 
-class Class_006871D0
-{
-public:
-    void sub_006871D0(int a1);
-    char m_pad00[0x84];
-    int m_Field84; // +0x84
+class Class_006871D0 {
+  public:
+    void sub_006871D0(int arg0);
+    char m_pad00[0x84]; /* off 0x0 */
+    int m_Field84;      /* off 0x84 */
 };
 
-void Class_006871D0::sub_006871D0(int a1)
-{
-    int t2;
+void Class_006871D0::sub_006871D0(int arg0) {
+    int value;
 
-    if (a1 != m_Field84) {
-        if (a1) {
-            ((Object*)a1)->vfunc_00();
+    if (arg0 != m_Field84) {
+        if (arg0) {
+            ((Object *)arg0)->vfunc_00();
         }
-        t2 = m_Field84;
+        value = m_Field84;
         if (m_Field84) {
-            ((Object*)t2)->vfunc_01();
+            ((Object *)value)->vfunc_01();
         }
-        m_Field84 = a1;
+        m_Field84 = arg0;
     }
 }
 
 // ============================================================================
 // [VERIFIED] pure3d::ParticleEmitter::vfunc_37 (0x00687210, 52 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Swaps a third held object pointer for a new one, releasing the old and taking a reference on the new.
 // ============================================================================
 // bin: pc
 // va: 0x00687210
 // what: Swaps a third held object pointer for a new one, releasing the old and taking a reference on the new.
-// tool: x86-msvc71-r001 (fine-tuned local model)
-// verify: python portal/verify.py reports/to_submit/pc_00687210.cpp --va 0x00687210 --bin pc --match 'sub_00687210'
-// bin: pc
-// va: 0x00687210
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00687210.cpp --va 0x00687210 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_37@ParticleEmitter@pure3d@@|vfunc_37@ParticleEmitter@pure3d@' --size 52
+
 // unit: byte twin of xb 0x00260F70 (sub_00260F70): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
-// sub_00687210 (0x00260F70, 52 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
 };
 
-class Class_00687210
-{
-public:
-    void sub_00687210(int a1);
-    char m_pad00[0x88];
-    int m_Field88; // +0x88
+class Class_00687210 {
+  public:
+    void sub_00687210(int arg0);
+    char m_pad00[0x88]; /* off 0x0 */
+    int m_Field88;      /* off 0x88 */
 };
 
-void Class_00687210::sub_00687210(int a1)
-{
-    int t2;
+void Class_00687210::sub_00687210(int arg0) {
+    int value;
 
-    if (a1 != m_Field88) {
-        if (a1) {
-            ((Object*)a1)->vfunc_00();
+    if (arg0 != m_Field88) {
+        if (arg0) {
+            ((Object *)arg0)->vfunc_00();
         }
-        t2 = m_Field88;
+        value = m_Field88;
         if (m_Field88) {
-            ((Object*)t2)->vfunc_01();
+            ((Object *)value)->vfunc_01();
         }
-        m_Field88 = a1;
+        m_Field88 = arg0;
     }
 }
 
@@ -805,25 +790,29 @@ int ParticleEmitter::vfunc_32()
 
 // ============================================================================
 // [VERIFIED] pure3d::ParticleEmitter::vfunc_33 (0x00709480, 44 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00709480
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00709480.cpp --va 0x00709480 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_33@ParticleEmitter@pure3d@@|vfunc_33@ParticleEmitter@pure3d@' --size 44
+
 // Same machine code as pure3d::ParticleEmitter::vfunc_32 (Proto 0x00286310), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::ParticleEmitter::vfunc_33 (Proto 0x00709480, 44 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
 };
 
 namespace pure3d {
 
-class ParticleEmitter
-{
-public:
+class ParticleEmitter {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -862,19 +851,18 @@ public:
     int m_Field80; // +0x80
 };
 
-void ParticleEmitter::vfunc_33(int a1)
-{
-    int t2;
+void ParticleEmitter::vfunc_33(int a1) {
+    int ptr;
 
     if (a1) {
-        ((Object*)a1)->vfunc_00();
+        ((Object *)a1)->vfunc_00();
     }
-    t2 = m_Field80;
+    ptr = m_Field80;
     if (m_Field80) {
-        ((Object*)t2)->vfunc_01();
+        ((Object *)ptr)->vfunc_01();
     }
     m_Field80 = a1;
 }
 
-}
+} // namespace pure3d
 

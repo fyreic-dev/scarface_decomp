@@ -9,19 +9,22 @@
 
 // ============================================================================
 // [VERIFIED] TargetAnimationTrack::vfunc_08 (0x0041F5C0, 25 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0041F5C0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0041F5C0.cpp --va 0x0041F5C0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@TargetAnimationTrack@@|vfunc_08@TargetAnimationTrack@' --size 25
+
 // Same machine code as LocomotionAnimDataTrack::vfunc_08 (0x000E9840), which was matched first;
 // its addresses and names were swapped for this function's.
 // TargetAnimationTrack::vfunc_08 (0x0041F5C0, 25 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 extern "C" int DAT_007BB7E8[];
 
-class TargetAnimationTrack
-{
-public:
+class TargetAnimationTrack {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -33,40 +36,40 @@ public:
     virtual int vfunc_08(int a1);
 };
 
-int TargetAnimationTrack::vfunc_08(int a1)
-{
-    int r_eax;
+int TargetAnimationTrack::vfunc_08(int arg0) {
+    int result = 0;
 
-    r_eax = 0;
-    if (a1 >= 0) {
-        if ((unsigned int)a1 >= (unsigned int)3) goto L_16;
-        r_eax = DAT_007BB7E8[a1];
+    if (arg0 >= 0 && (unsigned int)arg0 < 3) {
+        result = DAT_007BB7E8[arg0];
     }
-L_16:
-    return r_eax;
+    return result;
 }
 
 // ============================================================================
 // [VERIFIED] TargetAnimationTrack::vfunc_20 (0x0041F5E0, 46 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0041F5E0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0041F5E0.cpp --va 0x0041F5E0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_20@TargetAnimationTrack@@|vfunc_20@TargetAnimationTrack@' --size 46
+
 // Same machine code as TargetAnimationTrack::vfunc_20 (0x000EA2C0), which was matched first;
 // its addresses and names were swapped for this function's.
 // TargetAnimationTrack::vfunc_20 (0x0041F5E0, 46 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_0041AC60(int, int);
 };
 
 extern "C" int DAT_007BD6D0;
 extern "C" int __cdecl sub_0043CE20(int, int);
 
-class TargetAnimationTrack
-{
-public:
+class TargetAnimationTrack {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -90,13 +93,12 @@ public:
     virtual int vfunc_20(int a1);
 };
 
-int TargetAnimationTrack::vfunc_20(int a1)
-{
-    int t2;
+int TargetAnimationTrack::vfunc_20(int a1) {
+    int result;
 
-    t2 = sub_0043CE20(36, DAT_007BD6D0);
-    if (t2) {
-        return ((Object*)t2)->sub_0041AC60((int)this, a1);
+    result = sub_0043CE20(36, DAT_007BD6D0);
+    if (result) {
+        return ((Object *)result)->sub_0041AC60((int)this, a1);
     }
     return 0;
 }

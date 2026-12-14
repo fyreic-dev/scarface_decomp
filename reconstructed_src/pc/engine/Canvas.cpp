@@ -9,15 +9,17 @@
 
 // ============================================================================
 // [VERIFIED] renderer::Canvas::vfunc_00 (0x00458640, 69 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x00458640
-// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00458640.cpp --va 0x00458640 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@Canvas@renderer@@|vfunc_00@Canvas@renderer@' --size 69
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Fable 5.2
 
 // renderer::Canvas::vfunc_00 (PC 0x00458640, 69 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 struct Object
 {
@@ -48,8 +50,6 @@ template <class T> inline void Release_01(T*& p)
 
 Canvas* Canvas::vfunc_00(int a1)
 {
-    int t1, t3;
-
     *(int*)this = (int)DAT_007376E8;
     Release_01(*(Object**)&(m_Field08));
     Release_01(*(Object**)&(m_Field04));

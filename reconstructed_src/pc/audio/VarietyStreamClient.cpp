@@ -11,18 +11,21 @@
 
 // ============================================================================
 // [VERIFIED] VarietyStreamClient::vfunc_01 (0x004BA300, 193 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x004BA300
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004BA300.cpp --va 0x004BA300 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@VarietyStreamClient@@|vfunc_01@VarietyStreamClient@' --size 193
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_004BA300 (PC 0x004BA300, 193 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_004B9E00(int, int, int);
     void sub_004BA220(int, int);
 };
@@ -30,48 +33,36 @@ struct Object
 extern "C" int DAT_0081D640;
 extern "C" void __cdecl sub_0043CE70(int);
 
-class Class_004BA300
-{
-public:
-    void sub_004BA300(int a1, int a2);
+class Class_004BA300 {
+  public:
+    void sub_004BA300(int arg0, int arg1);
 };
 
-void Class_004BA300::sub_004BA300(int a1, int a2)
-{
-    int r_ecx, r_esi;
-
-    r_ecx = (int)this;
-    r_esi = 0;
-    if (a2) {
-        r_esi = a2;
+void Class_004BA300::sub_004BA300(int arg0, int arg1) {
+    int value = 0;
+    if (arg1) {
+        value = arg1;
     }
-    switch (a1) {
+    switch (arg0) {
     case 1:
-        r_ecx = DAT_0081D640;
-        ((Object*)r_ecx)->sub_004B9E00((int)this, r_esi, 1);
+        ((Object *)DAT_0081D640)->sub_004B9E00((int)this, value, 1);
         return;
     case 9:
-        r_ecx = DAT_0081D640;
-        ((Object*)r_ecx)->sub_004B9E00((int)this, r_esi, 4);
+        ((Object *)DAT_0081D640)->sub_004B9E00((int)this, value, 4);
         return;
     case 7:
-        r_ecx = DAT_0081D640;
-        ((Object*)r_ecx)->sub_004B9E00((int)this, r_esi, 2);
+        ((Object *)DAT_0081D640)->sub_004B9E00((int)this, value, 2);
         return;
     case 10:
     case 11:
-        r_ecx = DAT_0081D640;
-        ((Object*)r_ecx)->sub_004BA220((int)this, r_esi);
+        ((Object *)DAT_0081D640)->sub_004BA220((int)this, value);
         return;
     case 13:
         sub_0043CE70((int)this);
     case 8:
-        r_ecx = DAT_0081D640;
-        ((Object*)r_ecx)->sub_004B9E00((int)this, r_esi, 3);
+        ((Object *)DAT_0081D640)->sub_004B9E00((int)this, value, 3);
     default:
-        goto L_90;
+        break;
     }
-L_90:
-    ;
 }
 

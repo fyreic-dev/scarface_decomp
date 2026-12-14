@@ -9,19 +9,20 @@
 
 // ============================================================================
 // [VERIFIED] AIActionSkipIfFail::vfunc_03 (0x0052B9D0, 18 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0052B9D0.cpp --va 0x0052B9D0 --bin pc --match 'vfunc_03@AIActionSkipIfFail@@|vfunc_03@AIActionSkipIfFail@'
 // bin: pc
 // va: 0x0052B9D0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0052B9D0.cpp --va 0x0052B9D0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@AIActionSkipIfFail@@|vfunc_03@AIActionSkipIfFail@' --size 18
+
 // unit: byte twin of xb 0x0011FD70 (AIActionSkipIfFail::vfunc_03): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as AIActionSkipIfFail::vfunc_03 (Proto 0x00104A70), which was matched first;
 // its addresses and names were swapped for this function's.
 // AIActionSkipIfFail::vfunc_03 (Proto 0x0011FD70, 18 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 struct Field08
 {
@@ -41,13 +42,13 @@ public:
 
 int AIActionSkipIfFail::vfunc_03()
 {
-    int r_eax;
+    int result;
 
-    r_eax = m_Field08->sub_00529520();
-    if (!r_eax) {
-        r_eax = 2;
+    result = m_Field08->sub_00529520();
+    if (!result) {
+        result = 2;
     }
-    return r_eax;
+    return result;
 }
 
 // ============================================================================

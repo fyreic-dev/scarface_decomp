@@ -9,17 +9,31 @@
 
 // ============================================================================
 // [VERIFIED] pure3d::ShadowMesh::vfunc_05 (0x006A43A0, 55 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006A43A0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006A43A0.cpp --va 0x006A43A0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@ShadowMesh@pure3d@@|vfunc_05@ShadowMesh@pure3d@' --size 55
+
 // Same machine code as pure3d::ShadowMesh::vfunc_05 (0x00292630), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::ShadowMesh::vfunc_05 (0x006A43A0, 55 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_00683BA0(int);
+};
+
+struct Unk_006A43A0 {
+    int unk00;         /* off 0x0 */
+    char pad_04[0x4C]; /* off 0x4 */
+    bool unk50;        /* off 0x50 */
+    char pad_51[0x3];  /* off 0x51 */
+    int unk54;         /* off 0x54 */
+    char pad_58[0x4];  /* off 0x58 */
 };
 
 extern "C" char DAT_0076BF1C[];
@@ -27,9 +41,8 @@ extern "C" int __cdecl sub_006E97D0(int);
 
 namespace pure3d {
 
-class ShadowMesh
-{
-public:
+class ShadowMesh {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -38,38 +51,59 @@ public:
     virtual int vfunc_05();
 };
 
-int ShadowMesh::vfunc_05()
-{
-    int t1;
+int ShadowMesh::vfunc_05() {
+    int result;
 
-    t1 = sub_006E97D0(88);
-    if (t1) {
-        ((Object*)t1)->sub_00683BA0((int)this);
-        *(bool*)(t1 + 80) = false;
-        *(int*)(t1 + 84) = 0;
-        *(int*)t1 = (int)DAT_0076BF1C;
-        return t1;
+    result = sub_006E97D0(88);
+    if (result) {
+        ((Object *)result)->sub_00683BA0((int)this);
+        ((Unk_006A43A0 *)result)->unk50 = false;
+        ((Unk_006A43A0 *)result)->unk54 = 0;
+        ((Unk_006A43A0 *)result)->unk00 = (int)DAT_0076BF1C;
+        return result;
     }
     return 0;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::ShadowMesh::vfunc_31 (0x006A4470, 36 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006A4470
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006A4470.cpp --va 0x006A4470 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_31@ShadowMesh@pure3d@@|vfunc_31@ShadowMesh@pure3d@' --size 36
+
 // Same machine code as pure3d::ShadowMesh::vfunc_29 (Proto 0x0024F020), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::ShadowMesh::vfunc_31 (Proto 0x006A4470, 36 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 namespace pure3d {
 
-class ShadowMesh
-{
-public:
+struct Unk_006A4470_2 {
+    char pad_00[0x4C]; /* off 0x0 */
+    bool unk4C;        /* off 0x4C */
+    char pad_4D[0x0F]; /* off 0x4D */
+    int unk5C;         /* off 0x5C */
+    int unk60;         /* off 0x60 */
+    int unk64;         /* off 0x64 */
+};
+
+struct Unk_006A4470 {
+    Unk_006A4470_2 *unk00; /* off 0x0 */
+};
+
+struct Unk_006A4470_3 {
+    int unk00; /* off 0x0 */
+    int unk04; /* off 0x4 */
+    int unk08; /* off 0x8 */
+};
+
+class ShadowMesh {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -106,24 +140,31 @@ public:
     int m_Field44; // +0x44
 };
 
-int ShadowMesh::vfunc_31(bool a1, int a2)
-{
-    int t1;
+int ShadowMesh::vfunc_31(bool arg0, int arg1) {
+    Unk_006A4470_2 *result;
+    Unk_006A4470_3 *ptr;
 
-    t1 = *(int*)m_Field44;
-    *(bool*)(*(int*)m_Field44 + 76) = a1;
-    *(int*)(t1 + 92) = *(int*)a2;
-    *(int*)(t1 + 96) = *(int*)(a2 + 4);
-    *(int*)(t1 + 100) = *(int*)(a2 + 8);
-    return t1;
+    result = ((Unk_006A4470 *)m_Field44)->unk00;
+    result->unk4C = arg0;
+    ptr = (Unk_006A4470_3 *)arg1;
+    result->unk5C = ptr->unk00;
+    result->unk60 = ptr->unk04;
+    result->unk64 = ptr->unk08;
+    return (int)result;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::ShadowMesh::vfunc_34 (0x006A44B0, 15 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006A44B0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006A44B0.cpp --va 0x006A44B0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_34@ShadowMesh@pure3d@@|vfunc_34@ShadowMesh@pure3d@' --size 15
+
 // Same machine code as pure3d::ShadowMesh::vfunc_32 (Proto 0x0024F050), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::ShadowMesh::vfunc_34 (Proto 0x006A44B0, 15 bytes)
@@ -132,9 +173,8 @@ int ShadowMesh::vfunc_31(bool a1, int a2)
 
 namespace pure3d {
 
-class ShadowMesh
-{
-public:
+class ShadowMesh {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -174,16 +214,15 @@ public:
     int m_Field44; // +0x44
 };
 
-int ShadowMesh::vfunc_34(int a1)
-{
-    int t1;
+int ShadowMesh::vfunc_34(int a1) {
+    int value;
 
-    t1 = m_Field44;
-    *(int*)(*(int*)m_Field44 + 72) = a1;
-    return t1;
+    value = m_Field44;
+    *(int *)(*(int *)m_Field44 + 72) = a1;
+    return value;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::ShadowMesh::vfunc_30 (0x006A44C0, 10 B)

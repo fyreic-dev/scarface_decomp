@@ -61,21 +61,27 @@ PositionObject* PositionObject::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] PositionObject::vfunc_29 (0x00443320, 24 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00443320.cpp --va 0x00443320 --bin pc --match 'vfunc_29@PositionObject@@|vfunc_29@PositionObject@'
 // bin: pc
 // va: 0x00443320
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00443320.cpp --va 0x00443320 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_29@PositionObject@@|vfunc_29@PositionObject@' --size 24
+
 // unit: byte twin of xb 0x0002A6B0 (PositionObject::vfunc_29): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // PositionObject::vfunc_29 (0x0002A6B0, 24 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-class PositionObject
-{
-public:
+struct Unk_00443320 {
+    int unk00; /* off 0x0 */
+    int unk04; /* off 0x4 */
+    int unk08; /* off 0x8 */
+};
+
+class PositionObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -112,14 +118,15 @@ public:
     int m_Field28; // +0x28
 };
 
-int PositionObject::vfunc_29(int a1)
-{
-    int t1;
+int PositionObject::vfunc_29(int a1) {
+    Unk_00443320 *ptr;
+    int result;
 
-    m_Field20 = *(int*)a1;
-    m_Field24 = *(int*)(a1 + 4);
-    t1 = *(int*)(a1 + 8);
-    m_Field28 = *(int*)(a1 + 8);
-    return t1;
+    ptr = (Unk_00443320 *)a1;
+    m_Field20 = ptr->unk00;
+    m_Field24 = ptr->unk04;
+    result = ptr->unk08;
+    m_Field28 = result;
+    return result;
 }
 

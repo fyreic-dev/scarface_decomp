@@ -11,20 +11,22 @@
 
 // ============================================================================
 // [VERIFIED] DismemberAction::vfunc_08 (0x00418240, 61 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00418240.cpp --va 0x00418240 --bin pc --match 'vfunc_08@DismemberAction@@|vfunc_08@DismemberAction@'
 // bin: pc
 // va: 0x00418240
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00418240.cpp --va 0x00418240 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@DismemberAction@@|vfunc_08@DismemberAction@' --size 61
+
 // unit: byte twin of xb 0x000E4290 (DismemberAction::vfunc_08): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // DismemberAction::vfunc_08 (0x000E4290, 61 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -71,9 +73,13 @@ struct Object
 extern "C" int DAT_00825A78;
 extern "C" void __cdecl sub_004630D0(int);
 
-class DismemberAction
-{
-public:
+struct Unk_00418240 {
+    char pad_00[0x50]; /* off 0x0 */
+    int unk50;         /* off 0x50 */
+};
+
+class DismemberAction {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -87,24 +93,21 @@ public:
     int m_Field0C; // +0x0C
 };
 
-void DismemberAction::vfunc_08()
-{
-    int t1, t2, t3;
+void DismemberAction::vfunc_08() {
+    Object *target;
+    int value;
 
-    t1 = *(int*)(m_Field0C + 80);
-    if (*(int*)(m_Field0C + 80)) {
-        t2 = DAT_00825A78;
-        if (!DAT_00825A78) goto L_3B;
-        if (t1 != t2) goto L_3B;
-        t3 = ((Object*)t1)->vfunc_39();
-        if (t3) {
-            sub_004630D0(t3);
+    target = (Object *)((Unk_00418240 *)m_Field0C)->unk50;
+    if (target) {
+        if (DAT_00825A78 && (int)target == DAT_00825A78) {
+            value = target->vfunc_39();
+            if (value) {
+                sub_004630D0(value);
+            }
+            ((Object *)((Unk_00418240 *)m_Field0C)->unk50)->sub_005732C0();
+            return;
         }
-        ((Object*)*(int*)(m_Field0C + 80))->sub_005732C0();
-        return;
     }
-L_3B:
-    ;
 }
 
 // ============================================================================

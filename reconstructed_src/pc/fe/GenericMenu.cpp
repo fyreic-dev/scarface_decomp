@@ -11,56 +11,61 @@
 
 // ============================================================================
 // [VERIFIED] GenericMenu::vfunc_00 (0x005C4A30, 66 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005C4A30.cpp --va 0x005C4A30 --bin pc --match 'vfunc_00@GenericMenu@@|vfunc_00@GenericMenu@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005C4A30
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005C4A30.cpp --va 0x005C4A30 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@GenericMenu@@|vfunc_00@GenericMenu@' --size 66
+
 // unit: same source as xb 0x001973F0 (GenericMenu::vfunc_00): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
-// GenericMenu::vfunc_00 (0x001973F0, 67 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
-    virtual void vfunc_00(int);
+struct Unk_005C4A30_2 {
+    virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
     virtual void vfunc_03();
     virtual void vfunc_04(int);
 };
 
-class GenericMenu
-{
-public:
+struct Unk_005C4A30_3 {
+    virtual void vfunc_00(int);
+};
+
+struct Unk_005C4A30 {
+    char pad_00[0x04];      /* off 0x00 */
+    Unk_005C4A30_2 **unk04; /* off 0x04 */
+    Unk_005C4A30_2 **unk08; /* off 0x08 */
+    char pad_0C[0x0C];      /* off 0x0C */
+    Unk_005C4A30_3 *unk18;  /* off 0x18 */
+    char pad_1C[0x04];      /* off 0x1C */
+    bool unk20;             /* off 0x20 */
+};
+
+class GenericMenu {
+  public:
     virtual void vfunc_00(int a1);
 };
 
-void GenericMenu::vfunc_00(int a1)
-{
-    int r_ebx, r_edi, r_esi, t1;
+void GenericMenu::vfunc_00(int arg0) {
+    Unk_005C4A30 *self = (Unk_005C4A30 *)this;
+    Unk_005C4A30_2 **ptr = self->unk04;
+    Unk_005C4A30_2 **end = self->unk08;
 
-    r_edi = (int)this;
-    r_esi = *(int*)(r_edi + 4);
-    r_ebx = *(int*)(r_edi + 8);
-    if (r_esi != r_ebx) {
-        do {
-            t1 = *(int*)r_esi;
-            if (*(int*)r_esi) {
-                ((Object*)t1)->vfunc_04(a1);
-            }
-            r_esi += 4;
-        } while (r_esi != r_ebx);
+    for (; ptr != end; ++ptr) {
+        Unk_005C4A30_2 *cur = *ptr;
+        if (cur) {
+            cur->vfunc_04(arg0);
+        }
     }
-    if (*(bool*)(r_edi + 32)) {
-        r_edi = *(int*)(r_edi + 24);
-        if (!r_edi) goto L_3C;
-        ((Object*)r_edi)->vfunc_00(a1);
+    if (self->unk20) {
+        Unk_005C4A30_3 *obj = self->unk18;
+        if (obj) {
+            obj->vfunc_00(arg0);
+        }
     }
-L_3C:
-    ;
 }
 
 // ============================================================================

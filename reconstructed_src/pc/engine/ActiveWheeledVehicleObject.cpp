@@ -198,23 +198,30 @@ void ActiveWheeledVehicleObject::vfunc_10()
 
 // ============================================================================
 // [VERIFIED] ActiveWheeledVehicleObject::vfunc_08 (0x00632BD0, 115 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x00632BD0
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00632BD0.cpp --va 0x00632BD0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@ActiveWheeledVehicleObject@@|vfunc_08@ActiveWheeledVehicleObject@' --size 115
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_00632BD0 (PC 0x00632BD0, 115 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field67C
-{
+struct Unk_00632BD0_2 {
+    char pad_00[0x20];    /* off 0x0 */
+    unsigned short unk20; /* off 0x20 */
+};
+
+struct Field67C {
     void sub_004E5E60(int, unsigned short);
 };
 
-struct Object
-{
+struct Object {
     int sub_004BF5D0(int);
 };
 
@@ -223,9 +230,8 @@ extern "C" int DAT_0082E2C4;
 extern "C" int __cdecl sub_00443A00(int);
 extern "C" void __cdecl sub_006364F0(void);
 
-class Class_00632BD0
-{
-public:
+class Class_00632BD0 {
+  public:
     void sub_00632BD0();
     char m_pad00[0xC];
     int m_Field0C; // +0x0C
@@ -237,14 +243,13 @@ public:
     int m_Field6D4; // +0x6D4
 };
 
-void Class_00632BD0::sub_00632BD0()
-{
-    unsigned short t4;
+void Class_00632BD0::sub_00632BD0() {
+    unsigned short value;
 
     sub_006364F0();
     if (sub_00443A00(m_Field658)) {
-        t4 = *(unsigned short*)(m_Field0C + 32);
-        m_Field67C.sub_004E5E60(sub_00443A00(m_Field658) + 236, t4);
+        value = ((Unk_00632BD0_2 *)m_Field0C)->unk20;
+        m_Field67C.sub_004E5E60(sub_00443A00(m_Field658) + 236, value);
     }
     if (DAT_0082E2C0.sub_004BF5D0(DAT_0082E2C4)) {
         m_Field6D4 = DAT_0082E2C0.sub_004BF5D0(DAT_0082E2C4) + 36;
@@ -437,34 +442,63 @@ ActiveWheeledVehicleObject* ActiveWheeledVehicleObject::vfunc_00(int a1)
 
 // ============================================================================
 // [VERIFIED] ActiveWheeledVehicleObject::vfunc_01 (0x00633A20, 85 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00633A20
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00633A20.cpp --va 0x00633A20 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@ActiveWheeledVehicleObject@@|vfunc_01@ActiveWheeledVehicleObject@' --size 85
+
 // Same machine code as ActiveWheeledVehicleObject::vfunc_01 (0x00214AF0), which was matched first;
 // its addresses and names were swapped for this function's.
-// bin: xb
-// va: 0x00633A20
-// what: Runs the base vehicle update, refreshes a value read from its physics object, then updates its parts with the given value.
-// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
-// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+// origin-what: Runs the base vehicle update, refreshes a value read from its physics object, then updates its parts with the given value.
+// origin-how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// origin-tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
 
-struct C_004c6b90 { int sub_004C6B90(); };
-struct C_004e5520 { double sub_004E5520(unsigned int); };
-struct C_004e60d0 { int sub_004E60D0(unsigned int); };
-struct C_006333E0 { void sub_006333E0(); };
-struct C_006337A0 { void sub_006337A0(unsigned int); };
-struct C_0063a650 { void sub_0063A650(unsigned int); };
+struct Unk_00633A20 {
+    char pad_00[0x20c];  /* off 0x0 */
+    int unk20c;          /* off 0x20c */
+    char pad_210[0x46c]; /* off 0x210 */
+    char unk67c[0x20];   /* off 0x67c */
+    float unk69c;        /* off 0x69c */
+};
 
-extern "C" void __fastcall sub_00633A20(char* value, int unused, int value2)
-{
-    ((C_0063a650*)(int)value)->sub_0063A650((unsigned int)value2);
-    int ptr = (int)value + 1660;
-    int ptr2 = (int)((C_004c6b90*)ptr)->sub_004C6B90();
+struct Unk_00633A20_2 {
+    char pad_00[0x108]; /* off 0x0 */
+    char unk108[4];     /* off 0x108 */
+};
+
+struct C_004c6b90 {
+    int sub_004C6B90();
+};
+struct C_004e5520 {
+    double sub_004E5520(unsigned int);
+};
+struct C_004e60d0 {
+    int sub_004E60D0(unsigned int);
+};
+struct C_006333E0 {
+    void sub_006333E0();
+};
+struct C_006337A0 {
+    void sub_006337A0(unsigned int);
+};
+struct C_0063a650 {
+    void sub_0063A650(unsigned int);
+};
+
+extern "C" void __fastcall sub_00633A20(Unk_00633A20 *arg0, int arg1, int arg2) {
+    ((C_0063a650 *)arg0)->sub_0063A650((unsigned int)arg2);
+    C_004c6b90 *ptr = (C_004c6b90 *)&arg0->unk67c;
+    int ptr2 = ((C_004c6b90 *)ptr)->sub_004C6B90();
     if (ptr2 != 0) {
-        *(float*)((char*)(int)value + 0x69c) = (float)(double)((C_004e5520*)(ptr2 + 264))->sub_004E5520((unsigned int)*(int*)((char*)(int)value + 0x20c));
+        Unk_00633A20_2 *sub = (Unk_00633A20_2 *)ptr2;
+        arg0->unk69c = (float)((C_004e5520 *)&sub->unk108)->sub_004E5520((unsigned int)arg0->unk20c);
     }
-    ((C_006333E0*)(int)value)->sub_006333E0();
-    ((C_006337A0*)(int)value)->sub_006337A0((unsigned int)value2);
-    ((C_004e60d0*)ptr)->sub_004E60D0((unsigned int)value2);
+    ((C_006333E0 *)arg0)->sub_006333E0();
+    ((C_006337A0 *)arg0)->sub_006337A0((unsigned int)arg2);
+    ((C_004e60d0 *)ptr)->sub_004E60D0((unsigned int)arg2);
     return;
 }
 
@@ -776,23 +810,28 @@ void ActiveVehicleObject::vfunc_03()
 
 // ============================================================================
 // [VERIFIED] ActiveWheeledVehicleObject::vfunc_16 (0x0063A960, 63 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x0063A960
-// tool: the portal's starter code (no AI), from the starter fixes in #286
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0063A960.cpp --va 0x0063A960 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_16@ActiveWheeledVehicleObject@@|vfunc_16@ActiveWheeledVehicleObject@' --size 63
 
-// sub_0063A960 (PC 0x0063A960, 63 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// unit: byte twin of xb 0x0021B220 (sub_0021B220): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 extern "C" char DAT_007646A8[];
 extern "C" int __cdecl sub_0049B8C0(int);
 extern "C" int __cdecl sub_004A1140(int);
 
-class Class_0063A960
-{
-public:
+struct Unk_0063A960 {
+    char pad_00[0xD0]; /* off 0x0 */
+    int field_D0;      /* off 0xD0 */
+};
+
+class Class_0063A960 {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -810,32 +849,24 @@ public:
     virtual void vfunc_14();
     virtual void vfunc_15();
     virtual void vfunc_16();
-    virtual int vfunc_17();
-    int sub_0063A960();
-    char m_pad04[0x8];
-    int m_Field0C; // +0x0C
-    char m_pad10[0x4];
-    int m_Field14; // +0x14
-    int m_Field18; // +0x18
+    virtual void vfunc_17();
+    void sub_0063A960();
+    char m_pad04[0x8];       /* off 0x04 */
+    Unk_0063A960 *m_Field0C; /* off 0x0C */
+    char m_pad10[0x4];       /* off 0x10 */
+    int m_Field14;           /* off 0x14 */
+    int m_Field18;           /* off 0x18 */
 };
 
-int Class_0063A960::sub_0063A960()
-{
-    int r_eax;
-
-    r_eax = m_Field0C;
-    r_eax = *(int*)(r_eax + 208);
-    if (r_eax) {
-        if (m_Field18) goto L_3D;
-        r_eax = sub_004A1140(r_eax);
-        m_Field18 = r_eax;
-        r_eax = sub_0049B8C0((int)DAT_007646A8);
-        m_Field14 = r_eax;
-        if (!m_Field18) goto L_3D;
-        return vfunc_17();
+void Class_0063A960::sub_0063A960() {
+    int value = m_Field0C->field_D0;
+    if (value != 0 && m_Field18 == 0) {
+        m_Field18 = sub_004A1140(value);
+        m_Field14 = sub_0049B8C0((int)DAT_007646A8);
+        if (m_Field18 != 0) {
+            vfunc_17();
+        }
     }
-L_3D:
-    return r_eax;
 }
 
 // ============================================================================
@@ -1175,8 +1206,14 @@ void ActiveWheeledVehicleObject::vfunc_14(Class_ObjectCollision& collision, cons
 
 // ============================================================================
 // [VERIFIED] ActiveWheeledVehicleObject::vfunc_15 (0x0063AB70, 24 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0063AB70
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0063AB70.cpp --va 0x0063AB70 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_15@ActiveWheeledVehicleObject@@|vfunc_15@ActiveWheeledVehicleObject@' --size 24
+
 // Same machine code as ActiveWheeledVehicleObject::vfunc_15 (0x0021B8B0), which was matched first;
 // its addresses and names were swapped for this function's.
 // ActiveWheeledVehicleObject::vfunc_15 (0x0063AB70, 24 bytes)
@@ -1185,9 +1222,8 @@ void ActiveWheeledVehicleObject::vfunc_14(Class_ObjectCollision& collision, cons
 
 extern "C" int __cdecl sub_004A0320(int, int);
 
-class ActiveWheeledVehicleObject
-{
-public:
+class ActiveWheeledVehicleObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -1208,14 +1244,13 @@ public:
     int m_Field18; // +0x18
 };
 
-int ActiveWheeledVehicleObject::vfunc_15(int a1)
-{
-    int r_eax;
+int ActiveWheeledVehicleObject::vfunc_15(int a1) {
+    int result;
 
-    r_eax = m_Field18;
-    if (r_eax) {
-        r_eax = sub_004A0320(r_eax, a1);
+    result = m_Field18;
+    if (result) {
+        result = sub_004A0320(result, a1);
     }
-    return r_eax;
+    return result;
 }
 

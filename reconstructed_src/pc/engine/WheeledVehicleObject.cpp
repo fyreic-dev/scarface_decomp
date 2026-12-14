@@ -96,57 +96,63 @@ void* Class_006332D0::sub_006332D0()
 
 // ============================================================================
 // [VERIFIED] WheeledVehicleObject::vfunc_72 (0x00633340, 120 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Rates the wheeled vehicle's physics state as 0, 1 or 2 from a reading, a count against the given limit and a speed check.
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00633340.cpp --va 0x00633340 --bin pc --match 'vfunc_72@WheeledVehicleObject@@|vfunc_72@WheeledVehicleObject@'
 // bin: pc
 // va: 0x00633340
 // what: Rates the wheeled vehicle's physics state as 0, 1 or 2 from a reading, a count against the given limit and a speed check.
-// how: twin
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00633340.cpp --va 0x00633340 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_72@WheeledVehicleObject@@|vfunc_72@WheeledVehicleObject@' --size 120
+
+// origin-what: Rates the wheeled vehicle's physics state as 0, 1 or 2 from a reading, a count against the given limit and a speed check.
+// origin-how: twin
 // unit: same source as xb 0x00213ED0 (WheeledVehicleObject::vfunc_72): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+// origin-tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
 
 extern "C" unsigned char DAT_0072F994[];
 extern "C" unsigned char DAT_007E9D8C[];
-struct C_0009cde0 { int sub_004C36D0(); };
-struct C_000ab360 { double sub_004D0AB0(); };
+struct Unk_00633340_3 {
+    int sub_004C36D0();
+};
+
+struct Unk_00633340_2 {
+    char pad_00[0x2A8];        /* off 0x0 */
+    Unk_00633340_3 *field_2A8; /* off 0x2A8 */
+    char pad_2AC[0x2CC];       /* off 0x2AC */
+    int field_578;             /* off 0x578 */
+    double sub_004D0AB0();
+};
+
+struct Unk_00633340 {
+    char pad_00[0x48];       /* off 0x0 */
+    Unk_00633340_2 field_48; /* off 0x48 */
+    char pad_5C4[0xEC];      /* off 0x5C4 */
+    float field_6B0;         /* off 0x6B0 */
+};
 extern "C" int __cdecl sub_00636650(...);
 
-extern "C" int __stdcall sub_00633340(int a4)
-{
-    int t1004;
-    int t1007;
-    int t1008;
-    int t1009;
-    int t1010;
-    double t4;
-    int t1017;
-    float t1019;
-    int t1020;
-    int t1021;
-    int t1026;
-    int t1030;
-    t1004 = (int)sub_00636650();
-    t1007 = (int)(t1004);
-    if (t1007 != (int)0) {
-        t1008 = (int)(t1007 + (int)72);
-        if (t1008 != (int)0) {
-            t1009 = (int)(*(int*)((char*)(t1008) + 1400));
-            t1010 = (int)(t1008);
-            t4 = (double)((C_000ab360*)(t1010))->sub_004D0AB0();
-            if (!((float)(*(float*)DAT_0072F994) != (float)(t4))) {
-                t1017 = (int)((int)2);
-                return (int)(t1017);
+extern "C" int __stdcall sub_00633340(int arg0) {
+    Unk_00633340 *ptr = (Unk_00633340 *)sub_00636650();
+    if (ptr != 0) {
+        Unk_00633340_2 *ptr2 = &ptr->field_48;
+        if (ptr2 != 0) {
+            int value = ptr2->field_578;
+            double value2 = ptr2->sub_004D0AB0();
+            if (*(float *)DAT_0072F994 == (float)value2) {
+                return 2;
             }
-            if (t1009 >= (int)(a4) || (t1019 = (float)(*(float*)((char*)(t1007) + 1712)), !(!(t1019 > (float)(*(float*)DAT_007E9D8C)) && (t1020 = (int)(*(int*)((char*)(t1008) + 680)), t1021 = (int)((C_0009cde0*)(t1020))->sub_004C36D0(), t1021 < (int)2)))) {
-                t1026 = (int)((int)1);
-                return (int)(t1026);
+            if (value >= arg0 || ptr->field_6B0 > *(float *)DAT_007E9D8C) {
+                return 1;
+            }
+            Unk_00633340_3 *ptr3 = ptr2->field_2A8;
+            if (ptr3->sub_004C36D0() >= 2) {
+                return 1;
             }
         }
     }
-    t1030 = (int)((int)0);
-    return (int)(t1030);
+    return 0;
 }
 
 // ============================================================================

@@ -9,13 +9,16 @@
 
 // ============================================================================
 // [VERIFIED] InvSelectionHUD::InvMenuItem::vfunc_05 (0x005D08E0, 42 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Sends a brightness value derived from a check on the linked object to its display handler.
 // ============================================================================
 // bin: pc
 // va: 0x005D08E0
 // what: Sends a brightness value derived from a check on the linked object to its display handler.
 // tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005D08E0.cpp --va 0x005D08E0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@InvMenuItem@InvSelectionHUD@@|vfunc_05@InvMenuItem@InvSelectionHUD@' --size 42
+
 struct Field34_005D08E0
 {
     virtual void vfunc_00();
@@ -66,8 +69,8 @@ void Class_005D08E0::sub_005D08E0(int a1)
 {
     if (m_Field34) {
         bool b = ((Obj_00401260*)a1)->sub_00401260();
-        int t2 = b ? 255 : 0;
-        m_Field34->vfunc_31(t2, t2, t2);
+        int value = b ? 255 : 0;
+        m_Field34->vfunc_31(value, value, value);
     }
 }
 

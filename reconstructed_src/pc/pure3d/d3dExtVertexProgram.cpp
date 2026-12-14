@@ -261,34 +261,45 @@ int d3dExtVertexProgram::vfunc_05(int a1, int a2)
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtVertexProgram::vfunc_06 (0x0064DD70, 22 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Probably sets a value on a nested linked object and returns this object's link pointer.
 // ============================================================================
 // bin: pc
 // va: 0x0064DD70
 // what: Probably sets a value on a nested linked object and returns this object's link pointer.
-// tool: x86-msvc71-r001 (fine-tuned local model)
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0064DD70.cpp --va 0x0064DD70 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_06@d3dExtVertexProgram@pure3d@@|vfunc_06@d3dExtVertexProgram@pure3d@' --size 22
+
 // Same machine code as sub_0023D210 (0x0023D210), which was matched first;
 // its addresses and names were swapped for this function's.
 // sub_0064DD70 (0x0064DD70, 22 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-class Class_0064DD70
-{
-public:
+struct Unk_0064DD70_2 {
+    char pad_00[0x154]; /* off 0x0 */
+    int unk154;         /* off 0x154 */
+};
+
+struct Unk_0064DD70 {
+    char pad_00[0x2D0]; /* off 0x0 */
+    void *unk2D0;       /* off 0x2D0 */
+};
+
+class Class_0064DD70 {
+  public:
     int sub_0064DD70(int a1);
     char m_pad00[0x4];
     int m_Field04; // +0x04
 };
 
-int Class_0064DD70::sub_0064DD70(int a1)
-{
-    int t1;
+int Class_0064DD70::sub_0064DD70(int a1) {
+    int value;
 
-    t1 = m_Field04;
-    *(int*)(*(int*)(m_Field04 + 720) + 340) = a1;
-    return t1;
+    value = m_Field04;
+    ((Unk_0064DD70_2 *)((Unk_0064DD70 *)m_Field04)->unk2D0)->unk154 = a1;
+    return value;
 }
 
 // ============================================================================

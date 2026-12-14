@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActionState.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActionState.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -98,5 +96,93 @@ ActionState* ActionState::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] ActionState::vfunc_08 (0x0056D3C0, 528 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Processes input button transitions through a timed state machine, starts or cancels context actions, and updates actor flags.
+// ============================================================================
+// bin: pc
+// va: 0x0056D3C0
+// what: Processes input button transitions through a timed state machine, starts or cancels context actions, and updates actor flags.
+// tool: gpt-6.1-sol
+// how: read
+
+typedef unsigned U32;
+struct Child {void sub_0040B250();};
+struct Linked {char pad[376];Child* child;};
+struct Buttons {char pad[28];short a;char pad2[28];short b;};
+struct Input {
+ char pad[428];Linked* linked;Buttons buttons;
+ bool sub_00572C30();bool sub_00572E30();bool sub_00572880();
+ bool sub_00572CA0();bool sub_00572CB0();
+ void sub_00574990(int);int sub_00572250();
+};
+struct Context{
+ char pad[48];int state;
+ bool sub_0056C130();void sub_0056C420();void sub_0056C5F0();bool sub_0056B940();
+};
+struct Timer{char pad[44];U32 now;};
+struct Delta{int pad;U32 dt;};
+extern "C" Input* DAT_00825A78;
+extern "C" Timer* DAT_0080AC04;
+extern "C" U32 DAT_008258F0,DAT_007CF298;
+extern "C" int DAT_007CF5B8;
+extern "C" Context* __cdecl sub_0056C6E0();
+struct Obj{
+ char pad[48];U32 state,time,timer;bool flag1,flag2;
+ void sub_0056BC00(int,Buttons*,Input*);
+ void sub_0056D3C0(Delta*);
+};
+void Obj::sub_0056D3C0(Delta* dt){
+ Input* input=DAT_00825A78;
+ if(!input || input->sub_00572C30()) return;
+ Buttons* buttons=&input->buttons;
+ bool held=input->sub_00572E30();
+ if(input->sub_00572880() || held){
+ if(held && buttons->a==1)sub_0056BC00(2,buttons,input);
+ state=0;
+ return;
+ }
+ switch(state){
+ case 0:{
+ bool valid=false;
+ Context* ctx=sub_0056C6E0();
+ if(ctx && ctx->sub_0056C130()) valid=true;
+ U32 now=DAT_0080AC04->now;
+ if(valid){
+ if(buttons->b==1)time=now;
+ if(time+250>now && buttons->b==3){
+ if(ctx){state=1;ctx->sub_0056C420();}
+ return;
+ }
+ }
+ if(buttons->a==1)sub_0056BC00(0,buttons,input);
+ break;}
+ case 1:{
+ Context* ctx=sub_0056C6E0();
+ if(!ctx)return;
+ if(!ctx->state)state=0;
+ if(buttons->b==1){state=0;ctx->sub_0056C5F0();}
+ if(!ctx->sub_0056B940()){state=0;ctx->sub_0056C5F0();}
+ break;}
+ case 2:
+ case 3:
+ timer+=dt->dt;
+ if(!flag2 && timer>=DAT_008258F0){
+ flag1=true;
+ if(input->sub_00572CA0() || input->sub_00572CB0()){
+ flag2=true;
+ input->sub_00574990(0);
+ state=3;
+ Linked* l=input->linked;
+ if(l && l->child)l->child->sub_0040B250();
+ }
+ }
+ if(state==3){if(timer>DAT_007CF298)state=0;}
+ else if(timer>DAT_007CF298 && input->sub_00572250()>=DAT_007CF5B8)state=0;
+ break;
+ }
 }
 

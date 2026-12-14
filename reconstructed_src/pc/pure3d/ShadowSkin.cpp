@@ -9,17 +9,31 @@
 
 // ============================================================================
 // [VERIFIED] pure3d::ShadowSkin::vfunc_05 (0x006A4430, 55 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006A4430
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006A4430.cpp --va 0x006A4430 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@ShadowSkin@pure3d@@|vfunc_05@ShadowSkin@pure3d@' --size 55
+
 // Same machine code as pure3d::ShadowMesh::vfunc_05 (0x00292630), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::ShadowSkin::vfunc_05 (0x006A4430, 55 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_00683BA0(int);
+};
+
+struct Unk_006A4430 {
+    int unk00;         /* off 0x0 */
+    char pad_04[0x4C]; /* off 0x4 */
+    bool unk50;        /* off 0x50 */
+    char pad_51[0x3];  /* off 0x51 */
+    int unk54;         /* off 0x54 */
+    char pad_58[0x4];  /* off 0x58 */
 };
 
 extern "C" char DAT_0076BFAC[];
@@ -27,9 +41,8 @@ extern "C" int __cdecl sub_006E97D0(int);
 
 namespace pure3d {
 
-class ShadowSkin
-{
-public:
+class ShadowSkin {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -38,22 +51,21 @@ public:
     virtual int vfunc_05();
 };
 
-int ShadowSkin::vfunc_05()
-{
-    int t1;
+int ShadowSkin::vfunc_05() {
+    int result;
 
-    t1 = sub_006E97D0(88);
-    if (t1) {
-        ((Object*)t1)->sub_00683BA0((int)this);
-        *(bool*)(t1 + 80) = false;
-        *(int*)(t1 + 84) = 0;
-        *(int*)t1 = (int)DAT_0076BFAC;
-        return t1;
+    result = sub_006E97D0(88);
+    if (result) {
+        ((Object *)result)->sub_00683BA0((int)this);
+        ((Unk_006A4430 *)result)->unk50 = false;
+        ((Unk_006A4430 *)result)->unk54 = 0;
+        ((Unk_006A4430 *)result)->unk00 = (int)DAT_0076BFAC;
+        return result;
     }
     return 0;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::ShadowSkin::vfunc_35 (0x006A44A0, 10 B)

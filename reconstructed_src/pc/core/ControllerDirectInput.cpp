@@ -843,19 +843,22 @@ bool ControllerDirectInput::IsConnected()
 
 // ============================================================================
 // [VERIFIED] core::ControllerDirectInput::vfunc_07 (0x006DE000, 21 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006DE000
-// what: 
-// tool: the portal's starter code (no AI)
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006DE000.cpp --va 0x006DE000 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_07@ControllerDirectInput@core@@|vfunc_07@ControllerDirectInput@core@' --size 21
+
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
 // core::ControllerDirectInput::vfunc_07 (PC 0x006DE000, 21 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -871,9 +874,8 @@ extern "C" char DAT_00771830[];
 
 namespace core {
 
-class ControllerDirectInput
-{
-public:
+class ControllerDirectInput {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -886,33 +888,35 @@ public:
     int m_Field27C; // +0x27C
 };
 
-int ControllerDirectInput::vfunc_07()
-{
-    int t1;
+int ControllerDirectInput::vfunc_07() {
+    int value;
 
-    t1 = m_Field27C;
+    value = m_Field27C;
     if (m_Field27C) {
-        return ((Object*)t1)->vfunc_08();
+        return ((Object *)value)->vfunc_08();
     }
     return (int)DAT_00771830;
 }
 
-}
+} // namespace core
 
 // ============================================================================
 // [VERIFIED] core::ControllerDirectInput::vfunc_21 (0x006DE020, 74 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006DE020
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006DE020.cpp --va 0x006DE020 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_21@ControllerDirectInput@core@@|vfunc_21@ControllerDirectInput@core@' --size 74
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_006DE020 (PC 0x006DE020, 74 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_006DE020 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual int vfunc_02();
@@ -941,38 +945,56 @@ struct Object
     virtual int __stdcall vfunc_25();
 };
 
-class Class_006DE020
-{
-public:
-    int sub_006DE020();
+struct Unk_006DE020_2 {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual int vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual int __stdcall vfunc_07();
+    virtual void vfunc_08();
+    virtual int vfunc_09();
+    char pad_04[0x198];   /* off 0x4 */
+    Unk_006DE020_2 *next; /* off 0x19C */
 };
 
-int Class_006DE020::sub_006DE020()
-{
-    int r_eax, r_esi;
+class Class_006DE020 {
+  public:
+    int sub_006DE020();
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual int vfunc_02();
+    char pad_04[0x25C];     /* off 0x4 */
+    Unk_006DE020 *unk260;   /* off 0x260 */
+    char pad_264[0xC];      /* off 0x264 */
+    Unk_006DE020_2 *unk270; /* off 0x270 */
+};
 
-    r_esi = (int)this;
-    r_eax = *(int*)r_esi;
-    r_eax = ((Object*)r_esi)->vfunc_02();
-    if (r_eax <= 1) goto L_48;
-    r_eax = *(int*)(r_esi + 608);
-    if (r_eax) {
-        r_eax = ((Object*)r_eax)->vfunc_07();
-        if (r_eax < 0) goto L_2D;
-        r_eax = *(int*)(r_esi + 608);
-        r_eax = ((Object*)r_eax)->vfunc_25();
+int Class_006DE020::sub_006DE020() {
+    int result;
+    int ptr = (int)this;
+
+    result = ((Class_006DE020 *)ptr)->vfunc_02();
+    if (result > 1) {
+        result = (int)((Class_006DE020 *)ptr)->unk260;
+        if (result) {
+            result = ((Unk_006DE020 *)result)->vfunc_07();
+            if (result >= 0) {
+                result = (int)((Class_006DE020 *)ptr)->unk260;
+                result = ((Unk_006DE020 *)result)->vfunc_25();
+            }
+        }
+        ptr = (int)((Class_006DE020 *)ptr)->unk270;
+        if (ptr) {
+            do {
+                result = ((Unk_006DE020_2 *)ptr)->vfunc_09();
+                ptr = (int)((Unk_006DE020_2 *)ptr)->next;
+            } while (ptr);
+        }
     }
-L_2D:
-    r_esi = *(int*)(r_esi + 624);
-    if (r_esi) {
-        do {
-            r_eax = *(int*)r_esi;
-            r_eax = ((Object*)r_esi)->vfunc_09();
-            r_esi = *(int*)(r_esi + 412);
-        } while (r_esi);
-    }
-L_48:
-    return r_eax;
+    return result;
 }
 
 // ============================================================================

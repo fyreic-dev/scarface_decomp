@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/StringChannel.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/StringChannel.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -36,6 +34,71 @@ void* StringChannel::vfunc_02()
     return DAT_00525453;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::StringChannel::vfunc_01 (0x00670510, 112 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Destroys and frees owned array storage or releases the external allocator, clears buffer pointers, and resets ownership state.
+// ============================================================================
+// bin: pc
+// va: 0x00670510
+// what: Destroys and frees owned array storage or releases the external allocator, clears buffer pointers, and resets ownership state.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Object {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    void sub_005E1BB0();
+};
+extern "C" void __cdecl OperatorDelete(int);
+class Class_00670510 {
+  public:
+    void sub_00670510();
+    char pad00[0xC];
+    int m_Field0C;
+    char pad10[4];
+    int m_Field14;
+    int m_Field18;
+};
+void Class_00670510::sub_00670510() {
+    int count;
+    int cursor;
+    int value = 0;
+    int value2;
+    if (!m_Field0C) {
+        value2 = m_Field18;
+        if (value2) {
+            count = *(int *)(value2 - 4);
+            cursor = value2 - 4;
+            value2 = value2 + count * 4;
+            count -= 1;
+            if (0 <= count) {
+                value = count + 1;
+                do {
+                    value2 -= 4;
+                    ((Object *)value2)->sub_005E1BB0();
+                    value -= 1;
+                } while (value);
+                value = 0;
+            }
+            OperatorDelete(cursor);
+        }
+    }
+    m_Field18 = 0;
+    int *field = (int *)&m_Field0C;
+    if (m_Field0C == 0) {
+        OperatorDelete(m_Field14);
+        m_Field14 = 0;
+        return;
+    }
+    value2 = *field;
+    if (value2) {
+        ((Object *)value2)->vfunc_01();
+        *field = 0;
+    }
+    m_Field14 = 0;
 }
 
 // ============================================================================

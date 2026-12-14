@@ -9,8 +9,14 @@
 
 // ============================================================================
 // [VERIFIED] AICommands::Cmd_Engage::vfunc_06 (0x0053BF80, 80 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0053BF80
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0053BF80.cpp --va 0x0053BF80 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_06@Cmd_Engage@AICommands@@|vfunc_06@Cmd_Engage@AICommands@' --size 80
+
 // Same machine code as AICommands::Cmd_Engage::vfunc_06 (0x0012E480), which was matched first;
 // its addresses and names were swapped for this function's.
 // AICommands::Cmd_Engage::vfunc_06 (0x0053BF80, 80 bytes)
@@ -24,9 +30,8 @@ extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
 
 namespace AICommands {
 
-class Cmd_Engage
-{
-public:
+class Cmd_Engage {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -38,30 +43,40 @@ public:
     int m_Field08; // +0x08
 };
 
-void Cmd_Engage::vfunc_06(int a1, int a2, int a3)
-{
-    int r_esi, t1, t2;
+struct Unk_0053BF80 {
+    char pad_00[0x54]; /* off 0x0 */
+    bool field_54;     /* off 0x54 */
+    char pad_55[0x7F]; /* off 0x55 */
+    bool field_D4;     /* off 0xD4 */
+};
+
+void Cmd_Engage::vfunc_06(int a1, int a2, int a3) {
+    Unk_0053BF80 *ptr;
 
     if (m_Field08 != -1) {
-        r_esi = a3;
-        t1 = sub_007027CC(a3, 0, (int)DAT_007C89A0, (int)DAT_007C91BC, 0);
-        if (t1) {
-            *(bool*)(t1 + 212) = false;
+        ptr = (Unk_0053BF80 *)sub_007027CC(a3, 0, (int)DAT_007C89A0, (int)DAT_007C91BC, 0);
+        if (ptr) {
+            ptr->field_D4 = false;
         }
-        t2 = sub_007027CC(r_esi, 0, (int)DAT_007C89A0, (int)DAT_007C923C, 0);
-        if (!t2) goto L_4D;
-        *(bool*)(t2 + 84) = false;
+        ptr = (Unk_0053BF80 *)sub_007027CC(a3, 0, (int)DAT_007C89A0, (int)DAT_007C923C, 0);
+        if (ptr) {
+            ptr->field_54 = false;
+        }
     }
-L_4D:
-    ;
 }
 
-}
+} // namespace AICommands
 
 // ============================================================================
 // [VERIFIED] AICommands::Cmd_Engage::vfunc_08 (0x0053BFD0, 80 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0053BFD0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0053BFD0.cpp --va 0x0053BFD0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@Cmd_Engage@AICommands@@|vfunc_08@Cmd_Engage@AICommands@' --size 80
+
 // Same machine code as AICommands::Cmd_Engage::vfunc_08 (0x0012E4D0), which was matched first;
 // its addresses and names were swapped for this function's.
 // AICommands::Cmd_Engage::vfunc_08 (0x0053BFD0, 80 bytes)
@@ -75,9 +90,8 @@ extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
 
 namespace AICommands {
 
-class Cmd_Engage
-{
-public:
+class Cmd_Engage {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -91,25 +105,29 @@ public:
     int m_Field08; // +0x08
 };
 
-void Cmd_Engage::vfunc_08(int a1, int a2, int a3)
-{
-    int r_esi, t1, t2;
+struct Unk_0053BFD0 {
+    char pad_00[0x54]; /* off 0x0 */
+    bool field_54;     /* off 0x54 */
+    char pad_55[0x7F]; /* off 0x55 */
+    bool field_D4;     /* off 0xD4 */
+};
+
+void Cmd_Engage::vfunc_08(int a1, int a2, int a3) {
+    Unk_0053BFD0 *ptr;
 
     if (m_Field08 != -1) {
-        r_esi = a3;
-        t1 = sub_007027CC(a3, 0, (int)DAT_007C89A0, (int)DAT_007C91BC, 0);
-        if (t1) {
-            *(bool*)(t1 + 212) = true;
+        ptr = (Unk_0053BFD0 *)sub_007027CC(a3, 0, (int)DAT_007C89A0, (int)DAT_007C91BC, 0);
+        if (ptr) {
+            ptr->field_D4 = true;
         }
-        t2 = sub_007027CC(r_esi, 0, (int)DAT_007C89A0, (int)DAT_007C923C, 0);
-        if (!t2) goto L_4D;
-        *(bool*)(t2 + 84) = true;
+        ptr = (Unk_0053BFD0 *)sub_007027CC(a3, 0, (int)DAT_007C89A0, (int)DAT_007C923C, 0);
+        if (ptr) {
+            ptr->field_54 = true;
+        }
     }
-L_4D:
-    ;
 }
 
-}
+} // namespace AICommands
 
 // ============================================================================
 // [VERIFIED] AICommands::Cmd_Engage::vfunc_04 (0x0053C840, 110 B)

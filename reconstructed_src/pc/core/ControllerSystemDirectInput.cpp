@@ -216,22 +216,25 @@ void Obj::sub_006DE550() {
 
 // ============================================================================
 // [VERIFIED] core::ControllerSystemDirectInput::vfunc_12 (0x006DE590, 19 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns the value at +0x20 and clears it if it equals the one passed in.
 // ============================================================================
 // bin: pc
 // va: 0x006DE590
 // what: Returns the value at +0x20 and clears it if it equals the one passed in.
-// tool: Claude Opus 5.5 (transplanted from proto:0x00205BB0, nearest by portal/tools/similar.py)
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006DE590.cpp --va 0x006DE590 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_12@ControllerSystemDirectInput@core@@|vfunc_12@ControllerSystemDirectInput@core@' --size 19
+
+// origin-what: Returns the value at +0x20 and clears it if it equals the one passed in.
+// origin-tool: Claude Opus 5.5 (transplanted from proto:0x00205BB0, nearest by portal/tools/similar.py)
 // core::ControllerSystemDirectInput::vfunc_12
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-
 namespace core {
-class ControllerSystemDirectInput
-{
-public:
+class ControllerSystemDirectInput {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -249,17 +252,16 @@ public:
     int m_Field20; // +0x20
 };
 
-int ControllerSystemDirectInput::vfunc_12(int a1)
-{
-    int r_eax;
+int ControllerSystemDirectInput::vfunc_12(int a1) {
+    int result;
 
-    r_eax = m_Field20;
-    if (r_eax == a1) {
+    result = m_Field20;
+    if (result == a1) {
         m_Field20 = 0;
     }
-    return r_eax;
+    return result;
 }
-}
+} // namespace core
 
 // ============================================================================
 // [VERIFIED] core::ControllerSystemDirectInput::vfunc_06 (0x006DE5B0, 103 B)
@@ -315,19 +317,15 @@ ControllerDirectInput* ControllerSystemDirectInput::vfunc_06(const char* name)
 
 // ============================================================================
 // [VERIFIED] core::ControllerSystemDirectInput::vfunc_09 (0x006DE620, 44 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006DE620
-// what: 
-// tool: the portal's starter code (no AI)
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006DE620.cpp --va 0x006DE620 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_09@ControllerSystemDirectInput@core@@|vfunc_09@ControllerSystemDirectInput@core@' --size 44
 
-// core::ControllerSystemDirectInput::vfunc_09 (PC 0x006DE620, 44 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
+struct Unk_006DE620 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -348,13 +346,14 @@ struct Object
     virtual void vfunc_17();
     virtual void vfunc_18();
     virtual void vfunc_19(int, int);
+    char pad_04[0x27C]; /* off 0x4 */
+    Unk_006DE620 *next; /* off 0x280 */
 };
 
 namespace core {
 
-class ControllerSystemDirectInput
-{
-public:
+class ControllerSystemDirectInput {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -371,21 +370,16 @@ public:
     int m_Field28; // +0x28
 };
 
-void ControllerSystemDirectInput::vfunc_09(int a1)
-{
-    int r_ebx, r_esi;
+void ControllerSystemDirectInput::vfunc_09(int arg0) {
+    Unk_006DE620 *ptr = (Unk_006DE620 *)m_Field28;
 
-    r_esi = m_Field28;
-    if (r_esi) {
-        r_ebx = a1;
-        do {
-            ((Object*)r_esi)->vfunc_19(r_ebx, m_Field18);
-            r_esi = *(int*)(r_esi + 640);
-        } while (r_esi);
+    while (ptr) {
+        ptr->vfunc_19(arg0, m_Field18);
+        ptr = ptr->next;
     }
 }
 
-}
+} // namespace core
 
 // ============================================================================
 // [VERIFIED] core::ControllerSystemDirectInput::vfunc_05 (0x006DE650, 38 B)

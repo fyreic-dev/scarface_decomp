@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/TargaHandler.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/TargaHandler.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -236,5 +236,109 @@ bool Class_0068AE30::sub_0068AE30(const char* s)
         return 1;
     }
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::TargaHandler::vfunc_04 (0x0068AF80, 553 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Creates or reuses a stream, loads an asset by type, assigns its name, inserts it into a container, and completes the request.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0068AF80.cpp --va 0x0068AF80 --bin pc --match sub_0068AF80@Obj
+// bin: pc
+// what: Creates or reuses a stream, loads an asset by type, assigns its name, inserts it into a container, and completes the request.
+// va: 0x0068AF80
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void* __cdecl sub_006E97E0(unsigned,int);
+extern "C" char* __cdecl strcpy(char*,const char*);
+extern "C" void __cdecl sub_006680D0(char*,const char*);
+extern "C" char DAT_0076A32C[],DAT_0076A4B0[];
+extern "C" void* __cdecl OperatorNew_Lib(unsigned);
+struct Asset{virtual void add();
+virtual void release();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void name(const char*);
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17();
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual void v24();
+virtual void v25();
+virtual void v26();
+virtual void v27();
+virtual void v28();
+virtual void v29();
+virtual void v30();
+virtual void v31();
+virtual void v32();
+virtual void attach(void*);
+ int ref,id;
+};
+struct Filename {char name[256];Asset*stream;int pad;int allocation;};
+struct Container{Container* sub_006E9970(int);void sub_006E9A10(int,Asset*);};
+struct radLoadUpdatableRequest{
+ Asset* sub_0041EF40();void SetStream(Asset*);void sub_006EB4B0(Container*);
+};
+struct Stream:Asset{Stream* sub_006EAEE0(Filename*,radLoadUpdatableRequest*,int);};
+struct Desc{void* vtable;Asset* result;int a[5];Desc(){vtable=DAT_0076A4B0;result=0;for(int i=0;i<5;i++)a[i]=0;}};
+struct BigDesc:Desc{int a28,a32,a36,a40,a44,a48;BigDesc(){vtable=DAT_0076A32C;a28=0;a32=8;a36=0;a40=0;a44=0;a48=0;}};
+struct Worker{char pad[156];Worker* sub_0068E7E0(Asset*,int,int,int,int,int);};
+struct Made:Asset{char pad[68];Made* sub_0068DA00();};
+struct Obj {
+ virtual void f0();virtual void f1();virtual void f2();virtual void f3();virtual void f4();virtual void f5();virtual void f6();virtual void f7();virtual void f8();virtual void f9();virtual void load(Asset*,Desc*);virtual void f11();virtual void f12();virtual void f13();virtual void f14();virtual void f15();virtual __declspec(nothrow) int setting();
+ int pad;int type;bool literal;char rest[3];int param1,param2;
+ void sub_0068AF80(Filename*,radLoadUpdatableRequest*);
+};
+void Obj::sub_0068AF80(Filename* filename,radLoadUpdatableRequest* request){
+ Asset* stream=request->sub_0041EF40();
+ if(!stream){
+ stream=(Asset*)sub_006E97E0(68,1);
+ if(stream)stream=((Stream*)stream)->sub_006EAEE0(filename,request,1);else stream=0;
+ request->SetStream(stream);
+ }
+ filename->stream=stream;stream->add();
+ char name[256];
+ if(literal)strcpy(name,filename->name);else sub_006680D0(name,filename->name);
+ Container* container=(Container*)sub_006E97E0(20,filename->allocation);
+ if(container)container=container->sub_006E9970(1024);else container=0;
+ if(type==1){
+ BigDesc d;load(stream,&d);
+ Asset* a=d.result;
+ if(a){a->name(name);container->sub_006E9A10(a->id,a);}
+ }else if(type==0){
+ Desc d;load(stream,&d);
+ Asset* a=d.result;
+ if(a){a->name(name);container->sub_006E9A10(a->id,a);}
+ }else if(type==2){
+ Desc d;load(stream,&d);
+ Asset* a=d.result;
+ if(a){
+ Worker* worker=(Worker*)OperatorNew_Lib(156);
+ if(worker)worker=worker->sub_0068E7E0(a,0,1,param1,param2,setting());else worker=0;
+ Made* made=(Made*)OperatorNew_Lib(80);
+ if(made)made=made->sub_0068DA00();else made=0;
+ made->attach(worker);made->name(name);
+ container->sub_006E9A10(made->id,made);
+ a->release();
+ }
+ }
+ stream->release();request->sub_006EB4B0(container);
 }
 

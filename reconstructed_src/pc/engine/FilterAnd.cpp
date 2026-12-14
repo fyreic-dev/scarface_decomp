@@ -9,13 +9,16 @@
 
 // ============================================================================
 // [VERIFIED] FilterAnd::vfunc_00 (0x0051F410, 49 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0051F410.cpp --va 0x0051F410 --bin pc --match 'vfunc_00@FilterAnd@@|vfunc_00@FilterAnd@'
 // bin: pc
 // va: 0x0051F410
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0051F410.cpp --va 0x0051F410 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@FilterAnd@@|vfunc_00@FilterAnd@' --size 49
+
 // unit: byte twin of xb 0x001161F0 (FilterAnd::vfunc_00): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // FilterAnd::vfunc_00 (0x001161F0, 49 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -42,10 +45,10 @@ public:
 int FilterAnd::vfunc_00(int a1)
 {
     if (m_Field04->vfunc_00(a1)) {
-        if (!m_Field08->vfunc_00(a1)) goto L_2A;
-        return 1;
+        if (m_Field08->vfunc_00(a1)) {
+            return 1;
+        }
     }
-L_2A:
     return 0;
 }
 

@@ -9,12 +9,16 @@
 
 // ============================================================================
 // [VERIFIED] content::LoadStream::vfunc_03 (0x006EAC60, 70 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006EAC60
-// what: 
-// tool: the portal's starter code (no AI)
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006EAC60.cpp --va 0x006EAC60 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@LoadStream@content@@|vfunc_03@LoadStream@content@' --size 70
+
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
 // content::LoadStream::vfunc_03 (PC 0x006EAC60, 70 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -49,17 +53,13 @@ public:
 
 LoadStream* LoadStream::vfunc_03(int a1)
 {
-    int t2, t4;
-
     *(int*)this = (int)DAT_0077240C;
     sub_006EA9E0();
-    t2 = m_Field08;
     if (m_Field08) {
-        ((Object*)t2)->vfunc_01();
+        ((Object*)m_Field08)->vfunc_01();
     }
-    t4 = m_Field24;
     if (m_Field24) {
-        sub_006DC500(t4);
+        sub_006DC500(m_Field24);
     }
     *(int*)this = (int)DAT_0073523C;
     if (a1 & 1) {

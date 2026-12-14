@@ -83,32 +83,38 @@ void Class_005128F0::sub_005128F0()
 
 // ============================================================================
 // [VERIFIED] AITask_ReactToStaggeredStimInStationaryVehicle::vfunc_41 (0x005129C0, 42 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Calls helpers on linked objects and sets a flag byte to 1.
 // ============================================================================
 // bin: pc
 // va: 0x005129C0
 // what: Calls helpers on linked objects and sets a flag byte to 1.
 // tool: claude-haiku
-extern "C" int __fastcall sub_0050D6B0(void* self);
-extern "C" int __fastcall sub_0050D6C0(void* self);
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005129C0.cpp --va 0x005129C0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_41@AITask_ReactToStaggeredStimInStationaryVehicle@@|vfunc_41@AITask_ReactToStaggeredStimInStationaryVehicle@' --size 42
+
+extern "C" int __fastcall sub_0050D6B0(void *self);
+extern "C" int __fastcall sub_0050D6C0(void *self);
 extern "C" int __fastcall sub_00574010(int self);
 extern "C" void __fastcall sub_0050B3F0(int self);
 
-class Class_005129C0
-{
-public:
+struct Unk_005129C0_2 {
+    char pad_00[0x572];   /* off 0x0 */
+    unsigned char unk572; /* off 0x572 */
+};
+
+class Class_005129C0 {
+  public:
     void sub_005129C0();
 };
 
-void Class_005129C0::sub_005129C0()
-{
-    int t1;
+void Class_005129C0::sub_005129C0() {
+    int value;
 
-    t1 = sub_0050D6B0(this);
-    t1 = sub_00574010(t1);
-    sub_0050B3F0(t1 + 0x3EC);
-    *(unsigned char*)(sub_0050D6C0(this) + 0x572) = 1;
+    value = sub_0050D6B0(this);
+    value = sub_00574010(value);
+    sub_0050B3F0(value + 0x3EC);
+    ((Unk_005129C0_2 *)sub_0050D6C0(this))->unk572 = 1;
 }
 
 // ============================================================================

@@ -11,16 +11,19 @@
 
 // ============================================================================
 // [VERIFIED] MapHUD2::vfunc_37 (0x005A8C70, 87 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005A8C70
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005A8C70.cpp --va 0x005A8C70 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_37@MapHUD2@@|vfunc_37@MapHUD2@' --size 87
+
 // Same machine code as MapHUD2::vfunc_37 (0x001A5B20), which was matched first;
 // its addresses and names were swapped for this function's.
 // MapHUD2::vfunc_37 (0x005A8C70, 87 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -41,12 +44,19 @@ struct Object
     virtual void vfunc_17(int);
 };
 
+struct Unk_005A8C70 {
+    char pad_00[0x68]; /* off 0x00 */
+    Object *field_68;  /* off 0x68 */
+    Object *field_6C;  /* off 0x6C */
+    Object *field_70;  /* off 0x70 */
+    Object *field_74;  /* off 0x74 */
+};
+
 extern "C" bool __stdcall sub_005A4580(int, int);
 extern "C" void __cdecl sub_005ADA90(int);
 
-class MapHUD2
-{
-public:
+class MapHUD2 {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -87,20 +97,19 @@ public:
     virtual bool vfunc_37(int a1, int a2);
 };
 
-bool MapHUD2::vfunc_37(int a1, int a2)
-{
-    int r_esi;
+bool MapHUD2::vfunc_37(int arg0, int arg1) {
+    Unk_005A8C70 *self = (Unk_005A8C70 *)this;
+    Object *obj;
 
-    r_esi = (int)this;
-    if (sub_005A4580(a1, 0)) {
+    if (sub_005A4580(arg0, 0)) {
         return true;
     }
-    ((Object*)*(int*)(r_esi + 112))->vfunc_17(a1);
-    ((Object*)*(int*)(r_esi + 104))->vfunc_17(a1);
-    ((Object*)*(int*)(r_esi + 108))->vfunc_17(a1);
-    r_esi = *(int*)(r_esi + 116);
-    ((Object*)r_esi)->vfunc_17(0);
-    if ((unsigned char)a1) {
+    self->field_70->vfunc_17(arg0);
+    self->field_68->vfunc_17(arg0);
+    self->field_6C->vfunc_17(arg0);
+    obj = self->field_74;
+    obj->vfunc_17(0);
+    if ((unsigned char)arg0) {
         sub_005ADA90(1);
     }
     return false;

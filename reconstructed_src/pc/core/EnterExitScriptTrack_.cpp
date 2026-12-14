@@ -88,8 +88,14 @@ template <> int FightTree::FightActionController<fight::EnterExitScriptTrack>::v
 
 // ============================================================================
 // [VERIFIED] FightTree::FightActionController<fight::EnterExitScriptTrack>::vfunc_08 (0x00645430, 25 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00645430
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00645430.cpp --va 0x00645430 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@?$FightActionController@VEnterExitScriptTrack@fight@@@FightTree@@|vfunc_08@?$FightActionController@' --size 25
+
 // Same machine code as FightTree::FightActionController<fight::EnterExitScriptTrack>::vfunc_08 (Proto 0x001F8300), which was matched first;
 // its addresses and names were swapped for this function's.
 // FightTree::FightActionController<fight::EnterExitScriptTrack>::vfunc_08 (Proto 0x00645430, 25 bytes)
@@ -98,12 +104,13 @@ template <> int FightTree::FightActionController<fight::EnterExitScriptTrack>::v
 
 extern "C" int DAT_007EB964[];
 
-namespace fight { class EnterExitScriptTrack; }
+namespace fight {
+class EnterExitScriptTrack;
+}
 
-namespace FightTree { 
-template <class T0> class FightActionController
-{
-public:
+namespace FightTree {
+template <class T0> class FightActionController {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -114,18 +121,17 @@ public:
     virtual void vfunc_07();
     virtual int vfunc_08(int a1);
 };
-}
+} // namespace FightTree
 
-template <> int FightTree::FightActionController<fight::EnterExitScriptTrack>::vfunc_08(int a1)
-{
-    int r_eax;
+template <> int FightTree::FightActionController<fight::EnterExitScriptTrack>::vfunc_08(int arg0) {
+    int result;
 
-    r_eax = 0;
-    if (a1 >= 0) {
-        if ((unsigned int)a1 >= (unsigned int)2) goto L_16;
-        r_eax = DAT_007EB964[a1];
+    result = 0;
+    if (arg0 >= 0) {
+        if ((unsigned int)arg0 < (unsigned int)2) {
+            result = DAT_007EB964[arg0];
+        }
     }
-L_16:
-    return r_eax;
+    return result;
 }
 

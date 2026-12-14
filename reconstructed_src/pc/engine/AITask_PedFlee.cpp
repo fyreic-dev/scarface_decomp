@@ -109,30 +109,31 @@ return Pos(f.v);
 
 // ============================================================================
 // [VERIFIED] AITask_PedFlee::vfunc_39 (0x00511F90, 99 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x00511F90
-// tool: the portal's starter code (no AI), from the starter fixes in #286
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00511F90.cpp --va 0x00511F90 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_39@AITask_PedFlee@@|vfunc_39@AITask_PedFlee@' --size 99
 
-// sub_00511F90 (PC 0x00511F90, 99 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
+struct Object {
     void sub_004FA500(int);
     void sub_00570BC0();
     bool sub_00572C30();
     void sub_00577040(int, int);
 };
 
+struct Unk_00511F90_2 {
+    char pad_00[0x1B0]; /* off 0x0 */
+    Object unk1B0;      /* off 0x1B0 */
+};
+
 extern "C" int __cdecl sub_0050D6B0(void);
 extern "C" void __cdecl sub_00511EE0(int);
 
-class Class_00511F90
-{
-public:
+class Class_00511F90 {
+  public:
     void sub_00511F90();
     int sub_0050D6C0();
     void sub_0050EFB0(int);
@@ -144,20 +145,19 @@ public:
     int m_FieldC4; // +0xC4
 };
 
-void Class_00511F90::sub_00511F90()
-{
-    int r_edi;
+void Class_00511F90::sub_00511F90() {
+    int value;
 
-    r_edi = sub_0050D6B0();
-    ((Object*)r_edi + 432)->sub_00570BC0();
+    value = sub_0050D6B0();
+    ((Unk_00511F90_2 *)value)->unk1B0.sub_00570BC0();
     if (m_FieldC4 >= 8) {
         sub_00511EE0((int)(&m_Field4C));
     }
     sub_0050EFB0(0);
-    if (!((Object*)r_edi)->sub_00572C30()) {
-        ((Object*)r_edi)->sub_00577040(m_FieldBC, 0);
+    if (!((Object *)value)->sub_00572C30()) {
+        ((Object *)value)->sub_00577040(m_FieldBC, 0);
     }
-    ((Object*)sub_0050D6C0())->sub_004FA500(0);
+    ((Object *)sub_0050D6C0())->sub_004FA500(0);
 }
 
 // ============================================================================
@@ -240,30 +240,33 @@ AITask_PedFlee* AITask_PedFlee::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] AITask_PedFlee::vfunc_41 (0x00512380, 172 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00512380
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00512380.cpp --va 0x00512380 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_41@AITask_PedFlee@@|vfunc_41@AITask_PedFlee@' --size 172
+
 // Same machine code as AITask_PedFlee::vfunc_41 (0x00109850), which was matched first;
 // its addresses and names were swapped for this function's.
 // AITask_PedFlee::vfunc_41 (0x00512380, 172 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field50
-{
+struct Field50 {
     int sub_005292E0(int);
 };
 
-struct Object
-{
+struct Object {
     void sub_00501300();
     int sub_0051F3F0();
     int sub_005708F0(int);
     void sub_00570BC0();
 };
 
-class AITask_PedFlee
-{
-public:
+class AITask_PedFlee {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -319,37 +322,48 @@ public:
     int m_FieldC4; // +0xC4
 };
 
-void AITask_PedFlee::vfunc_41()
-{
-    int r_eax, r_edi;
+struct Unk_00512380_2 {
+    char pad_00[0x154]; /* off 0x0 */
+    void *unk154;       /* off 0x154 */
+};
 
-    r_eax = m_Field50.sub_005292E0(5000);
-    if ((unsigned char)r_eax) {
+struct Unk_00512380_3 {
+    char pad_00[0x1B0]; /* off 0x0 */
+    Object unk1B0;      /* off 0x1B0 */
+};
+
+void AITask_PedFlee::vfunc_41() {
+    Unk_00512380_2 *ptr;
+    Unk_00512380_3 *subobj;
+    int result, value;
+
+    result = m_Field50.sub_005292E0(5000);
+    if ((unsigned char)result) {
         sub_00512120();
         m_FieldA8 = 1;
     }
     if (m_FieldC4 == 8) {
-        r_eax = sub_0050D6C0();
-        r_eax = ((Object*)*(int*)(r_eax + 340))->sub_0051F3F0();
-        if (!((unsigned char)r_eax)) goto L_4D;
-        sub_00512000(9);
+        ptr = (Unk_00512380_2 *)sub_0050D6C0();
+        result = ((Object *)ptr->unk154)->sub_0051F3F0();
+        if ((unsigned char)result) {
+            sub_00512000(9);
+        }
     }
-L_4D:
-    r_eax = sub_0050D6C0();
-    ((Object*)r_eax)->sub_00501300();
-    r_eax = sub_0050D6B0();
-    ((Object*)r_eax + 432)->sub_00570BC0();
-    r_eax = m_FieldC4;
-    if (r_eax == 9) {
+    result = sub_0050D6C0();
+    ((Object *)result)->sub_00501300();
+    subobj = (Unk_00512380_3 *)sub_0050D6B0();
+    subobj->unk1B0.sub_00570BC0();
+    result = m_FieldC4;
+    if (result == 9) {
         sub_00511B30();
         return;
     }
-    r_edi = 2;
-    if (r_eax == 7) {
-        r_edi = 1;
+    value = 2;
+    if (result == 7) {
+        value = 1;
     }
-    r_eax = sub_0050D6B0();
-    r_eax = ((Object*)r_eax + 432)->sub_005708F0(r_edi);
+    subobj = (Unk_00512380_3 *)sub_0050D6B0();
+    subobj->unk1B0.sub_005708F0(value);
     sub_0050D6C0();
 }
 

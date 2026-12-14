@@ -53,8 +53,14 @@ int Class_006F84F0::sub_006F84F0(int a1)
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventPlayTrack::vfunc_00 (0x006F8560, 103 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006F8560
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F8560.cpp --va 0x006F8560 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@SeqEventPlayTrack@audio@@|vfunc_00@SeqEventPlayTrack@audio@' --size 103
+
 // Same machine code as audio::SeqEventPlayTrack::vfunc_00 (0x002DA930), which was matched first;
 // its addresses and names were swapped for this function's.
 // audio::SeqEventPlayTrack::vfunc_00 (0x006F8560, 103 bytes)
@@ -68,9 +74,8 @@ extern "C" bool __stdcall sub_006F5740(int);
 
 namespace audio {
 
-class SeqEventPlayTrack
-{
-public:
+class SeqEventPlayTrack {
+  public:
     virtual int vfunc_00(int a1);
     char m_pad04[0x4];
     int m_Field08; // +0x08
@@ -78,20 +83,22 @@ public:
     int m_Field10; // +0x10
 };
 
-int SeqEventPlayTrack::vfunc_00(int a1)
-{
-    if (sub_006F5740(a1)) {
-        if (!sub_006F33D0(a1, (int)(&m_Field08))) goto L_60;
-        if (!sub_006F33D0(a1, (int)(&m_Field0C))) goto L_60;
-        if (!sub_006F3300(a1, (int)(&m_Field10))) goto L_60;
-        if (!sub_006ECC20(a1, (int)this + 20)) goto L_60;
-        return 1;
+int SeqEventPlayTrack::vfunc_00(int arg0) {
+    if (sub_006F5740(arg0)) {
+        if (sub_006F33D0(arg0, (int)(&m_Field08))) {
+            if (sub_006F33D0(arg0, (int)(&m_Field0C))) {
+                if (sub_006F3300(arg0, (int)(&m_Field10))) {
+                    if (sub_006ECC20(arg0, (int)this + 20)) {
+                        return 1;
+                    }
+                }
+            }
+        }
     }
-L_60:
     return 0;
 }
 
-}
+} // namespace audio
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventPlayTrack::vfunc_03 (0x006F8650, 6 B)

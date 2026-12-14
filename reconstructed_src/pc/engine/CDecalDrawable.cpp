@@ -9,32 +9,40 @@
 
 // ============================================================================
 // [VERIFIED] renderer::DecalPrimitive::CDecalDrawable::vfunc_00 (0x0046DD70, 50 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Clears the object's pointers, releasing its held object, and frees the object when the flag bit is set.
 // ============================================================================
 // bin: pc
 // va: 0x0046DD70
 // what: Clears the object's pointers, releasing its held object, and frees the object when the flag bit is set.
-// tool: claude-haiku
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0046DD70.cpp --va 0x0046DD70 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@CDecalDrawable@DecalPrimitive@renderer@@|vfunc_00@CDecalDrawable@DecalPrimitive@renderer@' --size 50
+
 extern "C" char DAT_00737C78[];
-extern "C" void __cdecl OperatorDelete(void* p);
+extern "C" void __cdecl OperatorDelete(void *arg0);
 
-class VB { public: virtual void v00(); virtual void v01(); };
-
-class Class_0046DD70 {
-public:
-    Class_0046DD70* sub_0046DD70(int a1);
+class Unk_0046DD70 {
+  public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
 };
 
-Class_0046DD70* Class_0046DD70::sub_0046DD70(int a1) {
-    char* self = (char*)this;
-    *(int volatile*)self = (int)DAT_00737C78;
-    VB* p = *(VB* volatile*)(self + 4);
-    if (p != 0) {
-        p->v01();
-        *(int*)(self + 4) = 0;
+class Class_0046DD70 {
+  public:
+    void *volatile vtable;        /* off 0x0 */
+    Unk_0046DD70 *volatile unk04; /* off 0x4 */
+    Class_0046DD70 *sub_0046DD70(int arg0);
+};
+
+Class_0046DD70 *Class_0046DD70::sub_0046DD70(int arg0) {
+    this->vtable = DAT_00737C78;
+    Unk_0046DD70 *ptr = this->unk04;
+    if (ptr != 0) {
+        ptr->vfunc_01();
+        this->unk04 = 0;
     }
-    if (a1 & 1) {
+    if (arg0 & 1) {
         OperatorDelete(this);
     }
     return this;

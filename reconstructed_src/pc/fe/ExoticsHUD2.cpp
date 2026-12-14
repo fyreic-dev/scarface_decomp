@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ExoticsHUD2.cpp (24 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ExoticsHUD2.cpp (25 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 24 of 29 functions matched (82.76%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 25 of 29 functions matched (86.21%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -327,18 +327,21 @@ void ExoticsHUD2::vfunc_04(int a1)
 
 // ============================================================================
 // [VERIFIED] ExoticsHUD2::vfunc_45 (0x0059ED40, 234 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x0059ED40
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0059ED40.cpp --va 0x0059ED40 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_45@ExoticsHUD2@@|vfunc_45@ExoticsHUD2@' --size 234
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_0059ED40 (PC 0x0059ED40, 234 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00(int);
     void sub_0043BDD0();
     void sub_004F1C40(int);
@@ -355,9 +358,8 @@ extern "C" void __cdecl sub_0049B6A0(int, int, int, int);
 extern "C" int __cdecl sub_0049BE20(int);
 extern "C" bool __stdcall sub_005A44F0(int);
 
-class Class_0059ED40
-{
-public:
+class Class_0059ED40 {
+  public:
     bool sub_0059ED40(int a1);
     char m_pad00[0x5C];
     int m_Field5C; // +0x5C
@@ -370,50 +372,50 @@ public:
     int m_FieldB8; // +0xB8
 };
 
-bool Class_0059ED40::sub_0059ED40(int a1)
-{
-    int r_ebx, t2, t5, t7, t9, t12, t14;
+bool Class_0059ED40::sub_0059ED40(int a1) {
+    int value;
+    int ptr;
 
     if (sub_005A44F0(a1)) {
         return true;
     }
-    r_ebx = 0;
-    t2 = m_Field5C;
+    value = 0;
+    ptr = m_Field5C;
     if (m_Field5C) {
-        ((Object*)t2)->sub_0043BDD0();
-        sub_0043CE70(t2);
+        ((Object *)ptr)->sub_0043BDD0();
+        sub_0043CE70(ptr);
         m_Field5C = 0;
     }
-    t5 = m_Field68;
-    if (m_Field68 != r_ebx) {
-        ((Object*)t5)->vfunc_00(1);
-        m_Field68 = r_ebx;
+    ptr = m_Field68;
+    if (m_Field68 != value) {
+        ((Object *)ptr)->vfunc_00(1);
+        m_Field68 = value;
     }
-    t7 = m_Field70;
-    if (m_Field70 != r_ebx) {
-        ((Object*)t7)->vfunc_00(1);
-        m_Field70 = r_ebx;
+    ptr = m_Field70;
+    if (m_Field70 != value) {
+        ((Object *)ptr)->vfunc_00(1);
+        m_Field70 = value;
     }
-    t9 = m_Field6C;
-    if (m_Field6C != r_ebx) {
-        ((Object*)t9)->sub_005E1BB0();
-        sub_0043CE70(t9);
-        m_Field6C = r_ebx;
+    ptr = m_Field6C;
+    if (m_Field6C != value) {
+        ((Object *)ptr)->sub_005E1BB0();
+        sub_0043CE70(ptr);
+        m_Field6C = value;
     }
-    t12 = m_FieldB4;
-    if (m_FieldB4 != r_ebx) {
-        ((Object*)t12)->vfunc_00(1);
-        m_FieldB4 = r_ebx;
+    ptr = m_FieldB4;
+    if (m_FieldB4 != value) {
+        ((Object *)ptr)->vfunc_00(1);
+        m_FieldB4 = value;
     }
-    t14 = m_FieldB8;
-    if (m_FieldB8 != r_ebx) {
-        ((Object*)t14)->vfunc_00(1);
-        m_FieldB8 = r_ebx;
+    ptr = m_FieldB8;
+    if (m_FieldB8 != value) {
+        ((Object *)ptr)->vfunc_00(1);
+        m_FieldB8 = value;
     }
-    ((Object*)DAT_00822C18)->sub_004F1C40(r_ebx);
-    sub_0049B6A0(sub_0049BE20((int)DAT_0073E070), 500, r_ebx, r_ebx);
-    sub_004922D0((int)DAT_0074CF8C, r_ebx, r_ebx, r_ebx, -1);
-    sub_004922D0((int)DAT_007396A8, r_ebx, r_ebx, r_ebx, -1);
+    ((Object *)DAT_00822C18)->sub_004F1C40(value);
+    sub_0049B6A0(sub_0049BE20((int)DAT_0073E070), 500, value, value);
+    sub_004922D0((int)DAT_0074CF8C, value, value, value, -1);
+    sub_004922D0((int)DAT_007396A8, value, value, value, -1);
     return false;
 }
 
@@ -501,21 +503,23 @@ void ExoticsHUD2::vfunc_01()
 
 // ============================================================================
 // [VERIFIED] ExoticsHUD2::vfunc_32 (0x005A3910, 118 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005A3910.cpp --va 0x005A3910 --bin pc --match 'vfunc_32@ExoticsHUD2@@|vfunc_32@ExoticsHUD2@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005A3910
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005A3910.cpp --va 0x005A3910 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_32@ExoticsHUD2@@|vfunc_32@ExoticsHUD2@' --size 118
+
 // unit: same source as xb 0x00193200 (ExoticsHUD2::vfunc_32): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // ExoticsHUD2::vfunc_32 (0x00193200, 120 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-class ExoticsHUD2
-{
-public:
+class ExoticsHUD2 {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -580,35 +584,35 @@ public:
     unsigned char m_Field60; // +0x60
 };
 
-void ExoticsHUD2::vfunc_32(int a1)
-{
-    int r_edi;
-    unsigned char t3;
+void ExoticsHUD2::vfunc_32(int a1) {
+    bool take;
 
     if (m_Field60 & 64) {
         vfunc_48();
-        if (m_Field60 & 32) goto L_74;
+        if (m_Field60 & 32) {
+            return;
+        }
     }
-    r_edi = a1;
     if (m_Field20 != -2) {
         vfunc_53(a1);
     }
-    t3 = m_Field60;
+    take = true;
     if (!(m_Field60 & 1)) {
-        if (t3 & 8) {
-            if (vfunc_55()) goto L_5A;
+        take = false;
+        if (m_Field60 & 8) {
+            take = vfunc_55();
         }
-        if (!(m_Field60 & 4)) goto L_73;
-        if (!vfunc_56()) goto L_73;
+        if (!take && (m_Field60 & 4)) {
+            take = vfunc_56();
+        }
     }
-L_5A:
-    if (!m_Field24) {
-        if (!m_Field20) goto L_73;
-        vfunc_54(r_edi);
+    if (take) {
+        if (!m_Field24) {
+            if (m_Field20) {
+                vfunc_54(a1);
+            }
+        }
     }
-L_73:
-L_74:
-    ;
 }
 
 // ============================================================================
@@ -856,24 +860,28 @@ void ExoticsHUD2::vfunc_33(int a1, int a2)
 
 // ============================================================================
 // [VERIFIED] ExoticsHUD2::vfunc_34 (0x005A3BF0, 16 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005A3BF0
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005A3BF0.cpp --va 0x005A3BF0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_34@ExoticsHUD2@@|vfunc_34@ExoticsHUD2@' --size 16
+
 // Same machine code as ExoticsHUD2::vfunc_34 (0x001934F0), which was matched first;
 // its addresses and names were swapped for this function's.
 // ExoticsHUD2::vfunc_34 (0x005A3BF0, 16 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_005A51C0();
 };
 
 extern "C" int DAT_00827508;
 
-class ExoticsHUD2
-{
-public:
+class ExoticsHUD2 {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -911,13 +919,12 @@ public:
     virtual void vfunc_34();
 };
 
-void ExoticsHUD2::vfunc_34()
-{
-    int t1;
+void ExoticsHUD2::vfunc_34() {
+    int value;
 
-    t1 = DAT_00827508;
+    value = DAT_00827508;
     if (DAT_00827508) {
-        ((Object*)t1)->sub_005A51C0();
+        ((Object *)value)->sub_005A51C0();
         return;
     }
 }
@@ -1315,51 +1322,59 @@ void ExoticsHUD2::vfunc_51()
 
 // ============================================================================
 // [VERIFIED] ExoticsHUD2::vfunc_53 (0x005A3ED0, 112 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Advances this object's state machine by one step, forwarding the argument to the active slot and changing state.
 // ============================================================================
 // bin: pc
 // va: 0x005A3ED0
 // what: Advances this object's state machine by one step, forwarding the argument to the active slot and changing state.
+// tool: gemini-4 (high effort)
 // how: read
-// tool: model not recorded
-extern "C" unsigned char __fastcall sub_0041F630(void* p);
+// verify: python portal/verify.py reports/to_submit/pc_005A3ED0.cpp --va 0x005A3ED0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_53@ExoticsHUD2@@|vfunc_53@ExoticsHUD2@' --size 112
 
-class Obj {
-public:
-    virtual void v0();
-    virtual void v1(int a);
+extern "C" unsigned char __fastcall sub_0041F630(void *p);
+
+class Unk_005A3ED0_2 {
+  public:
+    virtual void vfunc_00();
+    virtual void vfunc_01(int arg);
+};
+
+struct Unk_005A3ED0 {
+    char pad_00[0x20];                  /* off 0x0 */
+    int unk20;                          /* off 0x20 */
+    int unk24;                          /* off 0x24 */
+    char pad_28[4];                     /* off 0x28 */
+    Unk_005A3ED0_2 *volatile unk2C[12]; /* off 0x2C */
 };
 
 class Foo {
-public:
+  public:
     void sub_005A39F0();
     void fn(int arg);
 };
 
-void Foo::fn(int arg)
-{
-    int* self = (int*)this;
-    int s = self[8];
+void Foo::fn(int arg) {
+    Unk_005A3ED0 *self = (Unk_005A3ED0 *)this;
+    int s = self->unk20;
     if (s <= -2)
         return;
     if (3 <= s)
         return;
-    int k = self[9];
-    volatile int* slot = &self[11 + s + 3 * k];
-    if (*slot != 0) {
-        Obj* o = (Obj*)*slot;
-        o->v1(arg);
-        int s2 = self[8];
+    int k = self->unk24;
+    if (self->unk2C[s + 3 * k] != 0) {
+        Unk_005A3ED0_2 *o = self->unk2C[s + 3 * k];
+        o->vfunc_01(arg);
+        int s2 = self->unk20;
         if (s2 == 1)
             return;
-        int k2 = self[9];
-        if (sub_0041F630((void*)self[11 + s2 + 3 * k2]))
+        int k2 = self->unk24;
+        if (sub_0041F630(self->unk2C[s2 + 3 * k2]))
             return;
     }
-    int s3 = self[8];
+    int s3 = self->unk20;
     if (s3 == 0) {
-        self[8] = 1;
+        self->unk20 = 1;
         return;
     }
     if (s3 == 2)
@@ -1512,6 +1527,86 @@ void Obj_005A4070::sub_005A4070() {
 }
 
 // ============================================================================
+// [VERIFIED] ExoticsHUD2::vfunc_31 (0x005A40D0, 272 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Builds or updates a three-flag restore record, transfers it to a manager, clears the held pointer, and invokes flagged reset handlers.
+// ============================================================================
+// bin: pc
+// va: 0x005A40D0
+// what: Builds or updates a three-flag restore record, transfers it to a manager, clears the held pointer, and invokes flagged reset handlers.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005A40D0.cpp --va 0x005A40D0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_005A40D0
+
+extern "C" char DAT_0074DD68[];
+extern "C" void* DAT_00827508;
+extern "C" void* __cdecl sub_0043CE20(int size, int heap);
+
+struct Sub {
+    void* vt;
+    union{unsigned char flags;struct{unsigned char a:1;unsigned char b:1;unsigned char c:1;unsigned char high:5;};};
+    void init(bool x,bool y,bool z){vt=DAT_0074DD68;a=x;b=y;c=z;}
+};
+
+struct Mgr {
+    void sub_005A5B20(int a, int b);
+};
+
+class Class_005A40D0 {
+public:
+    void sub_005A40D0();
+    virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();
+    virtual void vf04(); virtual void vf05(); virtual void vf06(); virtual void vf07();
+    virtual void vf08(); virtual void vf09(); virtual void vf10(); virtual void vf11();
+    virtual void vf12(); virtual void vf13(); virtual void vf14(); virtual void vf15();
+    virtual void vf16(); virtual void vf17(); virtual void vf18(); virtual void vf19();
+    virtual void vf20(); virtual void vf21(); virtual void vf22(); virtual void vf23();
+    virtual void vf24(); virtual void vf25(); virtual void vf26(); virtual void vf27();
+    virtual void vf28(); virtual void vf29(); virtual void vf30(); virtual void vf31();
+    virtual void vf32(); virtual void vf33(); virtual void vf34();
+    virtual void vf35(int, int, int);
+    virtual void vf36();
+    virtual void vf37(int, int);
+    virtual void vf38(); virtual void vf39(); virtual void vf40(); virtual void vf41();
+    virtual void vf42(); virtual void vf43(); virtual void vf44();
+    virtual void vf45(int);
+    char pad04[0x1c];int m_Field20;
+    char pad24[8];int m_Field2C;
+    char pad30[0x18];int m_Field48;int m_Field4C;
+    char pad50[0x10];
+    union {unsigned char m_Field60;struct{unsigned char low:2;unsigned char a:1;unsigned char b:1;unsigned char c:1;unsigned char high:3;};};
+};
+
+void Class_005A40D0::sub_005A40D0()
+{
+    if (m_Field4C == 0) {
+        Sub* o = (Sub*)sub_0043CE20(8, 7);
+        if (o) {
+            o->init(a,b,c);
+        } else {o=0;}
+        m_Field4C=(int)o;
+    } else {
+        ((Sub*)m_Field4C)->a=a;
+        ((Sub*)m_Field4C)->b=b;
+        ((Sub*)m_Field4C)->c=c;
+        if (m_Field60 & 4) {
+            if (m_Field2C != 0 && m_Field20 == 0) {
+                ((Sub*)m_Field4C)->flags |= 2;
+                ((Sub*)m_Field4C)->flags |= 4;
+            }
+        }
+    }
+    ((Mgr*)DAT_00827508)->sub_005A5B20(m_Field48, m_Field4C);
+    m_Field4C = 0;
+    if (m_Field60 & 4)
+        vf35(0, 0, 0);
+    if (m_Field60 & 8)
+        vf45(0);
+    if (m_Field60 & 0x10)
+        vf37(0, 0);
+}
+
+// ============================================================================
 // [VERIFIED] ExoticsHUD2::vfunc_36 (0x005A42F0, 270 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Probably activates or deactivates a modal state, toggling the HUD modal with a scaled duration when entering it.
@@ -1606,18 +1701,21 @@ bool State::sub_005A42F0(bool active,int arg) {
 
 // ============================================================================
 // [VERIFIED] ExoticsHUD2::vfunc_46 (0x005A4400, 226 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005A4400
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005A4400.cpp --va 0x005A4400 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_46@ExoticsHUD2@@|vfunc_46@ExoticsHUD2@' --size 226
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_005A4400 (PC 0x005A4400, 226 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_004F1C80(int);
 };
 
@@ -1638,54 +1736,58 @@ extern "C" int __cdecl sub_0047FCE0(int, int, int);
 extern "C" void __cdecl sub_0047FD90(int, int);
 extern "C" int __cdecl sub_005A4810(void);
 
-class Class_005A4400
-{
-public:
+class Class_005A4400 {
+  public:
     int sub_005A4400();
+    char m_pad00[0x48];      /* off 0x0 */
+    int m_Field48;           // +0x48
+    char m_pad4C[0xC];       /* off 0x4C */
+    int m_Field58;           // +0x58
+    char m_pad5C[0x4];       /* off 0x5C */
+    unsigned char m_Field60; // +0x60
 };
 
-int Class_005A4400::sub_005A4400()
-{
-    char local_80[128];
-    int r_eax, r_ebx, r_edi, r_esi, t2;
+int Class_005A4400::sub_005A4400() {
+    char buffer[128];
+    int result, value, value2, value3, ptr, self;
 
-    r_eax = 0;
-    r_esi = (int)this;
-    *(unsigned char*)(r_esi + 96) |= 32;
-    if (*(int*)(r_esi + 88)) {
-        r_eax = ((Object*)DAT_00822C18)->sub_004F1C80(0);
-        if (!((unsigned char)r_eax)) goto L_D7;
-        r_edi = DAT_007D4004;
-        r_eax = DAT_007D4018;
-        t2 = DAT_007D4018;
-        if (*(int*)(r_esi + 72) == 33) {
-            r_eax = r_edi;
-            r_edi = t2;
+    result = 0;
+    self = (int)this;
+    ((Class_005A4400 *)self)->m_Field60 |= 32;
+    if (((Class_005A4400 *)self)->m_Field58) {
+        result = ((Object *)DAT_00822C18)->sub_004F1C80(0);
+        if ((unsigned char)result) {
+            value = DAT_007D4004;
+            result = DAT_007D4018;
+            value2 = DAT_007D4018;
+            if (((Class_005A4400 *)self)->m_Field48 == 33) {
+                result = value;
+                value = value2;
+            }
+            sub_00438CE0(result);
+            result = sub_0047E690((int)DAT_0074DD50);
+            ptr = result;
+            result = sub_0047E700(ptr);
+            if (result) {
+                result |= -1;
+                return result;
+            }
+            sub_0047F040(ptr, (int)DAT_0074DE7C, 256);
+            result = sub_0047FCE0((int)DAT_0074DD50, value, sub_005A4810());
+            value = (unsigned short)((unsigned short)result);
+            sub_0047F3C0(value, (int)sub_005A3860, self);
+            value3 = ((Class_005A4400 *)self)->m_Field58;
+            if (value3) {
+                result = (int)(&buffer);
+                ((void(__cdecl *)(int, int, int))DAT_0072F200)(result, (int)DAT_0074DE6C, value3);
+                sub_0047FD90(value, (int)(&buffer));
+            }
+            result = value;
+            return result;
         }
-        sub_00438CE0(r_eax);
-        r_eax = sub_0047E690((int)DAT_0074DD50);
-        r_ebx = r_eax;
-        r_eax = sub_0047E700(r_ebx);
-        if (r_eax) {
-            r_eax |= -1;
-            return r_eax;
-        }
-        sub_0047F040(r_ebx, (int)DAT_0074DE7C, 256);
-        r_eax = sub_0047FCE0((int)DAT_0074DD50, r_edi, sub_005A4810());
-        r_edi = (unsigned short)((unsigned short)r_eax);
-        sub_0047F3C0(r_edi, (int)sub_005A3860, r_esi);
-        r_esi = *(int*)(r_esi + 88);
-        if (r_esi) {
-            r_eax = (int)(&local_80);
-            ((void (__cdecl*)(int, int, int))DAT_0072F200)(r_eax, (int)DAT_0074DE6C, r_esi);
-            sub_0047FD90(r_edi, (int)(&local_80));
-        }
-        r_eax = r_edi;
-        return r_eax;
     }
-L_D7:
-    r_eax |= -1;
-    return r_eax;
+    result |= -1;
+    return result;
 }
 
 // ============================================================================

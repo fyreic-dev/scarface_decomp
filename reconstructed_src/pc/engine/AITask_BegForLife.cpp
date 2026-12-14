@@ -122,18 +122,21 @@ void Class_0050D740::sub_0050D740()
 
 // ============================================================================
 // [VERIFIED] AITask_BegForLife::vfunc_39 (0x0050D7A0, 148 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x0050D7A0
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0050D7A0.cpp --va 0x0050D7A0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_39@AITask_BegForLife@@|vfunc_39@AITask_BegForLife@' --size 148
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_0050D7A0 (PC 0x0050D7A0, 148 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_004F9D60(int);
     void sub_004FB760(int);
     void sub_0057A030();
@@ -144,37 +147,32 @@ extern "C" int DAT_008237B4;
 extern "C" int __cdecl sub_00443A00(int);
 extern "C" float __cdecl sub_004C10F0(void);
 
-class Class_0050D7A0
-{
-public:
+class Class_0050D7A0 {
+  public:
     void sub_0050D7A0();
     char m_pad00[0x20];
     int m_Field20; // +0x20
     int m_Field24; // +0x24
     char m_pad28[0x11C];
-    int m_Field144; // +0x144
-    int m_Field148; // +0x148
+    int m_Field144;           // +0x144
+    int m_Field148;           // +0x148
     unsigned char m_Field14C; // +0x14C
-    bool m_Field14D; // +0x14D
+    bool m_Field14D;          // +0x14D
 };
 
-void Class_0050D7A0::sub_0050D7A0()
-{
-    int t7, t8;
-
+void Class_0050D7A0::sub_0050D7A0() {
     if (m_Field14C) {
-        ((Object*)sub_00443A00(m_Field20))->sub_0057A030();
-        if (!(sub_004C10F0() < DAT_0073F1D8)) goto L_47;
-        ((Object*)sub_00443A00(m_Field24))->sub_004F9D60(0);
+        ((Object *)sub_00443A00(m_Field20))->sub_0057A030();
+        if (sub_004C10F0() < DAT_0073F1D8) {
+            ((Object *)sub_00443A00(m_Field24))->sub_004F9D60(0);
+        }
     }
-L_47:
-    t7 = m_Field148;
     if (m_Field148) {
-        t8 = sub_00443A00(t7);
-        if (!t8) goto L_72;
-        ((Object*)sub_00443A00(m_Field24))->sub_004FB760(t8);
+        int value = sub_00443A00(m_Field148);
+        if (value) {
+            ((Object *)sub_00443A00(m_Field24))->sub_004FB760(value);
+        }
     }
-L_72:
     DAT_008237B4 -= 1;
     m_Field14C = 0;
     m_Field144 = 0;

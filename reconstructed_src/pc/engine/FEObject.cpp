@@ -101,8 +101,14 @@ void FEObject::vfunc_35(short a1, short a2)
 
 // ============================================================================
 // [VERIFIED] FEObject::vfunc_36 (0x004378F0, 50 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x004378F0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004378F0.cpp --va 0x004378F0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_36@FEObject@@|vfunc_36@FEObject@' --size 50
+
 // Same machine code as FEObject::vfunc_36 (0x00022A60), which was matched first;
 // its addresses and names were swapped for this function's.
 // FEObject::vfunc_36 (0x004378F0, 50 bytes)
@@ -158,25 +164,39 @@ public:
     Field20* m_Field20; // +0x20
 };
 
-void FEObject::vfunc_36(int a1, int a2)
+struct Unk_004378F0
 {
-    int local_4, local_8;
+    unsigned short unk00; /* off 0x0 */
+};
 
-    m_Field20->sub_006735F0((int)(&local_8), (int)(&local_4));
-    *(unsigned short*)a1 = (unsigned short)local_8;
-    *(unsigned short*)a2 = (unsigned short)local_4;
+struct Unk_004378F0_2
+{
+    unsigned short unk00; /* off 0x0 */
+};
+
+void FEObject::vfunc_36(int arg0, int arg1)
+{
+    int value0, value1;
+    Unk_004378F0* out0 = (Unk_004378F0*)arg0;
+    Unk_004378F0_2* out1 = (Unk_004378F0_2*)arg1;
+
+    m_Field20->sub_006735F0((int)(&value0), (int)(&value1));
+    out0->unk00 = (unsigned short)value0;
+    out1->unk00 = (unsigned short)value1;
 }
 
 // ============================================================================
 // [VERIFIED] FEObject::vfunc_33 (0x00437930, 83 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Stores a new pair of 16-bit values when they differ from the current ones and notifies the component if flagged.
 // ============================================================================
 // bin: pc
 // va: 0x00437930
 // what: Stores a new pair of 16-bit values when they differ from the current ones and notifies the component if flagged.
-// how: read
 // tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00437930.cpp --va 0x00437930 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_33@FEObject@@|vfunc_33@FEObject@' --size 83
+
 struct Field20
 {
     virtual void vfunc_00();
@@ -195,20 +215,20 @@ struct Field20
 class Class_00437930
 {
 public:
-    void sub_00437930(short a1, short a2);
-    char m_pad00[0x20];
+    void sub_00437930(short arg0, short arg1);
+    char m_pad00[0x20]; // +0x00
     Field20* m_Field20; // +0x20
     bool m_Field24;     // +0x24
 };
 
-void Class_00437930::sub_00437930(short a1, short a2)
+void Class_00437930::sub_00437930(short arg0, short arg1)
 {
-    int local_4, local_8;
+    int value0, value1;
 
-    m_Field20->sub_00673740(&local_4, &local_8);
-    if (local_4 != a1 || local_8 != a2)
+    m_Field20->sub_00673740(&value0, &value1);
+    if (value0 != arg0 || value1 != arg1)
     {
-        m_Field20->sub_00673720(a1, a2);
+        m_Field20->sub_00673720(arg0, arg1);
         if (m_Field24)
         {
             m_Field20->vfunc_08();
@@ -218,8 +238,14 @@ void Class_00437930::sub_00437930(short a1, short a2)
 
 // ============================================================================
 // [VERIFIED] FEObject::vfunc_34 (0x00437990, 50 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00437990
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00437990.cpp --va 0x00437990 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_34@FEObject@@|vfunc_34@FEObject@' --size 50
+
 // Same machine code as FEObject::vfunc_36 (0x00022A60), which was matched first;
 // its addresses and names were swapped for this function's.
 // FEObject::vfunc_34 (0x00437990, 50 bytes)
@@ -273,13 +299,25 @@ public:
     Field20* m_Field20; // +0x20
 };
 
-void FEObject::vfunc_34(int a1, int a2)
+struct Unk_00437990
 {
-    int local_4, local_8;
+    unsigned short unk00; /* off 0x0 */
+};
 
-    m_Field20->sub_00673740((int)(&local_8), (int)(&local_4));
-    *(unsigned short*)a1 = (unsigned short)local_8;
-    *(unsigned short*)a2 = (unsigned short)local_4;
+struct Unk_00437990_2
+{
+    unsigned short unk00; /* off 0x0 */
+};
+
+void FEObject::vfunc_34(int arg0, int arg1)
+{
+    int value0, value1;
+    Unk_00437990* out0 = (Unk_00437990*)arg0;
+    Unk_00437990_2* out1 = (Unk_00437990_2*)arg1;
+
+    m_Field20->sub_00673740((int)(&value0), (int)(&value1));
+    out0->unk00 = (unsigned short)value0;
+    out1->unk00 = (unsigned short)value1;
 }
 
 // ============================================================================
@@ -352,21 +390,24 @@ void FEObject::vfunc_17(bool value)
 
 // ============================================================================
 // [VERIFIED] FEObject::vfunc_37 (0x00437A10, 21 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00437A10.cpp --va 0x00437A10 --bin pc --match 'vfunc_37@FEObject@@|vfunc_37@FEObject@'
 // bin: pc
 // va: 0x00437A10
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00437A10.cpp --va 0x00437A10 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_37@FEObject@@|vfunc_37@FEObject@' --size 21
+
 // unit: byte twin of xb 0x00022B80 (FEObject::vfunc_37): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
-// FEObject::vfunc_37 (0x00022B80, 21 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+struct Unk_00437A10 {
+    char pad_00[0x2C];   /* off 0x0 */
+    unsigned char unk2C; /* off 0x2C */
+};
 
-class FEObject
-{
-public:
+class FEObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -409,13 +450,12 @@ public:
     int m_Field20; // +0x20
 };
 
-int FEObject::vfunc_37(int a1)
-{
-    int t1;
+int FEObject::vfunc_37(int arg0) {
+    Unk_00437A10 *ptr = (Unk_00437A10 *)m_Field20;
+    unsigned char *out = (unsigned char *)arg0;
 
-    t1 = m_Field20;
-    *(unsigned char*)a1 = (unsigned char)(((unsigned char)(*(bool*)(m_Field20 + 44) >> 6)) & 1);
-    return t1;
+    *out = (ptr->unk2C >> 6) & 1;
+    return (int)ptr;
 }
 
 // ============================================================================
@@ -616,21 +656,19 @@ void Class_00438360::sub_00438360(unsigned char arg0, unsigned char arg1, unsign
 
 // ============================================================================
 // [VERIFIED] FEObject::vfunc_32 (0x004383B0, 37 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_004383B0.cpp --va 0x004383B0 --bin pc --match 'vfunc_32@FEObject@@|vfunc_32@FEObject@'
 // bin: pc
 // va: 0x004383B0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004383B0.cpp --va 0x004383B0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_32@FEObject@@|vfunc_32@FEObject@' --size 37
+
 // unit: byte twin of xb 0x00023450 (FEObject::vfunc_32): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
-// FEObject::vfunc_32 (0x00023450, 37 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-class FEObject
-{
-public:
+class FEObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -668,15 +706,31 @@ public:
     int m_Field20; // +0x20
 };
 
-int FEObject::vfunc_32(int a1, int a2, int a3)
-{
-    int t1;
+struct Unk_004383B0 {
+    char pad_00[0x14]; /* off 0x0 */
+    int unk14;         /* off 0x14 */
+};
 
-    t1 = *(int*)(m_Field20 + 20);
-    *(unsigned char*)a1 = (unsigned char)(((unsigned int)*(int*)(m_Field20 + 20)) >> 16);
-    *(unsigned char*)a2 = (unsigned char)(((unsigned int)t1) >> 8);
-    *(unsigned char*)a3 = (unsigned char)t1;
-    return t1;
+struct Unk_004383B0_2 {
+    unsigned char unk00; /* off 0x0 */
+};
+
+struct Unk_004383B0_3 {
+    unsigned char unk00; /* off 0x0 */
+};
+
+struct Unk_004383B0_4 {
+    unsigned char unk00; /* off 0x0 */
+};
+
+int FEObject::vfunc_32(int arg0, int arg1, int arg2) {
+    int result;
+
+    result = ((Unk_004383B0 *)m_Field20)->unk14;
+    ((Unk_004383B0_2 *)arg0)->unk00 = (unsigned char)(((unsigned int)((Unk_004383B0 *)m_Field20)->unk14) >> 16);
+    ((Unk_004383B0_3 *)arg1)->unk00 = (unsigned char)(((unsigned int)result) >> 8);
+    ((Unk_004383B0_4 *)arg2)->unk00 = (unsigned char)result;
+    return result;
 }
 
 // ============================================================================

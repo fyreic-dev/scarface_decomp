@@ -38,13 +38,16 @@ int Class_0068A6F0::sub_0068A6F0(int a1)
 
 // ============================================================================
 // [VERIFIED] pure3d::TextureBuilder::vfunc_10 (0x0068ADC0, 22 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0068ADC0.cpp --va 0x0068ADC0 --bin pc --match 'vfunc_10@TextureBuilder@pure3d@@|vfunc_10@TextureBuilder@pure3d@'
 // bin: pc
 // va: 0x0068ADC0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0068ADC0.cpp --va 0x0068ADC0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_10@TextureBuilder@pure3d@@|vfunc_10@TextureBuilder@pure3d@' --size 22
+
 // unit: byte twin of xb 0x00262190 (pure3d::TextureBuilder::vfunc_10): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as pure3d::TextureBuilder::vfunc_10 (Proto 0x0021B7E0), which was matched first;
 // its addresses and names were swapped for this function's.
@@ -52,8 +55,7 @@ int Class_0068A6F0::sub_0068A6F0(int a1)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -73,9 +75,8 @@ struct Object
 
 namespace pure3d {
 
-class TextureBuilder
-{
-public:
+class TextureBuilder {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -92,19 +93,25 @@ public:
     int m_Field1C; // +0x1C
 };
 
-int TextureBuilder::vfunc_10()
-{
-    int r_eax;
+struct Unk_0068ADC0 {
+    char pad_00[0xC]; /* off 0x0 */
+    void *unk0C;      /* off 0xC */
+};
 
-    r_eax = m_Field04;
-    if (r_eax) {
-        r_eax = *(int*)(r_eax + 12);
-        r_eax = ((Object*)r_eax)->vfunc_14(m_Field1C);
+int TextureBuilder::vfunc_10() {
+    Unk_0068ADC0 *obj;
+    int result;
+
+    result = m_Field04;
+    if (result) {
+        obj = (Unk_0068ADC0 *)result;
+        result = (int)obj->unk0C;
+        result = ((Object *)result)->vfunc_14(m_Field1C);
     }
-    return r_eax;
+    return result;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::TextureBuilder::vfunc_03 (0x0068ADE0, 40 B)
@@ -144,25 +151,26 @@ void TextureBuilder::DirectCopy(unsigned char* data, int size)
 
 // ============================================================================
 // [VERIFIED] pure3d::TextureBuilder::vfunc_05 (0x0068AE10, 22 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0068AE10.cpp --va 0x0068AE10 --bin pc --match 'vfunc_05@TextureBuilder@pure3d@@|vfunc_05@TextureBuilder@pure3d@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x0068AE10
-// unit: same source as xb 0x002621E0 (pure3d::TextureBuilder::vfunc_05): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0068AE10.cpp --va 0x0068AE10 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@TextureBuilder@pure3d@@|vfunc_05@TextureBuilder@pure3d@' --size 22
 
-// Same machine code as pure3d::TextureBuilder::vfunc_05 (Proto 0x0021B830), which was matched first;
-// its addresses and names were swapped for this function's.
-// pure3d::TextureBuilder::vfunc_05 (Proto 0x002621E0, 24 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// unit: same source as xb 0x002621E0 (pure3d::TextureBuilder::vfunc_05): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 namespace pure3d {
 
-class TextureBuilder
-{
-public:
+struct Unk_0068AE10_2 {
+    char pad_00[0x54]; /* off 0x0 */
+    int unk54;         /* off 0x54 */
+};
+
+class TextureBuilder {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -176,15 +184,13 @@ public:
     int m_Field14; // +0x14
 };
 
-int TextureBuilder::vfunc_05()
-{
-    if (m_Field04) {
-        if (!m_Field14) goto L_15;
-        return *(int*)(m_Field0C + 84);
+int TextureBuilder::vfunc_05() {
+    if (m_Field04 && m_Field14) {
+        Unk_0068AE10_2 *obj = (Unk_0068AE10_2 *)m_Field0C;
+        return obj->unk54;
     }
-L_15:
     return 0;
 }
 
-}
+} // namespace pure3d
 

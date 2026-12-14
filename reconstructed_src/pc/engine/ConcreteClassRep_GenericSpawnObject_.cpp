@@ -9,16 +9,21 @@
 
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<GenericSpawnObject>::vfunc_01 (0x00600B00, 45 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00600B00
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00600B00.cpp --va 0x00600B00 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@?$ConcreteClassRep@VGenericSpawnObject@@@@|vfunc_01@?$ConcreteClassRep@VGenericSpawnObject@@@|vfunc_01@?$ConcreteClassRep@UGenericSpawnObject@@@' --size 45
+
 // Same machine code as ConcreteClassRep<GenericSpawnObject>::vfunc_01 (0x001E73C0), which was matched first;
 // its addresses and names were swapped for this function's.
 // ConcreteClassRep<GenericSpawnObject>::vfunc_01 (0x00600B00, 45 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_005FB9E0(int, int);
 };
 
@@ -26,22 +31,20 @@ extern "C" int __cdecl sub_0043CE20(int, int);
 
 class GenericSpawnObject;
 
-template <class T0> class ConcreteClassRep
-{
-public:
+template <class T0> class ConcreteClassRep {
+  public:
     virtual void vfunc_00();
     virtual int vfunc_01();
     char m_pad04[0x24];
     char m_Field28; // +0x28
 };
 
-template <> int ConcreteClassRep<GenericSpawnObject>::vfunc_01()
-{
-    int t2;
+template <> int ConcreteClassRep<GenericSpawnObject>::vfunc_01() {
+    int result;
 
-    t2 = sub_0043CE20(500, m_Field28);
-    if (t2) {
-        return ((Object*)t2)->sub_005FB9E0(0, m_Field28);
+    result = sub_0043CE20(500, m_Field28);
+    if (result) {
+        return ((Object *)result)->sub_005FB9E0(0, m_Field28);
     }
     return 0;
 }

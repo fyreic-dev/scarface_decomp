@@ -96,66 +96,63 @@ float ScatteredEnemyCharacterGeneratorSpawnObject::vfunc_39(int a1, int a2)
 
 // ============================================================================
 // [VERIFIED] ScatteredEnemyCharacterGeneratorSpawnObject::vfunc_42 (0x005FE7C0, 58 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005FE7C0
-// tool: the portal's starter code (no AI), from the starter fixes in #281 and #283
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005FE7C0.cpp --va 0x005FE7C0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_42@ScatteredEnemyCharacterGeneratorSpawnObject@@|vfunc_42@ScatteredEnemyCharacterGeneratorSpawnObject@' --size 58
 
-// sub_005FE7C0 (PC 0x005FE7C0, 58 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// unit: byte twin of xb 0x001E4420 (sub_001E4420): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
-class Class_005FE7C0
-{
-public:
+struct Unk_005FE7C0 {
+    char pad_00[0x16];   /* off 0x0 */
+    unsigned char unk16; /* off 0x16 */
+};
+
+class Class_005FE7C0 {
+  public:
+    char m_pad00[0x78];          /* off 0x0 */
+    Unk_005FE7C0 *m_Field78[13]; /* off 0x78 */
+    int m_FieldAC;               /* off 0xac */
+    char m_padB0[0x1A];          /* off 0xb0 */
+    bool m_FieldCA;              /* off 0xca */
+
     bool sub_005FE7C0();
 };
 
-bool Class_005FE7C0::sub_005FE7C0()
-{
-    int r_eax, r_ecx, r_edx;
-
-    r_ecx = (int)this;
-    if (*(unsigned char*)(r_ecx + 202)) {
-        r_edx = *(int*)(r_ecx + 172);
-        r_eax = 0;
-        if (r_edx <= 0) goto L_32;
-        r_ecx += 120;
-        do {
-            if (*(unsigned char*)(*(int*)r_ecx + 22) & 127) goto L_36;
-            r_eax += 1;
-            r_ecx += 4;
-        } while (r_eax < r_edx);
+bool Class_005FE7C0::sub_005FE7C0() {
+    if (m_FieldCA) {
+        for (int i = 0; i < m_FieldAC; i++) {
+            if (m_Field78[i]->unk16 & 0x7F) {
+                return true;
+            }
+        }
     }
-L_32:
     return false;
-L_36:
-    return true;
 }
 
 // ============================================================================
 // [VERIFIED] ScatteredEnemyCharacterGeneratorSpawnObject::vfunc_37 (0x005FE900, 66 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005FE900.cpp --va 0x005FE900 --bin pc --match 'vfunc_37@ScatteredEnemyCharacterGeneratorSpawnObject@@|vfunc_37@ScatteredEnemyCharacterGeneratorSpawnObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005FE900
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005FE900.cpp --va 0x005FE900 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_37@ScatteredEnemyCharacterGeneratorSpawnObject@@|vfunc_37@ScatteredEnemyCharacterGeneratorSpawnObject@' --size 66
+
 // unit: same source as xb 0x001E5420 (ScatteredEnemyCharacterGeneratorSpawnObject::vfunc_37): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
-// ScatteredEnemyCharacterGeneratorSpawnObject::vfunc_37 (0x001E5420, 66 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
+struct Object {
     void sub_005F76A0(int);
 };
 
-class ScatteredEnemyCharacterGeneratorSpawnObject
-{
-public:
+class ScatteredEnemyCharacterGeneratorSpawnObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -202,22 +199,11 @@ public:
     bool m_FieldCA; // +0xCA
 };
 
-void ScatteredEnemyCharacterGeneratorSpawnObject::vfunc_37()
-{
-    int r_eax, r_edi, r_esi;
-
-    r_eax = m_FieldCA;
-    if ((unsigned char)r_eax) {
-        r_eax = m_FieldAC;
-        r_esi = 0;
-        if (r_eax > 0) {
-            r_edi = (int)(&m_Field78);
-            do {
-                ((Object*)*(int*)r_edi)->sub_005F76A0(64);
-                r_eax = m_FieldAC;
-                r_esi += 1;
-                r_edi += 4;
-            } while (r_esi < r_eax);
+void ScatteredEnemyCharacterGeneratorSpawnObject::vfunc_37() {
+    if (m_FieldCA) {
+        for (int i = 0; i < m_FieldAC; i++) {
+            Object *ptr = ((Object **)&m_Field78)[i];
+            ptr->sub_005F76A0(64);
         }
         m_FieldCA = false;
     }

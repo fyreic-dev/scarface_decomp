@@ -299,43 +299,45 @@ void Class_005A28A0::sub_005A28A0(float a1)
 
 // ============================================================================
 // [VERIFIED] GenericP3DMeter::vfunc_06 (0x005A2900, 119 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Advances an animation timer and reports the current interpolated value, resetting when the cycle ends.
 // ============================================================================
 // bin: pc
 // va: 0x005A2900
 // what: Advances an animation timer and reports the current interpolated value, resetting when the cycle ends.
-// tool: claude-haiku
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005A2900.cpp --va 0x005A2900 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_06@GenericP3DMeter@@|vfunc_06@GenericP3DMeter@' --size 119
+
 extern "C" float DAT_007D3F4C;
 extern "C" float DAT_0072F994;
 
-class Obj_X {
-public:
-    char pad_0[4];
-    float f_4;
-    char pad_8[0x10];
-    float f_18;
-    float f_1c;
-    char b_20;
-    void sub_005A2420(float v);
-    void sub_005A2900(float* s);
+class Class_005A2900 {
+  public:
+    char m_pad00[0x4];  /* off 0x00 */
+    float m_Field04;    /* off 0x04 */
+    char m_pad08[0x10]; /* off 0x08 */
+    float m_Field18;    /* off 0x18 */
+    float m_Field1C;    /* off 0x1C */
+    char m_Field20;     /* off 0x20 */
+    void sub_005A2420(float arg0);
+    void sub_005A2900(float *arg0);
 };
 
-void Obj_X::sub_005A2900(float* s)
-{
-    float t = s[2] + this->f_1c;
-    this->f_1c = t;
-    if (!(t >= DAT_007D3F4C)) goto L_34;
-    this->f_4 = this->f_4 + this->f_18;
-    this->f_1c = 0;
-    this->f_18 = 0;
-L_34:
-    if (this->f_18 == DAT_0072F994) {
-        this->sub_005A2420(this->f_4);
-        this->b_20 = 0;
+void Class_005A2900::sub_005A2900(float *arg0) {
+    float value = arg0[2] + m_Field1C;
+    m_Field1C = value;
+    if (value >= DAT_007D3F4C) {
+        m_Field04 = m_Field04 + m_Field18;
+        m_Field1C = 0;
+        m_Field18 = 0;
+    }
+    if (m_Field18 == DAT_0072F994) {
+        sub_005A2420(m_Field04);
+        m_Field20 = 0;
         return;
     }
-    this->sub_005A2420(this->f_1c / DAT_007D3F4C * this->f_18 + this->f_4);
+    sub_005A2420(m_Field1C / DAT_007D3F4C * m_Field18 + m_Field04);
 }
 
 // ============================================================================

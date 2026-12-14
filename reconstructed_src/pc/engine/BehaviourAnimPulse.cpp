@@ -9,21 +9,23 @@
 
 // ============================================================================
 // [VERIFIED] BehaviourAnimPulse::vfunc_00 (0x005DAFF0, 57 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005DAFF0.cpp --va 0x005DAFF0 --bin pc --match 'vfunc_00@BehaviourAnimPulse@@|vfunc_00@BehaviourAnimPulse@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005DAFF0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005DAFF0.cpp --va 0x005DAFF0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@BehaviourAnimPulse@@|vfunc_00@BehaviourAnimPulse@' --size 57
+
 // unit: same source as xb 0x001C4870 (BehaviourAnimPulse::vfunc_00): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // BehaviourAnimPulse::vfunc_00 (0x001C4870, 59 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-class BehaviourAnimPulse
-{
-public:
+class BehaviourAnimPulse {
+  public:
     virtual bool vfunc_00(int a1);
     virtual bool vfunc_01();
     virtual void vfunc_02();
@@ -34,15 +36,12 @@ public:
     int m_Field08; // +0x08
 };
 
-bool BehaviourAnimPulse::vfunc_00(int a1)
-{
-    if (!m_Field04) {
-        if (m_Field08) goto L_17;
+bool BehaviourAnimPulse::vfunc_00(int arg0) {
+    if (!m_Field04 && !m_Field08) {
         return false;
     }
-L_17:
     if (!vfunc_01()) {
-        vfunc_04(a1);
+        vfunc_04(arg0);
         vfunc_05();
     }
     return true;
@@ -110,17 +109,22 @@ bool BehaviourAnimPulse::vfunc_02(bool a1)
 
 // ============================================================================
 // [VERIFIED] BehaviourAnimPulse::vfunc_03 (0x005DB070, 7 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005DB070
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005DB070.cpp --va 0x005DB070 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@BehaviourAnimPulse@@|vfunc_03@BehaviourAnimPulse@' --size 7
+
 // Same machine code as BehaviourAnimPulse::vfunc_03 (0x001C48F0), which was matched first;
 // its addresses and names were swapped for this function's.
 // BehaviourAnimPulse::vfunc_03 (0x005DB070, 7 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-class BehaviourAnimPulse
-{
-public:
+class BehaviourAnimPulse {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -131,13 +135,12 @@ public:
     int m_Field30; // +0x30
 };
 
-int BehaviourAnimPulse::vfunc_03()
-{
-    int t1;
+int BehaviourAnimPulse::vfunc_03() {
+    int value;
 
-    t1 = m_Field18;
+    value = m_Field18;
     m_Field30 = m_Field18;
-    return t1;
+    return value;
 }
 
 // ============================================================================

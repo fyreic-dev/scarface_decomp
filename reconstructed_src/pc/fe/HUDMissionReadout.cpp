@@ -362,34 +362,39 @@ void* HUDMissionReadout::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] HUDMissionReadout::vfunc_00 (0x005CFE30, 101 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005CFE30.cpp --va 0x005CFE30 --bin pc --match 'vfunc_00@HUDMissionReadout@@|vfunc_00@HUDMissionReadout@'
 // bin: pc
 // va: 0x005CFE30
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005CFE30.cpp --va 0x005CFE30 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@HUDMissionReadout@@|vfunc_00@HUDMissionReadout@' --size 101
+
 // unit: byte twin of xb 0x001A3330 (HUDMissionReadout::vfunc_00): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // HUDMissionReadout::vfunc_00 (0x001A3330, 101 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct FieldM64
-{
-    int sub_005CF960(int);
+struct Unk_005CFE30 {
+    int sub_005CF960(int arg0);
 };
 
-struct Object
-{
+struct Unk_005CFE30_2 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
-    virtual int vfunc_03(int);
+    virtual int vfunc_03(int arg0);
 };
 
-class HUDMissionReadout
-{
-public:
+struct Unk_005CFE30_3 {
+    char pad_00[0x8]; /* off 0x0 */
+    int unk08;        /* off 0x8 */
+};
+
+class HUDMissionReadout {
+  public:
     virtual int vfunc_00(int a1, int a2);
     int m_Field04; // +0x04
     char m_pad08[0x14];
@@ -399,46 +404,40 @@ public:
     int m_Field2C; // +0x2C
 };
 
-int HUDMissionReadout::vfunc_00(int a1, int a2)
-{
-    int r_eax, t1;
+int HUDMissionReadout::vfunc_00(int arg0, int arg1) {
+    int result = arg0;
+    Unk_005CFE30_3 *ptr = (Unk_005CFE30_3 *)arg1;
 
-    r_eax = a1;
-    if (a1 != 24) {
-        if (a1 != 27) {
-            if (a1 != m_Field2C) goto L_61;
-            r_eax = a2;
-            r_eax = *(int*)(r_eax + 8);
-            t1 = m_Field20;
-            m_Field04 = r_eax;
-            r_eax = ((Object*)t1)->vfunc_03(r_eax);
-            *(unsigned char*)((char*)this - 0x4) |= 1;
-            return r_eax;
+    if (arg0 != 24) {
+        if (arg0 != 27) {
+            if (arg0 == m_Field2C) {
+                int value = ptr->unk08;
+                m_Field04 = value;
+                result = ((Unk_005CFE30_2 *)m_Field20)->vfunc_03(value);
+                *(unsigned char *)((char *)this - 0x4) |= 1;
+                return result;
+            }
+        } else if (m_Field1C == 2) {
+            return ((Unk_005CFE30 *)((char *)this - 0x64))->sub_005CF960(ptr->unk08);
         }
-        if (m_Field1C != 2) goto L_61;
-        r_eax = a2;
-        r_eax = ((FieldM64*)(int)(((char*)this - 0x64)))->sub_005CF960(*(int*)(r_eax + 8));
-        return r_eax;
+    } else if (m_Field1C == 1) {
+        return ((Unk_005CFE30 *)((char *)this - 0x64))->sub_005CF960(ptr->unk08);
     }
-    if (m_Field1C == 1) {
-        r_eax = *(int*)(a2 + 8);
-        r_eax = ((FieldM64*)(int)(((char*)this - 0x64)))->sub_005CF960(r_eax);
-    }
-L_61:
-    return r_eax;
+    return result;
 }
 
 // ============================================================================
 // [VERIFIED] HUDMissionReadout::vfunc_35 (0x005CFEA0, 179 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Returns true if an early check passes; else sends one of two messages chosen by state, then returns false.
 // ============================================================================
 // bin: pc
 // va: 0x005CFEA0
 // what: Returns true if an early check passes; else sends one of two messages chosen by state, then returns false.
+// tool: claude-haiku
 // how: read
-// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
-// verify: python portal/verify.py reports/to_submit/pc_005CFEA0.cpp --va 0x005CFEA0 --bin pc --match 'sub_005CFEA0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// verify: python portal/verify.py reports/to_submit/pc_005CFEA0.cpp --va 0x005CFEA0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_005CFEA0 --size 179
+
 // unit: same source as xb 0x001A0850 (sub_001A0850): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
 // origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
@@ -446,8 +445,7 @@ L_61:
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_00430580(int, int);
     void sub_00430920(int, int, int);
     void sub_004309D0(int, int);
@@ -456,9 +454,8 @@ struct Object
 extern "C" int __cdecl sub_00430570(void);
 extern "C" bool __stdcall sub_005A3AF0(int, int, int);
 
-class Class_005CFEA0
-{
-public:
+class Class_005CFEA0 {
+  public:
     bool sub_005CFEA0(int a1, int a2, int a3);
     void sub_005CF960(int);
     char m_pad00[0x64];
@@ -467,28 +464,27 @@ public:
     int m_Field80; // +0x80
 };
 
-bool Class_005CFEA0::sub_005CFEA0(int a1, int a2, int a3)
-{
-    int r_edi;
+bool Class_005CFEA0::sub_005CFEA0(int a1, int a2, int a3) {
+    Object *ptr;
 
     if (sub_005A3AF0(a1, 0, 0)) {
         return true;
     }
-    r_edi = sub_00430570();
+    ptr = (Object *)sub_00430570();
     if ((unsigned char)a1) {
         if (m_Field80 == 1) {
-            ((Object*)r_edi)->sub_00430920(24, (int)(&m_Field64), 0);
-            sub_005CF960(((Object*)r_edi)->sub_00430580(24, 0));
+            ptr->sub_00430920(24, (int)(&m_Field64), 0);
+            sub_005CF960(ptr->sub_00430580(24, 0));
             return false;
         }
-        ((Object*)r_edi)->sub_00430920(27, (int)(&m_Field64), 0);
-        sub_005CF960(((Object*)r_edi)->sub_00430580(27, 0));
+        ptr->sub_00430920(27, (int)(&m_Field64), 0);
+        sub_005CF960(ptr->sub_00430580(27, 0));
         return false;
     }
     if (m_Field80 == 1) {
-        ((Object*)r_edi)->sub_004309D0(24, (int)(&m_Field64));
+        ptr->sub_004309D0(24, (int)(&m_Field64));
     } else {
-        ((Object*)r_edi)->sub_004309D0(27, (int)(&m_Field64));
+        ptr->sub_004309D0(27, (int)(&m_Field64));
     }
     sub_005CF960(-1);
     return false;

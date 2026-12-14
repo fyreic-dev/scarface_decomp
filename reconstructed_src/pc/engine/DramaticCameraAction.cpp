@@ -56,28 +56,34 @@ int DramaticCameraAction::vfunc_12(int a1)
 
 // ============================================================================
 // [VERIFIED] DramaticCameraAction::vfunc_08 (0x00418C20, 23 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00418C20.cpp --va 0x00418C20 --bin pc --match 'vfunc_08@DramaticCameraAction@@|vfunc_08@DramaticCameraAction@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00418C20
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00418C20.cpp --va 0x00418C20 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@DramaticCameraAction@@|vfunc_08@DramaticCameraAction@' --size 23
+
 // unit: same source as xb 0x000E4C50 (DramaticCameraAction::vfunc_08): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // DramaticCameraAction::vfunc_08 (0x000E4C50, 24 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_00418C20 {
+    char pad_00[0x29]; /* off 0x0 */
+    bool unk29;        /* off 0x29 */
+};
+
+struct Unk_00418C20_2 {
     int sub_00560E90(int);
 };
 
-extern "C" int DAT_008251A8;
+extern "C" Unk_00418C20_2 *DAT_008251A8;
 
-class DramaticCameraAction
-{
-public:
+class DramaticCameraAction {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -91,15 +97,12 @@ public:
     int m_Field08; // +0x08
 };
 
-int DramaticCameraAction::vfunc_08()
-{
-    int r_eax;
-
-    r_eax = m_Field08;
-    if (*(bool*)(r_eax + 41)) {
-        r_eax = ((Object*)DAT_008251A8)->sub_00560E90(0);
+int DramaticCameraAction::vfunc_08() {
+    Unk_00418C20 *ptr = (Unk_00418C20 *)m_Field08;
+    if (ptr->unk29) {
+        return DAT_008251A8->sub_00560E90(0);
     }
-    return r_eax;
+    return (int)ptr;
 }
 
 // ============================================================================

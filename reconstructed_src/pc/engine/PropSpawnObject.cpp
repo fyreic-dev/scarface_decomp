@@ -32,13 +32,16 @@ void* PropSpawnObject::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] PropSpawnObject::vfunc_41 (0x005FDAE0, 98 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005FDAE0.cpp --va 0x005FDAE0 --bin pc --match 'vfunc_41@PropSpawnObject@@|vfunc_41@PropSpawnObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005FDAE0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005FDAE0.cpp --va 0x005FDAE0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_41@PropSpawnObject@@|vfunc_41@PropSpawnObject@' --size 98
+
 // unit: same source as xb 0x001E4650 (PropSpawnObject::vfunc_41): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // PropSpawnObject::vfunc_41 (0x001E4650, 100 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -47,6 +50,13 @@ void* PropSpawnObject::vfunc_00()
 struct Field88
 {
     int sub_005FD310();
+};
+
+struct Unk_005FDAE0_4
+{
+    char pad_00[0x4]; /* off 0x0 */
+    int unk04; /* off 0x4 */
+    int unk08; /* off 0x8 */
 };
 
 extern "C" void __cdecl sub_005FD720(int);
@@ -109,29 +119,32 @@ public:
 
 void PropSpawnObject::vfunc_41(int a1, int a2)
 {
-    int t2, t4, t5;
-    unsigned char t3;
+    int value;
+    unsigned char flags;
+    int result;
+    Unk_005FDAE0_4 *list;
+    int ptr;
 
     sub_005FD720(a1);
-    t2 = m_Field84;
-    if (m_FieldA0 > m_Field84) {
-        if (t2 > -1) goto L_60;
+    value = m_Field84;
+    if (m_FieldA0 > value && value > -1) {
+        return;
     }
-    t3 = m_FieldA5;
-    if (!(m_FieldA5 & 1)) {
-        m_FieldA5 = (unsigned char)(t3 | 2);
+    flags = m_FieldA5;
+    if (!(flags & 1)) {
+        m_FieldA5 = (unsigned char)(flags | 2);
         return;
     }
     m_Field94 = (int)m_Field88;
-    t4 = m_Field88->sub_005FD310();
-    t5 = *(int*)(t4 + 4);
-    if ((unsigned int)*(int*)(t4 + 4) < (unsigned int)*(int*)(t4 + 8)) {
-        *(int*)(t4 + 4) = t5 + 4;
-        if (!t5) goto L_60;
-        *(int*)t5 = (int)this;
+    result = m_Field88->sub_005FD310();
+    list = (Unk_005FDAE0_4 *)result;
+    ptr = list->unk04;
+    if ((unsigned int)list->unk04 < (unsigned int)list->unk08) {
+        list->unk04 = ptr + 4;
+        if (ptr) {
+            *(int *)ptr = (int)this;
+        }
     }
-L_60:
-    ;
 }
 
 // ============================================================================
@@ -165,20 +178,37 @@ PropSpawnObject* PropSpawnObject::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] PropSpawnObject::vfunc_04 (0x005FDEA0, 154 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005FDEA0
-// what: 
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005FDEA0.cpp --va 0x005FDEA0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@PropSpawnObject@@|vfunc_04@PropSpawnObject@' --size 154
+
+// origin-what:
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // PropSpawnObject::vfunc_04 (PC 0x005FDEA0, 154 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_005FDEA0 {
     int sub_005FDC10();
+};
+
+struct Unk_005FDEA0_2 {
+    int unk00; /* off 0x0 */
+    int unk04; /* off 0x4 */
+};
+
+struct Unk_005FDEA0_3 {
+    int unk00; /* off 0x0 */
+    int unk04; /* off 0x4 */
+};
+
+struct Unk_005FDEA0_4 {
+    int unk00; /* off 0x0 */
 };
 
 extern "C" int DAT_0082BAE0;
@@ -186,9 +216,8 @@ extern "C" void __cdecl sub_0043CE70(int);
 extern "C" int __cdecl sub_005FD3A0(void);
 extern "C" int __stdcall sub_006043A0(int);
 
-class PropSpawnObject
-{
-public:
+class PropSpawnObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -201,54 +230,64 @@ public:
     int m_FieldA0; // +0xA0
 };
 
-int PropSpawnObject::vfunc_04(int a1)
-{
-    int r_eax, r_ebx, r_ecx, r_esi;
+int PropSpawnObject::vfunc_04(int arg0) {
+    int result, value0, value1, value2;
 
-    r_ecx = (int)this;
-    r_ebx = a1;
-    r_eax = sub_006043A0(a1);
-    if (!((unsigned char)a1)) goto L_91;
-    r_eax = DAT_0082BAE0;
-    m_Field9C = r_eax;
-    r_eax = sub_005FD3A0();
-    r_esi = m_Field0C;
-    r_ebx = r_eax;
-    r_eax = sub_005FD3A0();
-    r_ecx = *(int*)r_eax;
-    r_eax = *(int*)(r_eax + 4);
-    if (r_ecx != r_eax) {
+    value1 = (int)this;
+    value0 = arg0;
+    result = sub_006043A0(arg0);
+    if (!((unsigned char)arg0))
+        return result;
+    result = DAT_0082BAE0;
+    m_Field9C = result;
+    result = sub_005FD3A0();
+    value2 = m_Field0C;
+    value0 = result;
+    result = sub_005FD3A0();
+    Unk_005FDEA0_3 *ptr = (Unk_005FDEA0_3 *)result;
+    value1 = ptr->unk00;
+    result = ptr->unk04;
+    Unk_005FDEA0_4 *ptr1;
+    Unk_005FDEA0_2 *ptr2;
+    Unk_005FDEA0_3 *ptr3 = (Unk_005FDEA0_3 *)value0;
+    if (value1 != result) {
         do {
-            if (*(int*)*(int*)r_ecx == r_esi) goto L_96;
-            r_ecx += 4;
-        } while (r_ecx != r_eax);
+            ptr1 = (Unk_005FDEA0_4 *)value1;
+            ptr2 = (Unk_005FDEA0_2 *)ptr1->unk00;
+            if (ptr2->unk00 == value2)
+                goto L_96;
+            value1 += 4;
+        } while (value1 != result);
     }
-    r_esi = r_eax;
+    value2 = result;
 L_45:
-    if (r_esi != *(int*)(r_ebx + 4)) {
-        r_eax = *(int*)r_esi;
-        r_ecx = *(int*)(r_eax + 4);
-        m_FieldA0 = r_ecx;
-        sub_0043CE70(*(int*)r_esi);
-        r_ecx = *(int*)(r_ebx + 4);
-        r_eax = r_esi + 4;
-        if (r_eax != r_ecx) {
-            r_esi -= r_eax;
+    if (value2 != ptr3->unk04) {
+        ptr1 = (Unk_005FDEA0_4 *)value2;
+        result = ptr1->unk00;
+        ptr2 = (Unk_005FDEA0_2 *)result;
+        value1 = ptr2->unk04;
+        m_FieldA0 = value1;
+        sub_0043CE70(ptr1->unk00);
+        value1 = ptr3->unk04;
+        result = (int)&ptr1[1];
+        if (result != value1) {
+            value2 -= result;
             do {
-                *(int*)(r_esi + r_eax) = *(int*)r_eax;
-                r_eax += 4;
-            } while (r_eax != r_ecx);
+                ptr1 = (Unk_005FDEA0_4 *)result;
+                Unk_005FDEA0_4 *ptr4 = (Unk_005FDEA0_4 *)(value2 + result);
+                ptr4->unk00 = ptr1->unk00;
+                result += 4;
+            } while (result != value1);
         }
-        *(int*)(r_ebx + 4) += -4;
+        ptr3->unk04 += -4;
     }
     if (!DAT_0082BAE0) {
-        r_ecx = (int)this;
-        r_eax = ((Object*)r_ecx)->sub_005FDC10();
+        value1 = (int)this;
+        result = ((Unk_005FDEA0 *)value1)->sub_005FDC10();
     }
-L_91:
-    return r_eax;
+    return result;
 L_96:
-    r_esi = r_ecx;
+    value2 = value1;
     goto L_45;
 }
 

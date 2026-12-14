@@ -40,28 +40,30 @@ int GameSegmentAllocatorCreator::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] MemoryManager::GameSegmentAllocatorCreator::vfunc_01 (0x0043C950, 144 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x0043C950
-// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0043C950.cpp --va 0x0043C950 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@GameSegmentAllocatorCreator@MemoryManager@@|vfunc_01@GameSegmentAllocatorCreator@MemoryManager@' --size 144
 
 // MemoryManager::GameSegmentAllocatorCreator::vfunc_01 (PC 0x0043C950, 144 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 // Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
 
-struct Object
-{
+struct Object {
     int sub_0043C520();
     void sub_0043C620(int, int, int, int);
 };
 
 // ScopedHeap, written under the name that carries its destructor's address
-class Class_0043C730
-{
-public:
-    Class_0043C730(int a1) { sub_0043C710(a1); }
+class Class_0043C730 {
+  public:
+    Class_0043C730(int a1) {
+        sub_0043C710(a1);
+    }
     void sub_0043C710(int);
     ~Class_0043C730();
     char m_pad00[0x4];
@@ -72,27 +74,27 @@ int __cdecl sub_006DC390(int, int);
 
 namespace MemoryManager {
 
-class GameSegmentAllocatorCreator
-{
-public:
+class GameSegmentAllocatorCreator {
+  public:
     virtual void vfunc_00();
     virtual int vfunc_01(int a1, int a2, int a3);
     int m_Field04; // +0x04
     int m_Field08; // +0x08
 };
 
-int GameSegmentAllocatorCreator::vfunc_01(int a1, int a2, int a3)
-{
-    int r_esi, t1;
-
-    r_esi = a2;
-    Class_0043C730 local_a2(a2);
-    DAT_007F5A70 = a2;
-    int mem1 = sub_006DC390(a2, 44);
-    r_esi = mem1 ? (((Object*)mem1)->sub_0043C520()) : 0;
-    ((Object*)r_esi)->sub_0043C620(a1, m_Field04, m_Field08, a3);
-    return r_esi;
+int GameSegmentAllocatorCreator::vfunc_01(int arg0, int arg1, int arg2) {
+    int result;
+    Class_0043C730 scope(arg1);
+    DAT_007F5A70 = arg1;
+    int ptr = sub_006DC390(arg1, 44);
+    if (ptr) {
+        result = ((Object *)ptr)->sub_0043C520();
+    } else {
+        result = 0;
+    }
+    ((Object *)result)->sub_0043C620(arg0, m_Field04, m_Field08, arg2);
+    return result;
 }
 
-}
+} // namespace MemoryManager
 

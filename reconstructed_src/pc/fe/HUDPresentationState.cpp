@@ -66,11 +66,15 @@ void Class_004F2020::sub_004F2020() {
 
 // ============================================================================
 // [VERIFIED] HUDPresentationState::vfunc_04 (0x004F2760, 139 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x004F2760
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004F2760.cpp --va 0x004F2760 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@HUDPresentationState@@|vfunc_04@HUDPresentationState@' --size 139
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_004F2760 (PC 0x004F2760, 139 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -89,50 +93,64 @@ extern "C" void __cdecl sub_0047F310(int);
 extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
 extern "C" void __cdecl sub_005E1BB0(int);
 
-class Class_004F2760
-{
-public:
-    void sub_004F2760();
-    char m_pad00[0x8];
-    int m_Field08; // +0x08
+struct Unk_00822C18 {
+    char pad_00[0x14]; /* off 0x0 */
+    int field_14;      /* off 0x14 */
+    int field_18;      /* off 0x18 */
 };
 
-void Class_004F2760::sub_004F2760()
-{
-    if (*(int*)(DAT_00822C18 + 20) == *(int*)(DAT_00822C18 + 24)) {
+struct Unk_0080AC04 {
+    char pad_00[0x4C]; /* off 0x0 */
+    int field_4C;      /* off 0x4C */
+};
+
+class Class_004F2760 {
+  public:
+    void sub_004F2760();
+    char m_pad00[0x8]; /* off 0x0 */
+    int m_Field08;     /* off 0x8 */
+};
+
+void Class_004F2760::sub_004F2760() {
+    if (((Unk_00822C18 *)DAT_00822C18)->field_14 == ((Unk_00822C18 *)DAT_00822C18)->field_18) {
         sub_005E1BB0(DAT_007C7D80);
         sub_0043D650(DAT_007C7D60, DAT_007BE334, DAT_007C7D80, 16);
         sub_0043D650(DAT_007C7D54, DAT_007BE340, DAT_007C7D80, 16);
         sub_004922D0((int)DAT_0073DBDC, 0, 0, 0, -1);
         m_Field08 = 2;
-        if (*(int*)(DAT_0080AC04 + 76) != 128) goto L_89;
-        sub_0047F310(0x42040000);
+        if (((Unk_0080AC04 *)DAT_0080AC04)->field_4C == 128) {
+            sub_0047F310(0x42040000);
+        }
     }
-L_89:
-    ;
 }
 
 // ============================================================================
 // [VERIFIED] HUDPresentationState::vfunc_05 (0x004F27F0, 46 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_004F27F0.cpp --va 0x004F27F0 --bin pc --match 'vfunc_05@HUDPresentationState@@|vfunc_05@HUDPresentationState@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x004F27F0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004F27F0.cpp --va 0x004F27F0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@HUDPresentationState@@|vfunc_05@HUDPresentationState@' --size 46
+
 // unit: same source as xb 0x0022E2E0 (HUDPresentationState::vfunc_05): its verified C++ with the addresses renamed; the PC row gives other bytes than the Xbox one (portal/scripts/families/pc_port_at.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // HUDPresentationState::vfunc_05 (0x0022E2E0, 48 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Unk_004F27F0 {
+    char pad_00[0x14]; /* off 0x0 */
+    int unk14;         /* off 0x14 */
+    int unk18;         /* off 0x18 */
+};
 
 extern "C" char DAT_0073DBF8[];
-extern "C" int DAT_00822C18;
+extern "C" Unk_004F27F0 *DAT_00822C18;
 extern "C" int __cdecl sub_004922D0(int, int, int, int, int);
 
-class HUDPresentationState
-{
-public:
+class HUDPresentationState {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -143,16 +161,15 @@ public:
     int m_Field08; // +0x08
 };
 
-int HUDPresentationState::vfunc_05()
-{
-    int r_eax;
+int HUDPresentationState::vfunc_05() {
+    Unk_004F27F0 *ptr = DAT_00822C18;
+    int result = (int)ptr;
 
-    r_eax = DAT_00822C18;
-    if (*(int*)(r_eax + 20) == *(int*)(r_eax + 24)) {
-        r_eax = sub_004922D0((int)DAT_0073DBF8, 0, 0, 0, -1);
+    if (ptr->unk14 == ptr->unk18) {
+        result = sub_004922D0((int)DAT_0073DBF8, 0, 0, 0, -1);
         m_Field08 = 3;
     }
-    return r_eax;
+    return result;
 }
 
 // ============================================================================
@@ -196,19 +213,28 @@ void Class_004F2980::sub_004F2980() {
 
 // ============================================================================
 // [VERIFIED] HUDPresentationState::vfunc_09 (0x004F2A10, 21 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x004F2A10
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004F2A10.cpp --va 0x004F2A10 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_09@HUDPresentationState@@|vfunc_09@HUDPresentationState@' --size 21
+
 // Same machine code as HUDPresentationState::vfunc_09 (Proto 0x001ED680), which was matched first;
 // its addresses and names were swapped for this function's.
 // HUDPresentationState::vfunc_09 (Proto 0x004F2A10, 21 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-extern "C" int DAT_00822C18;
+struct Unk_004F2A10 {
+    char pad_00[0x14]; /* off 0x0 */
+    int unk14;         /* off 0x14 */
+    int unk18;         /* off 0x18 */
+};
 
-class HUDPresentationState
-{
-public:
+extern "C" Unk_004F2A10 *DAT_00822C18;
+
+class HUDPresentationState {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -223,15 +249,12 @@ public:
     int m_Field08; // +0x08
 };
 
-int HUDPresentationState::vfunc_09()
-{
-    int r_eax;
-
-    r_eax = DAT_00822C18;
-    if (*(int*)(r_eax + 20) == *(int*)(r_eax + 24)) {
+int HUDPresentationState::vfunc_09() {
+    Unk_004F2A10 *ptr = DAT_00822C18;
+    if (ptr->unk14 == ptr->unk18) {
         m_Field08 = 7;
     }
-    return r_eax;
+    return (int)ptr;
 }
 
 // ============================================================================

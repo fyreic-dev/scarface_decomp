@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/TextureFont.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/TextureFont.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 13 functions matched (61.54%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 13 functions matched (69.23%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -154,18 +154,15 @@ float sub_00699CE0_Obj::sub_00699CE0(const unsigned short* s)
 
 // ============================================================================
 // [VERIFIED] pure3d::TextureFont::vfunc_14 (0x00699D60, 80 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x00699D60
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00699D60.cpp --va 0x00699D60 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_14@TextureFont@pure3d@@|vfunc_14@TextureFont@pure3d@' --size 80
 
-// sub_00699D60 (PC 0x00699D60, 80 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -204,9 +201,21 @@ struct Object
 extern "C" int DAT_00831684;
 extern "C" char sub_00584554[];
 
-class Class_00699D60
-{
-public:
+/* element of the table at this->m_Field2C */
+struct Unk_00699D60_Elem {
+    char pad_00[0xC]; /* off 0x0 */
+    int field_0C;     /* off 0xC */
+};
+
+/* object at this->m_Field24 */
+struct Unk_00699D60_Owner {
+    char pad_00[0xC]; /* off 0x0 */
+    int field_0C;     /* off 0xC */
+    int field_10;     /* off 0x10 */
+};
+
+class Class_00699D60 {
+  public:
     int sub_00699D60(int a1);
     char m_pad00[0x24];
     int m_Field24; // +0x24
@@ -214,28 +223,27 @@ public:
     int m_Field2C; // +0x2C
 };
 
-int Class_00699D60::sub_00699D60(int a1)
-{
-    int r_eax, r_ecx;
+int Class_00699D60::sub_00699D60(int a1) {
+    int value, ptr;
 
-    r_ecx = (int)this;
-    r_eax = m_Field2C;
-    r_ecx = a1;
-    r_eax = *(int*)(r_eax + (r_ecx * 4));
-    r_ecx = m_Field24;
-    *(int*)(r_ecx + 16) = r_eax;
-    if (r_eax) {
-        r_eax = *(int*)(r_eax + 12);
+    ptr = (int)this;
+    value = m_Field2C;
+    ptr = a1;
+    value = *(int *)(value + (ptr * 4));
+    ptr = m_Field24;
+    ((Unk_00699D60_Owner *)ptr)->field_10 = value;
+    if (value) {
+        value = ((Unk_00699D60_Elem *)value)->field_0C;
     } else {
-        r_eax = 0;
+        value = 0;
     }
-    r_ecx = *(int*)(r_ecx + 12);
-    ((Object*)r_ecx)->vfunc_05((int)sub_00584554, r_eax);
-    r_eax = m_Field24;
-    r_eax = *(int*)(r_eax + 12);
-    r_ecx = DAT_00831684;
-    r_eax = ((Object*)r_ecx)->vfunc_32(r_eax, 0, 8225, 0, 0);
-    return r_eax;
+    ptr = ((Unk_00699D60_Owner *)ptr)->field_0C;
+    ((Object *)ptr)->vfunc_05((int)sub_00584554, value);
+    value = m_Field24;
+    value = ((Unk_00699D60_Owner *)value)->field_0C;
+    ptr = DAT_00831684;
+    value = ((Object *)ptr)->vfunc_32(value, 0, 8225, 0, 0);
+    return value;
 }
 
 // ============================================================================
@@ -381,44 +389,103 @@ void TextureFont::vfunc_21(float a1)
 
 // ============================================================================
 // [VERIFIED] pure3d::TextureFont::vfunc_25 (0x0069A890, 38 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0069A890.cpp --va 0x0069A890 --bin pc --match 'sub_0069A890'
 // bin: pc
 // va: 0x0069A890
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0069A890.cpp --va 0x0069A890 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match sub_0069A890 --size 38
+
 // unit: byte twin of xb 0x0004C6F0 (sub_0004C6F0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // sub_0069A890 (0x0004C6F0, 38 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
 };
 
-class Class_0069A890
-{
-public:
-    void sub_0069A890(int a1);
-    char m_pad00[0x24];
-    int m_Field24; // +0x24
+class Class_0069A890 {
+  public:
+    void sub_0069A890(int arg0);
+    char m_pad00[0x24]; /* off 0x0 */
+    int m_Field24;      /* off 0x24 */
 };
 
-void Class_0069A890::sub_0069A890(int a1)
-{
-    int t2;
+void Class_0069A890::sub_0069A890(int arg0) {
+    int value;
 
-    if (a1) {
-        ((Object*)a1)->vfunc_00();
+    if (arg0) {
+        ((Object *)arg0)->vfunc_00();
     }
-    t2 = m_Field24;
+    value = m_Field24;
     if (m_Field24) {
-        ((Object*)t2)->vfunc_01();
+        ((Object *)value)->vfunc_01();
     }
-    m_Field24 = a1;
+    m_Field24 = arg0;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::TextureFont::vfunc_26 (0x0069A8C0, 109 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sums glyph advance values for 16-bit text up to a null or newline, using the default glyph's advance for missing characters.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0069A8C0.cpp --va 0x0069A8C0 --bin pc --match sub_0069A8C0@Foo
+// bin: pc
+// what: Sums glyph advance values for 16-bit text up to a null or newline, using the default glyph's advance for missing characters.
+// va: 0x0069A8C0
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" float DAT_0072f994;
+
+class Foo {
+public:
+    __declspec(noinline) int sub_00699DB0(unsigned short c);
+    float sub_0069A8C0(const unsigned short* s);
+};
+
+float Foo::sub_0069A8C0(const unsigned short* s)
+{
+    char* self = (char*)this;
+    if (s == 0)
+        return DAT_0072f994;
+    unsigned short ax = s[0];
+    if (ax == 0 || ax == 0xa)
+        return DAT_0072f994;
+    float acc = DAT_0072f994;
+    do {
+        if (ax == 0xa)
+            return acc;
+        int idx = sub_00699DB0(ax);
+        if (idx >= 0) {
+            acc += *(float*)(*(char**)(self + 0x38) + idx * 48 + 0xc);
+        } else {
+            int j = *(int*)(self + 0x30);
+            acc += *(float*)(*(char**)(self + 0x38) + j * 48 + 0xc);
+        }
+        s++;
+        ax = s[0];
+    } while (ax != 0);
+    return acc;
+}
+
+int Foo::sub_00699DB0(unsigned short key) {
+    int lo=0, hi=*(int*)((char*)this+0x34)-1;
+    if(hi>=0) {
+        unsigned short* arr=*(unsigned short**)((char*)this+0x3c);
+        do {
+            int mid=(hi+lo)>>1;
+            unsigned short v=arr[mid];
+            if(key==v) return mid;
+            if(key<v) hi=mid-1; else lo=mid+1;
+        }while(lo<=hi);
+    }
+    return -1;
 }
 
 // ============================================================================

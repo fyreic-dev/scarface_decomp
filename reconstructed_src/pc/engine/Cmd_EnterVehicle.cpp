@@ -9,25 +9,29 @@
 
 // ============================================================================
 // [VERIFIED] AICommands::Cmd_EnterVehicle::vfunc_04 (0x0053C100, 46 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0053C100
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0053C100.cpp --va 0x0053C100 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@Cmd_EnterVehicle@AICommands@@|vfunc_04@Cmd_EnterVehicle@AICommands@' --size 46
+
 // Same machine code as AICommands::Cmd_EnterVehicle::vfunc_04 (0x0012E600), which was matched first;
 // its addresses and names were swapped for this function's.
 // AICommands::Cmd_EnterVehicle::vfunc_04 (0x0053C100, 46 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_005755D0();
     bool sub_00580920();
 };
 
 namespace AICommands {
 
-class Cmd_EnterVehicle
-{
-public:
+class Cmd_EnterVehicle {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -35,17 +39,16 @@ public:
     virtual int vfunc_04(int a1, int a2);
 };
 
-int Cmd_EnterVehicle::vfunc_04(int a1, int a2)
-{
-    if (((Object*)a2)->sub_005755D0()) {
-        if (!((Object*)a2 + 744)->sub_00580920()) goto L_28;
-        return 1;
+int Cmd_EnterVehicle::vfunc_04(int a1, int a2) {
+    if (((Object *)a2)->sub_005755D0()) {
+        if (((Object *)a2 + 744)->sub_00580920()) {
+            return 1;
+        }
     }
-L_28:
     return 0;
 }
 
-}
+} // namespace AICommands
 
 // ============================================================================
 // [VERIFIED] AICommands::Cmd_EnterVehicle::vfunc_05 (0x0053C130, 65 B)

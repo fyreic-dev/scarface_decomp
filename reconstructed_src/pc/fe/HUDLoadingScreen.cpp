@@ -207,11 +207,15 @@ void* HUDLoadingScreen::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] HUDLoadingScreen::vfunc_44 (0x005D65A0, 223 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005D65A0
-// tool: Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005D65A0.cpp --va 0x005D65A0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_44@HUDLoadingScreen@@|vfunc_44@HUDLoadingScreen@' --size 223
+
+// origin-tool: Claude Opus 5.5
 
 // sub_005D65A0 (PC 0x005D65A0, 223 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -384,8 +388,9 @@ public:
 
 bool Class_005D65A0::sub_005D65A0(int a1)
 {
-    int r_ebx, r_esi;
-    Field80* t5;
+    int count;
+    int* slot;
+    Field80* field80;
 
     if (sub_005A3D20(a1)) {
         return true;
@@ -393,21 +398,21 @@ bool Class_005D65A0::sub_005D65A0(int a1)
     m_Field7C->vfunc_29(0);
     m_Field7C->vfunc_31(118, 13, 13);
     m_Field84->vfunc_29(0);
-    t5 = m_Field80;
+    field80 = m_Field80;
     m_Field8C = 0;
     m_Field90 = 0;
     if (m_Field80) {
-        ((Object*)(int)t5)->vfunc_29(0);
+        ((Object*)field80)->vfunc_29(0);
         m_Field80->vfunc_31(98, 13, 13);
     }
-    r_esi = (int)(&m_Field70);
-    r_ebx = 3;
-    do {
-        ((Object*)*(int*)r_esi)->vfunc_29(0);
-        ((Object*)*(int*)r_esi)->vfunc_31(98, 13, 13);
-        r_esi += 4;
-        r_ebx -= 1;
-    } while (r_ebx);
+    slot = &m_Field70;
+    count = 3;
+    while (count != 0) {
+        ((Object*)*slot)->vfunc_29(0);
+        ((Object*)*slot)->vfunc_31(98, 13, 13);
+        slot++;
+        count--;
+    }
     sub_0042CBB0();
     ((Object*)DAT_00829E88)->sub_005D7DB0(-1);
     ((Object*)DAT_00827508)->sub_005A5B60(70, 0);

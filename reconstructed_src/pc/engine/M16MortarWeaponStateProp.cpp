@@ -9,8 +9,14 @@
 
 // ============================================================================
 // [VERIFIED] M16MortarWeaponStateProp::vfunc_70 (0x006078D0, 49 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006078D0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006078D0.cpp --va 0x006078D0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_70@M16MortarWeaponStateProp@@|vfunc_70@M16MortarWeaponStateProp@' --size 49
+
 // Same machine code as M16MortarWeaponStateProp::vfunc_70 (0x001ED3F0), which was matched first;
 // its addresses and names were swapped for this function's.
 // M16MortarWeaponStateProp::vfunc_70 (0x006078D0, 49 bytes)
@@ -19,9 +25,13 @@
 
 extern "C" void __stdcall sub_0060DC60(int);
 
-class M16MortarWeaponStateProp
-{
-public:
+struct Unk_006078D0 {
+    char pad_00[0x104]; /* off 0x0 */
+    int unk104;         /* off 0x104 */
+};
+
+class M16MortarWeaponStateProp {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -100,25 +110,25 @@ public:
     int m_Field150; // +0x150
 };
 
-void M16MortarWeaponStateProp::vfunc_70(int a1)
-{
-    int r_eax;
-
+void M16MortarWeaponStateProp::vfunc_70(int a1) {
     sub_0060DC60(a1);
-    r_eax = 0;
     if (!((unsigned char)a1)) {
-        m_Field144 = *(int*)(m_Field150 + 260);
+        m_Field144 = ((Unk_006078D0 *)m_Field150)->unk104;
     }
-    m_Field148 = r_eax;
+    m_Field148 = 0;
 }
 
 // ============================================================================
 // [VERIFIED] M16MortarWeaponStateProp::vfunc_73 (0x00607910, 139 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x00607910
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00607910.cpp --va 0x00607910 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_73@M16MortarWeaponStateProp@@|vfunc_73@M16MortarWeaponStateProp@' --size 139
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_00607910 (PC 0x00607910, 139 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -128,9 +138,8 @@ extern "C" int DAT_0080AC04;
 extern "C" bool __cdecl sub_0060DAF0(void);
 extern "C" bool __cdecl sub_0060FD30(int, int, int);
 
-class Class_00607910
-{
-public:
+class Class_00607910 {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -219,23 +228,30 @@ public:
     int m_Field160; // +0x160
 };
 
-bool Class_00607910::sub_00607910(bool a1)
-{
+struct Unk_00607910_2 {
+    char pad_00[0x2C]; /* off 0x0 */
+    int unk2C;         /* off 0x2C */
+};
+
+bool Class_00607910::sub_00607910(bool a1) {
     if (!a1) {
         if (m_Field144 <= 0) {
-            if (!::sub_0060DAF0()) goto L_85;
+            if (!::sub_0060DAF0()) {
+                return false;
+            }
         }
-        if (!vfunc_74(0, 1)) goto L_85;
-        sub_0060E8D0(3, 0);
-        if (!sub_0060DAF0()) {
-            m_Field144 += -1;
+        if (vfunc_74(0, 1)) {
+            sub_0060E8D0(3, 0);
+            if (!sub_0060DAF0()) {
+                m_Field144 += -1;
+            }
+            m_Field130 = ((Unk_00607910_2 *)DAT_0080AC04)->unk2C;
+            sub_0060E090(0);
+            if (sub_0060FD30(sub_00575460(), (int)this, m_Field160)) {
+                return true;
+            }
         }
-        m_Field130 = *(int*)(DAT_0080AC04 + 44);
-        sub_0060E090(0);
-        if (!sub_0060FD30(sub_00575460(), (int)this, m_Field160)) goto L_85;
-        return true;
     }
-L_85:
     return false;
 }
 

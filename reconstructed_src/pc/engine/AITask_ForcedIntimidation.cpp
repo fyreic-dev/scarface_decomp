@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ForcedIntimidation.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ForcedIntimidation.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 7 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -417,6 +415,45 @@ void Class_00532B70::sub_00532B70(int a1)
     if (m == 0) return;
     m->sub_00570890(&d);
     m->sub_00570A00(&d);
+}
+
+// ============================================================================
+// [VERIFIED] AITask_ForcedIntimidation::vfunc_48 (0x00532CD0, 177 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Builds and combines reference, named, field, and player-position requests through a context and returns the final combined request.
+// ============================================================================
+// bin: pc
+// va: 0x00532CD0
+// what: Builds and combines reference, named, field, and player-position requests through a context and returns the final combined request.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Ref {void*p;Ref(const Ref&);~Ref();};
+extern "C" Ref __cdecl sub_0052E6A0(void*);
+extern "C" float __cdecl sub_005709E0();
+extern "C" char DAT_00743868[];
+struct Actor {char pad[0x10];int id;};
+extern "C" Actor* DAT_00825A78;
+struct Pos {int id,x,y,z,fn;void sub_004015D0();};
+struct Context {
+ int sub_0052A840(Ref);
+ int sub_00529E40(const char*);
+ int sub_005298C0(Pos*,float);
+ int sub_00529DD0(void*,int);
+ int sub_00529590(int,int);
+ int sub_005296A0(int,int,int);
+};
+struct Owner {char pad[0x5c];int sub_00532CD0(Context*);};
+int Owner::sub_00532CD0(Context*ctx){
+ int a=ctx->sub_0052A840(sub_0052E6A0((char*)this+0x58));
+ int b=ctx->sub_00529E40(DAT_00743868);
+ Pos p;p.id=DAT_00825A78->id;p.fn=0;p.sub_004015D0();
+ int c=ctx->sub_005298C0(&p,sub_005709E0());
+ void*address=this?(char*)this+0x54:0;
+ int d=ctx->sub_00529DD0(address,0);
+ int e=ctx->sub_00529590(b,d);
+ int f=ctx->sub_005296A0(a,e,2);
+ return ctx->sub_005296A0(f,c,2);
 }
 
 // ============================================================================

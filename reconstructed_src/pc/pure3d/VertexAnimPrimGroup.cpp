@@ -11,16 +11,21 @@
 
 // ============================================================================
 // [VERIFIED] pure3d::VertexAnimPrimGroup::vfunc_05 (0x006A5630, 31 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006A5630
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006A5630.cpp --va 0x006A5630 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@VertexAnimPrimGroup@pure3d@@|vfunc_05@VertexAnimPrimGroup@pure3d@' --size 31
+
 // Same machine code as pure3d::CompositeDrawable::vfunc_05 (0x002776D0), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::VertexAnimPrimGroup::vfunc_05 (0x006A5630, 31 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_006A5470(int);
 };
 
@@ -28,9 +33,8 @@ extern "C" int __cdecl sub_006E97D0(int);
 
 namespace pure3d {
 
-class VertexAnimPrimGroup
-{
-public:
+class VertexAnimPrimGroup {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -39,18 +43,17 @@ public:
     virtual int vfunc_05();
 };
 
-int VertexAnimPrimGroup::vfunc_05()
-{
-    int t1;
+int VertexAnimPrimGroup::vfunc_05() {
+    int result;
 
-    t1 = sub_006E97D0(84);
-    if (t1) {
-        return ((Object*)t1)->sub_006A5470((int)this);
+    result = sub_006E97D0(84);
+    if (result) {
+        return ((Object *)result)->sub_006A5470((int)this);
     }
     return 0;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::VertexAnimPrimGroup::vfunc_03 (0x006A6100, 30 B)

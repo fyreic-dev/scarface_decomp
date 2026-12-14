@@ -34,16 +34,19 @@ void* SystemDialogBox::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] SystemDialogBox::vfunc_42 (0x005D9E50, 61 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005D9E50
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005D9E50.cpp --va 0x005D9E50 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_42@SystemDialogBox@@|vfunc_42@SystemDialogBox@' --size 61
+
 // Same machine code as SystemDialogBox::vfunc_42 (0x001C3540), which was matched first;
 // its addresses and names were swapped for this function's.
 // SystemDialogBox::vfunc_42 (0x005D9E50, 61 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     bool sub_0055F0B0();
     bool sub_0055F0C0();
     void sub_005609C0(int, int, int, int);
@@ -52,9 +55,8 @@ struct Object
 
 extern "C" int DAT_008251A8;
 
-class SystemDialogBox
-{
-public:
+class SystemDialogBox {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -100,19 +102,18 @@ public:
     virtual bool vfunc_42();
 };
 
-bool SystemDialogBox::vfunc_42()
-{
-    int r_esi;
+bool SystemDialogBox::vfunc_42() {
+    int value;
 
-    r_esi = DAT_008251A8;
-    if (r_esi) {
-        if (((Object*)r_esi)->sub_0055F0C0()) {
-            ((Object*)r_esi)->sub_00560E90(0);
+    value = DAT_008251A8;
+    if (value) {
+        if (((Object *)value)->sub_0055F0C0()) {
+            ((Object *)value)->sub_00560E90(0);
         }
-        if (!((Object*)r_esi)->sub_0055F0B0()) goto L_39;
-        ((Object*)r_esi)->sub_005609C0(0, 0, 0, 0);
+        if (((Object *)value)->sub_0055F0B0()) {
+            ((Object *)value)->sub_005609C0(0, 0, 0, 0);
+        }
     }
-L_39:
     return true;
 }
 

@@ -11,40 +11,46 @@
 
 // ============================================================================
 // [VERIFIED] renderer::Display_List::vfunc_07 (0x0045D360, 65 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0045D360.cpp --va 0x0045D360 --bin pc --match 'vfunc_07@Display_List@renderer@@|vfunc_07@Display_List@renderer@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x0045D360
-// unit: same source as xb 0x000436F0 (renderer::Display_List::vfunc_07): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0045D360.cpp --va 0x0045D360 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_07@Display_List@renderer@@|vfunc_07@Display_List@renderer@' --size 65
 
-// Same machine code as renderer::Display_List::vfunc_07 (Proto 0x0003E2A0), which was matched first;
-// its addresses and names were swapped for this function's.
+// unit: byte twin of xb 0x00042940 (sub_00042940): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
-struct VObject {
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual int Unk_08(int, int, int, int);
+// sub_0045D360 (0x00042940, 65 bytes)
+
+struct Unk_0045D360 {
+    char pad_00[0x44]; /* off 0x0 */
+    int field_44;      /* off 0x44 */
+    int field_48;      /* off 0x48 */
 };
 
-extern "C" void __fastcall sub_0045D360(char* value, int unused, int obj, int value2, int value3)
-{
-    int value4 = (*(int*)((char*)obj + 0x48) - *(int*)((char*)obj + 0x44)) >> 4;
-    int index = 0;
-    if ((unsigned int)value4 > 0) {
-        do {
-            ((VObject*)(int)value)->Unk_08(obj, index, value2, value3);
-            ++index;
-        } while ((unsigned int)index < (unsigned int)value4);
+class Class_0045D360 {
+  public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08(int, int, int, int);
+
+    void sub_0045D360(int arg0, int arg1, int arg2);
+};
+
+void Class_0045D360::sub_0045D360(int arg0, int arg1, int arg2) {
+    Unk_0045D360 *ptr = (Unk_0045D360 *)arg0;
+    int count = (ptr->field_48 - ptr->field_44) >> 4;
+    for (unsigned int i = 0; i < (unsigned int)count; i++) {
+        vfunc_08(arg0, i, arg1, arg2);
     }
-    return;
 }
 
 // ============================================================================

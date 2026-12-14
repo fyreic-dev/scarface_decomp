@@ -9,11 +9,15 @@
 
 // ============================================================================
 // [VERIFIED] MortarWeaponStateProp::vfunc_72 (0x00607740, 128 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x00607740
-// tool: Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00607740.cpp --va 0x00607740 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_72@MortarWeaponStateProp@@|vfunc_72@MortarWeaponStateProp@' --size 128
+
+// origin-tool: Claude Opus 5.5
 
 // sub_00607740 (PC 0x00607740, 128 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -22,9 +26,8 @@
 extern "C" int DAT_0080AC04;
 extern "C" bool __cdecl sub_0060FD30(int, int, int);
 
-class Class_00607740
-{
-public:
+class Class_00607740 {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -121,20 +124,26 @@ public:
     int m_Field160; // +0x160
 };
 
-bool Class_00607740::sub_00607740(bool a1)
-{
+struct Unk_00607740_2 {
+    char pad_00[0x2C]; /* off 0x0 */
+    int unk2C;         /* off 0x2C */
+};
+
+bool Class_00607740::sub_00607740(bool a1) {
     if (!a1) {
-        if (m_Field138 <= 0) goto L_7A;
-        if (!vfunc_74(0, 0)) goto L_7A;
-        sub_0060E8D0(2, 0);
-        vfunc_81();
-        m_Field12C = *(int*)(DAT_0080AC04 + 44);
-        sub_0060E090(0);
-        if (!sub_0060FD30(sub_00575460(), (int)this, m_Field160)) goto L_7A;
-        m_Field140 += 1;
-        return true;
+        if (m_Field138 > 0) {
+            if (vfunc_74(0, 0)) {
+                sub_0060E8D0(2, 0);
+                vfunc_81();
+                m_Field12C = ((Unk_00607740_2 *)DAT_0080AC04)->unk2C;
+                sub_0060E090(0);
+                if (sub_0060FD30(sub_00575460(), (int)this, m_Field160)) {
+                    m_Field140 += 1;
+                    return true;
+                }
+            }
+        }
     }
-L_7A:
     return false;
 }
 
@@ -247,22 +256,20 @@ return false;
 
 // ============================================================================
 // [VERIFIED] MortarWeaponStateProp::vfunc_04 (0x006079C0, 119 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Probably computes two derived values from this object's sub-fields and stores them, returning the last one computed.
 // ============================================================================
 // bin: pc
 // va: 0x006079C0
 // what: Probably computes two derived values from this object's sub-fields and stores them, returning the last one computed.
+// tool: gemini-4 (high effort)
 // how: read
-// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_006079C0.cpp --va 0x006079C0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@MortarWeaponStateProp@@|vfunc_04@MortarWeaponStateProp@' --size 119
+
 // Same machine code as sub_001ED0B0 (0x001ED0B0), which was matched first;
 // its addresses and names were swapped for this function's.
-// origin-what: 
+// origin-what:
 // origin-tool: the portal's starter code (no AI)
-
-// sub_006079C0 (0x006079C0, 119 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 extern "C" char DAT_007B8C70[];
 extern "C" char DAT_007DCE70[];
@@ -270,34 +277,37 @@ extern "C" int __cdecl sub_00444540(int, int);
 extern "C" void __stdcall sub_0060DE40(int);
 extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
 
-class Class_006079C0
-{
-public:
-    int sub_006079C0(int a1);
-    char m_pad00[0x150];
-    int m_Field150; // +0x150
-    char m_pad154[0xC];
-    int m_Field160; // +0x160
-    int m_Field164; // +0x164
+struct Unk_006079C0 {
+    char pad_00[0xF8]; /* off 0x0 */
+    int unkF8;         /* off 0xF8 */
+    int unkFC;         /* off 0xFC */
 };
 
-int Class_006079C0::sub_006079C0(int a1)
-{
-    int r_eax, t2;
+class Class_006079C0 {
+  public:
+    int sub_006079C0(int arg0);
+    char m_pad00[0x150];      /* off 0x0 */
+    Unk_006079C0 *m_Field150; /* off 0x150 */
+    char m_pad154[0xC];       /* off 0x154 */
+    int m_Field160;           /* off 0x160 */
+    int m_Field164;           /* off 0x164 */
+};
 
-    r_eax = a1;
-    sub_0060DE40(a1);
-    r_eax = *(int*)(m_Field150 + 248);
-    r_eax = sub_00444540(r_eax, 0);
-    r_eax = sub_007027CC(r_eax, 0, (int)DAT_007B8C70, (int)DAT_007DCE70, 0);
-    m_Field160 = r_eax;
-    r_eax = *(int*)(m_Field150 + 252);
-    if (r_eax) {
-        r_eax = sub_00444540(r_eax, 0);
-        r_eax = sub_007027CC(r_eax, 0, (int)DAT_007B8C70, (int)DAT_007DCE70, 0);
-        m_Field164 = r_eax;
+int Class_006079C0::sub_006079C0(int arg0) {
+    int value;
+
+    sub_0060DE40(arg0);
+    value = m_Field150->unkF8;
+    value = sub_00444540(value, 0);
+    value = sub_007027CC(value, 0, (int)DAT_007B8C70, (int)DAT_007DCE70, 0);
+    m_Field160 = value;
+    value = m_Field150->unkFC;
+    if (value) {
+        value = sub_00444540(value, 0);
+        value = sub_007027CC(value, 0, (int)DAT_007B8C70, (int)DAT_007DCE70, 0);
+        m_Field164 = value;
     }
-    return r_eax;
+    return value;
 }
 
 // ============================================================================

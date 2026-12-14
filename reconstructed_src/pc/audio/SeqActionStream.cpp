@@ -11,13 +11,16 @@
 
 // ============================================================================
 // [VERIFIED] audio::SeqActionStream::vfunc_02 (0x006F9C70, 62 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006F9C70.cpp --va 0x006F9C70 --bin pc --match 'vfunc_02@SeqActionStream@audio@@|vfunc_02@SeqActionStream@audio@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x006F9C70
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F9C70.cpp --va 0x006F9C70 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_02@SeqActionStream@audio@@|vfunc_02@SeqActionStream@audio@' --size 62
+
 // unit: same source as xb 0x002DC050 (audio::SeqActionStream::vfunc_02): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // audio::SeqActionStream::vfunc_02 (0x002DC050, 65 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -25,11 +28,15 @@
 
 extern "C" void __stdcall sub_006F57A0(int, int);
 
+struct Unk_006F9C70 {
+    char pad_00[0x38]; /* off 0x0 */
+    int unk38;         /* off 0x38 */
+};
+
 namespace audio {
 
-class SeqActionStream
-{
-public:
+class SeqActionStream {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual int vfunc_02(int a1, bool a2);
@@ -41,24 +48,25 @@ public:
     int m_Field28; // +0x28
 };
 
-int SeqActionStream::vfunc_02(int a1, bool a2)
-{
-    int t2;
+int SeqActionStream::vfunc_02(int arg0, bool arg1) {
+    int result;
+    Unk_006F9C70 *src;
 
-    sub_006F57A0(1, a1);
-    if (a2) {
+    sub_006F57A0(1, arg0);
+    if (arg1) {
         m_Field1C = 0;
         m_Field14 = -1;
         m_Field18 = -1;
         m_Field28 = -0x39E3C000;
         return -1;
     }
-    t2 = *(int*)(a1 + 56);
-    m_Field28 = *(int*)(a1 + 56);
-    return t2;
+    src = (Unk_006F9C70 *)arg0;
+    result = src->unk38;
+    m_Field28 = src->unk38;
+    return result;
 }
 
-}
+} // namespace audio
 
 // ============================================================================
 // [VERIFIED] audio::SeqActionStream::vfunc_03 (0x006F9CB0, 52 B)
@@ -123,66 +131,98 @@ SeqActionStream* SeqActionStream::vfunc_00(int a1)
 
 // ============================================================================
 // [VERIFIED] audio::SeqActionStream::vfunc_01 (0x006FA370, 133 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006FA370
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006FA370.cpp --va 0x006FA370 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@SeqActionStream@audio@@|vfunc_01@SeqActionStream@audio@' --size 133
+
 // Same machine code as audio::SeqActionStream::vfunc_01 (0x002DC7C0), which was matched first;
 // its addresses and names were swapped for this function's.
-// bin: xb
-// va: 0x006FA370
-// what: Updates an audio sequencer stream action: when its stream is ready, refreshes its level and settings and starts it, then finishes the action.
-// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
-// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+// origin-what: Updates an audio sequencer stream action: when its stream is ready, refreshes its level and settings and starts it, then finishes the action.
+// origin-how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// origin-tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
 
 extern "C" int __cdecl sub_006F16C0(...);
 extern "C" void __cdecl sub_006F16F0(unsigned int, float);
 extern "C" void __cdecl sub_006F2380(...);
-struct C_006f57a0 { int sub_006F57A0(unsigned int, unsigned int); };
-struct C_006f9d20 { void sub_006F9D20(unsigned int); };
-struct C_006f9e90 { void sub_006F9E90(unsigned int); };
+struct C_006f57a0 {
+    int sub_006F57A0(unsigned int, unsigned int);
+};
+struct C_006f9d20 {
+    void sub_006F9D20(unsigned int);
+};
+struct C_006f9e90 {
+    void sub_006F9E90(unsigned int);
+};
 
-extern "C" void __fastcall sub_006FA370(char* self, int edx_unused, int a4)
-{
-    int t1001;
-    int t1002;
-    int t1005;
-    int t1006;
-    int t1009;
-    int t1010;
-    int t1011;
-    int t1012;
-    int t1013;
-    int t1014;
-    int t1018;
-    int t1022;
-    int t1026;
-    int t1030;
-    int t1036;
-    t1001 = (int)((int)(a4));
-    t1002 = (int)(*(int*)((char*)(t1001) + 12));
-    t1005 = (int)((int)(self));
-    if (t1002 != (int)0) {
-        t1006 = (int)sub_006F16C0((unsigned int)(t1002));
-        if (t1006 == (int)4 || t1006 == (int)3) {
-            t1009 = (int)(*(int*)((char*)(t1001) + 20));
-            t1010 = (int)(*(int*)((char*)(t1009) + 36));
-            t1011 = (int)(*(int*)((char*)(t1010) + 52));
-            t1012 = (int)(*(int*)((char*)(t1001) + 4));
-            t1013 = (int)(*(int*)((char*)(t1012) + 32));
-            t1014 = (int)(*(int*)((char*)(t1001) + 12));
-            sub_006F16F0((unsigned int)(t1014), (float)(((((float)*(float*)((char*)(t1011) + 104) * (float)*(float*)((char*)(t1001))) * (float)*(float*)((char*)(t1013))) * (float)*(float*)((char*)(t1012) + 28))));
-            t1018 = (int)(t1005);
-            ((C_006f9e90*)(t1018))->sub_006F9E90((unsigned int)(t1001));
-            t1022 = (int)(t1005);
-            ((C_006f9d20*)(t1022))->sub_006F9D20((unsigned int)(t1001));
-            t1026 = (int)(*(int*)((char*)(t1001) + 12));
-            sub_006F2380((unsigned int)(t1026));
+struct Unk_006FA370 {
+    float unk00;      /* off 0x0 */
+    int unk04;        /* off 0x4 */
+    char pad_08[0x4]; /* off 0x8 */
+    int unk0C;        /* off 0xC */
+    char pad_10[0x4]; /* off 0x10 */
+    int unk14;        /* off 0x14 */
+};
+
+struct Unk_006FA370_2 {
+    char pad_00[0x1C]; /* off 0x0 */
+    float unk1C;       /* off 0x1C */
+    int unk20;         /* off 0x20 */
+};
+
+struct Unk_006FA370_3 {
+    float unk00; /* off 0x0 */
+};
+
+struct Unk_006FA370_4 {
+    char pad_00[0x24]; /* off 0x0 */
+    int unk24;         /* off 0x24 */
+};
+
+struct Unk_006FA370_5 {
+    char pad_00[0x34]; /* off 0x0 */
+    int unk34;         /* off 0x34 */
+};
+
+struct Unk_006FA370_6 {
+    char pad_00[0x68]; /* off 0x0 */
+    float unk68;       /* off 0x68 */
+};
+
+extern "C" void __fastcall sub_006FA370(char *self, int edx_unused, int arg0) {
+    Unk_006FA370 *obj = (Unk_006FA370 *)arg0;
+    int ptr14;
+    int ptr24;
+    int ptr34;
+    int ptr04;
+    int ptr20;
+    int value;
+    int result;
+
+    value = obj->unk0C;
+    if (value != 0) {
+        result = sub_006F16C0((unsigned int)value);
+        if (result == 4 || result == 3) {
+            ptr14 = obj->unk14;
+            ptr24 = ((Unk_006FA370_4 *)ptr14)->unk24;
+            ptr34 = ((Unk_006FA370_5 *)ptr24)->unk34;
+            ptr04 = obj->unk04;
+            ptr20 = ((Unk_006FA370_2 *)ptr04)->unk20;
+
+            float fval = ((Unk_006FA370_6 *)ptr34)->unk68 * obj->unk00;
+            fval = fval * ((Unk_006FA370_3 *)ptr20)->unk00;
+            sub_006F16F0((unsigned int)obj->unk0C, fval * ((Unk_006FA370_2 *)ptr04)->unk1C);
+            ((C_006f9e90 *)self)->sub_006F9E90((unsigned int)arg0);
+            ((C_006f9d20 *)self)->sub_006F9D20((unsigned int)arg0);
+            sub_006F2380((unsigned int)obj->unk0C);
         }
-        t1030 = (int)(t1005);
-        ((C_006f57a0*)(t1030))->sub_006F57A0((unsigned int)((int)3), (unsigned int)(t1001));
+        ((C_006f57a0 *)self)->sub_006F57A0((unsigned int)3, (unsigned int)arg0);
         return;
     }
-    t1036 = (int)(t1005);
-    ((C_006f57a0*)(t1036))->sub_006F57A0((unsigned int)((int)0), (unsigned int)(t1001));
+    ((C_006f57a0 *)self)->sub_006F57A0((unsigned int)0, (unsigned int)arg0);
     return;
 }
 

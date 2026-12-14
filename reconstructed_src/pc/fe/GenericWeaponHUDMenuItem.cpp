@@ -1,13 +1,132 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GenericWeaponHUDMenuItem.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GenericWeaponHUDMenuItem.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] GenericWeaponHUD::GenericWeaponHUDMenuItem::vfunc_05 (0x005B9AB0, 424 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates item labels, numeric text, three indicators, and extra-widget visibility according to the supplied record's type and flags.
+// ============================================================================
+// bin: pc
+// va: 0x005B9AB0
+// what: Updates item labels, numeric text, three indicators, and extra-widget visibility according to the supplied record's type and flags.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_00735658[];
+extern "C" char DAT_0074C928[];
+extern "C" char DAT_00751A48[];
+extern "C" int __cdecl sub_00437A40(int, int, int);
+extern "C" int __cdecl sub_004C0D70(int, int);
+
+class V12_005B9AB0 {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16();
+    virtual void v17(int);
+    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
+    virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25();
+    virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33();
+    virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37();
+    virtual void v38();
+    virtual void v39(int, int, int);
+    void sub_00438190(int);
+};
+
+struct Cmd_005B9AB0 {
+    char pad0[8];
+    int m8;
+    int mC;
+    int m10;
+    int m14;
+    int m18;
+    int m1C;
+    int m20;
+    int m24;
+    int m28;
+    unsigned char m2C;
+};
+
+class Class_005B9AB0 {
+public:
+    void sub_005B9AB0(int a1);
+    char pad0[0x38];
+    V12_005B9AB0* m38;
+    V12_005B9AB0* m3C;
+    V12_005B9AB0* m40;
+    V12_005B9AB0* m44;
+    V12_005B9AB0* m48[3];
+    V12_005B9AB0* m54;
+};
+
+void Class_005B9AB0::sub_005B9AB0(int a1) {
+    Cmd_005B9AB0* c = (Cmd_005B9AB0*)a1;
+    m40->sub_00438190(c->mC);
+    V12_005B9AB0** p = m48;
+    int n = 3;
+    do {
+        (*p)->v17(0);
+        p++;
+        n--;
+    } while (n);
+    int i = 0;
+    if (c->m28+1 > 0) {
+        p = m48;
+        do {
+            (*p)->v17(1);
+            i++;
+            p++;
+        } while (i < c->m28+1);
+    }
+    m54->v17(0);
+    if (c->m8 == 0 || c->m8 == 3) {
+        if (c->m20 == -1) {
+            m38->v39((int)DAT_0072FC64, 0, 0);
+            m44->v17(0);
+        } else {
+            m38->v39(sub_004C0D70((int)DAT_00735658, c->m14), 0, 1);
+            m44->v17(1);
+            m44->sub_00438190(c->m18);
+        }
+    }
+    if (c->m8 == 0) {
+        m3C->v17(0);
+    }
+    if (c->m8 == 3) {
+        if (c->m24 > 1) {
+            m3C->v39(sub_00437A40(c->m24, (int)DAT_00751A48, (int)DAT_0072FC64), 0, 1);
+            m3C->v17(1);
+        } else {
+            m3C->v17(0);
+        }
+    }
+    if (c->m8 == 1 || c->m8 == 2) {
+        m44->v17(0);
+        m3C->v17(0);
+        m38->v39(sub_00437A40(c->m10, (int)DAT_0074C928, (int)DAT_0072FC64), 0, 1);
+        if (c->m2C) {
+            V12_005B9AB0* q = m54;
+            q->v17(1);
+            p = m48;
+            n = 3;
+            do {
+                (*p)->v17(0);
+                p++;
+                n--;
+            } while (n);
+        }
+    }
+}
 
 // ============================================================================
 // [VERIFIED] GenericWeaponHUD::GenericWeaponHUDMenuItem::vfunc_01 (0x005B9C60, 58 B)
@@ -202,20 +321,20 @@ void GenericWeaponHUDMenuItem::vfunc_04()
 
 // ============================================================================
 // [VERIFIED] GenericWeaponHUD::GenericWeaponHUDMenuItem::vfunc_03 (0x005B9CF0, 127 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005B9CF0.cpp --va 0x005B9CF0 --bin pc --match 'vfunc_03@GenericWeaponHUDMenuItem@GenericWeaponHUD@@|vfunc_03@GenericWeaponHUDMenuItem@GenericWeaponHUD@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005B9CF0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005B9CF0.cpp --va 0x005B9CF0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@GenericWeaponHUDMenuItem@GenericWeaponHUD@@|vfunc_03@GenericWeaponHUDMenuItem@GenericWeaponHUD@' --size 127
+
 // unit: same source as xb 0x001B7080 (GenericWeaponHUD::GenericWeaponHUDMenuItem::vfunc_03): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // GenericWeaponHUD::GenericWeaponHUDMenuItem::vfunc_03 (0x001B7080, 125 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -238,9 +357,8 @@ struct Object
 
 namespace GenericWeaponHUD {
 
-class GenericWeaponHUDMenuItem
-{
-public:
+class GenericWeaponHUDMenuItem {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -258,45 +376,37 @@ public:
     int m_Field54; // +0x54
 };
 
-void GenericWeaponHUDMenuItem::vfunc_03(int a1)
-{
-    int r_ebp, r_esi, t1, t3, t5, t7, t9, t12;
+void GenericWeaponHUDMenuItem::vfunc_03(int arg0) {
+    Object **ptr;
+    int count;
 
-    t1 = m_Field34;
     if (m_Field34) {
-        ((Object*)t1)->vfunc_17(a1);
+        ((Object *)m_Field34)->vfunc_17(arg0);
     }
-    t3 = m_Field38;
     if (m_Field38) {
-        ((Object*)t3)->vfunc_17(a1);
+        ((Object *)m_Field38)->vfunc_17(arg0);
     }
-    t5 = m_Field3C;
-    if (m_Field3C) {
-        if ((unsigned char)a1) goto L_34;
-        ((Object*)t5)->vfunc_17(0);
+    if (m_Field3C && !(unsigned char)arg0) {
+        ((Object *)m_Field3C)->vfunc_17(0);
     }
-L_34:
-    t7 = m_Field40;
     if (m_Field40) {
-        ((Object*)t7)->vfunc_17(a1);
+        ((Object *)m_Field40)->vfunc_17(arg0);
     }
-    t9 = m_Field44;
     if (m_Field44) {
-        ((Object*)t9)->vfunc_17(a1);
+        ((Object *)m_Field44)->vfunc_17(arg0);
     }
-    r_esi = (int)(&m_Field48);
-    r_ebp = 3;
+    ptr = (Object **)&m_Field48;
+    count = 3;
     do {
-        ((Object*)*(int*)r_esi)->vfunc_17(a1);
-        r_esi += 4;
-        r_ebp -= 1;
-    } while (r_ebp);
-    t12 = m_Field54;
+        (*ptr)->vfunc_17(arg0);
+        ptr++;
+        count--;
+    } while (count);
     if (m_Field54) {
-        ((Object*)t12)->vfunc_17(a1);
+        ((Object *)m_Field54)->vfunc_17(arg0);
     }
-    m_Field05 = (unsigned char)a1;
+    m_Field05 = (unsigned char)arg0;
 }
 
-}
+} // namespace GenericWeaponHUD
 

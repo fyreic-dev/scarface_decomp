@@ -43,19 +43,20 @@ void* DXTNHandler::vfunc_07()
 
 // ============================================================================
 // [VERIFIED] pure3d::DXTNHandler::vfunc_09 (0x006A8B60, 24 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// Same machine code as pure3d::DXTNHandler::vfunc_09 (Proto 0x00254400), which was matched first;
-// its addresses and names were swapped for this function's.
-// pure3d::DXTNHandler::vfunc_09 (Proto 0x006A8B60, 24 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// bin: pc
+// va: 0x006A8B60
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006A8B60.cpp --va 0x006A8B60 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_09@DXTNHandler@pure3d@@|vfunc_09@DXTNHandler@pure3d@' --size 24
+
+// pure3d::DXTNHandler::vfunc_09: the goto is replaced by one range test (same bytes).
 
 namespace pure3d {
 
-class DXTNHandler
-{
-public:
+class DXTNHandler {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -68,17 +69,14 @@ public:
     virtual bool vfunc_09(int a1);
 };
 
-bool DXTNHandler::vfunc_09(int a1)
-{
-    if (a1 >= 5) {
-        if (a1 > 10) goto L_13;
+bool DXTNHandler::vfunc_09(int arg0) {
+    if (arg0 >= 5 && arg0 <= 10) {
         return true;
     }
-L_13:
     return false;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::DXTNHandler::vfunc_10 (0x006A8D60, 21 B)

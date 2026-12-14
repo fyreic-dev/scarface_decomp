@@ -11,13 +11,16 @@
 
 // ============================================================================
 // [VERIFIED] AnimationRetargetingAction::vfunc_08 (0x00416B20, 41 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00416B20.cpp --va 0x00416B20 --bin pc --match 'vfunc_08@AnimationRetargetingAction@@|vfunc_08@AnimationRetargetingAction@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00416B20
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00416B20.cpp --va 0x00416B20 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@AnimationRetargetingAction@@|vfunc_08@AnimationRetargetingAction@' --size 41
+
 // unit: same source as xb 0x000E2BA0 (AnimationRetargetingAction::vfunc_08): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // AnimationRetargetingAction::vfunc_08 (0x000E2BA0, 43 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -55,16 +58,16 @@ public:
 
 void AnimationRetargetingAction::vfunc_08()
 {
-    int r_eax;
+    int value;
 
-    r_eax = m_Field6D;
-    if ((unsigned char)r_eax) {
-        r_eax = (int)(&m_Field3C);
+    value = m_Field6D;
+    if ((unsigned char)value) {
+        value = (int)(&m_Field3C);
         m_Field0C->sub_00402E60((int)(&m_Field3C));
     }
-    r_eax = m_Field6F;
-    if ((unsigned char)r_eax) {
-        r_eax = m_Field0C->sub_004049E0((int)(&m_Field60));
+    value = m_Field6F;
+    if ((unsigned char)value) {
+        value = m_Field0C->sub_004049E0((int)(&m_Field60));
     }
 }
 
@@ -101,14 +104,16 @@ AnimationRetargetingAction* AnimationRetargetingAction::vfunc_03(int a1)
 
 // ============================================================================
 // [VERIFIED] AnimationRetargetingAction::vfunc_07 (0x004179D0, 213 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Probably checks whether a target is reachable and records success after testing its position.
 // ============================================================================
 // bin: pc
 // va: 0x004179D0
 // what: Probably checks whether a target is reachable and records success after testing its position.
+// tool: claude-haiku
 // how: read
-// tool: gpt-6.1-sol
+// verify: python portal/verify.py reports/to_submit/pc_004179D0.cpp --va 0x004179D0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_07@AnimationRetargetingAction@@|vfunc_07@AnimationRetargetingAction@' --size 213
+
 struct Vec3{int x,y,z;};
 extern "C" float DAT_0072F994;
 
@@ -164,11 +169,16 @@ public:
     unsigned char m_70;
 };
 
+struct Unk_004179D0_2
+{
+    char pad_00[0x90]; /* off 0x0 */
+    Vec3 unk90;        /* off 0x90 */
+};
+
 bool Class_004179D0::sub_004179D0(int a1)
 {
 
-    float f, k, h;
-    register char* q;
+    float f, k;
 
     f = ((IFace_004179D0*)m_10)->v23();
     if (f < DAT_0072F994) ((IFace_004179D0*)m_10)->v24(0);
@@ -180,7 +190,8 @@ bool Class_004179D0::sub_004179D0(int a1)
     k=((Obj_0041C180*)m_1c)->sub_0041C180();
     if (obj->v23() > k) return true;
     if (!sub_00416E30()) return false;
-    Vec3 v=*(Vec3*)((char*)m_0c+0x90);
+    Unk_004179D0_2* ptr = (Unk_004179D0_2*)m_0c;
+    Vec3 v = ptr->unk90;
     if (!sub_00417920(&v)) return false;
     if (((Obj_0065EF30*)m_10)->sub_0065EF30()) return false;
     m_70 = 1;

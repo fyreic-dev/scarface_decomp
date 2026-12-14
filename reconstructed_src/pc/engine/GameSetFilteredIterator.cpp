@@ -9,13 +9,17 @@
 
 // ============================================================================
 // [VERIFIED] GameSetFilteredIterator::vfunc_00 (0x00512EC0, 34 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00512EC0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00512EC0.cpp --va 0x00512EC0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@GameSetFilteredIterator@@|vfunc_00@GameSetFilteredIterator@' --size 34
+
 // Same machine code as GameSetFilteredIterator::vfunc_00 (Proto 0x000F3250), which was matched first;
 // its addresses and names were swapped for this function's.
 // GameSetFilteredIterator::vfunc_00 (Proto 0x00512EC0, 34 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 struct Field04
 {
@@ -37,13 +41,11 @@ public:
 
 int GameSetFilteredIterator::vfunc_00()
 {
-    int r_esi;
+    int result;
 
-L_04:
-    r_esi = m_Field04->vfunc_00();
-    if (r_esi) {
-        if (!m_Field08->vfunc_00(r_esi)) goto L_04;
-    }
-    return r_esi;
+    do {
+        result = m_Field04->vfunc_00();
+    } while (result && !m_Field08->vfunc_00(result));
+    return result;
 }
 

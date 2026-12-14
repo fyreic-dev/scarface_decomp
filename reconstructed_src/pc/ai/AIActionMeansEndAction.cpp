@@ -73,47 +73,47 @@ int Class_0052B9F0::sub_0052B9F0()
 
 // ============================================================================
 // [VERIFIED] AIActionMeansEndAction::vfunc_03 (0x0052BA50, 30 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0052BA50.cpp --va 0x0052BA50 --bin pc --match 'vfunc_03@AIActionMeansEndAction@@|vfunc_03@AIActionMeansEndAction@'
 // bin: pc
 // va: 0x0052BA50
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0052BA50.cpp --va 0x0052BA50 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@AIActionMeansEndAction@@|vfunc_03@AIActionMeansEndAction@' --size 30
+
 // unit: byte twin of xb 0x0011FDF0 (AIActionMeansEndAction::vfunc_03): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
-// AIActionMeansEndAction::vfunc_03 (0x0011FDF0, 30 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
+struct Unk_0052BA50 {
     int sub_00529520();
 };
 
-class AIActionMeansEndAction
-{
-public:
+struct Unk_0052BA50_2 {
+    char pad_00[0x8];    /* off 0x0 */
+    Unk_0052BA50 *unk08; /* off 0x8 */
+    Unk_0052BA50 *unk0C; /* off 0xC */
+    int unk10;           /* off 0x10 */
+};
+
+class AIActionMeansEndAction {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
     virtual int vfunc_03();
 };
 
-int AIActionMeansEndAction::vfunc_03()
-{
-    int r_eax, r_ecx;
-
-    r_eax = 0;
-    r_ecx = (int)this;
-    if (*(int*)(r_ecx + 16) & 2) {
-        r_ecx = *(int*)(r_ecx + 8);
-        r_eax = ((Object*)r_ecx)->sub_00529520();
-        if (r_eax == 2) {
-            r_eax = 0;
+int AIActionMeansEndAction::vfunc_03() {
+    Unk_0052BA50_2 *self = (Unk_0052BA50_2 *)this;
+    if (self->unk10 & 2) {
+        Unk_0052BA50 *ptr = self->unk08;
+        int result = ptr->sub_00529520();
+        if (result == 2) {
+            result = 0;
         }
-        return r_eax;
+        return result;
     }
-    r_ecx = *(int*)(r_ecx + 12);
-    return ((Object*)r_ecx)->sub_00529520();
+    Unk_0052BA50 *ptr = self->unk0C;
+    return ptr->sub_00529520();
 }
 

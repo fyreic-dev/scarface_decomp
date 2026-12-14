@@ -61,25 +61,24 @@ SoundPoiObject* SoundPoiObject::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] SoundPoiObject::vfunc_04 (0x005F1400, 57 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005F1400
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005F1400.cpp --va 0x005F1400 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@SoundPoiObject@@|vfunc_04@SoundPoiObject@' --size 57
+
 // Same machine code as SoundPoiObject::vfunc_04 (0x001D7F40), which was matched first;
 // its addresses and names were swapped for this function's.
-// bin: xb
-// va: 0x005F1400
-// what: 
-// tool: the portal's starter code (no AI)
-
-// SoundPoiObject::vfunc_04 (0x005F1400, 57 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
 extern "C" void __stdcall sub_004444D0(int);
 extern "C" int __cdecl sub_00444540(int, int);
 
-class SoundPoiObject
-{
-public:
+class SoundPoiObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -118,17 +117,14 @@ public:
     int m_Field88; // +0x88
 };
 
-void SoundPoiObject::vfunc_04(int a1)
-{
-    int t2;
+void SoundPoiObject::vfunc_04(int arg0) {
+    const char *value;
 
-    sub_004444D0(a1);
-    t2 = m_Field88;
-    if (m_Field88) {
-        if (!*(unsigned char*)t2) goto L_2A;
-        m_Field7C = sub_00444540(t2, 0);
+    sub_004444D0(arg0);
+    value = (const char *)m_Field88;
+    if (value && *value) {
+        m_Field7C = sub_00444540((int)value, 0);
     }
-L_2A:
     vfunc_29((int)(&m_Field64));
 }
 

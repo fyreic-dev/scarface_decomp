@@ -9,20 +9,22 @@
 
 // ============================================================================
 // [VERIFIED] FrontEndManager::DrawHandler::vfunc_00 (0x00438F90, 27 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00438F90.cpp --va 0x00438F90 --bin pc --match 'vfunc_00@DrawHandler@FrontEndManager@@|vfunc_00@DrawHandler@FrontEndManager@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00438F90
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00438F90.cpp --va 0x00438F90 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@DrawHandler@FrontEndManager@@|vfunc_00@DrawHandler@FrontEndManager@' --size 27
+
 // unit: same source as xb 0x00023F30 (FrontEndManager::DrawHandler::vfunc_00): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // FrontEndManager::DrawHandler::vfunc_00 (0x00023F30, 27 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_00678C50(int);
 };
 
@@ -31,24 +33,18 @@ extern "C" int DAT_0080C2A0;
 
 namespace FrontEndManager {
 
-class DrawHandler
-{
-public:
+class DrawHandler {
+  public:
     virtual void vfunc_00();
 };
 
-void DrawHandler::vfunc_00()
-{
-    int r_eax;
-
-    r_eax = DAT_007BDA08;
-    if ((unsigned char)r_eax) {
-        if (!DAT_0080C2A0) goto L_1A;
-        r_eax = ((Object*)DAT_0080C2A0)->sub_00678C50(0);
+void DrawHandler::vfunc_00() {
+    if (DAT_007BDA08) {
+        if (DAT_0080C2A0) {
+            ((Object *)DAT_0080C2A0)->sub_00678C50(0);
+        }
     }
-L_1A:
-    return;
 }
 
-}
+} // namespace FrontEndManager
 

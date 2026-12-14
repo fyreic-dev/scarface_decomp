@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_RunToAssistCorpse.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_RunToAssistCorpse.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -85,8 +85,14 @@ int AITask_RunToAssistCorpse::vfunc_47()
 
 // ============================================================================
 // [VERIFIED] AITask_RunToAssistCorpse::vfunc_44 (0x00530EA0, 27 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00530EA0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00530EA0.cpp --va 0x00530EA0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_44@AITask_RunToAssistCorpse@@|vfunc_44@AITask_RunToAssistCorpse@' --size 27
+
 // Same machine code as AITask_RunToAssistCorpse::vfunc_41 (Proto 0x00108B80), which was matched first;
 // its addresses and names were swapped for this function's.
 // AITask_RunToAssistCorpse::vfunc_44 (Proto 0x00530EA0, 27 bytes)
@@ -96,9 +102,8 @@ int AITask_RunToAssistCorpse::vfunc_47()
 extern "C" int __cdecl sub_0050D6C0(void);
 extern "C" int __cdecl sub_00530D60(int);
 
-class AITask_RunToAssistCorpse
-{
-public:
+class AITask_RunToAssistCorpse {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -148,83 +153,218 @@ public:
     bool m_Field60; // +0x60
 };
 
-bool AITask_RunToAssistCorpse::vfunc_44()
-{
-    int t2;
+bool AITask_RunToAssistCorpse::vfunc_44() {
+    int value;
 
-    t2 = sub_00530D60(sub_0050D6C0());
-    m_Field60 = t2;
-    return t2;
+    value = sub_00530D60(sub_0050D6C0());
+    m_Field60 = value;
+    return value;
 }
 
 // ============================================================================
 // [VERIFIED] AITask_RunToAssistCorpse::vfunc_02 (0x00531410, 42 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00531410
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00531410.cpp --va 0x00531410 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_02@AITask_RunToAssistCorpse@@|vfunc_02@AITask_RunToAssistCorpse@' --size 42
+
 // Same machine code as AITask_RunToAssistCorpse::vfunc_02 (Proto 0x00108F80), which was matched first;
 // its addresses and names were swapped for this function's.
-// bin: proto
-// va: 0x00531410
-// what: Copies the task's 20-byte target record into the given object and returns it.
-// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
-// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+// origin-what: Copies the task's 20-byte target record into the given object and returns it.
+// origin-how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// origin-tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
 
-extern "C" int __fastcall sub_00531410(char* value, int unused, int obj)
-{
-    int ptr = *(int*)((char*)(int)value + 4) + 4;
-    *(int*)obj = *(int*)ptr;
-    *(int*)((char*)obj + 4) = *(int*)((char*)ptr + 4);
-    *(int*)((char*)obj + 8) = *(int*)((char*)ptr + 8);
-    *(int*)((char*)obj + 0xc) = *(int*)((char*)ptr + 0xc);
-    *(int*)((char*)obj + 0x10) = *(int*)((char*)ptr + 0x10);
+struct Unk_00531410_rec {
+    int unk00; /* off 0x0 */
+    int unk04; /* off 0x4 */
+    int unk08; /* off 0x8 */
+    int unk0C; /* off 0xC */
+    int unk10; /* off 0x10 */
+};
+
+struct Unk_00531410_holder {
+    char pad_00[0x4];       /* off 0x0 */
+    Unk_00531410_rec unk04; /* off 0x4 */
+};
+
+struct Unk_00531410 {
+    char pad_00[0x4];           /* off 0x0 */
+    Unk_00531410_holder *unk04; /* off 0x4 */
+};
+
+struct Unk_00531410_dst {
+    int unk00; /* off 0x0 */
+    int unk04; /* off 0x4 */
+    int unk08; /* off 0x8 */
+    int unk0C; /* off 0xC */
+    int unk10; /* off 0x10 */
+};
+
+extern "C" int __fastcall sub_00531410(char *value, int unused, int obj) {
+    Unk_00531410 *outer = (Unk_00531410 *)value;
+    Unk_00531410_rec *src = &outer->unk04->unk04;
+    Unk_00531410_dst *dst = (Unk_00531410_dst *)obj;
+
+    dst->unk00 = src->unk00;
+    dst->unk04 = src->unk04;
+    dst->unk08 = src->unk08;
+    dst->unk0C = src->unk0C;
+    dst->unk10 = src->unk10;
     return obj;
 }
 
 // ============================================================================
 // [VERIFIED] AITask_RunToAssistCorpse::vfunc_49 (0x00531440, 103 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00531440.cpp --va 0x00531440 --bin pc --match 'vfunc_49@AITask_RunToAssistCorpse@@|vfunc_49@AITask_RunToAssistCorpse@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00531440
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00531440.cpp --va 0x00531440 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_49@AITask_RunToAssistCorpse@@|vfunc_49@AITask_RunToAssistCorpse@' --size 103
+
 // unit: same source as xb 0x00124600 (AITask_RunToAssistCorpse::vfunc_49): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+// origin-tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
 
 // Same machine code as AITask_RunToAssistCorpse::vfunc_46 (Proto 0x00108FB0), which was matched first;
 // its addresses and names were swapped for this function's.
 
+struct Unk_00531440 {
+    char pad_00[0x54]; /* off 0x0 */
+    int unk54;         /* off 0x54 */
+    void *unk58;       /* off 0x58 */
+    int unk5c;         /* off 0x5c */
+};
+
+struct Unk_00531440_2 {
+    char pad_00[0x24];   /* off 0x0 */
+    int unk24;           /* off 0x24 */
+    unsigned char unk28; /* off 0x28 */
+    char pad_29[0x7];    /* off 0x29 */
+    int unk30;           /* off 0x30 */
+    int unk34;           /* off 0x34 */
+    char pad_38[0x14];   /* off 0x38 */
+    int unk4c;           /* off 0x4c */
+};
+
+struct Unk_00531440_3 {
+    char pad_00[0x10]; /* off 0x0 */
+    int unk10;         /* off 0x10 */
+};
+
+struct Unk_00531440_4 {
+    char pad_00[0x28]; /* off 0x0 */
+    int unk28;         /* off 0x28 */
+};
+
 extern "C" int DAT_0080AC04;
-struct C_00104fc0 { int sub_0050D6B0(); };
-struct C_00104fd0 { void sub_0050D6C0(); };
+struct C_00104fc0 {
+    int sub_0050D6B0();
+};
+struct C_00104fd0 {
+    void sub_0050D6C0();
+};
 extern "C" void __cdecl sub_00511EC0(...);
 
-extern "C" int __fastcall sub_00531440(char* value, int unused)
-{
+extern "C" int __fastcall sub_00531440(char *value, int unused) {
+    Unk_00531440 *self = (Unk_00531440 *)value;
     int value2;
     if ((int)value != 0) {
-        value2 = (int)value + 84;
+        value2 = (int)&self->unk54;
     } else {
         value2 = 0;
     }
     sub_00511EC0((unsigned int)value2);
-    ((C_00104fd0*)(int)value)->sub_0050D6C0();
-    int ptr = (int)((C_00104fc0*)(int)value)->sub_0050D6B0();
-    int ptr2 = *(int*)((char*)(int)value + 0x58);
-    int value3 = *(int*)((char*)ptr + 0x10);
-    int ptr3 = *(int*)((char*)ptr2 + 0x30);
-    if ((unsigned int)ptr3 < (unsigned int)*(int*)((char*)ptr2 + 0x34)) {
-        *(int*)((char*)ptr2 + 0x30) = ptr3 + 4;
+    ((C_00104fd0 *)(int)value)->sub_0050D6C0();
+    int ptr = (int)((C_00104fc0 *)(int)value)->sub_0050D6B0();
+    Unk_00531440_2 *ptr2 = (Unk_00531440_2 *)self->unk58;
+    int value3 = ((Unk_00531440_3 *)ptr)->unk10;
+    int ptr3 = ptr2->unk30;
+    if ((unsigned int)ptr3 < (unsigned int)ptr2->unk34) {
+        ptr2->unk30 = ptr3 + 4;
         if (ptr3 != 0) {
-            *(int*)ptr3 = value3;
+            *(int *)ptr3 = value3;
         }
     }
-    if (*(unsigned char*)((char*)ptr2 + 0x28) == 0) {
-        *(unsigned char*)((char*)ptr2 + 0x28) = 1;
-        *(int*)((char*)ptr2 + 0x24) = *(int*)((char*)DAT_0080AC04 + 0x28) + 30000;
+    if (ptr2->unk28 == 0) {
+        ptr2->unk28 = 1;
+        ptr2->unk24 = ((Unk_00531440_4 *)DAT_0080AC04)->unk28 + 30000;
     }
-    int result = *(int*)((char*)(int)value + 0x58);
-    *(int*)((char*)(int)value + 0x5c) = *(int*)((char*)result + 0x4c);
+    int result = (int)self->unk58;
+    self->unk5c = ((Unk_00531440_2 *)result)->unk4c;
     return result;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_RunToAssistCorpse::vfunc_50 (0x00531620, 76 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Unregisters the embedded task and removes its actor identifier from a linked list by replacing it with the final entry.
+// ============================================================================
+// bin: pc
+// va: 0x00531620
+// what: Unregisters the embedded task and removes its actor identifier from a linked list by replacing it with the final entry.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00531620.cpp --va 0x00531620 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_00531620
+
+// unit: same source as xb 0x001238C0 (sub_001238C0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+extern "C" void __cdecl sub_00511EE0(int);
+extern "C" void _ReadWriteBarrier();
+
+struct Unk_00531620_2 {
+    char pad_00[0x2C]; /* off 0x0 */
+    int unk2C;         /* off 0x2C */
+    int unk30;         /* off 0x30 */
+};
+struct Unk_00531620_3 {
+    char pad_00[0x10]; /* off 0x0 */
+    int unk10;         /* off 0x10 */
+};
+struct Unk_00531620_4 {
+    int unk00; /* off 0x0 */
+};
+
+class Class_00531620 {
+  public:
+    void sub_00531620();
+    int sub_0050D6B0();
+    char pad_00[0x54]; /* off 0x0 */
+    int unk54;         /* off 0x54 */
+    int unk58;         /* off 0x58 */
+};
+
+void Class_00531620::sub_00531620() {
+    Unk_00531620_4 *cursor;
+    Unk_00531620_4 *end;
+    int value;
+    Unk_00531620_2 *list;
+    Unk_00531620_3 *node;
+
+    sub_00511EE0(this ? (int)&unk54 : 0);
+    node = (Unk_00531620_3 *)sub_0050D6B0();
+    list = (Unk_00531620_2 *)unk58;
+    value = node->unk10;
+    cursor = (Unk_00531620_4 *)list->unk2C;
+    end = (Unk_00531620_4 *)list->unk30;
+    if (cursor != end) {
+        do {
+            if (cursor->unk00 == value)
+                break;
+            cursor++;
+        } while (cursor != end);
+    }
+    _ReadWriteBarrier();
+    list->unk30 += -4;
+    _ReadWriteBarrier();
+    if ((unsigned int)cursor < (unsigned int)list->unk30) {
+        Unk_00531620_4 *last = (Unk_00531620_4 *)list->unk30;
+        cursor->unk00 = last->unk00;
+    }
 }
 
 // ============================================================================

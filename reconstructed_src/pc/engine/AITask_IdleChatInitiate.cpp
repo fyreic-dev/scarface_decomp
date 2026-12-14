@@ -508,8 +508,14 @@ int AITask_IdleChatInitiate::vfunc_47()
 
 // ============================================================================
 // [VERIFIED] AITask_IdleChatInitiate::vfunc_59 (0x00533590, 29 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00533590
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00533590.cpp --va 0x00533590 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_59@AITask_IdleChatInitiate@@|vfunc_59@AITask_IdleChatInitiate@' --size 29
+
 // Same machine code as AITask_IdleChatInitiate::vfunc_59 (0x00126650), which was matched first;
 // its addresses and names were swapped for this function's.
 // AITask_IdleChatInitiate::vfunc_59 (0x00533590, 29 bytes)
@@ -518,9 +524,8 @@ int AITask_IdleChatInitiate::vfunc_47()
 
 extern "C" int __stdcall sub_005333D0(int);
 
-class AITask_IdleChatInitiate
-{
-public:
+class AITask_IdleChatInitiate {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -586,16 +591,15 @@ public:
     int m_Field58; // +0x58
 };
 
-void AITask_IdleChatInitiate::vfunc_59()
-{
-    int r_eax;
+void AITask_IdleChatInitiate::vfunc_59() {
+    int value;
 
-    r_eax = m_Field58;
-    r_eax = sub_005333D0(r_eax);
-    if (r_eax == 2) {
-        r_eax = 0;
+    value = m_Field58;
+    value = sub_005333D0(value);
+    if (value == 2) {
+        value = 0;
     }
-    sub_005334A0(r_eax);
+    sub_005334A0(value);
 }
 
 // ============================================================================

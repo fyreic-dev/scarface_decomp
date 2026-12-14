@@ -9,14 +9,16 @@
 
 // ============================================================================
 // [VERIFIED] pure3d::Ocean::vfunc_03 (0x00689BC0, 81 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Releases two buffers and a held object, clears a global, and frees the object itself when the low flag bit is set.
 // ============================================================================
 // bin: pc
 // va: 0x00689BC0
 // what: Releases two buffers and a held object, clears a global, and frees the object itself when the low flag bit is set.
+// tool: claude-haiku
 // how: read
-// tool: x86-msvc71-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_00689BC0.cpp --va 0x00689BC0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@Ocean@pure3d@@|vfunc_03@Ocean@pure3d@' --size 81
+
 // Same machine code as sub_00218050 (Proto 0x00218050), which was matched first;
 // its addresses and names were swapped for this function's.
 // sub_00689BC0 (Proto 0x00689BC0, 81 bytes)
@@ -46,14 +48,14 @@ public:
 
 Class_00689BC0* Class_00689BC0::sub_00689BC0(int a1)
 {
-    int t3;
+    int value;
 
     m_Field00 = (int)DAT_0076A2DC;
     OperatorDelete(m_Field08);
     OperatorDelete(m_Field0C);
-    t3 = m_Field10;
+    value = m_Field10;
     if (m_Field10) {
-        ((Object*)t3)->vfunc_00(1);
+        ((Object*)value)->vfunc_00(1);
     }
     DAT_00859BA8 = 0;
     m_Field00 = (int)DAT_0073523C;

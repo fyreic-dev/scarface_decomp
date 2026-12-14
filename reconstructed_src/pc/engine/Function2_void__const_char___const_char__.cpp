@@ -9,8 +9,14 @@
 
 // ============================================================================
 // [VERIFIED] CScript::Function2<void, const char*, const char*>::vfunc_00 (0x0041FC00, 29 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0041FC00
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0041FC00.cpp --va 0x0041FC00 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@?$Function2@XPBDPBD@CScript@@|vfunc_00@?$Function2@' --size 29
+
 // Same machine code as CScript::Function2<void, const char*, const char*>::vfunc_00 (0x00011500), which was matched first;
 // its addresses and names were swapped for this function's.
 // CScript::Function2<void, const char*, const char*>::vfunc_00 (0x0041FC00, 29 bytes)
@@ -21,22 +27,20 @@ extern "C" int __cdecl sub_0041FC20(void);
 
 namespace CScript {
 
-class Function2_void__const_char___const_char__
-{
-public:
+class Function2_void__const_char___const_char__ {
+  public:
     virtual void vfunc_00(int a1, int a2);
     char m_pad04[0x8];
     int m_Field0C; // +0x0C
 };
 
-void Function2_void__const_char___const_char__::vfunc_00(int a1, int a2)
-{
-    int t1, t2;
+void Function2_void__const_char___const_char__::vfunc_00(int a1, int a2) {
+    int ptr, value;
 
-    t1 = m_Field0C;
-    t2 = sub_0041FC20();
-    ((void (__cdecl*)(int, int))t1)(t2, sub_0041FC20());
+    ptr = m_Field0C;
+    value = sub_0041FC20();
+    ((void(__cdecl *)(int, int))ptr)(value, sub_0041FC20());
 }
 
-}
+} // namespace CScript
 

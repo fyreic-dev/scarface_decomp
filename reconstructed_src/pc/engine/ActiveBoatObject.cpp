@@ -394,14 +394,16 @@ void Class_0063AB90_2::sub_0063AB90()
 
 // ============================================================================
 // [VERIFIED] ActiveBoatObject::vfunc_11 (0x0063ABE0, 101 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Probably sends an update built from the argument's lookups and this object's position to the attached handle when set.
 // ============================================================================
 // bin: pc
 // va: 0x0063ABE0
 // what: Probably sends an update built from the argument's lookups and this object's position to the attached handle when set.
+// tool: claude-haiku
 // how: read
-// tool: model not recorded
+// verify: python portal/verify.py reports/to_submit/pc_0063ABE0.cpp --va 0x0063ABE0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_11@ActiveBoatObject@@|vfunc_11@ActiveBoatObject@' --size 101
+
 struct C426FE0 { unsigned char sub_00426FE0(); };
 struct C426E50 { int sub_00426E50(int* p); };
 struct C426DF0 { int sub_00426DF0(); };
@@ -421,7 +423,7 @@ void Class_0063ABE0::sub_0063ABE0(int a1) {
     if (m_Field18) {
         int v = (int)((C426FE0*)a1)->sub_00426FE0();
         if (v < 0) return;
-        register int* p = sub_00421DA0(v);
+        int* p = sub_00421DA0(v);
         if (p == 0) return;
         int buf[3];
         int t = ((Class_00636EF0*)this)->sub_00636EF0();
@@ -556,8 +558,14 @@ void Root::sub_0063AD10(Base*a,int n){if(p){Vec v=a->sub_00426C40();v*=DAT_0072F
 
 // ============================================================================
 // [VERIFIED] ActiveBoatObject::vfunc_15 (0x0063AD90, 24 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0063AD90
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0063AD90.cpp --va 0x0063AD90 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_15@ActiveBoatObject@@|vfunc_15@ActiveBoatObject@' --size 24
+
 // Same machine code as ActiveWheeledVehicleObject::vfunc_15 (0x0021B8B0), which was matched first;
 // its addresses and names were swapped for this function's.
 // ActiveBoatObject::vfunc_15 (0x0063AD90, 24 bytes)
@@ -566,9 +574,8 @@ void Root::sub_0063AD10(Base*a,int n){if(p){Vec v=a->sub_00426C40();v*=DAT_0072F
 
 extern "C" int __cdecl sub_0049DF90(int, int);
 
-class ActiveBoatObject
-{
-public:
+class ActiveBoatObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -589,14 +596,13 @@ public:
     int m_Field18; // +0x18
 };
 
-int ActiveBoatObject::vfunc_15(int a1)
-{
-    int r_eax;
+int ActiveBoatObject::vfunc_15(int a1) {
+    int result;
 
-    r_eax = m_Field18;
-    if (r_eax) {
-        r_eax = sub_0049DF90(r_eax, a1);
+    result = m_Field18;
+    if (result) {
+        result = sub_0049DF90(result, a1);
     }
-    return r_eax;
+    return result;
 }
 

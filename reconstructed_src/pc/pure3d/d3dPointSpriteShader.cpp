@@ -171,8 +171,14 @@ void Obj90::sub_00705090() {
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPointSpriteShader::vfunc_03 (0x00705160, 53 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00705160
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00705160.cpp --va 0x00705160 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@d3dPointSpriteShader@pure3d@@|vfunc_03@d3dPointSpriteShader@pure3d@' --size 53
+
 // Same machine code as pure3d::d3dSimpleShader::vfunc_03 (Proto 0x00263DB0), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::d3dPointSpriteShader::vfunc_03 (Proto 0x00705160, 53 bytes)
@@ -204,12 +210,12 @@ public:
 
 d3dPointSpriteShader* d3dPointSpriteShader::vfunc_03(int a1)
 {
-    int t1;
+    int ptr;
 
-    t1 = m_Field80;
+    ptr = m_Field80;
     *(int*)this = (int)DAT_00774AAC;
     if (m_Field80) {
-        ((Object*)t1)->vfunc_01();
+        ((Object*)ptr)->vfunc_01();
     }
     sub_006527F0();
     if (a1 & 1) {

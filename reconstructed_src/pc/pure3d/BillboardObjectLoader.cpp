@@ -68,13 +68,16 @@ BillboardObjectLoader* BillboardObjectLoader::vfunc_03(int flags)
 
 // ============================================================================
 // [VERIFIED] pure3d::BillboardObjectLoader::vfunc_06 (0x006993D0, 119 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006993D0.cpp --va 0x006993D0 --bin pc --match 'vfunc_06@BillboardObjectLoader@pure3d@@|vfunc_06@BillboardObjectLoader@pure3d@'
 // bin: pc
 // va: 0x006993D0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006993D0.cpp --va 0x006993D0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_06@BillboardObjectLoader@pure3d@@|vfunc_06@BillboardObjectLoader@pure3d@' --size 119
+
 // unit: same source as proto 0x0022EC90 (pure3d::BillboardObjectLoader::vfunc_06): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the proto match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the proto match), carried over by port_twins.py
 
 // pure3d::BillboardObjectLoader::vfunc_06 (Proto 0x0022EC90, 119 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -106,6 +109,28 @@ struct Object
     void sub_00683B70(int);
 };
 
+struct Unk_006993D0
+{
+    int vtable;          /* off 0x0 */
+    char pad_04[0x4];    /* off 0x4 */
+    int unk08;           /* off 0x8 */
+    char pad_0C[0x44];   /* off 0xC */
+    bool unk50;          /* off 0x50 */
+    char pad_51[0x3];    /* off 0x51 */
+    int unk54;           /* off 0x54 */
+    int unk58;           /* off 0x58 */
+};
+
+struct Unk_006993D0_out1
+{
+    int unk00; /* off 0x0 */
+};
+
+struct Unk_006993D0_out2
+{
+    int unk00; /* off 0x0 */
+};
+
 extern "C" char DAT_0076AF04[];
 extern "C" char sub_00017006[];
 extern "C" int __cdecl sub_006E97D0(int);
@@ -128,29 +153,30 @@ public:
 
 int BillboardObjectLoader::vfunc_06(int a1, int a2, int a3, int a4)
 {
-    int r_eax, r_esi;
+    int result;
+    Unk_006993D0 *obj;
 
-    r_eax = ((Object*)a3)->sub_006EB350();
-    if (r_eax == (int)sub_00017006) {
-        r_eax = sub_006E97D0(92);
-        r_esi = r_eax;
-        if (r_esi) {
-            ((Object*)r_esi)->sub_00683B70(1);
-            *(int*)r_esi = (int)DAT_0076AF04;
-            *(bool*)(r_esi + 80) = false;
-            *(int*)(r_esi + 88) = 0x3F800000;
-            *(int*)(r_esi + 84) = 0;
+    result = ((Object*)a3)->sub_006EB350();
+    if (result == (int)sub_00017006) {
+        result = sub_006E97D0(92);
+        obj = (Unk_006993D0 *)result;
+        if (obj) {
+            ((Object*)obj)->sub_00683B70(1);
+            obj->vtable = (int)DAT_0076AF04;
+            obj->unk50 = false;
+            obj->unk58 = 0x3F800000;
+            obj->unk54 = 0;
         } else {
-            r_esi = 0;
+            obj = 0;
         }
-        r_eax = a4;
-        m_Field14->sub_00698CE0(r_esi, a3, a4);
-        ((Object*)r_esi)->vfunc_14();
-        r_eax = a1;
-        *(int*)r_eax = r_esi;
-        *(int*)a2 = *(int*)(r_esi + 8);
+        result = a4;
+        m_Field14->sub_00698CE0((int)obj, a3, a4);
+        ((Object*)obj)->vfunc_14();
+        result = a1;
+        ((Unk_006993D0_out1 *)result)->unk00 = (int)obj;
+        ((Unk_006993D0_out2 *)a2)->unk00 = obj->unk08;
     }
-    return r_eax;
+    return result;
 }
 
 }

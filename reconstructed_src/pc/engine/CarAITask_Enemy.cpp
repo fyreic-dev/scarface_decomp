@@ -78,24 +78,28 @@ v7f=false;
 
 // ============================================================================
 // [VERIFIED] CarAITask_Enemy::vfunc_31 (0x00554B90, 40 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00554B90
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00554B90.cpp --va 0x00554B90 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_31@CarAITask_Enemy@@|vfunc_31@CarAITask_Enemy@' --size 40
+
 // Same machine code as CarAITask_Enemy::vfunc_31 (0x00146590), which was matched first;
 // its addresses and names were swapped for this function's.
 // CarAITask_Enemy::vfunc_31 (0x00554B90, 40 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_0054C210(int);
 };
 
 extern "C" int __cdecl sub_00443A00(int);
 
-class CarAITask_Enemy
-{
-public:
+class CarAITask_Enemy {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -136,15 +140,14 @@ public:
     bool m_Field80; // +0x80
 };
 
-void CarAITask_Enemy::vfunc_31()
-{
-    int t2;
+void CarAITask_Enemy::vfunc_31() {
+    int value;
 
     m_Field74 = 8;
     m_Field80 = false;
-    t2 = sub_00443A00(m_Field28);
-    if (t2) {
-        ((Object*)t2)->sub_0054C210(1);
+    value = sub_00443A00(m_Field28);
+    if (value) {
+        ((Object *)value)->sub_0054C210(1);
     }
 }
 
@@ -222,37 +225,57 @@ done:
 
 // ============================================================================
 // [VERIFIED] CarAITask_Enemy::vfunc_34 (0x00555240, 70 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Enemy car task: resets its targets and settings to defaults and clears the vehicle's current order.
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00555240.cpp --va 0x00555240 --bin pc --match 'vfunc_34@CarAITask_Enemy@@|vfunc_34@CarAITask_Enemy@'
 // bin: pc
 // va: 0x00555240
 // what: Enemy car task: resets its targets and settings to defaults and clears the vehicle's current order.
-// how: twin
-// unit: same source as xb 0x00146C60 (CarAITask_Enemy::vfunc_34): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00555240.cpp --va 0x00555240 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_34@CarAITask_Enemy@@|vfunc_34@CarAITask_Enemy@' --size 70
 
-extern "C" int __cdecl sub_00443A00(...);
-struct C_0013cfe0 { void sub_0054C020(unsigned int); };
-struct C_001467d0 { int sub_00554DF0(unsigned int); };
+extern "C" int __cdecl sub_00443A00(int);
 
-extern "C" void __fastcall sub_00555240(char* value, int unused)
-{
-    int value2 = -1;
-    *(int*)((char*)(int)value + 0x64) = value2;
-    *(int*)((char*)(int)value + 0x68) = value2;
-    int value3 = *(int*)((char*)(int)value + 0x28);
-    *(int*)((char*)(int)value + 0x78) = 1;
-    *(unsigned char*)((char*)(int)value + 0x7c) = 0;
-    *(unsigned char*)((char*)(int)value + 0x7e) = 1;
-    *(float*)((char*)(int)value + 0x44) = (float)0;
-    int ptr = (int)sub_00443A00((unsigned int)value3);
-    if (ptr != 0) {
-        ((C_0013cfe0*)ptr)->sub_0054C020((unsigned int)0);
+class Mgr_00555240 {
+  public:
+    void sub_0054C020(int);
+};
+
+class Class_00555240 {
+  public:
+    void sub_00555240();
+    void sub_00554DF0(int);
+    char m_pad00[0x28];
+    int m_Field28; // +0x28
+    char m_pad2C[0x18];
+    int m_Field44; // +0x44
+    char m_pad48[0x1C];
+    int m_Field64; // +0x64
+    int m_Field68; // +0x68
+    char m_pad6C[0xC];
+    int m_Field78;  // +0x78
+    bool m_Field7C; // +0x7C
+    char m_pad7D[0x1];
+    bool m_Field7E; // +0x7E
+};
+
+void Class_00555240::sub_00555240() {
+    int result;
+    int value;
+
+    m_Field64 = -1;
+    m_Field68 = -1;
+    value = m_Field28;
+    m_Field78 = 1;
+    m_Field7C = false;
+    m_Field7E = true;
+    m_Field44 = 0;
+    result = sub_00443A00(value);
+    if (result) {
+        ((Mgr_00555240 *)result)->sub_0054C020(0);
     }
-    ((C_001467d0*)(int)value)->sub_00554DF0((unsigned int)0);
-    return;
+    sub_00554DF0(0);
 }
 
 // ============================================================================

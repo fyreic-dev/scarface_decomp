@@ -203,11 +203,15 @@ void MissionHUD::vfunc_04(int a1)
 
 // ============================================================================
 // [VERIFIED] MissionHUD::vfunc_44 (0x005B0560, 175 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005B0560
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005B0560.cpp --va 0x005B0560 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_44@MissionHUD@@|vfunc_44@MissionHUD@' --size 175
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_005B0560 (PC 0x005B0560, 175 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -405,7 +409,7 @@ public:
 
 bool Class_005B0560::sub_005B0560(int a1)
 {
-    int t3;
+    int value;
 
     if (sub_005A3D20(a1)) {
         return true;
@@ -414,9 +418,9 @@ bool Class_005B0560::sub_005B0560(int a1)
         m_Field78 = 3;
         sub_004922D0((int)DAT_0073E07C, 0, 0, 0, -1);
     }
-    t3 = sub_00438F20((int)DAT_0074FD68);
-    if (t3) {
-        sub_005A3DD0(t3, 1, 1);
+    value = sub_00438F20((int)DAT_0074FD68);
+    if (value) {
+        sub_005A3DD0(value, 1, 1);
     }
     if (DAT_00829E88) {
         ((Object*)DAT_00829E88)->sub_005D7DB0(-1);
@@ -432,8 +436,14 @@ bool Class_005B0560::sub_005B0560(int a1)
 
 // ============================================================================
 // [VERIFIED] MissionHUD::vfunc_45 (0x005B0610, 135 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005B0610
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005B0610.cpp --va 0x005B0610 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_45@MissionHUD@@|vfunc_45@MissionHUD@' --size 135
+
 // Same machine code as MissionHUD::vfunc_45 (0x001AD960), which was matched first;
 // its addresses and names were swapped for this function's.
 // MissionHUD::vfunc_45 (0x005B0610, 135 bytes)
@@ -581,26 +591,27 @@ public:
 
 bool MissionHUD::vfunc_45(int a1)
 {
-    int r_ebx, t5;
+    int value;
+    int ptr;
 
     if (sub_005A44F0(a1)) {
         return true;
     }
-    r_ebx = 0;
+    value = 0;
     sub_004922D0((int)DAT_0073DBBC, 0, 0, 0, -1);
     if (DAT_00829E88) {
         ((Object*)DAT_00829E88)->sub_005D7530(0);
     }
     vfunc_51();
-    t5 = m_Field70;
+    ptr = m_Field70;
     m_Field78 = 5;
-    ((Object*)t5)->vfunc_17(r_ebx);
-    m_Field74->vfunc_17(r_ebx);
-    m_Field6C->vfunc_17(r_ebx);
-    m_Field84 = r_ebx;
-    m_Field88 = r_ebx;
-    m_Field8C = r_ebx;
-    DAT_00827BF4 = (unsigned char)r_ebx;
+    ((Object*)ptr)->vfunc_17(value);
+    m_Field74->vfunc_17(value);
+    m_Field6C->vfunc_17(value);
+    m_Field84 = value;
+    m_Field88 = value;
+    m_Field8C = value;
+    DAT_00827BF4 = (unsigned char)value;
     return false;
 }
 

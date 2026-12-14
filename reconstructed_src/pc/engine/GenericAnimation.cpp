@@ -68,26 +68,25 @@ void Class_005DB140::sub_005DB140(int a1) {
 
 // ============================================================================
 // [VERIFIED] GenericAnimation::vfunc_02 (0x005DB1A0, 46 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Sets the two saved values to one of them, clears a counter, and marks this object as updated.
 // ============================================================================
 // bin: pc
 // va: 0x005DB1A0
 // what: Sets the two saved values to one of them, clears a counter, and marks this object as updated.
-// tool: x86-msvc71-r001 (fine-tuned local model)
-// verify: python portal/verify.py reports/to_submit/pc_005DB1A0.cpp --va 0x005DB1A0 --bin pc --match 'sub_005DB1A0'
-// bin: pc
-// va: 0x005DB1A0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005DB1A0.cpp --va 0x005DB1A0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_02@GenericAnimation@@|vfunc_02@GenericAnimation@' --size 46
+
 // unit: byte twin of xb 0x001C5350 (sub_001C5350): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // sub_005DB1A0 (0x001C5350, 46 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-class Class_005DB1A0
-{
-public:
+class Class_005DB1A0 {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -98,43 +97,44 @@ public:
     float m_Field08; // +0x08
     float m_Field0C; // +0x0C
     char m_pad10[0x8];
-    int m_Field18; // +0x18
+    int m_Field18;  // +0x18
     bool m_Field1C; // +0x1C
 };
 
-void Class_005DB1A0::sub_005DB1A0(bool a1)
-{
-    float t1;
+void Class_005DB1A0::sub_005DB1A0(bool a1) {
+    float value;
 
     m_Field18 = 0;
     if (a1) {
-        t1 = m_Field08;
+        value = m_Field08;
     } else {
-        t1 = m_Field0C;
+        value = m_Field0C;
     }
-    m_Field0C = t1;
-    m_Field08 = t1;
+    m_Field0C = value;
+    m_Field08 = value;
     vfunc_04();
     m_Field1C = true;
 }
 
 // ============================================================================
 // [VERIFIED] GenericAnimation::vfunc_03 (0x005DB1D0, 18 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005DB1D0.cpp --va 0x005DB1D0 --bin pc --match 'vfunc_03@GenericAnimation@@|vfunc_03@GenericAnimation@'
 // bin: pc
 // va: 0x005DB1D0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005DB1D0.cpp --va 0x005DB1D0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@GenericAnimation@@|vfunc_03@GenericAnimation@' --size 18
+
 // unit: same source as xb 0x001C4A60 (GenericAnimation::vfunc_03): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // GenericAnimation::vfunc_03 (0x001C4A60, 19 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-class GenericAnimation
-{
-public:
+class GenericAnimation {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -148,13 +148,12 @@ public:
     float m_Field18; // +0x18
 };
 
-void GenericAnimation::vfunc_03()
-{
-    int t1;
+void GenericAnimation::vfunc_03() {
+    int value;
 
-    t1 = m_Field10;
+    value = m_Field10;
     m_Field18 = 0.0f;
-    m_Field08 = t1;
+    m_Field08 = value;
     vfunc_04();
 }
 

@@ -9,17 +9,23 @@
 
 // ============================================================================
 // [VERIFIED] pure3d::SpriteObject::vfunc_05 (0x0068DA20, 44 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0068DA20
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0068DA20.cpp --va 0x0068DA20 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@SpriteObject@pure3d@@|vfunc_05@SpriteObject@pure3d@' --size 44
+
 // Same machine code as pure3d::SpriteObject::vfunc_05 (Proto 0x0021E4D0), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::SpriteObject::vfunc_05 (Proto 0x0068DA20, 44 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_0068DA20 {
     void sub_00683BA0(int);
+    int vtable; /* off 0x0 */
 };
 
 extern "C" char DAT_0076A85C[];
@@ -27,9 +33,8 @@ extern "C" int __cdecl sub_006E97D0(int);
 
 namespace pure3d {
 
-class SpriteObject
-{
-public:
+class SpriteObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -38,20 +43,19 @@ public:
     virtual int vfunc_05();
 };
 
-int SpriteObject::vfunc_05()
-{
-    int t1;
+int SpriteObject::vfunc_05() {
+    int value;
 
-    t1 = sub_006E97D0(80);
-    if (t1) {
-        ((Object*)t1)->sub_00683BA0((int)this);
-        *(int*)t1 = (int)DAT_0076A85C;
-        return t1;
+    value = sub_006E97D0(80);
+    if (value) {
+        ((Unk_0068DA20 *)value)->sub_00683BA0((int)this);
+        ((Unk_0068DA20 *)value)->vtable = (int)DAT_0076A85C;
+        return value;
     }
     return 0;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::SpriteObject::vfunc_33 (0x0068DA50, 15 B)

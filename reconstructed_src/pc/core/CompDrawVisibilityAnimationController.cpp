@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/CompDrawVisibilityAnimationController.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/CompDrawVisibilityAnimationController.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -30,6 +28,67 @@ bool __stdcall sub_006A18B0(Unk_006A18B0 *arg0) {
         return arg0->unk18 == 0x53495650;
     }
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::CompDrawVisibilityAnimationController::vfunc_09 (0x006A18E0, 101 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Queries each eligible controller's bit and writes it to bit 0 of the mapped record's flag byte.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006A18E0.cpp --va 0x006A18E0 --bin pc --match sub_006A18E0@Class_006A18E0
+// bin: pc
+// what: Queries each eligible controller's bit and writes it to bit 0 of the mapped record's flag byte.
+// va: 0x006A18E0
+// tool: gpt-6.1-sol
+// how: read
+
+class Class_0066FE00
+{
+public:
+    void sub_0066FE00(void* a, char* flag);
+};
+
+struct Ptr{Class_0066FE00* volatile p;operator bool()const{return p!=0;}Class_0066FE00*operator->()const{return p;}void call(char*b,void* const&a){p->sub_0066FE00(a,b);}};
+struct Class_006A18E0_Part30
+{
+    char m_pad00[0x24];
+    int m_Field24;
+};
+
+class Class_006A18E0
+{
+public:
+    void sub_006A18E0();
+    char m_pad00[0x28];
+    void* m_Field28;   // +0x28
+    char m_pad2C[4];
+    void* m_Field30;   // +0x30
+    void* m_Field34;   // +0x34
+    Ptr* m_Field38;  // +0x38
+    char m_pad3C[8];
+    unsigned short* m_Field44; // +0x44
+};
+
+void Class_006A18E0::sub_006A18E0()
+{
+    char flag;
+    int n = ((Class_006A18E0_Part30*)m_Field30)->m_Field24;
+    for (int i = 0; i < n; i++) {
+        if (m_Field44[i] == 0xff) {
+            continue;
+        }
+        if (!m_Field38[i]) {
+            continue;
+        }
+        m_Field38[i].call(&flag,m_Field28);
+        int idx = m_Field44[i];
+        char* o34 = (char*)m_Field34;
+        char* o44 = *(char**)(o34 + 0x44);
+        char* base = *(char**)(o44 + 0x24);
+        unsigned char* e = (unsigned char*)(base + idx * 8);
+        unsigned char c = (unsigned char)((e[6] ^ flag) & 1);
+        e[6] ^= c;
+    }
 }
 
 // ============================================================================
@@ -134,13 +193,16 @@ void CompDrawVisibilityAnimationController::vfunc_26(int a1, int a2, int a3)
 
 // ============================================================================
 // [VERIFIED] pure3d::CompDrawVisibilityAnimationController::vfunc_05 (0x006A1BD0, 77 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006A1BD0.cpp --va 0x006A1BD0 --bin pc --match 'vfunc_05@CompDrawVisibilityAnimationController@pure3d@@|vfunc_05@CompDrawVisibilityAnimationController@pure3d@'
 // bin: pc
 // va: 0x006A1BD0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006A1BD0.cpp --va 0x006A1BD0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@CompDrawVisibilityAnimationController@pure3d@@|vfunc_05@CompDrawVisibilityAnimationController@pure3d@' --size 77
+
 // unit: byte twin of xb 0x002A7230 (pure3d::CompDrawVisibilityAnimationController::vfunc_05): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as pure3d::CompDrawVisibilityAnimationController::vfunc_05 (Proto 0x0025B630), which was matched first;
 // its addresses and names were swapped for this function's.
@@ -148,8 +210,15 @@ void CompDrawVisibilityAnimationController::vfunc_26(int a1, int a2, int a3)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_006A1BD0 {
+    char *vtable;      /* off 0x00 */
+    char pad_04[0x30]; /* off 0x04 */
+    int unk34;         /* off 0x34 */
+    int unk38;         /* off 0x38 */
+    int unk3C;         /* off 0x3C */
+    char pad_40[0x04]; /* off 0x40 */
+    int unk44;         /* off 0x44 */
+    int unk48;         /* off 0x48 */
     void sub_0066A730(int);
     void sub_006A1A60();
 };
@@ -159,9 +228,8 @@ extern "C" int __cdecl sub_006E97D0(int);
 
 namespace pure3d {
 
-class CompDrawVisibilityAnimationController
-{
-public:
+class CompDrawVisibilityAnimationController {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -172,27 +240,26 @@ public:
     int m_Field34; // +0x34
 };
 
-int CompDrawVisibilityAnimationController::vfunc_05()
-{
-    int t1;
+int CompDrawVisibilityAnimationController::vfunc_05() {
+    Unk_006A1BD0 *ptr;
 
-    t1 = sub_006E97D0(80);
-    if (t1) {
-        ((Object*)t1)->sub_0066A730((int)this);
-        *(int*)(t1 + 52) = 0;
-        *(int*)t1 = (int)DAT_0076B904;
-        *(int*)(t1 + 56) = 0;
-        *(int*)(t1 + 60) = 0;
-        *(int*)(t1 + 68) = 0;
-        *(int*)(t1 + 72) = 0;
-        *(int*)(t1 + 52) = m_Field34;
-        ((Object*)t1)->sub_006A1A60();
-        return t1;
+    ptr = (Unk_006A1BD0 *)sub_006E97D0(80);
+    if (ptr) {
+        ptr->sub_0066A730((int)this);
+        ptr->unk34 = 0;
+        ptr->vtable = DAT_0076B904;
+        ptr->unk38 = 0;
+        ptr->unk3C = 0;
+        ptr->unk44 = 0;
+        ptr->unk48 = 0;
+        ptr->unk34 = m_Field34;
+        ptr->sub_006A1A60();
+        return (int)ptr;
     }
     return 0;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::CompDrawVisibilityAnimationController::vfunc_07 (0x006A1C20, 44 B)

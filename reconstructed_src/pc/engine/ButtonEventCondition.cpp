@@ -11,19 +11,22 @@
 
 // ============================================================================
 // [VERIFIED] ButtonEventCondition::vfunc_08 (0x0040FCD0, 25 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0040FCD0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0040FCD0.cpp --va 0x0040FCD0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@ButtonEventCondition@@|vfunc_08@ButtonEventCondition@' --size 25
+
 // Same machine code as UpperBodyAnimStateCondition::vfunc_08 (0x000DD100), which was matched first;
 // its addresses and names were swapped for this function's.
 // ButtonEventCondition::vfunc_08 (0x0040FCD0, 25 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 extern "C" int DAT_007B9168[];
 
-class ButtonEventCondition
-{
-public:
+class ButtonEventCondition {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -35,17 +38,16 @@ public:
     virtual int vfunc_08(int a1);
 };
 
-int ButtonEventCondition::vfunc_08(int a1)
-{
-    int r_eax;
+int ButtonEventCondition::vfunc_08(int a1) {
+    int result;
 
-    r_eax = 0;
+    result = 0;
     if (a1 >= 0) {
-        if ((unsigned int)a1 >= (unsigned int)1) goto L_16;
-        r_eax = DAT_007B9168[a1];
+        if ((unsigned int)a1 < (unsigned int)1) {
+            result = DAT_007B9168[a1];
+        }
     }
-L_16:
-    return r_eax;
+    return result;
 }
 
 // ============================================================================

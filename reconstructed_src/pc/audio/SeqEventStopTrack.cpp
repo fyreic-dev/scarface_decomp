@@ -9,26 +9,31 @@
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventStopTrack::vfunc_01 (0x006F8140, 103 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006F8140
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F8140.cpp --va 0x006F8140 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@SeqEventStopTrack@audio@@|vfunc_01@SeqEventStopTrack@audio@' --size 103
 
-// sub_006F8140 (PC 0x006F8140, 103 bytes)
+// Same machine code as audio::SeqEventWaitBeat::vfunc_00 (0x002DA7C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// audio::SeqEventWaitBeat::vfunc_00 (0x006F8140, 103 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
 extern "C" bool __cdecl sub_006ECBD0(int, int);
 extern "C" bool __cdecl sub_006F3330(int, bool);
 extern "C" bool __cdecl sub_006F33F0(int, int);
-extern "C" bool __stdcall sub_006F5760(int);
+extern "C" bool __stdcall sub_006F5760(int); // audio::SeqEvent::vfunc_01
 
-class Class_006F8140
-{
-public:
-    int sub_006F8140(int a1);
-    char m_pad00[0x8];
+namespace audio {
+
+class SeqEventWaitBeat {
+  public:
+    virtual int vfunc_00(int a1);
+    char m_pad04[0x4];
     int m_Field08; // +0x08
     int m_Field0C; // +0x0C
     int m_Field10; // +0x10
@@ -36,23 +41,26 @@ public:
     bool m_Field1C; // +0x1C
 };
 
-int Class_006F8140::sub_006F8140(int a1)
-{
-    if (sub_006F5760(a1)) {
-        if (!sub_006F33F0(a1, m_Field08)) goto L_60;
-        if (!sub_006F33F0(a1, m_Field0C)) goto L_60;
-        if (!sub_006ECBD0(a1, (int)(&m_Field10))) goto L_60;
-        if (!sub_006F3330(a1, m_Field1C)) goto L_60;
+int SeqEventWaitBeat::vfunc_00(int arg0) {
+    if (sub_006F5760(arg0) && sub_006F33F0(arg0, m_Field08) && sub_006F33F0(arg0, m_Field0C) &&
+        sub_006ECBD0(arg0, (int)&m_Field10) && sub_006F3330(arg0, m_Field1C)) {
         return 1;
     }
-L_60:
     return 0;
 }
 
+} // namespace audio
+
 // ============================================================================
 // [VERIFIED] audio::SeqEventStopTrack::vfunc_00 (0x006F81B0, 103 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006F81B0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F81B0.cpp --va 0x006F81B0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@SeqEventStopTrack@audio@@|vfunc_00@SeqEventStopTrack@audio@' --size 103
+
 // Same machine code as audio::SeqEventStopTrack::vfunc_00 (0x002DA590), which was matched first;
 // its addresses and names were swapped for this function's.
 // audio::SeqEventStopTrack::vfunc_00 (0x006F81B0, 103 bytes)
@@ -66,9 +74,8 @@ extern "C" bool __stdcall sub_006F5740(int);
 
 namespace audio {
 
-class SeqEventStopTrack
-{
-public:
+class SeqEventStopTrack {
+  public:
     virtual int vfunc_00(int a1);
     char m_pad04[0x4];
     int m_Field08; // +0x08
@@ -76,20 +83,22 @@ public:
     int m_Field10; // +0x10
 };
 
-int SeqEventStopTrack::vfunc_00(int a1)
-{
-    if (sub_006F5740(a1)) {
-        if (!sub_006F33D0(a1, (int)(&m_Field08))) goto L_60;
-        if (!sub_006F33D0(a1, (int)(&m_Field0C))) goto L_60;
-        if (!sub_006ECC20(a1, (int)(&m_Field10))) goto L_60;
-        if (!sub_006F3300(a1, (int)this + 28)) goto L_60;
-        return 1;
+int SeqEventStopTrack::vfunc_00(int arg0) {
+    if (sub_006F5740(arg0)) {
+        if (sub_006F33D0(arg0, (int)(&m_Field08))) {
+            if (sub_006F33D0(arg0, (int)(&m_Field0C))) {
+                if (sub_006ECC20(arg0, (int)(&m_Field10))) {
+                    if (sub_006F3300(arg0, (int)this + 28)) {
+                        return 1;
+                    }
+                }
+            }
+        }
     }
-L_60:
     return 0;
 }
 
-}
+} // namespace audio
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventStopTrack::vfunc_03 (0x006F8240, 6 B)

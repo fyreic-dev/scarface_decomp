@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Scene.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Scene.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -77,21 +77,102 @@ L_5A:;
 }
 
 // ============================================================================
-// [VERIFIED] renderer::Scene::vfunc_04 (0x00468C00, 79 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// [VERIFIED] renderer::Scene::vfunc_03 (0x00468B80, 127 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When enabled, temporarily changes a global mode, invokes matching flagged entries, and restores the previous mode.
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00468C00.cpp --va 0x00468C00 --bin pc --match 'vfunc_04@Scene@renderer@@|vfunc_04@Scene@renderer@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00468B80
+// what: When enabled, temporarily changes a global mode, invokes matching flagged entries, and restores the previous mode.
+// tool: gpt-6.1-sol
+// how: read
+
+struct VG_00468B80
+{
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
+    virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
+    virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
+    virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+    virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64();
+    virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69();
+    virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74();
+    virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
+    virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84();
+    virtual void v85(); virtual void v86(int); virtual unsigned char v87();
+};
+
+struct VE_00468B80
+{
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+    virtual void v10(); virtual void v11();
+    char pad04[0x50];
+    unsigned int m54;
+    char pad58[0x28];
+    unsigned char m80;
+};
+
+extern "C" VG_00468B80* DAT_00831684;
+
+class Class_00468B80
+{
+public:
+    char m_pad00[4];
+    void sub_00468B80();
+    VE_00468B80** m_Field04;
+    VE_00468B80** m_Field08;
+    int m_Field0C;
+    unsigned char m_Field10;
+    char m_pad11[7];
+    unsigned int m_Field18;
+};
+
+void Class_00468B80::sub_00468B80()
+{
+    if (!m_Field10) {
+        return;
+    }
+    unsigned int slot;
+    VG_00468B80* g = DAT_00831684;
+    *(unsigned char*)&slot = g->v87();
+    DAT_00831684->v86(0);
+    int n = ((int)m_Field08 - (int)m_Field04) >> 2;
+    for (int i = 0; i < n; i++) {
+        VE_00468B80* e = m_Field04[i];
+        if (e && (e->m54 & m_Field18) && (e->m80 & 0x10)) {
+            e->v11();
+        }
+    }
+    g = DAT_00831684;
+    g->v86(slot);
+}
+
+// ============================================================================
+// [VERIFIED] renderer::Scene::vfunc_04 (0x00468C00, 79 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
 // bin: pc
 // va: 0x00468C00
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00468C00.cpp --va 0x00468C00 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@Scene@renderer@@|vfunc_04@Scene@renderer@' --size 79
+
 // unit: same source as xb 0x0004D700 (renderer::Scene::vfunc_04): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // renderer::Scene::vfunc_04 (0x0004D700, 79 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_00468C00 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -102,13 +183,16 @@ struct Object
     virtual void vfunc_07();
     virtual void vfunc_08();
     virtual void vfunc_09(int);
+    char pad_04[0x50];   /* off 0x4 */
+    int unk54;           /* off 0x54 */
+    char pad_58[0x28];   /* off 0x58 */
+    unsigned char unk80; /* off 0x80 */
 };
 
 namespace renderer {
 
-class Scene
-{
-public:
+class Scene {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -122,33 +206,25 @@ public:
     int m_Field18; // +0x18
 };
 
-void Scene::vfunc_04(int a1)
-{
-    int r_ebp, r_ebx, r_esi, t1;
+void Scene::vfunc_04(int a1) {
+    Unk_00468C00 *obj;
+    int count;
+    int index;
 
-    if (!m_Field10) goto L_4B;
-    r_esi = m_Field08;
-    r_esi -= m_Field04;
-    r_esi >>= 2;
-    r_ebp = 0;
-    if (r_esi <= 0) goto L_49;
-    r_ebx = a1;
-L_22:
-    t1 = *(int*)(m_Field04 + (r_ebp * 4));
-    if (*(int*)(m_Field04 + (r_ebp * 4))) {
-        if (!(*(unsigned char*)(t1 + 128) & 16)) goto L_43;
-        if (!(m_Field18 & *(int*)(t1 + 84))) goto L_43;
-        ((Object*)t1)->vfunc_09(r_ebx);
+    if (m_Field10) {
+        count = (m_Field08 - m_Field04) >> 2;
+        for (index = 0; index < count; index++) {
+            obj = ((Unk_00468C00 **)m_Field04)[index];
+            if (obj) {
+                if ((obj->unk80 & 16) && (m_Field18 & obj->unk54)) {
+                    obj->vfunc_09(a1);
+                }
+            }
+        }
     }
-L_43:
-    r_ebp += 1;
-    if (r_ebp < r_esi) goto L_22;
-L_49:
-L_4B:
-    ;
 }
 
-}
+} // namespace renderer
 
 // ============================================================================
 // [VERIFIED] renderer::Scene::vfunc_00 (0x00468F70, 30 B)

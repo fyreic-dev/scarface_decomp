@@ -94,17 +94,18 @@ float CallForVehicleSpawnObject::vfunc_39(int a1, int a2)
 
 // ============================================================================
 // [VERIFIED] CallForVehicleSpawnObject::vfunc_37 (0x005F24E0, 40 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005F24E0.cpp --va 0x005F24E0 --bin pc --match 'vfunc_37@CallForVehicleSpawnObject@@|vfunc_37@CallForVehicleSpawnObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005F24E0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005F24E0.cpp --va 0x005F24E0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_37@CallForVehicleSpawnObject@@|vfunc_37@CallForVehicleSpawnObject@' --size 40
+
 // unit: same source as xb 0x001D8FC0 (CallForVehicleSpawnObject::vfunc_37): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // CallForVehicleSpawnObject::vfunc_37 (0x001D8FC0, 41 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 struct FieldB0
 {
@@ -161,12 +162,9 @@ public:
 
 void CallForVehicleSpawnObject::vfunc_37()
 {
-    int r_eax;
-
-    r_eax = m_FieldBC;
-    if ((unsigned char)r_eax) {
+    if (m_FieldBC) {
         m_FieldB0->sub_005F76A0(64);
-        r_eax = m_FieldB4->sub_005F76A0(64);
+        m_FieldB4->sub_005F76A0(64);
     }
 }
 
@@ -229,21 +227,31 @@ void CallForVehicleSpawnObject::vfunc_04(int a1)
 
 // ============================================================================
 // [VERIFIED] CallForVehicleSpawnObject::vfunc_42 (0x005F2580, 33 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005F2580.cpp --va 0x005F2580 --bin pc --match 'vfunc_42@CallForVehicleSpawnObject@@|vfunc_42@CallForVehicleSpawnObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005F2580
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005F2580.cpp --va 0x005F2580 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_42@CallForVehicleSpawnObject@@|vfunc_42@CallForVehicleSpawnObject@' --size 33
+
 // unit: same source as xb 0x001D9060 (CallForVehicleSpawnObject::vfunc_42): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // CallForVehicleSpawnObject::vfunc_42 (0x001D9060, 37 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-class CallForVehicleSpawnObject
-{
-public:
+struct Unk_005F2580 {
+    char pad_00[0x16]; /* off 0x0 */
+    bool unk16;        /* off 0x16 */
+};
+
+struct Unk_005F2580_2 {
+    char pad_00[0x16];   /* off 0x0 */
+    unsigned char unk16; /* off 0x16 */
+};
+
+class CallForVehicleSpawnObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -292,13 +300,12 @@ public:
     int m_FieldB4; // +0xB4
 };
 
-int CallForVehicleSpawnObject::vfunc_42()
-{
-    if (127 & *(bool*)(m_FieldB0 + 22)) {
-        if (!(*(unsigned char*)(m_FieldB4 + 22) & 127)) goto L_22;
-        return 1;
+int CallForVehicleSpawnObject::vfunc_42() {
+    if (127 & ((Unk_005F2580 *)m_FieldB0)->unk16) {
+        if (((Unk_005F2580_2 *)m_FieldB4)->unk16 & 127) {
+            return 1;
+        }
     }
-L_22:
     return 0;
 }
 

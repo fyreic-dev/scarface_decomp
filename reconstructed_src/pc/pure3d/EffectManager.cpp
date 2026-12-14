@@ -9,58 +9,40 @@
 
 // ============================================================================
 // [VERIFIED] pure3d::prop::EffectManager::vfunc_09 (0x0067C000, 62 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x0067C000
-// what: 
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
-
-// pure3d::prop::EffectManager::vfunc_09 (PC 0x0067C000, 62 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Field18
-{
-    void sub_0067BAF0(int, int, int);
-};
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0067C000.cpp --va 0x0067C000 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_09@EffectManager@prop@pure3d@@|vfunc_09@EffectManager@prop@pure3d@' --size 62
 
 extern "C" int __cdecl sub_006DC350(void);
 extern "C" void __cdecl sub_006DC360(int);
 
-namespace pure3d { namespace prop {
-
-class EffectManager
-{
+class Helper {
 public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09(int a1, int a2, int a3);
-    char m_pad04[0xC];
-    int m_Field10; // +0x10
-    char m_pad14[0x4];
-    Field18* m_Field18; // +0x18
+    void sub_0067BAF0(int, int, int);
 };
 
-void EffectManager::vfunc_09(int a1, int a2, int a3)
+class Class_0067C000
 {
-    int t1, t2;
+public:
+    void sub_0067C000(int a1, int a2, int a3);
+    char m_pad00[0x10];
+    volatile int m_Field10;
+    char m_pad14[0x4];
+    Helper* m_Field18;
+};
 
-    t1 = m_Field10;
-    t2 = sub_006DC350();
-    sub_006DC360(t1);
+void Class_0067C000::sub_0067C000(int a1, int a2, int a3)
+{
+    int value = m_Field10;
+    int result = sub_006DC350();
+    sub_006DC360(value);
     m_Field18->sub_0067BAF0(a1, a2, a3);
-    sub_006DC360(t2);
+    sub_006DC360(result);
 }
-
-} }
 
 // ============================================================================
 // [VERIFIED] pure3d::prop::EffectManager::vfunc_03 (0x0067C9D0, 76 B)
@@ -146,8 +128,14 @@ void Class_0067CE70::sub_0067CE70()
 
 // ============================================================================
 // [VERIFIED] pure3d::prop::EffectManager::vfunc_08 (0x0067CEA0, 52 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0067CEA0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0067CEA0.cpp --va 0x0067CEA0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@EffectManager@prop@pure3d@@|vfunc_08@EffectManager@prop@pure3d@' --size 52
+
 // Same machine code as pure3d::prop::EffectManager::vfunc_08 (Proto 0x002104F0), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::prop::EffectManager::vfunc_08 (Proto 0x0067CEA0, 52 bytes)
@@ -184,13 +172,13 @@ public:
 
 void EffectManager::vfunc_08(int a1)
 {
-    int t1, t2;
+    int value, result;
 
-    t1 = m_Field10;
-    t2 = sub_006DC350();
-    sub_006DC360(t1);
+    value = m_Field10;
+    result = sub_006DC350();
+    sub_006DC360(value);
     m_Field18->sub_0067CC00(a1);
-    sub_006DC360(t2);
+    sub_006DC360(result);
 }
 
 } }

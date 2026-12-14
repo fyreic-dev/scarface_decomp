@@ -9,34 +9,37 @@
 
 // ============================================================================
 // [VERIFIED] VehicleLocomotion::vfunc_01 (0x004D6A80, 15 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x004D6A80
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004D6A80.cpp --va 0x004D6A80 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@VehicleLocomotion@@|vfunc_01@VehicleLocomotion@' --size 15
+
 // Same machine code as VehicleLocomotion::vfunc_01 (0x000B1CB0), which was matched first;
 // its addresses and names were swapped for this function's.
 // VehicleLocomotion::vfunc_01 (0x004D6A80, 15 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_004D16A0(int);
 };
 
-class VehicleLocomotion
-{
-public:
+class VehicleLocomotion {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01(int a1);
     int m_Field04; // +0x04
 };
 
-void VehicleLocomotion::vfunc_01(int a1)
-{
-    int t1;
+void VehicleLocomotion::vfunc_01(int a1) {
+    int value;
 
-    t1 = m_Field04;
+    value = m_Field04;
     if (m_Field04) {
-        ((Object*)t1)->sub_004D16A0(a1);
+        ((Object *)value)->sub_004D16A0(a1);
         return;
     }
 }

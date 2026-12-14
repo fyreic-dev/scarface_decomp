@@ -163,13 +163,16 @@ void Class_0069C610::sub_0069C610(int a1, int a2)
 
 // ============================================================================
 // [VERIFIED] pure3d::Geometry::vfunc_27 (0x0069C640, 19 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0069C640.cpp --va 0x0069C640 --bin pc --match 'vfunc_27@Geometry@pure3d@@|vfunc_27@Geometry@pure3d@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x0069C640
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0069C640.cpp --va 0x0069C640 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_27@Geometry@pure3d@@|vfunc_27@Geometry@pure3d@' --size 19
+
 // unit: same source as xb 0x0027FEB0 (pure3d::Geometry::vfunc_27): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // pure3d::Geometry::vfunc_27 (0x0027FEB0, 18 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -179,9 +182,8 @@ extern "C" int __cdecl sub_00683600(void);
 
 namespace pure3d {
 
-class Geometry
-{
-public:
+class Geometry {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -214,18 +216,17 @@ public:
     int m_Field64; // +0x64
 };
 
-int Geometry::vfunc_27()
-{
-    int r_eax;
+int Geometry::vfunc_27() {
+    int result;
 
-    r_eax = sub_00683600();
+    result = sub_00683600();
     if (m_Field64) {
-        r_eax += 1;
+        result += 1;
     }
-    return r_eax;
+    return result;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::Geometry::vfunc_28 (0x0069C660, 28 B)
@@ -326,59 +327,86 @@ void Obj_0069C6A0::sub_0069C6A0() {
 
 // ============================================================================
 // [VERIFIED] pure3d::Geometry::vfunc_09 (0x0069C6C0, 88 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Returns true only if every element in the list passes its check and the optional attached object agrees.
 // ============================================================================
 // bin: pc
 // va: 0x0069C6C0
 // what: Returns true only if every element in the list passes its check and the optional attached object agrees.
-// tool: claude-haiku
-class El {
-public:
-  bool sub_00683300();
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0069C6C0.cpp --va 0x0069C6C0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_09@Geometry@pure3d@@|vfunc_09@Geometry@pure3d@' --size 88
+
+class Unk_0069C6C0 {
+  public:
+    bool sub_00683300();
+    char pad_00[0x10]; /* off 0x0 */
 };
 
-class VB {
-public:
-  virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9();
-  virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9();
-  virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
-  virtual bool v24();
+class Unk_0069C6C0_2 {
+  public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual bool vfunc_24();
 };
 
-class Obj {
-public:
-  bool sub_0069C6C0();
+class Class_0069C6C0 {
+  public:
+    bool sub_0069C6C0();
+    char pad_00[0x44];   /* off 0x0 */
+    Unk_0069C6C0 *unk44; /* off 0x44 */
+    Unk_0069C6C0 *unk48; /* off 0x48 */
+    char pad_4C[0x18];   /* off 0x4c */
+    void *unk64;         /* off 0x64 */
 };
 
-bool Obj::sub_0069C6C0() {
-  char* self = (char*)this;
-  int n = (*(int*)(self + 0x48) - *(int*)(self + 0x44)) >> 4;
-  unsigned int edi = 0;
-  if (n != 0) {
-    int ebp = 0;
-    do {
-      char* el = *(char**)(self + 0x44) + ebp;
-      if (!((El*)el)->sub_00683300()) {
-        return false;
-      }
-      edi = edi + 1;
-      ebp = ebp + 0x10;
-    } while (edi < (unsigned int)n);
-  }
-  if (*(int*)(self + 0x64) != 0) {
-    return ((VB*)*(void**)(self + 0x64))->v24();
-  }
-  return true;
+bool Class_0069C6C0::sub_0069C6C0() {
+    int count = unk48 - unk44;
+    for (unsigned int i = 0; i < (unsigned int)count; i++) {
+        Unk_0069C6C0 *ptr = &unk44[i];
+        if (!ptr->sub_00683300()) {
+            return false;
+        }
+    }
+    if (unk64 != 0) {
+        return ((Unk_0069C6C0_2 *)unk64)->vfunc_24();
+    }
+    return true;
 }
 
 // ============================================================================
 // [VERIFIED] pure3d::Geometry::vfunc_03 (0x0069CC80, 95 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x0069CC80
-// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0069CC80.cpp --va 0x0069CC80 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@Geometry@pure3d@@|vfunc_03@Geometry@pure3d@' --size 95
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Fable 5.2
 
 // pure3d::Geometry::vfunc_03 (PC 0x0069CC80, 95 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -419,8 +447,6 @@ template <class T> inline void Release_01(T*& p)
 
 Geometry* Geometry::vfunc_03(int a1)
 {
-    int t1, t3, t5;
-
     *(int*)this = (int)DAT_0076B37C;
     Release_01(*(Object**)&(m_Field5C));
     Release_01(*(Object**)&(m_Field60));
@@ -436,20 +462,22 @@ Geometry* Geometry::vfunc_03(int a1)
 
 // ============================================================================
 // [VERIFIED] pure3d::Geometry::vfunc_05 (0x0069CD90, 31 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0069CD90.cpp --va 0x0069CD90 --bin pc --match 'vfunc_05@Geometry@pure3d@@|vfunc_05@Geometry@pure3d@'
 // bin: pc
 // va: 0x0069CD90
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0069CD90.cpp --va 0x0069CD90 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@Geometry@pure3d@@|vfunc_05@Geometry@pure3d@' --size 31
+
 // unit: byte twin of xb 0x002805A0 (pure3d::Geometry::vfunc_05): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // pure3d::Geometry::vfunc_05 (0x002805A0, 31 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_0069CCE0(int);
 };
 
@@ -457,9 +485,8 @@ extern "C" int __cdecl sub_006E97D0(int);
 
 namespace pure3d {
 
-class Geometry
-{
-public:
+class Geometry {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -468,16 +495,15 @@ public:
     virtual int vfunc_05();
 };
 
-int Geometry::vfunc_05()
-{
-    int t1;
+int Geometry::vfunc_05() {
+    int value;
 
-    t1 = sub_006E97D0(104);
-    if (t1) {
-        return ((Object*)t1)->sub_0069CCE0((int)this);
+    value = sub_006E97D0(104);
+    if (value) {
+        return ((Object *)value)->sub_0069CCE0((int)this);
     }
     return 0;
 }
 
-}
+} // namespace pure3d
 

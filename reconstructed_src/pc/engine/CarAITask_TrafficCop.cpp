@@ -34,31 +34,39 @@ void* CarAITask_TrafficCop::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] CarAITask_TrafficCop::vfunc_32 (0x00555590, 120 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00555590.cpp --va 0x00555590 --bin pc --match 'vfunc_32@CarAITask_TrafficCop@@|vfunc_32@CarAITask_TrafficCop@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00555590
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00555590.cpp --va 0x00555590 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_32@CarAITask_TrafficCop@@|vfunc_32@CarAITask_TrafficCop@' --size 120
+
 // unit: same source as xb 0x00146FB0 (CarAITask_TrafficCop::vfunc_32): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // CarAITask_TrafficCop::vfunc_32 (0x00146FB0, 121 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     bool sub_00636510(int);
     int sub_00636650();
+};
+
+struct Unk_00555590_2 {
+    char pad_00[0x24]; /* off 0x0 */
+    int unk24;         /* off 0x24 */
+    char pad_28[0x70]; /* off 0x28 */
+    int unk98;         /* off 0x98 */
 };
 
 extern "C" int DAT_007CE0B8;
 extern "C" int __cdecl sub_004028C0(int, int);
 extern "C" int __cdecl sub_00443A00(int);
 
-class CarAITask_TrafficCop
-{
-public:
+class CarAITask_TrafficCop {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -101,26 +109,27 @@ public:
     int m_Field40; // +0x40
 };
 
-void CarAITask_TrafficCop::vfunc_32()
-{
-    int t2, t5;
+void CarAITask_TrafficCop::vfunc_32() {
+    Unk_00555590_2 *obj;
+    int value;
 
     m_Field20 = 0;
-    t2 = sub_00443A00(m_Field28);
-    if (t2) {
-        if (!*(int*)(t2 + 152)) goto L_76;
-        t5 = ((Object*)sub_00443A00(m_Field2C))->sub_00636650();
-        if (!t5) goto L_76;
-        if (!((Object*)t5)->sub_00636510(0)) goto L_76;
-        m_Field20 = DAT_007CE0B8;
-        if (sub_004028C0(m_Field40, 0)) {
-            *(int*)(t2 + 36) = m_Field40;
-            return;
+    obj = (Unk_00555590_2 *)sub_00443A00(m_Field28);
+    if (obj) {
+        if (obj->unk98) {
+            value = ((Object *)sub_00443A00(m_Field2C))->sub_00636650();
+            if (value) {
+                if (((Object *)value)->sub_00636510(0)) {
+                    m_Field20 = DAT_007CE0B8;
+                    if (sub_004028C0(m_Field40, 0)) {
+                        obj->unk24 = m_Field40;
+                        return;
+                    }
+                    m_Field40 = 0;
+                }
+            }
         }
-        m_Field40 = 0;
     }
-L_76:
-    ;
 }
 
 // ============================================================================
@@ -180,24 +189,28 @@ extern "C" void __fastcall sub_00555610(Self* self, int unused)
 
 // ============================================================================
 // [VERIFIED] CarAITask_TrafficCop::vfunc_31 (0x00555670, 48 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00555670
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00555670.cpp --va 0x00555670 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_31@CarAITask_TrafficCop@@|vfunc_31@CarAITask_TrafficCop@' --size 48
+
 // Same machine code as CarAITask_TrafficCop::vfunc_31 (0x001470A0), which was matched first;
 // its addresses and names were swapped for this function's.
 // CarAITask_TrafficCop::vfunc_31 (0x00555670, 48 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_00555670 {
     void sub_0054C210(int);
+    char pad_00[0x24]; // +0x00
+    int field_24;      // +0x24
 };
 
 extern "C" int __cdecl sub_00443A00(int);
 
-class CarAITask_TrafficCop
-{
-public:
+class CarAITask_TrafficCop {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -238,15 +251,14 @@ public:
     bool m_Field44; // +0x44
 };
 
-void CarAITask_TrafficCop::vfunc_31()
-{
-    int t2;
+void CarAITask_TrafficCop::vfunc_31() {
+    Unk_00555670 *ptr;
 
     m_Field38 = 6;
-    t2 = sub_00443A00(m_Field28);
-    if (t2) {
-        *(int*)(t2 + 36) = 0;
-        ((Object*)t2)->sub_0054C210(1);
+    ptr = (Unk_00555670 *)sub_00443A00(m_Field28);
+    if (ptr) {
+        ptr->field_24 = 0;
+        ptr->sub_0054C210(1);
     }
     m_Field44 = false;
 }

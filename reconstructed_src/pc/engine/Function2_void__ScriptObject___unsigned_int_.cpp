@@ -9,8 +9,14 @@
 
 // ============================================================================
 // [VERIFIED] CScript::Function2<void, ScriptObject*, unsigned int>::vfunc_00 (0x00589C40, 29 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00589C40
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00589C40.cpp --va 0x00589C40 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@?$Function2@XPAVScriptObject@@I@CScript@@|vfunc_00@?$Function2@' --size 29
+
 // Same machine code as CScript::Function2<void, ScriptObject*, unsigned int>::vfunc_00 (Proto 0x00159EC0), which was matched first;
 // its addresses and names were swapped for this function's.
 // CScript::Function2<void, ScriptObject*, unsigned int>::vfunc_00 (Proto 0x00589C40, 29 bytes)
@@ -22,22 +28,21 @@ extern "C" int __cdecl sub_00447950(void);
 
 namespace CScript {
 
-class Function2_void__ScriptObject___unsigned_int_
-{
-public:
+class Function2_void__ScriptObject___unsigned_int_ {
+  public:
     virtual void vfunc_00(int a1, int a2);
     char m_pad04[0x8];
     int m_Field0C; // +0x0C
 };
 
-void Function2_void__ScriptObject___unsigned_int_::vfunc_00(int a1, int a2)
-{
-    int t1, t2;
+void Function2_void__ScriptObject___unsigned_int_::vfunc_00(int a1, int a2) {
+    int ptr;
+    int value;
 
-    t1 = m_Field0C;
-    t2 = sub_0041FB30();
-    ((void (__cdecl*)(int, int))t1)(t2, sub_00447950());
+    ptr = m_Field0C;
+    value = sub_0041FB30();
+    ((void(__cdecl *)(int, int))ptr)(value, sub_00447950());
 }
 
-}
+} // namespace CScript
 

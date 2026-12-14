@@ -186,16 +186,21 @@ void Ctl::sub_006AC490(int t) {
 
 // ============================================================================
 // [VERIFIED] pure3d::ParticlePlaneGenerator::vfunc_05 (0x006ACA00, 31 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006ACA00
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006ACA00.cpp --va 0x006ACA00 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@ParticlePlaneGenerator@pure3d@@|vfunc_05@ParticlePlaneGenerator@pure3d@' --size 31
+
 // Same machine code as pure3d::PrimGroupSkinnedOptimized::vfunc_05 (0x00293060), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::ParticlePlaneGenerator::vfunc_05 (0x006ACA00, 31 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_006AC860(int);
 };
 
@@ -203,9 +208,8 @@ extern "C" int __cdecl sub_006E97D0(int);
 
 namespace pure3d {
 
-class ParticlePlaneGenerator
-{
-public:
+class ParticlePlaneGenerator {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -214,18 +218,17 @@ public:
     virtual int vfunc_05();
 };
 
-int ParticlePlaneGenerator::vfunc_05()
-{
-    int t1;
+int ParticlePlaneGenerator::vfunc_05() {
+    int result;
 
-    t1 = sub_006E97D0(88);
-    if (t1) {
-        return ((Object*)t1)->sub_006AC860((int)this);
+    result = sub_006E97D0(88);
+    if (result) {
+        return ((Object *)result)->sub_006AC860((int)this);
     }
     return 0;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::ParticlePlaneGenerator::vfunc_03 (0x006ACC10, 30 B)

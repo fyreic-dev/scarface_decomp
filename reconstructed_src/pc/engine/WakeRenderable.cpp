@@ -44,24 +44,35 @@ WakeRenderable* WakeRenderable::vfunc_03(int a1)
 
 // ============================================================================
 // [VERIFIED] renderer::WakeRenderable::vfunc_09 (0x0047B660, 27 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0047B660
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0047B660.cpp --va 0x0047B660 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_09@WakeRenderable@renderer@@|vfunc_09@WakeRenderable@renderer@' --size 27
+
 // Same machine code as renderer::WakeRenderable::vfunc_09 (0x00060490), which was matched first;
 // its addresses and names were swapped for this function's.
 // renderer::WakeRenderable::vfunc_09 (0x0047B660, 27 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_0047B060(int);
+};
+
+struct Unk_0047B660_2 {
+    char pad_00[0x44]; /* off 0x0 */
+    void *unk44;       /* off 0x44 */
+};
+
+struct Unk_0047B660_3 {
+    void *unk00; /* off 0x0 */
 };
 
 namespace renderer {
 
-class WakeRenderable
-{
-public:
+class WakeRenderable {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -76,20 +87,18 @@ public:
     int m_Field84; // +0x84
 };
 
-int WakeRenderable::vfunc_09(int a1)
-{
-    int r_eax, t1;
-
-    r_eax = m_Field84;
-    if (r_eax) {
-        r_eax = *(int*)(r_eax + 68);
-        t1 = *(int*)r_eax;
-        if (!*(int*)r_eax) goto L_18;
-        return ((Object*)t1)->sub_0047B060(a1);
+int WakeRenderable::vfunc_09(int arg0) {
+    int value = m_Field84;
+    if (value) {
+        Unk_0047B660_3 *target = (Unk_0047B660_3 *)((Unk_0047B660_2 *)value)->unk44;
+        value = (int)target;
+        if (!target->unk00)
+            goto L_18;
+        return ((Object *)target->unk00)->sub_0047B060(arg0);
     }
 L_18:
-    return r_eax;
+    return value;
 }
 
-}
+} // namespace renderer
 

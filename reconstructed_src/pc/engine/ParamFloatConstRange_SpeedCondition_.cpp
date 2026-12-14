@@ -35,16 +35,21 @@ template <> int fight::ParamFloatConstRange<SpeedCondition>::vfunc_01()
 
 // ============================================================================
 // [VERIFIED] fight::ParamFloatConstRange<SpeedCondition>::vfunc_04 (0x00643800, 72 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00643800
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00643800.cpp --va 0x00643800 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@?$ParamFloatConstRange@VSpeedCondition@@@fight@@|vfunc_04@?$ParamFloatConstRange@VSpeedCondition@@@fight@|vfunc_04@?$ParamFloatConstRange@USpeedCondition@@@fight@' --size 72
+
 // Same machine code as fight::ParamFloatConstRange<TimedFightTrack>::vfunc_04 (Proto 0x001FC410), which was matched first;
 // its addresses and names were swapped for this function's.
 // fight::ParamFloatConstRange<SpeedCondition>::vfunc_04 (Proto 0x00643800, 72 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_00643800 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -57,14 +62,15 @@ struct Object
     virtual void vfunc_09();
     virtual void vfunc_10(int, int, int);
     void sub_00646620();
+    char pad_04[0xC]; /* off 0x4 */
+    bool unk10;       /* off 0x10 */
 };
 
 class SpeedCondition;
 
-namespace fight { 
-template <class T0> class ParamFloatConstRange
-{
-public:
+namespace fight {
+template <class T0> class ParamFloatConstRange {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -73,17 +79,16 @@ public:
     virtual void vfunc_05(int, int);
     int m_Field04; // +0x04
 };
-}
+} // namespace fight
 
-template <> void fight::ParamFloatConstRange<SpeedCondition>::vfunc_04(int a1, int a2)
-{
-    int local_4;
+template <> void fight::ParamFloatConstRange<SpeedCondition>::vfunc_04(int arg0, int arg1) {
+    int value;
 
-    local_4 = 0;
-    ((Object*)a2)->vfunc_10(m_Field04, (int)(&local_4), 0);
-    if (!*(bool*)(a2 + 16)) {
-        vfunc_05(a1, local_4);
+    value = 0;
+    ((Unk_00643800 *)arg1)->vfunc_10(m_Field04, (int)(&value), 0);
+    if (!((Unk_00643800 *)arg1)->unk10) {
+        vfunc_05(arg0, value);
     }
-    ((Object*)a2)->sub_00646620();
+    ((Unk_00643800 *)arg1)->sub_00646620();
 }
 

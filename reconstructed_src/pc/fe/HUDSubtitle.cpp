@@ -11,16 +11,21 @@
 
 // ============================================================================
 // [VERIFIED] HUDSubtitle::vfunc_29 (0x005D6DB0, 39 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005D6DB0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005D6DB0.cpp --va 0x005D6DB0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_29@HUDSubtitle@@|vfunc_29@HUDSubtitle@' --size 39
+
 // Same machine code as HUDSubtitle::vfunc_29 (0x00190FA0), which was matched first;
 // its addresses and names were swapped for this function's.
 // HUDSubtitle::vfunc_29 (0x005D6DB0, 39 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -45,9 +50,8 @@ extern "C" char DAT_007566E4[];
 extern "C" int __cdecl sub_00438F20(int);
 extern "C" void __cdecl sub_005A3870(void);
 
-class HUDSubtitle
-{
-public:
+class HUDSubtitle {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -82,15 +86,14 @@ public:
     int m_Field68; // +0x68
 };
 
-void HUDSubtitle::vfunc_29()
-{
-    int t2;
+void HUDSubtitle::vfunc_29() {
+    int value;
 
     sub_005A3870();
-    t2 = sub_00438F20((int)DAT_007566E4);
-    m_Field68 = t2;
-    if (t2) {
-        ((Object*)t2)->vfunc_17(0);
+    value = sub_00438F20((int)DAT_007566E4);
+    m_Field68 = value;
+    if (value) {
+        ((Object *)value)->vfunc_17(0);
     }
 }
 

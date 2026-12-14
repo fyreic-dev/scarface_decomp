@@ -9,37 +9,35 @@
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventVarPitch::vfunc_00 (0x006F9A40, 52 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// Same machine code as audio::SeqEventNestTrack::vfunc_01 (0x002D8D00), which was matched first;
-// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x006F9A40
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F9A40.cpp --va 0x006F9A40 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@SeqEventVarPitch@audio@@|vfunc_00@SeqEventVarPitch@audio@' --size 52
+
 // audio::SeqEventVarPitch::vfunc_00 (0x006F9A40, 52 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 extern "C" bool __cdecl sub_006F33D0(int, int);
 extern "C" bool __stdcall sub_006F5740(int);
 
 namespace audio {
 
-class SeqEventVarPitch
-{
-public:
+class SeqEventVarPitch {
+  public:
     virtual void vfunc_00();
     virtual int vfunc_00(int a1);
 };
 
-int SeqEventVarPitch::vfunc_00(int a1)
-{
-    if (sub_006F5740(a1)) {
-        if (!sub_006F33D0(a1, (int)this + 8)) goto L_2D;
+int SeqEventVarPitch::vfunc_00(int a1) {
+    if (sub_006F5740(a1) && sub_006F33D0(a1, (int)this + 8)) {
         return 1;
     }
-L_2D:
     return 0;
 }
 
-}
+} // namespace audio
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventVarPitch::vfunc_03 (0x006F9AB0, 6 B)

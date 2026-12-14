@@ -11,39 +11,51 @@
 
 // ============================================================================
 // [VERIFIED] pure3d::DisplayList::vfunc_09 (0x00686410, 49 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x00686410
-// what: 
-// tool: Claude Opus 5.5
-// pure3d::DisplayList::vfunc_09 (PC 0x00686410, 49 bytes)
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00686410.cpp --va 0x00686410 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_09@DisplayList@pure3d@@|vfunc_09@DisplayList@pure3d@' --size 49
+
+// Same machine code as sub_00217000 (Proto 0x00217000), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_00686410 (Proto 0x00686410, 49 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
-struct Object
-{
-    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
-    virtual void vfunc_04(); virtual void vfunc_05();
+
+struct Unk_00686410 {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
 };
-namespace pure3d {
-class DisplayList
-{
-public:
-    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
-    virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06(); virtual void vfunc_07();
-    virtual void vfunc_08(); virtual void vfunc_09();
-    char m_pad04[0x8];
-    unsigned int m_Field0C; // +0x0C
-    char m_pad10[0x8];
-    Object** m_Field18; // +0x18
+
+class Class_00686410 {
+  public:
+    void sub_00686410();
+    char m_pad00[0xC];        // +0x00
+    unsigned int m_Field0C;   // +0x0C
+    char m_pad10[0x8];        // +0x10
+    Unk_00686410 **m_Field18; // +0x18
 };
-void DisplayList::vfunc_09()
-{
-    for (unsigned int i = 0; i < m_Field0C; ++i) {
-        m_Field18[i]->vfunc_04();
-        m_Field18[i]->vfunc_05();
+
+void Class_00686410::sub_00686410() {
+    int index;
+
+    index = 0;
+    if (m_Field0C > 0) {
+        do {
+            Unk_00686410 *ptr = m_Field18[index];
+            ptr->vfunc_04();
+            ptr = m_Field18[index];
+            ptr->vfunc_05();
+            index += 1;
+        } while ((unsigned int)index < (unsigned int)m_Field0C);
     }
-}
 }
 
 // ============================================================================

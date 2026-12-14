@@ -244,9 +244,15 @@ const char* d3dCharacterShader::vfunc_23()
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dCharacterShader::vfunc_03 (0x00707930, 68 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// Same machine code as pure3d::d3dReflShader::vfunc_03 (Proto 0x00285B10), which was matched first;
+// bin: pc
+// va: 0x00707930
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00707930.cpp --va 0x00707930 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@d3dCharacterShader@pure3d@@|vfunc_03@d3dCharacterShader@pure3d@' --size 68
+
+// Same machine code as pure3d::d3dCharacterShader::vfunc_03 (Proto 0x00285B10), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::d3dCharacterShader::vfunc_03 (Proto 0x00707930, 68 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -276,21 +282,22 @@ public:
     int m_Field84; // +0x84
 };
 
-d3dCharacterShader* d3dCharacterShader::vfunc_03(int a1)
+d3dCharacterShader* d3dCharacterShader::vfunc_03(int flags)
 {
-    int t1, t3;
+    int ptr;
+    int ptr2;
 
-    t1 = m_Field80;
+    ptr = m_Field80;
     *(int*)this = (int)DAT_00774C4C;
     if (m_Field80) {
-        ((Object*)t1)->vfunc_01();
+        ((Object*)ptr)->vfunc_01();
     }
-    t3 = m_Field84;
+    ptr2 = m_Field84;
     if (m_Field84) {
-        ((Object*)t3)->vfunc_01();
+        ((Object*)ptr2)->vfunc_01();
     }
     sub_006527F0();
-    if (a1 & 1) {
+    if (flags & 1) {
         sub_0043CE70((int)this);
     }
     return this;

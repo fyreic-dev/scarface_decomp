@@ -9,12 +9,13 @@
 
 // ============================================================================
 // [VERIFIED] core::MemoryAllocatorMalloc::vfunc_04 (0x006DF730, 26 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006DF730
-// what: 
-// tool: the portal's starter code (no AI)
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006DF730.cpp --va 0x006DF730 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@MemoryAllocatorMalloc@core@@|vfunc_04@MemoryAllocatorMalloc@core@' --size 26
 
 // core::MemoryAllocatorMalloc::vfunc_04 (PC 0x006DF730, 26 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -24,9 +25,8 @@ extern "C" int DAT_0072F158;
 
 namespace core {
 
-class MemoryAllocatorMalloc
-{
-public:
+class MemoryAllocatorMalloc {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -34,19 +34,18 @@ public:
     virtual int vfunc_04(int a1);
 };
 
-int MemoryAllocatorMalloc::vfunc_04(int a1)
-{
-    int r_eax;
+int MemoryAllocatorMalloc::vfunc_04(int a1) {
+    int result;
 
-    r_eax = a1;
+    result = a1;
     if (!a1) {
-        r_eax = 1;
+        result = 1;
     }
-    r_eax = ((int (__cdecl*)(int))DAT_0072F158)(r_eax);
-    return r_eax;
+    result = ((int(__cdecl *)(int))DAT_0072F158)(result);
+    return result;
 }
 
-}
+} // namespace core
 
 // ============================================================================
 // [VERIFIED] core::MemoryAllocatorMalloc::vfunc_05 (0x006DF750, 15 B)

@@ -48,19 +48,32 @@ VectorCamera* VectorCamera::vfunc_03(int a1)
 
 // ============================================================================
 // [VERIFIED] pure3d::VectorCamera::vfunc_08 (0x0069E250, 21 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0069E250
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0069E250.cpp --va 0x0069E250 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@VectorCamera@pure3d@@|vfunc_08@VectorCamera@pure3d@' --size 21
+
 // Same machine code as pure3d::VectorCamera::vfunc_08 (Proto 0x00247910), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::VectorCamera::vfunc_08 (Proto 0x0069E250, 21 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
+struct Unk_0069E250 {
+    int unk00; /* off 0x0 */
+};
+
+struct Unk_0069E250_2 {
+    int unk00; /* off 0x0 */
+};
+
 namespace pure3d {
 
-class VectorCamera
-{
-public:
+class VectorCamera {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -75,17 +88,18 @@ public:
     int m_Field14; // +0x14
 };
 
-int VectorCamera::vfunc_08(int a1, int a2)
-{
-    int t1;
+int VectorCamera::vfunc_08(int arg0, int arg1) {
+    Unk_0069E250 *ptr0 = (Unk_0069E250 *)arg0;
+    Unk_0069E250_2 *ptr1 = (Unk_0069E250_2 *)arg1;
+    int result;
 
-    *(int*)a1 = m_Field10;
-    t1 = m_Field14;
-    *(int*)a2 = m_Field14;
-    return t1;
+    ptr0->unk00 = m_Field10;
+    result = m_Field14;
+    ptr1->unk00 = m_Field14;
+    return result;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::VectorCamera::vfunc_13 (0x0069E270, 252 B)
@@ -501,24 +515,24 @@ void Class_0069E540::sub_0069E540(int a1)
 
 // ============================================================================
 // [VERIFIED] pure3d::VectorCamera::vfunc_22 (0x0069E580, 62 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Fetches a vector for the input and passes it with a second value to the virtual handler, initializing first if needed.
 // ============================================================================
 // bin: pc
 // va: 0x0069E580
 // what: Fetches a vector for the input and passes it with a second value to the virtual handler, initializing first if needed.
-// how: read
 // tool: claude-haiku
-class Sub4C
-{
-public:
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0069E580.cpp --va 0x0069E580 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_22@VectorCamera@pure3d@@|vfunc_22@VectorCamera@pure3d@' --size 62
+
+class Sub4C {
+  public:
     void sub_006610F0(int, int);
     int m_Field00;
 };
 
-class Class_0069E580
-{
-public:
+class Class_0069E580 {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -550,22 +564,23 @@ public:
     virtual void vfunc_28();
     virtual void vfunc_29();
     virtual void vfunc_30();
-    void sub_0069E580(int a1, int a2);
-    char m_pad04[0x48];
-    Sub4C m_Field4C; // +0x4C
-    char m_pad50[0x7C];
-    bool m_FieldCC; // +0xCC
+    void sub_0069E580(int arg0, int arg1);
+    char m_pad04[0x48]; /* off 0x4 */
+    Sub4C m_Field4C;    /* off 0x4C */
+    char m_pad50[0x7C]; /* off 0x50 */
+    bool m_FieldCC;     /* off 0xCC */
 };
 
-void Class_0069E580::sub_0069E580(int a1, int a2)
-{
-    struct { int x, y, z; } local_4;
+void Class_0069E580::sub_0069E580(int arg0, int arg1) {
+    struct {
+        int x, y, z;
+    } value;
 
     if (!m_FieldCC) {
         vfunc_30();
     }
-    m_Field4C.sub_006610F0(a1, (int)(&local_4));
-    vfunc_19((int)(&local_4), a2);
+    m_Field4C.sub_006610F0(arg0, (int)(&value));
+    vfunc_19((int)(&value), arg1);
 }
 
 // ============================================================================

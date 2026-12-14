@@ -76,60 +76,61 @@ AIFullStimulusMonitor::AIFullStimulusMonitor() {}                  // building o
 
 // ============================================================================
 // [VERIFIED] AIFullStimulusMonitor::vfunc_00 (0x00529490, 98 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x00529490
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00529490.cpp --va 0x00529490 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@AIFullStimulusMonitor@@|vfunc_00@AIFullStimulusMonitor@' --size 98
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_00529490 (PC 0x00529490, 98 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field08
-{
+struct Unk_00529490 {
     bool sub_0050C1E0();
     int sub_0051EBA0();
+    void sub_004FAB70(int);
 };
 
-struct Object
-{
-    void sub_004FAB70(int);
+struct Unk_00529490_2 {
+    char pad_00[3]; /* off 0x0 */
+    bool unk03;     /* off 0x3 */
 };
 
 extern "C" int __cdecl sub_0050C530(int, int);
 
-class Class_00529490
-{
-public:
-    void sub_00529490(int a1);
-    char m_pad00[0x8];
-    Field08 m_Field08; // +0x08
-    char m_pad09[0x4F];
-    int m_Field58; // +0x58
+class Class_00529490 {
+  public:
+    void sub_00529490(int arg0);
+    char m_pad00[0x8];      /* off 0x0 */
+    Unk_00529490 m_Field08; // +0x08
+    char m_pad09[0x4F];     /* off 0x9 */
+    int m_Field58;          // +0x58
 };
 
-void Class_00529490::sub_00529490(int a1)
-{
-    char local_50[80];
-    int r_ebx, r_esi, t2, t3;
-    bool t1;
+void Class_00529490::sub_00529490(int arg0) {
+    char value_3[80];
+    int ptr, ptr_2, ptr_3, value;
+    bool value_2;
 
-    if (m_Field58 == 2) goto L_5B;
-    r_esi = (int)(&m_Field08);
-    t1 = m_Field08.sub_0050C1E0();
-    r_ebx = a1;
-    if (!t1) {
-        t2 = m_Field08.sub_0051EBA0();
-        t3 = *(bool*)(t2 + 3) & 15;
-        if (((unsigned char)(*(bool*)(t2 + 3) & 15)) != 10) goto L_3C;
-        if (((unsigned char)(*(bool*)(*(int*)r_ebx + 3) & 15)) != ((unsigned char)t3)) goto L_59;
+    if (m_Field58 == 2)
+        return;
+    ptr_2 = (int)(&m_Field08);
+    value_2 = m_Field08.sub_0050C1E0();
+    ptr = arg0;
+    if (!value_2) {
+        ptr_3 = m_Field08.sub_0051EBA0();
+        value = ((Unk_00529490_2 *)ptr_3)->unk03 & 15;
+        if (((unsigned char)(((Unk_00529490_2 *)ptr_3)->unk03 & 15)) == 10) {
+            if (((unsigned char)((*(Unk_00529490_2 **)ptr)->unk03 & 15)) != ((unsigned char)value))
+                return;
+        }
     }
-L_3C:
-    ((Object*)r_esi)->sub_004FAB70(sub_0050C530((int)(&local_50), r_ebx));
+    ((Unk_00529490 *)ptr_2)->sub_004FAB70(sub_0050C530((int)(&value_3), ptr));
     m_Field58 = 0;
-L_59:
-L_5B:
-    ;
 }
 

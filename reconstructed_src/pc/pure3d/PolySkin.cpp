@@ -121,13 +121,16 @@ void Class_00695040::sub_00695040(int a1, int a2)
 
 // ============================================================================
 // [VERIFIED] pure3d::PolySkin::vfunc_27 (0x00695090, 19 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00695090.cpp --va 0x00695090 --bin pc --match 'vfunc_27@PolySkin@pure3d@@|vfunc_27@PolySkin@pure3d@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00695090
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00695090.cpp --va 0x00695090 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_27@PolySkin@pure3d@@|vfunc_27@PolySkin@pure3d@' --size 19
+
 // unit: same source as xb 0x00277D30 (pure3d::PolySkin::vfunc_27): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as pure3d::PolySkin::vfunc_25 (Proto 0x002297B0), which was matched first;
 // its addresses and names were swapped for this function's.
@@ -139,9 +142,8 @@ extern "C" int __cdecl sub_00683600(void);
 
 namespace pure3d {
 
-class PolySkin
-{
-public:
+class PolySkin {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -174,18 +176,17 @@ public:
     int m_Field6C; // +0x6C
 };
 
-int PolySkin::vfunc_27()
-{
-    int r_eax;
+int PolySkin::vfunc_27() {
+    int result;
 
-    r_eax = sub_00683600();
+    result = sub_00683600();
     if (m_Field6C) {
-        r_eax += 1;
+        result += 1;
     }
-    return r_eax;
+    return result;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::PolySkin::vfunc_28 (0x006950B0, 28 B)
@@ -292,25 +293,29 @@ void Class_00695160::sub_00695160(int arg0) {
 
 // ============================================================================
 // [VERIFIED] pure3d::PolySkin::vfunc_12 (0x006951A0, 38 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006951A0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006951A0.cpp --va 0x006951A0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_12@PolySkin@pure3d@@|vfunc_12@PolySkin@pure3d@' --size 38
+
 // Same machine code as pure3d::PolySkin::vfunc_12 (Proto 0x00229880), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::PolySkin::vfunc_12 (Proto 0x006951A0, 38 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
 };
 
 namespace pure3d {
 
-class PolySkin
-{
-public:
+class PolySkin {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -328,21 +333,20 @@ public:
     int m_Field60; // +0x60
 };
 
-void PolySkin::vfunc_12(int a1)
-{
-    int t2;
+void PolySkin::vfunc_12(int a1) {
+    int value;
 
     if (a1) {
-        ((Object*)a1)->vfunc_00();
+        ((Object *)a1)->vfunc_00();
     }
-    t2 = m_Field60;
+    value = m_Field60;
     if (m_Field60) {
-        ((Object*)t2)->vfunc_01();
+        ((Object *)value)->vfunc_01();
     }
     m_Field60 = a1;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::PolySkin::vfunc_03 (0x00695260, 30 B)
@@ -381,16 +385,20 @@ PolySkin* PolySkin::vfunc_03(int a1)
 
 // ============================================================================
 // [VERIFIED] pure3d::PolySkin::vfunc_05 (0x00695450, 33 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: PolySkin: makes a new 112-byte PolySkin that is a copy of this one; null if out of memory.
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00695450.cpp --va 0x00695450 --bin pc --match 'vfunc_05@PolySkin@pure3d@@|vfunc_05@PolySkin@pure3d@'
 // bin: pc
 // va: 0x00695450
 // what: PolySkin: makes a new 112-byte PolySkin that is a copy of this one; null if out of memory.
-// how: twin
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00695450.cpp --va 0x00695450 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@PolySkin@pure3d@@|vfunc_05@PolySkin@pure3d@' --size 33
+
+// origin-what: PolySkin: makes a new 112-byte PolySkin that is a copy of this one; null if out of memory.
+// origin-how: twin
 // unit: byte twin of xb 0x00278110 (pure3d::PolySkin::vfunc_05): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as pure3d::PolySkin::vfunc_05 (Proto 0x00229B30), which was matched first;
 // its addresses and names were swapped for this function's.
@@ -398,8 +406,7 @@ PolySkin* PolySkin::vfunc_03(int a1)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_00695280(int, int);
 };
 
@@ -407,9 +414,8 @@ extern "C" int __cdecl sub_006E97D0(int);
 
 namespace pure3d {
 
-class PolySkin
-{
-public:
+class PolySkin {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -418,31 +424,35 @@ public:
     virtual int vfunc_05();
 };
 
-int PolySkin::vfunc_05()
-{
-    int t1;
+int PolySkin::vfunc_05() {
+    int ptr;
 
-    t1 = sub_006E97D0(112);
-    if (t1) {
-        return ((Object*)t1)->sub_00695280((int)this, 0);
+    ptr = sub_006E97D0(112);
+    if (ptr) {
+        return ((Object *)ptr)->sub_00695280((int)this, 0);
     }
     return 0;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::PolySkin::vfunc_30 (0x00695480, 40 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00695480
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00695480.cpp --va 0x00695480 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_30@PolySkin@pure3d@@|vfunc_30@PolySkin@pure3d@' --size 40
+
 // Same machine code as pure3d::PolySkin::vfunc_28 (Proto 0x00229B60), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::PolySkin::vfunc_30 (Proto 0x00695480, 40 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_00695280(int, int);
 };
 
@@ -450,9 +460,8 @@ extern "C" int __cdecl sub_006E97D0(int);
 
 namespace pure3d {
 
-class PolySkin
-{
-public:
+class PolySkin {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -486,18 +495,17 @@ public:
     virtual int vfunc_30(int a1);
 };
 
-int PolySkin::vfunc_30(int a1)
-{
-    int t1;
+int PolySkin::vfunc_30(int a1) {
+    int ptr;
 
-    t1 = sub_006E97D0(112);
-    if (t1) {
-        return ((Object*)t1)->sub_00695280((int)this, a1);
+    ptr = sub_006E97D0(112);
+    if (ptr) {
+        return ((Object *)ptr)->sub_00695280((int)this, a1);
     }
     return 0;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::PolySkin::vfunc_17 (0x00696760, 10 B)

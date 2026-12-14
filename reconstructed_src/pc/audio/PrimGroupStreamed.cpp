@@ -151,13 +151,16 @@ void PrimGroupStreamed::vfunc_17(int a1)
 
 // ============================================================================
 // [VERIFIED] pure3d::PrimGroupStreamed::vfunc_03 (0x006A6040, 82 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006A6040
-// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006A6040.cpp --va 0x006A6040 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@PrimGroupStreamed@pure3d@@|vfunc_03@PrimGroupStreamed@pure3d@' --size 82
 
-// pure3d::PrimGroupStreamed::vfunc_03 (PC 0x006A6040, 82 bytes)
+// origin-tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
@@ -197,8 +200,6 @@ template <class T> inline void Release_01(T*& p)
 
 PrimGroupStreamed* PrimGroupStreamed::vfunc_03(int a1)
 {
-    int t1, t3;
-
     *(int*)this = (int)DAT_0076C16C;
     Release_01(*(Object**)&(m_Field50));
     *(int*)this = (int)DAT_0076C07C;

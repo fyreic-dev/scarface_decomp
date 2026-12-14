@@ -9,49 +9,52 @@
 
 // ============================================================================
 // [VERIFIED] AICommandMods::Mod_DestroyObject::vfunc_01 (0x005437A0, 44 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005437A0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005437A0.cpp --va 0x005437A0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@Mod_DestroyObject@AICommandMods@@|vfunc_01@Mod_DestroyObject@AICommandMods@' --size 44
+
 // Same machine code as AICommandMods::Mod_DestroyObject::vfunc_01 (Proto 0x00119E10), which was matched first;
 // its addresses and names were swapped for this function's.
-// bin: proto
-// va: 0x005437A0
-// what: 
-// tool: the portal's starter code (no AI)
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
 // AICommandMods::Mod_DestroyObject::vfunc_01 (Proto 0x005437A0, 44 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_005437A0 {
+    char pad_00[0x10]; /* off 0x0 */
+    int unk10;         /* off 0x10 */
+};
+
+struct Object {
     int sub_004FB7D0();
     int sub_00574010();
 };
 
 namespace AICommandMods {
 
-class Mod_DestroyObject
-{
-public:
+class Mod_DestroyObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01(int a1, int a2);
     char m_pad04[0xC];
     int m_Field10; // +0x10
 };
 
-void Mod_DestroyObject::vfunc_01(int a1, int a2)
-{
-    int t2;
+void Mod_DestroyObject::vfunc_01(int arg0, int arg1) {
+    Unk_005437A0 *ptr = (Unk_005437A0 *)((Object *)((Object *)arg1)->sub_00574010())->sub_004FB7D0();
 
-    t2 = ((Object*)((Object*)a2)->sub_00574010())->sub_004FB7D0();
-    if (t2) {
-        m_Field10 = *(int*)(t2 + 16);
+    if (ptr) {
+        m_Field10 = ptr->unk10;
         return;
     }
     m_Field10 = 0;
 }
 
-}
+} // namespace AICommandMods
 
 // ============================================================================
 // [VERIFIED] AICommandMods::Mod_DestroyObject::vfunc_02 (0x005437D0, 94 B)
@@ -101,45 +104,43 @@ bool Self::sub_005437D0(int a1, Arg* a2)
 
 // ============================================================================
 // [VERIFIED] AICommandMods::Mod_DestroyObject::vfunc_03 (0x00543830, 62 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Looks up the entry for this object's stored id and passes the resolved value to the given manager.
 // ============================================================================
 // bin: pc
 // va: 0x00543830
 // what: Looks up the entry for this object's stored id and passes the resolved value to the given manager.
-// how: read
 // tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00543830.cpp --va 0x00543830 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@Mod_DestroyObject@AICommandMods@@|vfunc_03@Mod_DestroyObject@AICommandMods@' --size 62
+
 extern "C" char DAT_007B8C70[];
 extern "C" char DAT_007B8CBC[];
 extern "C" int __cdecl sub_00443A30(int, int);
 extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
 
-class Mgr_A_00543830
-{
-public:
+class Mgr_A_00543830 {
+  public:
     int sub_00574010();
 };
 
-class Mgr_B_00543830
-{
-public:
+class Mgr_B_00543830 {
+  public:
     void sub_004FB760(int);
 };
 
-class Class_00543830
-{
-public:
-    void sub_00543830(int a1, int a2);
-    char m_pad00[0x10];
-    int m_Field10; // +0x10
+class Class_00543830 {
+  public:
+    void sub_00543830(int arg0, int arg1);
+    char m_pad00[0x10]; /* off 0x0 */
+    int m_Field10;      /* off 0x10 */
 };
 
-void Class_00543830::sub_00543830(int a1, int a2)
-{
-    int t1 = ((Mgr_A_00543830*)a2)->sub_00574010();
-    int t2 = m_Field10;
-    int r = sub_00443A30(t2, 0);
-    int r2 = sub_007027CC(r, 0, (int)DAT_007B8C70, (int)DAT_007B8CBC, 0);
-    ((Mgr_B_00543830*)t1)->sub_004FB760(r2);
+void Class_00543830::sub_00543830(int arg0, int arg1) {
+    int value = ((Mgr_A_00543830 *)arg1)->sub_00574010();
+    int value2 = m_Field10;
+    int result = sub_00443A30(value2, 0);
+    int value3 = sub_007027CC(result, 0, (int)DAT_007B8C70, (int)DAT_007B8CBC, 0);
+    ((Mgr_B_00543830 *)value)->sub_004FB760(value3);
 }
 

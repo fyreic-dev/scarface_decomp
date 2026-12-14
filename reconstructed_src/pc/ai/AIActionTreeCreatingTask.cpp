@@ -43,20 +43,22 @@ int Class_004F7B60::sub_004F7B60()
 
 // ============================================================================
 // [VERIFIED] AIActionTreeCreatingTask::vfunc_40 (0x004F7D30, 84 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_004F7D30.cpp --va 0x004F7D30 --bin pc --match 'vfunc_40@AIActionTreeCreatingTask@@|vfunc_40@AIActionTreeCreatingTask@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x004F7D30
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004F7D30.cpp --va 0x004F7D30 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_40@AIActionTreeCreatingTask@@|vfunc_40@AIActionTreeCreatingTask@' --size 84
+
 // unit: same source as xb 0x000EF380 (AIActionTreeCreatingTask::vfunc_40): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // AIActionTreeCreatingTask::vfunc_40 (0x000EF380, 83 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field5C
-{
+struct Field5C {
     int sub_0052C360();
 };
 
@@ -64,9 +66,8 @@ extern "C" int DAT_0080AC04;
 extern "C" bool __cdecl sub_00535EE0(int, int);
 extern "C" int __cdecl sub_00535F20(void);
 
-class AIActionTreeCreatingTask
-{
-public:
+class AIActionTreeCreatingTask {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -113,27 +114,31 @@ public:
     virtual void vfunc_43();
     virtual int vfunc_44();
     char m_pad04[0x54];
-    int m_Field58; // +0x58
+    int m_Field58;     // +0x58
     Field5C m_Field5C; // +0x5C
     char m_pad5D[0x3];
     int m_Field60; // +0x60
 };
 
-int AIActionTreeCreatingTask::vfunc_40()
-{
-    int r_edi, t5;
+struct Unk_004F7D30_2 {
+    char pad_00[0x2C]; /* off 0x0 */
+    int unk2C;         /* off 0x2C */
+};
 
-    r_edi = vfunc_44();
-    if (r_edi > 0) {
-        if (!m_Field58) goto L_4E;
-        if (!sub_00535EE0((int)(&m_Field60), 2000)) {
-            t5 = *(int*)(DAT_0080AC04 + 44);
-            if (m_Field5C.sub_0052C360() <= t5) goto L_4E;
+int AIActionTreeCreatingTask::vfunc_40() {
+    int value, limit;
+
+    value = vfunc_44();
+    if (value > 0 && m_Field58 != 0) {
+        if (sub_00535EE0((int)(&m_Field60), 2000)) {
+            return sub_00535F20() + 1;
         }
-        return sub_00535F20() + 1;
+        limit = ((Unk_004F7D30_2 *)DAT_0080AC04)->unk2C;
+        if (m_Field5C.sub_0052C360() > limit) {
+            return sub_00535F20() + 1;
+        }
     }
-L_4E:
-    return r_edi;
+    return value;
 }
 
 // ============================================================================
@@ -385,29 +390,31 @@ void AIActionTreeCreatingTask::vfunc_31()
 
 // ============================================================================
 // [VERIFIED] AIActionTreeCreatingTask::vfunc_29 (0x0050F0B0, 67 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0050F0B0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0050F0B0.cpp --va 0x0050F0B0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_29@AIActionTreeCreatingTask@@|vfunc_29@AIActionTreeCreatingTask@' --size 67
+
 // Same machine code as AIActionTreeCreatingTask::vfunc_29 (0x001067B0), which was matched first;
 // its addresses and names were swapped for this function's.
-// bin: xb
-// va: 0x0050F0B0
-// what: 
-// tool: the portal's starter code (no AI)
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
 // AIActionTreeCreatingTask::vfunc_29 (0x0050F0B0, 67 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
 };
 
-class AIActionTreeCreatingTask
-{
-public:
+class AIActionTreeCreatingTask {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -459,47 +466,59 @@ public:
     unsigned char m_Field49; // +0x49
 };
 
-bool AIActionTreeCreatingTask::vfunc_29()
-{
-    int r_ebx, r_esi;
-    bool t4;
+bool AIActionTreeCreatingTask::vfunc_29() {
+    Object **cursor;
+    Object **last;
+    bool result;
 
-    r_ebx = m_Field3C;
-    r_esi = m_Field38;
-    if (r_esi != r_ebx) {
+    last = (Object **)m_Field3C;
+    cursor = (Object **)m_Field38;
+    if (cursor != last) {
         do {
-            ((Object*)*(int*)r_esi)->vfunc_02();
-            r_esi += 4;
-        } while (r_esi != r_ebx);
+            ((Object *)*cursor)->vfunc_02();
+            cursor += 1;
+        } while (cursor != last);
     }
     vfunc_38();
     vfunc_42();
-    t4 = vfunc_43();
-    m_Field49 = t4;
-    return t4;
+    result = vfunc_43();
+    m_Field49 = result;
+    return result;
 }
 
 // ============================================================================
 // [VERIFIED] AIActionTreeCreatingTask::vfunc_35 (0x0050F100, 51 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0050F100
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0050F100.cpp --va 0x0050F100 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_35@AIActionTreeCreatingTask@@|vfunc_35@AIActionTreeCreatingTask@' --size 51
+
 // Same machine code as AIActionTreeCreatingTask::vfunc_32 (Proto 0x000EFDC0), which was matched first;
 // its addresses and names were swapped for this function's.
 // AIActionTreeCreatingTask::vfunc_35 (Proto 0x0050F100, 51 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01(int);
 };
 
 extern "C" int __cdecl sub_00443A00(int);
 
-class AIActionTreeCreatingTask
-{
-public:
+struct Unk_0050F100 {
+    char pad_00[0x20]; /* off 0x0 */
+    int unk20;         /* off 0x20 */
+    char pad_24[0x14]; /* off 0x24 */
+    void *unk38;       /* off 0x38 */
+    void *unk3C;       /* off 0x3C */
+};
+
+class AIActionTreeCreatingTask {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -538,20 +557,20 @@ public:
     virtual void vfunc_35();
 };
 
-void AIActionTreeCreatingTask::vfunc_35()
-{
-    int r_ebx, r_edi, r_esi, t2;
+void AIActionTreeCreatingTask::vfunc_35() {
+    Unk_0050F100 *self = (Unk_0050F100 *)this;
+    int value;
+    int *cur;
+    int *end;
 
-    r_esi = (int)this;
-    t2 = sub_00443A00(*(int*)(r_esi + 32));
-    r_edi = *(int*)(r_esi + 60);
-    r_esi = *(int*)(r_esi + 56);
-    r_ebx = t2;
-    if (r_esi != r_edi) {
+    value = sub_00443A00(self->unk20);
+    end = (int *)self->unk3C;
+    cur = (int *)self->unk38;
+    if (cur != end) {
         do {
-            ((Object*)*(int*)r_esi)->vfunc_01(r_ebx);
-            r_esi += 4;
-        } while (r_esi != r_edi);
+            ((Object *)*cur)->vfunc_01(value);
+            cur++;
+        } while (cur != end);
     }
 }
 

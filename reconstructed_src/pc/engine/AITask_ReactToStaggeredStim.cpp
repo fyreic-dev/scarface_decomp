@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ReactToStaggeredStim.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ReactToStaggeredStim.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -152,6 +152,55 @@ void AITask_ReactToStaggeredStim::vfunc_39()
         sub_0050D6B0(NameKey(DAT_0073FB58), DAT_007CF5B0, 0)->sub_00576FC0();
         m_Field4C = false;
     }
+}
+
+// ============================================================================
+// [VERIFIED] AITask_ReactToStaggeredStim::vfunc_41 (0x00512700, 261 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Resets actor state, submits a cached target record, and updates the engine when the target fails a direction check.
+// ============================================================================
+// bin: pc
+// va: 0x00512700
+// what: Resets actor state, submits a cached target record, and updates the engine when the target fails a direction check.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Vec{float x,y,z;};
+struct Info{int data[9];};
+struct Mid {int a;Vec position;int dirty;void sub_004015D0();};
+struct MidHolder{char pad[16];Mid mid;};
+struct State {void sub_0050B3F0();MidHolder* sub_0050B3B0();};
+struct Engine {char pad[1004];State state;void sub_004FB550(Mid*,int);};
+struct Setter{void sub_0051EB30(int,const Info&);};
+struct Actor {char pad[620];Setter setter;char pad26d[431];int id;Engine* sub_00574010();};
+struct Other{char pad[1394];bool flag;};
+struct Ray {Vec origin,direction;void sub_004014A0(Actor*);};
+extern "C" float __cdecl sub_005709E0();
+extern "C" Info* __cdecl sub_00571310(Info*,Mid*,float);
+extern "C" float __cdecl sub_0040AF70();
+extern "C" int* __cdecl sub_0041EB80();
+extern "C" float* __cdecl sub_0050F090(float*,float);
+extern "C" bool __cdecl sub_0050EE50(const Ray*,const Vec*,float,int);
+struct Self {Actor* sub_0050D6B0();Other* sub_0050D6C0();void sub_0050EDE0();void sub_00512700();};
+void Self::sub_00512700() {
+ union {Info info;Ray ray;} storage;
+ State* state=&sub_0050D6B0()->sub_00574010()->state;
+ state->sub_0050B3F0();
+ sub_0050D6C0()->flag=true;
+ Engine* engine=sub_0050D6B0()->sub_00574010();
+ Mid* mid=&state->sub_0050B3B0()->mid;
+ Actor* actor=sub_0050D6B0();
+ actor->setter.sub_0051EB30(4,*sub_00571310(&storage.info,mid,sub_005709E0()));
+ float angle=sub_0040AF70();
+ int id=sub_0050D6B0()->id;
+ bool same=id==*sub_0041EB80();
+ storage.ray.sub_004014A0(sub_0050D6B0());
+ if(mid->dirty || mid->a)mid->sub_004015D0();
+ float value;
+ if(!sub_0050EE50(&storage.ray,&mid->position,*sub_0050F090(&value,angle),0)) {
+  if(!same)sub_0050EDE0();
+  engine->sub_004FB550(mid,1);
+ }
 }
 
 // ============================================================================

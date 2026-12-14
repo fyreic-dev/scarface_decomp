@@ -11,19 +11,20 @@
 
 // ============================================================================
 // [VERIFIED] MeleeAttackDirectionCondition::vfunc_08 (0x0040F510, 25 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// Same machine code as UpperBodyAnimStateCondition::vfunc_08 (0x000DD100), which was matched first;
-// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x0040F510
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0040F510.cpp --va 0x0040F510 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@MeleeAttackDirectionCondition@@|vfunc_08@MeleeAttackDirectionCondition@' --size 25
+
 // MeleeAttackDirectionCondition::vfunc_08 (0x0040F510, 25 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 extern "C" int DAT_007B90B4[];
 
-class MeleeAttackDirectionCondition
-{
-public:
+class MeleeAttackDirectionCondition {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -35,17 +36,16 @@ public:
     virtual int vfunc_08(int a1);
 };
 
-int MeleeAttackDirectionCondition::vfunc_08(int a1)
-{
-    int r_eax;
+int MeleeAttackDirectionCondition::vfunc_08(int a1) {
+    int result;
 
-    r_eax = 0;
+    result = 0;
     if (a1 >= 0) {
-        if ((unsigned int)a1 >= (unsigned int)1) goto L_16;
-        r_eax = DAT_007B90B4[a1];
+        if ((unsigned int)a1 < (unsigned int)1) {
+            result = DAT_007B90B4[a1];
+        }
     }
-L_16:
-    return r_eax;
+    return result;
 }
 
 // ============================================================================

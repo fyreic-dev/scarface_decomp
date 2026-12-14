@@ -148,29 +148,34 @@ TrafficCar* TrafficCar::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] TrafficCar::vfunc_65 (0x0063B4E0, 89 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0063B4E0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0063B4E0.cpp --va 0x0063B4E0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_65@TrafficCar@@|vfunc_65@TrafficCar@' --size 89
+
 // Same machine code as TrafficCar::vfunc_65 (0x0021C2A0), which was matched first;
 // its addresses and names were swapped for this function's.
 // TrafficCar::vfunc_65 (0x0063B4E0, 89 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
-    void sub_00444DE0();
+struct Unk_0063B4E0 {
     int sub_00637370();
+};
+
+struct Unk_0063B4E0_2 {
+    void sub_00444DE0();
 };
 
 extern "C" char DAT_007B8CBC[];
 extern "C" char DAT_007B8C8C[];
-extern "C" int DAT_00825A78;
+extern "C" Unk_0063B4E0_2 *DAT_00825A78;
 extern "C" void __cdecl sub_00633210(void);
-extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
+extern "C" Unk_0063B4E0_2 *__cdecl sub_007027CC(int, int, void *, void *, int);
 
-class TrafficCar
-{
-public:
+class TrafficCar {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -241,28 +246,19 @@ public:
     int sub_00636650(int);
 };
 
-void TrafficCar::vfunc_65()
-{
-    int r_eax, t6;
+void TrafficCar::vfunc_65() {
+    int value;
 
     sub_00633210();
-    r_eax = sub_00636650();
-    if (r_eax) {
-        r_eax = sub_00636650(0);
-        r_eax = ((Object*)r_eax)->sub_00637370();
+    if (sub_00636650()) {
+        Unk_0063B4E0 *obj = (Unk_0063B4E0 *)sub_00636650(0);
+        value = obj->sub_00637370();
     } else {
-        r_eax = 0;
+        value = 0;
     }
-    r_eax = sub_007027CC(r_eax, 0, (int)DAT_007B8C8C, (int)DAT_007B8CBC, 0);
-    if (r_eax) {
-        t6 = DAT_00825A78;
-        if (DAT_00825A78) {
-            if (r_eax == t6) goto L_58;
-        }
-        ((Object*)r_eax)->sub_00444DE0();
-        return;
+    Unk_0063B4E0_2 *ptr = sub_007027CC(value, 0, DAT_007B8C8C, DAT_007B8CBC, 0);
+    if (ptr && (!DAT_00825A78 || ptr != DAT_00825A78)) {
+        ptr->sub_00444DE0();
     }
-L_58:
-    ;
 }
 

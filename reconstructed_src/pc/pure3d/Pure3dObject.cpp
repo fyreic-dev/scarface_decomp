@@ -164,18 +164,21 @@ void Pure3dObject::vfunc_17(int a1)
 
 // ============================================================================
 // [VERIFIED] pure3d::frontend::Pure3dObject::vfunc_11 (0x00674F60, 163 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x00674F60
-// tool: the portal's starter code (no AI), from the starter fixes in #286
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00674F60.cpp --va 0x00674F60 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_11@Pure3dObject@frontend@pure3d@@|vfunc_11@Pure3dObject@frontend@pure3d@' --size 163
+
+// origin-tool: the portal's starter code (no AI), from the starter fixes in #286
 
 // sub_00674F60 (PC 0x00674F60, 163 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -196,16 +199,17 @@ struct Object
     virtual void vfunc_17(int);
     virtual void vfunc_18(int);
     virtual void vfunc_19(int, int);
+    char pad_04[0x8]; /* off 0x4 */
+    int unk0C;        /* off 0xc */
 };
 
 extern "C" float DAT_007359B0;
 extern "C" float DAT_00763FFC;
-extern "C" int DAT_00831688;
+extern "C" Object **DAT_00831688;
 extern "C" void __cdecl sub_006A3070(int, int);
 
-class Class_00674F60
-{
-public:
+class Class_00674F60 {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -226,39 +230,57 @@ public:
     unsigned char m_Field94; // +0x94
 };
 
-void Class_00674F60::sub_00674F60()
-{
-    int local_4, r_edi, t6;
-    unsigned char local_5;
+void Class_00674F60::sub_00674F60() {
+    int value_wide;
+    Object *ptr;
+    Object *ptr_c;
+    unsigned char value;
 
-    r_edi = m_Field44;
-    if (r_edi) {
-        ((Object*)*(int*)DAT_00831688)->vfunc_17(0);
+    ptr = (Object *)m_Field44;
+    if (ptr) {
+        (*DAT_00831688)->vfunc_17(0);
         if (m_Field94 & 8) {
-            ((Object*)*(int*)DAT_00831688)->vfunc_19(0, (int)(&m_Field48));
+            (*DAT_00831688)->vfunc_19(0, (int)(&m_Field48));
         }
-        local_5 = vfunc_10();
-        sub_006A3070((int)(&local_5), sub_006A30D0());
-        t6 = *(int*)(r_edi + 12);
-        if (*(int*)(r_edi + 12)) {
-            local_4 = local_5;
-            ((Object*)t6)->vfunc_08(DAT_00763FFC - (((float)local_4) * DAT_007359B0));
+        value = vfunc_10();
+        sub_006A3070((int)(&value), sub_006A30D0());
+        ptr_c = (Object *)ptr->unk0C;
+        if (ptr_c) {
+            value_wide = value;
+            ptr_c->vfunc_08(DAT_00763FFC - (((float)value_wide) * DAT_007359B0));
         }
-        ((Object*)r_edi)->vfunc_10(0, 0);
-        ((Object*)*(int*)DAT_00831688)->vfunc_18(0);
+        ptr->vfunc_10(0, 0);
+        (*DAT_00831688)->vfunc_18(0);
     }
 }
 
 // ============================================================================
 // [VERIFIED] pure3d::frontend::Pure3dObject::vfunc_16 (0x006751A0, 119 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Converts two stored coordinates into normalized values and passes them to a helper with a constant.
 // ============================================================================
 // bin: pc
 // va: 0x006751A0
 // what: Converts two stored coordinates into normalized values and passes them to a helper with a constant.
-// tool: claude-haiku
-struct Self {
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006751A0.cpp --va 0x006751A0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_16@Pure3dObject@frontend@pure3d@@|vfunc_16@Pure3dObject@frontend@pure3d@' --size 119
+
+struct Unk_006751A0_2 {
+    char pad_00[0x4]; /* off 0x0 */
+    float unk04;      /* off 0x4 */
+    float unk08;      /* off 0x8 */
+    char pad_0C[0x4]; /* off 0xC */
+    float unk10;      /* off 0x10 */
+    float unk14;      /* off 0x14 */
+};
+
+struct Unk_006751A0 {
+    char pad_00[0x10];    /* off 0x0 */
+    Unk_006751A0_2 unk10; /* off 0x10 */
+};
+
+struct Class_006751A0 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -275,22 +297,25 @@ struct Self {
     virtual void v13();
     virtual void v14();
     virtual void v15();
-    char pad_04[0x40];
-    char* m_44;
-    void sub_006735F0(short* a, short* b);
-    void sub_006750C0(int a, int b, int c);
+    char pad_04[0x40];       /* off 0x4 */
+    Unk_006751A0 *m_Field44; /* off 0x44 */
+    void sub_006735F0(short *arg0, short *arg1);
+    void sub_006750C0(float arg0, float arg1, float arg2);
     void sub_006751A0();
 };
 
-void Self::sub_006751A0() {
-    if (m_44 == 0) return;
-    short a, b;
-    sub_006735F0(&a, &b);
-    char* q = m_44 + 0x10;
-    float fa = (float)a / (*(float*)(q + 0x10) - *(float*)(q + 4));
-    float fb = (float)b / (*(float*)(q + 0x14) - *(float*)(q + 8));
+void Class_006751A0::sub_006751A0() {
+    if (m_Field44 == 0) {
+        return;
+    }
+    short val0;
+    short val1;
+    sub_006735F0(&val0, &val1);
+    Unk_006751A0_2 *ptr = &m_Field44->unk10;
+    float value0 = (float)val0 / (ptr->unk10 - ptr->unk04);
+    float value1 = (float)val1 / (ptr->unk14 - ptr->unk08);
     v15();
-    sub_006750C0(*(int*)&fa, *(int*)&fb, 0x3f800000);
+    sub_006750C0(value0, value1, 1.0f);
 }
 
 // ============================================================================

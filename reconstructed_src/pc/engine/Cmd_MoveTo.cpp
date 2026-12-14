@@ -39,25 +39,27 @@ extern "C" void __fastcall sub_0053D0A0(char* value, int unused, int value2, int
 
 // ============================================================================
 // [VERIFIED] AICommands::Cmd_MoveTo::vfunc_04 (0x0053D0F0, 90 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x0053D0F0
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0053D0F0.cpp --va 0x0053D0F0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@Cmd_MoveTo@AICommands@@|vfunc_04@Cmd_MoveTo@AICommands@' --size 90
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_0053D0F0 (PC 0x0053D0F0, 90 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     bool sub_004FF3D0(int, int);
     int sub_00574010();
 };
 
-class Class_0053D0F0
-{
-public:
+class Class_0053D0F0 {
+  public:
     int sub_0053D0F0(int a1, int a2);
     void sub_0053CE10(int, int, int);
     char m_pad00[0x18];
@@ -66,18 +68,17 @@ public:
     unsigned char m_Field1E; // +0x1E
 };
 
-int Class_0053D0F0::sub_0053D0F0(int a1, int a2)
-{
+int Class_0053D0F0::sub_0053D0F0(int a1, int a2) {
     char local_C[12];
-    int t1;
+    int value;
 
-    t1 = ((Object*)a2)->sub_00574010();
+    value = ((Object *)a2)->sub_00574010();
     sub_0053CE10(a1, a2, (int)(&local_C));
     if (!m_Field1E) {
-        if (((Object*)t1)->sub_004FF3D0((int)(&local_C), m_Field18)) goto L_4C;
-        return 0;
+        if (!((Object *)value)->sub_004FF3D0((int)(&local_C), m_Field18)) {
+            return 0;
+        }
     }
-L_4C:
     return 1;
 }
 

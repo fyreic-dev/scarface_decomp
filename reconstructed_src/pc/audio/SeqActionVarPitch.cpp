@@ -42,8 +42,14 @@ SeqActionVarPitch* SeqActionVarPitch::vfunc_00(int a1)
 
 // ============================================================================
 // [VERIFIED] audio::SeqActionVarPitch::vfunc_06 (0x006F9B40, 19 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006F9B40
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F9B40.cpp --va 0x006F9B40 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_06@SeqActionVarPitch@audio@@|vfunc_06@SeqActionVarPitch@audio@' --size 19
+
 // Same machine code as audio::SeqActionVarPitch::vfunc_06 (0x002DBF00), which was matched first;
 // its addresses and names were swapped for this function's.
 // audio::SeqActionVarPitch::vfunc_06 (0x006F9B40, 19 bytes)
@@ -52,9 +58,18 @@ SeqActionVarPitch* SeqActionVarPitch::vfunc_00(int a1)
 
 namespace audio {
 
-class SeqActionVarPitch
-{
-public:
+struct Unk_006F9B40_2 {
+    char pad_00[0x24]; /* off 0x0 */
+    int unk24;         /* off 0x24 */
+};
+
+struct Unk_006F9B40 {
+    char pad_00[0x4];      /* off 0x0 */
+    Unk_006F9B40_2 *unk04; /* off 0x4 */
+};
+
+class SeqActionVarPitch {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -65,13 +80,12 @@ public:
     int m_Field04; // +0x04
 };
 
-void SeqActionVarPitch::vfunc_06(int a1)
-{
-    int t1;
+void SeqActionVarPitch::vfunc_06(int arg0) {
+    int value = m_Field04 + 8;
+    Unk_006F9B40 *ptr = (Unk_006F9B40 *)arg0;
 
-    t1 = m_Field04 + 8;
-    *(int*)(*(int*)(a1 + 4) + 36) = m_Field04 + 8;
+    ptr->unk04->unk24 = value;
 }
 
-}
+} // namespace audio
 

@@ -212,8 +212,14 @@ int Pose::vfunc_04(int a1)
 
 // ============================================================================
 // [VERIFIED] pure3d::Pose::vfunc_05 (0x006699D0, 42 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006699D0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006699D0.cpp --va 0x006699D0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@Pose@pure3d@@|vfunc_05@Pose@pure3d@' --size 42
+
 // Same machine code as pure3d::Pose::vfunc_05 (Proto 0x0023D840), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::Pose::vfunc_05 (Proto 0x006699D0, 42 bytes)
@@ -222,9 +228,20 @@ int Pose::vfunc_04(int a1)
 
 namespace pure3d {
 
-class Pose
-{
-public:
+struct Unk_006699D0 {
+    int unk00; /* off 0x0 */
+    int unk04; /* off 0x4 */
+    int unk08; /* off 0x8 */
+};
+
+struct Unk_006699D0_2 {
+    int unk00; /* off 0x0 */
+    int unk04; /* off 0x4 */
+    int unk08; /* off 0x8 */
+};
+
+class Pose {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -237,19 +254,17 @@ public:
     unsigned char m_Field1D; // +0x1D
 };
 
-int Pose::vfunc_05(int a1, int a2)
-{
-    int t1;
-
-    t1 = m_Field18 + ((a1 + (a1 * 2)) * 4);
-    *(int*)(m_Field18 + ((a1 + (a1 * 2)) * 4)) = *(int*)a2;
-    *(int*)(t1 + 4) = *(int*)(a2 + 4);
-    *(int*)(t1 + 8) = *(int*)(a2 + 8);
+int Pose::vfunc_05(int arg0, int arg1) {
+    Unk_006699D0_2 *src = (Unk_006699D0_2 *)arg1;
+    Unk_006699D0 *ptr = (Unk_006699D0 *)(m_Field18 + ((arg0 + (arg0 * 2)) * 4));
+    ptr->unk00 = src->unk00;
+    ptr->unk04 = src->unk04;
+    ptr->unk08 = src->unk08;
     m_Field1D |= 2;
-    return t1;
+    return (int)ptr;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::Pose::vfunc_09 (0x00669A00, 14 B)

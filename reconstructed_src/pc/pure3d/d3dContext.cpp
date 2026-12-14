@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dContext.cpp (108 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dContext.cpp (112 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 108 of 122 functions matched (88.52%). NOT COMPLETE YET.
-// The 14 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 112 of 122 functions matched (91.80%). NOT COMPLETE YET.
+// The 10 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -1156,6 +1156,55 @@ void* pure3d::d3dContext::sub_0064B590()
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_32 (0x0064B5E0, 85 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Selects the supplied or default object, optionally adjusts state from its flag, forwards five parameters, and returns the linked handler.
+// ============================================================================
+// bin: pc
+// va: 0x0064B5E0
+// what: Selects the supplied or default object, optionally adjusts state from its flag, forwards five parameters, and returns the linked handler.
+// tool: gpt-6.1-sol
+// how: read
+
+#define V(n) virtual void v##n(void);
+
+struct Object
+{
+    V(0) V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9)
+    V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17) V(18) V(19)
+    V(20) V(21) V(22)
+    virtual bool v23(void);
+};
+
+class Class_0064B220 { public: void sub_0064B220(bool); };
+class Class_00657C20 { public: int sub_00657C20(int, int, int, int, int); };
+
+class Class_0064B5E0
+{
+public:
+    int sub_0064B5E0(int a1, int a2, int a3, int a4, int a5);
+    char m_pad00[0x228];
+    int m_Field228;
+    char m_pad22C[0xA4];
+    int m_Field2D0;
+    char m_pad2D4[0x20C];
+    bool m_Field4E0;
+};
+
+int Class_0064B5E0::sub_0064B5E0(int a1, int a2, int a3, int a4, int a5)
+{
+    int r = a1;
+    if (!a1) {
+        r = m_Field228;
+    }
+    if (m_Field4E0) {
+        ((Class_0064B220*)this)->sub_0064B220(((Object*)r)->v23());
+    }
+    ((Class_00657C20*)m_Field2D0)->sub_00657C20(a2, a3, r, a4, a5);
+    return m_Field2D0;
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_33 (0x0064B640, 14 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -1218,6 +1267,83 @@ void d3dContext::vfunc_33(int a1)
     m_Field2D0->sub_00657E30();
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_34 (0x0064B650, 237 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Handles a special object directly, otherwise sets state and a three-value property and iterates its passes while invoking a draw handler.
+// ============================================================================
+// bin: pc
+// va: 0x0064B650
+// what: Handles a special object directly, otherwise sets state and a three-value property and iterates its passes while invoking a draw handler.
+// tool: gpt-6.1-sol
+// how: read
+
+#define F(n) virtual int f##n(void);
+extern "C" void* sub_007027CC(int a, int b, void* c, void* d, int e);
+extern "C" char DAT_007EC198;
+extern "C" char DAT_007EC1B8;
+
+struct Self {
+  F(0) F(1) F(2) F(3) F(4) F(5) F(6) F(7) F(8)
+  virtual int v9(int a, int* b);
+  F(10)
+  virtual int v11(void);
+  virtual int v12(int a);
+  F(13) F(14)
+  virtual void v15(void);
+  F(16) F(17) F(18)
+  virtual void v19(int a, int b);
+  F(20) F(21) F(22)
+  virtual bool v23(void);
+  F(24)
+  virtual void v25(void);
+  F(26) F(27) F(28) F(29) F(30) F(31) F(32) F(33) F(34) F(35)
+  F(36) F(37) F(38) F(39) F(40) F(41) F(42) F(43) F(44) F(45)
+  F(46) F(47) F(48) F(49) F(50) F(51) F(52) F(53) F(54)
+  virtual void v55(int a, int* b);
+  F(56) F(57) F(58) F(59) F(60) F(61) F(62) F(63) F(64) F(65)
+  F(66) F(67) F(68) F(69) F(70) F(71) F(72) F(73) F(74) F(75)
+  F(76) F(77) F(78) F(79) F(80) F(81) F(82) F(83) F(84) F(85)
+  F(86) F(87) F(88) F(89) F(90) F(91) F(92) F(93) F(94) F(95)
+  F(96) F(97) F(98) F(99) F(100) F(101) F(102) F(103) F(104) F(105)
+  F(106)
+  virtual bool v107(void);
+  virtual int v108(void);
+  char p0[0x228 - 4];
+  Self* p228;
+  char p1[0x4e0 - 0x22c];
+  unsigned char b4e0;
+  void sub_0064B650(int a1, int a2);
+  void sub_0064B220(bool a);
+  void sub_00652B40(void);
+  void sub_0065AE40(int a);
+};
+
+void Self::sub_0064B650(int a1, int a2) {
+  int buf[3];
+  if (this->v107()) {
+    this->v19(0, this->v108());
+  }
+  void* r = sub_007027CC(a1, 0, &DAT_007EC198, &DAT_007EC1B8, 0);
+  if (r) {
+    ((Self*)r)->sub_0065AE40(0);
+    return;
+  }
+  Self* esi = (Self*)a1;
+  if (!esi) esi = this->p228;
+  if (this->b4e0) {
+    this->sub_0064B220(esi->v23());
+  }
+  this->v55(0, &buf[0]);
+  esi->v9(0x5654494c, &buf[0]);
+  if ((unsigned char)esi->v23()) esi->v25();
+  for (int i = 0; i < esi->v11(); ++i) {
+    esi->sub_00652B40();
+    esi->v12(i);
+    ((Self*)a2)->v15();
+  }
 }
 
 // ============================================================================
@@ -3390,38 +3516,45 @@ void pure3d::d3dContext::sub_0064BB80(bool on)
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_88 (0x0064BBB0, 113 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Runs two setup steps, then sends a fixed value and three arguments to a linked object through its virtual table.
 // ============================================================================
 // bin: pc
 // va: 0x0064BBB0
 // what: Runs two setup steps, then sends a fixed value and three arguments to a linked object through its virtual table.
-// tool: claude-haiku
-typedef void (__stdcall *VS)(void* self, int a, int b);
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0064BBB0.cpp --va 0x0064BBB0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_88@d3dContext@pure3d@@|vfunc_88@d3dContext@pure3d@' --size 113
 
-class Callee {
-public:
-  void sub_00652BC0();
-  void sub_00659D50(int a, int b, int c);
+class Unk_0064BBB0_2;
+
+struct Unk_0064BBB0_3 {
+    char pad_00[0xe4];                                                /* off 0x0 */
+    void(__stdcall *unkE4)(Unk_0064BBB0_2 *self, int arg0, int arg1); /* off 0xe4 */
 };
 
-class Obj {
-public:
-  void sub_0064BBB0(int a1, int a2, int a3);
+class Unk_0064BBB0_2 {
+  public:
+    Unk_0064BBB0_3 *vtable; /* off 0x0 */
 };
 
-void Obj::sub_0064BBB0(int a1, int a2, int a3) {
-  char* self = (char*)this;
-  ((Callee*)this)->sub_00652BC0();
-  ((Callee*)this)->sub_00659D50(a1, a2, a3);
-  void* o = *(void**)(self + 0x230);
-  ((VS)((*(void***)o)[57]))(o, 0x23, 3);
-  o = *(void**)(self + 0x230);
-  ((VS)((*(void***)o)[57]))(o, 0x22, a1);
-  o = *(void**)(self + 0x230);
-  ((VS)((*(void***)o)[57]))(o, 0x24, a2);
-  o = *(void**)(self + 0x230);
-  ((VS)((*(void***)o)[57]))(o, 0x25, a3);
+class Unk_0064BBB0 {
+  public:
+    void sub_00652BC0();
+    void sub_00659D50(int arg0, int arg1, int arg2);
+    void sub_0064BBB0(int arg0, int arg1, int arg2);
+
+    char pad_00[0x230];     /* off 0x0 */
+    Unk_0064BBB0_2 *unk230; /* off 0x230 */
+};
+
+void Unk_0064BBB0::sub_0064BBB0(int arg0, int arg1, int arg2) {
+    sub_00652BC0();
+    sub_00659D50(arg0, arg1, arg2);
+    unk230->vtable->unkE4(unk230, 0x23, 3);
+    unk230->vtable->unkE4(unk230, 0x22, arg0);
+    unk230->vtable->unkE4(unk230, 0x24, arg1);
+    unk230->vtable->unkE4(unk230, 0x25, arg2);
 }
 
 // ============================================================================
@@ -4321,13 +4454,17 @@ int d3dContext::vfunc_37(int a1, int a2, int a3, int a4, int a5)
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_120 (0x00658320, 2300 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Puts the rendering context back to its defaults: the camera view (90-degree field of view, 4:3 aspect, far plane 1000), render flags and eight light slots.
 // ============================================================================
 // bin: pc
 // va: 0x00658320
-// what: Puts the rendering context back to its defaults: the camera view (90-degree field of view, 4:3 aspect, far plane 1000), render flags and eight light slots.
-// tool: Claude Opus 5.5
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00658320.cpp --va 0x00658320 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_120@d3dContext@pure3d@@|vfunc_120@d3dContext@pure3d@' --size 2300
+
+// origin-what: Puts the rendering context back to its defaults: the camera view (90-degree field of view, 4:3 aspect, far plane 1000), render flags and eight light slots.
+// origin-tool: Claude Opus 5.5
 
 // pure3d::d3dContext::vfunc_120 (PC 0x00658320, 2300 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -4349,6 +4486,180 @@ struct CameraState
     float m_Field10;
     Vector4 m_Field14;
     Vector4 m_Field24;
+};
+
+struct Unk_00658320
+{
+    char pad_00[0x4]; /* off 0x0 */
+    int field_04; /* off 0x4 */
+    bool field_08; /* off 0x8 */
+    char pad_09[0x3]; /* off 0x9 */
+    int field_0C; /* off 0xC */
+    bool field_10; /* off 0x10 */
+    char pad_11[0x3]; /* off 0x11 */
+    int field_14; /* off 0x14 */
+    bool field_18; /* off 0x18 */
+    bool field_19; /* off 0x19 */
+    bool field_1A; /* off 0x1A */
+    bool field_1B; /* off 0x1B */
+};
+
+struct Unk_00658320_2
+{
+    char pad_00[0x4]; /* off 0x0 */
+    Vector4 field_04; /* off 0x4 */
+    Vector4 field_14; /* off 0x14 */
+    Vector4 field_24; /* off 0x24 */
+    Vector4 field_34; /* off 0x34 */
+    char pad_44[0x14]; /* off 0x44 */
+    int field_58; /* off 0x58 */
+    int field_5C; /* off 0x5C */
+    int field_60; /* off 0x60 */
+    int field_64; /* off 0x64 */
+    int field_68; /* off 0x68 */
+    int field_6C; /* off 0x6C */
+    int field_70; /* off 0x70 */
+    int field_74; /* off 0x74 */
+    int field_78; /* off 0x78 */
+    bool field_7C; /* off 0x7C */
+    char pad_7D[0x3]; /* off 0x7D */
+    Vector4 field_80; /* off 0x80 */
+    Vector4 field_90; /* off 0x90 */
+    Vector4 field_A0; /* off 0xA0 */
+    Vector4 field_B0; /* off 0xB0 */
+    char pad_C0[0x14]; /* off 0xC0 */
+    int field_D4; /* off 0xD4 */
+    int field_D8; /* off 0xD8 */
+    int field_DC; /* off 0xDC */
+    int field_E0; /* off 0xE0 */
+    int field_E4; /* off 0xE4 */
+    int field_E8; /* off 0xE8 */
+    int field_EC; /* off 0xEC */
+    int field_F0; /* off 0xF0 */
+    int field_F4; /* off 0xF4 */
+    bool field_F8; /* off 0xF8 */
+    char pad_F9[0x3]; /* off 0xF9 */
+    Vector4 field_FC; /* off 0xFC */
+    Vector4 field_10C; /* off 0x10C */
+    Vector4 field_11C; /* off 0x11C */
+    Vector4 field_12C; /* off 0x12C */
+    char pad_13C[0x14]; /* off 0x13C */
+    int field_150; /* off 0x150 */
+    int field_154; /* off 0x154 */
+    int field_158; /* off 0x158 */
+    int field_15C; /* off 0x15C */
+    int field_160; /* off 0x160 */
+    int field_164; /* off 0x164 */
+    int field_168; /* off 0x168 */
+    int field_16C; /* off 0x16C */
+    int field_170; /* off 0x170 */
+    bool field_174; /* off 0x174 */
+    char pad_175[0x3]; /* off 0x175 */
+    Vector4 field_178; /* off 0x178 */
+    Vector4 field_188; /* off 0x188 */
+    Vector4 field_198; /* off 0x198 */
+    Vector4 field_1A8; /* off 0x1A8 */
+    char pad_1B8[0x14]; /* off 0x1B8 */
+    int field_1CC; /* off 0x1CC */
+    int field_1D0; /* off 0x1D0 */
+    int field_1D4; /* off 0x1D4 */
+    int field_1D8; /* off 0x1D8 */
+    int field_1DC; /* off 0x1DC */
+    int field_1E0; /* off 0x1E0 */
+    int field_1E4; /* off 0x1E4 */
+    int field_1E8; /* off 0x1E8 */
+    int field_1EC; /* off 0x1EC */
+    bool field_1F0; /* off 0x1F0 */
+    char pad_1F1[0x3]; /* off 0x1F1 */
+    Vector4 field_1F4; /* off 0x1F4 */
+    Vector4 field_204; /* off 0x204 */
+    Vector4 field_214; /* off 0x214 */
+    Vector4 field_224; /* off 0x224 */
+    char pad_234[0x14]; /* off 0x234 */
+    int field_248; /* off 0x248 */
+    int field_24C; /* off 0x24C */
+    int field_250; /* off 0x250 */
+    int field_254; /* off 0x254 */
+    int field_258; /* off 0x258 */
+    int field_25C; /* off 0x25C */
+    int field_260; /* off 0x260 */
+    int field_264; /* off 0x264 */
+    int field_268; /* off 0x268 */
+    bool field_26C; /* off 0x26C */
+    char pad_26D[0x3]; /* off 0x26D */
+    Vector4 field_270; /* off 0x270 */
+    Vector4 field_280; /* off 0x280 */
+    Vector4 field_290; /* off 0x290 */
+    Vector4 field_2A0; /* off 0x2A0 */
+    char pad_2B0[0x14]; /* off 0x2B0 */
+    int field_2C4; /* off 0x2C4 */
+    int field_2C8; /* off 0x2C8 */
+    int field_2CC; /* off 0x2CC */
+    int field_2D0; /* off 0x2D0 */
+    int field_2D4; /* off 0x2D4 */
+    int field_2D8; /* off 0x2D8 */
+    int field_2DC; /* off 0x2DC */
+    int field_2E0; /* off 0x2E0 */
+    int field_2E4; /* off 0x2E4 */
+    bool field_2E8; /* off 0x2E8 */
+    char pad_2E9[0x3]; /* off 0x2E9 */
+    Vector4 field_2EC; /* off 0x2EC */
+    Vector4 field_2FC; /* off 0x2FC */
+    Vector4 field_30C; /* off 0x30C */
+    Vector4 field_31C; /* off 0x31C */
+    char pad_32C[0x14]; /* off 0x32C */
+    int field_340; /* off 0x340 */
+    int field_344; /* off 0x344 */
+    int field_348; /* off 0x348 */
+    int field_34C; /* off 0x34C */
+    int field_350; /* off 0x350 */
+    int field_354; /* off 0x354 */
+    int field_358; /* off 0x358 */
+    int field_35C; /* off 0x35C */
+    int field_360; /* off 0x360 */
+    bool field_364; /* off 0x364 */
+    char pad_365[0x3]; /* off 0x365 */
+    Vector4 field_368; /* off 0x368 */
+    Vector4 field_378; /* off 0x378 */
+    Vector4 field_388; /* off 0x388 */
+    Vector4 field_398; /* off 0x398 */
+    char pad_3A8[0x14]; /* off 0x3A8 */
+    int field_3BC; /* off 0x3BC */
+    int field_3C0; /* off 0x3C0 */
+    int field_3C4; /* off 0x3C4 */
+    int field_3C8; /* off 0x3C8 */
+    int field_3CC; /* off 0x3CC */
+    int field_3D0; /* off 0x3D0 */
+    int field_3D4; /* off 0x3D4 */
+    int field_3D8; /* off 0x3D8 */
+    int field_3DC; /* off 0x3DC */
+    bool field_3E0; /* off 0x3E0 */
+    char pad_3E1[0x3]; /* off 0x3E1 */
+    int field_3E4; /* off 0x3E4 */
+};
+
+struct Unk_00658320_3
+{
+    char pad_00[0x4]; /* off 0x0 */
+    bool field_04; /* off 0x4 */
+    char pad_05[0x3]; /* off 0x5 */
+    int field_08; /* off 0x8 */
+    int field_0C; /* off 0xC */
+    int field_10; /* off 0x10 */
+};
+
+struct Unk_00658320_4
+{
+    char pad_00[0x4]; /* off 0x0 */
+    bool field_04; /* off 0x4 */
+    char pad_05[0x3]; /* off 0x5 */
+    int field_08; /* off 0x8 */
+    int field_0C; /* off 0xC */
+    int field_10; /* off 0x10 */
+    int field_14; /* off 0x14 */
+    int field_18; /* off 0x18 */
+    int field_1C; /* off 0x1C */
+    int field_20; /* off 0x20 */
 };
 
 namespace pure3d {
@@ -4490,149 +4801,147 @@ public:
 
 void d3dContext::vfunc_120()
 {
-    int t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15, t16, t17, t18, t19, t20, t21, t22, t23, t24, t25, t26, t27, t28, t29, t30, t31, t32, t33, t34;
-
     m_Field14C->m_Field04 = -0x1000000;
     m_Field14C->m_Field08 = 1.0f;
     m_Field14C->m_Field0C = 0.0f;
     m_Field14C->m_Field10 = 0.0f;
     m_Field14C->m_Field14.Set(0.0f, 0.0f, 1.0f, 1.0f);
     m_Field14C->m_Field24.Set(1.0f, 1000.0f, 1.5707964f, 1.333f);
-    *(bool*)(m_Field150 + 8) = true;
-    *(bool*)(m_Field150 + 24) = true;
-    *(bool*)(m_Field150 + 25) = true;
-    *(bool*)(m_Field150 + 26) = true;
-    *(bool*)(m_Field150 + 27) = true;
-    *(int*)(m_Field150 + 4) = 1;
-    *(int*)(m_Field150 + 12) = 3;
-    *(bool*)(m_Field150 + 16) = true;
-    *(int*)(m_Field150 + 20) = 0;
-    *(int*)(m_Field154 + 996) = -0xEFEFF0;
-    *(bool*)(m_Field154 + 124) = false;
-    *(int*)(m_Field154 + 116) = 0;
-    *(int*)(m_Field154 + 120) = -1;
-    ((Vector4*)(m_Field154 + 4))->Set(0.0f, 0.0f, 1.0f, 1.0f);
-    ((Vector4*)(m_Field154 + 20))->Set(0.0f, 0.0f, 0.0f, 1.0f);
-    ((Vector4*)(m_Field154 + 36))->Set(0.0f, 0.0f, 1.0f, 0.0f);
-    ((Vector4*)(m_Field154 + 52))->Set(0.0f, 0.0f, 0.0f, 0.0f);
-    *(int*)(m_Field154 + 88) = 0x4B189680;
-    *(int*)(m_Field154 + 92) = 0x3F800000;
-    *(int*)(m_Field154 + 96) = 0;
-    *(int*)(m_Field154 + 100) = 0;
-    *(int*)(m_Field154 + 104) = 0;
-    *(int*)(m_Field154 + 108) = 0;
-    *(int*)(m_Field154 + 112) = 0;
-    *(bool*)(m_Field154 + 248) = false;
-    *(int*)(m_Field154 + 240) = 0;
-    *(int*)(m_Field154 + 244) = -1;
-    ((Vector4*)(m_Field154 + 128))->Set(0.0f, 0.0f, 1.0f, 1.0f);
-    ((Vector4*)(m_Field154 + 144))->Set(0.0f, 0.0f, 0.0f, 1.0f);
-    ((Vector4*)(m_Field154 + 160))->Set(0.0f, 0.0f, 1.0f, 0.0f);
-    ((Vector4*)(m_Field154 + 176))->Set(0.0f, 0.0f, 0.0f, 0.0f);
-    *(int*)(m_Field154 + 212) = 0x4B189680;
-    *(int*)(m_Field154 + 216) = 0x3F800000;
-    *(int*)(m_Field154 + 220) = 0;
-    *(int*)(m_Field154 + 224) = 0;
-    *(int*)(m_Field154 + 228) = 0;
-    *(int*)(m_Field154 + 232) = 0;
-    *(int*)(m_Field154 + 236) = 0;
-    *(bool*)(m_Field154 + 372) = false;
-    *(int*)(m_Field154 + 364) = 0;
-    *(int*)(m_Field154 + 368) = -1;
-    ((Vector4*)(m_Field154 + 252))->Set(0.0f, 0.0f, 1.0f, 1.0f);
-    ((Vector4*)(m_Field154 + 268))->Set(0.0f, 0.0f, 0.0f, 1.0f);
-    ((Vector4*)(m_Field154 + 284))->Set(0.0f, 0.0f, 1.0f, 0.0f);
-    ((Vector4*)(m_Field154 + 300))->Set(0.0f, 0.0f, 0.0f, 0.0f);
-    *(int*)(m_Field154 + 336) = 0x4B189680;
-    *(int*)(m_Field154 + 340) = 0x3F800000;
-    *(int*)(m_Field154 + 344) = 0;
-    *(int*)(m_Field154 + 348) = 0;
-    *(int*)(m_Field154 + 352) = 0;
-    *(int*)(m_Field154 + 356) = 0;
-    *(int*)(m_Field154 + 360) = 0;
-    *(bool*)(m_Field154 + 496) = false;
-    *(int*)(m_Field154 + 488) = 0;
-    *(int*)(m_Field154 + 492) = -1;
-    ((Vector4*)(m_Field154 + 376))->Set(0.0f, 0.0f, 1.0f, 1.0f);
-    ((Vector4*)(m_Field154 + 392))->Set(0.0f, 0.0f, 0.0f, 1.0f);
-    ((Vector4*)(m_Field154 + 408))->Set(0.0f, 0.0f, 1.0f, 0.0f);
-    ((Vector4*)(m_Field154 + 424))->Set(0.0f, 0.0f, 0.0f, 0.0f);
-    *(int*)(m_Field154 + 460) = 0x4B189680;
-    *(int*)(m_Field154 + 464) = 0x3F800000;
-    *(int*)(m_Field154 + 468) = 0;
-    *(int*)(m_Field154 + 472) = 0;
-    *(int*)(m_Field154 + 476) = 0;
-    *(int*)(m_Field154 + 480) = 0;
-    *(int*)(m_Field154 + 484) = 0;
-    *(bool*)(m_Field154 + 620) = false;
-    *(int*)(m_Field154 + 612) = 0;
-    *(int*)(m_Field154 + 616) = -1;
-    ((Vector4*)(m_Field154 + 500))->Set(0.0f, 0.0f, 1.0f, 1.0f);
-    ((Vector4*)(m_Field154 + 516))->Set(0.0f, 0.0f, 0.0f, 1.0f);
-    ((Vector4*)(m_Field154 + 532))->Set(0.0f, 0.0f, 1.0f, 0.0f);
-    ((Vector4*)(m_Field154 + 548))->Set(0.0f, 0.0f, 0.0f, 0.0f);
-    *(int*)(m_Field154 + 584) = 0x4B189680;
-    *(int*)(m_Field154 + 588) = 0x3F800000;
-    *(int*)(m_Field154 + 592) = 0;
-    *(int*)(m_Field154 + 596) = 0;
-    *(int*)(m_Field154 + 600) = 0;
-    *(int*)(m_Field154 + 604) = 0;
-    *(int*)(m_Field154 + 608) = 0;
-    *(bool*)(m_Field154 + 744) = false;
-    *(int*)(m_Field154 + 736) = 0;
-    *(int*)(m_Field154 + 740) = -1;
-    ((Vector4*)(m_Field154 + 624))->Set(0.0f, 0.0f, 1.0f, 1.0f);
-    ((Vector4*)(m_Field154 + 640))->Set(0.0f, 0.0f, 0.0f, 1.0f);
-    ((Vector4*)(m_Field154 + 656))->Set(0.0f, 0.0f, 1.0f, 0.0f);
-    ((Vector4*)(m_Field154 + 672))->Set(0.0f, 0.0f, 0.0f, 0.0f);
-    *(int*)(m_Field154 + 708) = 0x4B189680;
-    *(int*)(m_Field154 + 712) = 0x3F800000;
-    *(int*)(m_Field154 + 716) = 0;
-    *(int*)(m_Field154 + 720) = 0;
-    *(int*)(m_Field154 + 724) = 0;
-    *(int*)(m_Field154 + 728) = 0;
-    *(int*)(m_Field154 + 732) = 0;
-    *(bool*)(m_Field154 + 868) = false;
-    *(int*)(m_Field154 + 860) = 0;
-    *(int*)(m_Field154 + 864) = -1;
-    ((Vector4*)(m_Field154 + 748))->Set(0.0f, 0.0f, 1.0f, 1.0f);
-    ((Vector4*)(m_Field154 + 764))->Set(0.0f, 0.0f, 0.0f, 1.0f);
-    ((Vector4*)(m_Field154 + 780))->Set(0.0f, 0.0f, 1.0f, 0.0f);
-    ((Vector4*)(m_Field154 + 796))->Set(0.0f, 0.0f, 0.0f, 0.0f);
-    *(int*)(m_Field154 + 832) = 0x4B189680;
-    *(int*)(m_Field154 + 836) = 0x3F800000;
-    *(int*)(m_Field154 + 840) = 0;
-    *(int*)(m_Field154 + 844) = 0;
-    *(int*)(m_Field154 + 848) = 0;
-    *(int*)(m_Field154 + 852) = 0;
-    *(int*)(m_Field154 + 856) = 0;
-    *(bool*)(m_Field154 + 992) = false;
-    *(int*)(m_Field154 + 984) = 0;
-    *(int*)(m_Field154 + 988) = -1;
-    ((Vector4*)(m_Field154 + 872))->Set(0.0f, 0.0f, 1.0f, 1.0f);
-    ((Vector4*)(m_Field154 + 888))->Set(0.0f, 0.0f, 0.0f, 1.0f);
-    ((Vector4*)(m_Field154 + 904))->Set(0.0f, 0.0f, 1.0f, 0.0f);
-    ((Vector4*)(m_Field154 + 920))->Set(0.0f, 0.0f, 0.0f, 0.0f);
-    *(int*)(m_Field154 + 956) = 0x4B189680;
-    *(int*)(m_Field154 + 960) = 0x3F800000;
-    *(int*)(m_Field154 + 964) = 0;
-    *(int*)(m_Field154 + 968) = 0;
-    *(int*)(m_Field154 + 972) = 0;
-    *(int*)(m_Field154 + 976) = 0;
-    *(int*)(m_Field154 + 980) = 0;
-    *(bool*)(m_Field158 + 4) = false;
-    *(int*)(m_Field158 + 8) = -1;
-    *(int*)(m_Field158 + 12) = 0;
-    *(int*)(m_Field158 + 16) = 0x447A0000;
-    *(bool*)(m_Field15C + 4) = false;
-    *(int*)(m_Field15C + 8) = 1;
-    *(int*)(m_Field15C + 12) = 0;
-    *(int*)(m_Field15C + 16) = -1;
-    *(int*)(m_Field15C + 20) = -1;
-    *(int*)(m_Field15C + 24) = 0;
-    *(int*)(m_Field15C + 28) = 0;
-    *(int*)(m_Field15C + 32) = 0;
-    vfunc_123(0 | -1);
+    ((Unk_00658320*)m_Field150)->field_08 = true;
+    ((Unk_00658320*)m_Field150)->field_18 = true;
+    ((Unk_00658320*)m_Field150)->field_19 = true;
+    ((Unk_00658320*)m_Field150)->field_1A = true;
+    ((Unk_00658320*)m_Field150)->field_1B = true;
+    ((Unk_00658320*)m_Field150)->field_04 = 1;
+    ((Unk_00658320*)m_Field150)->field_0C = 3;
+    ((Unk_00658320*)m_Field150)->field_10 = true;
+    ((Unk_00658320*)m_Field150)->field_14 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_3E4 = -0xEFEFF0;
+    ((Unk_00658320_2*)m_Field154)->field_7C = false;
+    ((Unk_00658320_2*)m_Field154)->field_74 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_78 = -1;
+    ((Unk_00658320_2*)m_Field154)->field_04.Set(0.0f, 0.0f, 1.0f, 1.0f);
+    ((Unk_00658320_2*)m_Field154)->field_14.Set(0.0f, 0.0f, 0.0f, 1.0f);
+    ((Unk_00658320_2*)m_Field154)->field_24.Set(0.0f, 0.0f, 1.0f, 0.0f);
+    ((Unk_00658320_2*)m_Field154)->field_34.Set(0.0f, 0.0f, 0.0f, 0.0f);
+    ((Unk_00658320_2*)m_Field154)->field_58 = 0x4B189680;
+    ((Unk_00658320_2*)m_Field154)->field_5C = 0x3F800000;
+    ((Unk_00658320_2*)m_Field154)->field_60 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_64 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_68 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_6C = 0;
+    ((Unk_00658320_2*)m_Field154)->field_70 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_F8 = false;
+    ((Unk_00658320_2*)m_Field154)->field_F0 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_F4 = -1;
+    ((Unk_00658320_2*)m_Field154)->field_80.Set(0.0f, 0.0f, 1.0f, 1.0f);
+    ((Unk_00658320_2*)m_Field154)->field_90.Set(0.0f, 0.0f, 0.0f, 1.0f);
+    ((Unk_00658320_2*)m_Field154)->field_A0.Set(0.0f, 0.0f, 1.0f, 0.0f);
+    ((Unk_00658320_2*)m_Field154)->field_B0.Set(0.0f, 0.0f, 0.0f, 0.0f);
+    ((Unk_00658320_2*)m_Field154)->field_D4 = 0x4B189680;
+    ((Unk_00658320_2*)m_Field154)->field_D8 = 0x3F800000;
+    ((Unk_00658320_2*)m_Field154)->field_DC = 0;
+    ((Unk_00658320_2*)m_Field154)->field_E0 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_E4 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_E8 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_EC = 0;
+    ((Unk_00658320_2*)m_Field154)->field_174 = false;
+    ((Unk_00658320_2*)m_Field154)->field_16C = 0;
+    ((Unk_00658320_2*)m_Field154)->field_170 = -1;
+    ((Unk_00658320_2*)m_Field154)->field_FC.Set(0.0f, 0.0f, 1.0f, 1.0f);
+    ((Unk_00658320_2*)m_Field154)->field_10C.Set(0.0f, 0.0f, 0.0f, 1.0f);
+    ((Unk_00658320_2*)m_Field154)->field_11C.Set(0.0f, 0.0f, 1.0f, 0.0f);
+    ((Unk_00658320_2*)m_Field154)->field_12C.Set(0.0f, 0.0f, 0.0f, 0.0f);
+    ((Unk_00658320_2*)m_Field154)->field_150 = 0x4B189680;
+    ((Unk_00658320_2*)m_Field154)->field_154 = 0x3F800000;
+    ((Unk_00658320_2*)m_Field154)->field_158 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_15C = 0;
+    ((Unk_00658320_2*)m_Field154)->field_160 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_164 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_168 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_1F0 = false;
+    ((Unk_00658320_2*)m_Field154)->field_1E8 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_1EC = -1;
+    ((Unk_00658320_2*)m_Field154)->field_178.Set(0.0f, 0.0f, 1.0f, 1.0f);
+    ((Unk_00658320_2*)m_Field154)->field_188.Set(0.0f, 0.0f, 0.0f, 1.0f);
+    ((Unk_00658320_2*)m_Field154)->field_198.Set(0.0f, 0.0f, 1.0f, 0.0f);
+    ((Unk_00658320_2*)m_Field154)->field_1A8.Set(0.0f, 0.0f, 0.0f, 0.0f);
+    ((Unk_00658320_2*)m_Field154)->field_1CC = 0x4B189680;
+    ((Unk_00658320_2*)m_Field154)->field_1D0 = 0x3F800000;
+    ((Unk_00658320_2*)m_Field154)->field_1D4 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_1D8 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_1DC = 0;
+    ((Unk_00658320_2*)m_Field154)->field_1E0 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_1E4 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_26C = false;
+    ((Unk_00658320_2*)m_Field154)->field_264 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_268 = -1;
+    ((Unk_00658320_2*)m_Field154)->field_1F4.Set(0.0f, 0.0f, 1.0f, 1.0f);
+    ((Unk_00658320_2*)m_Field154)->field_204.Set(0.0f, 0.0f, 0.0f, 1.0f);
+    ((Unk_00658320_2*)m_Field154)->field_214.Set(0.0f, 0.0f, 1.0f, 0.0f);
+    ((Unk_00658320_2*)m_Field154)->field_224.Set(0.0f, 0.0f, 0.0f, 0.0f);
+    ((Unk_00658320_2*)m_Field154)->field_248 = 0x4B189680;
+    ((Unk_00658320_2*)m_Field154)->field_24C = 0x3F800000;
+    ((Unk_00658320_2*)m_Field154)->field_250 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_254 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_258 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_25C = 0;
+    ((Unk_00658320_2*)m_Field154)->field_260 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_2E8 = false;
+    ((Unk_00658320_2*)m_Field154)->field_2E0 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_2E4 = -1;
+    ((Unk_00658320_2*)m_Field154)->field_270.Set(0.0f, 0.0f, 1.0f, 1.0f);
+    ((Unk_00658320_2*)m_Field154)->field_280.Set(0.0f, 0.0f, 0.0f, 1.0f);
+    ((Unk_00658320_2*)m_Field154)->field_290.Set(0.0f, 0.0f, 1.0f, 0.0f);
+    ((Unk_00658320_2*)m_Field154)->field_2A0.Set(0.0f, 0.0f, 0.0f, 0.0f);
+    ((Unk_00658320_2*)m_Field154)->field_2C4 = 0x4B189680;
+    ((Unk_00658320_2*)m_Field154)->field_2C8 = 0x3F800000;
+    ((Unk_00658320_2*)m_Field154)->field_2CC = 0;
+    ((Unk_00658320_2*)m_Field154)->field_2D0 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_2D4 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_2D8 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_2DC = 0;
+    ((Unk_00658320_2*)m_Field154)->field_364 = false;
+    ((Unk_00658320_2*)m_Field154)->field_35C = 0;
+    ((Unk_00658320_2*)m_Field154)->field_360 = -1;
+    ((Unk_00658320_2*)m_Field154)->field_2EC.Set(0.0f, 0.0f, 1.0f, 1.0f);
+    ((Unk_00658320_2*)m_Field154)->field_2FC.Set(0.0f, 0.0f, 0.0f, 1.0f);
+    ((Unk_00658320_2*)m_Field154)->field_30C.Set(0.0f, 0.0f, 1.0f, 0.0f);
+    ((Unk_00658320_2*)m_Field154)->field_31C.Set(0.0f, 0.0f, 0.0f, 0.0f);
+    ((Unk_00658320_2*)m_Field154)->field_340 = 0x4B189680;
+    ((Unk_00658320_2*)m_Field154)->field_344 = 0x3F800000;
+    ((Unk_00658320_2*)m_Field154)->field_348 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_34C = 0;
+    ((Unk_00658320_2*)m_Field154)->field_350 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_354 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_358 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_3E0 = false;
+    ((Unk_00658320_2*)m_Field154)->field_3D8 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_3DC = -1;
+    ((Unk_00658320_2*)m_Field154)->field_368.Set(0.0f, 0.0f, 1.0f, 1.0f);
+    ((Unk_00658320_2*)m_Field154)->field_378.Set(0.0f, 0.0f, 0.0f, 1.0f);
+    ((Unk_00658320_2*)m_Field154)->field_388.Set(0.0f, 0.0f, 1.0f, 0.0f);
+    ((Unk_00658320_2*)m_Field154)->field_398.Set(0.0f, 0.0f, 0.0f, 0.0f);
+    ((Unk_00658320_2*)m_Field154)->field_3BC = 0x4B189680;
+    ((Unk_00658320_2*)m_Field154)->field_3C0 = 0x3F800000;
+    ((Unk_00658320_2*)m_Field154)->field_3C4 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_3C8 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_3CC = 0;
+    ((Unk_00658320_2*)m_Field154)->field_3D0 = 0;
+    ((Unk_00658320_2*)m_Field154)->field_3D4 = 0;
+    ((Unk_00658320_3*)m_Field158)->field_04 = false;
+    ((Unk_00658320_3*)m_Field158)->field_08 = -1;
+    ((Unk_00658320_3*)m_Field158)->field_0C = 0;
+    ((Unk_00658320_3*)m_Field158)->field_10 = 0x447A0000;
+    ((Unk_00658320_4*)m_Field15C)->field_04 = false;
+    ((Unk_00658320_4*)m_Field15C)->field_08 = 1;
+    ((Unk_00658320_4*)m_Field15C)->field_0C = 0;
+    ((Unk_00658320_4*)m_Field15C)->field_10 = -1;
+    ((Unk_00658320_4*)m_Field15C)->field_14 = -1;
+    ((Unk_00658320_4*)m_Field15C)->field_18 = 0;
+    ((Unk_00658320_4*)m_Field15C)->field_1C = 0;
+    ((Unk_00658320_4*)m_Field15C)->field_20 = 0;
+    vfunc_123(-1);
 }
 
 }
@@ -4882,19 +5191,20 @@ int d3dContext::vfunc_124()
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_125 (0x00658D20, 100 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Recomputes two ratio fields from their stored totals, using zero when a divisor is not positive.
 // ============================================================================
 // bin: pc
 // va: 0x00658D20
 // what: Recomputes two ratio fields from their stored totals, using zero when a divisor is not positive.
-// how: read
 // tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00658D20.cpp --va 0x00658D20 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_125@d3dContext@pure3d@@|vfunc_125@d3dContext@pure3d@' --size 100
+
 extern "C" float DAT_0072F994;
 
-class Class_00658D20
-{
-public:
+class Class_00658D20 {
+  public:
     void sub_00658D20();
     char m_pad00[0x168];
     float m_Field168; // +0x168
@@ -4911,16 +5221,15 @@ public:
     float m_Field1A4; // +0x1A4
 };
 
-void Class_00658D20::sub_00658D20()
-{
-    float t1;
+void Class_00658D20::sub_00658D20() {
+    float value;
 
     if (m_Field178 > DAT_0072F994) {
-        t1 = (m_Field170 + m_Field168) / m_Field178;
+        value = (m_Field170 + m_Field168) / m_Field178;
     } else {
-        t1 = DAT_0072F994;
+        value = DAT_0072F994;
     }
-    m_Field18C = t1;
+    m_Field18C = value;
     if (m_Field1A0 > DAT_0072F994) {
         m_Field1A4 = m_Field198 / m_Field1A0;
         return;
@@ -10964,14 +11273,24 @@ void pure3d::d3dContext::sub_00659980(int light, float a, float b, float c)
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_59 (0x006599D0, 106 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Fetches the first three stored values for a slot, zeroing the outputs when the slot is eight or higher.
 // ============================================================================
 // bin: pc
 // va: 0x006599D0
 // what: Fetches the first three stored values for a slot, zeroing the outputs when the slot is eight or higher.
+// tool: claude-haiku
 // how: read
-// tool: glm
+// verify: python portal/verify.py reports/to_submit/pc_006599D0.cpp --va 0x006599D0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_59@d3dContext@pure3d@@|vfunc_59@d3dContext@pure3d@' --size 106
+
+struct Unk_006599D0
+{
+    char pad_00[0x5C]; /* off 0x0 */
+    int unk5c;         /* off 0x5C */
+    int unk60;         /* off 0x60 */
+    int unk64;         /* off 0x64 */
+};
+
 class Class_006599D0
 {
 public:
@@ -10983,10 +11302,10 @@ public:
 void Class_006599D0::sub_006599D0(int a1, int* a2, int* a3, int* a4)
 {
     if (a1 < 8) {
-        int t1 = ((a1 << 5) - a1) << 2;
-        *a2 = *(int*)(m_Field154 + t1 + 92);
-        *a3 = *(int*)(m_Field154 + t1 + 96);
-        *a4 = *(int*)(m_Field154 + t1 + 100);
+        int value = ((a1 << 5) - a1) << 2;
+        *a2 = ((Unk_006599D0*)(m_Field154 + value))->unk5c;
+        *a3 = ((Unk_006599D0*)(m_Field154 + value))->unk60;
+        *a4 = ((Unk_006599D0*)(m_Field154 + value))->unk64;
     } else {
         *a4 = 0;
         *a3 = 0;
@@ -11346,36 +11665,41 @@ void pure3d::d3dContext::sub_00659A40(int light, float a, float b, float c)
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_61 (0x00659A90, 106 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Fetches the later set of three stored values for a slot, zeroing the outputs when the slot is eight or higher.
 // ============================================================================
 // bin: pc
 // va: 0x00659A90
 // what: Fetches the later set of three stored values for a slot, zeroing the outputs when the slot is eight or higher.
-// how: read
 // tool: claude-haiku
-class Class_00659A90
-{
-public:
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00659A90.cpp --va 0x00659A90 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_61@d3dContext@pure3d@@|vfunc_61@d3dContext@pure3d@' --size 106
+
+struct Unk_00659A90 {
+    char pad_00[0x68]; /* off 0x0 */
+    int unk68;         /* off 0x68 */
+    int unk6c;         /* off 0x6C */
+    int unk70;         /* off 0x70 */
+};
+
+class Class_00659A90 {
+  public:
     void sub_00659A90(int a1, int a2, int a3, int a4);
     char m_pad00[0x154];
     int m_Field154; // +0x154
 };
 
-void Class_00659A90::sub_00659A90(int a1, int a2, int a3, int a4)
-{
-    int t1;
-
+void Class_00659A90::sub_00659A90(int a1, int a2, int a3, int a4) {
     if (a1 < 8) {
-        t1 = ((a1 << 5) - a1) << 2;
-        *(int*)a2 = *(int*)(m_Field154 + t1 + 104);
-        *(int*)a3 = *(int*)(m_Field154 + t1 + 108);
-        *(int*)a4 = *(int*)(m_Field154 + t1 + 112);
+        int value = ((a1 << 5) - a1) << 2;
+        *(int *)a2 = ((Unk_00659A90 *)(m_Field154 + value))->unk68;
+        *(int *)a3 = ((Unk_00659A90 *)(m_Field154 + value))->unk6c;
+        *(int *)a4 = ((Unk_00659A90 *)(m_Field154 + value))->unk70;
         return;
     }
-    *(int*)a4 = 0;
-    *(int*)a3 = 0;
-    *(int*)a2 = 0;
+    *(int *)a4 = 0;
+    *(int *)a3 = 0;
+    *(int *)a2 = 0;
 }
 
 // ============================================================================
@@ -14402,6 +14726,50 @@ void pure3d::d3dContext::sub_0065A050(int which)
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_24 (0x0065A0B0, 86 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Pushes the selected matrix stack, loads the supplied matrix, and notifies the object of the changed stack.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0065A0B0.cpp --va 0x0065A0B0 --bin pc --match sub_0065A0B0@Class_0065A0B0
+// bin: pc
+// what: Pushes the selected matrix stack, loads the supplied matrix, and notifies the object of the changed stack.
+// va: 0x0065A0B0
+// tool: claude-opus
+// how: read
+
+struct Blk { int v[16]; };
+struct MatStack {
+    int m_00, m_04; int m_Top; Blk* m_Data;
+    void Push(){ ++m_Top; m_Data[m_Top] = m_Data[m_Top-1]; }
+    void Load(const Blk* b){ m_Data[m_Top] = *b; }
+};
+#define V4(a,b,c,d) virtual void a(); virtual void b(); virtual void c(); virtual void d();
+class Class_0065A0B0
+{
+public:
+    V4(v000,v001,v002,v003) V4(v004,v005,v006,v007) V4(v008,v009,v010,v011) V4(v012,v013,v014,v015)
+    V4(v016,v017,v018,v019) V4(v020,v021,v022,v023) V4(v024,v025,v026,v027) V4(v028,v029,v030,v031)
+    V4(v032,v033,v034,v035) V4(v036,v037,v038,v039) V4(v040,v041,v042,v043) V4(v044,v045,v046,v047)
+    V4(v048,v049,v050,v051) V4(v052,v053,v054,v055) V4(v056,v057,v058,v059) V4(v060,v061,v062,v063)
+    V4(v064,v065,v066,v067) V4(v068,v069,v070,v071) V4(v072,v073,v074,v075) V4(v076,v077,v078,v079)
+    V4(v080,v081,v082,v083) V4(v084,v085,v086,v087) V4(v088,v089,v090,v091) V4(v092,v093,v094,v095)
+    V4(v096,v097,v098,v099) V4(v100,v101,v102,v103) V4(v104,v105,v106,v107) V4(v108,v109,v110,v111)
+    V4(v112,v113,v114,v115) V4(v116,v117,v118,v119) V4(v120,v121,v122,v123) V4(v124,v125,v126,v127)
+    virtual void v128();
+    virtual void v129(int idx);
+    void sub_0065A0B0(int idx, const Blk* src);
+    char m_pad04[0x120];
+    MatStack* m_Field124[16];
+};
+
+void Class_0065A0B0::sub_0065A0B0(int idx, const Blk* src)
+{
+    m_Field124[idx]->Push();
+    m_Field124[idx]->Load(src);
+    v129(idx);
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_25 (0x0065A110, 118 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Pushes a copy of the current matrix, combines it with the supplied matrix and notifies the indexed target.
@@ -14723,98 +15091,282 @@ pure3d::d3dContext_Matrix* pure3d::d3dContext::sub_0065A190()
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_99 (0x0065A1C0, 259 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x0065A1C0
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0065A1C0.cpp --va 0x0065A1C0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_99@d3dContext@pure3d@@|vfunc_99@d3dContext@pure3d@' --size 259
 
-// sub_0065A1C0 (PC 0x0065A1C0, 259 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+struct Unk_0065A1C0 {
+    char pad_00[8]; /* off 0x0 */
+    int unk08;      /* off 0x8 */
+    int unk0C;      /* off 0xC */
+};
 
-struct Object
-{
+struct Unk_0065A1C0_7 {
+    char pad_00[8]; /* off 0x0 */
+    int unk08;      /* off 0x8 */
+    int unk0C;      /* off 0xC */
+};
+
+struct Unk_0065A1C0_8 {
+    char pad_00[8]; /* off 0x0 */
+    int unk08;      /* off 0x8 */
+    int unk0C;      /* off 0xC */
+};
+
+struct Unk_0065A1C0_9 {
+    char pad_00[8]; /* off 0x0 */
+    int unk08;      /* off 0x8 */
+    int unk0C;      /* off 0xC */
+};
+
+struct Unk_0065A1C0_10 {
+    char pad_00[8]; /* off 0x0 */
+    int unk08;      /* off 0x8 */
+    int unk0C;      /* off 0xC */
+};
+
+struct Unk_0065A1C0_2 {
     virtual void vfunc_00(int);
 };
 
-class Class_0065A1C0
-{
-public:
-    void sub_0065A1C0(bool a1);
-    char m_pad00[0x138];
-    int m_Field138; // +0x138
-    int m_Field13C; // +0x13C
-    int m_Field140; // +0x140
-    int m_Field144; // +0x144
-    int m_Field148; // +0x148
-    int m_Field14C; // +0x14C
-    int m_Field150; // +0x150
-    int m_Field154; // +0x154
-    int m_Field158; // +0x158
-    int m_Field15C; // +0x15C
+struct Unk_0065A1C0_3 {
+    virtual void vfunc_00(int);
 };
 
-void Class_0065A1C0::sub_0065A1C0(bool a1)
-{
-    int r_edi, t1, t3, t5, t7, t9;
+struct Unk_0065A1C0_4 {
+    virtual void vfunc_00(int);
+};
 
-    r_edi = 0;
-    r_edi |= -1;
+struct Unk_0065A1C0_5 {
+    virtual void vfunc_00(int);
+};
+
+struct Unk_0065A1C0_6 {
+    virtual void vfunc_00(int);
+};
+
+class Class_0065A1C0 {
+  public:
+    void sub_0065A1C0(bool a1);
+    char m_pad00[0x138]; /* off 0x0 */
+    int m_Field138;      /* off 0x138 */
+    int m_Field13C;      /* off 0x13C */
+    int m_Field140;      /* off 0x140 */
+    int m_Field144;      /* off 0x144 */
+    int m_Field148;      /* off 0x148 */
+    int m_Field14C;      /* off 0x14C */
+    int m_Field150;      /* off 0x150 */
+    int m_Field154;      /* off 0x154 */
+    int m_Field158;      /* off 0x158 */
+    int m_Field15C;      /* off 0x15C */
+};
+
+void Class_0065A1C0::sub_0065A1C0(bool a1) {
+    int value = 0;
+    value |= -1;
     if (a1 & 1) {
-        *(int*)(m_Field13C + 8) += r_edi;
-        t1 = *(int*)(m_Field13C + 12) + (((*(int*)(m_Field13C + 8) * 8) - *(int*)(m_Field13C + 8)) * 4);
-        m_Field150 = *(int*)(m_Field13C + 12) + (((*(int*)(m_Field13C + 8) * 8) - *(int*)(m_Field13C + 8)) * 4);
-        ((Object*)t1)->vfunc_00((int)this);
+        ((Unk_0065A1C0 *)m_Field13C)->unk08 += value;
+        Unk_0065A1C0_2 *elem =
+            (Unk_0065A1C0_2 *)(((Unk_0065A1C0 *)m_Field13C)->unk0C +
+                               ((((Unk_0065A1C0 *)m_Field13C)->unk08 * 8) - ((Unk_0065A1C0 *)m_Field13C)->unk08) * 4);
+        m_Field150 = (int)elem;
+        elem->vfunc_00((int)this);
     }
     if (a1 & 2) {
-        *(int*)(m_Field138 + 8) += r_edi;
-        t3 = *(int*)(m_Field138 + 12) + (((((*(int*)(m_Field138 + 8) * 8) - *(int*)(m_Field138 + 8)) + ((*(int*)(m_Field138 + 8) * 8) - *(int*)(m_Field138 + 8))) - *(int*)(m_Field138 + 8)) * 4);
-        m_Field14C = *(int*)(m_Field138 + 12) + (((((*(int*)(m_Field138 + 8) * 8) - *(int*)(m_Field138 + 8)) + ((*(int*)(m_Field138 + 8) * 8) - *(int*)(m_Field138 + 8))) - *(int*)(m_Field138 + 8)) * 4);
-        ((Object*)t3)->vfunc_00((int)this);
+        ((Unk_0065A1C0_7 *)m_Field138)->unk08 += value;
+        Unk_0065A1C0_3 *elem =
+            (Unk_0065A1C0_3 *)(((Unk_0065A1C0_7 *)m_Field138)->unk0C +
+                               ((((((Unk_0065A1C0_7 *)m_Field138)->unk08 * 8) - ((Unk_0065A1C0_7 *)m_Field138)->unk08) +
+                                 ((((Unk_0065A1C0_7 *)m_Field138)->unk08 * 8) -
+                                  ((Unk_0065A1C0_7 *)m_Field138)->unk08)) -
+                                ((Unk_0065A1C0_7 *)m_Field138)->unk08) *
+                                   4);
+        m_Field14C = (int)elem;
+        elem->vfunc_00((int)this);
     }
     if (a1 & 4) {
-        *(int*)(m_Field140 + 8) += r_edi;
-        t5 = *(int*)(m_Field140 + 12) + (((((*(int*)(m_Field140 + 8) << 6) - *(int*)(m_Field140 + 8)) + ((*(int*)(m_Field140 + 8) << 6) - *(int*)(m_Field140 + 8)) + ((*(int*)(m_Field140 + 8) << 6) - *(int*)(m_Field140 + 8)) + ((*(int*)(m_Field140 + 8) << 6) - *(int*)(m_Field140 + 8))) - *(int*)(m_Field140 + 8)) * 4);
-        m_Field154 = *(int*)(m_Field140 + 12) + (((((*(int*)(m_Field140 + 8) << 6) - *(int*)(m_Field140 + 8)) + ((*(int*)(m_Field140 + 8) << 6) - *(int*)(m_Field140 + 8)) + ((*(int*)(m_Field140 + 8) << 6) - *(int*)(m_Field140 + 8)) + ((*(int*)(m_Field140 + 8) << 6) - *(int*)(m_Field140 + 8))) - *(int*)(m_Field140 + 8)) * 4);
-        ((Object*)t5)->vfunc_00((int)this);
+        ((Unk_0065A1C0_8 *)m_Field140)->unk08 += value;
+        Unk_0065A1C0_4 *elem =
+            (Unk_0065A1C0_4
+                 *)(((Unk_0065A1C0_8 *)m_Field140)->unk0C +
+                    ((((((Unk_0065A1C0_8 *)m_Field140)->unk08 << 6) - ((Unk_0065A1C0_8 *)m_Field140)->unk08) +
+                      ((((Unk_0065A1C0_8 *)m_Field140)->unk08 << 6) - ((Unk_0065A1C0_8 *)m_Field140)->unk08) +
+                      ((((Unk_0065A1C0_8 *)m_Field140)->unk08 << 6) - ((Unk_0065A1C0_8 *)m_Field140)->unk08) +
+                      ((((Unk_0065A1C0_8 *)m_Field140)->unk08 << 6) - ((Unk_0065A1C0_8 *)m_Field140)->unk08)) -
+                     ((Unk_0065A1C0_8 *)m_Field140)->unk08) *
+                        4);
+        m_Field154 = (int)elem;
+        elem->vfunc_00((int)this);
     }
     if (a1 & 8) {
-        *(int*)(m_Field144 + 8) += r_edi;
-        t7 = *(int*)(m_Field144 + 12) + ((*(int*)(m_Field144 + 8) + (*(int*)(m_Field144 + 8) * 4)) * 4);
-        m_Field158 = *(int*)(m_Field144 + 12) + ((*(int*)(m_Field144 + 8) + (*(int*)(m_Field144 + 8) * 4)) * 4);
-        ((Object*)t7)->vfunc_00((int)this);
+        ((Unk_0065A1C0_9 *)m_Field144)->unk08 += value;
+        Unk_0065A1C0_5 *elem =
+            (Unk_0065A1C0_5 *)(((Unk_0065A1C0_9 *)m_Field144)->unk0C +
+                               ((((Unk_0065A1C0_9 *)m_Field144)->unk08 + (((Unk_0065A1C0_9 *)m_Field144)->unk08 * 4)) *
+                                4));
+        m_Field158 = (int)elem;
+        elem->vfunc_00((int)this);
     }
     if (a1 & 16) {
-        *(int*)(m_Field148 + 8) += r_edi;
-        t9 = *(int*)(m_Field148 + 12) + ((*(int*)(m_Field148 + 8) + (*(int*)(m_Field148 + 8) * 8)) * 4);
-        m_Field15C = *(int*)(m_Field148 + 12) + ((*(int*)(m_Field148 + 8) + (*(int*)(m_Field148 + 8) * 8)) * 4);
-        ((Object*)t9)->vfunc_00((int)this);
+        ((Unk_0065A1C0_10 *)m_Field148)->unk08 += value;
+        Unk_0065A1C0_6 *elem = (Unk_0065A1C0_6 *)(((Unk_0065A1C0_10 *)m_Field148)->unk0C +
+                                                  ((((Unk_0065A1C0_10 *)m_Field148)->unk08 +
+                                                    (((Unk_0065A1C0_10 *)m_Field148)->unk08 * 8)) *
+                                                   4));
+        m_Field15C = (int)elem;
+        elem->vfunc_00((int)this);
     }
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_121 (0x0065A430, 515 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Allocates five matrix arrays containing 32, 2, 2, 2, and 2 elements and initializes every matrix to identity.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0065A430.cpp --va 0x0065A430 --bin pc --match sub_0065A430@Self
+// bin: pc
+// what: Allocates five matrix arrays containing 32, 2, 2, 2, and 2 elements and initializes every matrix to identity.
+// va: 0x0065A430
+// tool: claude-haiku
+// how: read
+
+extern "C" void* OperatorNew(unsigned int);
+extern "C" char DAT_007683f4;
+extern "C" char DAT_00768638;
+
+namespace math {
+struct Matrix {
+  void Identity();
+};
+}
+
+struct Arr {
+  void* vt;
+  int count;
+  int pad8;
+  void* data;
+};
+
+__forceinline Arr* MakeArr(int count, unsigned size) {
+  Arr* p = (Arr*)OperatorNew(0x10);
+  Arr* r;
+  if (p) {
+    p->vt = (void*)&DAT_007683f4;
+    p->data = OperatorNew(size);
+    p->pad8 = 0;
+    p->count = count;
+    p->vt = (void*)&DAT_00768638;
+    for (int i = 0, off = 0; i < p->count; ++i, off += 0x40)
+      ((math::Matrix*)((char*)p->data + off))->Identity();
+    r = p;
+  } else {
+    r = 0;
+  }
+  return r;
+}
+
+struct Self {
+  char pad0[0x124];
+  Arr* f124;
+  Arr* f128;
+  Arr* f12c;
+  Arr* f130;
+  Arr* f134;
+  void sub_0065A430();
+};
+
+void Self::sub_0065A430() {
+  f124 = MakeArr(0x20, 0x800);
+  f128 = MakeArr(2, 0x80);
+  f12c = MakeArr(2, 0x80);
+  f130 = MakeArr(2, 0x80);
+  f134 = MakeArr(2, 0x80);
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_122 (0x0065AA00, 286 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Creates the graphics context's five resource pools, each with four entries, and stores where each pool's data ends.
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0065AA00.cpp --va 0x0065AA00 --bin pc --match 'vfunc_122@d3dContext@pure3d@@|vfunc_122@d3dContext@pure3d@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x0065AA00
 // what: Creates the graphics context's five resource pools, each with four entries, and stores where each pool's data ends.
-// how: twin
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0065AA00.cpp --va 0x0065AA00 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_122@d3dContext@pure3d@@|vfunc_122@d3dContext@pure3d@' --size 286
+
+// origin-what: Creates the graphics context's five resource pools, each with four entries, and stores where each pool's data ends.
+// origin-how: twin
 // unit: same source as xb 0x0029F050 (pure3d::d3dContext::vfunc_122): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+// origin-tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct Unk_0065AA00 {
+    char pad_00[0x138]; /* off 0x0 */
+    int unk138;         /* off 0x138 */
+    int unk13c;         /* off 0x13c */
+    int unk140;         /* off 0x140 */
+    int unk144;         /* off 0x144 */
+    int unk148;         /* off 0x148 */
+    int unk14c;         /* off 0x14c */
+    int unk150;         /* off 0x150 */
+    int unk154;         /* off 0x154 */
+    int unk158;         /* off 0x158 */
+    int unk15c;         /* off 0x15c */
+};
+
+struct Unk_0065AA00_2 {
+    char pad_00[0x8]; /* off 0x0 */
+    int unk08;        /* off 0x8 */
+    int unk0c;        /* off 0xc */
+};
+
+struct Unk_0065AA00_3 {
+    char pad_00[0x8]; /* off 0x0 */
+    int unk08;        /* off 0x8 */
+    int unk0c;        /* off 0xc */
+};
+
+struct Unk_0065AA00_4 {
+    char pad_00[0x8]; /* off 0x0 */
+    int unk08;        /* off 0x8 */
+    int unk0c;        /* off 0xc */
+};
+
+struct Unk_0065AA00_5 {
+    char pad_00[0x8]; /* off 0x0 */
+    int unk08;        /* off 0x8 */
+    int unk0c;        /* off 0xc */
+};
+
+struct Unk_0065AA00_6 {
+    char pad_00[0x8]; /* off 0x0 */
+    int unk08;        /* off 0x8 */
+    int unk0c;        /* off 0xc */
+};
 
 extern "C" int __cdecl sub_0043CE00(...);
-struct C_0029ed60 { int sub_0065A650(unsigned int); };
-struct C_0029edf0 { int sub_0065A700(unsigned int); };
-struct C_0029ee80 { int sub_0065A800(unsigned int); };
-struct C_0029ef30 { int sub_0065A8C0(unsigned int); };
-struct C_0029efc0 { int sub_0065A960(unsigned int); };
+struct C_0029ed60 {
+    int sub_0065A650(unsigned int);
+};
+struct C_0029edf0 {
+    int sub_0065A700(unsigned int);
+};
+struct C_0029ee80 {
+    int sub_0065A800(unsigned int);
+};
+struct C_0029ef30 {
+    int sub_0065A8C0(unsigned int);
+};
+struct C_0029efc0 {
+    int sub_0065A960(unsigned int);
+};
 
-extern "C" int __fastcall sub_0065AA00(char* value, int unused)
-{
+extern "C" int __fastcall sub_0065AA00(char *value, int unused) {
+    Unk_0065AA00 *self = (Unk_0065AA00 *)value;
     int ptr2;
     int ptr3;
     int ptr5;
@@ -14828,72 +15380,72 @@ extern "C" int __fastcall sub_0065AA00(char* value, int unused)
     int ptr = (int)sub_0043CE00((unsigned int)16);
     if (ptr != 0) {
         ptr2 = ptr;
-        ptr3 = (int)((C_0029ed60*)ptr2)->sub_0065A650((unsigned int)4);
+        ptr3 = (int)((C_0029ed60 *)ptr2)->sub_0065A650((unsigned int)4);
     } else {
         ptr3 = 0;
     }
-    *(int*)((char*)(int)value + 0x138) = ptr3;
-    int value2 = *(int*)((char*)ptr3 + 8);
-    int value3 = *(int*)((char*)ptr3 + 0xc);
+    self->unk138 = ptr3;
+    int value2 = ((Unk_0065AA00_2 *)ptr3)->unk08;
+    int value3 = ((Unk_0065AA00_2 *)ptr3)->unk0c;
     int value4 = value2 * 52;
     int value5 = value4 + value3;
-    *(int*)((char*)(int)value + 0x14c) = value5;
+    self->unk14c = value5;
     int ptr4 = (int)sub_0043CE00((unsigned int)16);
     if (ptr4 != 0) {
         ptr5 = ptr4;
-        ptr6 = (int)((C_0029edf0*)ptr5)->sub_0065A700((unsigned int)4);
+        ptr6 = (int)((C_0029edf0 *)ptr5)->sub_0065A700((unsigned int)4);
     } else {
         ptr6 = 0;
     }
-    *(int*)((char*)(int)value + 0x13c) = ptr6;
-    int value6 = *(int*)((char*)ptr6 + 8);
-    int value7 = *(int*)((char*)ptr6 + 0xc);
+    self->unk13c = ptr6;
+    int value6 = ((Unk_0065AA00_3 *)ptr6)->unk08;
+    int value7 = ((Unk_0065AA00_3 *)ptr6)->unk0c;
     int value8 = value6 * 28;
     int value9 = value8 + value7;
-    *(int*)((char*)(int)value + 0x150) = value9;
+    self->unk150 = value9;
     int ptr7 = (int)sub_0043CE00((unsigned int)16);
     if (ptr7 != 0) {
         ptr8 = ptr7;
-        ptr9 = (int)((C_0029ee80*)ptr8)->sub_0065A800((unsigned int)4);
+        ptr9 = (int)((C_0029ee80 *)ptr8)->sub_0065A800((unsigned int)4);
     } else {
         ptr9 = 0;
     }
-    *(int*)((char*)(int)value + 0x140) = ptr9;
-    int value10 = *(int*)((char*)ptr9 + 8);
-    int value11 = *(int*)((char*)ptr9 + 0xc);
+    self->unk140 = ptr9;
+    int value10 = ((Unk_0065AA00_4 *)ptr9)->unk08;
+    int value11 = ((Unk_0065AA00_4 *)ptr9)->unk0c;
     int value12 = value10 * 1004;
     int value13 = value12 + value11;
-    *(int*)((char*)(int)value + 0x154) = value13;
+    self->unk154 = value13;
     int ptr10 = (int)sub_0043CE00((unsigned int)16);
     if (ptr10 != 0) {
         ptr11 = ptr10;
-        ptr12 = (int)((C_0029ef30*)ptr11)->sub_0065A8C0((unsigned int)4);
+        ptr12 = (int)((C_0029ef30 *)ptr11)->sub_0065A8C0((unsigned int)4);
     } else {
         ptr12 = 0;
     }
-    *(int*)((char*)(int)value + 0x144) = ptr12;
-    int value14 = *(int*)((char*)ptr12 + 8);
-    int value15 = *(int*)((char*)ptr12 + 0xc);
+    self->unk144 = ptr12;
+    int value14 = ((Unk_0065AA00_5 *)ptr12)->unk08;
+    int value15 = ((Unk_0065AA00_5 *)ptr12)->unk0c;
     int value16 = value14 << 2;
     int value17 = value14 + value16;
     int value18 = value17 << 2;
     int value19 = value15 + value18;
-    *(int*)((char*)(int)value + 0x158) = value19;
+    self->unk158 = value19;
     int ptr13 = (int)sub_0043CE00((unsigned int)16);
     if (ptr13 != 0) {
         ptr14 = ptr13;
-        ptr15 = (int)((C_0029efc0*)ptr14)->sub_0065A960((unsigned int)4);
+        ptr15 = (int)((C_0029efc0 *)ptr14)->sub_0065A960((unsigned int)4);
     } else {
         ptr15 = 0;
     }
-    *(int*)((char*)(int)value + 0x148) = ptr15;
-    int value20 = *(int*)((char*)ptr15 + 8);
-    int result = *(int*)((char*)ptr15 + 0xc);
+    self->unk148 = ptr15;
+    int value20 = ((Unk_0065AA00_6 *)ptr15)->unk08;
+    int result = ((Unk_0065AA00_6 *)ptr15)->unk0c;
     int value21 = value20 << 3;
     int value22 = value20 + value21;
     int value23 = value22 << 2;
     int value24 = result + value23;
-    *(int*)((char*)(int)value + 0x15c) = value24;
+    self->unk15c = value24;
     return result;
 }
 

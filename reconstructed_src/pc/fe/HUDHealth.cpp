@@ -219,50 +219,49 @@ return false;
 
 // ============================================================================
 // [VERIFIED] HUDHealth::vfunc_45 (0x005C6800, 119 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Deactivates the HUD element, or if it remains active, updates four UI entries depending on a flag.
 // ============================================================================
 // bin: pc
 // va: 0x005C6800
 // what: Deactivates the HUD element, or if it remains active, updates four UI entries depending on a flag.
-// tool: claude-haiku
-extern "C" void* __cdecl sub_00430570(void);
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005C6800.cpp --va 0x005C6800 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_45@HUDHealth@@|vfunc_45@HUDHealth@' --size 119
 
-class Ui_005C6800
-{
-public:
-    void sub_004309D0(int a, void* p);
+extern "C" void *__cdecl sub_00430570(void);
+
+class Unk_005C6800 {
+  public:
+    void sub_004309D0(int arg0, void *arg1);
 };
 
-class HUDElement2
-{
-public:
+class HUDElement2 {
+  public:
     bool DeactivateElement(int a1);
 };
 
-class Class_005C6800
-{
-public:
-    bool sub_005C6800(int a1);
-    char m_pad00[0x64];
-    char m_Field64[0x40];
-    char m_pad_a4[0x60];
-    unsigned char m_Field104;
+class Class_005C6800 {
+  public:
+    bool sub_005C6800(int arg0);
+    char m_pad00[0x64];       /* off 0x0 */
+    char m_Field64[0x40];     /* off 0x64 */
+    char m_pad_a4[0x60];      /* off 0xa4 */
+    unsigned char m_Field104; /* off 0x104 */
 };
 
-bool Class_005C6800::sub_005C6800(int a1)
-{
-    if (((HUDElement2*)this)->DeactivateElement(a1)) {
+bool Class_005C6800::sub_005C6800(int arg0) {
+    if (((HUDElement2 *)this)->DeactivateElement(arg0)) {
         return true;
     }
-    Ui_005C6800* ui = (Ui_005C6800*)sub_00430570();
-    ui->sub_004309D0(0x77, this ? (void*)((char*)this + 0x64) : (void*)0);
+    Unk_005C6800 *ptr = (Unk_005C6800 *)sub_00430570();
+    ptr->sub_004309D0(0x77, this ? (void *)m_Field64 : (void *)0);
     if (m_Field104 != 0) {
-        ui->sub_004309D0(0x27, (char*)this + 0x64);
-        ui->sub_004309D0(0x28, (char*)this + 0x64);
+        ptr->sub_004309D0(0x27, m_Field64);
+        ptr->sub_004309D0(0x28, m_Field64);
     } else {
-        ui->sub_004309D0(0x25, (char*)this + 0x64);
-        ui->sub_004309D0(0x26, (char*)this + 0x64);
+        ptr->sub_004309D0(0x25, m_Field64);
+        ptr->sub_004309D0(0x26, m_Field64);
     }
     return false;
 }

@@ -9,44 +9,37 @@
 
 // ============================================================================
 // [VERIFIED] pure3d::Camera::vfunc_30 (0x0069E730, 48 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Copies a stored 64-byte block into place, sets a flag, runs a helper, and bumps a counter.
 // ============================================================================
 // bin: pc
 // va: 0x0069E730
 // what: Copies a stored 64-byte block into place, sets a flag, runs a helper, and bumps a counter.
-// tool: claude-haiku
-// sub_0069E730 (Proto 0x0069E730, 48 bytes)
-struct Helper_0069E730
-{
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0069E730.cpp --va 0x0069E730 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_30@Camera@pure3d@@|vfunc_30@Camera@pure3d@' --size 48
+
+struct Unk_0069E730_2 {
+    int unk00[16]; /* off 0x00 */
     void sub_00660F70();
 };
 
-struct Blk64_0069E730
-{
-    int d[16];
-};
-
-class Class_0069E730
-{
-public:
+class Class_0069E730 {
+  public:
     void sub_0069E730();
-    char m_pad00[0x4C];
-    Blk64_0069E730 m_Field4C; // +0x4C
-    char m_pad50[0x3C];
-    Blk64_0069E730 m_Field8C; // +0x8C
-    char m_pad90[0x3C];
-    bool m_FieldCC; // +0xCC
-    char m_padCD[0xB];
-    int m_FieldD8; // +0xD8
+    char m_pad00[0x4C];       /* off 0x00 */
+    Unk_0069E730_2 m_Field4C; /* off 0x4C */
+    Unk_0069E730_2 m_Field8C; /* off 0x8C */
+    bool m_FieldCC;           /* off 0xCC */
+    char m_padCD[0xB];        /* off 0xCD */
+    int m_FieldD8;            /* off 0xD8 */
 };
 
-void Class_0069E730::sub_0069E730()
-{
-    *(Blk64_0069E730*)((char*)this + 0x4C) = *(Blk64_0069E730*)((char*)this + 0x8C);
-    *(bool*)((char*)this + 0xCC) = true;
-    ((Helper_0069E730*)((char*)this + 0x4C))->sub_00660F70();
-    *(int*)((char*)this + 0xD8) += 1;
+void Class_0069E730::sub_0069E730() {
+    m_Field4C = m_Field8C;
+    m_FieldCC = true;
+    m_Field4C.sub_00660F70();
+    m_FieldD8 += 1;
 }
 
 // ============================================================================

@@ -32,22 +32,25 @@ void* WakeTemplate::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] WakeTemplate::vfunc_10 (0x0061A540, 13 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0061A540
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0061A540.cpp --va 0x0061A540 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_10@WakeTemplate@@|vfunc_10@WakeTemplate@' --size 13
+
 // Same machine code as WakeTemplate::vfunc_11 (Proto 0x001C3E60), which was matched first;
 // its addresses and names were swapped for this function's.
-// bin: proto
-// va: 0x0061A540
-// what: 
-// tool: the portal's starter code (no AI)
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
 // WakeTemplate::vfunc_10 (Proto 0x0061A540, 13 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-class WakeTemplate
-{
-public:
+class WakeTemplate {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -61,19 +64,18 @@ public:
     virtual unsigned short vfunc_10();
     char m_pad04[0x1C];
     unsigned short m_Field20; // +0x20
-    bool m_Field22; // +0x22
+    bool m_Field22;           // +0x22
     char m_pad23[0x5];
     unsigned short m_Field28; // +0x28
 };
 
-unsigned short WakeTemplate::vfunc_10()
-{
-    unsigned short t1;
+unsigned short WakeTemplate::vfunc_10() {
+    unsigned short value;
 
-    t1 = m_Field20;
+    value = m_Field20;
     m_Field22 = true;
-    m_Field28 = t1;
-    return t1;
+    m_Field28 = value;
+    return value;
 }
 
 // ============================================================================

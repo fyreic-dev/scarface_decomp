@@ -39,15 +39,16 @@ extern "C" void __stdcall sub_0053C1A0(int unused, int obj)
 
 // ============================================================================
 // [VERIFIED] AICommands::Cmd_ExitVehicle::vfunc_02 (0x0053CA60, 217 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Checks the associated object and conditionally resets a controller.
 // ============================================================================
 // bin: pc
 // va: 0x0053CA60
 // what: Checks the associated object and conditionally resets a controller.
-// how: read
 // tool: gpt-6.1-sol
-// verify: python portal/verify.py reports/to_submit/pc_0053CA60.cpp --va 0x0053CA60 --bin pc --match 'sub_0053CA60' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0053CA60.cpp --va 0x0053CA60 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_0053CA60 --size 217
+
 // unit: same source as xb 0x0012D030 (sub_0012D030): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
 // origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
@@ -57,72 +58,86 @@ extern "C" void __stdcall sub_0053C1A0(int unused, int obj)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_0053CA60_4 {
     void sub_005859A0();
+};
+
+struct Unk_0053CA60 {
     int sub_005755D0();
+    char pad_00[0x2E8];       /* off 0x0 */
+    Unk_0053CA60_4 field_2E8; /* off 0x2E8 */
+};
+
+struct Unk_0053CA60_2 {
     int sub_00636650();
+};
+
+struct Unk_0053CA60_3 {
     int sub_00637370(int);
+    char pad_00[0x284]; /* off 0x0 */
+    float field_284;    /* off 0x284 */
 };
 
 extern "C" float DAT_00763FFC;
 
-class Class_0053CA60
-{
-public:
+class Class_0053CA60 {
+  public:
     bool sub_0053CA60(int a1, int a2);
     char m_pad00[0x8];
     int m_Field08; // +0x08
 };
 
-bool Class_0053CA60::sub_0053CA60(int a1, int a2)
-{
-    int r_eax, r_edi, r_esi, t1;
+bool Class_0053CA60::sub_0053CA60(int a1, int a2) {
+    int value, index;
+    Unk_0053CA60_3 *ptr;
 
-    r_esi = (int)this;
-    r_eax = ((Object*)a2)->sub_005755D0();
-    if(!r_eax)return true;
-    r_edi = ((Object*)r_eax)->sub_00636650();
-    if (*(float*)(r_edi + 644) < DAT_00763FFC) {
-        r_eax = m_Field08;
-        if (r_eax != 6) {
-            if (!r_eax) goto L_C6;
-            if (r_eax == 7) {
-                r_esi = 1;
+    value = ((Unk_0053CA60 *)a2)->sub_005755D0();
+    if (!value)
+        return true;
+
+    ptr = (Unk_0053CA60_3 *)((Unk_0053CA60_2 *)value)->sub_00636650();
+    if (ptr->field_284 < DAT_00763FFC) {
+        value = m_Field08;
+        if (value != 6 && value != 0) {
+            if (value == 7) {
+                index = 1;
                 do {
-                    r_eax = ((Object*)r_edi)->sub_00637370(r_esi);
-                    if (r_eax) {
-                        ((Object*)r_eax + 744)->sub_005859A0();
+                    value = ptr->sub_00637370(index);
+                    if (value) {
+                        Unk_0053CA60_4 *ptr2 = &((Unk_0053CA60 *)value)->field_2E8;
+                        ptr2->sub_005859A0();
                     }
-                    r_esi += 1;
-                } while (r_esi < 6);
-                r_eax = 1;
-                return r_eax;
+                    index += 1;
+                } while (index < 6);
+                value = 1;
+                return value;
             }
-            if (r_eax == 8) {
-                r_esi = 0;
+            if (value == 8) {
+                index = 0;
                 do {
-                    r_eax = ((Object*)r_edi)->sub_00637370(r_esi);
-                    if (r_eax) {
-                        ((Object*)r_eax + 744)->sub_005859A0();
+                    value = ptr->sub_00637370(index);
+                    if (value) {
+                        Unk_0053CA60_4 *ptr2 = &((Unk_0053CA60 *)value)->field_2E8;
+                        ptr2->sub_005859A0();
                     }
-                    r_esi += 1;
-                } while (r_esi < 6);
-                r_eax = 1;
-                return r_eax;
+                    index += 1;
+                } while (index < 6);
+                value = 1;
+                return value;
             }
-            r_eax = ((Object*)r_edi)->sub_00637370(r_eax);
-            if (!r_eax) goto L_D1;
-            ((Object*)r_eax + 744)->sub_005859A0();
-            r_eax = 1;
-            return r_eax;
+            value = ptr->sub_00637370(value);
+            if (!value)
+                return true;
+            Unk_0053CA60_4 *ptr2 = &((Unk_0053CA60 *)value)->field_2E8;
+            ptr2->sub_005859A0();
+            value = 1;
+            return value;
+        } else {
+            Unk_0053CA60_4 *ptr2 = &((Unk_0053CA60 *)a2)->field_2E8;
+            ptr2->sub_005859A0();
         }
-L_C6:
-        ((Object*)a2 + 744)->sub_005859A0();
     }
-L_D1:
-L_D2:
-    r_eax = 1;
-    return r_eax;
+    value = 1;
+    return value;
 }
 

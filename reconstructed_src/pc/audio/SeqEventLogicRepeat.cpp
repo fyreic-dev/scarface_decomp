@@ -11,12 +11,16 @@
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventLogicRepeat::vfunc_01 (0x006FA8E0, 109 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006FA8E0
-// what: 
-// tool: the portal's starter code (no AI)
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006FA8E0.cpp --va 0x006FA8E0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@SeqEventLogicRepeat@audio@@|vfunc_01@SeqEventLogicRepeat@audio@' --size 109
+
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
 // audio::SeqEventLogicRepeat::vfunc_01 (PC 0x006FA8E0, 109 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -26,9 +30,8 @@ extern "C" bool __cdecl sub_006F33F0(int, int);
 
 namespace audio {
 
-class SeqEventLogicRepeat
-{
-public:
+class SeqEventLogicRepeat {
+  public:
     virtual void vfunc_00();
     virtual int vfunc_01(int a1);
     bool sub_006F5760(int);
@@ -38,29 +41,31 @@ public:
     bool m_Field11; // +0x11
 };
 
-int SeqEventLogicRepeat::vfunc_01(int a1)
-{
-    int r_ebp, r_ebx;
+int SeqEventLogicRepeat::vfunc_01(int arg0) {
+    int value0;
+    int value1;
 
-    r_ebp = (unsigned char)m_Field10;
+    value0 = m_Field10;
     if (m_Field10 == 255) {
-        r_ebp |= -1;
+        value0 |= -1;
     }
-    r_ebx = (unsigned char)m_Field11;
+    value1 = m_Field11;
     if (m_Field11 == 255) {
-        r_ebx |= -1;
+        value1 |= -1;
     }
-    if (sub_006F5760(a1)) {
-        if (!sub_006F5AC0(a1)) goto L_64;
-        if (!sub_006F33F0(a1, r_ebp)) goto L_64;
-        if (!sub_006F33F0(a1, r_ebx)) goto L_64;
-        return 1;
+    if (sub_006F5760(arg0)) {
+        if (sub_006F5AC0(arg0)) {
+            if (sub_006F33F0(arg0, value0)) {
+                if (sub_006F33F0(arg0, value1)) {
+                    return 1;
+                }
+            }
+        }
     }
-L_64:
     return 0;
 }
 
-}
+} // namespace audio
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventLogicRepeat::vfunc_04 (0x006FAAA0, 35 B)

@@ -36,11 +36,15 @@ extern "C" int __fastcall sub_0066F7D0(char* value, int unused, int value2, int 
 
 // ============================================================================
 // [VERIFIED] pure3d::Vector1DOFChannel::vfunc_01 (0x006704C0, 70 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006704C0
-// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006704C0.cpp --va 0x006704C0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@Vector1DOFChannel@pure3d@@|vfunc_01@Vector1DOFChannel@pure3d@' --size 70
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Fable 5.2
 
 // pure3d::Vector1DOFChannel::vfunc_01 (PC 0x006704C0, 70 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -79,8 +83,6 @@ template <class T> inline void Release_01(T*& p)
 
 void Vector1DOFChannel::vfunc_01()
 {
-    int t3;
-
     if (!m_Field0C) {
         sub_0043CE70(m_Field28);
     }

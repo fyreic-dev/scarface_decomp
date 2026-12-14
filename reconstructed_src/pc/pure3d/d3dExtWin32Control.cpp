@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtWin32Control.cpp (38 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtWin32Control.cpp (39 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 38 of 43 functions matched (88.37%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 39 of 43 functions matched (90.70%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -183,19 +183,22 @@ void d3dExtWin32Control::vfunc_05()
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtWin32Control::vfunc_06 (0x0065DE80, 71 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x0065DE80
-// what: 
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0065DE80.cpp --va 0x0065DE80 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_06@d3dExtWin32Control@pure3d@@|vfunc_06@d3dExtWin32Control@pure3d@' --size 71
+
+// origin-what:
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // pure3d::d3dExtWin32Control::vfunc_06 (PC 0x0065DE80, 71 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -258,11 +261,23 @@ struct Object
 
 extern "C" bool DAT_00830A37;
 
+struct Unk_0065DE80_2 {
+    char pad_00[0x218]; /* off 0x0 */
+    void *unk218;       /* off 0x218 */
+};
+
+struct Unk_0065DE80_3 {
+    char pad_00[0x4];     /* off 0x0 */
+    void *unk04;          /* off 0x4 */
+    char pad_08[0x105];   /* off 0x8 */
+    unsigned char unk10d; /* off 0x10d */
+    unsigned char unk10e; /* off 0x10e */
+};
+
 namespace pure3d {
 
-class d3dExtWin32Control
-{
-public:
+class d3dExtWin32Control {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -274,53 +289,67 @@ public:
     int m_Field10; // +0x10
 };
 
-int d3dExtWin32Control::vfunc_06()
-{
-    int t1, t3;
-
-    t1 = *(int*)(m_Field10 + 536);
-    if (*(unsigned char*)(*(int*)(m_Field10 + 536) + 269) != 1) {
-        *(bool*)(t1 + 269) = true;
-        ((Object*)*(int*)(t1 + 4))->vfunc_57(22, 1);
+int d3dExtWin32Control::vfunc_06() {
+    int ptr = (int)((Unk_0065DE80_2 *)m_Field10)->unk218;
+    if (((Unk_0065DE80_3 *)((Unk_0065DE80_2 *)m_Field10)->unk218)->unk10d != 1) {
+        ((Unk_0065DE80_3 *)ptr)->unk10d = true;
+        ((Object *)((Unk_0065DE80_3 *)ptr)->unk04)->vfunc_57(22, 1);
     }
     DAT_00830A37 = true;
-    t3 = *(int*)(m_Field10 + 536);
-    *(bool*)(*(int*)(m_Field10 + 536) + 270) = true;
-    return t3;
+    int result = (int)((Unk_0065DE80_2 *)m_Field10)->unk218;
+    ((Unk_0065DE80_3 *)((Unk_0065DE80_2 *)m_Field10)->unk218)->unk10e = true;
+    return result;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtWin32Control::vfunc_07 (0x0065DED0, 60 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Clears a global flag, then resets pending flags on a linked object and runs its handler if one was set.
 // ============================================================================
 // bin: pc
 // va: 0x0065DED0
 // what: Clears a global flag, then resets pending flags on a linked object and runs its handler if one was set.
-// tool: claude-haiku
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0065DED0.cpp --va 0x0065DED0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_07@d3dExtWin32Control@pure3d@@|vfunc_07@d3dExtWin32Control@pure3d@' --size 60
+
 extern "C" bool DAT_00830A37;
 
-class Inner_0065DED0 {
-public:
+class Unk_0065DED0_3 {
+  public:
     void sub_0064B880();
 };
 
-class Obj_0065DED0 {
-public:
-    void sub_0065DED0();
+struct Unk_0065DED0_2 {
+    Unk_0065DED0_3 *unk00; /* off 0x00 */
+    char pad_04[0x109];    /* off 0x04 */
+    bool unk10D;           /* off 0x10D */
+    bool unk10E;           /* off 0x10E */
 };
 
-void Obj_0065DED0::sub_0065DED0() {
+struct Unk_0065DED0 {
+    char pad_00[0x218];     /* off 0x00 */
+    Unk_0065DED0_2 *unk218; /* off 0x218 */
+};
+
+class Class_0065DED0 {
+  public:
+    void sub_0065DED0();
+    char pad_00[0x10];   /* off 0x00 */
+    Unk_0065DED0 *unk10; /* off 0x10 */
+};
+
+void Class_0065DED0::sub_0065DED0() {
     DAT_00830A37 = false;
-    char* b = *(char**)(*(char**)((char*)this + 0x10) + 0x218);
-    if (*(bool*)(b + 0x10D)) {
-        *(bool*)(b + 0x10D) = false;
-        ((Inner_0065DED0*)*(void**)b)->sub_0064B880();
+    Unk_0065DED0_2 *ptr = unk10->unk218;
+    if (ptr->unk10D) {
+        ptr->unk10D = false;
+        Unk_0065DED0_3 *inner = ptr->unk00;
+        inner->sub_0064B880();
     }
-    char* b2 = *(char**)(*(char**)((char*)this + 0x10) + 0x218);
-    *(bool*)(b2 + 0x10E) = false;
+    unk10->unk218->unk10E = false;
 }
 
 // ============================================================================
@@ -515,19 +544,22 @@ void d3dExtWin32Control::vfunc_18()
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtWin32Control::vfunc_19 (0x0065DFD0, 107 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x0065DFD0
-// what: 
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0065DFD0.cpp --va 0x0065DFD0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_19@d3dExtWin32Control@pure3d@@|vfunc_19@d3dExtWin32Control@pure3d@' --size 107
+
+// origin-what:
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // pure3d::d3dExtWin32Control::vfunc_19 (PC 0x0065DFD0, 107 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -627,9 +659,8 @@ extern "C" void __cdecl sub_005E1BB0(int);
 
 namespace pure3d {
 
-class d3dExtWin32Control
-{
-public:
+class d3dExtWin32Control {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -655,24 +686,44 @@ public:
     int m_Field10; // +0x10
 };
 
-void d3dExtWin32Control::vfunc_19()
-{
-    int r_ebx, r_edi, t3;
+struct Unk_0065DFD0 {
+    char pad_00[0x14];   /* off 0x0 */
+    int unk14;           /* off 0x14 */
+    void *unk18;         /* off 0x18 */
+    char pad_1C[0x4];    /* off 0x1C */
+    int unk20;           /* off 0x20 */
+    int unk24;           /* off 0x24 */
+    unsigned char unk28; /* off 0x28 */
+};
+
+struct Unk_0065DFD0_2 {
+    char pad_00[0x21C]; /* off 0x0 */
+    void *unk21C;       /* off 0x21C */
+};
+
+struct Unk_0065DFD0_3 {
+    char pad_00[0x10]; /* off 0x0 */
+    void *unk10;       /* off 0x10 */
+};
+
+void d3dExtWin32Control::vfunc_19() {
+    int ptr;
+    int ptr2;
+    Unk_0065DFD0 *rec;
 
     vfunc_17();
-    r_edi = *(int*)(*(int*)(m_Field10 + 540) + 16);
-    ((Object*)r_edi)->vfunc_87(*(int*)(m_Field0C + 32));
-    r_ebx = m_Field0C + 20;
-    t3 = m_Field0C;
-    if (!*(int*)(m_Field0C + 20)) {
-        if (*(unsigned char*)(t3 + 40)) goto L_5B;
-        sub_005E1BB0(((Object*)*(int*)(*(int*)(*(int*)(t3 + 24) + 540) + 16))->vfunc_91(*(int*)(t3 + 36), r_ebx));
+    ptr = (int)((Unk_0065DFD0_3 *)((Unk_0065DFD0_2 *)m_Field10)->unk21C)->unk10;
+    ((Object *)ptr)->vfunc_87(((Unk_0065DFD0 *)m_Field0C)->unk20);
+    rec = (Unk_0065DFD0 *)m_Field0C;
+    ptr2 = (int)&rec->unk14;
+    if (!rec->unk14 && !rec->unk28) {
+        sub_005E1BB0(((Object *)(int)((Unk_0065DFD0_3 *)((Unk_0065DFD0_2 *)rec->unk18)->unk21C)->unk10)
+                         ->vfunc_91(rec->unk24, ptr2));
     }
-L_5B:
-    ((Object*)r_edi)->vfunc_92(*(int*)r_ebx);
+    ((Object *)ptr)->vfunc_92(rec->unk14);
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtWin32Control::vfunc_20 (0x0065E040, 5 B)
@@ -1233,18 +1284,21 @@ void Cls::sub_0065E910(int flag)
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtWin32Control::vfunc_36 (0x0065E970, 105 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x0065E970
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0065E970.cpp --va 0x0065E970 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_36@d3dExtWin32Control@pure3d@@|vfunc_36@d3dExtWin32Control@pure3d@' --size 105
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_0065E970 (PC 0x0065E970, 105 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -1318,13 +1372,22 @@ struct Object
     virtual void vfunc_70(int);
 };
 
+struct Unk_0065E970_2 {
+    char pad_00[0x10E]; /* off 0x0 */
+    bool unk10E;        /* off 0x10E */
+};
+
+struct Unk_0065E970 {
+    char pad_00[0x218]; /* off 0x0 */
+    void *unk218;       /* off 0x218 */
+};
+
 extern "C" bool DAT_00830A32;
 extern "C" bool DAT_00830A33;
 extern "C" void __cdecl sub_00652BC0(void);
 
-class Class_0065E970
-{
-public:
+class Class_0065E970 {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -1336,36 +1399,38 @@ public:
     int m_Field10; // +0x10
 };
 
-void Class_0065E970::sub_0065E970(int a1)
-{
-    int r_ecx;
+void Class_0065E970::sub_0065E970(int a1) {
+    int value;
 
-    r_ecx = (int)this;
     vfunc_05();
-    r_ecx = m_Field10;
-    *(bool*)(*(int*)(r_ecx + 536) + 270) = false;
-    r_ecx = m_Field10;
+    value = m_Field10;
+    ((Unk_0065E970_2 *)((Unk_0065E970 *)value)->unk218)->unk10E = false;
+    value = m_Field10;
     if (!a1) {
-        ((Object*)r_ecx)->vfunc_64(1, 1, 1, 1);
+        ((Object *)value)->vfunc_64(1, 1, 1, 1);
         DAT_00830A32 = false;
         sub_00652BC0();
         return;
     }
-    ((Object*)r_ecx)->vfunc_64(1, 1, 1, 1);
-    r_ecx = m_Field10;
-    ((Object*)r_ecx)->vfunc_70(1);
+    ((Object *)value)->vfunc_64(1, 1, 1, 1);
+    value = m_Field10;
+    ((Object *)value)->vfunc_70(1);
     DAT_00830A32 = false;
     DAT_00830A33 = false;
 }
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtWin32Control::vfunc_48 (0x0065EB00, 87 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x0065EB00
-// what: 
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0065EB00.cpp --va 0x0065EB00 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_48@d3dExtWin32Control@pure3d@@|vfunc_48@d3dExtWin32Control@pure3d@' --size 87
+
+// origin-what:
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // pure3d::d3dExtWin32Control::vfunc_48 (PC 0x0065EB00, 87 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -1427,6 +1492,20 @@ struct Object
     virtual int __stdcall vfunc_37(int, int);
     virtual void vfunc_38();
     virtual int __stdcall vfunc_39(int);
+};
+
+// Object reached through m_Field10 (its +0x21C slot holds the next object).
+struct Unk_0065EB00_A
+{
+    char pad_00[0x21C]; /* off 0x0 */
+    void *unk21C;       /* off 0x21C */
+};
+
+// Object whose +0x10 slot holds the Object with the virtual calls.
+struct Unk_0065EB00_B
+{
+    char pad_00[0x10]; /* off 0x0 */
+    void *unk10;       /* off 0x10 */
 };
 
 extern "C" void __cdecl sub_005E1BB0(int);
@@ -1496,11 +1575,12 @@ public:
 
 void d3dExtWin32Control::vfunc_48()
 {
-    int t2;
+    Unk_0065EB00_A *outer = (Unk_0065EB00_A *)m_Field10;
+    Unk_0065EB00_B *mid = (Unk_0065EB00_B *)outer->unk21C;
+    Object *ptr = (Object *)mid->unk10;
 
-    t2 = *(int*)(*(int*)(m_Field10 + 540) + 16);
-    sub_005E1BB0(((Object*)*(int*)(*(int*)(m_Field10 + 540) + 16))->vfunc_37(0, (int)m_Field34));
-    sub_005E1BB0(((Object*)t2)->vfunc_39((int)m_Field30));
+    sub_005E1BB0(ptr->vfunc_37(0, (int)m_Field34));
+    sub_005E1BB0(ptr->vfunc_39((int)m_Field30));
     m_Field34->vfunc_02();
     m_Field30->vfunc_02();
     m_Field18 = false;
@@ -2023,76 +2103,56 @@ void d3dExtXboxControl::vfunc_48(int a1)
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtWin32Control::vfunc_25 (0x0065ED10, 68 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x0065ED10
-// what: 
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0065ED10.cpp --va 0x0065ED10 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_25@d3dExtWin32Control@pure3d@@|vfunc_25@d3dExtWin32Control@pure3d@' --size 68
 
-// pure3d::d3dExtWin32Control::vfunc_25 (PC 0x0065ED10, 68 bytes)
+// sub_0065ED10 (PC 0x0065ED10, 22 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Field10
-{
-    void sub_0064B220(int);
-};
-
 extern "C" bool DAT_007EC4B8;
 extern "C" bool DAT_00830A27;
 extern "C" bool DAT_00830A29;
 
-namespace pure3d {
-
-class d3dExtWin32Control
-{
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17();
-    virtual void vfunc_18();
-    virtual void vfunc_19();
-    virtual void vfunc_20();
-    virtual void vfunc_21();
-    virtual void vfunc_22();
-    virtual void vfunc_23();
-    virtual void vfunc_24();
-    virtual void vfunc_25();
-    void sub_0065E450(int, int);
-    void sub_0065EC50(int);
-    char m_pad04[0xC];
-    Field10* m_Field10; // +0x10
+struct Unk_0065ED10_2 {
+    char pad_00[0x10]; /* off 0x0 */
+    void *unk10;       /* off 0x10 */
 };
 
-void d3dExtWin32Control::vfunc_25()
-{
-    int t1;
+struct Unk_0065ED10 {
+    char pad_00[0x21C]; /* off 0x0 */
+    void *unk21C;       /* off 0x21C */
+};
+
+class Mgr_X {
+  public:
+    void sub_0064B220(int);
+    void sub_0065EC50(int);
+    void sub_0065E450(int, int);
+};
+
+class Class_0065ED10 {
+  public:
+    void sub_0065ED10();
+    char m_pad00[0x10];
+    int m_Field10; // +0x10
+};
+
+void Class_0065ED10::sub_0065ED10() {
+    int value;
 
     DAT_007EC4B8 = true;
     DAT_00830A29 = true;
     DAT_00830A27 = true;
-    t1 = *(int*)(*(int*)((int)m_Field10 + 540) + 16);
-    sub_0065EC50(*(int*)(*(int*)((int)m_Field10 + 540) + 16));
-    m_Field10->sub_0064B220(1);
-    sub_0065E450(t1, 0);
-}
-
+    value = (int)((Unk_0065ED10 *)m_Field10)->unk21C;
+    value = (int)((Unk_0065ED10_2 *)value)->unk10;
+    ((Mgr_X *)this)->sub_0065EC50(value);
+    ((Mgr_X *)(void *)m_Field10)->sub_0064B220(1);
+    ((Mgr_X *)this)->sub_0065E450(value, 0);
 }
 
 // ============================================================================
@@ -2244,18 +2304,21 @@ void Class_0065EE00::sub_0065EE00() {
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtWin32Control::vfunc_43 (0x0065EE50, 136 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x0065EE50
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0065EE50.cpp --va 0x0065EE50 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_43@d3dExtWin32Control@pure3d@@|vfunc_43@d3dExtWin32Control@pure3d@' --size 136
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_0065EE50 (PC 0x0065EE50, 136 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field10
-{
+struct Unk_0065EE50 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -2289,6 +2352,13 @@ struct Field10
     virtual void vfunc_30(float, int, int, int);
     virtual void vfunc_31(int, int, int, int);
     void sub_0064B220(int);
+    char pad_04[0x218]; /* off 0x4 */
+    void *field_21C;    /* off 0x21C */
+};
+
+struct Unk_0065EE50_2 {
+    char pad_00[0x10]; /* off 0x0 */
+    int field_10;      /* off 0x10 */
 };
 
 extern "C" float DAT_007F0D50;
@@ -2296,87 +2366,84 @@ extern "C" bool DAT_00830A26;
 extern "C" bool DAT_00830A27;
 extern "C" bool DAT_00830A29;
 
-class Class_0065EE50
-{
-public:
+class Class_0065EE50 {
+  public:
     void sub_0065EE50();
     void sub_0065E450(int, int);
     void sub_0065EC50(int);
-    char m_pad00[0x10];
-    Field10* m_Field10; // +0x10
-    char m_pad14[0xC];
-    int m_Field20; // +0x20
-    int m_Field24; // +0x24
-    int m_Field28; // +0x28
-    int m_Field2C; // +0x2C
+    char m_pad00[0x10];      /* off 0x0 */
+    Unk_0065EE50 *m_Field10; /* off 0x10 */
+    char m_pad14[0xC];       /* off 0x14 */
+    int m_Field20;           /* off 0x20 */
+    int m_Field24;           /* off 0x24 */
+    int m_Field28;           /* off 0x28 */
+    int m_Field2C;           /* off 0x2C */
 };
 
-void Class_0065EE50::sub_0065EE50()
-{
-    int local_4, t2;
+void Class_0065EE50::sub_0065EE50() {
+    int value;
+    int *field20;
 
     DAT_00830A27 = true;
     DAT_00830A26 = true;
     DAT_00830A29 = true;
     m_Field10->sub_0064B220(1);
-    t2 = *(int*)(*(int*)((int)m_Field10 + 540) + 16);
-    sub_0065EC50(*(int*)(*(int*)((int)m_Field10 + 540) + 16));
-    sub_0065E450(t2, 0);
-    local_4 = (int)(&m_Field20);
+    value = ((Unk_0065EE50_2 *)m_Field10->field_21C)->field_10;
+    sub_0065EC50(((Unk_0065EE50_2 *)m_Field10->field_21C)->field_10);
+    sub_0065E450(value, 0);
+    field20 = &m_Field20;
     m_Field10->vfunc_31((int)(&m_Field20), (int)(&m_Field24), (int)(&m_Field28), (int)(&m_Field2C));
-    m_Field10->vfunc_30(DAT_007F0D50 + *(float*)local_4, m_Field24, m_Field28, m_Field2C);
+    m_Field10->vfunc_30(DAT_007F0D50 + *(float *)field20, m_Field24, m_Field28, m_Field2C);
 }
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtWin32Control::vfunc_04 (0x0065EF40, 83 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Probably clears one state flag, sets three others, then applies the stored value through helper calls.
 // ============================================================================
 // bin: pc
 // va: 0x0065EF40
 // what: Probably clears one state flag, sets three others, then applies the stored value through helper calls.
+// tool: gpt-6.1-sol
 // how: read
-// tool: gemini-4 (high effort)
+// verify: python portal/verify.py reports/to_submit/pc_0065EF40.cpp --va 0x0065EF40 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@d3dExtWin32Control@pure3d@@|vfunc_04@d3dExtWin32Control@pure3d@' --size 83
+
 extern "C" bool DAT_00830A25;
 extern "C" bool DAT_00830A26;
 extern "C" bool DAT_00830A27;
 extern "C" bool DAT_00830A29;
 
-struct Field21C
-{
-    char pad[0x10];
-    int m_Field10;
+struct Unk_0065EF40_2 {
+    char pad_00[0x10]; /* off 0x0 */
+    int m_Field10;     /* off 0x10 */
 };
 
-struct Field10
-{
+struct Unk_0065EF40 {
     void sub_0064B220(int);
-    char pad[0x21C];
-    Field21C* m_Field21C;
+    char pad_00[0x21C];         /* off 0x0 */
+    Unk_0065EF40_2 *m_Field21C; /* off 0x21C */
 };
 
-class Class_0065EF40
-{
-public:
+class Class_0065EF40 {
+  public:
     void sub_0065EF40();
     void sub_0065E080(int);
     void sub_0065EC50(int);
     void sub_0065E450(int, int);
-    char m_pad00[0x10];
-    Field10* m_Field10; // +0x10
+    char m_pad00[0x10];      /* off 0x0 */
+    Unk_0065EF40 *m_Field10; // +0x10
 };
 
-void Class_0065EF40::sub_0065EF40()
-{
+void Class_0065EF40::sub_0065EF40() {
     DAT_00830A25 = false;
     DAT_00830A27 = true;
     DAT_00830A26 = true;
     DAT_00830A29 = true;
-    int t2 = m_Field10->m_Field21C->m_Field10;
-    sub_0065E080(t2);
-    sub_0065EC50(t2);
+    int value = m_Field10->m_Field21C->m_Field10;
+    sub_0065E080(value);
+    sub_0065EC50(value);
     m_Field10->sub_0064B220(1);
-    sub_0065E450(t2, 1);
+    sub_0065E450(value, 1);
 }
 
 // ============================================================================
@@ -2483,6 +2550,83 @@ void Class_0065F030::sub_0065F030()
     ((F)((*(void***)o2)[94]))(o2,0,arr,1);
     ((Class_0065E080*)this)->sub_0065E080(o2);
     ((Class_0065EC50*)this)->sub_0065EC50(o2);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_21 (0x0065F190, 493 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Configures render flags and uploads five four-component parameters using global vectors, weighted color brightness, and a transformed origin.
+// ============================================================================
+// bin: pc
+// va: 0x0065F190
+// what: Configures render flags and uploads five four-component parameters using global vectors, weighted color brightness, and a transformed origin.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Unk_0065F190 {
+ float unk00; /* off 0x0 */
+ float unk04; /* off 0x4 */
+ float unk08; /* off 0x8 */
+ float unk0C; /* off 0xC */
+};
+struct Unk_0065F190_2 {
+ float unk00; /* off 0x0 */
+ volatile float unk04; /* off 0x4 */
+ float unk08; /* off 0x8 */
+ float unk0C; /* off 0xC */
+};
+typedef Unk_0065F190 Vec4;
+namespace math { struct Matrix { void Transform(const Vec4&,Vec4*); }; }
+struct Obj;
+struct VT { void* p[94]; void (__stdcall *set)(Obj*,int,const Vec4*,int); };
+struct Obj { VT*vt; };
+struct Entity { virtual void v0()=0;virtual void v1()=0;virtual void v2()=0;virtual void v3()=0;virtual void v4()=0;virtual void v5()=0;virtual void v6()=0;virtual void v7()=0;virtual void v8()=0;virtual void v9()=0;virtual void v10()=0;virtual void v11()=0;virtual void v12()=0;virtual void v13()=0;virtual void v14()=0;virtual void v15()=0;virtual void v16()=0;virtual void v17()=0;virtual void v18()=0;virtual void v19()=0;virtual void v20()=0;virtual void v21()=0;virtual void v22()=0;virtual void v23()=0;virtual void v24()=0;virtual void v25()=0;virtual void v26()=0;virtual void v27()=0;virtual void v28()=0;virtual void v29()=0;virtual void v30()=0;virtual void v31()=0;virtual void v32()=0;virtual void v33()=0;virtual void v34()=0;virtual void v35()=0;virtual void v36()=0;virtual void v37()=0;virtual void v38()=0;virtual void v39()=0;virtual void v40()=0;virtual void v41()=0;virtual void v42()=0;virtual void v43()=0;virtual void v44()=0;virtual void v45()=0;virtual void v46()=0;virtual void v47()=0;virtual void v48()=0;virtual void v49()=0;virtual void v50()=0;virtual void v51()=0;virtual void v52()=0;virtual void v53()=0;virtual void v54()=0;virtual void v55()=0;virtual void v56()=0;virtual void v57()=0;virtual void v58()=0;virtual void v59()=0;virtual void v60()=0;virtual void v61()=0;virtual void v62()=0;virtual void v63()=0;virtual void finish(int,int,int,int)=0;virtual void v65()=0;virtual void v66()=0;virtual void v67()=0;virtual void v68()=0;virtual void v69()=0;virtual void v70()=0;virtual void v71()=0;virtual void v72()=0;virtual void v73()=0;virtual void v74()=0;virtual void v75()=0;virtual void v76()=0;virtual void v77()=0;virtual void v78()=0;virtual void v79()=0;virtual void v80()=0;virtual void v81()=0;virtual void v82()=0;virtual void v83()=0;virtual void v84()=0;virtual void v85()=0;virtual void v86()=0;virtual void v87()=0;virtual void v88()=0;virtual void v89()=0;virtual void v90()=0;virtual void v91()=0;virtual void v92()=0;virtual void v93()=0;virtual void v94()=0;virtual void v95()=0;virtual void v96()=0;virtual void v97()=0;virtual void v98()=0;virtual void v99()=0;virtual void v100()=0;virtual void v101()=0;virtual void v102()=0;virtual void v103()=0;virtual void v104()=0;virtual void v105()=0;virtual void v106()=0;virtual void v107()=0;virtual void v108()=0;virtual void v109()=0;virtual void v110()=0;virtual void v111()=0;virtual void v112()=0;virtual math::Matrix* get()=0; char pad[0x218]; struct Link {char pad[16];Obj*obj;}*link; void sub_0064B220(int); };
+struct Self { char pad[16]; Entity*entity; void sub_0065E080(Obj*);void sub_0065EC50(Obj*);void sub_0065E450(Obj*,int);void sub_0065F190(); };
+extern "C" { extern unsigned char DAT_00830A25,DAT_00830A27,DAT_00830A26,DAT_00830A29; extern float DAT_007F0D7C,DAT_007EC4F0,DAT_007EC4F4,DAT_007EC4F8,DAT_007359B0,DAT_007EC4A4,DAT_007EC4A8,DAT_007EC4AC; extern unsigned DAT_00830A50; extern unsigned char DAT_00830A52; }
+void Self::sub_0065F190(){
+ DAT_00830A25=0;
+ DAT_00830A27=1;
+ DAT_00830A26=1;
+ DAT_00830A29=1;
+ Obj*obj=entity->link->obj;
+ sub_0065E080(obj);
+ sub_0065EC50(obj);
+ entity->sub_0064B220(1);
+ sub_0065E450(obj,1);
+ Unk_0065F190 a;
+ a.unk00=0;
+ a.unk04=1;
+ a.unk08=0;
+ a.unk0C=DAT_007F0D7C;
+ obj->vt->set(obj,0x46,&a,1);
+ Unk_0065F190_2 b;
+ b.unk00=-DAT_007EC4F0;
+ b.unk04=-DAT_007EC4F4;
+ b.unk08=-DAT_007EC4F8;
+ int k=((int)(DAT_00830A50&255)*29>>8)+((int)((DAT_00830A50>>8)&255)*149>>8)+((int)DAT_00830A52*76>>8);
+ b.unk0C=(float)k*b.unk04*DAT_007359B0;
+ obj->vt->set(obj,0x47,(Vec4*)&b,1);
+ Unk_0065F190 c;
+ c.unk00=DAT_007EC4A4;
+ c.unk04=DAT_007EC4A8;
+ c.unk08=DAT_007EC4AC;
+ c.unk0C=1;
+ obj->vt->set(obj,0x49,&c,1);
+ Unk_0065F190 origin;
+ origin.unk00=0;
+ origin.unk04=0;
+ origin.unk08=0;
+ origin.unk0C=1;
+ Unk_0065F190 out;
+ entity->get()->Transform(origin,&out);
+ obj->vt->set(obj,0x48,&out,1);
+ Unk_0065F190 d;
+ d.unk00=3600.0f;
+ d.unk04=0.00027777778f;
+ d.unk08=0.3f;
+ d.unk0C=0.0001f;
+ obj->vt->set(obj,0x4a,&d,1);
+ entity->finish(1,1,1,0);
 }
 
 // ============================================================================

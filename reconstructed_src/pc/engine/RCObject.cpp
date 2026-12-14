@@ -127,24 +127,40 @@ RCObject* RCObject::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] RCObject::vfunc_29 (0x00443580, 74 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00443580.cpp --va 0x00443580 --bin pc --match 'vfunc_29@RCObject@@|vfunc_29@RCObject@'
 // bin: pc
 // va: 0x00443580
-// unit: byte twin of xb 0x0002A880 (RCObject::vfunc_29): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00443580.cpp --va 0x00443580 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_29@RCObject@@|vfunc_29@RCObject@' --size 74
 
-// RCObject::vfunc_29 (0x0002A880, 74 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// unit: byte twin of xb 0x0002A880 (RCObject::vfunc_29): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+struct Unk_00443580 {
+    char pad_00[0x34]; /* off 0x00 */
+    int unk34;         /* off 0x34 */
+    char pad_38[0x2C]; /* off 0x38 */
+    int unk64;         /* off 0x64 */
+    int unk68;         /* off 0x68 */
+    int unk6C;         /* off 0x6C */
+    char pad_70[0x38]; /* off 0x70 */
+    int unkA8;         /* off 0xA8 */
+    int unkAC;         /* off 0xAC */
+};
+
+struct Unk_00443580_2 {
+    int unk00; /* off 0x00 */
+    int unk04; /* off 0x04 */
+    int unk08; /* off 0x08 */
+};
 
 extern "C" int __cdecl sub_00420870(int, int);
 extern "C" void __cdecl sub_00462370(int, int);
 
-class RCObject
-{
-public:
+class RCObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -177,32 +193,34 @@ public:
     virtual int vfunc_29(int a1);
 };
 
-int RCObject::vfunc_29(int a1)
-{
-    int r_eax, r_esi;
+int RCObject::vfunc_29(int a1) {
+    Unk_00443580 *self = (Unk_00443580 *)this;
+    Unk_00443580_2 *ptr = (Unk_00443580_2 *)a1;
+    int result;
 
-    r_eax = a1;
-    r_esi = (int)this;
-    *(int*)(r_esi + 100) = *(int*)r_eax;
-    *(int*)(r_esi + 104) = *(int*)(r_eax + 4);
-    r_eax = *(int*)(r_eax + 8);
-    *(int*)(r_esi + 108) = r_eax;
-    r_eax = *(int*)(r_esi + 168);
-    if (r_eax) {
-        sub_00462370(r_eax, r_esi + 52);
+    self->unk64 = ptr->unk00;
+    self->unk68 = ptr->unk04;
+    self->unk6C = ptr->unk08;
+    if (self->unkA8) {
+        sub_00462370(self->unkA8, (int)&self->unk34);
     }
-    r_eax = *(int*)(r_esi + 172);
-    if (r_eax) {
-        r_esi += 52;
-        r_eax = sub_00420870(r_eax, r_esi);
+    result = self->unkAC;
+    if (result) {
+        result = sub_00420870(result, (int)&self->unk34);
     }
-    return r_eax;
+    return result;
 }
 
 // ============================================================================
 // [VERIFIED] RCObject::vfunc_30 (0x004435D0, 63 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x004435D0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004435D0.cpp --va 0x004435D0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_30@RCObject@@|vfunc_30@RCObject@' --size 63
+
 // Same machine code as RCObject::vfunc_30 (0x0002A8D0), which was matched first;
 // its addresses and names were swapped for this function's.
 // RCObject::vfunc_30 (0x004435D0, 63 bytes)
@@ -213,9 +231,8 @@ extern "C" int __cdecl sub_00420870(int, int);
 extern "C" void __stdcall sub_00442160(int);
 extern "C" void __cdecl sub_00462370(int, int);
 
-class RCObject
-{
-public:
+class RCObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -249,29 +266,40 @@ public:
     virtual int vfunc_30(int a1);
 };
 
-int RCObject::vfunc_30(int a1)
-{
-    int r_eax, r_esi;
+struct Unk_004435D0 {
+    char pad_00[0x34]; /* off 0x0 */
+    int unk34;         /* off 0x34 */
+    char pad_38[0x70]; /* off 0x38 */
+    int unkA8;         /* off 0xA8 */
+    int unkAC;         /* off 0xAC */
+};
 
-    r_eax = a1;
-    r_esi = (int)this;
+int RCObject::vfunc_30(int a1) {
+    Unk_004435D0 *self = (Unk_004435D0 *)this;
+    int value;
+
     sub_00442160(a1);
-    r_eax = *(int*)(r_esi + 168);
-    if (r_eax) {
-        sub_00462370(r_eax, r_esi + 52);
+    value = self->unkA8;
+    if (value) {
+        sub_00462370(value, (int)&self->unk34);
     }
-    r_eax = *(int*)(r_esi + 172);
-    if (r_eax) {
-        r_esi += 52;
-        r_eax = sub_00420870(r_eax, r_esi);
+    value = self->unkAC;
+    if (value) {
+        value = sub_00420870(value, (int)&self->unk34);
     }
-    return r_eax;
+    return value;
 }
 
 // ============================================================================
 // [VERIFIED] RCObject::vfunc_32 (0x00443610, 63 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00443610
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00443610.cpp --va 0x00443610 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_32@RCObject@@|vfunc_32@RCObject@' --size 63
+
 // Same machine code as RCObject::vfunc_30 (0x0002A8D0), which was matched first;
 // its addresses and names were swapped for this function's.
 // RCObject::vfunc_32 (0x00443610, 63 bytes)
@@ -282,9 +310,8 @@ extern "C" int __cdecl sub_00420870(int, int);
 extern "C" void __stdcall sub_00442090(int);
 extern "C" void __cdecl sub_00462370(int, int);
 
-class RCObject
-{
-public:
+class RCObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -320,23 +347,28 @@ public:
     virtual int vfunc_32(int a1);
 };
 
-int RCObject::vfunc_32(int a1)
-{
-    int r_eax, r_esi;
+struct Unk_00443610 {
+    char pad_00[0x34]; /* off 0x0 */
+    int unk34;         /* off 0x34 */
+    char pad_38[0x70]; /* off 0x38 */
+    int unkA8;         /* off 0xA8 */
+    int unkAC;         /* off 0xAC */
+};
 
-    r_eax = a1;
-    r_esi = (int)this;
+int RCObject::vfunc_32(int a1) {
+    Unk_00443610 *self = (Unk_00443610 *)this;
+    int value;
+
     sub_00442090(a1);
-    r_eax = *(int*)(r_esi + 168);
-    if (r_eax) {
-        sub_00462370(r_eax, r_esi + 52);
+    value = self->unkA8;
+    if (value) {
+        sub_00462370(value, (int)&self->unk34);
     }
-    r_eax = *(int*)(r_esi + 172);
-    if (r_eax) {
-        r_esi += 52;
-        r_eax = sub_00420870(r_eax, r_esi);
+    value = self->unkAC;
+    if (value) {
+        value = sub_00420870(value, (int)&self->unk34);
     }
-    return r_eax;
+    return value;
 }
 
 // ============================================================================

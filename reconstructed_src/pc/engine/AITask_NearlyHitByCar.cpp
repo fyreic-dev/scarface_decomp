@@ -86,28 +86,31 @@ void AITask_NearlyHitByCar::vfunc_49()
 
 // ============================================================================
 // [VERIFIED] AITask_NearlyHitByCar::vfunc_45 (0x0052ED90, 57 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0052ED90
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0052ED90.cpp --va 0x0052ED90 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_45@AITask_NearlyHitByCar@@|vfunc_45@AITask_NearlyHitByCar@' --size 57
+
 // Same machine code as AITask_NearlyHitByCar::vfunc_45 (0x001227A0), which was matched first;
 // its addresses and names were swapped for this function's.
 // AITask_NearlyHitByCar::vfunc_45 (0x0052ED90, 57 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field58
-{
+struct Field58 {
     int sub_00401240();
     bool sub_00401260();
 };
 
-struct Field78
-{
+struct Field78 {
     bool sub_00401220();
 };
 
-class AITask_NearlyHitByCar
-{
-public:
+class AITask_NearlyHitByCar {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -160,14 +163,14 @@ public:
     Field78 m_Field78; // +0x78
 };
 
-int AITask_NearlyHitByCar::vfunc_45()
-{
+int AITask_NearlyHitByCar::vfunc_45() {
     if (m_Field58.sub_00401260()) {
-        if (m_Field58.sub_00401240() >= 250) goto L_34;
-        if (!m_Field78.sub_00401220()) goto L_34;
-        return 1;
+        if (m_Field58.sub_00401240() < 250) {
+            if (m_Field78.sub_00401220()) {
+                return 1;
+            }
+        }
     }
-L_34:
     return 0;
 }
 

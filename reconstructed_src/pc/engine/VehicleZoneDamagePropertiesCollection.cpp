@@ -61,50 +61,54 @@ VehicleZoneDamagePropertiesCollection* VehicleZoneDamagePropertiesCollection::vf
 
 // ============================================================================
 // [VERIFIED] VehicleZoneDamagePropertiesCollection::vfunc_04 (0x0062C190, 79 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Walks 30 slots and, for each filled slot, sends a computed value from its lookup to the paired object.
 // ============================================================================
 // bin: pc
 // va: 0x0062C190
 // what: Walks 30 slots and, for each filled slot, sends a computed value from its lookup to the paired object.
+// tool: gemini-4 (high effort)
 // how: read
-// tool: claude-haiku
+// verify: python portal/verify.py reports/to_submit/pc_0062C190.cpp --va 0x0062C190 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@VehicleZoneDamagePropertiesCollection@@|vfunc_04@VehicleZoneDamagePropertiesCollection@' --size 79
+
 extern "C" char DAT_007B8C70[];
 extern "C" char DAT_007E917C[];
 extern "C" void __stdcall sub_004444D0(int);
 extern "C" int __cdecl sub_004447B0(int);
 extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
 
-struct Object_0062C190
-{
+struct Unk_0062C190_2 {
     void sub_004BF5B0(int);
 };
 
-class Class_0062C190
-{
-public:
-    void sub_0062C190(int a1);
-    char m_pad00[0x20];
+struct Unk_0062C190 {
+    int unk00;            // +0x00
+    Unk_0062C190_2 unk04; // +0x04
 };
 
-void Class_0062C190::sub_0062C190(int a1)
-{
-    char* esi;
-    int edi;
-    int t2;
-    int t3;
+class Class_0062C190 {
+  public:
+    void sub_0062C190(int arg0);
+    char m_pad00[0x20];         // +0x00
+    Unk_0062C190 m_Field20[30]; // +0x20
+};
 
-    sub_004444D0(a1);
-    esi = (char*)this + 0x20;
-    edi = 30;
+void Class_0062C190::sub_0062C190(int arg0) {
+    Unk_0062C190 *ptr;
+    int count;
+    int value;
+
+    sub_004444D0(arg0);
+    ptr = m_Field20;
+    count = 30;
     do {
-        t2 = *(int*)esi;
-        if (t2) {
-            t3 = sub_004447B0(t2);
-            ((Object_0062C190*)(esi + 4))->sub_004BF5B0(sub_007027CC(t3, 0, (int)DAT_007B8C70, (int)DAT_007E917C, 0));
+        if (ptr->unk00) {
+            Unk_0062C190_2 *item = &ptr->unk04;
+            value = sub_004447B0(ptr->unk00);
+            item->sub_004BF5B0(sub_007027CC(value, 0, (int)DAT_007B8C70, (int)DAT_007E917C, 0));
         }
-        esi += 8;
-        edi -= 1;
-    } while (edi);
+        ptr++;
+        count--;
+    } while (count);
 }
 

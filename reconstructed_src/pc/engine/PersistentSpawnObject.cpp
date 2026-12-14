@@ -177,17 +177,22 @@ void Class_005FCA40::sub_005FCA40(const float* a1)
 
 // ============================================================================
 // [VERIFIED] PersistentSpawnObject::vfunc_50 (0x005FCB20, 47 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005FCB20
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005FCB20.cpp --va 0x005FCB20 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_50@PersistentSpawnObject@@|vfunc_50@PersistentSpawnObject@' --size 47
+
 // Same machine code as PersistentSpawnObject::vfunc_50 (0x001E37B0), which was matched first;
 // its addresses and names were swapped for this function's.
 // PersistentSpawnObject::vfunc_50 (0x005FCB20, 47 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-class PersistentSpawnObject
-{
-public:
+class PersistentSpawnObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -249,14 +254,21 @@ public:
     int m_Field6C; // +0x6C
 };
 
-bool PersistentSpawnObject::vfunc_50(int a1, int a2, int a3, int a4, int a5)
-{
-    *(int*)a2 = m_Field64;
-    *(int*)(a2 + 4) = m_Field68;
-    *(int*)(a2 + 8) = m_Field6C;
-    *(int*)a3 = m_Field54;
-    *(int*)(a3 + 4) = m_Field58;
-    *(int*)(a3 + 8) = m_Field5C;
+struct Unk_005FCB20 {
+    int unk00; /* off 0x0 */
+    int unk04; /* off 0x4 */
+    int unk08; /* off 0x8 */
+};
+
+bool PersistentSpawnObject::vfunc_50(int a1, int a2, int a3, int a4, int a5) {
+    Unk_005FCB20 *out2 = (Unk_005FCB20 *)a2;
+    Unk_005FCB20 *out3 = (Unk_005FCB20 *)a3;
+    out2->unk00 = m_Field64;
+    out2->unk04 = m_Field68;
+    out2->unk08 = m_Field6C;
+    out3->unk00 = m_Field54;
+    out3->unk04 = m_Field58;
+    out3->unk08 = m_Field5C;
     return true;
 }
 

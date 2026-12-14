@@ -11,12 +11,16 @@
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dSpecularShader::vfunc_24 (0x00706680, 20 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x00706680
-// what: 
-// tool: the portal's starter code (no AI)
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00706680.cpp --va 0x00706680 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_24@d3dSpecularShader@pure3d@@|vfunc_24@d3dSpecularShader@pure3d@' --size 20
+
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
 // pure3d::d3dSpecularShader::vfunc_24 (PC 0x00706680, 20 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -28,9 +32,8 @@ extern "C" unsigned char DAT_00830A19;
 
 namespace pure3d {
 
-class d3dSpecularShader
-{
-public:
+class d3dSpecularShader {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -58,18 +61,17 @@ public:
     virtual int vfunc_24();
 };
 
-int d3dSpecularShader::vfunc_24()
-{
-    int r_eax;
+int d3dSpecularShader::vfunc_24() {
+    int result;
 
-    r_eax = (int)DAT_007376F4;
+    result = (int)DAT_007376F4;
     if (!DAT_00830A19) {
-        r_eax = (int)DAT_007680D8;
+        result = (int)DAT_007680D8;
     }
-    return r_eax;
+    return result;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dSpecularShader::vfunc_04 (0x007066A0, 6 B)

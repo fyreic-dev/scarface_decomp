@@ -9,16 +9,21 @@
 
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<LightingTemplate>::vfunc_01 (0x00618050, 42 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00618050
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00618050.cpp --va 0x00618050 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@?$ConcreteClassRep@VLightingTemplate@@@@|vfunc_01@?$ConcreteClassRep@VLightingTemplate@@@|vfunc_01@?$ConcreteClassRep@ULightingTemplate@@@' --size 42
+
 // Same machine code as ConcreteClassRep<GameSetObject>::vfunc_01 (0x0002D730), which was matched first;
 // its addresses and names were swapped for this function's.
 // ConcreteClassRep<LightingTemplate>::vfunc_01 (0x00618050, 42 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_006164F0(int, int);
 };
 
@@ -26,22 +31,20 @@ extern "C" int __cdecl sub_0043CE20(int, int);
 
 class LightingTemplate;
 
-template <class T0> class ConcreteClassRep
-{
-public:
+template <class T0> class ConcreteClassRep {
+  public:
     virtual void vfunc_00();
     virtual int vfunc_01();
     char m_pad04[0x24];
     char m_Field28; // +0x28
 };
 
-template <> int ConcreteClassRep<LightingTemplate>::vfunc_01()
-{
-    int t2;
+template <> int ConcreteClassRep<LightingTemplate>::vfunc_01() {
+    int value;
 
-    t2 = sub_0043CE20(48, m_Field28);
-    if (t2) {
-        return ((Object*)t2)->sub_006164F0(0, m_Field28);
+    value = sub_0043CE20(48, m_Field28);
+    if (value) {
+        return ((Object *)value)->sub_006164F0(0, m_Field28);
     }
     return 0;
 }

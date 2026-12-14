@@ -37,37 +37,38 @@ void T::sub_0066FC70(int idx, float* f, Ent* out) throw(...)
 
 // ============================================================================
 // [VERIFIED] pure3d::QuaternionChannel::vfunc_04 (0x00671ED0, 42 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x00671ED0
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00671ED0.cpp --va 0x00671ED0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@QuaternionChannel@pure3d@@|vfunc_04@QuaternionChannel@pure3d@' --size 42
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_00671ED0 (PC 0x00671ED0, 42 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_006626E0(int);
 };
 
-class Class_00671ED0
-{
-public:
+class Class_00671ED0 {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
     virtual void vfunc_03(int, int, int);
-    void sub_00671ED0(int a1, int a2, int a3);
+    void sub_00671ED0(int arg0, int arg1, int arg2);
 };
 
-void Class_00671ED0::sub_00671ED0(int a1, int a2, int a3)
-{
-    char local_10[16];
+void Class_00671ED0::sub_00671ED0(int arg0, int arg1, int arg2) {
+    char scratch[16];
 
-    vfunc_03(a1, a2, (int)(&local_10));
-    ((Object*)(int)(&local_10))->sub_006626E0(a3);
+    vfunc_03(arg0, arg1, (int)(&scratch));
+    ((Object *)(int)(&scratch))->sub_006626E0(arg2);
 }
 
 // ============================================================================

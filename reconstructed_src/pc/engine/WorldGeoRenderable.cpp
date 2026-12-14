@@ -63,28 +63,29 @@ bool WorldGeoRenderable::vfunc_15(int a1)
 
 // ============================================================================
 // [VERIFIED] renderer::WorldGeoRenderable::vfunc_14 (0x00471510, 54 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00471510.cpp --va 0x00471510 --bin pc --match 'vfunc_14@WorldGeoRenderable@renderer@@|vfunc_14@WorldGeoRenderable@renderer@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00471510
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00471510.cpp --va 0x00471510 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_14@WorldGeoRenderable@renderer@@|vfunc_14@WorldGeoRenderable@renderer@' --size 54
+
 // unit: same source as xb 0x00055D30 (renderer::WorldGeoRenderable::vfunc_14): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // renderer::WorldGeoRenderable::vfunc_14 (0x00055D30, 56 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_00458EA0();
 };
 
 namespace renderer {
 
-class WorldGeoRenderable
-{
-public:
+class WorldGeoRenderable {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -107,25 +108,23 @@ public:
     int m_Field9C; // +0x9C
 };
 
-void WorldGeoRenderable::vfunc_14()
-{
-    int r_eax, r_ebx, r_edi;
+void WorldGeoRenderable::vfunc_14() {
+    int index;
+    int offset;
 
-    r_eax = m_Field9C;
-    r_edi = 0;
-    if (r_eax > 0) {
-        r_ebx = 0;
+    index = 0;
+    if (m_Field9C > 0) {
+        offset = 0;
         do {
-            ((Object*)m_Field94 + r_ebx)->sub_00458EA0();
-            r_eax = m_Field9C;
-            r_edi += 1;
-            r_ebx += 32;
-        } while (r_edi < r_eax);
+            ((Object *)m_Field94 + offset)->sub_00458EA0();
+            index += 1;
+            offset += 32;
+        } while (index < m_Field9C);
     }
     sub_00473C80();
 }
 
-}
+} // namespace renderer
 
 // ============================================================================
 // [VERIFIED] renderer::WorldGeoRenderable::vfunc_08 (0x00471570, 67 B)

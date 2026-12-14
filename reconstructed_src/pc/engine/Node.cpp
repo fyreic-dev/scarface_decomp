@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Node.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Node.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 8 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -91,16 +89,19 @@ extern "C" void __fastcall sub_00643F20(char* value, int unused)
 
 // ============================================================================
 // [VERIFIED] fight::Node::vfunc_08 (0x00643F50, 58 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00643F50
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00643F50.cpp --va 0x00643F50 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@Node@fight@@|vfunc_08@Node@fight@' --size 58
+
 // Same machine code as fight::Node::vfunc_08 (Proto 0x001F8BF0), which was matched first;
 // its addresses and names were swapped for this function's.
 // fight::Node::vfunc_08 (Proto 0x00643F50, 58 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -136,9 +137,8 @@ extern "C" void __cdecl sub_006455B0(void);
 
 namespace fight {
 
-class Node
-{
-public:
+class Node {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -153,40 +153,41 @@ public:
     int m_Field30; // +0x30
 };
 
-bool Node::vfunc_08()
-{
-    int r_ebp, r_ebx, t2;
+bool Node::vfunc_08() {
+    int count;
+    int i;
 
     sub_006455B0();
-    r_ebp = m_Field2C;
-    r_ebx = 0;
-    if (r_ebp > 0) {
-        do {
-            t2 = *(int*)(m_Field30 + (r_ebx * 4));
-            if (*(int*)(m_Field30 + (r_ebx * 4))) {
-                ((Object*)t2)->vfunc_28((int)this);
-                ((Object*)t2)->vfunc_09((int)this);
-            }
-            r_ebx += 1;
-        } while (r_ebx < r_ebp);
+    count = m_Field2C;
+    for (i = 0; i < count; i++) {
+        Object *ptr = ((Object **)m_Field30)[i];
+        if (ptr) {
+            ptr->vfunc_28((int)this);
+            ptr->vfunc_09((int)this);
+        }
     }
     return true;
 }
 
-}
+} // namespace fight
 
 // ============================================================================
 // [VERIFIED] fight::Node::vfunc_09 (0x00643F90, 43 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00643F90
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00643F90.cpp --va 0x00643F90 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_09@Node@fight@@|vfunc_09@Node@fight@' --size 43
+
 // Same machine code as fight::Node::vfunc_09 (Proto 0x001F8C30), which was matched first;
 // its addresses and names were swapped for this function's.
 // fight::Node::vfunc_09 (Proto 0x00643F90, 43 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -202,9 +203,8 @@ struct Object
 
 namespace fight {
 
-class Node
-{
-public:
+class Node {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -221,23 +221,15 @@ public:
     int m_Field30; // +0x30
 };
 
-bool Node::vfunc_09()
-{
-    int r_esi;
-
-    r_esi = m_Field2C;
-    r_esi -= 1;
-    if (r_esi >= 0) {
-        do {
-            ((Object*)*(int*)(m_Field30 + (r_esi * 4)))->vfunc_10((int)this);
-            r_esi -= 1;
-        } while (r_esi >= 0);
+bool Node::vfunc_09() {
+    for (int index = m_Field2C - 1; index >= 0; --index) {
+        ((Object *)*(int *)(m_Field30 + (index * 4)))->vfunc_10((int)this);
     }
     sub_006455E0();
     return true;
 }
 
-}
+} // namespace fight
 
 // ============================================================================
 // [VERIFIED] fight::Node::vfunc_11 (0x00643FC0, 84 B)
@@ -390,6 +382,112 @@ extern "C" bool __fastcall sub_00644020(char* self, int edx_unused, int a4, int 
     }
     t1031 = false;
     return (bool)(t1031);
+}
+
+// ============================================================================
+// [VERIFIED] fight::Node::vfunc_13 (0x00644470, 544 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Parses one of four declaration types, stores its name and capacities, clears prior entries, reads nested declarations, and handles errors.
+// ============================================================================
+// bin: pc
+// va: 0x00644470
+// what: Parses one of four declaration types, stores its name and capacities, clears prior entries, reads nested declarations, and handles errors.
+// tool: claude-haiku
+// how: read
+
+struct Elem { virtual void a(); virtual void update(); };
+namespace choreo {
+struct ScriptReader {
+    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
+    virtual bool f4(); virtual void f5(); virtual void f6(); virtual void f7(int);
+    virtual void f8(); virtual void f9(); virtual void f10();
+    virtual void f11(unsigned, void*, unsigned, unsigned);
+    virtual void f12(int, float*, unsigned);
+    void HandleError();
+    bool sub_00647E00(int v);
+};
+}
+struct Arr {
+    int x0; unsigned count; Elem** items;
+    void sub_006448F0(int g, choreo::ScriptReader* r);
+};
+struct Sub4 {
+    int v;
+    void sub_00643E60(int x);
+};
+struct Outer {
+    virtual void g0(); virtual void g1(); virtual void g2(); virtual void g3();
+    virtual void g4(); virtual void g5(); virtual void g6(float*);
+    int d4[3];
+    Arr arr;
+    Sub4 s1c;
+    int f20;
+    int p24;
+    Sub4 s28;
+    int f2c;
+    int f30;
+    int f34;
+    bool sub_00644470(choreo::ScriptReader* esi);
+    void sub_006442D0(choreo::ScriptReader* r, int x);
+    void sub_00645A20(choreo::ScriptReader* r, int x);
+};
+extern "C" int DAT_00830420;
+extern "C" int DAT_0083040C;
+extern "C" int DAT_00830410;
+extern "C" int DAT_0083041C;
+extern "C" int DAT_00830418;
+extern "C" int DAT_007EB8C4;
+extern "C" int DAT_007EB8C8;
+extern "C" int DAT_007EB8CC;
+extern "C" int DAT_007EB8D0;
+extern "C" int DAT_007EB8D8;
+extern "C" int DAT_007EB8DC;
+extern "C" int DAT_007EB8E0;
+extern "C" int DAT_007EB8E4;
+
+bool Outer::sub_00644470(choreo::ScriptReader* esi) {
+    unsigned i;
+    Arr* p;
+    float fx, fy;
+    char buf[0x100];
+    if (!esi->f4()) return false;
+    if (!(esi->sub_00647E00(DAT_00830420) || esi->sub_00647E00(DAT_0083040C) ||
+          esi->sub_00647E00(DAT_00830410) || esi->sub_00647E00(DAT_0083041C)))
+        return false;
+    if (esi->sub_00647E00(DAT_00830420)) {
+        esi->f7(DAT_007EB8C4);
+        this->f34 = 0;
+    } else if (esi->sub_00647E00(DAT_0083040C)) {
+        esi->f7(DAT_007EB8C8);
+        this->f34 = 1;
+    } else if (esi->sub_00647E00(DAT_00830410)) {
+        esi->f7(DAT_007EB8CC);
+        this->f34 = 2;
+    } else if (esi->sub_00647E00(DAT_0083041C)) {
+        esi->f7(DAT_007EB8D0);
+        this->f34 = 3;
+    }
+    esi->f11(DAT_007EB8D8, buf, 0x100, 0);
+    this->g6((float*)buf);
+    fx = 0;
+    esi->f12(DAT_007EB8DC, &fx, 0);
+    fy = 0;
+    esi->f12(DAT_007EB8E0, &fy, 0);
+    esi->f4();
+    this->s28.sub_00643E60((int)fx + this->f2c);
+    this->s1c.sub_00643E60((int)fy + this->f20);
+    p = &this->arr;
+    for (i = p->count - 1; (int)i >= 0; --i)
+        p->items[i]->update();
+    p->count = 0;
+    if (esi->f4()) {
+        if (esi->sub_00647E00(DAT_00830418))
+            p->sub_006448F0(DAT_007EB8E4, esi);
+    }
+    this->sub_006442D0(esi, -1);
+    this->sub_00645A20(esi, -1);
+    esi->f8();
+    esi->HandleError();
 }
 
 // ============================================================================

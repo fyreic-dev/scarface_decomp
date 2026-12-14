@@ -70,104 +70,112 @@ int Class_0043EDC0::sub_0043EDC0(int a1, int a2)
 
 // ============================================================================
 // [VERIFIED] NISManager::vfunc_02 (0x0043FB50, 209 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Runs the cutscene manager's update for this frame, calling the step that matches its current state.
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0043FB50.cpp --va 0x0043FB50 --bin pc --match 'vfunc_02@NISManager@@|vfunc_02@NISManager@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x0043FB50
 // what: Runs the cutscene manager's update for this frame, calling the step that matches its current state.
-// how: twin
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0043FB50.cpp --va 0x0043FB50 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_02@NISManager@@|vfunc_02@NISManager@' --size 209
+
+// origin-what: Runs the cutscene manager's update for this frame, calling the step that matches its current state.
+// origin-how: twin
 // unit: same source as xb 0x000CD660 (NISManager::vfunc_02): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+// origin-tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
 
 extern "C" unsigned char DAT_0080AC04[];
 extern "C" unsigned char DAT_00825A78[];
 extern "C" unsigned char DAT_008234F4[];
-struct C_000cbd90 { void sub_0043E270(unsigned int, unsigned int); };
-struct C_000cbe10 { void sub_0043E2F0(unsigned int, unsigned int); };
-struct C_000cc2e0 { void sub_0043E7E0(unsigned int, unsigned int); };
-struct C_000cc420 { int sub_0043EA50(unsigned int, unsigned int); };
-struct C_000ccf10 { void sub_0043F380(unsigned int, unsigned int); };
-struct C_0010ec60 { int sub_00436610(unsigned int); };
+struct C_000cbd90 {
+    void sub_0043E270(unsigned int, unsigned int);
+};
+struct C_000cbe10 {
+    void sub_0043E2F0(unsigned int, unsigned int);
+};
+struct C_000cc2e0 {
+    void sub_0043E7E0(unsigned int, unsigned int);
+};
+struct C_000cc420 {
+    int sub_0043EA50(unsigned int, unsigned int);
+};
+struct C_000ccf10 {
+    void sub_0043F380(unsigned int, unsigned int);
+};
+struct C_0010ec60 {
+    int sub_00436610(unsigned int);
+};
 extern "C" int __cdecl sub_005E1BB0(...);
 
-extern "C" void __fastcall sub_0043FB50(char* value, int unused, int value2, int value3, int unused2)
-{
+struct Unk_0043FB50 {
+    char pad_00[0x4];   /* off 0x0 */
+    int unk04;          /* off 0x4 */
+    char pad_08[0x7C];  /* off 0x8 */
+    int unk84;          /* off 0x84 */
+    char pad_88[0x1E8]; /* off 0x88 */
+    int unk270;         /* off 0x270 */
+};
+
+struct Unk_0043FB50_2 {
+    char pad_00[0x108]; /* off 0x0 */
+    int unk108;         /* off 0x108 */
+    char pad_10C[0xA0]; /* off 0x10C */
+    int unk1ac;         /* off 0x1AC */
+};
+
+struct Unk_0043FB50_3 {
+    char pad_00[0x90];   /* off 0x0 */
+    unsigned char unk90; /* off 0x90 */
+};
+
+extern "C" void __fastcall sub_0043FB50(char *value, int unused, int value2, int value3, int unused2) {
     int ptr;
     int ptr2;
-    int value4;
     unsigned char flag;
     int value5;
-    int ptr3;
-    unsigned char flag2;
-    int value6;
-    int value7;
-    int ptr4;
-    int ptr5;
     int value8;
     int value9;
-    int ptr6;
-    int ptr7;
-    int ptr8;
-    int value10;
-    int ptr9;
+
     ptr = (int)value;
     sub_005E1BB0((unsigned int)2);
-    ptr2 = *(int*)DAT_00825A78;
-    do {
-        if (ptr2 != 0) {
-            value4 = *(int*)((char*)ptr2 + 0x1ac);
-            if (value4 != 0) {
-                value4 = *(int*)((char*)ptr2 + 0x108);
-                if (value4 != 0) {
-                    flag = 1;
-                    break;
-                }
-            }
-        }
+    ptr2 = *(int *)DAT_00825A78;
+    if (ptr2 != 0 && ((Unk_0043FB50_2 *)ptr2)->unk1ac != 0 && ((Unk_0043FB50_2 *)ptr2)->unk108 != 0) {
+        flag = 1;
+    } else {
         flag = 0;
-    } while (0);
-    value5 = *(int*)((char*)ptr + 0x270);
+    }
+    value5 = ((Unk_0043FB50 *)ptr)->unk270;
     if (value5 == 1) {
-        ptr3 = *(int*)DAT_008234F4;
-        flag2 = *(unsigned char*)((char*)ptr3 + 0x90);
-        if (flag2 == 0) {
+        if (((Unk_0043FB50_3 *)*(int *)DAT_008234F4)->unk90 == 0) {
             if (flag != 0) {
-                value6 = ptr + 132;
-                value7 = ptr + 4;
-                ptr4 = ptr;
-                ((C_000cc420*)ptr4)->sub_0043EA50((unsigned int)value7, (unsigned int)value6);
+                ((C_000cc420 *)ptr)
+                    ->sub_0043EA50((unsigned int)&((Unk_0043FB50 *)ptr)->unk04,
+                                   (unsigned int)&((Unk_0043FB50 *)ptr)->unk84);
                 return;
             }
         }
     }
     if (value5 == 2) {
-        ptr5 = *(int*)DAT_0080AC04;
-        ((C_0010ec60*)ptr5)->sub_00436610((unsigned int)16);
+        ((C_0010ec60 *)*(int *)DAT_0080AC04)->sub_00436610((unsigned int)16);
         return;
     }
     value8 = value2;
     value9 = value3;
     if (value5 == 3) {
-        ptr6 = ptr;
-        ((C_000cbd90*)ptr6)->sub_0043E270((unsigned int)value8, (unsigned int)value9);
+        ((C_000cbd90 *)ptr)->sub_0043E270((unsigned int)value8, (unsigned int)value9);
     }
-    if (*(int*)((char*)ptr + 0x270) == 4) {
-        ptr7 = ptr;
-        ((C_000cbe10*)ptr7)->sub_0043E2F0((unsigned int)value8, (unsigned int)value9);
+    if (((Unk_0043FB50 *)ptr)->unk270 == 4) {
+        ((C_000cbe10 *)ptr)->sub_0043E2F0((unsigned int)value8, (unsigned int)value9);
     }
-    if (*(int*)((char*)ptr + 0x270) == 5) {
-        ptr8 = ptr;
-        ((C_000ccf10*)ptr8)->sub_0043F380((unsigned int)value8, (unsigned int)value9);
+    if (((Unk_0043FB50 *)ptr)->unk270 == 5) {
+        ((C_000ccf10 *)ptr)->sub_0043F380((unsigned int)value8, (unsigned int)value9);
     }
-    value10 = *(int*)((char*)ptr + 0x270);
-    if (value10 == 0) {
-        ptr9 = ptr;
-        ((C_000cc2e0*)ptr9)->sub_0043E7E0((unsigned int)value8, (unsigned int)value9);
+    value5 = ((Unk_0043FB50 *)ptr)->unk270;
+    if (value5 == 0) {
+        ((C_000cc2e0 *)ptr)->sub_0043E7E0((unsigned int)value8, (unsigned int)value9);
     }
     sub_005E1BB0();
-    return;
 }
 
 // ============================================================================

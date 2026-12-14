@@ -9,19 +9,18 @@
 
 // ============================================================================
 // [VERIFIED] WeaponCondition::vfunc_08 (0x00593420, 25 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// Same machine code as UpperBodyAnimStateCondition::vfunc_08 (0x000DD100), which was matched first;
-// its addresses and names were swapped for this function's.
-// WeaponCondition::vfunc_08 (0x00593420, 25 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// bin: pc
+// va: 0x00593420
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00593420.cpp --va 0x00593420 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@WeaponCondition@@|vfunc_08@WeaponCondition@' --size 25
 
 extern "C" int DAT_007D1AE8[];
 
-class WeaponCondition
-{
-public:
+class WeaponCondition {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -33,17 +32,16 @@ public:
     virtual int vfunc_08(int a1);
 };
 
-int WeaponCondition::vfunc_08(int a1)
-{
-    int r_eax;
+int WeaponCondition::vfunc_08(int a1) {
+    int result;
 
-    r_eax = 0;
+    result = 0;
     if (a1 >= 0) {
-        if ((unsigned int)a1 >= (unsigned int)1) goto L_16;
-        r_eax = DAT_007D1AE8[a1];
+        if ((unsigned int)a1 < (unsigned int)1) {
+            result = DAT_007D1AE8[a1];
+        }
     }
-L_16:
-    return r_eax;
+    return result;
 }
 
 // ============================================================================
@@ -79,40 +77,44 @@ WeaponCondition* WeaponCondition::vfunc_03(int a1)
 
 // ============================================================================
 // [VERIFIED] WeaponCondition::vfunc_15 (0x00593770, 55 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns true when the state reported by the object referenced by the given record matches this object's stored value.
 // ============================================================================
 // bin: pc
 // va: 0x00593770
 // what: Returns true when the state reported by the object referenced by the given record matches this object's stored value.
+// tool: gemini-4 (high effort)
 // how: read
-// tool: claude-haiku
-extern "C" int __cdecl sub_00443A00(int);
+// verify: python portal/verify.py reports/to_submit/pc_00593770.cpp --va 0x00593770 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_15@WeaponCondition@@|vfunc_15@WeaponCondition@' --size 55
 
-class Ref_00572CC0
-{
-public:
+struct Unk_00593770 {
+    char pad_00[0x1C]; /* off 0x0 */
+    int unk1C;         /* off 0x1C */
+};
+
+class Class_00572CC0 {
+  public:
     int sub_00572CC0();
-    int pad;
 };
 
-class Class_00593770
-{
-public:
-    bool sub_00593770(int a1, int a2);
-    char m_pad00[0x10];
-    int m_Field10;
+extern "C" Class_00572CC0 *__cdecl sub_00443A00(int);
+
+class Class_00593770 {
+  public:
+    bool sub_00593770(int arg0, int arg1);
+    char m_pad00[0x10]; /* off 0x0 */
+    int m_Field10;      /* off 0x10 */
 };
 
-bool Class_00593770::sub_00593770(int a1, int a2)
-{
-    bool bl = false;
-    if (a1) {
-        int t1 = sub_00443A00(*(int*)(a1 + 0x1c));
-        if (t1) {
-            bl = (((Ref_00572CC0*)t1)->sub_00572CC0() == m_Field10);
+bool Class_00593770::sub_00593770(int arg0, int arg1) {
+    bool result = false;
+    Unk_00593770 *ptr = (Unk_00593770 *)arg0;
+    if (ptr) {
+        Class_00572CC0 *obj = sub_00443A00(ptr->unk1C);
+        if (obj) {
+            result = (obj->sub_00572CC0() == m_Field10);
         }
     }
-    return bl;
+    return result;
 }
 

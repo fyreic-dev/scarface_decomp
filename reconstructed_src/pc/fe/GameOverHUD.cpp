@@ -11,59 +11,64 @@
 
 // ============================================================================
 // [VERIFIED] GameOverHUD::vfunc_46 (0x005A1410, 29 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Gets a value from the base routine, passes it with a fixed string to another routine, and returns it.
 // ============================================================================
 // bin: pc
 // va: 0x005A1410
 // what: Gets a value from the base routine, passes it with a fixed string to another routine, and returns it.
 // tool: claude-haiku
-// verify: python portal/verify.py reports/to_submit/pc_005A1410.cpp --va 0x005A1410 --bin pc --match 'sub_005A1410'
-// bin: pc
-// va: 0x005A1410
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005A1410.cpp --va 0x005A1410 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_46@GameOverHUD@@|vfunc_46@GameOverHUD@' --size 29
 
 extern "C" char DAT_0074D6F0[];
 
-class Base_005A1410
-{
-public:
+class Base_005A1410 {
+  public:
     int sub_005A4400();
     void sub_005A3C40(int, int);
 };
 
-class Class_005A1410 : public Base_005A1410
-{
-public:
+class Class_005A1410 : public Base_005A1410 {
+  public:
     int sub_005A1410();
 };
 
-int Class_005A1410::sub_005A1410()
-{
-    int t1 = sub_005A4400();
-    sub_005A3C40(t1, (int)DAT_0074D6F0);
-    return t1;
+int Class_005A1410::sub_005A1410() {
+    int result = sub_005A4400();
+    sub_005A3C40(result, (int)DAT_0074D6F0);
+    return result;
 }
 
 // ============================================================================
 // [VERIFIED] GameOverHUD::vfunc_47 (0x005A1430, 73 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005A1430
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005A1430.cpp --va 0x005A1430 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_47@GameOverHUD@@|vfunc_47@GameOverHUD@' --size 73
+
 // Same machine code as GameOverHUD::vfunc_47 (0x0018DFB0), which was matched first;
 // its addresses and names were swapped for this function's.
 // GameOverHUD::vfunc_47 (0x005A1430, 73 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00(int);
+};
+
+struct Unk_005A1430 {
+    char pad_00[0x59];   /* off 0x0 */
+    unsigned char unk59; /* off 0x59 */
 };
 
 extern "C" int DAT_00827508;
 
-class GameOverHUD
-{
-public:
+class GameOverHUD {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -118,38 +123,42 @@ public:
     int m_Field94; // +0x94
 };
 
-int GameOverHUD::vfunc_47()
-{
-    int t1, t3, t6;
+int GameOverHUD::vfunc_47() {
+    int value, ptr, result;
 
-    t1 = m_Field90;
+    value = m_Field90;
     if (m_Field90) {
-        ((Object*)t1)->vfunc_00(1);
+        ((Object *)value)->vfunc_00(1);
         m_Field90 = 0;
     }
-    t3 = m_Field94;
+    ptr = m_Field94;
     if (m_Field94) {
-        ((Object*)t3)->vfunc_00(1);
+        ((Object *)ptr)->vfunc_00(1);
         m_Field94 = 0;
     }
     sub_005A3C00();
-    t6 = DAT_00827508;
-    *(unsigned char*)(DAT_00827508 + 89) |= 128;
-    return t6;
+    result = DAT_00827508;
+    ((Unk_005A1430 *)result)->unk59 |= 128;
+    return result;
 }
 
 // ============================================================================
 // [VERIFIED] GameOverHUD::vfunc_50 (0x005A1480, 30 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005A1480
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005A1480.cpp --va 0x005A1480 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_50@GameOverHUD@@|vfunc_50@GameOverHUD@' --size 30
+
 // Same machine code as GameOverHUD::vfunc_50 (0x0018E000), which was matched first;
 // its addresses and names were swapped for this function's.
 // GameOverHUD::vfunc_50 (0x005A1480, 30 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_004F1CD0(int);
 };
 
@@ -157,9 +166,8 @@ extern "C" char DAT_0074D718[];
 extern "C" int DAT_00822C18;
 extern "C" int __cdecl sub_0049BE20(int);
 
-class GameOverHUD
-{
-public:
+class GameOverHUD {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -213,26 +221,30 @@ public:
     virtual void vfunc_50();
 };
 
-void GameOverHUD::vfunc_50()
-{
-    int t1;
+void GameOverHUD::vfunc_50() {
+    int value;
 
-    t1 = DAT_00822C18;
-    ((Object*)t1)->sub_004F1CD0(sub_0049BE20((int)DAT_0074D718));
+    value = DAT_00822C18;
+    ((Object *)value)->sub_004F1CD0(sub_0049BE20((int)DAT_0074D718));
 }
 
 // ============================================================================
 // [VERIFIED] GameOverHUD::vfunc_51 (0x005A14A0, 30 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005A14A0
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005A14A0.cpp --va 0x005A14A0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_51@GameOverHUD@@|vfunc_51@GameOverHUD@' --size 30
+
 // Same machine code as GameOverHUD::vfunc_50 (0x0018E000), which was matched first;
 // its addresses and names were swapped for this function's.
 // GameOverHUD::vfunc_51 (0x005A14A0, 30 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_004F1CD0(int);
 };
 
@@ -240,9 +252,8 @@ extern "C" char DAT_0073DB90[];
 extern "C" int DAT_00822C18;
 extern "C" int __cdecl sub_0049BE20(int);
 
-class GameOverHUD
-{
-public:
+class GameOverHUD {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -297,28 +308,30 @@ public:
     virtual void vfunc_51();
 };
 
-void GameOverHUD::vfunc_51()
-{
-    int t1;
+void GameOverHUD::vfunc_51() {
+    int value;
 
-    t1 = DAT_00822C18;
-    ((Object*)t1)->sub_004F1CD0(sub_0049BE20((int)DAT_0073DB90));
+    value = DAT_00822C18;
+    ((Object *)value)->sub_004F1CD0(sub_0049BE20((int)DAT_0073DB90));
 }
 
 // ============================================================================
 // [VERIFIED] GameOverHUD::vfunc_29 (0x005A14C0, 265 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005A14C0
-// tool: the portal's starter code (no AI), from the starter fixes in #286
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005A14C0.cpp --va 0x005A14C0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_29@GameOverHUD@@|vfunc_29@GameOverHUD@' --size 265
+
+// origin-tool: the portal's starter code (no AI), from the starter fixes in #286
 
 // sub_005A14C0 (PC 0x005A14C0, 265 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -350,9 +363,8 @@ extern "C" int __cdecl sub_0043CC30(int);
 extern "C" int __cdecl sub_0043CE20(int, int);
 extern "C" void __cdecl sub_005A3870(void);
 
-class Class_005A14C0
-{
-public:
+class Class_005A14C0 {
+  public:
     void sub_005A14C0();
     char m_pad00[0x6C];
     int m_Field6C; // +0x6C
@@ -368,48 +380,47 @@ public:
     int m_Field94; // +0x94
 };
 
-void Class_005A14C0::sub_005A14C0()
-{
-    int r_eax, r_edi;
+void Class_005A14C0::sub_005A14C0() {
+    int value, ptr;
 
     sub_005A3870();
-    r_eax = sub_00438F20((int)DAT_0074D7AC);
-    m_Field6C = r_eax;
-    r_eax = sub_00438F20((int)DAT_0074D7A0);
-    m_Field70 = r_eax;
-    r_eax = sub_00438F20((int)DAT_0074D794);
-    m_Field88 = r_eax;
-    r_eax = sub_00438F20((int)DAT_0074D78C);
-    m_Field8C = r_eax;
-    r_eax = sub_00438F20((int)DAT_0074D77C);
-    m_Field74 = r_eax;
-    r_eax = sub_00438F20((int)DAT_0074D76C);
-    m_Field78 = r_eax;
-    r_eax = DAT_007D3F14;
-    r_eax = sub_0043CC30(r_eax);
-    r_edi = r_eax;
-    r_eax = sub_0043CE20(96, r_edi);
-    if (r_eax) {
-        r_eax = ((Object*)r_eax)->sub_005A6CE0();
+    value = sub_00438F20((int)DAT_0074D7AC);
+    m_Field6C = value;
+    value = sub_00438F20((int)DAT_0074D7A0);
+    m_Field70 = value;
+    value = sub_00438F20((int)DAT_0074D794);
+    m_Field88 = value;
+    value = sub_00438F20((int)DAT_0074D78C);
+    m_Field8C = value;
+    value = sub_00438F20((int)DAT_0074D77C);
+    m_Field74 = value;
+    value = sub_00438F20((int)DAT_0074D76C);
+    m_Field78 = value;
+    value = DAT_007D3F14;
+    value = sub_0043CC30(value);
+    ptr = value;
+    value = sub_0043CE20(96, ptr);
+    if (value) {
+        value = ((Object *)value)->sub_005A6CE0();
     } else {
-        r_eax = 0;
+        value = 0;
     }
-    m_Field90 = r_eax;
-    ((Object*)r_eax)->vfunc_07((int)DAT_0074D75C, (int)DAT_0074C928, (int)DAT_0072FC64);
-    r_eax = sub_0043CE20(96, r_edi);
-    if (r_eax) {
-        r_eax = ((Object*)r_eax)->sub_005A6CE0();
+    m_Field90 = value;
+    ((Object *)value)->vfunc_07((int)DAT_0074D75C, (int)DAT_0074C928, (int)DAT_0072FC64);
+    value = sub_0043CE20(96, ptr);
+    if (value) {
+        value = ((Object *)value)->sub_005A6CE0();
     } else {
-        r_eax = 0;
+        value = 0;
     }
-    m_Field94 = r_eax;
-    ((Object*)r_eax)->vfunc_07((int)DAT_0074D748, (int)DAT_0072FC64, (int)DAT_0074D758);
-    r_eax = sub_00438F20((int)DAT_0074D73C);
-    m_Field84 = r_eax;
-    r_eax = sub_00438F20((int)DAT_0074D730);
-    m_Field7C = r_eax;
-    r_eax = sub_00438F20((int)DAT_0074D724);
-    m_Field80 = r_eax;
+    m_Field94 = value;
+    ((Object *)value)->vfunc_07((int)DAT_0074D748, (int)DAT_0072FC64, (int)DAT_0074D758);
+    value = sub_00438F20((int)DAT_0074D73C);
+    m_Field84 = value;
+    value = sub_00438F20((int)DAT_0074D730);
+    m_Field7C = value;
+    value = sub_00438F20((int)DAT_0074D724);
+    m_Field80 = value;
 }
 
 // ============================================================================
@@ -612,13 +623,16 @@ unsigned char GameOverHUD::vfunc_42()
 
 // ============================================================================
 // [VERIFIED] GameOverHUD::vfunc_00 (0x005A1690, 103 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Probably handles one message code by unpacking three flag bits and, when a query passes, logging the value.
 // ============================================================================
 // bin: pc
 // va: 0x005A1690
 // what: Probably handles one message code by unpacking three flag bits and, when a query passes, logging the value.
-// tool: model not recorded
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005A1690.cpp --va 0x005A1690 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@GameOverHUD@@|vfunc_00@GameOverHUD@' --size 103
+
 extern "C" void* DAT_0072f200;
 extern "C" char DAT_007fcbc8[];
 extern "C" char DAT_0074d7bc[];
@@ -645,7 +659,7 @@ public:
 
 void Obj_005A1690::sub_005A1690(int code, Src_005A1690* s) {
     if (code == (unsigned short)0xd3) {
-        register unsigned f = s->m8;
+        unsigned f = s->m8;
         m44 = (unsigned char)(f & 1);
         m46 = (unsigned char)((f >> 1) & 1);
         m47 = (unsigned char)((f >> 2) & 1);
@@ -754,16 +768,18 @@ GameOverHUD* GameOverHUD::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] GameOverHUD::vfunc_04 (0x005A38A0, 99 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005A38A0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005A38A0.cpp --va 0x005A38A0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@GameOverHUD@@|vfunc_04@GameOverHUD@' --size 99
+
 // Same machine code as GameOverHUD::vfunc_04 (0x00193190), which was matched first;
 // its addresses and names were swapped for this function's.
 // GameOverHUD::vfunc_04 (0x005A38A0, 99 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
+struct Object {
     int sub_005A50D0(int);
     void sub_005A5AE0(int, int, int);
 };
@@ -771,9 +787,8 @@ struct Object
 extern "C" int DAT_00827508;
 extern "C" void __stdcall sub_004444D0(int);
 
-class GameOverHUD
-{
-public:
+class GameOverHUD {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -820,19 +835,19 @@ public:
     int m_Field48; // +0x48
 };
 
-void GameOverHUD::vfunc_04(int a1)
-{
-    int t5, t9;
+void GameOverHUD::vfunc_04(int arg0) {
+    int obj;
+    int obj2;
 
-    sub_004444D0(a1);
+    sub_004444D0(arg0);
     if (!vfunc_40()) {
         vfunc_29();
     }
-    if ((unsigned char)a1) {
-        t5 = DAT_00827508;
-        m_Field48 = ((Object*)t5)->sub_005A50D0(sub_00673C00());
-        t9 = DAT_00827508;
-        ((Object*)t9)->sub_005A5AE0(m_Field48, (int)this, vfunc_39());
+    if ((unsigned char)arg0) {
+        obj = DAT_00827508;
+        m_Field48 = ((Object *)obj)->sub_005A50D0(sub_00673C00());
+        obj2 = DAT_00827508;
+        ((Object *)obj2)->sub_005A5AE0(m_Field48, (int)this, vfunc_39());
     }
 }
 

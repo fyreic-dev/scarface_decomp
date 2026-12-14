@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GangSpawnObject.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GangSpawnObject.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 9 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -34,13 +32,16 @@ void* GangSpawnObject::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] GangSpawnObject::vfunc_37 (0x005F9350, 82 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005F9350.cpp --va 0x005F9350 --bin pc --match 'vfunc_37@GangSpawnObject@@|vfunc_37@GangSpawnObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005F9350
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005F9350.cpp --va 0x005F9350 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_37@GangSpawnObject@@|vfunc_37@GangSpawnObject@' --size 82
+
 // unit: same source as xb 0x001E0130 (GangSpawnObject::vfunc_37): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // GangSpawnObject::vfunc_37 (0x001E0130, 79 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -54,6 +55,12 @@ struct Field8C
 struct Object
 {
     void sub_005F76A0(int);
+};
+
+struct Unk_005F9350
+{
+    char pad_00[0x81]; /* off 0x0 */
+    bool unk81[2];     /* off 0x81 */
 };
 
 class GangSpawnObject
@@ -106,20 +113,18 @@ public:
 
 void GangSpawnObject::vfunc_37()
 {
-    int r_ebp, r_edi, r_esi;
+    Unk_005F9350 *self;
+    int index;
 
-    r_esi = (int)(((char*)this + 0x81));
-    r_edi = (int)(&m_Field78);
-    r_ebp = 2;
+    self = (Unk_005F9350 *)this;
+    index = 0;
     do {
-        if (*(unsigned char*)r_esi) {
-            ((Object*)*(int*)r_edi)->sub_005F76A0(16);
-            *(bool*)r_esi = false;
+        if (self->unk81[index]) {
+            ((Object *)(&m_Field78)[index])->sub_005F76A0(16);
+            self->unk81[index] = false;
         }
-        r_edi += 4;
-        r_esi += 1;
-        r_ebp -= 1;
-    } while (r_ebp);
+        index += 1;
+    } while (index < 2);
     if (m_Field90) {
         m_Field8C->sub_005F76A0(16);
         m_Field90 = false;
@@ -128,79 +133,65 @@ void GangSpawnObject::vfunc_37()
 
 // ============================================================================
 // [VERIFIED] GangSpawnObject::vfunc_40 (0x005F93B0, 67 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Decrements one of two counters based on the argument, and when the main counter reaches zero, resets a flag and sets a state to 3.
 // ============================================================================
 // bin: pc
 // va: 0x005F93B0
 // what: Decrements one of two counters based on the argument, and when the main counter reaches zero, resets a flag and sets a state to 3.
-// tool: x86-msvc71-r001 (fine-tuned local model)
-// verify: python portal/verify.py reports/to_submit/pc_005F93B0.cpp --va 0x005F93B0 --bin pc --match 'sub_005F93B0'
-// bin: pc
-// va: 0x005F93B0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005F93B0.cpp --va 0x005F93B0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_40@GangSpawnObject@@|vfunc_40@GangSpawnObject@' --size 67
+
 // unit: byte twin of xb 0x001E0400 (sub_001E0400): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
-// sub_005F93B0 (0x001E0400, 67 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-class Class_005F93B0
-{
-public:
-    int sub_005F93B0(int a1, int a2);
-    char m_pad00[0x9C];
-    int m_Field9C; // +0x9C
-    int m_FieldA0; // +0xA0
-    char m_padA4[0x4];
-    bool m_FieldA8; // +0xA8
-    char m_padA9[0x3];
-    int m_FieldAC; // +0xAC
+class Class_005F93B0 {
+  public:
+    int sub_005F93B0(int arg0, int arg1);
+    char m_pad00[0x9C]; // +0x0
+    int m_Field9C;      // +0x9C
+    int m_FieldA0;      // +0xA0
+    char m_padA4[0x4];  // +0xA4
+    bool m_FieldA8;     // +0xA8
+    char m_padA9[0x3];  // +0xA9
+    int m_FieldAC;      // +0xAC
 };
 
-int Class_005F93B0::sub_005F93B0(int a1, int a2)
-{
-    int r_eax;
-
-    r_eax = a2;
-    if (!a2) {
-        m_Field9C += -1;
-    } else {
-        if (a2 != 1) goto L_1D;
-        m_FieldA0 += -1;
+int Class_005F93B0::sub_005F93B0(int arg0, int arg1) {
+    if (arg1 == 0) {
+        --m_Field9C;
+    } else if (arg1 == 1) {
+        --m_FieldA0;
     }
-L_1D:
-    if (!m_Field9C) {
-        if (!m_FieldA8) goto L_40;
+    if (m_Field9C == 0 && m_FieldA8) {
         m_FieldA8 = false;
         m_FieldAC = 3;
     }
-L_40:
-    return r_eax;
+    return arg1;
 }
 
 // ============================================================================
 // [VERIFIED] GangSpawnObject::vfunc_41 (0x005F9400, 82 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005F9400.cpp --va 0x005F9400 --bin pc --match 'vfunc_41@GangSpawnObject@@|vfunc_41@GangSpawnObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005F9400
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005F9400.cpp --va 0x005F9400 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_41@GangSpawnObject@@|vfunc_41@GangSpawnObject@' --size 82
+
 // unit: same source as xb 0x001E01D0 (GangSpawnObject::vfunc_41): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // GangSpawnObject::vfunc_41 (0x001E01D0, 82 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_0065AE30(int);
 };
 
-class GangSpawnObject
-{
-public:
+class GangSpawnObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -252,28 +243,18 @@ public:
     int m_FieldAC; // +0xAC
 };
 
-void GangSpawnObject::vfunc_41(int a1, int a2)
-{
-    int r_eax;
-
-    r_eax = a2;
-    if (!a2) {
+void GangSpawnObject::vfunc_41(int arg0, int arg1) {
+    if (arg1 == 0) {
         m_Field9C -= 1;
-    } else {
-        if (r_eax != 1) goto L_29;
+        ((Object *)arg0)->sub_0065AE30(0);
+    } else if (arg1 == 1) {
         m_FieldA0 -= 1;
+        ((Object *)arg0)->sub_0065AE30(0);
     }
-    ((Object*)a1)->sub_0065AE30(0);
-L_29:
-    r_eax = m_Field9C;
-    if (!r_eax) {
-        r_eax = m_FieldA8;
-        if (!((unsigned char)r_eax)) goto L_4E;
+    if (m_Field9C == 0 && m_FieldA8) {
         m_FieldA8 = false;
         m_FieldAC = 3;
     }
-L_4E:
-    ;
 }
 
 // ============================================================================
@@ -393,6 +374,149 @@ GangSpawnObject* GangSpawnObject::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] GangSpawnObject::vfunc_38 (0x005F9AA0, 734 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates timed mode and script choices, resolves three resources, and issues up to three requests while maintaining counts and flags.
+// ============================================================================
+// bin: pc
+// va: 0x005F9AA0
+// what: Updates timed mode and script choices, resolves three resources, and issues up to three requests while maintaining counts and flags.
+// tool: claude-haiku
+// how: read
+
+struct Mgr {
+  int sub_006027F0(const char* name, int n);
+};
+struct Timer {
+  float sub_00430590();
+};
+
+struct Obj {
+  virtual void v0(void); virtual void v1(void); virtual void v2(void); virtual void v3(void);
+  virtual void v4(void); virtual void v5(void); virtual void v6(void); virtual void v7(void);
+  virtual void v8(void); virtual void v9(void); virtual void v10(void); virtual void v11(void);
+  virtual void v12(void); virtual void v13(void); virtual void v14(void); virtual void v15(void);
+  virtual void v16(void); virtual void v17(void); virtual void v18(void); virtual void v19(void);
+  virtual void v20(void); virtual void v21(void); virtual void v22(void); virtual void v23(void);
+  virtual void v24(void); virtual void v25(void); virtual void v26(void); virtual void v27(void);
+  virtual void v28(void); virtual void v29(void); virtual void v30(void); virtual void v31(void);
+  virtual void v32(void); virtual void v33(void); virtual void v34(void); virtual void v35(void);
+  virtual void v36(void); virtual void v37(void); virtual void v38(void); virtual void v39(void);
+  virtual void v40(void); virtual void v41(void);
+  virtual bool v42(void);
+  char p4[0x74];
+  int f78;
+  int f7c;
+  unsigned char f80;
+  char p81[0xb];
+  int f8c;
+  char p90[0xc];
+  int f9c;
+  int fa0;
+  int fa4;
+  unsigned char fa8;
+  char pa9[3];
+  int fac;
+  unsigned char fb0;
+  void sub_005F9520(int v);
+  void sub_005F9670(int v);
+  bool sub_005F98D0(int v);
+  void sub_005F9AA0(int arg);
+};
+
+extern "C" {
+bool sub_0063ED90(void);
+bool sub_0063F050(void);
+bool sub_0063EF70(void);
+int sub_006043C0(void);
+bool sub_006043D0(int* p, float f);
+int sub_00401330(int a, int b);
+int sub_004C0610(int v);
+const char* sub_00491BF0(int level, const char* fmt, ...);
+bool sub_00492080(const char* s, int n);
+bool IsNonEmptyNonExcludedName(const char* s);
+Timer* __stdcall sub_00430570(int a, int b);
+extern Mgr* DAT_0082c020;
+extern char DAT_0075c194[];
+extern char DAT_0075c17c[];
+extern char DAT_0075c168[];
+extern char DAT_0075c158[];
+extern char DAT_0075c144[];
+extern char DAT_0075c12c[];
+extern char DAT_0075c118[];
+extern char DAT_0075c100[];
+}
+
+void Obj::sub_005F9AA0(int arg) {
+  Obj* self = this;
+  if (sub_0063ED90() || sub_0063F050()) {
+    self->fa4 = sub_006043C0();
+    self->fac = 3;
+    return;
+  }
+  if (!self->f80) {
+    self->f78 = DAT_0082c020->sub_006027F0(DAT_0075c194, 2);
+    self->f7c = DAT_0082c020->sub_006027F0(DAT_0075c17c, 2);
+    self->f8c = DAT_0082c020->sub_006027F0(DAT_0075c168, 2);
+    if (self->f78 && self->f7c && self->f8c) self->f80 = 1;
+  }
+  int t = (int)sub_00430570(0x22, 0)->sub_00430590();
+  if (t >= 10000) {
+    if (self->fa4 == -1 && self->fac != 0) {
+      self->fa4 = sub_006043C0();
+      if (!self->fb0) {
+        int r = sub_00401330(0, 2);
+        if (r == 1) {
+          sub_00491BF0(2, DAT_0075c158, sub_004C0610(r));
+          self->fac = 1;
+        }
+      }
+    }
+    self->fb0 = 1;
+  } else {
+    self->fb0 = 0;
+  }
+  int* pa4 = &self->fa4;
+  if (sub_006043D0(pa4, 10.0f) && t >= 10000) {
+    if (sub_0063ED90() || sub_0063F050() || !sub_0063EF70()) {
+      *pa4 = sub_006043C0();
+    } else if (!sub_00492080(DAT_0075c144, 0)) {
+      int edi = sub_00401330(0, 2);
+      if (edi == 2 && IsNonEmptyNonExcludedName(sub_00491BF0(1, DAT_0075c12c))) {
+        sub_00491BF0(1, DAT_0075c118);
+      } else {
+        if (edi == 2) edi = sub_00401330(0, 1);
+        if (edi == 0) sub_00491BF0(1, DAT_0075c100);
+      }
+      if (self->fac == 1) {
+        if (edi == 1) sub_00491BF0(2, DAT_0075c158, sub_004C0610(1));
+        else sub_00491BF0(2, DAT_0075c158, sub_004C0610(0));
+      } else if (edi == 1) {
+        sub_00491BF0(2, DAT_0075c158, sub_004C0610(1));
+      }
+      self->fac = edi;
+    }
+  }
+  if (self->fac == 0 && !self->fa8) {
+    self->sub_005F9520(2);
+    self->sub_005F9670(1);
+    if (!self->v42()) {
+      int n = 3;
+      do {
+        if (self->fa0 < 3 && self->sub_005F98D0(arg)) {
+          self->f9c += 2;
+          self->fa0 += 1;
+        }
+      } while (--n);
+      if (self->fa0 >= 3) self->fa8 = 1;
+    }
+    return;
+  }
+  if (self->fa0 == 0) self->sub_005F9670(0);
+  if (self->f9c == 0) self->sub_005F9520(0);
 }
 
 // ============================================================================

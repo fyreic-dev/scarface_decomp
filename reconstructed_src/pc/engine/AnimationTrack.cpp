@@ -96,13 +96,16 @@ int AnimationTrack::vfunc_08(int a1)
 
 // ============================================================================
 // [VERIFIED] AnimationTrack::vfunc_20 (0x0041BC10, 45 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0041BC10.cpp --va 0x0041BC10 --bin pc --match 'vfunc_20@AnimationTrack@@|vfunc_20@AnimationTrack@'
 // bin: pc
 // va: 0x0041BC10
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0041BC10.cpp --va 0x0041BC10 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_20@AnimationTrack@@|vfunc_20@AnimationTrack@' --size 45
+
 // unit: byte twin of xb 0x000E7540 (AnimationTrack::vfunc_20): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as AnimationTrack::vfunc_20 (Proto 0x000D4EB0), which was matched first;
 // its addresses and names were swapped for this function's.
@@ -110,16 +113,14 @@ int AnimationTrack::vfunc_08(int a1)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_00415F20(int, int);
 };
 
 extern "C" int __cdecl sub_0043CE20(int, int);
 
-class AnimationTrack
-{
-public:
+class AnimationTrack {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -143,13 +144,12 @@ public:
     virtual int vfunc_20(int a1);
 };
 
-int AnimationTrack::vfunc_20(int a1)
-{
-    int t1;
+int AnimationTrack::vfunc_20(int a1) {
+    int value;
 
-    t1 = sub_0043CE20(224, 10);
-    if (t1) {
-        return ((Object*)t1)->sub_00415F20((int)this, a1);
+    value = sub_0043CE20(224, 10);
+    if (value) {
+        return ((Object *)value)->sub_00415F20((int)this, a1);
     }
     return 0;
 }
@@ -187,29 +187,33 @@ AnimationTrack* AnimationTrack::vfunc_03(int a1)
 
 // ============================================================================
 // [VERIFIED] AnimationTrack::vfunc_22 (0x0041BD30, 70 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0041BD30.cpp --va 0x0041BD30 --bin pc --match 'vfunc_22@AnimationTrack@@|vfunc_22@AnimationTrack@'
 // bin: pc
 // va: 0x0041BD30
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0041BD30.cpp --va 0x0041BD30 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_22@AnimationTrack@@|vfunc_22@AnimationTrack@' --size 70
+
 // unit: byte twin of xb 0x000E9670 (AnimationTrack::vfunc_22): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
-// AnimationTrack::vfunc_22 (0x000E9670, 70 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
+struct Object {
     int sub_0040D400(int);
     bool sub_005722B0();
 };
 
 extern "C" int __cdecl sub_00443A00(int);
 
-class AnimationTrack
-{
-public:
+struct Unk_000041BD30 {
+    char pad_00[0x10]; /* off 0x0 */
+    int unk10;         /* off 0x10 */
+    char pad_14[0x8];  /* off 0x14 */
+    int unk1c;         /* off 0x1c */
+};
+
+class AnimationTrack {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -235,17 +239,16 @@ public:
     virtual bool vfunc_22(int a1);
 };
 
-bool AnimationTrack::vfunc_22(int a1)
-{
-    int t1;
+bool AnimationTrack::vfunc_22(int a1) {
+    Unk_000041BD30 *obj = (Unk_000041BD30 *)a1;
+    int value;
 
-    if (a1) {
-        t1 = *(int*)(a1 + 16);
-        if (!*(int*)(a1 + 16)) goto L_3F;
-        if (((Object*)sub_00443A00(*(int*)(a1 + 28)))->sub_005722B0()) goto L_3F;
-        return ((Object*)t1)->sub_0040D400((int)this + 28);
+    if (a1 != 0) {
+        value = obj->unk10;
+        if (value != 0 && !((Object *)sub_00443A00(obj->unk1c))->sub_005722B0()) {
+            return ((Object *)value)->sub_0040D400((int)this + 28);
+        }
     }
-L_3F:
     return true;
 }
 

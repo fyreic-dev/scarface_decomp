@@ -86,23 +86,24 @@ Class_006A3160* Class_006A3160::sub_006A3160(unsigned char a1)
 
 // ============================================================================
 // [VERIFIED] pure3d::frontend::Screen::vfunc_08 (0x006A3300, 55 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Copies a flag into each object in the list and then calls its update method.
 // ============================================================================
 // bin: pc
 // va: 0x006A3300
 // what: Copies a flag into each object in the list and then calls its update method.
+// tool: glm
 // how: read
-// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
-// origin-what: 
+// verify: python portal/verify.py reports/to_submit/pc_006A3300.cpp --va 0x006A3300 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@Screen@frontend@pure3d@@|vfunc_08@Screen@frontend@pure3d@' --size 55
+
+// origin-what:
 // origin-tool: the portal's starter code (no AI)
 
 // sub_006A3300 (PC 0x006A3300, 55 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -112,34 +113,35 @@ struct Object
     virtual void vfunc_06();
     virtual void vfunc_07();
     virtual int vfunc_08();
+    char m_pad04[0xD]; /* off 0x4 */
+    bool m_Field11;    /* off 0x11 */
 };
 
-class Class_006A3300
-{
-public:
+class Class_006A3300 {
+  public:
     void sub_006A3300();
-    char m_pad00[0x11];
-    bool m_Field11; // +0x11
-    char m_pad12[0x2];
-    int m_Field14; // +0x14
-    int m_Field18; // +0x18
+    char m_pad00[0x11]; /* off 0x0 */
+    bool m_Field11;     /* off 0x11 */
+    char m_pad12[0x2];  /* off 0x12 */
+    int **m_Field14;    /* off 0x14 */
+    int **m_Field18;    /* off 0x18 */
 };
 
-void Class_006A3300::sub_006A3300()
-{
-    int r_eax, r_edi, t1;
+void Class_006A3300::sub_006A3300() {
+    int value;
+    int i;
 
-    r_eax = m_Field18;
-    r_eax -= m_Field14;
-    r_edi = 0;
-    if ((r_eax & -4) > 0) {
+    value = (int)m_Field18;
+    value -= (int)m_Field14;
+    i = 0;
+    if ((value & -4) > 0) {
         do {
-            t1 = *(int*)(m_Field14 + (r_edi * 4));
-            r_eax = *(int*)*(int*)(m_Field14 + (r_edi * 4));
-            *(bool*)(t1 + 17) = m_Field11;
-            r_eax = ((Object*)t1)->vfunc_08();
-            r_edi += 1;
-        } while (r_edi < ((m_Field18 - m_Field14) >> 2));
+            Object *ptr = (Object *)m_Field14[i];
+            value = *m_Field14[i];
+            ptr->m_Field11 = m_Field11;
+            value = ptr->vfunc_08();
+            i += 1;
+        } while (i < (((int)m_Field18 - (int)m_Field14) >> 2));
     }
     return;
 }

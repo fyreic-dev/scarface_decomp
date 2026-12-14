@@ -9,49 +9,28 @@
 
 // ============================================================================
 // [VERIFIED] om::MetaAttribScalar<float>::vfunc_02 (0x004A7C40, 27 B)
-// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Passes the value read from an object's buffer at a given offset, along with a first argument, to a routine.
 // ============================================================================
-// verify: python portal/verify.py reports/to_revise/pc_004A7C40.cpp --va 0x004A7C40 --bin pc --size 27 --match 'vfunc_02@?$MetaAttribScalar@M@om@@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x004A7C40
-// what: Writes the attribute's value (float) at its offset in an object to the stream.
-// tool: Claude Opus 5.5
+// what: Passes the value read from an object's buffer at a given offset, along with a first argument, to a routine.
+// tool: glm
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004A7C40.cpp --va 0x004A7C40 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_02@?$MetaAttribScalar@M@om@@|vfunc_02@?$MetaAttribScalar@Vfloat@@@om@|vfunc_02@?$MetaAttribScalar@Ufloat@@@om@' --size 27
 
-// om::MetaAttribScalar<float>::vfunc_02 (PC 0x004A7C40, 27 bytes)
-// The offset is read through an inline getter (a named local `int offset = m_Offset;` gives the same
-// bytes): cl then loads it over `this` (mov ecx,[ecx+14h]) and adds the object from EAX. Read directly
-// in the expression it is `mov eax,[ecx+14h]; add eax,[esp+8]`.
+extern "C" void __cdecl sub_006F33F0(int a, int b);
 
-namespace container {
-struct AllocatorNew {};
-template <class T, class A> class ArrayDynamic;
-}
-namespace om {
-class String;
-}
-extern "C" bool __cdecl sub_006F33F0(int stream, float value);
-
-namespace om {
-
-template <class T> class MetaAttribScalar
-{
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual bool vfunc_02(int stream, const void* object);
-    int GetOffset() const { return m_Offset; }
-    char m_pad04[0x10];
-    int m_Offset;   // +0x14: where the attribute sits in the object
+class Class_004A7C40 {
+  public:
+    void sub_004A7C40(int a1, int a2);
+    char m_pad00[0x14];       /* off 0x0 */
+    char *volatile m_Field14; /* off 0x14 */
 };
 
-template <class T> bool MetaAttribScalar<T>::vfunc_02(int stream, const void* object)
-{
-    return sub_006F33F0(stream, *(const T*)((const char*)object + GetOffset()));
-}
-
-template class MetaAttribScalar<float >;
-
+void Class_004A7C40::sub_004A7C40(int a1, int a2) {
+    char *ptr = m_Field14;
+    sub_006F33F0(a1, *(int *)(ptr + a2));
 }
 
 // ============================================================================
@@ -169,22 +148,22 @@ template <> om::MetaAttribScalar<float>* om::MetaAttribScalar<float>::vfunc_00(i
 
 // ============================================================================
 // [VERIFIED] om::MetaAttribScalar<float>::vfunc_03 (0x004A7FC0, 16 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_004A7FC0.cpp --va 0x004A7FC0 --bin pc --match 'vfunc_03@?$MetaAttribScalar@M@om@@|vfunc_03@?$MetaAttribScalar@Vfloat@@@om@|vfunc_03@?$MetaAttribScalar@Ufloat@@@om@'
 // bin: pc
 // va: 0x004A7FC0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004A7FC0.cpp --va 0x004A7FC0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@?$MetaAttribScalar@M@om@@|vfunc_03@?$MetaAttribScalar@Vfloat@@@om@|vfunc_03@?$MetaAttribScalar@Ufloat@@@om@' --size 16
+
 // unit: byte twin of xb 0x00083960 (om::MetaAttribScalar<float>::vfunc_03): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // om::MetaAttribScalar<float>::vfunc_03 (0x00083960, 16 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-namespace om { 
-template <class T0> class MetaAttribScalar
-{
-public:
+namespace om {
+template <class T0> class MetaAttribScalar {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -194,13 +173,9 @@ public:
     char m_pad18[0xC];
     int m_Field24; // +0x24
 };
-}
+} // namespace om
 
-template <> void om::MetaAttribScalar<float>::vfunc_03(int a1)
-{
-    int t1;
-
-    t1 = m_Field14;
-    *(int*)(a1 + m_Field14) = m_Field24;
+template <> void om::MetaAttribScalar<float>::vfunc_03(int a1) {
+    *(int *)(a1 + m_Field14) = m_Field24;
 }
 

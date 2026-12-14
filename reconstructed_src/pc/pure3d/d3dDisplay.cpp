@@ -636,12 +636,16 @@ int Class_00653300::sub_00653300()
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dDisplay::vfunc_30 (0x006534D0, 78 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006534D0
-// what: 
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006534D0.cpp --va 0x006534D0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_30@d3dDisplay@pure3d@@|vfunc_30@d3dDisplay@pure3d@' --size 78
+
+// origin-what:
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // pure3d::d3dDisplay::vfunc_30 (PC 0x006534D0, 78 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -711,16 +715,18 @@ public:
 
 int d3dDisplay::vfunc_30()
 {
-    int r_ebx, r_edi;
+    int count;
+    int value;
 
-    r_edi = 16;
-    r_ebx = (unsigned char)(m_Field1E4 == 1);
-L_20:
-    if (m_Field0C->vfunc_11(m_Field1D8, 1, m_Field180, r_ebx, r_edi, 0)) {
-        r_edi -= 1;
-        if (r_edi > 0) goto L_20;
-    }
-    return r_edi;
+    count = 16;
+    value = (unsigned char)(m_Field1E4 == 1);
+    do {
+        if (!m_Field0C->vfunc_11(m_Field1D8, 1, m_Field180, value, count, 0)) {
+            break;
+        }
+        count -= 1;
+    } while (count > 0);
+    return count;
 }
 
 }
@@ -868,11 +874,15 @@ float Class_00653550::sub_00653550()
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dDisplay::vfunc_31 (0x00653FF0, 138 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x00653FF0
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00653FF0.cpp --va 0x00653FF0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_31@d3dDisplay@pure3d@@|vfunc_31@d3dDisplay@pure3d@' --size 138
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_00653FF0 (PC 0x00653FF0, 138 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -901,31 +911,27 @@ public:
 
 int Class_00653FF0::sub_00653FF0(int a1, int a2)
 {
-    int local_10[4], r_ebp, r_ebx, r_edi;
+    int entry[4];
+    int result;
+    int count;
+    int index;
 
-    m_Field0C->vfunc_08(0, (int)(&local_10[0]));
-    r_ebx = 0;
-    r_ebp = m_Field0C->vfunc_06(0, 22);
-    r_edi = 0;
-    if ((unsigned int)r_ebp <= (unsigned int)0) goto L_7E;
-L_30:
-    m_Field0C->vfunc_07(0, 22, r_edi, (int)(&local_10[0]));
-    if (local_10[0] == a1) {
-        if (local_10[1] != a2) goto L_77;
-        if (local_10[3] != 22) goto L_77;
-        if (!r_ebx) {
-            r_ebx = local_10[2];
-            goto L_77;
+    m_Field0C->vfunc_08(0, (int)entry);
+    result = 0;
+    count = m_Field0C->vfunc_06(0, 22);
+    index = 0;
+    while ((unsigned int)index < (unsigned int)count) {
+        m_Field0C->vfunc_07(0, 22, index, (int)entry);
+        if (entry[0] == a1 && entry[1] == a2 && entry[3] == 22) {
+            if (result == 0) {
+                result = entry[2];
+            } else if ((unsigned int)result < 60 && (unsigned int)entry[2] > (unsigned int)result) {
+                result = entry[2];
+            }
         }
-        if ((unsigned int)r_ebx >= (unsigned int)60) goto L_77;
-        if ((unsigned int)local_10[2] <= (unsigned int)r_ebx) goto L_77;
-        r_ebx = local_10[2];
+        index++;
     }
-L_77:
-    r_edi += 1;
-    if ((unsigned int)r_edi < (unsigned int)r_ebp) goto L_30;
-L_7E:
-    return r_ebx;
+    return result;
 }
 
 // ============================================================================

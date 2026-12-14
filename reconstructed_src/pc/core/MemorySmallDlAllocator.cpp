@@ -11,8 +11,14 @@
 
 // ============================================================================
 // [VERIFIED] core::MemorySmallDlAllocator::vfunc_10 (0x006E1D00, 61 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006E1D00
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006E1D00.cpp --va 0x006E1D00 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_10@MemorySmallDlAllocator@core@@|vfunc_10@MemorySmallDlAllocator@core@' --size 61
+
 // Same machine code as core::MemorySmallDlAllocator::vfunc_10 (Proto 0x0024C630), which was matched first;
 // its addresses and names were swapped for this function's.
 // core::MemorySmallDlAllocator::vfunc_10 (Proto 0x006E1D00, 61 bytes)
@@ -21,9 +27,33 @@
 
 namespace core {
 
-class MemorySmallDlAllocator
-{
-public:
+struct Unk_006E1D00 {
+    char pad_00[0x18]; /* off 0x0 */
+    int unk18;         /* off 0x18 */
+    char pad_1C[0xC];  /* off 0x1C */
+    int unk28;         /* off 0x28 */
+    int unk2C;         /* off 0x2C */
+    int unk30;         /* off 0x30 */
+};
+
+struct Unk_006E1D00_2 {
+    int unk00; /* off 0x0 */
+};
+
+struct Unk_006E1D00_3 {
+    int unk00; /* off 0x0 */
+};
+
+struct Unk_006E1D00_4 {
+    int unk00; /* off 0x0 */
+};
+
+struct Unk_006E1D00_5 {
+    int unk00; /* off 0x0 */
+};
+
+class MemorySmallDlAllocator {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -37,28 +67,25 @@ public:
     virtual bool vfunc_10(int a1, int a2, int a3, int a4);
 };
 
-bool MemorySmallDlAllocator::vfunc_10(int a1, int a2, int a3, int a4)
-{
-    int r_ecx;
+bool MemorySmallDlAllocator::vfunc_10(int arg0, int arg1, int arg2, int arg3) {
+    Unk_006E1D00 *self = (Unk_006E1D00 *)this;
 
-    r_ecx = (int)this;
-    if (a1) {
-        *(int*)a1 = *(int*)(r_ecx + 24) - *(int*)(r_ecx + 44);
+    if (arg0) {
+        ((Unk_006E1D00_2 *)arg0)->unk00 = self->unk18 - self->unk2C;
     }
-    if (a2) {
-        *(int*)a2 = 0;
+    if (arg1) {
+        ((Unk_006E1D00_3 *)arg1)->unk00 = 0;
     }
-    if (a3) {
-        *(int*)a3 = *(int*)(r_ecx + 40);
+    if (arg2) {
+        ((Unk_006E1D00_4 *)arg2)->unk00 = self->unk28;
     }
-    if (a4) {
-        r_ecx = *(int*)(r_ecx + 48);
-        *(int*)a4 = r_ecx;
+    if (arg3) {
+        ((Unk_006E1D00_5 *)arg3)->unk00 = self->unk30;
     }
     return true;
 }
 
-}
+} // namespace core
 
 // ============================================================================
 // [VERIFIED] core::MemorySmallDlAllocator::vfunc_03 (0x006E1D40, 36 B)

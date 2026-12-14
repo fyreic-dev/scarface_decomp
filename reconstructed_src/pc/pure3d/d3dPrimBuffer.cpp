@@ -106,12 +106,16 @@ void Obj::sub_00703A90(Arg* a) {
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimBuffer::vfunc_07 (0x00703AE0, 48 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x00703AE0
-// what: 
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00703AE0.cpp --va 0x00703AE0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_07@d3dPrimBuffer@pure3d@@|vfunc_07@d3dPrimBuffer@pure3d@' --size 48
+
+// origin-what:
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // pure3d::d3dPrimBuffer::vfunc_07 (PC 0x00703AE0, 48 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -158,25 +162,29 @@ public:
 
 int d3dPrimBuffer::vfunc_07()
 {
-    int local_4;
+    int value;
 
-    sub_005E1BB0(m_Field2C->vfunc_11(0, m_Field20 + m_Field20, local_4, 0));
+    sub_005E1BB0(m_Field2C->vfunc_11(0, m_Field20 + m_Field20, value, 0));
     m_Field35 = true;
-    return local_4;
+    return value;
 }
 
 }
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimBuffer::vfunc_08 (0x00703B10, 27 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Clears the locked flag (+0x35), calls function 12 of the Direct3D index buffer at +0x2C (its unlock) and keeps the count given at +0x24.
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00703B10.cpp --va 0x00703B10 --bin pc --match '?UnlockIndexBuffer@'
 // bin: pc
 // va: 0x00703B10
 // what: Clears the locked flag (+0x35), calls function 12 of the Direct3D index buffer at +0x2C (its unlock) and keeps the count given at +0x24.
-// tool: claude-fable-5-2
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00703B10.cpp --va 0x00703B10 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match '?UnlockIndexBuffer@' --size 27
+
+// origin-what: Clears the locked flag (+0x35), calls function 12 of the Direct3D index buffer at +0x2C (its unlock) and keeps the count given at +0x24.
+// origin-tool: claude-fable-5-2
 
 // pure3d::d3dPrimBuffer::UnlockIndexBuffer (PC 0x00703B10, 27 bytes)
 // The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
@@ -184,8 +192,7 @@ int d3dPrimBuffer::vfunc_07()
 // this function's own instructions, not that declaration's.
 
 // The Direct3D object at +0x2C: a COM interface (its functions take the object on the stack).
-struct Object
-{
+struct Unk_00703B10_2 {
     virtual int __stdcall vfunc_00();
     virtual int __stdcall vfunc_01();
     virtual int __stdcall vfunc_02();
@@ -203,9 +210,8 @@ struct Object
 
 namespace pure3d {
 
-class d3dPrimBuffer
-{
-public:
+class d3dPrimBuffer {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -223,17 +229,16 @@ public:
     bool m_Field35; // +0x35
 };
 
-void d3dPrimBuffer::UnlockIndexBuffer(int a1)
-{
-    int t1;
+void d3dPrimBuffer::UnlockIndexBuffer(int arg0) {
+    int value;
 
-    t1 = m_Field2C;
+    value = m_Field2C;
     m_Field35 = false;
-    ((Object*)t1)->vfunc_12();
-    m_Field24 = a1;
+    ((Unk_00703B10_2 *)value)->vfunc_12();
+    m_Field24 = arg0;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimBuffer::vfunc_10 (0x00703B30, 16 B)

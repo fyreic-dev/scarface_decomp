@@ -11,13 +11,16 @@
 
 // ============================================================================
 // [VERIFIED] pure3d::pddiBaseContext::vfunc_05 (0x00658E60, 42 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00658E60.cpp --va 0x00658E60 --bin pc --match 'vfunc_05@pddiBaseContext@pure3d@@|vfunc_05@pddiBaseContext@pure3d@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00658E60
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00658E60.cpp --va 0x00658E60 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@pddiBaseContext@pure3d@@|vfunc_05@pddiBaseContext@pure3d@' --size 42
+
 // unit: same source as xb 0x0029D500 (pure3d::pddiBaseContext::vfunc_05): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // pure3d::pddiBaseContext::vfunc_05 (0x0029D500, 43 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -25,9 +28,8 @@
 
 namespace pure3d {
 
-class pddiBaseContext
-{
-public:
+class pddiBaseContext {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -161,20 +163,15 @@ public:
     bool m_Field204; // +0x204
 };
 
-void pddiBaseContext::vfunc_05()
-{
-    int r_eax;
-
-    r_eax = m_Field204;
-    if ((unsigned char)r_eax) {
-        r_eax = *(int*)this;
-        ((void (__cdecl*)(void))*(int*)(r_eax + 500))();
-        r_eax = vfunc_126();
+void pddiBaseContext::vfunc_05() {
+    if (m_Field204) {
+        vfunc_125();
+        vfunc_126();
     }
     m_Field11C = 0;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::pddiBaseContext::vfunc_43 (0x00659410, 19 B)
@@ -533,14 +530,18 @@ void Class_00659C90::sub_00659C90(int value)
 
 // ============================================================================
 // [VERIFIED] pure3d::pddiBaseContext::vfunc_82 (0x00659CB0, 42 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores the three stencil operations in the context's state block (+0x15C: +0x18, +0x1C, +0x20).
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00659CB0.cpp --va 0x00659CB0 --bin pc --match '?SetStencilOp@'
 // bin: pc
 // va: 0x00659CB0
 // what: Stores the three stencil operations in the context's state block (+0x15C: +0x18, +0x1C, +0x20).
-// tool: the portal's starter code, named by claude-fable-5-2
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00659CB0.cpp --va 0x00659CB0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match '?SetStencilOp@' --size 42
+
+// origin-what: Stores the three stencil operations in the context's state block (+0x15C: +0x18, +0x1C, +0x20).
+// origin-tool: the portal's starter code, named by claude-fable-5-2
 
 // pure3d::pddiBaseContext::SetStencilOp (PC 0x00659CB0, 42 bytes)
 // The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
@@ -549,9 +550,15 @@ void Class_00659C90::sub_00659C90(int value)
 
 namespace pure3d {
 
-class pddiBaseContext
-{
-public:
+struct Unk_00659CB0 {
+    char pad_00[0x18]; /* off 0x0 */
+    int unk18;         /* off 0x18 */
+    int unk1C;         /* off 0x1C */
+    int unk20;         /* off 0x20 */
+};
+
+class pddiBaseContext {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -639,18 +646,17 @@ public:
     int m_Field15C; // +0x15C
 };
 
-int pddiBaseContext::SetStencilOp(int a1, int a2, int a3)
-{
-    int t1;
+int pddiBaseContext::SetStencilOp(int arg0, int arg1, int arg2) {
+    int result;
 
-    *(int*)(m_Field15C + 24) = a1;
-    *(int*)(m_Field15C + 28) = a2;
-    t1 = m_Field15C;
-    *(int*)(m_Field15C + 32) = a3;
-    return t1;
+    ((Unk_00659CB0 *)m_Field15C)->unk18 = arg0;
+    ((Unk_00659CB0 *)m_Field15C)->unk1C = arg1;
+    result = m_Field15C;
+    ((Unk_00659CB0 *)m_Field15C)->unk20 = arg2;
+    return result;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::pddiBaseContext::vfunc_84 (0x00659D10, 16 B)

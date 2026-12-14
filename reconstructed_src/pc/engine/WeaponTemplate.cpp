@@ -34,11 +34,15 @@ void* WeaponTemplate::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] WeaponTemplate::vfunc_04 (0x0061AD20, 189 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x0061AD20
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0061AD20.cpp --va 0x0061AD20 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@WeaponTemplate@@|vfunc_04@WeaponTemplate@' --size 189
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_0061AD20 (PC 0x0061AD20, 189 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -49,55 +53,59 @@ extern "C" int DAT_0082D2B0[];
 extern "C" void __stdcall sub_004444D0(int);
 extern "C" int __cdecl sub_00444540(int, int);
 
-class Class_0061AD20
-{
-public:
-    int sub_0061AD20(int a1);
-    char m_pad00[0x24];
-    int m_Field24; // +0x24
-    char m_pad28[0x6C];
-    int m_Field94; // +0x94
-    float m_Field98; // +0x98
-    int m_Field9C; // +0x9C
-    int m_FieldA0; // +0xA0
-    float m_FieldA4; // +0xA4
-    float m_FieldA8; // +0xA8
-    char m_padAC[0x4C];
-    int m_FieldF8; // +0xF8
-    char m_padFC[0x4];
-    int m_Field100; // +0x100
+struct Unk_0061AD20_obj1 {
+    char pad_00[0x19C]; /* off 0x0 */
+    int unk19C;         /* off 0x19C */
 };
 
-int Class_0061AD20::sub_0061AD20(int a1)
-{
-    int r_eax;
+struct Unk_0061AD20_obj2 {
+    char pad_00[0x30]; /* off 0x0 */
+    int unk30;         /* off 0x30 */
+};
 
-    r_eax = a1;
-    sub_004444D0(a1);
-    DAT_0082D2B0[m_Field24] = (int)this;
-    if (m_Field98 < DAT_0072F994) {
-        *(int*)((char*)this + 0x98) = m_Field94;
+class Class_0061AD20 {
+  public:
+    int sub_0061AD20(int arg0);
+    char pad_00[0x24]; /* off 0x0 */
+    int unk24;         /* off 0x24 */
+    char pad_28[0x6C]; /* off 0x28 */
+    int unk94;         /* off 0x94 */
+    float unk98;       /* off 0x98 */
+    int unk9C;         /* off 0x9C */
+    int unkA0;         /* off 0xA0 */
+    float unkA4;       /* off 0xA4 */
+    float unkA8;       /* off 0xA8 */
+    char pad_AC[0x4C]; /* off 0xAC */
+    int unkF8;         /* off 0xF8 */
+    char pad_FC[0x4];  /* off 0xFC */
+    int unk100;        /* off 0x100 */
+};
+
+int Class_0061AD20::sub_0061AD20(int arg0) {
+    int result;
+
+    sub_004444D0(arg0);
+    DAT_0082D2B0[unk24] = (int)this;
+    if (unk98 < DAT_0072F994) {
+        *(int *)&unk98 = unk94;
     }
-    if (m_FieldA4 < DAT_0072F994) {
-        r_eax = m_Field9C;
-        *(int*)((char*)this + 0xA4) = r_eax;
+    if (unkA4 < DAT_0072F994) {
+        *(int *)&unkA4 = unk9C;
     }
-    if (m_FieldA8 < DAT_0072F994) {
-        *(int*)((char*)this + 0xA8) = m_FieldA0;
+    if (unkA8 < DAT_0072F994) {
+        *(int *)&unkA8 = unkA0;
     }
-    r_eax = m_Field24;
-    if (r_eax != 14) {
-        if (r_eax <= 19) goto L_B9;
-        if (r_eax > 23) goto L_B9;
+    result = unk24;
+    if (result == 14 || (result > 19 && result <= 23)) {
+        result = sub_00444540(unkF8, 0);
+        if (result) {
+            result = ((Unk_0061AD20_obj1 *)result)->unk19C;
+            result = sub_00444540(result, 0);
+            if (result) {
+                unk100 = ((Unk_0061AD20_obj2 *)result)->unk30;
+            }
+        }
     }
-    r_eax = sub_00444540(m_FieldF8, 0);
-    if (r_eax) {
-        r_eax = *(int*)(r_eax + 412);
-        r_eax = sub_00444540(r_eax, 0);
-        if (!r_eax) goto L_B9;
-        m_Field100 = *(int*)(r_eax + 48);
-    }
-L_B9:
-    return r_eax;
+    return result;
 }
 

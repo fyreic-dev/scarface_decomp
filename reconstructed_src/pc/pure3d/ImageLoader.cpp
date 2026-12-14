@@ -48,8 +48,14 @@ void ImageLoader::Load(Class_0068C930_Image** image, int* a2, void* chunk, int a
 
 // ============================================================================
 // [VERIFIED] pure3d::ImageLoader::vfunc_03 (0x0068C9C0, 62 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0068C9C0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0068C9C0.cpp --va 0x0068C9C0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@ImageLoader@pure3d@@|vfunc_03@ImageLoader@pure3d@' --size 62
+
 // Same machine code as pure3d::ImageLoader::vfunc_03 (Proto 0x0021D400), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::ImageLoader::vfunc_03 (Proto 0x0068C9C0, 62 bytes)
@@ -81,13 +87,13 @@ public:
 
 ImageLoader* ImageLoader::vfunc_03(int a1)
 {
-    int t1;
+    int value;
 
-    t1 = m_Field14;
+    value = m_Field14;
     *(int*)this = (int)DAT_0076A804;
     if (m_Field14) {
-        ((Object*)t1)->sub_0068AE90();
-        sub_0043CE70(t1);
+        ((Object*)value)->sub_0068AE90();
+        sub_0043CE70(value);
     }
     *(int*)this = (int)DAT_0073523C;
     if (a1 & 1) {

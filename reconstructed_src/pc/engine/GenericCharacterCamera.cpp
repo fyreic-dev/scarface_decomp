@@ -34,29 +34,39 @@ void* GenericCharacterCamera::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] GenericCharacterCamera::vfunc_43 (0x00563370, 71 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores two looked-up values and clears three flags, then returns false.
 // ============================================================================
 // bin: pc
 // va: 0x00563370
 // what: Stores two looked-up values and clears three flags, then returns false.
-// tool: claude-haiku
-extern "C" void __cdecl sub_00561F30(int a, int* out);
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00563370.cpp --va 0x00563370 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_43@GenericCharacterCamera@@|vfunc_43@GenericCharacterCamera@' --size 71
 
-struct Obj {
-  bool sub_00563370(int a1) throw(...);
+extern "C" void __cdecl sub_00561F30(int arg0, int *out);
+
+struct Unk_00563370 {
+    char pad_00[0x1E8];   /* off 0x0 */
+    int unk1E8;           /* off 0x1e8 */
+    int unk1EC;           /* off 0x1ec */
+    char pad_1F0[0x45];   /* off 0x1f0 */
+    unsigned char unk235; /* off 0x235 */
+    unsigned char unk236; /* off 0x236 */
+    unsigned char unk237; /* off 0x237 */
 };
 
-extern "C" bool __fastcall sub_00563370(char* self, int dummy, int a1) {
-  int L[3];
-  sub_00561F30(a1, L);
-  *(int*)(self + 0x1e8) = L[1];
-  *(int*)(self + 0x1ec) = L[2];
-  bool f = false;
-  *(unsigned char*)(self + 0x235) = f;
-  *(unsigned char*)(self + 0x236) = f;
-  *(unsigned char*)(self + 0x237) = f;
-  return false;
+extern "C" bool __fastcall sub_00563370(char *self, int unused, int arg0) {
+    Unk_00563370 *obj = (Unk_00563370 *)self;
+    int buf[3];
+    sub_00561F30(arg0, buf);
+    obj->unk1E8 = buf[1];
+    obj->unk1EC = buf[2];
+    bool flag = false;
+    obj->unk235 = flag;
+    obj->unk236 = flag;
+    obj->unk237 = flag;
+    return false;
 }
 
 // ============================================================================
@@ -179,46 +189,95 @@ GenericCharacterCamera* GenericCharacterCamera::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] GenericCharacterCamera::vfunc_04 (0x00564D50, 71 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Updates a sub-object with a scaled value and forwards a value to a virtual handler.
 // ============================================================================
 // bin: pc
 // va: 0x00564D50
 // what: Updates a sub-object with a scaled value and forwards a value to a virtual handler.
-// tool: claude-haiku
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00564D50.cpp --va 0x00564D50 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@GenericCharacterCamera@@|vfunc_04@GenericCharacterCamera@' --size 71
+
 extern "C" float DAT_0072f3c8;
 
-struct Dummy_1540 { void sub_00561540(int a); };
-struct Dummy_BF5B0 { void sub_004BF5B0(int a); };
+class Unk_00564D50_2 {
+  public:
+    void sub_004BF5B0(int arg0);
+};
 
-class VT40 {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
-    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
-    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
-    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38();
-    virtual void v39(int a);
+class Unk_00564D50 {
+  public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39(int arg0);
+
+    void sub_00561540(int arg0);
+
+    char pad_04[0xD0];     /* off 0x04 */
+    volatile float unkD4;  /* off 0xD4 */
+    char pad_D8[0x114];    /* off 0xD8 */
+    float unk1EC;          /* off 0x1EC */
+    char pad_1F0[0x58];    /* off 0x1F0 */
+    float unk248;          /* off 0x248 */
+    char pad_24C[0x3C];    /* off 0x24C */
+    int unk288;            /* off 0x288 */
+    Unk_00564D50_2 unk28C; /* off 0x28C */
 };
 
 class sub_00564D50_Obj {
-public:
+  public:
     void sub_00564D50(int a1);
 };
 
-void sub_00564D50_Obj::sub_00564D50(int a1)
-{
-    char* s = (char*)this;
-    ((Dummy_1540*)this)->sub_00561540(a1);
-    ((Dummy_BF5B0*)(s + 0x28c))->sub_004BF5B0(0);
-    int v = *(int*)(s + 0x288);
-    ((VT40*)this)->v39(v);
-    float f = *(float volatile*)(s + 0xd4) * DAT_0072f3c8;
-    *(float volatile*)(s + 0x248) = f;
-    *(float volatile*)(s + 0x1ec) = f;
+void sub_00564D50_Obj::sub_00564D50(int arg0) {
+    Unk_00564D50 *self = (Unk_00564D50 *)this;
+    Unk_00564D50_2 *ptr = &self->unk28C;
+    float value;
+
+    self->sub_00561540(arg0);
+    ptr->sub_004BF5B0(0);
+    self->vfunc_39(self->unk288);
+    value = self->unkD4 * DAT_0072f3c8;
+    self->unk248 = value;
+    self->unk1EC = value;
 }
 
 // ============================================================================
@@ -301,113 +360,66 @@ void Obj_00565640::sub_00565640(int a1) {
 
 // ============================================================================
 // [VERIFIED] GenericCharacterCamera::vfunc_39 (0x005656B0, 174 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005656B0.cpp --va 0x005656B0 --bin pc --match 'vfunc_39@GenericCharacterCamera@@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005656B0
-// unit: same source as xb 0x00155DA0 (GenericCharacterCamera::vfunc_39): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: zillithegreat (gemini-3.8-flash) (the xb match), carried over by port_twins.py
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005656B0.cpp --va 0x005656B0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match vfunc_39@GenericCharacterCamera@@ --size 174
 
-// GenericCharacterCamera::vfunc_39 (0x00155DA0, 175 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+extern "C" int __cdecl sub_00443A00(int);
+extern "C" char DAT_007B8C70[];
+extern "C" char DAT_007B8C8C[];
+extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
 
-struct Field28C
-{
+struct Unk_005656B0 {
+    char pad_00[0x54]; /* off 0x0 */
+    int unk54;         /* off 0x54 */
+    int unk58;         /* off 0x58 */
+    int unk5C;         /* off 0x5c */
+};
+
+struct Obj28C {
     void sub_004BF5B0(int);
 };
 
-extern "C" char DAT_007B8C70[];
-extern "C" char DAT_007B8C8C[];
-extern "C" int __cdecl sub_00443A00(int);
-extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
-
-class GenericCharacterCamera
-{
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17();
-    virtual void vfunc_18();
-    virtual void vfunc_19();
-    virtual void vfunc_20();
-    virtual void vfunc_21();
-    virtual void vfunc_22();
-    virtual void vfunc_23();
-    virtual void vfunc_24();
-    virtual void vfunc_25();
-    virtual void vfunc_26();
-    virtual void vfunc_27();
-    virtual void vfunc_28();
-    virtual void vfunc_29();
-    virtual void vfunc_30();
-    virtual void vfunc_31();
-    virtual void vfunc_32();
-    virtual void vfunc_33();
-    virtual void vfunc_34();
-    virtual void vfunc_35();
-    virtual void vfunc_36();
-    virtual void vfunc_37();
-    virtual void vfunc_38();
-    virtual void vfunc_39(int a1);
-    char m_pad04[0xC];
-    int m_Field10; // +0x10
+class Class_005656B0 {
+  public:
+    void sub_005656B0(int a1);
+    char m_pad00[0x10];
+    int m_Field10;
     char m_pad14[0x221];
-    bool m_Field235; // +0x235
+    bool m_Field235;
     char m_pad236[0x1];
-    bool m_Field237; // +0x237
-    int m_Field238; // +0x238
-    int m_Field23C; // +0x23C
-    int m_Field240; // +0x240
+    bool m_Field237;
+    int m_Field238;
+    int m_Field23C;
+    volatile int m_Field240;
     char m_pad244[0x44];
-    int m_Field288; // +0x288
-    Field28C m_Field28C; // +0x28C
-    char m_pad28D[0x16];
-    bool m_Field2A3; // +0x2A3
+    int m_Field288;
+    int m_Field28C;
+    char m_pad290[0x13];
+    volatile bool m_Field2A3;
 };
 
-void GenericCharacterCamera::vfunc_39(int a1)
-{
-    int t1, t5;
+void Class_005656B0::sub_005656B0(int a1) {
+    int value, ptr;
 
-    t1 = sub_00443A00(a1);
-    if (t1) {
-        if (a1 == m_Field10) goto L_4C;
-        if (!sub_007027CC(t1, 0, (int)DAT_007B8C70, (int)DAT_007B8C8C, 0)) goto L_4C;
+    ptr = sub_00443A00(a1);
+    if (ptr && a1 != m_Field10 && sub_007027CC(ptr, 0, (int)DAT_007B8C70, (int)DAT_007B8C8C, 0)) {
         m_Field288 = a1;
-        m_Field28C.sub_004BF5B0(t1);
-        goto L_56;
+        ((Obj28C *)&m_Field28C)->sub_004BF5B0(ptr);
+    } else {
+        m_Field288 = 0;
     }
-L_4C:
-    m_Field288 = 0;
-L_56:
-    t5 = sub_00443A00(*(int*)((char*)this + 0x28C));
-    if (!m_Field237) {
-        if (!t5) goto L_A2;
+    value = sub_00443A00(m_Field28C);
+    if (!m_Field237 && value) {
         m_Field235 = true;
-        m_Field238 = *(int*)(t5 + 84);
-        m_Field23C = *(int*)(t5 + 88);
-        m_Field240 = *(int*)(t5 + 92);
-        { bool* q = &m_Field2A3; *q = true; }
-        return;
+        m_Field238 = ((Unk_005656B0 *)value)->unk54;
+        m_Field23C = ((Unk_005656B0 *)value)->unk58;
+        m_Field240 = ((Unk_005656B0 *)value)->unk5C;
     }
-L_A2:
     m_Field2A3 = true;
 }
 

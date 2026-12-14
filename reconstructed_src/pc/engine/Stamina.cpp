@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Stamina.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Stamina.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 2 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -30,5 +28,60 @@ public:
 void* Stamina::vfunc_00()
 {
     return DAT_00825F64;
+}
+
+// ============================================================================
+// [VERIFIED] Stamina::vfunc_08 (0x0056E630, 167 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Raises or lowers a stored float using elapsed time and a queried scale, then clamps it between zero and the stored maximum.
+// ============================================================================
+// bin: pc
+// va: 0x0056E630
+// what: Raises or lowers a stored float using elapsed time and a queried scale, then clamps it between zero and the stored maximum.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Obj_0056E630
+{
+    float sub_00430590();
+    bool sub_00573140();
+};
+
+extern "C" float DAT_0072F994;
+extern "C" Obj_0056E630* DAT_00825A78;
+extern "C" Obj_0056E630* __stdcall sub_00430570(int, int);
+
+struct Arg_0056E630
+{
+    char m_pad00[0xc];
+    float m_Field0C;
+};
+
+class Class_0056E630
+{
+public:
+    void sub_0056E630(Arg_0056E630* a1);
+    char m_pad00[0x30];
+    float m_Field30;
+    float m_Field34;
+    float m_Field38;
+};
+
+void Class_0056E630::sub_0056E630(Arg_0056E630* a1)
+{
+    Obj_0056E630* g = DAT_00825A78;
+    if (!g)
+        return;
+    float value = sub_00430570(0x4d, 0)->sub_00430590();
+    if (g->sub_00573140()) {
+        m_Field30 = m_Field30 - (a1->m_Field0C / value);
+    } else {
+        m_Field30 = m_Field38 * a1->m_Field0C * value + m_Field30;
+    }
+    float f;
+    if(m_Field30>=DAT_0072F994 && m_Field30<=m_Field34)f=m_Field30;
+    else if(m_Field30>m_Field34)f=m_Field34;
+    else f=DAT_0072F994;
+    m_Field30=f;
 }
 

@@ -9,44 +9,56 @@
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventType<audio::SeqEventVarVolume>::vfunc_01 (0x006F9330, 48 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006F9330
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F9330.cpp --va 0x006F9330 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@?$SeqEventType@VSeqEventVarVolume@audio@@@audio@@|vfunc_01@?$SeqEventType@' --size 48
+
 // Same machine code as audio::SeqEventType<audio::SeqEventVarVolume>::vfunc_01 (0x002DB6F0), which was matched first;
 // its addresses and names were swapped for this function's.
 // audio::SeqEventType<audio::SeqEventVarVolume>::vfunc_01 (0x006F9330, 48 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_006F5850();
+};
+
+struct Unk_006F9330 {
+    char *vtable;     /* off 0x0 */
+    char pad_04[0x4]; /* off 0x4 */
+    int unk08;        /* off 0x8 */
 };
 
 extern "C" char DAT_00773530[];
 extern "C" char DAT_007F789C[];
 extern "C" int __cdecl sub_006EE870(int);
 
-namespace audio { class SeqEventVarVolume; }
+namespace audio {
+class SeqEventVarVolume;
+}
 
-namespace audio { 
-template <class T0> class SeqEventType
-{
-public:
+namespace audio {
+template <class T0> class SeqEventType {
+  public:
     virtual void vfunc_00();
     virtual int vfunc_01();
 };
-}
+} // namespace audio
 
-template <> int audio::SeqEventType<audio::SeqEventVarVolume>::vfunc_01()
-{
-    int t1;
+template <> int audio::SeqEventType<audio::SeqEventVarVolume>::vfunc_01() {
+    int result;
 
-    t1 = sub_006EE870((int)DAT_007F789C);
-    if (t1) {
-        ((Object*)t1)->sub_006F5850();
-        *(int*)t1 = (int)DAT_00773530;
-        *(int*)(t1 + 8) = 0x3F800000;
-        return t1;
+    result = sub_006EE870((int)DAT_007F789C);
+    if (result) {
+        Unk_006F9330 *ptr = (Unk_006F9330 *)result;
+        ((Object *)ptr)->sub_006F5850();
+        ptr->vtable = DAT_00773530;
+        ptr->unk08 = 0x3F800000;
+        return result;
     }
     return 0;
 }

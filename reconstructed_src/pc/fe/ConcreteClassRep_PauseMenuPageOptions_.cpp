@@ -9,16 +9,21 @@
 
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<PauseMenuPageOptions>::vfunc_01 (0x005E6950, 45 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005E6950
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005E6950.cpp --va 0x005E6950 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@?$ConcreteClassRep@VPauseMenuPageOptions@@@@|vfunc_01@?$ConcreteClassRep@VPauseMenuPageOptions@@@|vfunc_01@?$ConcreteClassRep@UPauseMenuPageOptions@@@' --size 45
+
 // Same machine code as ConcreteClassRep<AITask_Patrol>::vfunc_01 (0x0011B240), which was matched first;
 // its addresses and names were swapped for this function's.
 // ConcreteClassRep<PauseMenuPageOptions>::vfunc_01 (0x005E6950, 45 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_005E4190(int, int);
 };
 
@@ -26,22 +31,20 @@ extern "C" int __cdecl sub_0043CE20(int, int);
 
 class PauseMenuPageOptions;
 
-template <class T0> class ConcreteClassRep
-{
-public:
+template <class T0> class ConcreteClassRep {
+  public:
     virtual void vfunc_00();
     virtual int vfunc_01();
     char m_pad04[0x24];
     char m_Field28; // +0x28
 };
 
-template <> int ConcreteClassRep<PauseMenuPageOptions>::vfunc_01()
-{
-    int t2;
+template <> int ConcreteClassRep<PauseMenuPageOptions>::vfunc_01() {
+    int result;
 
-    t2 = sub_0043CE20(132, m_Field28);
-    if (t2) {
-        return ((Object*)t2)->sub_005E4190(0, m_Field28);
+    result = sub_0043CE20(132, m_Field28);
+    if (result) {
+        return ((Object *)result)->sub_005E4190(0, m_Field28);
     }
     return 0;
 }

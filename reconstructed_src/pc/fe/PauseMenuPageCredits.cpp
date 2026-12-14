@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageCredits.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageCredits.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -164,6 +164,105 @@ PauseMenuPageCredits* PauseMenuPageCredits::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageCredits::vfunc_44 (0x005E2C70, 310 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Activates a pause page, registers eleven numbered text widgets, configures timed selection, and creates a linked resource request.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005E2C70.cpp --va 0x005E2C70 --bin pc --match sub_005E2C70@PauseMenuPage
+// bin: pc
+// what: Activates a pause page, registers eleven numbered text widgets, configures timed selection, and creates a linked resource request.
+// va: 0x005E2C70
+// tool: gpt-6.1-sol
+// how: read
+
+struct Vt40 {
+  virtual void v0() = 0; virtual void v1() = 0; virtual void v2() = 0; virtual void v3() = 0;
+  virtual void v4() = 0; virtual void v5() = 0; virtual void v6() = 0; virtual void v7() = 0;
+  virtual void v8() = 0; virtual void v9() = 0; virtual void v10() = 0; virtual void v11() = 0;
+  virtual void v12() = 0; virtual void v13() = 0; virtual void v14() = 0; virtual void v15() = 0;
+  virtual void v16() = 0; virtual void v17() = 0; virtual void v18() = 0; virtual void v19() = 0;
+  virtual void v20() = 0; virtual void v21() = 0; virtual void v22() = 0; virtual void v23() = 0;
+  virtual void v24() = 0; virtual void v25() = 0; virtual void v26() = 0; virtual void v27() = 0;
+  virtual void v28() = 0; virtual void v29() = 0; virtual void v30() = 0; virtual void v31() = 0;
+  virtual void v32() = 0; virtual void v33() = 0; virtual void v34() = 0; virtual void v35() = 0;
+  virtual void v36() = 0; virtual void v37() = 0; virtual void v38() = 0;
+  virtual void v39(int a, int b, int c) = 0;
+};
+
+struct Blob {
+  void sub_005A2C10(int a);
+  void sub_005A2C20(int a, int b, int c, int d, float e, int f);
+  void sub_005A2D20(Vt40* o);
+};
+
+struct Ob {
+  char pad0[0x24];
+  int f24;
+};
+
+struct L {
+  unsigned char b;
+  int v;
+};
+
+struct PauseMenuPage {
+  char pad0[0x7c];
+  Vt40* slots[11];
+  char pad1[0x100 - 0xa8];
+  Ob* f100;
+  bool ActivateElement(int a);
+  bool sub_005E2C70(int a);
+};
+
+extern "C" char DAT_007393e4;
+extern "C" char DAT_007582bc;
+extern "C" char DAT_007582b0;
+extern "C" char DAT_00758298;
+extern "C" char DAT_00758290;
+extern "C" void __cdecl sub_0043CC30(int s);
+extern "C" Vt40* __cdecl sub_00438F20(int a);
+extern "C" int __cdecl sub_004C0D70(int a, int b);
+extern "C" int (__cdecl* DAT_0072f1f0)(int);
+extern "C" Ob* __cdecl sub_0049C3D0(L* l);
+extern "C" Ob* __cdecl sub_0049C480(int s);
+extern "C" void __cdecl sub_0049CD30(Ob* o, int* x, int a, int b);
+struct Con { static int evaluate(int, int, int, int, int); };
+struct Tmp { int key[2];void sub_0043FEE0(int s);Tmp(int s){sub_0043FEE0(s);} };
+inline void apply(Ob* o,const Tmp& t){sub_0049CD30(o,(int*)&t,0,0);}
+
+bool PauseMenuPage::sub_005E2C70(int a) {
+  PauseMenuPage* self = this;
+  if (ActivateElement(a)) {
+    return true;
+  }
+  sub_0043CC30((int)&DAT_007393e4);
+  Blob* b = (Blob*)((char*)self + 0xa8);
+  b->sub_005A2C10(0x14);
+  int i = 1;
+  Vt40** p = self->slots;
+  for (int n = 11; n > 0; n--) {
+    *p = sub_00438F20(sub_004C0D70((int)&DAT_007582bc, i));
+    (*p)->v39(sub_004C0D70((int)&DAT_007582b0, i), 0, 1);
+    b->sub_005A2D20(*p);
+    p++;
+    i++;
+  }
+  int r = Con::evaluate((int)&DAT_00758298, 0, 0, 0, -1);
+  int q = DAT_0072f1f0(r);
+  b->sub_005A2C20(0xa, q, 0x14, 1, 5000.0f, 1);
+  L l;
+  l.v = 2;
+  l.b = 0;
+  self->f100 = sub_0049C3D0(&l);
+  Ob* r2 = sub_0049C480((int)&DAT_00758290);
+  if (r2) {
+    r2->f24 = 0x101;
+  }
+  apply(self->f100,Tmp((int)&DAT_00758290));
+  return false;
 }
 
 // ============================================================================

@@ -278,8 +278,14 @@ int FileCompletionRequest::vfunc_03()
 
 // ============================================================================
 // [VERIFIED] core::FileCompletionRequest::vfunc_00 (0x006E44D0, 82 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006E44D0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006E44D0.cpp --va 0x006E44D0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@FileCompletionRequest@core@@|vfunc_00@FileCompletionRequest@core@' --size 82
+
 // Same machine code as core::FileCompletionRequest::vfunc_00 (0x002AA6D0), which was matched first;
 // its addresses and names were swapped for this function's.
 // core::FileCompletionRequest::vfunc_00 (0x006E44D0, 82 bytes)
@@ -322,11 +328,11 @@ public:
 
 FileCompletionRequest* FileCompletionRequest::vfunc_00(int a1)
 {
-    int t1;
+    int value;
 
-    t1 = m_Field10;
+    value = m_Field10;
     *(int*)this = (int)DAT_00771CD8;
-    ((Object*)t1)->vfunc_01();
+    ((Object*)value)->vfunc_01();
     m_Field0C->vfunc_01();
     *(int*)this = (int)DAT_00771C98;
     if (a1 & 1) {

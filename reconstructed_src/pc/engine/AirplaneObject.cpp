@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AirplaneObject.cpp (38 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AirplaneObject.cpp (39 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 38 of 41 functions matched (92.68%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 39 of 41 functions matched (95.12%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -1518,20 +1518,27 @@ void Class_00637840::sub_00637840(int arg0) {
 
 // ============================================================================
 // [VERIFIED] AirplaneObject::vfunc_64 (0x00637880, 48 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00637880.cpp --va 0x00637880 --bin pc --match 'vfunc_64@AirplaneObject@@|vfunc_64@AirplaneObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00637880
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00637880.cpp --va 0x00637880 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_64@AirplaneObject@@|vfunc_64@AirplaneObject@' --size 48
+
 // unit: same source as xb 0x00218560 (AirplaneObject::vfunc_64): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // AirplaneObject::vfunc_64 (0x00218560, 49 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_00637880 {
+    char pad_00[0xCC]; /* off 0x0 */
+    bool unkCC;        /* off 0xCC */
+};
+
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -1568,9 +1575,8 @@ struct Object
 extern "C" Object DAT_0082EA88;
 extern "C" int DAT_0082EA8C;
 
-class AirplaneObject
-{
-public:
+class AirplaneObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -1640,19 +1646,20 @@ public:
     int m_FieldAC; // +0xAC
 };
 
-int AirplaneObject::vfunc_64()
-{
-    int r_eax;
+int AirplaneObject::vfunc_64() {
+    Unk_00637880 *obj;
+    int result;
 
-    r_eax = m_FieldAC;
-    if (r_eax) {
-        if (!*(bool*)(r_eax + 204)) goto L_2F;
-        r_eax = DAT_0082EA8C;
-        r_eax = DAT_0082EA88.sub_004BF5D0(r_eax);
-        r_eax = ((Object*)r_eax)->vfunc_29((int)this);
+    result = m_FieldAC;
+    if (result) {
+        obj = (Unk_00637880 *)result;
+        if (obj->unkCC) {
+            result = DAT_0082EA8C;
+            result = DAT_0082EA88.sub_004BF5D0(result);
+            result = ((Object *)result)->vfunc_29((int)this);
+        }
     }
-L_2F:
-    return r_eax;
+    return result;
 }
 
 // ============================================================================
@@ -1714,6 +1721,197 @@ void This::sub_006378B0() {
 }
 
 // ============================================================================
+// [VERIFIED] AirplaneObject::vfunc_67 (0x00637CA0, 170 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Optionally clears linked state, notifies a matching global object, and forwards the input identifier through a script or virtual handler.
+// ============================================================================
+// bin: pc
+// va: 0x00637CA0
+// what: Optionally clears linked state, notifies a matching global object, and forwards the input identifier through a script or virtual handler.
+// tool: model not recorded
+// how: read
+
+extern "C" void _ReadWriteBarrier();
+extern "C" char DAT_0082EA88[];
+extern "C" int DAT_0082EA8C;
+extern "C" char DAT_0073A4B4[];
+extern "C" int __cdecl sub_00492520(void *a, int b, char *c, int d);
+extern "C" int __cdecl sub_004C0CE0(int a);
+
+struct Glob_00637CA0 {
+    int sub_004BF5D0(int a);
+};
+
+struct VA_00637CA0 {
+    virtual void f5();
+    virtual void f6();
+    virtual void f7();
+    virtual void f8();
+    virtual void f9();
+    virtual void f0();
+    virtual void f1();
+    virtual void f2();
+    virtual void f3();
+    virtual void f4();
+    virtual void f15();
+    virtual void f16();
+    virtual void f17();
+    virtual void f18();
+    virtual void f19();
+    virtual void f10();
+    virtual void f11();
+    virtual void f12();
+    virtual void f13();
+    virtual void f14();
+    virtual void f20();
+    virtual void f21();
+    virtual void f22();
+    virtual void f23();
+    virtual void f24();
+    char m_pad04[0xc];
+    virtual bool v25(int a);
+    int m_Field10;
+};
+
+struct R_00637CA0 {
+    virtual void f0();
+    virtual void f1();
+    virtual void f2();
+    virtual void f3();
+    virtual void f4();
+    virtual void f5();
+    virtual void f6();
+    virtual void f7();
+    virtual void f8();
+    virtual void f9();
+    virtual void f10();
+    virtual void f11();
+    virtual void f12();
+    virtual void f13();
+    virtual void f14();
+    virtual void f15();
+    virtual void f16();
+    virtual void f17();
+    virtual void f18();
+    virtual void f19();
+    virtual void f20();
+    virtual void f21();
+    virtual void f22();
+    virtual void f23();
+    virtual void f24();
+    virtual void f25();
+    virtual void f26();
+    virtual void f27();
+    virtual void f28();
+    virtual void v29(void *a);
+};
+
+class Class_00637CA0 {
+  public:
+    void sub_00637CA0(VA_00637CA0 *a1, unsigned char a2);
+    bool sub_004444E0(int a);
+    virtual void f0();
+    virtual void f1();
+    virtual void f2();
+    virtual void f3();
+    virtual void f4();
+    virtual void f5();
+    virtual void f6();
+    virtual void f7();
+    virtual void f8();
+    virtual void f9();
+    virtual void f10();
+    virtual void f11();
+    virtual void f12();
+    virtual void f13();
+    virtual void f14();
+    virtual void f15();
+    virtual void f16();
+    virtual void f17();
+    virtual void f18();
+    virtual void f19();
+    virtual void f20();
+    virtual void f21();
+    virtual void f22();
+    virtual void f23();
+    virtual void f24();
+    virtual void f25();
+    virtual void f26();
+    virtual void f27();
+    virtual void f28();
+    virtual void f29();
+    virtual void f30();
+    virtual void f31();
+    virtual void f32();
+    virtual void f33();
+    virtual void f34();
+    virtual void f35();
+    virtual void f36();
+    virtual void f37();
+    virtual void f38();
+    virtual void f39();
+    virtual void f40();
+    virtual void f41();
+    virtual void f42();
+    virtual void f43();
+    virtual void f44();
+    virtual void f45();
+    virtual void f46();
+    virtual void f47();
+    virtual void f48();
+    virtual void f49();
+    virtual void f50();
+    virtual void f51();
+    virtual void f52();
+    virtual void f53();
+    virtual void f54();
+    virtual void f55();
+    virtual void f56();
+    virtual void f57();
+    virtual void f58();
+    virtual void f59();
+    virtual void f60();
+    virtual void f61();
+    virtual void f62();
+    virtual void f63();
+    virtual void f64();
+    virtual void f65();
+    virtual void v66(int a);
+    char m_pad04[0xA8];
+    int m_FieldAC;
+    char m_padB0[0x14];
+    char *m_FieldC4;
+};
+
+
+void Class_00637CA0::sub_00637CA0(VA_00637CA0 *a1, unsigned char a2) {
+    char *eax;
+    if (m_FieldAC != 0 && m_FieldC4 != 0) {
+        eax = m_FieldC4 + 0x48;
+    } else {
+        eax = 0;
+    }
+    if (a2 != 0 && eax != 0) {
+        eax[0x254] = 0;
+    }
+    Glob_00637CA0 *g = (Glob_00637CA0 *)DAT_0082EA88;
+    if (a1->v25(g->sub_004BF5D0(DAT_0082EA8C))) {
+        ((R_00637CA0 *)(void *)g->sub_004BF5D0(DAT_0082EA8C))->v29(this);
+    }
+    if (sub_004444E0(0x14)) {
+        _ReadWriteBarrier();
+        int value = a1->m_Field10;
+        _ReadWriteBarrier();
+        sub_00492520(this, 2, DAT_0073A4B4, (sub_004C0CE0(value)));
+    } else {
+        _ReadWriteBarrier();
+        do {
+            v66(a1->m_Field10);
+        } while (0);
+    }
+}
+
+// ============================================================================
 // [VERIFIED] AirplaneObject::vfunc_69 (0x00637D50, 64 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -1753,39 +1951,41 @@ void Class_00637D50::sub_00637D50(int a1)
 
 // ============================================================================
 // [VERIFIED] AirplaneObject::vfunc_70 (0x00637D90, 48 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x00637D90
-// tool: the portal's starter code (no AI), from the starter fixes in #286
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00637D90.cpp --va 0x00637D90 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_70@AirplaneObject@@|vfunc_70@AirplaneObject@' --size 48
 
 // sub_00637D90 (PC 0x00637D90, 48 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 extern "C" char DAT_0073A474[];
 extern "C" int __stdcall sub_004444E0(int);
 extern "C" int __cdecl sub_00492520(int, int, int, int);
 extern "C" int __cdecl sub_004C0CE0(int);
 
-class Class_00637D90
-{
-public:
-    int sub_00637D90(int a1);
+struct Unk_00637D90_2 {
+    char pad_00[0x10]; /* off 0x0 */
+    int unk10;         /* off 0x10 */
 };
 
-int Class_00637D90::sub_00637D90(int a1)
-{
-    int r_eax;
+class Class_00637D90 {
+  public:
+    int sub_00637D90(int arg0);
+};
 
-    r_eax = sub_004444E0(23);
-    if ((unsigned char)r_eax) {
-        r_eax = a1;
-        r_eax = *(int*)(r_eax + 16);
-        r_eax = sub_004C0CE0(r_eax);
-        r_eax = sub_00492520((int)this, 2, (int)DAT_0073A474, r_eax);
+int Class_00637D90::sub_00637D90(int arg0) {
+    int result;
+
+    result = sub_004444E0(23);
+    if ((unsigned char)result) {
+        result = ((Unk_00637D90_2 *)arg0)->unk10;
+        result = sub_004C0CE0(result);
+        result = sub_00492520((int)this, 2, (int)DAT_0073A474, result);
     }
-    return r_eax;
+    return result;
 }
 
 // ============================================================================
@@ -2324,24 +2524,33 @@ int AirplaneObject::vfunc_30(int a1)
 
 // ============================================================================
 // [VERIFIED] AirplaneObject::vfunc_31 (0x00637F10, 54 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00637F10
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00637F10.cpp --va 0x00637F10 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_31@AirplaneObject@@|vfunc_31@AirplaneObject@' --size 54
+
 // Same machine code as AirplaneObject::vfunc_30 (PC 0x00637ED0), which was matched first;
 // its addresses and names were swapped for this function's.
 // AirplaneObject::vfunc_31 (PC 0x00637F10, 54 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_00637F10_2 {
     int sub_004D0BB0(int);
+};
+
+struct Unk_00637F10 {
+    char pad_00[0x44];   /* off 0x0 */
+    unsigned char unk44; /* off 0x44 */
+    char pad_45[0x3];    /* off 0x45 */
+    int unk48;           /* off 0x48 */
 };
 
 extern "C" int __stdcall sub_00442250(int);
 
-class AirplaneObject
-{
-public:
+class AirplaneObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -2380,42 +2589,48 @@ public:
     int m_FieldC4; // +0xC4
 };
 
-int AirplaneObject::vfunc_31(int a1)
-{
-    int r_eax;
-
-    r_eax = a1;
-    r_eax = sub_00442250(a1);
+int AirplaneObject::vfunc_31(int arg0) {
+    int result = sub_00442250(arg0);
     if (m_FieldAC) {
-        r_eax = m_FieldC4;
-        if (!r_eax) goto L_32;
-        if (!*(unsigned char*)(r_eax + 68)) goto L_32;
-        r_eax = ((Object*)r_eax + 72)->sub_004D0BB0((int)this + 52);
+        Unk_00637F10 *ptr = (Unk_00637F10 *)m_FieldC4;
+        result = (int)ptr;
+        if (ptr && ptr->unk44) {
+            Unk_00637F10_2 *sub = (Unk_00637F10_2 *)&ptr->unk48;
+            result = sub->sub_004D0BB0((int)this + 0x34);
+        }
     }
-L_32:
-    return r_eax;
+    return result;
 }
 
 // ============================================================================
 // [VERIFIED] AirplaneObject::vfunc_32 (0x00637F50, 54 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00637F50
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00637F50.cpp --va 0x00637F50 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_32@AirplaneObject@@|vfunc_32@AirplaneObject@' --size 54
+
 // Same machine code as AirplaneObject::vfunc_30 (PC 0x00637ED0), which was matched first;
 // its addresses and names were swapped for this function's.
 // AirplaneObject::vfunc_32 (PC 0x00637F50, 54 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_00637F50_2 {
     int sub_004D0BB0(int);
+};
+
+struct Unk_00637F50 {
+    char pad_00[0x44];   /* off 0x0 */
+    unsigned char unk44; /* off 0x44 */
+    char pad_45[0x3];    /* off 0x45 */
+    int unk48;           /* off 0x48 */
 };
 
 extern "C" int __stdcall sub_00442090(int);
 
-class AirplaneObject
-{
-public:
+class AirplaneObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -2455,20 +2670,17 @@ public:
     int m_FieldC4; // +0xC4
 };
 
-int AirplaneObject::vfunc_32(int a1)
-{
-    int r_eax;
-
-    r_eax = a1;
-    r_eax = sub_00442090(a1);
+int AirplaneObject::vfunc_32(int arg0) {
+    int result = sub_00442090(arg0);
     if (m_FieldAC) {
-        r_eax = m_FieldC4;
-        if (!r_eax) goto L_32;
-        if (!*(unsigned char*)(r_eax + 68)) goto L_32;
-        r_eax = ((Object*)r_eax + 72)->sub_004D0BB0((int)this + 52);
+        Unk_00637F50 *ptr = (Unk_00637F50 *)m_FieldC4;
+        result = (int)ptr;
+        if (ptr && ptr->unk44) {
+            Unk_00637F50_2 *sub = (Unk_00637F50_2 *)&ptr->unk48;
+            result = sub->sub_004D0BB0((int)this + 0x34);
+        }
     }
-L_32:
-    return r_eax;
+    return result;
 }
 
 // ============================================================================
@@ -2929,13 +3141,16 @@ bool VehicleObject::sub_00639A40()
 
 // ============================================================================
 // [VERIFIED] AirplaneObject::vfunc_38 (0x00639AE0, 64 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00639AE0.cpp --va 0x00639AE0 --bin pc --match 'vfunc_38@AirplaneObject@@|vfunc_38@AirplaneObject@'
 // bin: pc
 // va: 0x00639AE0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00639AE0.cpp --va 0x00639AE0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_38@AirplaneObject@@|vfunc_38@AirplaneObject@' --size 64
+
 // unit: same source as xb 0x0021A830 (AirplaneObject::vfunc_38): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // AirplaneObject::vfunc_38 (0x0021A830, 62 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -2944,9 +3159,8 @@ bool VehicleObject::sub_00639A40()
 extern "C" float DAT_0072F994;
 extern "C" void __cdecl sub_00444DE0(void);
 
-class AirplaneObject
-{
-public:
+class AirplaneObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -3000,16 +3214,14 @@ public:
     virtual bool vfunc_50();
 };
 
-void AirplaneObject::vfunc_38(float a1)
-{
-    if (a1 > DAT_0072F994) {
-        if (vfunc_50()) goto L_3A;
-        vfunc_49(a1, 1, 0);
+void AirplaneObject::vfunc_38(float arg0) {
+    if (arg0 > DAT_0072F994) {
+        if (!vfunc_50()) {
+            vfunc_49(arg0, 1, 0);
+        }
         return;
     }
     sub_00444DE0();
-L_3A:
-    ;
 }
 
 // ============================================================================

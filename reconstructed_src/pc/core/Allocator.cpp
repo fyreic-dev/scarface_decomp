@@ -57,13 +57,16 @@ void Allocator::vfunc_04(int a1)
 
 // ============================================================================
 // [VERIFIED] MemoryManager::Allocator::vfunc_05 (0x0043CCF0, 27 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0043CCF0.cpp --va 0x0043CCF0 --bin pc --match 'vfunc_05@Allocator@MemoryManager@@|vfunc_05@Allocator@MemoryManager@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x0043CCF0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0043CCF0.cpp --va 0x0043CCF0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@Allocator@MemoryManager@@|vfunc_05@Allocator@MemoryManager@' --size 27
+
 // unit: same source as xb 0x00027490 (MemoryManager::Allocator::vfunc_05): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as MemoryManager::Allocator::vfunc_05 (Proto 0x00025040), which was matched first;
 // its addresses and names were swapped for this function's.
@@ -99,13 +102,11 @@ public:
     int m_Field38; // +0x38
 };
 
-void Allocator::vfunc_05(int a1)
+void Allocator::vfunc_05(int arg0)
 {
-    if (a1) {
+    if (arg0) {
         m_Field38 -= 1;
-        a1 = a1;
-        m_Field30->vfunc_05(a1);
-        return;
+        m_Field30->vfunc_05(arg0);
     }
 }
 
@@ -215,13 +216,16 @@ void Allocator::vfunc_07(int a1, int a2)
 
 // ============================================================================
 // [VERIFIED] MemoryManager::Allocator::vfunc_08 (0x0043CD50, 27 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0043CD50.cpp --va 0x0043CD50 --bin pc --match 'vfunc_08@Allocator@MemoryManager@@|vfunc_08@Allocator@MemoryManager@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x0043CD50
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0043CD50.cpp --va 0x0043CD50 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@Allocator@MemoryManager@@|vfunc_08@Allocator@MemoryManager@' --size 27
+
 // unit: same source as xb 0x000274E0 (MemoryManager::Allocator::vfunc_08): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as MemoryManager::Allocator::vfunc_08 (Proto 0x00025090), which was matched first;
 // its addresses and names were swapped for this function's.
@@ -263,13 +267,11 @@ public:
     int m_Field38; // +0x38
 };
 
-void Allocator::vfunc_08(int a1)
+void Allocator::vfunc_08(int arg0)
 {
-    if (a1) {
+    if (arg0) {
         m_Field38 -= 1;
-        a1 = a1;
-        m_Field30->vfunc_08(a1);
-        return;
+        m_Field30->vfunc_08(arg0);
     }
 }
 

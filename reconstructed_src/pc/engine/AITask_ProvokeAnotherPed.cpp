@@ -624,43 +624,41 @@ void AITask_ProvokeAnotherPed::vfunc_59()
 
 // ============================================================================
 // [VERIFIED] AITask_ProvokeAnotherPed::vfunc_53 (0x005335D0, 81 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns false only when the two objects differ in their key field and a numeric setting read as text does not match.
 // ============================================================================
 // bin: pc
 // va: 0x005335D0
 // what: Returns false only when the two objects differ in their key field and a numeric setting read as text does not match.
+// tool: claude-haiku
 // how: read
-// tool: gemini-4 (high effort)
-extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+// verify: python portal/verify.py reports/to_submit/pc_005335D0.cpp --va 0x005335D0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_53@AITask_ProvokeAnotherPed@@|vfunc_53@AITask_ProvokeAnotherPed@' --size 81
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char *);
 extern "C" char DAT_00743A40[];
 
-struct ObjB0
-{
+struct ObjB0 {
     char m_pad00[0x10];
     int m_Field10; // +0x10
     char m_pad14[0x9C];
     int m_FieldB0; // +0xB0
 };
 
-struct Object
-{
-    const char* sub_00444310(const char*, int);
+struct Object {
+    const char *sub_00444310(const char *, int);
 };
 
-class Class_005335D0
-{
-public:
-    int sub_005335D0(ObjB0* a1);
-    ObjB0* sub_0050D6B0();
-    Object* sub_0050D6C0();
+class Class_005335D0 {
+  public:
+    int sub_005335D0(ObjB0 *a1);
+    ObjB0 *sub_0050D6B0();
+    Object *sub_0050D6C0();
 };
 
-int Class_005335D0::sub_005335D0(ObjB0* a1)
-{
+int Class_005335D0::sub_005335D0(ObjB0 *a1) {
     if (sub_0050D6B0()->m_FieldB0 != a1->m_FieldB0) {
-        int t2 = a1->m_Field10;
-        if (atoi(sub_0050D6C0()->sub_00444310(DAT_00743A40, 0)) != t2) {
+        int value = a1->m_Field10;
+        if (atoi(sub_0050D6C0()->sub_00444310(DAT_00743A40, 0)) != value) {
             return 0;
         }
     }

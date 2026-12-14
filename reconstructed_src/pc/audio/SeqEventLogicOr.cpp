@@ -9,22 +9,25 @@
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventLogicOr::vfunc_01 (0x006FAC90, 64 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006FAC90
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006FAC90.cpp --va 0x006FAC90 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@SeqEventLogicOr@audio@@|vfunc_01@SeqEventLogicOr@audio@' --size 64
+
 // Same machine code as audio::SeqEventLogicOr::vfunc_01 (0x002DD0A0), which was matched first;
 // its addresses and names were swapped for this function's.
 // audio::SeqEventLogicOr::vfunc_01 (0x006FAC90, 64 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 extern "C" bool __cdecl sub_006F33F0(int, int);
-extern "C" bool __stdcall sub_006F5760(int);
+extern "C" bool __stdcall sub_006F5760(int); // audio::SeqEvent::vfunc_01
 
 namespace audio {
 
-class SeqEventLogicOr
-{
-public:
+class SeqEventLogicOr {
+  public:
     virtual void vfunc_00();
     virtual int vfunc_01(int a1);
     bool sub_006F5AC0(int);
@@ -32,55 +35,50 @@ public:
     int m_Field10; // +0x10
 };
 
-int SeqEventLogicOr::vfunc_01(int a1)
-{
-    if (sub_006F5760(a1)) {
-        if (!sub_006F33F0(a1, m_Field10)) goto L_39;
-        if (!sub_006F5AC0(a1)) goto L_39;
+int SeqEventLogicOr::vfunc_01(int arg0) {
+    if (sub_006F5760(arg0) && sub_006F33F0(arg0, m_Field10) && sub_006F5AC0(arg0)) {
         return 1;
     }
-L_39:
     return 0;
 }
 
-}
+} // namespace audio
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventLogicOr::vfunc_00 (0x006FACD0, 64 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006FACD0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006FACD0.cpp --va 0x006FACD0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@SeqEventLogicOr@audio@@|vfunc_00@SeqEventLogicOr@audio@' --size 64
+
 // Same machine code as audio::SeqEventLogicOr::vfunc_00 (0x002DD0E0), which was matched first;
 // its addresses and names were swapped for this function's.
 // audio::SeqEventLogicOr::vfunc_00 (0x006FACD0, 64 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 extern "C" bool __cdecl sub_006F33D0(int, int);
-extern "C" bool __stdcall sub_006F5740(int);
+extern "C" bool __stdcall sub_006F5740(int); // audio::SeqEvent::vfunc_00
 
 namespace audio {
 
-class SeqEventLogicOr
-{
-public:
+class SeqEventLogicOr {
+  public:
     virtual int vfunc_00(int a1);
     bool sub_006F5A60(int);
     char m_pad04[0xC];
     int m_Field10; // +0x10
 };
 
-int SeqEventLogicOr::vfunc_00(int a1)
-{
-    if (sub_006F5740(a1)) {
-        if (!sub_006F33D0(a1, (int)(&m_Field10))) goto L_39;
-        if (!sub_006F5A60(a1)) goto L_39;
+int SeqEventLogicOr::vfunc_00(int arg0) {
+    if (sub_006F5740(arg0) && sub_006F33D0(arg0, (int)(&m_Field10)) && sub_006F5A60(arg0)) {
         return 1;
     }
-L_39:
     return 0;
 }
 
-}
+} // namespace audio
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventLogicOr::vfunc_03 (0x006FADC0, 6 B)

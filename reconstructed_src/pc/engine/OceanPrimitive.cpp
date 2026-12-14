@@ -9,28 +9,29 @@
 
 // ============================================================================
 // [VERIFIED] renderer::OceanPrimitive::vfunc_08 (0x004707A0, 13 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_004707A0.cpp --va 0x004707A0 --bin pc --match 'vfunc_08@OceanPrimitive@renderer@@|vfunc_08@OceanPrimitive@renderer@'
 // bin: pc
 // va: 0x004707A0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004707A0.cpp --va 0x004707A0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@OceanPrimitive@renderer@@|vfunc_08@OceanPrimitive@renderer@' --size 13
+
 // unit: byte twin of xb 0x000551E0 (renderer::OceanPrimitive::vfunc_08): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // renderer::OceanPrimitive::vfunc_08 (0x000551E0, 13 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_00689AA0();
 };
 
 namespace renderer {
 
-class OceanPrimitive
-{
-public:
+class OceanPrimitive {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -44,18 +45,17 @@ public:
     int m_Field38; // +0x38
 };
 
-void OceanPrimitive::vfunc_08()
-{
-    int t1;
+void OceanPrimitive::vfunc_08() {
+    int value;
 
-    t1 = m_Field38;
+    value = m_Field38;
     if (m_Field38) {
-        ((Object*)t1)->sub_00689AA0();
+        ((Object *)value)->sub_00689AA0();
         return;
     }
 }
 
-}
+} // namespace renderer
 
 // ============================================================================
 // [VERIFIED] renderer::OceanPrimitive::vfunc_07 (0x004707B0, 6 B)
@@ -76,25 +76,24 @@ int __cdecl sub_004707B0()
 
 // ============================================================================
 // [VERIFIED] renderer::OceanPrimitive::vfunc_13 (0x004707C0, 32 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Looks up an object and, if found, hands it a field address and sets a timer value.
 // ============================================================================
 // bin: pc
 // va: 0x004707C0
 // what: Looks up an object and, if found, hands it a field address and sets a timer value.
-// tool: x86-msvc71-r001 (fine-tuned local model)
-// verify: python portal/verify.py reports/to_submit/pc_004707C0.cpp --va 0x004707C0 --bin pc --match 'sub_004707C0'
-// bin: pc
-// va: 0x004707C0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004707C0.cpp --va 0x004707C0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_13@OceanPrimitive@renderer@@|vfunc_13@OceanPrimitive@renderer@' --size 32
+
 // unit: byte twin of xb 0x00054E80 (sub_00054E80): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // sub_004707C0 (0x00054E80, 32 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -124,23 +123,21 @@ struct Object
 
 extern "C" int __cdecl sub_00461AC0(void);
 
-class Class_004707C0
-{
-public:
+class Class_004707C0 {
+  public:
     void sub_004707C0();
-    char m_pad00[0x28];
-    int m_Field28; // +0x28
-    char m_pad2C[0x8];
-    int m_Field34; // +0x34
+    char m_pad00[0x28]; /* off 0x0 */
+    int m_Field28;      /* off 0x28 */
+    char m_pad2C[0x8];  /* off 0x2C */
+    int m_Field34;      /* off 0x34 */
 };
 
-void Class_004707C0::sub_004707C0()
-{
-    int t1;
+void Class_004707C0::sub_004707C0() {
+    int value;
 
-    t1 = sub_00461AC0();
-    if (t1) {
-        ((Object*)t1)->vfunc_24((int)(&m_Field28));
+    value = sub_00461AC0();
+    if (value) {
+        ((Object *)value)->vfunc_24((int)(&m_Field28));
         m_Field34 = 0x47C35000;
     }
 }

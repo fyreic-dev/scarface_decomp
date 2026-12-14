@@ -1,13 +1,116 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GenericWeaponHUD.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GenericWeaponHUD.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 14 functions matched (50.00%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 14 functions matched (78.57%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] GenericWeaponHUD::vfunc_29 (0x005A3390, 340 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Refreshes the HUD page, resolves eight named and twelve indexed widgets, then resolves and hides five numbered widgets.
+// ============================================================================
+// bin: pc
+// va: 0x005A3390
+// what: Refreshes the HUD page, resolves eight named and twelve indexed widgets, then resolves and hides five numbered widgets.
+// tool: claude-haiku
+// how: read
+
+extern "C" int __cdecl sub_00438F20(...);
+extern "C" int __cdecl sub_004C0D70(...);
+extern "C" char DAT_0074DB4C[];
+extern "C" char DAT_0074DB64[];
+extern "C" char DAT_0074DB74[];
+extern "C" char DAT_0074DB84[];
+extern "C" char DAT_0074DB98[];
+extern "C" char DAT_0074DBAC[];
+extern "C" char DAT_0074DBBC[];
+extern "C" char DAT_0074DBD0[];
+extern "C" char DAT_0074DBDC[];
+extern "C" char DAT_0074DBE4[];
+extern "C" char DAT_0074DBEC[];
+extern "C" char DAT_0074DBFC[];
+extern "C" char DAT_0074DC08[];
+extern "C" char DAT_0074DC14[];
+extern "C" char DAT_0074DC28[];
+
+struct Iface_005A3390
+{
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17(int a);
+};
+
+class Class_005A3390
+{
+public:
+    void sub_005A3390();
+    void sub_005A3870();
+    char m_pad00[0x6C];
+    int m_Field6C;
+    int m_Field70;
+    int m_Field74;
+    int m_Field78;
+    int m_Field7C;
+    int m_Field80;
+    int m_Field84;
+    int m_Field88;
+    int m_Field8C[17];
+    int m_FieldD0[5];
+};
+
+void Class_005A3390::sub_005A3390()
+{
+    sub_005A3870();
+    m_Field6C = (int)sub_00438F20((int)DAT_0074DC28);
+    m_Field70 = (int)sub_00438F20((int)DAT_0074DC14);
+    m_Field74 = (int)sub_00438F20((int)DAT_0074DC08);
+    m_Field78 = (int)sub_00438F20((int)DAT_0074DBFC);
+    m_Field7C = (int)sub_00438F20((int)DAT_0074DBEC);
+    m_Field80 = (int)sub_00438F20((int)DAT_0074DBE4);
+    m_Field84 = (int)sub_00438F20((int)DAT_0074DBDC);
+    m_Field88 = (int)sub_00438F20((int)DAT_0074DBD0);
+    int i = 0;
+    int* p = m_Field8C;
+    do {
+        p[2] = (int)sub_00438F20((int)sub_004C0D70((int)DAT_0074DBBC, i));
+        p[0] = (int)sub_00438F20((int)sub_004C0D70((int)DAT_0074DBAC, i));
+        p[4] = (int)sub_00438F20((int)sub_004C0D70((int)DAT_0074DB98, i));
+        p[6] = (int)sub_00438F20((int)sub_004C0D70((int)DAT_0074DB84, i));
+        p[10] = (int)sub_00438F20((int)sub_004C0D70((int)DAT_0074DB74, i));
+        p[8] = (int)sub_00438F20((int)sub_004C0D70((int)DAT_0074DB64, i));
+        i++;
+        p++;
+    } while (i < 2);
+    int j = 0;
+    int* q = m_FieldD0;
+    do {
+        int r = (int)sub_00438F20((int)sub_004C0D70((int)DAT_0074DB4C, j + 1));
+        *q = r;
+        ((Iface_005A3390*)r)->v17(0);
+        q++;
+        j++;
+    } while (j < 5);
+}
 
 // ============================================================================
 // [VERIFIED] GenericWeaponHUD::vfunc_04 (0x005A34F0, 5 B)
@@ -161,6 +264,51 @@ bool Obj_5A3AF0::SetState(bool on, bool arg2, int c)
         return false;
     }
     return true;
+}
+
+// ============================================================================
+// [VERIFIED] GenericWeaponHUD::vfunc_45 (0x005BACC0, 293 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Deactivates the HUD element, plays a state-selected sound or request, and destroys its menu objects and item storage.
+// ============================================================================
+// bin: pc
+// va: 0x005BACC0
+// what: Deactivates the HUD element, plays a state-selected sound or request, and destroys its menu objects and item storage.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Key64 { unsigned __int64 v; Key64* sub_0043FEE0(const char*); };
+struct Key32 { int v; Key32* sub_004182B0(const char*); };
+struct Obj { virtual void destroy(int)=0; };
+struct Item { void sub_005E1BB0(); };
+extern "C" {
+extern const char DAT_00751DAC[],DAT_00751DA4[],DAT_00751D98[],DAT_00751D7C[],DAT_00745920[];
+int sub_0049BE20(const char*);
+bool sub_004A45C0(Key64*,Key32*,int,int,int,int);
+void FrontendPlaySound(const char*);
+void OperatorDelete(void*);
+}
+struct HUDElement2 { bool DeactivateElement(int); };
+struct Self:HUDElement2 {
+char pad[0x68]; int state; char pad2[0x50]; Obj* objects[2]; Item* items[2]; Obj* last; char pad3[0x2c]; bool flag;
+bool sub_005BACC0(int);
+};
+bool Self::sub_005BACC0(int a) {
+if (HUDElement2::DeactivateElement(a)) return true;
+if(state==1) {
+if(flag) {Key64 k;Key32 j;k.sub_0043FEE0(DAT_00751DAC);sub_004A45C0(&k,j.sub_004182B0(DAT_00751DA4),sub_0049BE20(DAT_00745920),0,0,1);}
+else {Key64 k;Key32 j;k.sub_0043FEE0(DAT_00751DAC);sub_004A45C0(&k,j.sub_004182B0(DAT_00751D98),sub_0049BE20(DAT_00745920),0,0,1);}
+} else if(state==2) FrontendPlaySound(DAT_00751D7C);
+if(last) {last->destroy(1);last=0;}
+Item** p=items; int n=2;
+do {
+Obj*& o=((Obj**)p)[-2];
+if(o){o->destroy(1);o=0;}
+Item* item=*p;
+if(item){item->sub_005E1BB0();OperatorDelete(item);*p=0;}
+++p;
+}while(--n);
+return false;
 }
 
 // ============================================================================
@@ -359,6 +507,207 @@ void GenericWeaponHUD::vfunc_60()
         sub_005B96A0();
         return;
     }
+}
+
+// ============================================================================
+// [VERIFIED] GenericWeaponHUD::vfunc_02 (0x005BB2E0, 145 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Moves the selected nonempty list backward when possible, updates the linked range display, and refreshes the owner.
+// ============================================================================
+// bin: pc
+// va: 0x005BB2E0
+// what: Moves the selected nonempty list backward when possible, updates the linked range display, and refreshes the owner.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" char DAT_00751908[];
+
+struct Unk_005BB2E0 {
+    virtual void v00();
+    virtual void v01();
+    virtual void v02(int a, void *b);
+    char pad_04[0x10]; /* off 0x4 */
+    int unk14;         /* off 0x14 */
+    char pad_18[0x10]; /* off 0x18 */
+    int unk28;         /* off 0x28 */
+    char pad_2c[0x0c]; /* off 0x2c */
+    int unk38;         /* off 0x38 */
+    int sub_005DBF70();
+    void sub_005C4D90(int a);
+};
+
+struct Unk_005BB2E0_3 {
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual void v41();
+    virtual void v42();
+    virtual void v43();
+    virtual void v44();
+    virtual void v45();
+    virtual void v46();
+    virtual void v48();
+    virtual void v47();
+    virtual void v49();
+    virtual void v50();
+    virtual void v51();
+    virtual void v52();
+    virtual void v53();
+    virtual void v54();
+    virtual void v55();
+    virtual void v56();
+    virtual void v57();
+    virtual void v58();
+    virtual void v59();
+    virtual void v60();
+    virtual void v61();
+    virtual void v62();
+    void sub_005B96A0();
+};
+
+class Class_005BB2E0 {
+  public:
+    void sub_005BB2E0();
+    char pad_00[0x58];      /* off 0x0 */
+    Unk_005BB2E0 *unk58[2]; /* off 0x58 */
+    Unk_005BB2E0 *unk60[2]; /* off 0x60 */
+    char pad_68[0x2c];      /* off 0x68 */
+    volatile int unk94;     /* off 0x94 */
+};
+
+void Class_005BB2E0::sub_005BB2E0() {
+    int i = unk94;
+    Unk_005BB2E0 *a = unk58[i];
+    Unk_005BB2E0 *b = unk60[i];
+    if (a == 0)
+        return;
+    if (b == 0)
+        return;
+    if (!a->sub_005DBF70())
+        return;
+    i = unk94;
+    a = unk58[i];
+    if (a->unk38 + a->unk28 <= 0)
+        return;
+    unk58[unk94]->v02(0, DAT_00751908);
+    i = unk94;
+    a = unk58[i];
+    b = unk60[i];
+    b->unk14 = a->unk38;
+    i = unk94;
+    a = unk58[i];
+    b = unk60[i];
+    b->sub_005C4D90(a->unk38 + a->unk28);
+    Unk_005BB2E0_3 *base = (Unk_005BB2E0_3 *)((char *)this - 0x64);
+    base->v62();
+    base->sub_005B96A0();
+}
+
+// ============================================================================
+// [VERIFIED] GenericWeaponHUD::vfunc_03 (0x005BB380, 145 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Moves the selected list forward when below its last entry, updates the linked range display, and refreshes the owner.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005BB380.cpp --va 0x005BB380 --bin pc --match sub_005BB380@Class_005BB380
+// bin: pc
+// what: Moves the selected list forward when below its last entry, updates the linked range display, and refreshes the owner.
+// va: 0x005BB380
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" char DAT_00751908[];
+extern "C" int __fastcall sub_005DBF70(void* self);
+extern "C" void __fastcall sub_005B96A0(void* self);
+
+struct SlotV_005BB380 {
+    virtual void v1();
+    virtual void v0();
+    virtual void v2();
+    virtual void v3(int a, char* b);
+};
+
+struct Slot_005BB380 : SlotV_005BB380 {
+    char pad[0x28 - 4];
+    int f28;
+    int sub_005DBF70();
+    __forceinline int end(){return f38+f28;}
+    char pad2[0x38 - 0x2c];
+    int f38;
+};
+
+struct Dst_005BB380 {
+    char pad[0x14];
+    int f14;
+    void sub_005C4D90(int a);
+};
+
+struct Outer_005BB380 {virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual void v44();virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual void v57();virtual void v58();virtual void v59();virtual void v60();virtual void v61();virtual void v62();void sub_005B96A0();};
+
+class Class_005BB380 {
+public:
+    char pad0[0x58];
+    void* volatile arr[4];                   // +0x58 (arr[idx] and arr[idx+2] are the two tables)
+    char pad1[0x94 - 0x68];
+    int m94;                        // +0x94
+    void sub_005BB380();
+};
+
+void Class_005BB380::sub_005BB380()
+{
+    int idx=m94;
+    if(!arr[idx])return;
+    if(!arr[idx+2])return;
+    {
+      Slot_005BB380*s=(Slot_005BB380*)arr[idx];
+      int saved=s->f28;
+      int r=s->sub_005DBF70();
+      r-=1;
+      if(s->f38+saved>=r)return;
+    }
+    ((Slot_005BB380*)arr[m94])->v3(0,DAT_00751908);
+    ((Dst_005BB380*)arr[m94+2])->f14=((Slot_005BB380*)arr[m94])->f38;
+    ((Dst_005BB380*)arr[m94+2])->sub_005C4D90(((Slot_005BB380*)arr[m94])->end());
+    Outer_005BB380*o=(Outer_005BB380*)((char*)this-0x64);
+    o->v62();
+    o->sub_005B96A0();
 }
 
 // ============================================================================

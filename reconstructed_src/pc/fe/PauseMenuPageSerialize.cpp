@@ -82,25 +82,28 @@ bool Class_005E5650::sub_005E5650(int a1)
 
 // ============================================================================
 // [VERIFIED] PauseMenuPageSerialize::vfunc_59 (0x005E56B0, 54 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// Same machine code as PauseMenuPageSerialize::vfunc_59 (0x001CD510), which was matched first;
-// its addresses and names were swapped for this function's.
-// PauseMenuPageSerialize::vfunc_59 (0x005E56B0, 54 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// bin: pc
+// va: 0x005E56B0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005E56B0.cpp --va 0x005E56B0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_59@PauseMenuPageSerialize@@|vfunc_59@PauseMenuPageSerialize@' --size 54
 
-struct Object
-{
+struct Unk_005E56B0 {
+    char pad_00[0x60]; /* off 0x0 */
+    int unk60;         /* off 0x60 */
+};
+
+struct Unk_005E56B0_2 {
     int sub_00485040(int);
 };
 
 extern "C" int DAT_0082A2A8;
 extern "C" int __cdecl sub_00484EA0(void);
 
-class PauseMenuPageSerialize
-{
-public:
+class PauseMenuPageSerialize {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -164,46 +167,42 @@ public:
     void sub_005E1D80();
 };
 
-void PauseMenuPageSerialize::vfunc_59()
-{
-    int r_eax, r_esi;
-
-    r_esi = DAT_0082A2A8;
-    r_eax = sub_00484EA0();
-    if (r_eax) {
-        r_eax = ((Object*)r_eax)->sub_00485040(0);
-        if ((unsigned char)r_eax) goto L_33;
+void PauseMenuPageSerialize::vfunc_59() {
+    Unk_005E56B0 *ptr = (Unk_005E56B0 *)DAT_0082A2A8;
+    Unk_005E56B0_2 *obj = (Unk_005E56B0_2 *)sub_00484EA0();
+    if (obj && (unsigned char)obj->sub_00485040(0)) {
+        return;
     }
-    if (r_esi) {
-        if (*(int*)(r_esi + 96) & 8) goto L_33;
+    if (ptr && (ptr->unk60 & 8)) {
+        return;
     }
     sub_005E1D80();
-    return;
-L_33:
-    ;
 }
 
 // ============================================================================
 // [VERIFIED] PauseMenuPageSerialize::vfunc_60 (0x005E56F0, 54 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// Same machine code as PauseMenuPageSerialize::vfunc_59 (0x001CD510), which was matched first;
-// its addresses and names were swapped for this function's.
-// PauseMenuPageSerialize::vfunc_60 (0x005E56F0, 54 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// bin: pc
+// va: 0x005E56F0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005E56F0.cpp --va 0x005E56F0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_60@PauseMenuPageSerialize@@|vfunc_60@PauseMenuPageSerialize@' --size 54
 
-struct Object
-{
+struct Unk_005E56F0 {
+    char pad_00[0x60]; /* off 0x0 */
+    int unk60;         /* off 0x60 */
+};
+
+struct Unk_005E56F0_2 {
     int sub_00485040(int);
 };
 
 extern "C" int DAT_0082A2A8;
 extern "C" int __cdecl sub_00484EA0(void);
 
-class PauseMenuPageSerialize
-{
-public:
+class PauseMenuPageSerialize {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -268,45 +267,42 @@ public:
     void sub_005E1DD0();
 };
 
-void PauseMenuPageSerialize::vfunc_60()
-{
-    int r_eax, r_esi;
-
-    r_esi = DAT_0082A2A8;
-    r_eax = sub_00484EA0();
-    if (r_eax) {
-        r_eax = ((Object*)r_eax)->sub_00485040(0);
-        if ((unsigned char)r_eax) goto L_33;
+void PauseMenuPageSerialize::vfunc_60() {
+    Unk_005E56F0 *ptr = (Unk_005E56F0 *)DAT_0082A2A8;
+    Unk_005E56F0_2 *obj = (Unk_005E56F0_2 *)sub_00484EA0();
+    if (obj && (unsigned char)obj->sub_00485040(0)) {
+        return;
     }
-    if (r_esi) {
-        if (*(int*)(r_esi + 96) & 8) goto L_33;
+    if (ptr && (ptr->unk60 & 8)) {
+        return;
     }
     sub_005E1DD0();
-    return;
-L_33:
-    ;
 }
 
 // ============================================================================
 // [VERIFIED] PauseMenuPageSerialize::vfunc_65 (0x005E5730, 35 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005E5730
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005E5730.cpp --va 0x005E5730 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_65@PauseMenuPageSerialize@@|vfunc_65@PauseMenuPageSerialize@' --size 35
+
 // Same machine code as PauseMenuPageSerialize::vfunc_65 (0x001CD590), which was matched first;
 // its addresses and names were swapped for this function's.
 // PauseMenuPageSerialize::vfunc_65 (0x005E5730, 35 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_00485040(int);
 };
 
 extern "C" int __cdecl sub_00484EA0(void);
 
-class PauseMenuPageSerialize
-{
-public:
+class PauseMenuPageSerialize {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -376,19 +372,17 @@ public:
     void sub_005E1E20();
 };
 
-void PauseMenuPageSerialize::vfunc_65()
-{
-    int r_eax;
+void PauseMenuPageSerialize::vfunc_65() {
+    int result;
 
-    r_eax = sub_00484EA0();
-    if (r_eax) {
-        r_eax = ((Object*)r_eax)->sub_00485040(0);
-        if ((unsigned char)r_eax) goto L_21;
+    result = sub_00484EA0();
+    if (result) {
+        result = ((Object *)result)->sub_00485040(0);
+        if ((unsigned char)result) {
+            return;
+        }
     }
     sub_005E1E20();
-    return;
-L_21:
-    ;
 }
 
 // ============================================================================

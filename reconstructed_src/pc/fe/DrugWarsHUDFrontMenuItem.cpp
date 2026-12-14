@@ -69,16 +69,19 @@ void Ctx::sub_005B1140(Req* a1) {
 
 // ============================================================================
 // [VERIFIED] DrugWarsHUD::DrugWarsHUDFrontMenuItem::vfunc_03 (0x005B11D0, 55 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005B11D0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005B11D0.cpp --va 0x005B11D0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@DrugWarsHUDFrontMenuItem@DrugWarsHUD@@|vfunc_03@DrugWarsHUDFrontMenuItem@DrugWarsHUD@' --size 55
+
 // Same machine code as DrugWarsHUD::DrugWarsHUDFrontMenuItem::vfunc_03 (0x001B7D40), which was matched first;
 // its addresses and names were swapped for this function's.
 // DrugWarsHUD::DrugWarsHUDFrontMenuItem::vfunc_03 (0x005B11D0, 55 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -101,9 +104,8 @@ struct Object
 
 namespace DrugWarsHUD {
 
-class DrugWarsHUDFrontMenuItem
-{
-public:
+class DrugWarsHUDFrontMenuItem {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -116,26 +118,25 @@ public:
     int m_Field38; // +0x38
 };
 
-void DrugWarsHUDFrontMenuItem::vfunc_03(int a1)
-{
-    int t1, t3, t5;
+void DrugWarsHUDFrontMenuItem::vfunc_03(int arg0) {
+    Object *ptr;
 
-    t1 = m_Field34;
-    if (m_Field34) {
-        ((Object*)t1)->vfunc_17(a1);
+    ptr = (Object *)m_Field34;
+    if (ptr) {
+        ptr->vfunc_17(arg0);
     }
-    t3 = m_Field30;
-    if (m_Field30) {
-        ((Object*)t3)->vfunc_17(a1);
+    ptr = (Object *)m_Field30;
+    if (ptr) {
+        ptr->vfunc_17(arg0);
     }
-    t5 = m_Field38;
-    if (m_Field38) {
-        ((Object*)t5)->vfunc_17(a1);
+    ptr = (Object *)m_Field38;
+    if (ptr) {
+        ptr->vfunc_17(arg0);
     }
-    m_Field05 = (unsigned char)a1;
+    m_Field05 = (unsigned char)arg0;
 }
 
-}
+} // namespace DrugWarsHUD
 
 // ============================================================================
 // [VERIFIED] DrugWarsHUD::DrugWarsHUDFrontMenuItem::vfunc_00 (0x005B3510, 30 B)

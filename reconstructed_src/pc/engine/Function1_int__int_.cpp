@@ -9,8 +9,14 @@
 
 // ============================================================================
 // [VERIFIED] CScript::Function1<int, int>::vfunc_00 (0x004929C0, 25 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x004929C0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004929C0.cpp --va 0x004929C0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@?$Function1@HH@CScript@@|vfunc_00@?$Function1@' --size 25
+
 // Same machine code as CScript::Function1<int, int>::vfunc_00 (0x00070780), which was matched first;
 // its addresses and names were swapped for this function's.
 // CScript::Function1<int, int>::vfunc_00 (0x004929C0, 25 bytes)
@@ -19,21 +25,19 @@
 
 extern "C" int __cdecl sub_00447950(void);
 
-namespace CScript { 
-template <class T0, class T1> class Function1
-{
-public:
+namespace CScript {
+template <class T0, class T1> class Function1 {
+  public:
     virtual void vfunc_00(int a1, int a2);
     char m_pad04[0x8];
     int m_Field0C; // +0x0C
 };
-}
+} // namespace CScript
 
-template <> void CScript::Function1<int, int>::vfunc_00(int a1, int a2)
-{
-    int t1;
+template <> void CScript::Function1<int, int>::vfunc_00(int a1, int a2) {
+    int value;
 
-    t1 = m_Field0C;
-    *(int*)a2 = ((int (__cdecl*)(int))t1)(sub_00447950());
+    value = m_Field0C;
+    *(int *)a2 = ((int(__cdecl *)(int))value)(sub_00447950());
 }
 

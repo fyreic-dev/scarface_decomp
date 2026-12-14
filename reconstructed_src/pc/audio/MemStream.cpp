@@ -42,45 +42,43 @@ bool MemStream::vfunc_03(unsigned int mask)
 
 // ============================================================================
 // [VERIFIED] MemStream::vfunc_05 (0x004979E0, 50 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Stores a new value and sets a status code, returning false if the value exceeds the stored maximum.
 // ============================================================================
 // bin: pc
 // va: 0x004979E0
 // what: Stores a new value and sets a status code, returning false if the value exceeds the stored maximum.
-// tool: x86-msvc71-r001 (fine-tuned local model)
-// verify: python portal/verify.py reports/to_submit/pc_004979E0.cpp --va 0x004979E0 --bin pc --match 'sub_004979E0'
-// bin: pc
-// va: 0x004979E0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004979E0.cpp --va 0x004979E0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@MemStream@@|vfunc_05@MemStream@' --size 50
+
 // unit: byte twin of xb 0x00075420 (sub_00075420): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // sub_004979E0 (0x00075420, 50 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-class Class_004979E0
-{
-public:
-    bool sub_004979E0(int a1);
-    char m_pad00[0x4];
-    int m_Field04; // +0x04
-    int m_Field08; // +0x08
-    char m_pad0C[0x8];
-    int m_Field14; // +0x14
+class Class_004979E0 {
+  public:
+    bool sub_004979E0(int arg0);
+    char m_pad00[0x4]; /* off 0x0 */
+    int m_Field04;     /* off 0x4 */
+    int m_Field08;     /* off 0x8 */
+    char m_pad0C[0x8]; /* off 0xC */
+    int m_Field14;     /* off 0x14 */
 };
 
-bool Class_004979E0::sub_004979E0(int a1)
-{
-    int t1;
+bool Class_004979E0::sub_004979E0(int arg0) {
+    int value;
 
-    t1 = m_Field08;
-    m_Field14 = a1;
-    if ((unsigned int)a1 > (unsigned int)m_Field08) {
+    value = m_Field08;
+    m_Field14 = arg0;
+    if ((unsigned int)arg0 > (unsigned int)m_Field08) {
         m_Field04 = 5;
         return false;
     }
-    m_Field04 = ((a1 != t1) - 1) & 2;
+    m_Field04 = ((arg0 != value) - 1) & 2;
     return true;
 }
 
@@ -236,15 +234,28 @@ void Obj_00498940::sub_00498940(char* volatile s, int n) {
 
 // ============================================================================
 // [VERIFIED] MemStream::vfunc_07 (0x004989A0, 52 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Reads a string: a length byte, then that many characters, then terminates it.
 // ============================================================================
 // bin: pc
 // va: 0x004989A0
 // what: Reads a string: a length byte, then that many characters, then terminates it.
-// how: written from the game's own disassembly
-// tool: claude-opus-5-5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004989A0.cpp --va 0x004989A0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_07@MemStream@@|vfunc_07@MemStream@' --size 52
 
-class MemStream { public: virtual void vfunc_00(); virtual bool vfunc_01(unsigned size, void* buf); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void vfunc_07(char* s); };
-void MemStream::vfunc_07(char* s) { unsigned char len; vfunc_01(1, &len); vfunc_01(len, s); s[len] = 0; }
+class Class_004989A0 {
+  public:
+    virtual void vfunc_00();
+    virtual void vfunc_01(int, int);
+    void sub_004989A0(int arg0);
+};
+
+void Class_004989A0::sub_004989A0(int arg0) {
+    unsigned char value;
+
+    vfunc_01(1, (int)(&value));
+    vfunc_01((unsigned char)value, arg0);
+    *(bool *)((char *)(unsigned char)value + arg0) = false;
+}
 

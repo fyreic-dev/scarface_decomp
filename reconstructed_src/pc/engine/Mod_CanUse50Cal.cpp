@@ -11,40 +11,44 @@
 
 // ============================================================================
 // [VERIFIED] AICommandMods::Mod_CanUse50Cal::vfunc_01 (0x00542AF0, 32 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// Same machine code as AICommandMods::Mod_CanUse50Cal::vfunc_01 (0x001344A0), which was matched first;
-// its addresses and names were swapped for this function's.
-// AICommandMods::Mod_CanUse50Cal::vfunc_01 (0x00542AF0, 32 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// bin: pc
+// va: 0x00542AF0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00542AF0.cpp --va 0x00542AF0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@Mod_CanUse50Cal@AICommandMods@@|vfunc_01@Mod_CanUse50Cal@AICommandMods@' --size 32
 
-struct Object
-{
+// AICommandMods::Mod_CanUse50Cal::vfunc_01 (0x00542AF0, 32 bytes)
+
+struct Object {
     int sub_00574010();
 };
 
 namespace AICommandMods {
 
-class Mod_CanUse50Cal
-{
-public:
+struct Unk_00542AF0 {
+    char pad_00[0x541]; /* off 0x0 */
+    bool unk541;        /* off 0x541 */
+};
+
+class Mod_CanUse50Cal {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01(int a1, int a2);
     char m_pad04[0x4];
     bool m_Field08; // +0x08
 };
 
-void Mod_CanUse50Cal::vfunc_01(int a1, int a2)
-{
-    int t1;
+void Mod_CanUse50Cal::vfunc_01(int a1, int a2) {
+    Unk_00542AF0 *ptr;
 
-    t1 = ((Object*)a2)->sub_00574010();
-    m_Field08 = *(bool*)(t1 + 1345);
-    *(bool*)(t1 + 1345) = true;
+    ptr = (Unk_00542AF0 *)((Object *)a2)->sub_00574010();
+    m_Field08 = ptr->unk541;
+    ptr->unk541 = true;
 }
 
-}
+} // namespace AICommandMods
 
 // ============================================================================
 // [VERIFIED] AICommandMods::Mod_CanUse50Cal::vfunc_03 (0x00542B10, 25 B)

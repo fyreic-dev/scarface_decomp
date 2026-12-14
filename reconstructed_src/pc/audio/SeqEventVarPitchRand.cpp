@@ -9,22 +9,25 @@
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventVarPitchRand::vfunc_01 (0x006F9830, 69 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006F9830
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F9830.cpp --va 0x006F9830 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@SeqEventVarPitchRand@audio@@|vfunc_01@SeqEventVarPitchRand@audio@' --size 69
+
 // Same machine code as audio::SeqEventVarPitchRand::vfunc_01 (0x002DBBF0), which was matched first;
 // its addresses and names were swapped for this function's.
 // audio::SeqEventVarPitchRand::vfunc_01 (0x006F9830, 69 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 extern "C" bool __cdecl sub_006F33F0(int, int);
-extern "C" bool __stdcall sub_006F5760(int);
+extern "C" bool __stdcall sub_006F5760(int); // audio::SeqEvent::vfunc_01
 
 namespace audio {
 
-class SeqEventVarPitchRand
-{
-public:
+class SeqEventVarPitchRand {
+  public:
     virtual void vfunc_00();
     virtual int vfunc_01(int a1);
     char m_pad04[0x4];
@@ -32,18 +35,14 @@ public:
     int m_Field0C; // +0x0C
 };
 
-int SeqEventVarPitchRand::vfunc_01(int a1)
-{
-    if (sub_006F5760(a1)) {
-        if (!sub_006F33F0(a1, m_Field08)) goto L_3E;
-        if (!sub_006F33F0(a1, m_Field0C)) goto L_3E;
+int SeqEventVarPitchRand::vfunc_01(int arg0) {
+    if (sub_006F5760(arg0) && sub_006F33F0(arg0, m_Field08) && sub_006F33F0(arg0, m_Field0C)) {
         return 1;
     }
-L_3E:
     return 0;
 }
 
-}
+} // namespace audio
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventVarPitchRand::vfunc_03 (0x006F98B0, 6 B)

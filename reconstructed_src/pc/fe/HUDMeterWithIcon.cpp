@@ -247,14 +247,18 @@ void HUDMeterWithIcon::vfunc_29()
 
 // ============================================================================
 // [VERIFIED] HUDMeterWithIcon::vfunc_54 (0x005C62D0, 63 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005C62D0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005C62D0.cpp --va 0x005C62D0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_54@HUDMeterWithIcon@@|vfunc_54@HUDMeterWithIcon@' --size 63
+
 // Same machine code as HUDMeterWithIcon::vfunc_54 (0x00198C40), which was matched first;
 // its addresses and names were swapped for this function's.
-// bin: xb
-// va: 0x005C62D0
-// what: 
-// tool: the portal's starter code (no AI)
+// origin-what: 
+// origin-tool: the portal's starter code (no AI)
 
 // HUDMeterWithIcon::vfunc_54 (0x005C62D0, 63 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -339,19 +343,16 @@ public:
     Field68* m_Field68; // +0x68
 };
 
-void HUDMeterWithIcon::vfunc_54(int a1)
+void HUDMeterWithIcon::vfunc_54(int arg0)
 {
-    if (!(m_Field60 & 1)) {
-        if (m_Field28 == -1) goto L_3B;
+    if ((m_Field60 & 1) || m_Field28 != -1) {
+        sub_005A3990(arg0);
+        if (m_Field68->vfunc_07()) {
+            m_Field68->vfunc_06(arg0);
+            return;
+        }
+        m_Field60 &= 254;
     }
-    sub_005A3990(a1);
-    if (m_Field68->vfunc_07()) {
-        m_Field68->vfunc_06(a1);
-        return;
-    }
-    m_Field60 &= 254;
-L_3B:
-    ;
 }
 
 // ============================================================================

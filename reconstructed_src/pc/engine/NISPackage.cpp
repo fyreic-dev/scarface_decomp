@@ -34,38 +34,45 @@ void Class_0043FDA0::sub_0043FDA0()
 
 // ============================================================================
 // [VERIFIED] NISPackage::vfunc_01 (0x0043FDB0, 29 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0043FDB0.cpp --va 0x0043FDB0 --bin pc --match 'vfunc_01@NISPackage@@|vfunc_01@NISPackage@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x0043FDB0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0043FDB0.cpp --va 0x0043FDB0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@NISPackage@@|vfunc_01@NISPackage@' --size 29
+
 // unit: same source as xb 0x000CD8D0 (NISPackage::vfunc_01): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // NISPackage::vfunc_01 (0x000CD8D0, 27 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-class NISPackage
-{
-public:
+struct Unk_0043FDB0 {
+    void **vtable;     /* off 0x0 */
+    char pad_04[0x90]; /* off 0x4 */
+    int unk94;         /* off 0x94 */
+};
+
+class NISPackage {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
 };
 
-void NISPackage::vfunc_01()
-{
-    int r_eax, r_ecx;
+void NISPackage::vfunc_01() {
+    Unk_0043FDB0 *self;
+    int value;
 
-    r_ecx = (int)this;
-    r_eax = *(int*)(r_ecx + 148);
-    if (r_eax < 2) {
-        r_eax = *(int*)r_ecx;
-        r_eax = ((int (__stdcall*)(int))*(int*)(r_eax + 12))(1);
+    self = (Unk_0043FDB0 *)this;
+    value = self->unk94;
+    if (value < 2) {
+        ((int(__stdcall *)(int))self->vtable[3])(1);
         return;
     }
-    r_eax -= 1;
-    *(int*)(r_ecx + 148) = r_eax;
+    value -= 1;
+    self->unk94 = value;
 }
 
 // ============================================================================

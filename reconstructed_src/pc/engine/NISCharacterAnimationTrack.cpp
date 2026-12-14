@@ -40,25 +40,29 @@ int NISCharacterAnimationTrack::vfunc_08(int a1)
 
 // ============================================================================
 // [VERIFIED] NISCharacterAnimationTrack::vfunc_20 (0x005988C0, 46 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005988C0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005988C0.cpp --va 0x005988C0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_20@NISCharacterAnimationTrack@@|vfunc_20@NISCharacterAnimationTrack@' --size 46
+
 // Same machine code as TargetAnimationTrack::vfunc_20 (0x000EA2C0), which was matched first;
 // its addresses and names were swapped for this function's.
 // NISCharacterAnimationTrack::vfunc_20 (0x005988C0, 46 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_00591230(int, int);
 };
 
 extern "C" int DAT_007BD6D0;
 extern "C" int __cdecl sub_0043CE20(int, int);
 
-class NISCharacterAnimationTrack
-{
-public:
+class NISCharacterAnimationTrack {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -82,13 +86,12 @@ public:
     virtual int vfunc_20(int a1);
 };
 
-int NISCharacterAnimationTrack::vfunc_20(int a1)
-{
-    int t2;
+int NISCharacterAnimationTrack::vfunc_20(int a1) {
+    int value;
 
-    t2 = sub_0043CE20(36, DAT_007BD6D0);
-    if (t2) {
-        return ((Object*)t2)->sub_00591230((int)this, a1);
+    value = sub_0043CE20(36, DAT_007BD6D0);
+    if (value) {
+        return ((Object *)value)->sub_00591230((int)this, a1);
     }
     return 0;
 }

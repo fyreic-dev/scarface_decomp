@@ -220,18 +220,19 @@ void* d3dSimpleShader::vfunc_04()
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dSimpleShader::vfunc_24 (0x0065B610, 59 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Returns one of several fixed tag values chosen by two state flags.
 // ============================================================================
 // bin: pc
 // va: 0x0065B610
 // what: Returns one of several fixed tag values chosen by two state flags.
-// tool: x86-msvc71-r001 (fine-tuned local model)
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0065B610.cpp --va 0x0065B610 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_24@d3dSimpleShader@pure3d@@|vfunc_24@d3dSimpleShader@pure3d@' --size 59
+
 // Same machine code as sub_00250930 (Proto 0x00250930), which was matched first;
 // its addresses and names were swapped for this function's.
 // sub_0065B610 (Proto 0x0065B610, 59 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 extern "C" char DAT_0076813C[];
 extern "C" char DAT_0076814C[];
@@ -239,9 +240,8 @@ extern "C" char DAT_00768160[];
 extern "C" char DAT_0076816C[];
 extern "C" char DAT_0076818C[];
 
-class Class_0065B610
-{
-public:
+class Class_0065B610 {
+  public:
     int sub_0065B610();
     char m_pad00[0x48];
     bool m_Field48; // +0x48
@@ -251,27 +251,26 @@ public:
     int m_Field80; // +0x80
 };
 
-int Class_0065B610::sub_0065B610()
-{
-    int r_eax;
+int Class_0065B610::sub_0065B610() {
+    int value;
 
     if (!m_Field48) {
         if (m_Field80) {
-            r_eax = (int)DAT_0076816C;
-            return r_eax;
+            value = (int)DAT_0076816C;
+            return value;
         }
-        r_eax = (int)DAT_0076814C;
-        return r_eax;
+        value = (int)DAT_0076814C;
+        return value;
     }
     if (m_Field7D) {
-        r_eax = (int)DAT_0076818C;
-        return r_eax;
+        value = (int)DAT_0076818C;
+        return value;
     }
-    r_eax = (int)DAT_00768160;
+    value = (int)DAT_00768160;
     if (!m_Field80) {
-        r_eax = (int)DAT_0076813C;
+        value = (int)DAT_0076813C;
     }
-    return r_eax;
+    return value;
 }
 
 // ============================================================================
@@ -305,13 +304,13 @@ void pure3d::d3dSimpleShader::vfunc_14(void) {
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dSimpleShader::vfunc_03 (0x0065BE30, 53 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// Same machine code as pure3d::d3dSimpleShader::vfunc_03 (Proto 0x00263DB0), which was matched first;
-// its addresses and names were swapped for this function's.
-// pure3d::d3dSimpleShader::vfunc_03 (Proto 0x0065BE30, 53 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// bin: pc
+// va: 0x0065BE30
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0065BE30.cpp --va 0x0065BE30 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@d3dSimpleShader@pure3d@@|vfunc_03@d3dSimpleShader@pure3d@' --size 53
 
 struct Object
 {
@@ -338,12 +337,12 @@ public:
 
 d3dSimpleShader* d3dSimpleShader::vfunc_03(int a1)
 {
-    int t1;
+    int value;
 
-    t1 = m_Field80;
+    value = m_Field80;
     *(int*)this = (int)DAT_0076872C;
     if (m_Field80) {
-        ((Object*)t1)->vfunc_01();
+        ((Object*)value)->vfunc_01();
     }
     sub_006527F0();
     if (a1 & 1) {

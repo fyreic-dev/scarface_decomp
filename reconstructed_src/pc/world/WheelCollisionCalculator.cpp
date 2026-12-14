@@ -63,57 +63,48 @@ void WheelCollisionCalculator::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] WheelCollisionCalculator::vfunc_01 (0x004D6E10, 74 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: When a handler is present, updates a value, runs a callback with stored state, and resets a counter.
 // ============================================================================
 // bin: pc
 // va: 0x004D6E10
 // what: When a handler is present, updates a value, runs a callback with stored state, and resets a counter.
+// tool: gemini-4 (high effort)
 // how: read
-// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
-// verify: python portal/verify.py reports/to_submit/pc_004D6E10.cpp --va 0x004D6E10 --bin pc --match 'sub_004D6E10' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// verify: python portal/verify.py reports/to_submit/pc_004D6E10.cpp --va 0x004D6E10 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@WheelCollisionCalculator@@|vfunc_01@WheelCollisionCalculator@' --size 74
+
 // unit: same source as xb 0x000B5310 (sub_000B5310): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
 // origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
-// sub_004D6E10 (0x000B5310, 76 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Field1C
-{
+struct Field1C {
     float sub_006605D0();
 };
 
-struct Field04
-{
-    void sub_004E3AA0(bool, int, int, int);
+struct Unk_004D6E10 {
+    void sub_004E3AA0(bool, float, int *, Field1C *);
 };
 
 extern "C" float __cdecl sub_004E1200(void);
 
-class Class_004D6E10
-{
-public:
-    void sub_004D6E10(int a1);
-    char m_pad00[0x4];
-    Field04* m_Field04; // +0x04
-    int m_Field08; // +0x08
-    int m_Field0C; // +0x0C
-    int m_Field10; // +0x10
-    char m_pad14[0x8];
-    Field1C m_Field1C; // +0x1C
+class Class_004D6E10 {
+  public:
+    void sub_004D6E10(int arg0);
+    char m_pad00[0x4]; /* off 0x0 */
+    void *m_Field04;   /* off 0x04 */
+    float m_Field08;   /* off 0x08 */
+    int m_Field0C;     /* off 0x0C */
+    int m_Field10;     /* off 0x10 */
+    char m_pad14[0x8]; /* off 0x14 */
+    Field1C m_Field1C; /* off 0x1C */
 };
 
-void Class_004D6E10::sub_004D6E10(int a1)
-{
-    float t1;
-
+void Class_004D6E10::sub_004D6E10(int arg0) {
     if (m_Field04) {
         if (m_Field0C > 0) {
-            t1 = m_Field1C.sub_006605D0();
+            m_Field1C.sub_006605D0();
         }
-        m_Field04->sub_004E3AA0(m_Field0C > 0, m_Field08, (int)(&m_Field10), (int)(&m_Field1C));
-        *(float*)&m_Field08 = -(float)sub_004E1200();
+        ((Unk_004D6E10 *)m_Field04)->sub_004E3AA0(m_Field0C > 0, m_Field08, &m_Field10, &m_Field1C);
+        m_Field08 = -sub_004E1200();
         m_Field0C = 0;
     }
 }

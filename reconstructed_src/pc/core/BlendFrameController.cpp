@@ -512,57 +512,83 @@ extern "C" int __fastcall sub_0066A310(char* value, int unused, int obj, int obj
 
 // ============================================================================
 // [VERIFIED] pure3d::BlendFrameController::vfunc_18 (0x0066A360, 121 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Sets a new state, updates the last entry's value and flag from it, and resets a counter when the value is at its default.
 // ============================================================================
 // bin: pc
 // va: 0x0066A360
 // what: Sets a new state, updates the last entry's value and flag from it, and resets a counter when the value is at its default.
-// tool: claude-haiku
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0066A360.cpp --va 0x0066A360 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_18@BlendFrameController@pure3d@@|vfunc_18@BlendFrameController@pure3d@' --size 121
+
 extern "C" float DAT_00768D7C;
 
-struct VB {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21();
-    virtual float v22();
+struct Unk_0066A360_2 {
+    char pad_00[0x38];   /* off 0x0 */
+    float unk38;         /* off 0x38 */
+    char pad_3C[0x4];    /* off 0x3c */
+    int unk40;           /* off 0x40 */
+    unsigned char unk44; /* off 0x44 */
 };
 
-class Class_0066A360
-{
-public:
-    void sub_0066A360(int a1);
-    char m_pad00[0x14];
-    int m_14;
-    int m_18;
-    int m_1c;
+class Class_0066A360 {
+  public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual float vfunc_22();
+
+    void sub_0066A360(int arg0);
+
+    char pad_04[0x10];  /* off 0x4 */
+    int unk14;          /* off 0x14 */
+    int unk18;          /* off 0x18 */
+    unsigned int unk1C; /* off 0x1c */
 };
 
-void Class_0066A360::sub_0066A360(int a1)
-{
-    if (m_14 == a1) return;
-    m_14 = a1;
-    unsigned int n = (unsigned int)m_1c;
-    if (n <= 0) return;
-    int t = (int)n - 1;
-    int d = t + t * 2;
-    d = d + d;
-    d = d + d;
-    d = d - t;
-    char* e = (char*)this + d * 4;
-    *(volatile int*)(e + 0x40) = a1;
-    float v = ((VB*)this)->v22();
-    *(volatile float*)(e + 0x38) = v;
-    if (*(int*)(e + 0x40) == 0) {
-        if (v == DAT_00768D7C) {
-            m_18 = 0;
-        }
+void Class_0066A360::sub_0066A360(int arg0) {
+    if (unk14 == arg0) {
+        return;
     }
-    int r = *(int*)(e + 0x40);
-    *(unsigned char*)(e + 0x44) = (r == 3 || r == 5) ? 0 : 1;
+    unk14 = arg0;
+    unsigned int count = unk1C;
+    if (count <= 0) {
+        return;
+    }
+    int index = (int)count - 1;
+    int stride = index + index * 2;
+    stride = stride + stride;
+    stride = stride + stride;
+    stride = stride - index;
+    Unk_0066A360_2 *elem = (Unk_0066A360_2 *)((char *)this + stride * 4);
+    elem->unk40 = arg0;
+    float value = vfunc_22();
+    elem->unk38 = value;
+    if (elem->unk40 == 0 && value == DAT_00768D7C) {
+        unk18 = 0;
+    }
+    int state = elem->unk40;
+    elem->unk44 = (state == 3 || state == 5) ? 0 : 1;
 }
 
 // ============================================================================

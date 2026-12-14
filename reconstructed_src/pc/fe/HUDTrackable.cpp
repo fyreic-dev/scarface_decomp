@@ -450,25 +450,34 @@ HUDTrackable* HUDTrackable::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] HUDTrackable::vfunc_00 (0x005CFC20, 39 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005CFC20
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005CFC20.cpp --va 0x005CFC20 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@HUDTrackable@@|vfunc_00@HUDTrackable@' --size 39
+
 // Same machine code as HUDTrackable::vfunc_00 (0x001A30E0), which was matched first;
 // its addresses and names were swapped for this function's.
 // HUDTrackable::vfunc_00 (0x005CFC20, 39 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_005CFC20 {
+    char pad_00[0x8]; // +0x00
+    int field_08;     // +0x08
+};
+
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
     virtual int vfunc_03(int);
 };
 
-class HUDTrackable
-{
-public:
+class HUDTrackable {
+  public:
     virtual void vfunc_00(int a1, int a2);
     int m_Field04; // +0x04
     char m_pad08[0x18];
@@ -477,17 +486,13 @@ public:
     int m_Field2C; // +0x2C
 };
 
-void HUDTrackable::vfunc_00(int a1, int a2)
-{
-    int r_eax, t1;
-
-    r_eax = a1;
-    if (a1 == m_Field2C) {
-        r_eax = *(int*)(a2 + 8);
-        t1 = m_Field20;
-        m_Field04 = r_eax;
-        r_eax = ((Object*)t1)->vfunc_03(r_eax);
-        *(unsigned char*)((char*)this - 0x4) |= 1;
+void HUDTrackable::vfunc_00(int arg0, int arg1) {
+    if (arg0 == m_Field2C) {
+        Unk_005CFC20 *ptr = (Unk_005CFC20 *)arg1;
+        int value = ptr->field_08;
+        m_Field04 = value;
+        ((Object *)m_Field20)->vfunc_03(value);
+        *(unsigned char *)((char *)this - 0x4) |= 1;
     }
 }
 

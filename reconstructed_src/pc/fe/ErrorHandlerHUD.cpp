@@ -122,32 +122,15 @@ ErrorHandlerHUD* ErrorHandlerHUD::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] ErrorHandlerHUD::vfunc_54 (0x005C3DF0, 571 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005C3DF0
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005C3DF0.cpp --va 0x005C3DF0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_54@ErrorHandlerHUD@@|vfunc_54@ErrorHandlerHUD@' --size 571
 
 // sub_005C3DF0 (PC 0x005C3DF0, 571 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
-    int sub_00430580(int, int);
-    int sub_004F1C80(int);
-    int sub_004F1CA0();
-    void sub_004F75F0(int);
-    int sub_004F7680();
-    int sub_0055F0B0();
-    int sub_005A52B0(int);
-    int sub_005A53C0();
-    int sub_005A9840(int);
-    int sub_005C3930();
-    int sub_005C3A00(int, int);
-    int sub_005C3AA0();
-    int sub_005CC150(int);
-};
 
 extern "C" int DAT_0080AC04;
 extern "C" int DAT_0080ECF4;
@@ -161,112 +144,200 @@ extern "C" int DAT_00827514;
 extern "C" int __cdecl sub_00430570(void);
 extern "C" int __cdecl sub_004F1D60(void);
 
-class Class_005C3DF0
-{
-public:
-    int sub_005C3DF0(int a1);
+struct Unk_005C3DF0_1 {
+    char pad_00[0x8]; /* off 0x0 */
+    int unk08;        /* off 0x8 */
+    int sub_004F1CA0();
+    int sub_004F1C80(int);
 };
 
-int Class_005C3DF0::sub_005C3DF0(int a1)
-{
-    int local_10, local_14, local_18, local_4, local_8, local_C, r_eax, r_ebp, r_ebx, r_edi, r_esi, t2, t3;
+struct Unk_005C3DF0_2 {
+    char pad_00[0x162];   /* off 0x0 */
+    unsigned char unk162; /* off 0x162 */
+    unsigned char unk163; /* off 0x163 */
+    char pad_164[0x4];    /* off 0x164 */
+    int unk168;           /* off 0x168 */
+    int sub_005A9840(int);
+};
 
-    r_eax = DAT_00822C18;
-    r_ebx = DAT_00827514;
-    r_esi = DAT_00827508;
-    r_edi = DAT_0080AC04;
-    local_18 = (int)this;
-    local_C = r_eax;
-    r_eax = sub_00430570();
-    r_ebp = DAT_0080ECF4;
-    t2 = DAT_00823508;
-    t3 = DAT_008251A8;
-    local_10 = r_eax;
-    local_14 = 0;
-    local_8 = t2;
-    local_4 = t3;
-    if (r_esi) {
-        ((Object*)r_esi)->sub_005A52B0(78);
-        r_eax = ((Object*)r_esi)->sub_005A52B0(75);
-        local_14 = r_eax;
+struct Unk_005C3DF0_3 {
+    char pad_00[0x58];   /* off 0x0 */
+    unsigned char unk58; /* off 0x58 */
+    int sub_005A52B0(int);
+    int sub_005A53C0();
+};
+
+struct Unk_005C3DF0_4 {
+    char pad_00[0x60];   /* off 0x0 */
+    unsigned char unk60; /* off 0x60 */
+    int sub_005CC150(int);
+};
+
+struct Unk_005C3DF0_5 {
+    char pad_00[0x44]; /* off 0x0 */
+    int unk44;         /* off 0x44 */
+    int unk48;         /* off 0x48 */
+    char pad_4C[0x4];  /* off 0x4c */
+    int unk50;         /* off 0x50 */
+};
+
+struct Unk_005C3DF0_6 {
+    char pad_00[0x270]; /* off 0x0 */
+    int unk270;         /* off 0x270 */
+};
+
+struct Unk_005C3DF0_7 {
+    char pad_00[0x90];   /* off 0x0 */
+    unsigned char unk90; /* off 0x90 */
+};
+
+struct Unk_005C3DF0_8 {
+    char pad_00[0x10]; /* off 0x0 */
+    int unk10;         /* off 0x10 */
+    int sub_004F7680();
+    void sub_004F75F0(int);
+};
+
+struct Unk_005C3DF0_9 {
+    int sub_0055F0B0();
+};
+
+struct Unk_005C3DF0_10 {
+    int sub_00430580(int, int);
+};
+
+struct Unk_005C3DF0_11 {
+    int sub_005CC150(int);
+};
+
+class Class_005C3DF0 {
+  public:
+    char pad_00[0x70];   /* off 0x0 */
+    unsigned char unk70; /* off 0x70 */
+    char pad_71[0xb];    /* off 0x71 */
+    bool unk7C;          /* off 0x7c */
+    int sub_005C3DF0(int a1);
+    int sub_005C3A00(int, int);
+    int sub_005C3AA0();
+    int sub_005C3930();
+};
+
+int Class_005C3DF0::sub_005C3DF0(int a1) {
+    int ptr_q, ptr_r, ptr_this, ptr_t3, ptr_t2, ptr_a, result, ptr_p, ptr_b, ptr_m, ptr_s, ptr_t2v, ptr_t3v;
+
+    result = DAT_00822C18;
+    ptr_b = DAT_00827514;
+    ptr_s = DAT_00827508;
+    ptr_m = DAT_0080AC04;
+    ptr_this = (int)this;
+    ptr_a = result;
+    result = sub_00430570();
+    ptr_p = DAT_0080ECF4;
+    ptr_t2v = DAT_00823508;
+    ptr_t3v = DAT_008251A8;
+    ptr_q = result;
+    ptr_r = 0;
+    ptr_t2 = ptr_t2v;
+    ptr_t3 = ptr_t3v;
+    if (ptr_s) {
+        ((Unk_005C3DF0_3 *)ptr_s)->sub_005A52B0(78);
+        result = ((Unk_005C3DF0_3 *)ptr_s)->sub_005A52B0(75);
+        ptr_r = result;
     }
-    r_eax = local_18;
-    if (!*(unsigned char*)(r_eax + 124)) goto L_216;
-    if (*(int*)(r_edi + 80) != 1) goto L_216;
-    r_eax = *(int*)(r_edi + 68);
-    if (r_eax != 64) {
-        if (r_eax != 128) goto L_216;
+    /* the gate checks: break leaves the block and skips to the tail */
+    for (;;) {
+        result = ptr_this;
+        if (!((Class_005C3DF0 *)result)->unk7C)
+            break;
+        if (((Unk_005C3DF0_5 *)ptr_m)->unk50 != 1)
+            break;
+        result = ((Unk_005C3DF0_5 *)ptr_m)->unk44;
+        if (result != 64) {
+            if (result != 128)
+                break;
+        }
+        if (((Unk_005C3DF0_6 *)ptr_p)->unk270) {
+            if (result == 64 && ((Unk_005C3DF0_5 *)ptr_m)->unk48 == result)
+                break;
+        }
+        if (((Unk_005C3DF0_7 *)DAT_008234F4)->unk90)
+            break;
+        if (((Unk_005C3DF0_3 *)ptr_s)->unk58 & 192) {
+            result = ((Unk_005C3DF0_3 *)ptr_s)->sub_005A53C0();
+            if (!(((Unk_005C3DF0_4 *)result)->unk60 & 16) && ptr_b && !((Unk_005C3DF0_2 *)ptr_b)->unk163 &&
+                !((Unk_005C3DF0_2 *)ptr_b)->unk162)
+                break;
+        }
+        if (((Unk_005C3DF0_3 *)ptr_s)->unk58 & 128)
+            break;
+        if (ptr_b) {
+            result = ((Unk_005C3DF0_2 *)ptr_b)->sub_005A9840(0);
+            if ((unsigned char)result)
+                break;
+            if (((Unk_005C3DF0_2 *)ptr_b)->unk168 != -1)
+                break;
+        }
+        result = ((Unk_005C3DF0_10 *)ptr_q)->sub_00430580(154, 0);
+        if (result)
+            break;
+        result = sub_004F1D60();
+        if (!((unsigned char)result))
+            break;
+        ptr_m = ptr_a;
+        result = ((Unk_005C3DF0_1 *)ptr_m)->sub_004F1CA0();
+        if ((unsigned char)result)
+            break;
+        if (DAT_00822C1C != ((unsigned char)result))
+            break;
+        if (((Unk_005C3DF0_1 *)ptr_m)->unk08)
+            break;
+        result = ((Unk_005C3DF0_3 *)ptr_s)->sub_005A52B0(78);
+        ptr_b = 8;
+        if (((Unk_005C3DF0_4 *)result)->unk60 & 8)
+            break;
+        result = ((Unk_005C3DF0_3 *)ptr_s)->sub_005A52B0(72);
+        if (!(((Unk_005C3DF0_4 *)result)->unk60 & 8)) {
+            if (ptr_r) {
+                result = ((Unk_005C3DF0_11 *)ptr_r)->sub_005CC150(2);
+                if ((unsigned char)result)
+                    break;
+            }
+        }
+        result = ((Unk_005C3DF0_1 *)ptr_m)->sub_004F1C80(2);
+        if ((unsigned char)result) {
+            result = ((Unk_005C3DF0_10 *)ptr_q)->sub_00430580(155, 0);
+            if (result == 1)
+                break;
+        }
+        ptr_s = ptr_t2;
+        if (ptr_s) {
+            if (((Unk_005C3DF0_8 *)ptr_s)->unk10) {
+                result = ((Unk_005C3DF0_8 *)ptr_s)->sub_004F7680();
+                if (!((unsigned char)result))
+                    break;
+            }
+        }
+        if (ptr_t3) {
+            result = ((Unk_005C3DF0_9 *)ptr_t3)->sub_0055F0B0();
+            if ((unsigned char)result) {
+                result = ((Unk_005C3DF0_1 *)ptr_m)->sub_004F1C80(1);
+                if (!((unsigned char)result))
+                    break;
+            }
+        }
+        if (ptr_s) {
+            ((Unk_005C3DF0_8 *)ptr_s)->sub_004F75F0(1);
+        }
+        ((Class_005C3DF0 *)ptr_this)->unk7C = false;
+        result = ((Class_005C3DF0 *)ptr_this)->sub_005C3A00(226, 1);
+        break;
     }
-    if (*(int*)(r_ebp + 624)) {
-        if (r_eax != 64) goto L_AD;
-        if (*(int*)(r_edi + 72) == r_eax) goto L_216;
+    if (((Class_005C3DF0 *)ptr_this)->unk70) {
+        result = ((Class_005C3DF0 *)ptr_this)->sub_005C3AA0();
+        if (!((unsigned char)result)) {
+            result = ((Class_005C3DF0 *)ptr_this)->sub_005C3930();
+        }
     }
-L_AD:
-    if (*(unsigned char*)(DAT_008234F4 + 144)) goto L_216;
-    if (*(unsigned char*)(r_esi + 88) & 192) {
-        r_eax = ((Object*)r_esi)->sub_005A53C0();
-        if (*(unsigned char*)(r_eax + 96) & 16) goto L_ED;
-        if (!r_ebx) goto L_ED;
-        if (*(unsigned char*)(r_ebx + 355)) goto L_ED;
-        if (!*(unsigned char*)(r_ebx + 354)) goto L_216;
-    }
-L_ED:
-    if (*(unsigned char*)(r_esi + 88) & 128) goto L_216;
-    if (r_ebx) {
-        r_eax = ((Object*)r_ebx)->sub_005A9840(0);
-        if ((unsigned char)r_eax) goto L_216;
-        if (*(int*)(r_ebx + 360) != -1) goto L_216;
-    }
-    r_eax = ((Object*)local_10)->sub_00430580(154, 0);
-    if (r_eax) goto L_216;
-    r_eax = sub_004F1D60();
-    if (!((unsigned char)r_eax)) goto L_216;
-    r_edi = local_C;
-    r_eax = ((Object*)r_edi)->sub_004F1CA0();
-    if ((unsigned char)r_eax) goto L_216;
-    if (DAT_00822C1C != ((unsigned char)r_eax)) goto L_216;
-    if (*(int*)(r_edi + 8)) goto L_216;
-    r_eax = ((Object*)r_esi)->sub_005A52B0(78);
-    r_ebx = 8;
-    if (*(unsigned char*)(r_eax + 96) & 8) goto L_216;
-    r_eax = ((Object*)r_esi)->sub_005A52B0(72);
-    if (!(*(unsigned char*)(r_eax + 96) & 8)) {
-        if (!local_14) goto L_19C;
-        r_eax = ((Object*)local_14)->sub_005CC150(2);
-        if ((unsigned char)r_eax) goto L_216;
-    }
-L_19C:
-    r_eax = ((Object*)r_edi)->sub_004F1C80(2);
-    if ((unsigned char)r_eax) {
-        r_eax = ((Object*)local_10)->sub_00430580(155, 0);
-        if (r_eax == 1) goto L_216;
-    }
-    r_esi = local_8;
-    if (r_esi) {
-        if (!*(int*)(r_esi + 16)) goto L_1D7;
-        r_eax = ((Object*)r_esi)->sub_004F7680();
-        if (!((unsigned char)r_eax)) goto L_216;
-    }
-L_1D7:
-    if (local_4) {
-        r_eax = ((Object*)local_4)->sub_0055F0B0();
-        if (!((unsigned char)r_eax)) goto L_1F5;
-        r_eax = ((Object*)r_edi)->sub_004F1C80(1);
-        if (!((unsigned char)r_eax)) goto L_216;
-    }
-L_1F5:
-    if (r_esi) {
-        ((Object*)r_esi)->sub_004F75F0(1);
-    }
-    *(bool*)(local_18 + 124) = false;
-    r_eax = ((Object*)local_18)->sub_005C3A00(226, 1);
-L_216:
-    if (*(unsigned char*)(local_18 + 112)) {
-        r_eax = ((Object*)local_18)->sub_005C3AA0();
-        if ((unsigned char)r_eax) goto L_235;
-        r_eax = ((Object*)local_18)->sub_005C3930();
-    }
-L_235:
-    return r_eax;
+    return result;
 }
 

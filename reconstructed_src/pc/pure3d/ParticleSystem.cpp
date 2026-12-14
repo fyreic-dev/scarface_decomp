@@ -155,13 +155,16 @@ bool ParticleSystem::vfunc_09()
 
 // ============================================================================
 // [VERIFIED] pure3d::ParticleSystem::vfunc_27 (0x0067D940, 23 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0067D940.cpp --va 0x0067D940 --bin pc --match 'vfunc_27@ParticleSystem@pure3d@@|vfunc_27@ParticleSystem@pure3d@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x0067D940
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0067D940.cpp --va 0x0067D940 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_27@ParticleSystem@pure3d@@|vfunc_27@ParticleSystem@pure3d@' --size 23
+
 // unit: same source as xb 0x00254A00 (pure3d::ParticleSystem::vfunc_27): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as pure3d::ParticleSystem::vfunc_25 (Proto 0x00210980), which was matched first;
 // its addresses and names were swapped for this function's.
@@ -173,9 +176,14 @@ extern "C" int __cdecl sub_00683600(void);
 
 namespace pure3d {
 
-class ParticleSystem
-{
-public:
+struct Unk_0067D940 {
+    char pad_00[0x4];  /* off 0x0 */
+    char pad_04[0x94]; /* off 0x4 */
+    int unk98;         /* off 0x98 */
+};
+
+class ParticleSystem {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -206,21 +214,21 @@ public:
     virtual int vfunc_27();
 };
 
-int ParticleSystem::vfunc_27()
-{
-    int r_eax, r_ecx;
+int ParticleSystem::vfunc_27() {
+    Unk_0067D940 *self;
+    int result;
 
-    r_ecx = (int)this;
-    r_eax = *(int*)(r_ecx + 152);
-    if (r_eax) {
-        r_eax = sub_00683600();
-        r_eax += 1;
-        return r_eax;
+    self = (Unk_0067D940 *)this;
+    result = self->unk98;
+    if (result) {
+        result = sub_00683600();
+        result += 1;
+        return result;
     }
     return sub_00683600();
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::ParticleSystem::vfunc_29 (0x0067D960, 33 B)
@@ -280,14 +288,16 @@ extern "C" int __fastcall sub_0067D990(char* value, int unused, int value2)
 
 // ============================================================================
 // [VERIFIED] pure3d::ParticleSystem::vfunc_03 (0x0067DBF0, 88 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destroys the object by releasing its two held sub-objects, then frees it when the flag is set.
 // ============================================================================
 // bin: pc
 // va: 0x0067DBF0
 // what: Destroys the object by releasing its two held sub-objects, then frees it when the flag is set.
-// how: read
 // tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0067DBF0.cpp --va 0x0067DBF0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@ParticleSystem@pure3d@@|vfunc_03@ParticleSystem@pure3d@' --size 88
+
 extern "C" char DAT_00769AE4[];
 extern "C" void __cdecl sub_006E9810(int);
 
@@ -297,29 +307,29 @@ struct Object {
 };
 
 class Class_0067DBF0 {
-public:
-    Class_0067DBF0* sub_0067DBF0(int a1);
+  public:
+    Class_0067DBF0 *sub_0067DBF0(int arg0);
     void sub_00683D30();
-    volatile int m_Field00;
-    char m_pad04[0x94];
-    Object* volatile m_Field98;
-    Object* volatile m_Field9C;
+    volatile int m_Field00;     /* off 0x0 */
+    char m_pad04[0x94];         /* off 0x4 */
+    Object *volatile m_Field98; /* off 0x98 */
+    Object *volatile m_Field9C; /* off 0x9C */
 };
 
-Class_0067DBF0* Class_0067DBF0::sub_0067DBF0(int a1) {
+Class_0067DBF0 *Class_0067DBF0::sub_0067DBF0(int arg0) {
     m_Field00 = (int)&DAT_00769AE4;
-    Object* t1 = m_Field98;
-    if (t1) {
-        t1->vfunc_01();
+    Object *value = m_Field98;
+    if (value) {
+        value->vfunc_01();
         m_Field98 = 0;
     }
-    Object* t3 = m_Field9C;
-    if (t3) {
-        t3->vfunc_01();
+    Object *value2 = m_Field9C;
+    if (value2) {
+        value2->vfunc_01();
         m_Field9C = 0;
     }
     sub_00683D30();
-    if (a1 & 1) {
+    if (arg0 & 1) {
         sub_006E9810((int)this);
     }
     return this;
@@ -327,13 +337,16 @@ Class_0067DBF0* Class_0067DBF0::sub_0067DBF0(int a1) {
 
 // ============================================================================
 // [VERIFIED] pure3d::ParticleSystem::vfunc_05 (0x0067DCE0, 34 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0067DCE0.cpp --va 0x0067DCE0 --bin pc --match 'vfunc_05@ParticleSystem@pure3d@@|vfunc_05@ParticleSystem@pure3d@'
 // bin: pc
 // va: 0x0067DCE0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0067DCE0.cpp --va 0x0067DCE0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@ParticleSystem@pure3d@@|vfunc_05@ParticleSystem@pure3d@' --size 34
+
 // unit: byte twin of xb 0x00254DC0 (pure3d::ParticleSystem::vfunc_05): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as pure3d::ParticleSystem::vfunc_05 (Proto 0x00210E30), which was matched first;
 // its addresses and names were swapped for this function's.
@@ -341,8 +354,7 @@ Class_0067DBF0* Class_0067DBF0::sub_0067DBF0(int a1) {
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_0067DC50(int);
 };
 
@@ -350,9 +362,8 @@ extern "C" int __cdecl sub_006E97D0(int);
 
 namespace pure3d {
 
-class ParticleSystem
-{
-public:
+class ParticleSystem {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -361,18 +372,17 @@ public:
     virtual int vfunc_05();
 };
 
-int ParticleSystem::vfunc_05()
-{
-    int t1;
+int ParticleSystem::vfunc_05() {
+    int value;
 
-    t1 = sub_006E97D0(160);
-    if (t1) {
-        return ((Object*)t1)->sub_0067DC50((int)this);
+    value = sub_006E97D0(160);
+    if (value) {
+        return ((Object *)value)->sub_0067DC50((int)this);
     }
     return 0;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::ParticleSystem::vfunc_11 (0x0067DD10, 32 B)

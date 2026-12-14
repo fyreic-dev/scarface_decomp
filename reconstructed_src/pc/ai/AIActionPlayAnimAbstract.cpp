@@ -137,13 +137,13 @@ void AIActionPlayAnimAbstract::vfunc_07()
 
 // ============================================================================
 // [VERIFIED] AIActionPlayAnimAbstract::vfunc_05 (0x0052CC20, 39 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// Same machine code as AIActionPlayAnimAbstract::vfunc_06 (Proto 0x001055A0), which was matched first;
-// its addresses and names were swapped for this function's.
-// AIActionPlayAnimAbstract::vfunc_05 (Proto 0x0052CC20, 39 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// bin: pc
+// va: 0x0052CC20
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0052CC20.cpp --va 0x0052CC20 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@AIActionPlayAnimAbstract@@|vfunc_05@AIActionPlayAnimAbstract@' --size 39
 
 struct Field08
 {
@@ -168,11 +168,9 @@ public:
 
 int AIActionPlayAnimAbstract::vfunc_05()
 {
-    if (sub_00401260()) {
-        if (m_Field08->sub_00572250() != DAT_007CF5B8) goto L_23;
+    if (sub_00401260() && m_Field08->sub_00572250() == DAT_007CF5B8) {
         return 1;
     }
-L_23:
     return 0;
 }
 

@@ -61,8 +61,14 @@ WakeObject* WakeObject::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] WakeObject::vfunc_29 (0x0063CD80, 40 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0063CD80
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0063CD80.cpp --va 0x0063CD80 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_29@WakeObject@@|vfunc_29@WakeObject@' --size 40
+
 // Same machine code as WakeObject::vfunc_29 (0x0021D7C0), which was matched first;
 // its addresses and names were swapped for this function's.
 // WakeObject::vfunc_29 (0x0063CD80, 40 bytes)
@@ -72,9 +78,8 @@ WakeObject* WakeObject::vfunc_01(int a1)
 extern "C" void __stdcall sub_00443580(int);
 extern "C" int __cdecl sub_00462370(int, int);
 
-class WakeObject
-{
-public:
+class WakeObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -109,17 +114,15 @@ public:
     int m_FieldA8; // +0xA8
 };
 
-int WakeObject::vfunc_29(int a1)
-{
-    int r_eax;
+int WakeObject::vfunc_29(int a1) {
+    int result;
 
-    r_eax = a1;
     sub_00443580(a1);
-    r_eax = m_FieldA8;
-    if (r_eax) {
-        r_eax = sub_00462370(r_eax, (int)this + 52);
+    result = m_FieldA8;
+    if (result) {
+        result = sub_00462370(result, (int)this + 52);
     }
-    return r_eax;
+    return result;
 }
 
 // ============================================================================

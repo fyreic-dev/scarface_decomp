@@ -290,16 +290,18 @@ void HUDImageDisplay::vfunc_54(int a1)
 
 // ============================================================================
 // [VERIFIED] HUDImageDisplay::vfunc_59 (0x005C4120, 77 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005C4120
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005C4120.cpp --va 0x005C4120 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_59@HUDImageDisplay@@|vfunc_59@HUDImageDisplay@' --size 77
+
 // Same machine code as HUDImageDisplay::vfunc_59 (0x00194A30), which was matched first;
 // its addresses and names were swapped for this function's.
-// HUDImageDisplay::vfunc_59 (0x005C4120, 77 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -320,9 +322,8 @@ struct Object
     virtual void vfunc_17(int);
 };
 
-class HUDImageDisplay
-{
-public:
+class HUDImageDisplay {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -393,46 +394,38 @@ public:
     int m_Field7C; // +0x7C
 };
 
-void HUDImageDisplay::vfunc_59(int a1, int a2)
-{
-    int t1, t3;
-
-    if (m_Field7C != -1) {
-        t1 = m_Field68;
-        if (!m_Field68) goto L_18;
-        ((Object*)t1)->vfunc_17(0);
+void HUDImageDisplay::vfunc_59(int arg0, int arg1) {
+    if (m_Field7C != -1 && m_Field68) {
+        ((Object *)m_Field68)->vfunc_17(0);
     }
-L_18:
-    t3 = vfunc_61(a1);
-    m_Field68 = t3;
-    if (t3) {
-        m_Field7C = a1;
-        m_Field78 = a2;
-        m_Field74 = a2;
-        if (!a2) goto L_48;
-        ((Object*)t3)->vfunc_17(1);
+    int ptr = vfunc_61(arg0);
+    m_Field68 = ptr;
+    if (ptr) {
+        m_Field7C = arg0;
+        m_Field78 = arg1;
+        m_Field74 = arg1;
+        if (arg1) {
+            ((Object *)ptr)->vfunc_17(1);
+        }
     }
-L_48:
-    ;
 }
 
 // ============================================================================
 // [VERIFIED] HUDImageDisplay::vfunc_60 (0x005C4170, 102 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005C4170
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005C4170.cpp --va 0x005C4170 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_60@HUDImageDisplay@@|vfunc_60@HUDImageDisplay@' --size 102
+
 // Same machine code as HUDImageDisplay::vfunc_60 (0x00194A80), which was matched first;
 // its addresses and names were swapped for this function's.
-// bin: xb
-// va: 0x005C4170
-// what: 
-// tool: the portal's starter code (no AI)
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
-// HUDImageDisplay::vfunc_60 (0x005C4170, 102 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
+struct Unk_005C4170 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -453,9 +446,22 @@ struct Object
     virtual void vfunc_17(int);
 };
 
-class HUDImageDisplay
-{
-public:
+struct Unk_005C4170_2 {
+    char pad_00[0x04]; /* off 0x00 */
+    int unk04;         /* off 0x04 */
+};
+
+struct Unk_005C4170_3 {
+    char pad_00[0x68];   /* off 0x00 */
+    Unk_005C4170 *unk68; /* off 0x68 */
+    char pad_6C[0x08];   /* off 0x6C */
+    int unk74;           /* off 0x74 */
+    int unk78;           /* off 0x78 */
+    int unk7C;           /* off 0x7C */
+};
+
+class HUDImageDisplay {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -519,40 +525,37 @@ public:
     virtual void vfunc_60(int a1);
 };
 
-void HUDImageDisplay::vfunc_60(int a1)
-{
-    int r_eax, r_ecx, t1;
+void HUDImageDisplay::vfunc_60(int arg0) {
+    Unk_005C4170_3 *self = (Unk_005C4170_3 *)this;
+    Unk_005C4170_2 *ptr = (Unk_005C4170_2 *)arg0;
+    Unk_005C4170 *obj;
+    int value;
 
-    r_ecx = (int)this;
-    r_eax = (int)this;
-    if (*(int*)(r_eax + 124) == -1) goto L_63;
-    r_ecx = *(int*)(r_eax + 120);
-    if (r_ecx < *(int*)(r_eax + 116)) {
-        *(int*)(r_eax + 116) = r_ecx;
-    }
-    if (r_ecx > 0) {
-        r_ecx = a1;
-        *(int*)(r_eax + 116) -= *(int*)(r_ecx + 4);
-    }
-    r_ecx = *(int*)(r_eax + 104);
-    if (!r_ecx) goto L_63;
-    t1 = *(int*)(r_eax + 116);
-    if (*(int*)(r_eax + 116) <= 0) {
-        if (t1 == -1) goto L_56;
-        *(int*)(r_eax + 124) = -1;
-        *(int*)(r_eax + 116) = 0;
-        *(int*)(r_eax + 120) = 0;
-        r_eax = *(int*)r_ecx;
-        a1 = 0;
-        ((void (__stdcall*)(int))*(int*)(r_eax + 68))(a1);
+    if (self->unk7C == -1) {
         return;
     }
-L_56:
-    a1 = 1;
-    ((Object*)r_ecx)->vfunc_17(a1);
-    return;
-L_63:
-    ;
+
+    value = self->unk78;
+    if (value < self->unk74) {
+        self->unk74 = value;
+    }
+    if (value > 0) {
+        self->unk74 -= ptr->unk04;
+    }
+
+    obj = self->unk68;
+    if (!obj) {
+        return;
+    }
+
+    if (self->unk74 <= 0 && self->unk74 != -1) {
+        self->unk7C = -1;
+        self->unk74 = 0;
+        self->unk78 = 0;
+        obj->vfunc_17(0);
+        return;
+    }
+    obj->vfunc_17(1);
 }
 
 // ============================================================================

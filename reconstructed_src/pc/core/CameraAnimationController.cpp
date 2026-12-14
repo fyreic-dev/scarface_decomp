@@ -106,18 +106,30 @@ void* CameraAnimationController::vfunc_03(unsigned int flags)
 
 // ============================================================================
 // [VERIFIED] pure3d::CameraAnimationController::vfunc_05 (0x0069F500, 81 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0069F500
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0069F500.cpp --va 0x0069F500 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@CameraAnimationController@pure3d@@|vfunc_05@CameraAnimationController@pure3d@' --size 81
+
 // Same machine code as pure3d::CameraAnimationController::vfunc_05 (0x0028CC20), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::CameraAnimationController::vfunc_05 (0x0069F500, 81 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_0066AB90(int);
     void sub_0069ED30(int);
+};
+
+struct Unk_0069F500 {
+    int unk00;         /* off 0x0 */
+    char pad_04[0xA4]; /* off 0x4 */
+    int unkA8;         /* off 0xA8 */
+    int unkAC;         /* off 0xAC */
 };
 
 extern "C" char DAT_0076B60C[];
@@ -125,9 +137,8 @@ extern "C" int __cdecl sub_006E97D0(int);
 
 namespace pure3d {
 
-class CameraAnimationController
-{
-public:
+class CameraAnimationController {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -138,23 +149,22 @@ public:
     int m_FieldAC; // +0xAC
 };
 
-int CameraAnimationController::vfunc_05()
-{
-    int t1;
+int CameraAnimationController::vfunc_05() {
+    int result;
 
-    t1 = sub_006E97D0(176);
-    if (t1) {
-        ((Object*)t1)->sub_0066AB90((int)this);
-        *(int*)t1 = (int)DAT_0076B60C;
-        *(int*)(t1 + 168) = -1;
-        *(int*)(t1 + 172) = 0;
-        ((Object*)t1)->sub_0069ED30(m_FieldAC);
-        return t1;
+    result = sub_006E97D0(176);
+    if (result) {
+        ((Object *)result)->sub_0066AB90((int)this);
+        ((Unk_0069F500 *)result)->unk00 = (int)DAT_0076B60C;
+        ((Unk_0069F500 *)result)->unkA8 = -1;
+        ((Unk_0069F500 *)result)->unkAC = 0;
+        ((Object *)result)->sub_0069ED30(m_FieldAC);
+        return result;
     }
     return 0;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::CameraAnimationController::vfunc_07 (0x0069F560, 42 B)

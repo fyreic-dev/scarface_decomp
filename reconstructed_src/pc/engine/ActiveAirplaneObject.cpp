@@ -582,22 +582,24 @@ bool ActiveVehicleObject::vfunc_06(Class_WorldCollision& collision)
 
 // ============================================================================
 // [VERIFIED] ActiveAirplaneObject::vfunc_02 (0x00638BB0, 162 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00638BB0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00638BB0.cpp --va 0x00638BB0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_02@ActiveAirplaneObject@@|vfunc_02@ActiveAirplaneObject@' --size 162
+
 // Same machine code as ActiveAirplaneObject::vfunc_02 (0x00219970), which was matched first;
 // its addresses and names were swapped for this function's.
 // ActiveAirplaneObject::vfunc_02 (0x00638BB0, 162 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field48
-{
+struct Field48 {
     void sub_004D5D60(int, int);
     void sub_004D61F0(int);
 };
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -679,9 +681,8 @@ extern "C" char DAT_007643EC[];
 extern "C" int __cdecl sub_00443A00(int);
 extern "C" void __cdecl sub_00492520(int, int, int);
 
-class ActiveAirplaneObject
-{
-public:
+class ActiveAirplaneObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02(int a1);
@@ -693,25 +694,20 @@ public:
     int m_Field650; // +0x650
 };
 
-void ActiveAirplaneObject::vfunc_02(int a1)
-{
-    int local_4, r_edi;
+void ActiveAirplaneObject::vfunc_02(int arg0) {
+    char *ptr = DAT_007643EC;
 
-    r_edi = (int)(&m_Field48);
-    local_4 = (int)DAT_007643EC;
-    m_Field48.sub_004D5D60((int)(&local_4), a1);
-    m_Field48.sub_004D61F0(a1);
-    if (!sub_00443A00(m_Field08)) goto L_9B;
-    r_edi = ((Object*)sub_00443A00(m_Field08))->vfunc_72(1);
-    if (r_edi == m_Field650) goto L_9B;
-    if (r_edi == 1) {
-        if (!((Object*)sub_00443A00(m_Field08))->sub_004444E0(24)) goto L_95;
-        sub_00492520(sub_00443A00(m_Field08), r_edi, (int)DAT_0073A460);
+    m_Field48.sub_004D5D60((int)&ptr, arg0);
+    m_Field48.sub_004D61F0(arg0);
+    if (sub_00443A00(m_Field08)) {
+        int value = ((Object *)sub_00443A00(m_Field08))->vfunc_72(1);
+        if (value != m_Field650) {
+            if (value == 1 && ((Object *)sub_00443A00(m_Field08))->sub_004444E0(24)) {
+                sub_00492520(sub_00443A00(m_Field08), value, (int)DAT_0073A460);
+            }
+            m_Field650 = value;
+        }
     }
-L_95:
-    m_Field650 = r_edi;
-L_9B:
-    ;
 }
 
 // ============================================================================

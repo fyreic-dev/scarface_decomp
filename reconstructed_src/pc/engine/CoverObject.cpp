@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CoverObject.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CoverObject.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -63,24 +61,32 @@ CoverObject* CoverObject::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] CoverObject::vfunc_29 (0x0051C220, 54 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0051C220
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0051C220.cpp --va 0x0051C220 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_29@CoverObject@@|vfunc_29@CoverObject@' --size 54
+
 // Same machine code as CoverObject::vfunc_29 (0x00113100), which was matched first;
 // its addresses and names were swapped for this function's.
 // CoverObject::vfunc_29 (0x0051C220, 54 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_0051C220 {
+    int field_00; /* off 0x00 */
+    int field_04; /* off 0x04 */
+    int field_08; /* off 0x08 */
+};
+
+struct Object {
     int sub_0051AF90(int, int);
 };
 
-extern "C" int DAT_008239E8;
+extern "C" Object *DAT_008239E8;
 
-class CoverObject
-{
-public:
+class CoverObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -119,18 +125,63 @@ public:
     int m_Field74; // +0x74
 };
 
-int CoverObject::vfunc_29(int a1)
-{
-    int r_eax;
+int CoverObject::vfunc_29(int arg0) {
+    Unk_0051C220 *ptr = (Unk_0051C220 *)arg0;
+    int result = arg0;
 
-    r_eax = a1;
-    m_Field64 = *(int*)r_eax;
-    m_Field68 = *(int*)(r_eax + 4);
-    m_Field6C = *(int*)(r_eax + 8);
-    if ((m_Field74 & 2032) != 2032) {
-        r_eax = ((Object*)DAT_008239E8)->sub_0051AF90((int)this, a1);
+    m_Field64 = ptr->field_00;
+    m_Field68 = ptr->field_04;
+    m_Field6C = ptr->field_08;
+    if ((m_Field74 & 0x7F0) != 0x7F0) {
+        result = DAT_008239E8->sub_0051AF90((int)this, arg0);
     }
-    return r_eax;
+    return result;
+}
+
+// ============================================================================
+// [VERIFIED] CoverObject::vfunc_30 (0x0051C260, 174 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Updates orientation, rotates the prior direction by the change, and writes the adjusted direction back when indexed state is available.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0051C260.cpp --va 0x0051C260 --bin pc --match sub_0051C260@C
+// bin: pc
+// what: Updates orientation, rotates the prior direction by the change, and writes the adjusted direction back when indexed state is available.
+// va: 0x0051C260
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void* __cdecl memcpy(void*,const void*,unsigned);
+struct Vec {
+ float x,y,z;
+ Vec(){}
+ Vec(float a,float b,float c):x(a),y(b),z(c){}
+ Vec(const Vec& v){memcpy(this,&v,12);}
+};
+struct Quat {
+ float x,y,z,w;
+ void sub_006627E0(const Vec*,const Vec*);
+ Vec* sub_00662610(const Vec*,Vec*);
+};
+struct C;
+struct Mgr {
+ void sub_0051AFC0(Vec*,C*);
+ void sub_0051B830(C*,Vec*);
+};
+extern "C" Mgr* DAT_008239E8;
+struct C {
+ char pad[0x54];Vec pos;char pad60[0x14];unsigned flags;
+ void sub_00442160(const Vec*);
+ void sub_0051C260(const Vec*);
+};
+void C::sub_0051C260(const Vec* v) {
+ struct Frame{Vec work,orig;Quat q; Frame(const Vec& p):orig(p){}} f(pos);
+ Vec& orig=f.orig;Vec& work=f.work;Quat& q=f.q;
+ if((flags&0x7f0)!=0x7f0)DAT_008239E8->sub_0051AFC0(&work,this);
+ else {work.x=0;work.y=0;work.z=1;}
+ sub_00442160(v);
+ q.sub_006627E0(&orig,v);
+ q.sub_00662610(&work,&work);
+ if((flags&0x7f0)!=0x7f0)DAT_008239E8->sub_0051B830(this,&work);
 }
 
 // ============================================================================
@@ -190,19 +241,15 @@ void CoverObject::vfunc_32(int a1)
 
 // ============================================================================
 // [VERIFIED] CoverObject::vfunc_13 (0x0051C7D0, 113 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Probably flags this object and, when it has a linked target, passes the matching sub-entry to one of two handlers.
 // ============================================================================
 // bin: pc
 // va: 0x0051C7D0
 // what: Probably flags this object and, when it has a linked target, passes the matching sub-entry to one of two handlers.
+// tool: gemini-4 (high effort)
 // how: read
-// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
-// Same machine code as sub_001120C0 (0x001120C0), which was matched first;
-// its addresses and names were swapped for this function's.
-// sub_0051C7D0 (0x0051C7D0, 113 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// verify: python portal/verify.py reports/to_submit/pc_0051C7D0.cpp --va 0x0051C7D0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_13@CoverObject@@|vfunc_13@CoverObject@' --size 113
 
 extern "C" char DAT_007B8C70[];
 extern "C" char DAT_007BA6C8[];
@@ -210,9 +257,8 @@ extern "C" char DAT_007C94BC[];
 extern "C" int __cdecl sub_004447B0(int);
 extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
 
-class Class_0051C7D0
-{
-public:
+class Class_0051C7D0 {
+  public:
     void sub_0051C7D0();
     void sub_0051C6B0(int);
     void sub_0051C710(int);
@@ -224,24 +270,22 @@ public:
     int m_Field80; // +0x80
 };
 
-void Class_0051C7D0::sub_0051C7D0()
-{
-    int t1, t3;
-
-    t1 = m_Field80;
+void Class_0051C7D0::sub_0051C7D0() {
+    int value = m_Field80;
     m_Field1E |= 2;
-    if (!m_Field80) goto L_6F;
-    if (!(m_Field78 & 1)) {
-        t3 = sub_007027CC(sub_004447B0(t1), 0, (int)DAT_007B8C70, (int)DAT_007BA6C8, 0);
-        if (!t3) goto L_6F;
-        sub_0051C6B0(t3);
+    if (!m_Field80) {
         return;
     }
-    t3 = sub_007027CC(sub_004447B0(t1), 0, (int)DAT_007B8C70, (int)DAT_007C94BC, 0);
-    if (t3) {
-        sub_0051C710(t3);
+    if (!(m_Field78 & 1)) {
+        int ptr = sub_007027CC(sub_004447B0(value), 0, (int)DAT_007B8C70, (int)DAT_007BA6C8, 0);
+        if (ptr) {
+            sub_0051C6B0(ptr);
+        }
+    } else {
+        int ptr = sub_007027CC(sub_004447B0(value), 0, (int)DAT_007B8C70, (int)DAT_007C94BC, 0);
+        if (ptr) {
+            sub_0051C710(ptr);
+        }
     }
-L_6F:
-    ;
 }
 

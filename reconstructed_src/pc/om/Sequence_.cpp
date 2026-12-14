@@ -102,48 +102,53 @@ template <> int om::EntityType<audio::Sequence>::vfunc_02()
 
 // ============================================================================
 // [VERIFIED] om::EntityType<audio::Sequence>::vfunc_01 (0x006EEE00, 41 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006EEE00
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006EEE00.cpp --va 0x006EEE00 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@?$EntityType@VSequence@audio@@@om@@|vfunc_01@?$EntityType@' --size 41
+
 // Same machine code as om::EntityType<audio::Mix>::vfunc_01 (0x002D0FF0), which was matched first;
 // its addresses and names were swapped for this function's.
 // om::EntityType<audio::Sequence>::vfunc_01 (0x006EEE00, 41 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_006ED550(int);
 };
 
 extern "C" int DAT_00811D78;
 extern "C" int __cdecl sub_006EE870(int);
 
-namespace audio { class Sequence; }
+namespace audio {
+class Sequence;
+}
 
-namespace om { 
-template <class T0> class EntityType
-{
-public:
+namespace om {
+template <class T0> class EntityType {
+  public:
     virtual void vfunc_00();
     virtual int vfunc_01(int a1);
 };
-}
+} // namespace om
 
-template <> int om::EntityType<audio::Sequence>::vfunc_01(int a1)
-{
-    int r_eax;
+template <> int om::EntityType<audio::Sequence>::vfunc_01(int a1) {
+    int value;
 
-    r_eax = DAT_00811D78;
-    if (r_eax) {
-        r_eax += 4;
+    value = DAT_00811D78;
+    if (value) {
+        value += 4;
     } else {
-        r_eax = 0;
+        value = 0;
     }
-    r_eax = sub_006EE870(r_eax);
-    if (r_eax) {
-        return ((Object*)r_eax)->sub_006ED550(a1);
+    value = sub_006EE870(value);
+    if (value) {
+        return ((Object *)value)->sub_006ED550(a1);
     }
-    r_eax = 0;
-    return r_eax;
+    value = 0;
+    return value;
 }
 

@@ -9,16 +9,21 @@
 
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<TargetHUD>::vfunc_01 (0x005D3CA0, 45 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005D3CA0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005D3CA0.cpp --va 0x005D3CA0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@?$ConcreteClassRep@VTargetHUD@@@@|vfunc_01@?$ConcreteClassRep@VTargetHUD@@@|vfunc_01@?$ConcreteClassRep@UTargetHUD@@@' --size 45
+
 // Same machine code as ConcreteClassRep<TargetHUD>::vfunc_01 (0x001BF870), which was matched first;
 // its addresses and names were swapped for this function's.
 // ConcreteClassRep<TargetHUD>::vfunc_01 (0x005D3CA0, 45 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_005D4B00(int, int);
 };
 
@@ -26,22 +31,20 @@ extern "C" int __cdecl sub_0043CE20(int, int);
 
 class TargetHUD;
 
-template <class T0> class ConcreteClassRep
-{
-public:
+template <class T0> class ConcreteClassRep {
+  public:
     virtual void vfunc_00();
     virtual int vfunc_01();
     char m_pad04[0x24];
     char m_Field28; // +0x28
 };
 
-template <> int ConcreteClassRep<TargetHUD>::vfunc_01()
-{
-    int t2;
+template <> int ConcreteClassRep<TargetHUD>::vfunc_01() {
+    int result;
 
-    t2 = sub_0043CE20(296, m_Field28);
-    if (t2) {
-        return ((Object*)t2)->sub_005D4B00(0, m_Field28);
+    result = sub_0043CE20(296, m_Field28);
+    if (result) {
+        return ((Object *)result)->sub_005D4B00(0, m_Field28);
     }
     return 0;
 }

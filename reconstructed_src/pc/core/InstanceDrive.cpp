@@ -2346,16 +2346,21 @@ void core::InstanceDrive::vfunc_34(File** out, const char* name, bool a3, int a4
 
 // ============================================================================
 // [VERIFIED] core::InstanceDrive::vfunc_35 (0x006E5C60, 64 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006E5C60
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006E5C60.cpp --va 0x006E5C60 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_35@InstanceDrive@core@@|vfunc_35@InstanceDrive@core@' --size 64
+
 // Same machine code as core::InstanceDrive::vfunc_35 (Proto 0x0026E5E0), which was matched first;
 // its addresses and names were swapped for this function's.
 // core::InstanceDrive::vfunc_35 (Proto 0x006E5C60, 64 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -2383,9 +2388,8 @@ struct Object
 
 namespace core {
 
-class InstanceDrive
-{
-public:
+class InstanceDrive {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -2424,18 +2428,17 @@ public:
     virtual void vfunc_35(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
 };
 
-void InstanceDrive::vfunc_35(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
-{
-    int t2;
+void InstanceDrive::vfunc_35(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8) {
+    int ptr;
 
     vfunc_34(a1, a2, a3, a4, a5, a6, a7, a8);
-    t2 = *(int*)a1;
-    if (*(int*)a1) {
-        ((Object*)t2)->vfunc_22();
+    ptr = *(int *)a1;
+    if (*(int *)a1) {
+        ((Object *)ptr)->vfunc_22();
     }
 }
 
-}
+} // namespace core
 
 // ============================================================================
 // [VERIFIED] core::InstanceDrive::vfunc_36 (0x006E5CA0, 193 B)
@@ -2544,16 +2547,21 @@ void core::InstanceDrive::vfunc_36(File** out, const char* name, bool a3, int a4
 
 // ============================================================================
 // [VERIFIED] core::InstanceDrive::vfunc_37 (0x006E5D70, 59 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006E5D70
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006E5D70.cpp --va 0x006E5D70 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_37@InstanceDrive@core@@|vfunc_37@InstanceDrive@core@' --size 59
+
 // Same machine code as core::InstanceDrive::vfunc_37 (Proto 0x0026E6F0), which was matched first;
 // its addresses and names were swapped for this function's.
 // core::InstanceDrive::vfunc_37 (Proto 0x006E5D70, 59 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_006E5D70 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -2581,9 +2589,8 @@ struct Object
 
 namespace core {
 
-class InstanceDrive
-{
-public:
+class InstanceDrive {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -2624,18 +2631,17 @@ public:
     virtual void vfunc_37(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
 };
 
-void InstanceDrive::vfunc_37(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
-{
-    int t2;
+void InstanceDrive::vfunc_37(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6) {
+    Unk_006E5D70 *ptr;
 
-    vfunc_36(a1, a2, a3, a4, a5, a6, a7);
-    t2 = *(int*)a1;
-    if (*(int*)a1) {
-        ((Object*)t2)->vfunc_22();
+    vfunc_36(arg0, arg1, arg2, arg3, arg4, arg5, arg6);
+    ptr = *(Unk_006E5D70 **)arg0;
+    if (ptr) {
+        ptr->vfunc_22();
     }
 }
 
-}
+} // namespace core
 
 // ============================================================================
 // [VERIFIED] core::InstanceDrive::vfunc_41 (0x006E5DB0, 8 B)
@@ -2985,8 +2991,14 @@ void InstanceDrive::vfunc_44()
 
 // ============================================================================
 // [VERIFIED] core::InstanceDrive::vfunc_45 (0x006E5E00, 65 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006E5E00
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006E5E00.cpp --va 0x006E5E00 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_45@InstanceDrive@core@@|vfunc_45@InstanceDrive@core@' --size 65
+
 // Same machine code as core::InstanceDrive::vfunc_45 (0x002AC020), which was matched first;
 // its addresses and names were swapped for this function's.
 // core::InstanceDrive::vfunc_45 (0x006E5E00, 65 bytes)
@@ -3062,16 +3074,16 @@ public:
 
 int InstanceDrive::vfunc_45(int a1, int a2, int a3)
 {
-    int r_esi, t1;
+    int result, ptr;
 
-    t1 = sub_006E3670(28);
-    if (t1) {
-        r_esi = ((Object*)t1)->sub_006E4C40((int)this, a1, a2);
+    ptr = sub_006E3670(28);
+    if (ptr) {
+        result = ((Object*)ptr)->sub_006E4C40((int)this, a1, a2);
     } else {
-        r_esi = 0;
+        result = 0;
     }
-    m_Field0C->sub_006E6370(r_esi, a3, 0);
-    return r_esi;
+    m_Field0C->sub_006E6370(result, a3, 0);
+    return result;
 }
 
 }
@@ -3240,15 +3252,32 @@ void InstanceDrive::vfunc_48()
 
 // ============================================================================
 // [VERIFIED] core::InstanceDrive::vfunc_03 (0x006E5E80, 81 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006E5E80
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006E5E80.cpp --va 0x006E5E80 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@InstanceDrive@core@@|vfunc_03@InstanceDrive@core@' --size 81
+
 // Same machine code as core::InstanceDrive::vfunc_03 (Proto 0x0026E7B0), which was matched first;
 // its addresses and names were swapped for this function's.
 // core::InstanceDrive::vfunc_03 (Proto 0x006E5E80, 81 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
+struct Unk_006E5E80
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05(int);
+};
+
+
+struct Unk_006E5E80_2
 {
     virtual void vfunc_00();
     virtual void vfunc_01();
@@ -3266,6 +3295,11 @@ extern "C" int DAT_0085CE2C;
 extern "C" void __cdecl sub_006DF070(int);
 extern "C" void __cdecl sub_006DF080(int);
 
+struct Unk_006E5E80_3
+{
+    char* vtable; /* off 0x00 */
+};
+
 namespace core {
 
 class InstanceDrive
@@ -3280,18 +3314,19 @@ public:
     int m_Field0C; // +0x0C
 };
 
-InstanceDrive* InstanceDrive::vfunc_03(int a1)
+InstanceDrive* InstanceDrive::vfunc_03(int arg0)
 {
-    int t1;
+    Unk_006E5E80_3* self = (Unk_006E5E80_3*)this;
+    Unk_006E5E80* ptr;
 
-    t1 = m_Field0C;
-    *(int*)this = (int)DAT_0077210C;
+    ptr = (Unk_006E5E80*)m_Field0C;
+    self->vtable = DAT_0077210C;
     m_Field04 = (int)DAT_00772100;
-    ((Object*)t1)->vfunc_01();
-    *(int*)this = (int)DAT_0073523C;
-    if (a1 & 1) {
+    ptr->vfunc_01();
+    self->vtable = DAT_0073523C;
+    if (arg0 & 1) {
         sub_006DF080((int)DAT_0085CE14);
-        ((Object*)DAT_0085CE2C)->vfunc_05((int)this);
+        ((Unk_006E5E80_2*)DAT_0085CE2C)->vfunc_05((int)this);
         sub_006DF070((int)DAT_0085CE14);
     }
     return this;

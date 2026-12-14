@@ -44,29 +44,26 @@ bool __stdcall sub_006A16D0(DriveObject_006A16D0* drive)
 
 // ============================================================================
 // [VERIFIED] pure3d::VertexAnimController::vfunc_05 (0x006A17B0, 79 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// Same machine code as pure3d::VertexAnimController::vfunc_05 (0x002A6DF0), which was matched first;
-// its addresses and names were swapped for this function's.
-// pure3d::VertexAnimController::vfunc_05 (0x006A17B0, 79 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// bin: pc
+// va: 0x006A17B0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006A17B0.cpp --va 0x006A17B0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@VertexAnimController@pure3d@@|vfunc_05@VertexAnimController@pure3d@' --size 79
 
-struct Object
-{
+struct Unk_006A17B0_2 {
     virtual void vfunc_00();
     virtual void vfunc_01();
-    void sub_0066A730(int);
 };
 
 extern "C" char DAT_0076B86C[];
-extern "C" int __cdecl sub_006E97D0(int);
+extern "C" void *__cdecl sub_006E97D0(int);
 
 namespace pure3d {
 
-class VertexAnimController
-{
-public:
+class VertexAnimController {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -75,31 +72,36 @@ public:
     virtual int vfunc_05();
 };
 
-int VertexAnimController::vfunc_05()
-{
-    int r_edi, r_esi, t4;
+struct Unk_006A17B0 {
+    void sub_0066A730(VertexAnimController *);
 
-    r_edi = (int)this;
-    r_esi = sub_006E97D0(56);
-    if (r_esi) {
-        ((Object*)r_esi)->sub_0066A730((int)this);
-        *(int*)r_esi = (int)DAT_0076B86C;
-        *(int*)(r_esi + 52) = 0;
-        r_edi = *(int*)(r_edi + 52);
-        if (r_edi) {
-            ((Object*)r_edi)->vfunc_00();
+    char *vtable;          /* off 0x00 */
+    char pad_04[0x30];     /* off 0x04 */
+    Unk_006A17B0_2 *unk34; /* off 0x34 */
+};
+
+int VertexAnimController::vfunc_05() {
+    Unk_006A17B0 *self = (Unk_006A17B0 *)this;
+    Unk_006A17B0 *ptr = (Unk_006A17B0 *)sub_006E97D0(sizeof(Unk_006A17B0));
+    if (ptr) {
+        ptr->sub_0066A730(this);
+        ptr->vtable = DAT_0076B86C;
+        ptr->unk34 = 0;
+        Unk_006A17B0_2 *value = self->unk34;
+        if (value) {
+            value->vfunc_00();
         }
-        t4 = *(int*)(r_esi + 52);
-        if (*(int*)(r_esi + 52)) {
-            ((Object*)t4)->vfunc_01();
+        Unk_006A17B0_2 *ptr2 = ptr->unk34;
+        if (ptr2) {
+            ptr2->vfunc_01();
         }
-        *(int*)(r_esi + 52) = r_edi;
-        return r_esi;
+        ptr->unk34 = value;
+        return (int)ptr;
     }
     return 0;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::VertexAnimController::vfunc_03 (0x006A1830, 57 B)
@@ -181,19 +183,21 @@ VertexAnimController* VertexAnimController::vfunc_03(int flags)
 
 // ============================================================================
 // [VERIFIED] pure3d::VertexAnimController::vfunc_07 (0x006A1870, 64 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006A1870
-// what: 
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006A1870.cpp --va 0x006A1870 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_07@VertexAnimController@pure3d@@|vfunc_07@VertexAnimController@pure3d@' --size 64
 
-// pure3d::VertexAnimController::vfunc_07 (PC 0x006A1870, 64 bytes)
+// Same machine code as sub_002930A0 (Proto 0x002930A0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_006A1870 (Proto 0x006A1870, 64 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
 };
@@ -202,37 +206,24 @@ extern "C" char DAT_007B9190[];
 extern "C" char DAT_007C0360[];
 extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
 
-namespace pure3d {
-
-class VertexAnimController
-{
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07(int a1);
-    char m_pad04[0x30];
+class Class_006A1870 {
+  public:
+    void sub_006A1870(int a1);
+    char m_pad00[0x34];
     int m_Field34; // +0x34
 };
 
-void VertexAnimController::vfunc_07(int a1)
-{
-    int r_esi, t3;
+void Class_006A1870::sub_006A1870(int a1) {
+    int ptr, value;
 
-    r_esi = *(int*)(sub_007027CC(a1, 0, (int)DAT_007B9190, (int)DAT_007C0360, 0) + 96);
-    if (r_esi) {
-        ((Object*)r_esi)->vfunc_00();
+    ptr = *(int *)(sub_007027CC(a1, 0, (int)DAT_007B9190, (int)DAT_007C0360, 0) + 96);
+    if (ptr) {
+        ((Object *)ptr)->vfunc_00();
     }
-    t3 = m_Field34;
+    value = m_Field34;
     if (m_Field34) {
-        ((Object*)t3)->vfunc_01();
+        ((Object *)value)->vfunc_01();
     }
-    m_Field34 = r_esi;
-}
-
+    m_Field34 = ptr;
 }
 

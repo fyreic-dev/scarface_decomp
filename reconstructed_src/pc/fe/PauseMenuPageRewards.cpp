@@ -34,24 +34,28 @@ void* PauseMenuPageRewards::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] PauseMenuPageRewards::vfunc_45 (0x005E4890, 49 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005E4890
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005E4890.cpp --va 0x005E4890 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_45@PauseMenuPageRewards@@|vfunc_45@PauseMenuPageRewards@' --size 49
+
 // Same machine code as PauseMenuPageRewards::vfunc_45 (0x001CC780), which was matched first;
 // its addresses and names were swapped for this function's.
 // PauseMenuPageRewards::vfunc_45 (0x005E4890, 49 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00(int);
 };
 
 extern "C" bool __stdcall sub_005E1CE0(int);
 
-class PauseMenuPageRewards
-{
-public:
+class PauseMenuPageRewards {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -102,16 +106,12 @@ public:
     int m_Field7C; // +0x7C
 };
 
-bool PauseMenuPageRewards::vfunc_45(int a1)
-{
-    int t2;
-
+bool PauseMenuPageRewards::vfunc_45(int a1) {
     if (sub_005E1CE0(a1)) {
         return true;
     }
-    t2 = m_Field7C;
     if (m_Field7C) {
-        ((Object*)t2)->vfunc_00(1);
+        ((Object *)m_Field7C)->vfunc_00(1);
         m_Field7C = 0;
     }
     return false;
@@ -119,16 +119,22 @@ bool PauseMenuPageRewards::vfunc_45(int a1)
 
 // ============================================================================
 // [VERIFIED] PauseMenuPageRewards::vfunc_63 (0x005E4C10, 90 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Plays a sound when the state is one and the looked-up name for the current item is empty or excluded.
 // ============================================================================
 // bin: pc
 // va: 0x005E4C10
 // what: Plays a sound when the state is one and the looked-up name for the current item is empty or excluded.
+// tool: gemini-4 (high effort)
 // how: read
-// tool: claude-haiku
-struct Field68
-{
+// verify: python portal/verify.py reports/to_submit/pc_005E4C10.cpp --va 0x005E4C10 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_63@PauseMenuPageRewards@@|vfunc_63@PauseMenuPageRewards@' --size 90
+
+struct Unk_005E4C10 {
+    char m_pad00[0x08]; // +0x00
+    int m_Field08;      // +0x08
+};
+
+struct Field68 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -145,72 +151,44 @@ extern "C" char DAT_00759238[];
 extern "C" void __cdecl FrontendPlaySound(int);
 extern "C" bool __cdecl IsNonEmptyNonExcludedName(int);
 extern "C" int __cdecl sub_00491A70(int, int);
-extern "C" int __fastcall sub_005DBF70(void*);
+extern "C" int __fastcall sub_005DBF70(void *);
 
-class Class_005E4C10
-{
-public:
+class Class_005E4C10 {
+  public:
     void sub_005E4C10();
-    char m_pad00[0x68];
-    Field68* m_Field68; // +0x68
-    char m_pad6C[0x14];
-    int m_Field80; // +0x80
+    char m_pad00[0x68]; // +0x00
+    Field68 *m_Field68; // +0x68
+    char m_pad6C[0x14]; // +0x6C
+    int m_Field80;      // +0x80
 };
 
-void Class_005E4C10::sub_005E4C10()
-{
-    if (m_Field80 == 1) {
-        if (sub_005DBF70(m_Field68) > 0) {
-            int t2 = m_Field68->vfunc_07();
-            if (!IsNonEmptyNonExcludedName(sub_00491A70((int)DAT_00759238, *(int*)(t2 + 8)))) {
-                sub_00491A70((int)DAT_00759218, *(int*)(t2 + 8));
-                FrontendPlaySound((int)DAT_007503C8);
-            }
+void Class_005E4C10::sub_005E4C10() {
+    if (m_Field80 == 1 && sub_005DBF70(m_Field68) > 0) {
+        Unk_005E4C10 *ptr = (Unk_005E4C10 *)m_Field68->vfunc_07();
+        if (!IsNonEmptyNonExcludedName(sub_00491A70((int)DAT_00759238, ptr->m_Field08))) {
+            sub_00491A70((int)DAT_00759218, ptr->m_Field08);
+            FrontendPlaySound((int)DAT_007503C8);
         }
     }
 }
 
 // ============================================================================
 // [VERIFIED] PauseMenuPageRewards::vfunc_64 (0x005E4C70, 268 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005E4C70
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005E4C70.cpp --va 0x005E4C70 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_64@PauseMenuPageRewards@@|vfunc_64@PauseMenuPageRewards@' --size 268
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_005E4C70 (PC 0x005E4C70, 268 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field68
-{
-    void sub_005C5320();
-};
-
-struct Field84
-{
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17(int);
-};
-
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -233,74 +211,115 @@ struct Object
     void sub_005C5ED0();
 };
 
+struct Unk_005E4C70 {
+    char pad_00[0x14]; /* off 0x0 */
+    Object m_Field14;  /* off 0x14 */
+    void sub_005C5320();
+};
+
+struct Unk_005E4C70_2 {
+    char pad_00[0x14]; /* off 0x0 */
+    Object m_Field14;  /* off 0x14 */
+};
+
+struct Field84 {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(int);
+};
+
 extern "C" char DAT_007503C8[];
 extern "C" char DAT_00759254[];
 extern "C" int __cdecl sub_00491A70(int, int);
 extern "C" int __cdecl sub_004A44D0(int);
 extern "C" int __cdecl sub_004C05C0(int);
 
-class Class_005E4C70
-{
-public:
+class Class_005E4C70 {
+  public:
     int sub_005E4C70();
     void sub_005E48D0();
     void sub_005E4980(int);
     void sub_005E4A50(int);
     void sub_005E4B20(int);
-    char m_pad00[0x68];
-    Field68* m_Field68; // +0x68
-    char m_pad6C[0x10];
-    int m_Field7C; // +0x7C
-    int m_Field80; // +0x80
-    Field84* m_Field84; // +0x84
-    int m_Field88; // +0x88
+    char m_pad00[0x68];      /* off 0x0 */
+    Unk_005E4C70 *m_Field68; // +0x68
+    char m_pad6C[0x10];      /* off 0x6C */
+    int m_Field7C;           // +0x7C
+    int m_Field80;           // +0x80
+    Field84 *m_Field84;      // +0x84
+    int m_Field88;           // +0x88
 };
 
-int Class_005E4C70::sub_005E4C70()
-{
-    char local_20[32];
-    int r_eax, t6;
+int Class_005E4C70::sub_005E4C70() {
+    char buffer[32];
+    int result;
+    int value;
 
-    r_eax = m_Field80;
-    if (r_eax == 1) {
+    result = m_Field80;
+    if (result == 1) {
         m_Field80 = 2;
-        if (!m_Field7C) goto L_FA;
-        r_eax = (int)m_Field68;
-        if (!r_eax) goto L_FA;
-        ((Object*)(r_eax + 20))->vfunc_06(0);
-        sub_005E4980(32);
-        ((Object*)(m_Field7C + 20))->sub_005C50E0(0, 0);
-        r_eax = m_Field7C;
-        ((Object*)(r_eax + 20))->vfunc_06(1);
-        t6 = m_Field88;
-        if (!m_Field88) goto L_FA;
-        if (!m_Field84) goto L_FA;
-        ((Object*)t6)->vfunc_17(1);
-        m_Field84->vfunc_17(0);
-        r_eax = sub_004A44D0((int)DAT_007503C8);
-        return r_eax;
+        if (m_Field7C) {
+            result = (int)m_Field68;
+            if (result) {
+                m_Field68->m_Field14.vfunc_06(0);
+                sub_005E4980(32);
+                ((Unk_005E4C70_2 *)m_Field7C)->m_Field14.sub_005C50E0(0, 0);
+                result = m_Field7C;
+                ((Unk_005E4C70_2 *)result)->m_Field14.vfunc_06(1);
+                value = m_Field88;
+                if (m_Field88) {
+                    if (m_Field84) {
+                        ((Object *)value)->vfunc_17(1);
+                        m_Field84->vfunc_17(0);
+                    }
+                }
+            }
+        }
+        result = sub_004A44D0((int)DAT_007503C8);
+        return result;
     }
-    if (r_eax != 2) goto L_107;
-    r_eax = (int)(&local_20);
-    sub_005E4A50(r_eax);
-    r_eax = sub_00491A70((int)DAT_00759254, (int)(&local_20));
-    r_eax = sub_004C05C0(r_eax);
-    if (!((unsigned char)r_eax)) goto L_107;
-    sub_005E48D0();
-    sub_005E4980(32);
-    ((Object*)((int)m_Field68 + 20))->sub_005C5ED0();
-    m_Field68->sub_005C5320();
-    sub_005E4B20(1);
-L_FA:
-    r_eax = sub_004A44D0((int)DAT_007503C8);
-L_107:
-    return r_eax;
+    if (result == 2) {
+        result = (int)(&buffer);
+        sub_005E4A50(result);
+        result = sub_00491A70((int)DAT_00759254, (int)(&buffer));
+        result = sub_004C05C0(result);
+        if ((unsigned char)result) {
+            sub_005E48D0();
+            sub_005E4980(32);
+            m_Field68->m_Field14.sub_005C5ED0();
+            m_Field68->sub_005C5320();
+            sub_005E4B20(1);
+            result = sub_004A44D0((int)DAT_007503C8);
+        }
+    }
+    return result;
 }
 
 // ============================================================================
 // [VERIFIED] PauseMenuPageRewards::vfunc_65 (0x005E4D80, 40 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005E4D80
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005E4D80.cpp --va 0x005E4D80 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_65@PauseMenuPageRewards@@|vfunc_65@PauseMenuPageRewards@' --size 40
+
 // Same machine code as PauseMenuPageRewards::vfunc_65 (0x001CCBC0), which was matched first;
 // its addresses and names were swapped for this function's.
 // PauseMenuPageRewards::vfunc_65 (0x005E4D80, 40 bytes)
@@ -312,9 +331,8 @@ extern "C" int __cdecl sub_004A44D0(int);
 extern "C" int __cdecl sub_005E1E20(void);
 extern "C" void __stdcall sub_005E4B20(int);
 
-class PauseMenuPageRewards
-{
-public:
+class PauseMenuPageRewards {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -385,80 +403,103 @@ public:
     int m_Field80; // +0x80
 };
 
-void PauseMenuPageRewards::vfunc_65()
-{
-    int r_eax;
+void PauseMenuPageRewards::vfunc_65() {
+    int value;
 
-    r_eax = m_Field80;
-    if (r_eax == 1) {
+    value = m_Field80;
+    if (value == 1) {
         sub_005E1E20();
     }
-    if (r_eax == 2) {
+    if (value == 2) {
         sub_005E4B20(1);
-        r_eax = sub_004A44D0((int)DAT_007503C8);
+        value = sub_004A44D0((int)DAT_007503C8);
     }
 }
 
 // ============================================================================
 // [VERIFIED] PauseMenuPageRewards::vfunc_59 (0x005E4DB0, 136 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Cycles a selected character through a fixed ordering when the item is active, and plays a sound.
 // ============================================================================
 // bin: pc
 // va: 0x005E4DB0
 // what: Cycles a selected character through a fixed ordering when the item is active, and plays a sound.
-// tool: claude-haiku
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005E4DB0.cpp --va 0x005E4DB0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_59@PauseMenuPageRewards@@|vfunc_59@PauseMenuPageRewards@' --size 136
+
 extern "C" char DAT_0074d020[];
-extern "C" void __cdecl FrontendPlaySound(int a);
+extern "C" void __cdecl FrontendPlaySound(const char *arg0);
 
-struct Obj68 { int sub_005DBF70(); };
-
-struct VB {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
-    virtual char* v7();
+struct Unk_005E4DB0_3 {
+    char pad_00[0x08]; /* off 0x0 */
+    int unk08;         /* off 0x8 */
 };
 
-struct DS7c { void sub_005C5320(); };
+struct Unk_005E4DB0_2 {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual Unk_005E4DB0_3 *vfunc_07();
+    void sub_005C5320();
+};
 
-class sub_005E4DB0_Obj {
-public:
+struct Unk_005E4DB0 {
+    int sub_005DBF70();
+};
+
+class Class_005E4DB0 {
+  public:
     void sub_005E4DB0();
     void sub_005E1D80();
     void sub_005E4AD0();
+    char pad_00[0x68];     /* off 0x0 */
+    Unk_005E4DB0 *unk68;   /* off 0x68 */
+    char pad_6C[0x10];     /* off 0x6C */
+    Unk_005E4DB0_2 *unk7C; /* off 0x7C */
+    int unk80;             /* off 0x80 */
 };
 
-void sub_005E4DB0_Obj::sub_005E4DB0()
-{
-    char* s = (char*)this;
-    if (*(int*)(s + 0x7c) == 0) return;
-    int o68 = *(int*)(s + 0x68);
-    if (o68 == 0) return;
-    int e80 = *(int*)(s + 0x80);
-    if (e80 == 1) {
-        if (((Obj68*)o68)->sub_005DBF70() > 0) {
+void Class_005E4DB0::sub_005E4DB0() {
+    if (this->unk7C == 0) {
+        return;
+    }
+    Unk_005E4DB0 *ptr = this->unk68;
+    if (ptr == 0) {
+        return;
+    }
+    int val = this->unk80;
+    if (val == 1) {
+        if (ptr->sub_005DBF70() > 0) {
             sub_005E1D80();
-            return sub_005E4AD0();
+            sub_005E4AD0();
         }
         return;
     }
-    if (e80 != 2) return;
-    char* r = ((VB*)*(int*)(s + 0x7c))->v7();
-    if (r) {
-        int c = *(int*)(r + 8);
-        if (c == 0x20) {
-            c = 0x39;
-        } else if (c == 0x30) {
-            c = 0x5a;
-        } else if (c == 0x41) {
-            c = 0x20;
-        } else {
-            c = c - 1;
-        }
-        *(int*)(r + 8) = c;
+    if (val != 2) {
+        return;
     }
-    ((DS7c*)*(int*)(s + 0x7c))->sub_005C5320();
-    FrontendPlaySound((int)DAT_0074d020);
+    Unk_005E4DB0_3 *ptr2 = this->unk7C->vfunc_07();
+    if (ptr2 != 0) {
+        int value = ptr2->unk08;
+        if (value == 0x20) {
+            value = 0x39;
+        } else if (value == 0x30) {
+            value = 0x5A;
+        } else if (value == 0x41) {
+            value = 0x20;
+        } else {
+            value = value - 1;
+        }
+        ptr2->unk08 = value;
+    }
+    Unk_005E4DB0_2 *ptr3 = this->unk7C;
+    ptr3->sub_005C5320();
+    FrontendPlaySound(DAT_0074d020);
 }
 
 // ============================================================================

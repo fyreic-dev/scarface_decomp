@@ -9,19 +9,22 @@
 
 // ============================================================================
 // [VERIFIED] LocomotionAnimDataTrack::vfunc_08 (0x0041E7D0, 25 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0041E7D0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0041E7D0.cpp --va 0x0041E7D0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@LocomotionAnimDataTrack@@|vfunc_08@LocomotionAnimDataTrack@' --size 25
+
 // Same machine code as LocomotionAnimDataTrack::vfunc_08 (0x000E9840), which was matched first;
 // its addresses and names were swapped for this function's.
 // LocomotionAnimDataTrack::vfunc_08 (0x0041E7D0, 25 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 extern "C" int DAT_007BB364[];
 
-class LocomotionAnimDataTrack
-{
-public:
+class LocomotionAnimDataTrack {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -33,17 +36,13 @@ public:
     virtual int vfunc_08(int a1);
 };
 
-int LocomotionAnimDataTrack::vfunc_08(int a1)
-{
-    int r_eax;
+int LocomotionAnimDataTrack::vfunc_08(int arg0) {
+    int result = 0;
 
-    r_eax = 0;
-    if (a1 >= 0) {
-        if ((unsigned int)a1 >= (unsigned int)3) goto L_16;
-        r_eax = DAT_007BB364[a1];
+    if (arg0 >= 0 && (unsigned int)arg0 < 3) {
+        result = DAT_007BB364[arg0];
     }
-L_16:
-    return r_eax;
+    return result;
 }
 
 // ============================================================================
@@ -79,29 +78,33 @@ LocomotionAnimDataTrack* LocomotionAnimDataTrack::vfunc_03(int a1)
 
 // ============================================================================
 // [VERIFIED] LocomotionAnimDataTrack::vfunc_22 (0x0041E890, 70 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0041E890.cpp --va 0x0041E890 --bin pc --match 'vfunc_22@LocomotionAnimDataTrack@@|vfunc_22@LocomotionAnimDataTrack@'
 // bin: pc
 // va: 0x0041E890
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0041E890.cpp --va 0x0041E890 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_22@LocomotionAnimDataTrack@@|vfunc_22@LocomotionAnimDataTrack@' --size 70
+
 // unit: byte twin of xb 0x000E98C0 (LocomotionAnimDataTrack::vfunc_22): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
-// LocomotionAnimDataTrack::vfunc_22 (0x000E98C0, 70 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
+struct Object {
     int sub_0040D400(int);
     bool sub_005722B0();
 };
 
 extern "C" int __cdecl sub_00443A00(int);
 
-class LocomotionAnimDataTrack
-{
-public:
+struct Unk_000041E890 {
+    char pad_00[0x10]; /* off 0x0 */
+    int unk10;         /* off 0x10 */
+    char pad_14[0x8];  /* off 0x14 */
+    int unk1c;         /* off 0x1c */
+};
+
+class LocomotionAnimDataTrack {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -127,17 +130,16 @@ public:
     virtual bool vfunc_22(int a1);
 };
 
-bool LocomotionAnimDataTrack::vfunc_22(int a1)
-{
-    int t1;
+bool LocomotionAnimDataTrack::vfunc_22(int a1) {
+    Unk_000041E890 *obj = (Unk_000041E890 *)a1;
+    int value;
 
-    if (a1) {
-        t1 = *(int*)(a1 + 16);
-        if (!*(int*)(a1 + 16)) goto L_3F;
-        if (((Object*)sub_00443A00(*(int*)(a1 + 28)))->sub_005722B0()) goto L_3F;
-        return ((Object*)t1)->sub_0040D400((int)this + 20);
+    if (a1 != 0) {
+        value = obj->unk10;
+        if (value != 0 && !((Object *)sub_00443A00(obj->unk1c))->sub_005722B0()) {
+            return ((Object *)value)->sub_0040D400((int)this + 20);
+        }
     }
-L_3F:
     return true;
 }
 

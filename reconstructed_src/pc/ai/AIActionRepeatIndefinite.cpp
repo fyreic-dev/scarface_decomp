@@ -65,13 +65,16 @@ int Class_0052B880::sub_0052B880()
 
 // ============================================================================
 // [VERIFIED] AIActionRepeatIndefinite::vfunc_03 (0x0052B8D0, 37 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0052B8D0.cpp --va 0x0052B8D0 --bin pc --match 'vfunc_03@AIActionRepeatIndefinite@@|vfunc_03@AIActionRepeatIndefinite@'
 // bin: pc
 // va: 0x0052B8D0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0052B8D0.cpp --va 0x0052B8D0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@AIActionRepeatIndefinite@@|vfunc_03@AIActionRepeatIndefinite@' --size 37
+
 // unit: byte twin of xb 0x0011FC60 (AIActionRepeatIndefinite::vfunc_03): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // AIActionRepeatIndefinite::vfunc_03 (0x0011FC60, 37 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -98,10 +101,10 @@ public:
 int AIActionRepeatIndefinite::vfunc_03()
 {
     if (!(m_Field0C & 1)) {
-        if (m_Field08->sub_00529520() != 2) goto L_1E;
-        m_Field08->sub_00529510();
+        if (m_Field08->sub_00529520() == 2) {
+            m_Field08->sub_00529510();
+        }
     }
-L_1E:
     return 1;
 }
 

@@ -9,18 +9,21 @@
 
 // ============================================================================
 // [VERIFIED] pure3d::pddiLightingState::vfunc_00 (0x006581B0, 188 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006581B0
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006581B0.cpp --va 0x006581B0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@pddiLightingState@pure3d@@|vfunc_00@pddiLightingState@pure3d@' --size 188
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_006581B0 (PC 0x006581B0, 188 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -84,31 +87,48 @@ struct Object
     virtual void vfunc_60(int, int, int, int);
 };
 
-class Class_006581B0
-{
-public:
-    void sub_006581B0(int a1);
+// One 0x7C-byte entry in the array at this+0x4 (8 entries)
+struct Unk_006581B0 {
+    int unk00;         /* off 0x0 */
+    char pad_04[0x1C]; /* off 0x4 */
+    int unk20;         /* off 0x20 */
+    char pad_24[0x30]; /* off 0x24 */
+    int unk54;         /* off 0x54 */
+    int unk58;         /* off 0x58 */
+    int unk5C;         /* off 0x5C */
+    int unk60;         /* off 0x60 */
+    int unk64;         /* off 0x64 */
+    int unk68;         /* off 0x68 */
+    int unk6C;         /* off 0x6C */
+    int unk70;         /* off 0x70 */
+    int unk74;         /* off 0x74 */
+    bool unk78;        /* off 0x78 */
+    char pad_79[0x3];  /* off 0x79 */
 };
 
-void Class_006581B0::sub_006581B0(int a1)
-{
-    int r_ebx, r_edi;
+class Class_006581B0 {
+  public:
+    void sub_006581B0(int a1);
+    char m_pad00[0x4];         /* off 0x0 */
+    Unk_006581B0 m_Field04[8]; /* off 0x4 */
+    int m_Field3E4;            /* off 0x3E4 */
+};
 
-    r_edi = (int)this;
-    ((Object*)a1)->vfunc_43(*(int*)(r_edi + 996));
-    r_ebx = 0;
-    r_edi += 116;
-    do {
-        ((Object*)a1)->vfunc_46(r_ebx, *(bool*)(r_edi + 8));
-        ((Object*)a1)->vfunc_48(r_ebx, *(int*)r_edi);
-        ((Object*)a1)->vfunc_50(r_ebx, *(int*)(r_edi + 4));
-        ((Object*)a1)->vfunc_54(r_ebx, r_edi + -80);
-        ((Object*)a1)->vfunc_52(r_ebx, r_edi + -112);
-        ((Object*)a1)->vfunc_56(r_ebx, *(int*)(r_edi + -28));
-        ((Object*)a1)->vfunc_58(r_ebx, *(int*)(r_edi + -24), *(int*)(r_edi + -20), *(int*)(r_edi + -16));
-        ((Object*)a1)->vfunc_60(r_ebx, *(int*)(r_edi + -12), *(int*)(r_edi + -8), *(int*)(r_edi + -4));
-        r_ebx += 1;
-        r_edi += 124;
-    } while (r_ebx < 8);
+void Class_006581B0::sub_006581B0(int a1) {
+    int i;
+    Unk_006581B0 *entry;
+
+    ((Object *)a1)->vfunc_43(m_Field3E4);
+    for (i = 0; i < 8; i++) {
+        entry = &m_Field04[i];
+        ((Object *)a1)->vfunc_46(i, entry->unk78);
+        ((Object *)a1)->vfunc_48(i, entry->unk70);
+        ((Object *)a1)->vfunc_50(i, entry->unk74);
+        ((Object *)a1)->vfunc_54(i, (int)&entry->unk20);
+        ((Object *)a1)->vfunc_52(i, (int)&entry->unk00);
+        ((Object *)a1)->vfunc_56(i, entry->unk54);
+        ((Object *)a1)->vfunc_58(i, entry->unk58, entry->unk5C, entry->unk60);
+        ((Object *)a1)->vfunc_60(i, entry->unk64, entry->unk68, entry->unk6C);
+    }
 }
 

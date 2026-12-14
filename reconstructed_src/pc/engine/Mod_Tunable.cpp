@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Mod_Tunable.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Mod_Tunable.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -106,5 +104,77 @@ void AICommandMods::Mod_Tunable::vfunc_03(int a, Class_00574010* c)
     *first = m_First;
     if (second)
         *second = m_Second;
+}
+
+// ============================================================================
+// [VERIFIED] AICommandMods::Mod_Tunable::vfunc_02 (0x00543CC0, 254 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Writes one or two selected controller fields using a raw value, scaled factors, or clamped additive values, then returns true.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00543CC0.cpp --va 0x00543CC0 --bin pc --match sub_00543CC0@Class_00543CC0
+// bin: pc
+// what: Writes one or two selected controller fields using a raw value, scaled factors, or clamped additive values, then returns true.
+// va: 0x00543CC0
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" float DAT_0072F994;
+extern "C" float DAT_00763FFC;
+
+struct Unk_00543CC0
+{
+    unsigned char unk00; /* off 0x00 */
+    char pad_01[3]; /* off 0x01 */
+    int unk04; /* off 0x04 */
+    int unk08; /* off 0x08 */
+};
+extern "C" Unk_00543CC0 DAT_00745390[];
+
+struct Unk_00543CC0_2
+{
+    int sub_00574010();
+};
+extern "C" float __cdecl sub_00402990(float*, int*, float*);
+
+class Class_00543CC0
+{
+public:
+    bool sub_00543CC0(int arg0, int arg1);
+    char m_pad00[0x8]; /* off 0x00 */
+    int m_Field08; /* off 0x08 */
+    float m_Field0C; /* off 0x0C */
+    float m_Field10; /* off 0x10 */
+    union {
+        float m_Field14; /* off 0x14 */
+        int unk14; /* off 0x14 */
+    };
+    char unk18; /* off 0x18 */
+};
+
+__forceinline float clamp(float v){if(v>=DAT_0072F994 && v<=DAT_00763FFC)return v;return v>DAT_00763FFC?DAT_00763FFC:DAT_0072F994;}
+bool Class_00543CC0::sub_00543CC0(int arg0, int arg1)
+{
+    long value = ((Unk_00543CC0_2*)arg1)->sub_00574010();
+    Unk_00543CC0* ptr = &DAT_00745390[m_Field08];
+    char* dst1 = (char*)(ptr->unk04 + value);
+    char* dst2 = 0;
+    if (ptr->unk08) dst2 = (char*)(ptr->unk08 + value);
+
+    if (unk18) {
+        *(int*)dst1 = unk14;
+        if (dst2) *(int*)dst2 = unk14;
+    } else if (ptr->unk00) {
+        *(float*)dst1 = m_Field0C * m_Field14;
+        if (dst2) *(float*)dst2 = m_Field10 * m_Field14;
+    } else {
+        *(float*)dst1 = clamp(m_Field0C + m_Field14);
+        if (dst2) {
+            float value_2 = m_Field10 + m_Field14;
+            float value_1 = 1.0f;
+            int zero = 0;
+            *(float*)dst2 = sub_00402990(&value_2, &zero, &value_1);
+        }
+    }
+    return true;
 }
 

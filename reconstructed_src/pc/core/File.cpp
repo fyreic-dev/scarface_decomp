@@ -2134,8 +2134,14 @@ void* File::vfunc_33()
 
 // ============================================================================
 // [VERIFIED] core::File::vfunc_03 (0x006E51F0, 92 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006E51F0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006E51F0.cpp --va 0x006E51F0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@File@core@@|vfunc_03@File@core@' --size 92
+
 // Same machine code as core::File::vfunc_03 (Proto 0x0026DB70), which was matched first;
 // its addresses and names were swapped for this function's.
 // core::File::vfunc_03 (Proto 0x006E51F0, 92 bytes)
@@ -2183,12 +2189,12 @@ public:
 
 File* File::vfunc_03(int a1)
 {
-    int t1;
+    int value;
 
-    t1 = m_Field0C;
+    value = m_Field0C;
     *(int*)this = (int)DAT_00772064;
     m_Field04 = (int)DAT_00772058;
-    ((Object*)t1)->vfunc_01();
+    ((Object*)value)->vfunc_01();
     m_Field12C.sub_005E1BB0();
     *(int*)this = (int)DAT_0073523C;
     if (a1 & 1) {

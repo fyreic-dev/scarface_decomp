@@ -32,25 +32,29 @@ void* EffectCollectionTemplate::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] EffectCollectionTemplate::vfunc_11 (0x00630C80, 38 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00630C80
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00630C80.cpp --va 0x00630C80 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_11@EffectCollectionTemplate@@|vfunc_11@EffectCollectionTemplate@' --size 38
+
 // Same machine code as EffectCollectionTemplate::vfunc_12 (Proto 0x001D7090), which was matched first;
 // its addresses and names were swapped for this function's.
 // EffectCollectionTemplate::vfunc_11 (Proto 0x00630C80, 38 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_0067BFD0(int);
     void sub_0067CF20();
 };
 
 extern "C" int __cdecl sub_0067BA30(void);
 
-class EffectCollectionTemplate
-{
-public:
+class EffectCollectionTemplate {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -67,14 +71,13 @@ public:
     bool m_Field22; // +0x22
 };
 
-void EffectCollectionTemplate::vfunc_11()
-{
-    int t1;
+void EffectCollectionTemplate::vfunc_11() {
+    int value;
 
-    t1 = sub_0067BA30();
-    if (t1) {
-        ((Object*)t1)->sub_0067CF20();
-        ((Object*)t1)->sub_0067BFD0(0);
+    value = sub_0067BA30();
+    if (value) {
+        ((Object *)value)->sub_0067CF20();
+        ((Object *)value)->sub_0067BFD0(0);
     }
     m_Field22 = false;
 }
@@ -110,14 +113,16 @@ EffectCollectionTemplate* EffectCollectionTemplate::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] EffectCollectionTemplate::vfunc_10 (0x00630E60, 64 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Marks this entry as set and, if the manager exists, forwards its looked-up code, announcing the name first when present.
 // ============================================================================
 // bin: pc
 // va: 0x00630E60
 // what: Marks this entry as set and, if the manager exists, forwards its looked-up code, announcing the name first when present.
+// tool: claude-haiku
 // how: read
-// tool: gemini-4 (high effort)
+// verify: python portal/verify.py reports/to_submit/pc_00630E60.cpp --va 0x00630E60 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_10@EffectCollectionTemplate@@|vfunc_10@EffectCollectionTemplate@' --size 64
+
 class Class_0067BFD0
 {
 public:
@@ -147,7 +152,7 @@ void Class_00630E60::sub_00630E60()
         if (m_Field24 && *m_Field24) {
             sub_0047E710(m_Field24);
         }
-        register unsigned short s = m_Field20;
+        unsigned short s = m_Field20;
         obj->sub_0067BFD0(sub_0047E700(s));
     }
 }

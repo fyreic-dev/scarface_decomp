@@ -11,57 +11,45 @@
 
 // ============================================================================
 // [VERIFIED] DealerSpawnObject::vfunc_37 (0x005F7BE0, 72 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: For each of four flagged slots, notifies the object and clears its flag, decreasing the pending count.
 // ============================================================================
 // bin: pc
 // va: 0x005F7BE0
 // what: For each of four flagged slots, notifies the object and clears its flag, decreasing the pending count.
+// tool: gemini-4 (high effort)
 // how: read
-// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
-// verify: python portal/verify.py reports/to_submit/pc_005F7BE0.cpp --va 0x005F7BE0 --bin pc --match 'sub_005F7BE0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// verify: python portal/verify.py reports/to_submit/pc_005F7BE0.cpp --va 0x005F7BE0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_37@DealerSpawnObject@@|vfunc_37@DealerSpawnObject@' --size 72
+
 // unit: same source as xb 0x001DF400 (sub_001DF400): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
 // origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // sub_005F7BE0 (0x001DF400, 73 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_005F76A0(int);
 };
 
-class Class_005F7BE0
-{
-public:
+class Class_005F7BE0 {
+  public:
     void sub_005F7BE0();
-    char m_pad00[0x7C];
-    int m_Field7C; // +0x7C
-    char m_pad80[0xC];
-    int m_Field8C; // +0x8C
-    char m_pad90[0x4];
-    int m_Field94; // +0x94
+    char m_pad00[0x7C];   /* off 0x00 */
+    Object *m_Field7C[4]; /* off 0x7C */
+    bool m_Field8C[4];    /* off 0x8C */
+    char m_pad90[0x4];    /* off 0x90 */
+    int m_Field94;        /* off 0x94 */
 };
 
-void Class_005F7BE0::sub_005F7BE0()
-{
-    int r_ebp, r_ebx, r_esi;
-
+void Class_005F7BE0::sub_005F7BE0() {
     if (m_Field94 > 0) {
-        r_esi = (int)(&m_Field8C);
-        r_ebx = (int)(&m_Field7C);
-        r_ebp = 4;
-        do {
-            if (*(unsigned char*)r_esi) {
-                ((Object*)*(int*)r_ebx)->sub_005F76A0(8);
-                *(bool*)r_esi = false;
-                m_Field94 -= 1;
+        for (int i = 0; i < 4; i++) {
+            if (m_Field8C[i]) {
+                Object *ptr = m_Field7C[i];
+                ptr->sub_005F76A0(8);
+                m_Field8C[i] = false;
+                m_Field94--;
             }
-            r_ebx += 4;
-            r_esi += 1;
-            r_ebp -= 1;
-        } while (r_ebp);
+        }
     }
 }
 
@@ -129,21 +117,21 @@ float DealerSpawnObject::vfunc_39(int a1, int a2)
 
 // ============================================================================
 // [VERIFIED] DealerSpawnObject::vfunc_40 (0x005F7C40, 54 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005F7C40.cpp --va 0x005F7C40 --bin pc --match 'vfunc_40@DealerSpawnObject@@|vfunc_40@DealerSpawnObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005F7C40
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005F7C40.cpp --va 0x005F7C40 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_40@DealerSpawnObject@@|vfunc_40@DealerSpawnObject@' --size 54
+
 // unit: same source as xb 0x001DE940 (DealerSpawnObject::vfunc_40): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // DealerSpawnObject::vfunc_40 (0x001DE940, 64 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-class DealerSpawnObject
-{
-public:
+class DealerSpawnObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -190,24 +178,22 @@ public:
     int m_Field9C; // +0x9C
 };
 
-int DealerSpawnObject::vfunc_40(int a1, int a2)
-{
-    int r_eax, r_edx;
+int DealerSpawnObject::vfunc_40(int arg0, int arg1) {
+    int index;
+    int *slot;
 
-    r_eax = m_Field98;
-    r_eax -= 1;
-    m_Field98 = r_eax;
-    r_eax = 0;
-    r_edx = (int)(&m_Field9C);
-L_20:
-    if (*(int*)r_edx != a1) {
-        r_eax += 1;
-        r_edx += 4;
-        if (r_eax < 3) goto L_20;
-        return r_eax;
-    }
-    *(int*)((int)this + (r_eax * 4) + 156) = 0;
-    return r_eax;
+    m_Field98 -= 1;
+    index = 0;
+    slot = &m_Field9C;
+    do {
+        if (*slot == arg0) {
+            (&m_Field9C)[index] = 0;
+            return index;
+        }
+        index++;
+        slot++;
+    } while (index < 3);
+    return index;
 }
 
 // ============================================================================

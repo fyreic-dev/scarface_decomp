@@ -96,19 +96,33 @@ ShaderAnimationController* ShaderAnimationController::vfunc_03(int flags)
 
 // ============================================================================
 // [VERIFIED] pure3d::ShaderAnimationController::vfunc_05 (0x006A2A50, 79 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006A2A50
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006A2A50.cpp --va 0x006A2A50 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@ShaderAnimationController@pure3d@@|vfunc_05@ShaderAnimationController@pure3d@' --size 79
+
 // Same machine code as pure3d::VertexAnimController::vfunc_05 (0x002A6DF0), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::ShaderAnimationController::vfunc_05 (0x006A2A50, 79 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     void sub_0066A730(int);
+};
+
+struct Unk_006A2A50 {
+    int unk00;         /* off 0x0 */
+    char pad_04[0x30]; /* off 0x4 */
+    int unk34;         /* off 0x34 */
+};
+
+struct Unk_006A2A50_2 {
+    char pad_00[0x34]; /* off 0x0 */
+    int unk34;         /* off 0x34 */
 };
 
 extern "C" char DAT_0076BA44[];
@@ -116,9 +130,8 @@ extern "C" int __cdecl sub_006E97D0(int);
 
 namespace pure3d {
 
-class ShaderAnimationController
-{
-public:
+class ShaderAnimationController {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -127,31 +140,32 @@ public:
     virtual int vfunc_05();
 };
 
-int ShaderAnimationController::vfunc_05()
-{
-    int r_edi, r_esi, t4;
+int ShaderAnimationController::vfunc_05() {
+    Unk_006A2A50_2 *self = (Unk_006A2A50_2 *)this;
+    Unk_006A2A50 *obj;
+    int value;
+    int ptr;
 
-    r_edi = (int)this;
-    r_esi = sub_006E97D0(56);
-    if (r_esi) {
-        ((Object*)r_esi)->sub_0066A730((int)this);
-        *(int*)r_esi = (int)DAT_0076BA44;
-        *(int*)(r_esi + 52) = 0;
-        r_edi = *(int*)(r_edi + 52);
-        if (r_edi) {
-            ((Object*)r_edi)->vfunc_00();
+    obj = (Unk_006A2A50 *)sub_006E97D0(56);
+    if (obj) {
+        ((Object *)obj)->sub_0066A730((int)this);
+        obj->unk00 = (int)DAT_0076BA44;
+        obj->unk34 = 0;
+        value = self->unk34;
+        if (value) {
+            ((Object *)value)->vfunc_00();
         }
-        t4 = *(int*)(r_esi + 52);
-        if (*(int*)(r_esi + 52)) {
-            ((Object*)t4)->vfunc_01();
+        ptr = obj->unk34;
+        if (obj->unk34) {
+            ((Object *)ptr)->vfunc_01();
         }
-        *(int*)(r_esi + 52) = r_edi;
-        return r_esi;
+        obj->unk34 = value;
+        return (int)obj;
     }
     return 0;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::ShaderAnimationController::vfunc_07 (0x006A2C20, 99 B)

@@ -49,18 +49,15 @@ void OmHalStream::vfunc_10()
 
 // ============================================================================
 // [VERIFIED] audio::OmHalStream::vfunc_07 (0x006EBE00, 177 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006EBE00
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006EBE00.cpp --va 0x006EBE00 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_07@OmHalStream@audio@@|vfunc_07@OmHalStream@audio@' --size 177
 
-// sub_006EBE00 (PC 0x006EBE00, 177 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
+struct Object {
     void sub_006EDDF0(int, int, int);
 };
 
@@ -69,9 +66,8 @@ extern "C" void __cdecl sub_006DF6B0(int, int, int, int, int);
 extern "C" int __cdecl sub_006EE870(int);
 extern "C" void __cdecl sub_006EE890(int, int);
 
-class Class_006EBE00
-{
-public:
+class Class_006EBE00 {
+  public:
     int sub_006EBE00(int a1, int a2, int a3);
     char m_pad00[0x4];
     int m_Field04; // +0x04
@@ -80,41 +76,37 @@ public:
     int m_Field1B8; // +0x1B8
 };
 
-int Class_006EBE00::sub_006EBE00(int a1, int a2, int a3)
-{
-    int r_ebp, r_ebx, r_ecx, r_esi, t1, t3;
+int Class_006EBE00::sub_006EBE00(int a1, int a2, int a3) {
+    int count;
+    int value;
+    int ptr;
+    int field08_val;
 
-    r_ecx = (int)this;
-    r_ecx = a3;
-    t1 = m_Field08;
+    field08_val = m_Field08;
     if ((unsigned int)a3 > (unsigned int)m_Field08) {
-        m_Field1B8 = t1;
+        m_Field1B8 = field08_val;
     } else {
-        m_Field1B8 = r_ecx;
+        m_Field1B8 = a3;
     }
     if (a2 == 1) {
-        r_ecx = a1;
-        r_ecx = m_Field04;
-        ((Object*)r_ecx)->sub_006EDDF0(a1, m_Field1B8, 1);
+        ((Object *)m_Field04)->sub_006EDDF0(a1, m_Field1B8, 1);
         return m_Field1B8;
     }
-    t3 = sub_006EE870((int)&DAT_0085CE6C);
-    r_ebp = m_Field1B8;
-    r_ebx = t3;
-    if (r_ebp) {
+    ptr = sub_006EE870((int)&DAT_0085CE6C);
+    count = m_Field1B8;
+    if (count) {
         do {
-            r_esi = DAT_0085CE6C;
-            if ((unsigned int)r_ebp <= (unsigned int)r_esi) {
-                r_esi = r_ebp;
+            value = DAT_0085CE6C;
+            if ((unsigned int)count <= (unsigned int)value) {
+                value = count;
             }
-            r_ecx = m_Field04;
-            ((Object*)r_ecx)->sub_006EDDF0(r_ebx, r_esi, 1);
-            sub_006DF6B0(a1, a2, r_ebx, 1, r_esi);
-            a1 += r_esi;
-            r_ebp -= r_esi;
-        } while (r_ebp);
+            ((Object *)m_Field04)->sub_006EDDF0(ptr, value, 1);
+            sub_006DF6B0(a1, a2, ptr, 1, value);
+            a1 += value;
+            count -= value;
+        } while (count);
     }
-    sub_006EE890((int)&DAT_0085CE6C, r_ebx);
+    sub_006EE890((int)&DAT_0085CE6C, ptr);
     return m_Field1B8;
 }
 

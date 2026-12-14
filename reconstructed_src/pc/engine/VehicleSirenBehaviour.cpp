@@ -56,18 +56,21 @@ int Class_004DA890::sub_004DA890(bool arg0) {
 
 // ============================================================================
 // [VERIFIED] VehicleSirenBehaviour::vfunc_01 (0x004DA8F0, 66 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x004DA8F0
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004DA8F0.cpp --va 0x004DA8F0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@VehicleSirenBehaviour@@|vfunc_01@VehicleSirenBehaviour@' --size 66
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_004DA8F0 (PC 0x004DA8F0, 66 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field1C
-{
+struct Field1C {
     void sub_004AD050(int);
 };
 
@@ -75,26 +78,24 @@ extern "C" int DAT_0072F200;
 extern "C" char DAT_0073BA20[];
 extern "C" void __cdecl sub_004A6450(int, int);
 
-class Class_004DA8F0
-{
-public:
+class Class_004DA8F0 {
+  public:
     void sub_004DA8F0();
     char m_pad00[0x1C];
     Field1C m_Field1C; // +0x1C
     char m_pad1D[0xB];
-    int m_Field28; // +0x28
+    int m_Field28;  // +0x28
     bool m_Field2C; // +0x2C
 };
 
-void Class_004DA8F0::sub_004DA8F0()
-{
-    char local_10[16];
+void Class_004DA8F0::sub_004DA8F0() {
+    char buffer[16];
 
     m_Field2C = true;
     m_Field1C.sub_004AD050(2);
     if (m_Field28) {
-        ((void (__cdecl*)(int, int, int))DAT_0072F200)((int)(&local_10), (int)DAT_0073BA20, 3);
-        sub_004A6450(m_Field28, (int)(&local_10));
+        ((void(__cdecl *)(int, int, int))DAT_0072F200)((int)(&buffer), (int)DAT_0073BA20, 3);
+        sub_004A6450(m_Field28, (int)(&buffer));
     }
 }
 
@@ -128,18 +129,21 @@ VehicleSirenBehaviour* VehicleSirenBehaviour::vfunc_00(int a1)
 
 // ============================================================================
 // [VERIFIED] VehicleSirenBehaviour::vfunc_02 (0x004DC4E0, 86 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x004DC4E0
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004DC4E0.cpp --va 0x004DC4E0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_02@VehicleSirenBehaviour@@|vfunc_02@VehicleSirenBehaviour@' --size 86
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_004DC4E0 (PC 0x004DC4E0, 86 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field20
-{
+struct Field20 {
     void sub_004ACC50(int);
     void sub_004AD050(int);
 };
@@ -148,28 +152,26 @@ extern "C" int DAT_0072F200;
 extern "C" char DAT_0073BA20[];
 extern "C" void __cdecl sub_004A6450(int, int);
 
-class Class_004DC4E0
-{
-public:
+class Class_004DC4E0 {
+  public:
     void sub_004DC4E0();
     void sub_004DB580();
     char m_pad00[0x20];
     Field20 m_Field20; // +0x20
     char m_pad21[0xB];
-    int m_Field2C; // +0x2C
+    int m_Field2C;  // +0x2C
     bool m_Field30; // +0x30
 };
 
-void Class_004DC4E0::sub_004DC4E0()
-{
-    char local_10[16];
+void Class_004DC4E0::sub_004DC4E0() {
+    char buffer[16];
 
     m_Field30 = false;
     m_Field20.sub_004ACC50(1);
     m_Field20.sub_004AD050(0);
     if (m_Field2C) {
-        ((void (__cdecl*)(int, int, int))DAT_0072F200)((int)(&local_10), (int)DAT_0073BA20, 1);
-        sub_004A6450(m_Field2C, (int)(&local_10));
+        ((void(__cdecl *)(int, int, int))DAT_0072F200)((int)(&buffer), (int)DAT_0073BA20, 1);
+        sub_004A6450(m_Field2C, (int)(&buffer));
     }
     sub_004DB580();
 }

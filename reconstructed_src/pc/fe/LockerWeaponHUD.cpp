@@ -323,18 +323,26 @@ bool GenericWeaponHUD::sub_005BBB30(int a1)
 
 // ============================================================================
 // [VERIFIED] LockerWeaponHUD::vfunc_62 (0x005BC2B0, 284 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005BC2B0
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005BC2B0.cpp --va 0x005BC2B0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_62@LockerWeaponHUD@@|vfunc_62@LockerWeaponHUD@' --size 284
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_005BC2B0 (PC 0x005BC2B0, 284 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_005BC2B0_2 {
+    char pad_00[0xC]; /* off 0x0 */
+    int unkC;         /* off 0xC */
+};
+
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -388,59 +396,58 @@ extern "C" char DAT_0075202C[];
 extern "C" int __cdecl sub_00491A70(int, int, int, int);
 extern "C" void __cdecl sub_005BB420(void);
 
-class Class_005BC2B0
-{
-public:
+class Class_005BC2B0 {
+  public:
     void sub_005BC2B0();
-    char m_pad00[0x80];
-    int m_Field80; // +0x80
-    int m_Field84; // +0x84
-    int m_Field88; // +0x88
-    char m_pad8C[0x34];
-    int m_FieldC0; // +0xC0
-    char m_padC4[0x34];
-    int m_FieldF8; // +0xF8
+    char m_pad00[0x80]; // +0x00
+    int m_Field80;      // +0x80
+    int m_Field84;      // +0x84
+    int m_Field88;      // +0x88
+    char m_pad8C[0x30]; // +0x8C
+    int m_FieldBC[2];   // +0xBC (index 0 at +0xBC, index 1 at +0xC0)
+    char m_padC4[0x34]; // +0xC4
+    int m_FieldF8;      // +0xF8
 };
 
-void Class_005BC2B0::sub_005BC2B0()
-{
-    int r_ecx, t14, t17;
+void Class_005BC2B0::sub_005BC2B0() {
+    Object *ptr;
+    Unk_005BC2B0_2 *ptr2;
+    int value;
 
-    r_ecx = (int)this;
     sub_005BB420();
-    r_ecx = *(int*)((int)this + (m_FieldF8 * 4) + 188);
-    if (((Object*)r_ecx)->sub_005DBF70() > 0) {
-        r_ecx = m_Field80;
+    ptr = (Object *)m_FieldBC[m_FieldF8];
+    if (((Object *)ptr)->sub_005DBF70() > 0) {
+        ptr = (Object *)m_Field80;
         if (!m_FieldF8) {
-            ((Object*)r_ecx)->vfunc_39((int)DAT_0075202C, 0, 0);
-            r_ecx = m_Field80;
-            ((Object*)r_ecx)->vfunc_33(120, 231);
-            r_ecx = m_Field80;
-            ((Object*)r_ecx)->vfunc_17(1);
-            r_ecx = m_Field84;
-            ((Object*)r_ecx)->vfunc_17(0);
-            r_ecx = m_Field88;
-            ((Object*)r_ecx)->vfunc_17(0);
+            ((Object *)ptr)->vfunc_39((int)DAT_0075202C, 0, 0);
+            ptr = (Object *)m_Field80;
+            ((Object *)ptr)->vfunc_33(120, 231);
+            ptr = (Object *)m_Field80;
+            ((Object *)ptr)->vfunc_17(1);
+            ptr = (Object *)m_Field84;
+            ((Object *)ptr)->vfunc_17(0);
+            ptr = (Object *)m_Field88;
+            ((Object *)ptr)->vfunc_17(0);
             return;
         }
-        ((Object*)r_ecx)->vfunc_39((int)DAT_00752018, 0, 0);
-        r_ecx = m_Field80;
-        ((Object*)r_ecx)->vfunc_33(120, 61);
-        r_ecx = m_Field80;
-        ((Object*)r_ecx)->vfunc_17(1);
-        r_ecx = m_Field84;
-        ((Object*)r_ecx)->vfunc_17(0);
-        r_ecx = m_Field88;
-        ((Object*)r_ecx)->vfunc_17(1);
-        r_ecx = m_FieldC0;
-        t14 = ((Object*)r_ecx)->vfunc_07();
-        t17 = ((int (__cdecl*)(int))DAT_0072F1F0)(sub_00491A70((int)DAT_00751FC8, 0, *(int*)(t14 + 12), (int)DAT_00751E2C));
-        r_ecx = m_Field88;
-        if (t17 > 0) {
-            ((Object*)r_ecx)->vfunc_39((int)DAT_00752008, 0, 0);
+        ((Object *)ptr)->vfunc_39((int)DAT_00752018, 0, 0);
+        ptr = (Object *)m_Field80;
+        ((Object *)ptr)->vfunc_33(120, 61);
+        ptr = (Object *)m_Field80;
+        ((Object *)ptr)->vfunc_17(1);
+        ptr = (Object *)m_Field84;
+        ((Object *)ptr)->vfunc_17(0);
+        ptr = (Object *)m_Field88;
+        ((Object *)ptr)->vfunc_17(1);
+        ptr = (Object *)m_FieldBC[1];
+        ptr2 = (Unk_005BC2B0_2 *)((Object *)ptr)->vfunc_07();
+        value = ((int(__cdecl *)(int))DAT_0072F1F0)(sub_00491A70((int)DAT_00751FC8, 0, ptr2->unkC, (int)DAT_00751E2C));
+        ptr = (Object *)m_Field88;
+        if (value > 0) {
+            ((Object *)ptr)->vfunc_39((int)DAT_00752008, 0, 0);
             return;
         }
-        ((Object*)r_ecx)->vfunc_39((int)DAT_00751FFC, 0, 0);
+        ((Object *)ptr)->vfunc_39((int)DAT_00751FFC, 0, 0);
     }
 }
 

@@ -106,24 +106,27 @@ void PositionSetObject::vfunc_24(int a1)
 
 // ============================================================================
 // [VERIFIED] PositionSetObject::vfunc_25 (0x004432B0, 41 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_004432B0.cpp --va 0x004432B0 --bin pc --match 'vfunc_25@PositionSetObject@@|vfunc_25@PositionSetObject@'
 // bin: pc
 // va: 0x004432B0
-// unit: byte twin of xb 0x0002A640 (PositionSetObject::vfunc_25): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004432B0.cpp --va 0x004432B0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_25@PositionSetObject@@|vfunc_25@PositionSetObject@' --size 41
 
-// PositionSetObject::vfunc_25 (0x0002A640, 41 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// unit: byte twin of xb 0x0002A640 (PositionSetObject::vfunc_25): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 extern "C" int __cdecl sub_004439C0(void);
-extern "C" bool __cdecl sub_00445920(int, int, int);
+extern "C" bool __cdecl sub_00445920(int, int *, int);
 
-class PositionSetObject
-{
-public:
+struct Unk_004432B0 {
+    char pad_00[0x2C]; /* off 0x00 */
+    int unk2C;         /* off 0x2C */
+};
+
+class PositionSetObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -152,19 +155,13 @@ public:
     virtual bool vfunc_25(int a1);
 };
 
-bool PositionSetObject::vfunc_25(int a1)
-{
-    int r_ecx, r_esi, t1;
+bool PositionSetObject::vfunc_25(int arg0) {
+    Unk_004432B0 *self = (Unk_004432B0 *)this;
 
-    r_ecx = (int)this;
-    r_esi = (int)this;
-    t1 = sub_004439C0();
-    r_ecx = a1;
-    if (t1 == a1) {
+    if (sub_004439C0() == arg0) {
         return true;
     }
-    r_esi += 44;
-    return sub_00445920(r_ecx, r_esi, 2);
+    return sub_00445920(arg0, &self->unk2C, 2);
 }
 
 // ============================================================================

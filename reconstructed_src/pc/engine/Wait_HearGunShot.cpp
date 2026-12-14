@@ -67,44 +67,46 @@ void Wait_HearGunShot::vfunc_00(int a1, int a2)
 
 // ============================================================================
 // [VERIFIED] AICommandWaits::Wait_HearGunShot::vfunc_01 (0x005473B0, 23 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005473B0.cpp --va 0x005473B0 --bin pc --match 'vfunc_01@Wait_HearGunShot@AICommandWaits@@|vfunc_01@Wait_HearGunShot@AICommandWaits@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005473B0
-// unit: same source as xb 0x001385B0 (AICommandWaits::Wait_HearGunShot::vfunc_01): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005473B0.cpp --va 0x005473B0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@Wait_HearGunShot@AICommandWaits@@|vfunc_01@Wait_HearGunShot@AICommandWaits@' --size 23
 
-// Same machine code as AICommandWaits::Wait_HearGunShot::vfunc_01 (Proto 0x0011D800), which was matched first;
-// its addresses and names were swapped for this function's.
-// AICommandWaits::Wait_HearGunShot::vfunc_01 (Proto 0x001385B0, 24 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// unit: same source as xb 0x001385B0 (AICommandWaits::Wait_HearGunShot::vfunc_01): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// AICommandWaits::Wait_HearGunShot::vfunc_01 (0x005473B0, 24 bytes)
 
 namespace AICommandWaits {
 
-class Wait_HearGunShot
-{
-public:
+struct Unk_005473B0 {
+    char pad_00[0xC]; /* off 0x0 */
+    bool unkC;        /* off 0xC */
+};
+
+class Wait_HearGunShot {
+  public:
     virtual void vfunc_00();
     virtual bool vfunc_01(int a1, int a2);
     char m_pad04[0x8];
     int m_Field0C; // +0x0C
 };
 
-bool Wait_HearGunShot::vfunc_01(int a1, int a2)
-{
-    int t1;
+bool Wait_HearGunShot::vfunc_01(int a1, int a2) {
+    Unk_005473B0 *ptr;
 
-    t1 = m_Field0C;
-    if (*(bool*)(m_Field0C + 12)) {
-        *(bool*)(t1 + 12) = false;
+    ptr = (Unk_005473B0 *)m_Field0C;
+    if (ptr->unkC) {
+        ptr->unkC = false;
         return true;
     }
     return false;
 }
 
-}
+} // namespace AICommandWaits
 
 // ============================================================================
 // [VERIFIED] AICommandWaits::Wait_HearGunShot::vfunc_03 (0x00547A50, 30 B)

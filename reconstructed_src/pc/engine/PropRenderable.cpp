@@ -9,20 +9,18 @@
 
 // ============================================================================
 // [VERIFIED] renderer::PropRenderable::vfunc_09 (0x00471460, 31 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00471460.cpp --va 0x00471460 --bin pc --match 'vfunc_09@PropRenderable@renderer@@|vfunc_09@PropRenderable@renderer@'
 // bin: pc
 // va: 0x00471460
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00471460.cpp --va 0x00471460 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_09@PropRenderable@renderer@@|vfunc_09@PropRenderable@renderer@' --size 31
+
 // unit: byte twin of xb 0x00055D10 (renderer::PropRenderable::vfunc_09): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
-// renderer::PropRenderable::vfunc_09 (0x00055D10, 31 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -34,13 +32,17 @@ struct Object
     virtual void vfunc_08(int, int);
 };
 
+struct Unk_00471460 {
+    char pad_00[0x08]; /* off 0x0 */
+    int unk08;         /* off 0x8 */
+};
+
 extern "C" int __stdcall sub_00473FC0(int);
 
 namespace renderer {
 
-class PropRenderable
-{
-public:
+class PropRenderable {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -53,17 +55,14 @@ public:
     virtual void vfunc_09(int a1);
 };
 
-void PropRenderable::vfunc_09(int a1)
-{
-    int t1;
-
-    t1 = sub_00473FC0(0);
-    if (t1) {
-        ((Object*)t1)->vfunc_08(*(int*)(a1 + 8), 0);
+void PropRenderable::vfunc_09(int a1) {
+    Object *obj = (Object *)sub_00473FC0(0);
+    if (obj) {
+        obj->vfunc_08(((Unk_00471460 *)a1)->unk08, 0);
     }
 }
 
-}
+} // namespace renderer
 
 // ============================================================================
 // [VERIFIED] renderer::PropRenderable::vfunc_03 (0x00471620, 30 B)

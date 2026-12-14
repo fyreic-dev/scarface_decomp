@@ -40,16 +40,21 @@ ShotgunWeaponStateProp* ShotgunWeaponStateProp::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] ShotgunWeaponStateProp::vfunc_72 (0x00607C70, 56 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00607C70
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00607C70.cpp --va 0x00607C70 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_72@ShotgunWeaponStateProp@@|vfunc_72@ShotgunWeaponStateProp@' --size 56
+
 // Same machine code as ShotgunWeaponStateProp::vfunc_72 (0x001ED7A0), which was matched first;
 // its addresses and names were swapped for this function's.
 // ShotgunWeaponStateProp::vfunc_72 (0x00607C70, 56 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -86,9 +91,8 @@ extern "C" int DAT_00825A78;
 extern "C" int DAT_00822BC4;
 extern "C" int __cdecl sub_00575460(void);
 
-class ShotgunWeaponStateProp
-{
-public:
+class ShotgunWeaponStateProp {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -165,32 +169,42 @@ public:
     void sub_00607B30(int, int, int);
 };
 
-void ShotgunWeaponStateProp::vfunc_72(int a1)
-{
-    int t1, t2;
+struct Unk_00607C70 {
+    char pad_00[0x2C]; /* off 0x0 */
+    int unk2C;         /* off 0x2C */
+};
 
-    t1 = sub_00575460();
-    t2 = DAT_00825A78;
+void ShotgunWeaponStateProp::vfunc_72(int a1) {
+    int result;
+    int value;
+
+    result = sub_00575460();
+    value = DAT_00825A78;
     if (DAT_00825A78) {
-        if (t1 != t2) goto L_24;
-        ((Object*)*(int*)(DAT_00822BC4 + 44))->vfunc_29((int)this);
+        if (result == value) {
+            ((Object *)((Unk_00607C70 *)DAT_00822BC4)->unk2C)->vfunc_29((int)this);
+        }
     }
-L_24:
     sub_00607B30(a1, 0, 0);
 }
 
 // ============================================================================
 // [VERIFIED] ShotgunWeaponStateProp::vfunc_73 (0x00607CB0, 56 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00607CB0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00607CB0.cpp --va 0x00607CB0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_73@ShotgunWeaponStateProp@@|vfunc_73@ShotgunWeaponStateProp@' --size 56
+
 // Same machine code as ShotgunWeaponStateProp::vfunc_73 (0x001ED7E0), which was matched first;
 // its addresses and names were swapped for this function's.
 // ShotgunWeaponStateProp::vfunc_73 (0x00607CB0, 56 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -227,9 +241,8 @@ extern "C" int DAT_00825A78;
 extern "C" int DAT_00822BC4;
 extern "C" int __cdecl sub_00575460(void);
 
-class ShotgunWeaponStateProp
-{
-public:
+class ShotgunWeaponStateProp {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -307,17 +320,22 @@ public:
     void sub_00607B30(int, int, int);
 };
 
-void ShotgunWeaponStateProp::vfunc_73(int a1)
-{
-    int t1, t2;
+struct Unk_00607CB0 {
+    char pad_00[0x2C]; /* off 0x0 */
+    int unk2C;         /* off 0x2C */
+};
 
-    t1 = sub_00575460();
-    t2 = DAT_00825A78;
+void ShotgunWeaponStateProp::vfunc_73(int a1) {
+    int result;
+    int value;
+
+    result = sub_00575460();
+    value = DAT_00825A78;
     if (DAT_00825A78) {
-        if (t1 != t2) goto L_24;
-        ((Object*)*(int*)(DAT_00822BC4 + 44))->vfunc_29((int)this);
+        if (result == value) {
+            ((Object *)((Unk_00607CB0 *)DAT_00822BC4)->unk2C)->vfunc_29((int)this);
+        }
     }
-L_24:
     sub_00607B30(a1, 1, 0);
 }
 

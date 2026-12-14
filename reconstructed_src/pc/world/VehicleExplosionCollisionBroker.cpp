@@ -9,20 +9,22 @@
 
 // ============================================================================
 // [VERIFIED] VehicleExplosionCollisionBroker::vfunc_00 (0x0042B6C0, 87 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0042B6C0.cpp --va 0x0042B6C0 --bin pc --match 'vfunc_00@VehicleExplosionCollisionBroker@@|vfunc_00@VehicleExplosionCollisionBroker@'
 // bin: pc
 // va: 0x0042B6C0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0042B6C0.cpp --va 0x0042B6C0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@VehicleExplosionCollisionBroker@@|vfunc_00@VehicleExplosionCollisionBroker@' --size 87
+
 // unit: byte twin of xb 0x0001D460 (VehicleExplosionCollisionBroker::vfunc_00): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // VehicleExplosionCollisionBroker::vfunc_00 (0x0001D460, 87 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_00426BF0(int);
     int sub_004D1690();
     int sub_00673C00();
@@ -31,30 +33,41 @@ struct Object
     void sub_00639040(int, int);
 };
 
-class VehicleExplosionCollisionBroker
-{
-public:
+struct Unk_0042B6C0 {
+    char pad_00[0x14]; /* off 0x0 */
+    void *unk14;       /* off 0x14 */
+};
+
+struct Unk_0042B6C0_2 {
+    char pad_00[0x14]; /* off 0x0 */
+    void *unk14;       /* off 0x14 */
+};
+
+struct Unk_0042B6C0_3 {
+    char pad_00[0x64]; /* off 0x0 */
+    int unk64;         /* off 0x64 */
+};
+
+class VehicleExplosionCollisionBroker {
+  public:
     virtual bool vfunc_00(int a1);
 };
 
-bool VehicleExplosionCollisionBroker::vfunc_00(int a1)
-{
-    int r_esi, t1, t3, t4, t5;
-
-    t1 = ((Object*)a1)->sub_00673C00();
-    r_esi = 0;
-    if (*(int*)(t1 + 20)) {
-        r_esi = ((Object*)*(int*)(t1 + 20))->sub_004D1690();
+bool VehicleExplosionCollisionBroker::vfunc_00(int a1) {
+    Unk_0042B6C0 *ptr1 = (Unk_0042B6C0 *)((Object *)a1)->sub_00673C00();
+    int value = 0;
+    if (ptr1->unk14) {
+        value = ((Object *)ptr1->unk14)->sub_004D1690();
     }
-    t3 = ((Object*)a1)->sub_004979A0();
-    t4 = *(int*)(*(int*)(t3 + 20) + 100);
-    t5 = *(int*)(t3 + 20);
-    if (r_esi) {
-        r_esi = ((Object*)r_esi)->sub_00636650();
-        if (!r_esi) goto L_4E;
-        ((Object*)r_esi)->sub_00639040(t5, ((Object*)a1)->sub_00426BF0(t4));
+    Unk_0042B6C0_2 *ptr3 = (Unk_0042B6C0_2 *)((Object *)a1)->sub_004979A0();
+    Unk_0042B6C0_3 *ptr5 = (Unk_0042B6C0_3 *)ptr3->unk14;
+    int value4 = ptr5->unk64;
+    if (value) {
+        value = ((Object *)value)->sub_00636650();
+        if (value) {
+            ((Object *)value)->sub_00639040((int)ptr5, ((Object *)a1)->sub_00426BF0(value4));
+        }
     }
-L_4E:
-    return 0;
+    return false;
 }
 

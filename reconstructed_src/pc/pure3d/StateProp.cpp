@@ -396,13 +396,16 @@ void StateProp::vfunc_18()
 
 // ============================================================================
 // [VERIFIED] pure3d::prop::StateProp::vfunc_09 (0x0069D7E0, 34 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0069D7E0.cpp --va 0x0069D7E0 --bin pc --match 'vfunc_09@StateProp@prop@pure3d@@|vfunc_09@StateProp@prop@pure3d@'
 // bin: pc
 // va: 0x0069D7E0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0069D7E0.cpp --va 0x0069D7E0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_09@StateProp@prop@pure3d@@|vfunc_09@StateProp@prop@pure3d@' --size 34
+
 // unit: byte twin of xb 0x00281250 (pure3d::prop::StateProp::vfunc_09): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as pure3d::prop::StateProp::vfunc_09 (Proto 0x0023C550), which was matched first;
 // its addresses and names were swapped for this function's.
@@ -448,11 +451,9 @@ public:
 
 int StateProp::vfunc_09()
 {
-    if (!m_Field128) {
-        if (!m_Field98->vfunc_09()) goto L_1F;
+    if (!m_Field128 && m_Field98->vfunc_09()) {
         return 1;
     }
-L_1F:
     return 0;
 }
 
@@ -460,30 +461,32 @@ L_1F:
 
 // ============================================================================
 // [VERIFIED] pure3d::prop::StateProp::vfunc_05 (0x0069D8C0, 34 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0069D8C0.cpp --va 0x0069D8C0 --bin pc --match 'vfunc_05@StateProp@prop@pure3d@@|vfunc_05@StateProp@prop@pure3d@'
 // bin: pc
 // va: 0x0069D8C0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0069D8C0.cpp --va 0x0069D8C0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@StateProp@prop@pure3d@@|vfunc_05@StateProp@prop@pure3d@' --size 34
+
 // unit: byte twin of xb 0x00281330 (pure3d::prop::StateProp::vfunc_05): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // pure3d::prop::StateProp::vfunc_05 (0x00281330, 34 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_0069D660(int);
 };
 
 extern "C" int __cdecl sub_006E97D0(int);
 
-namespace pure3d { namespace prop {
+namespace pure3d {
+namespace prop {
 
-class StateProp
-{
-public:
+class StateProp {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -492,18 +495,18 @@ public:
     virtual int vfunc_05();
 };
 
-int StateProp::vfunc_05()
-{
-    int t1;
+int StateProp::vfunc_05() {
+    int value;
 
-    t1 = sub_006E97D0(304);
-    if (t1) {
-        return ((Object*)t1)->sub_0069D660((int)this);
+    value = sub_006E97D0(304);
+    if (value) {
+        return ((Object *)value)->sub_0069D660((int)this);
     }
     return 0;
 }
 
-} }
+} // namespace prop
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::prop::StateProp::vfunc_14 (0x0069D8F0, 94 B)
@@ -523,18 +526,19 @@ void Obj::sub_0069D8F0(){p->vf14();data=p->data;q=p->q;}
 
 // ============================================================================
 // [VERIFIED] pure3d::prop::StateProp::vfunc_15 (0x0069D950, 50 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Swaps in a new held object, releasing the old one, and notifies a sub-object of the change.
 // ============================================================================
 // bin: pc
 // va: 0x0069D950
 // what: Swaps in a new held object, releasing the old one, and notifies a sub-object of the change.
-// how: read
 // tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0069D950.cpp --va 0x0069D950 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_15@StateProp@prop@pure3d@@|vfunc_15@StateProp@prop@pure3d@' --size 50
+
 extern "C" void _ReadWriteBarrier(void);
 
-struct Field98_0069D950
-{
+struct Field98_0069D950 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -553,36 +557,33 @@ struct Field98_0069D950
     virtual void vfunc_15(int);
 };
 
-struct Object_0069D950
-{
+struct Object_0069D950 {
     virtual void vfunc_00();
     virtual void vfunc_01();
 };
 
-class Class_0069D950
-{
-public:
-    void sub_0069D950(int a1);
-    char m_pad00[0xC];
-    int m_Field0C; // +0x0C
-    char m_pad10[0x88];
-    Field98_0069D950 *m_Field98; // +0x98
+class Class_0069D950 {
+  public:
+    void sub_0069D950(int arg0);
+    char m_pad00[0xC];           /* off 0x0 */
+    int m_Field0C;               /* off 0xC */
+    char m_pad10[0x88];          /* off 0x10 */
+    Field98_0069D950 *m_Field98; /* off 0x98 */
 };
 
-void Class_0069D950::sub_0069D950(int a1)
-{
-    int t2;
+void Class_0069D950::sub_0069D950(int arg0) {
+    int value;
 
-    if (a1) {
-        ((Object_0069D950*)a1)->vfunc_00();
+    if (arg0) {
+        ((Object_0069D950 *)arg0)->vfunc_00();
     }
-    t2 = m_Field0C;
-    if (t2) {
-        ((Object_0069D950*)t2)->vfunc_01();
+    value = m_Field0C;
+    if (value) {
+        ((Object_0069D950 *)value)->vfunc_01();
     }
-    m_Field0C = a1;
+    m_Field0C = arg0;
     _ReadWriteBarrier();
-    m_Field98->vfunc_15(a1);
+    m_Field98->vfunc_15(arg0);
 }
 
 // ============================================================================

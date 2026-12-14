@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/StreamManagerFlowClient.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/StreamManagerFlowClient.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 4 functions matched (50.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -53,6 +53,70 @@ int Obj::sub_004B5DD0(int a1, int a2) {
     sub_004B5BD0(a1);
     sub_005E1BB0();
     return 4;
+}
+
+// ============================================================================
+// [VERIFIED] StreamManagerFlowClient::vfunc_02 (0x004B5E60, 117 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Polls callbacks and selects a flag-dependent update path, otherwise refreshing all primary objects and running follow-up work.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004B5E60.cpp --va 0x004B5E60 --bin pc --match sub_004B5E60@Class_004B5E60
+// bin: pc
+// what: Polls callbacks and selects a flag-dependent update path, otherwise refreshing all primary objects and running follow-up work.
+// va: 0x004B5E60
+// tool: gpt-6.1-sol
+// how: read
+
+struct Object
+{
+    void sub_004B4630();
+};
+
+struct Vec_004B5E60
+{
+    Object **begin;
+    Object **end;
+};
+
+extern "C" Vec_004B5E60 *DAT_0081D5F0;
+extern "C" void __cdecl sub_004B5850(void);
+extern "C" void __cdecl sub_004B5920(void);
+extern "C" void __cdecl sub_004B5AB0(int);
+extern "C" void __cdecl sub_004B5BD0(int);
+extern "C" void __cdecl sub_005E1BB0(...);
+
+class Class_004B5E60
+{
+public:
+    void sub_004B5E60(int a1, int a2, int a3);
+    __forceinline void body(int a1,int a2);
+    char m_pad00[0x8];
+    bool m_Field08;
+};
+
+__forceinline void Class_004B5E60::body(int a1, int a2)
+{
+    sub_004B5850();
+    if (((unsigned char)a2 & 0x80) && !m_Field08) {
+        sub_004B5AB0(a1);
+        return;
+    }
+    if (a2 != 0x20) {
+        sub_004B5920();
+    }
+    Object **p = DAT_0081D5F0->begin;
+    Object **end = DAT_0081D5F0->end;
+    while (p != end) {
+        (*p)->sub_004B4630();
+        p++;
+    }
+    sub_004B5BD0(a1);
+}
+
+void Class_004B5E60::sub_004B5E60(int a1,int a2,int a3){
+sub_005E1BB0(13);
+body(a1,a2);
+sub_005E1BB0();
 }
 
 // ============================================================================

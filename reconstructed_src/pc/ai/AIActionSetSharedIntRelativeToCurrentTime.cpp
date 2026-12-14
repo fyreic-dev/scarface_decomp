@@ -9,29 +9,37 @@
 
 // ============================================================================
 // [VERIFIED] AIActionSetSharedIntRelativeToCurrentTime::vfunc_06 (0x0052CAD0, 39 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0052CAD0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0052CAD0.cpp --va 0x0052CAD0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_06@AIActionSetSharedIntRelativeToCurrentTime@@|vfunc_06@AIActionSetSharedIntRelativeToCurrentTime@' --size 39
+
 // Same machine code as AIActionSetSharedIntRelativeToCurrentTime::vfunc_07 (Proto 0x00105770), which was matched first;
 // its addresses and names were swapped for this function's.
 // AIActionSetSharedIntRelativeToCurrentTime::vfunc_06 (Proto 0x0052CAD0, 39 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field08
-{
+struct Unk_0052CAD0 {
+    char pad_00[0x2C]; /* off 0x0 */
+    int unk2C;         /* off 0x2C */
+};
+
+struct Field08 {
     void sub_0052C390(int);
 };
 
-struct Field0A
-{
+struct Field0A {
     int sub_0052C360();
 };
 
-extern "C" int DAT_0080AC04;
+extern "C" Unk_0052CAD0 *DAT_0080AC04;
 
-class AIActionSetSharedIntRelativeToCurrentTime
-{
-public:
+class AIActionSetSharedIntRelativeToCurrentTime {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -45,12 +53,9 @@ public:
     Field0A m_Field0A; // +0x0A
 };
 
-int AIActionSetSharedIntRelativeToCurrentTime::vfunc_06()
-{
-    int t2;
-
-    t2 = *(int*)(DAT_0080AC04 + 44);
-    m_Field08.sub_0052C390(m_Field0A.sub_0052C360() + t2);
+int AIActionSetSharedIntRelativeToCurrentTime::vfunc_06() {
+    int value = DAT_0080AC04->unk2C;
+    m_Field08.sub_0052C390(m_Field0A.sub_0052C360() + value);
     return 1;
 }
 

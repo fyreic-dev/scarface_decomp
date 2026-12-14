@@ -11,16 +11,19 @@
 
 // ============================================================================
 // [VERIFIED] pure3d::ShadowSkinLoader::vfunc_07 (0x00680510, 24 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00680510
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00680510.cpp --va 0x00680510 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_07@ShadowSkinLoader@pure3d@@|vfunc_07@ShadowSkinLoader@pure3d@' --size 24
+
 // Same machine code as pure3d::ShadowMeshLoader::vfunc_07 (0x002578E0), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::ShadowSkinLoader::vfunc_07 (0x00680510, 24 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_006A43E0();
 };
 
@@ -28,9 +31,8 @@ extern "C" int __cdecl sub_006E97D0(int);
 
 namespace pure3d {
 
-class ShadowSkinLoader
-{
-public:
+class ShadowSkinLoader {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -41,16 +43,15 @@ public:
     virtual int vfunc_07();
 };
 
-int ShadowSkinLoader::vfunc_07()
-{
-    int t1;
+int ShadowSkinLoader::vfunc_07() {
+    int value;
 
-    t1 = sub_006E97D0(88);
-    if (t1) {
-        return ((Object*)t1)->sub_006A43E0();
+    value = sub_006E97D0(88);
+    if (value) {
+        return ((Object *)value)->sub_006A43E0();
     }
     return 0;
 }
 
-}
+} // namespace pure3d
 

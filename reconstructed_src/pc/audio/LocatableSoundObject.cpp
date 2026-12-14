@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/LocatableSoundObject.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/LocatableSoundObject.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -123,5 +123,98 @@ LocatableSoundObject* LocatableSoundObject::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] LocatableSoundObject::vfunc_04 (0x005EF690, 286 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Resolves configuration and a linked object, releases the old resource, creates and configures a named replacement, and refreshes state.
+// ============================================================================
+// bin: pc
+// va: 0x005EF690
+// what: Resolves configuration and a linked object, releases the old resource, creates and configures a named replacement, and refreshes state.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Iface {
+    virtual void v0(void);  virtual void v1(void);  virtual void v2(void);  virtual void v3(void);
+    virtual void v4(void);  virtual void v5(void);  virtual void v6(void);  virtual void v7(void);
+    virtual void v8(void);  virtual void v9(void);  virtual void v10(void); virtual void v11(void);
+    virtual void v12(void); virtual void v13(void); virtual void v14(void); virtual void v15(void);
+    virtual void v16(void); virtual void v17(void); virtual void v18(void); virtual void v19(void);
+    virtual void v20(void); virtual void v21(void); virtual void v22(void); virtual void v23(void);
+    virtual void v24(void); virtual void v25(void); virtual void v26(void); virtual void v27(void);
+    virtual void v28(void); virtual void v29(int x);
+};
+
+struct Node {
+    char p0[0x24];
+    char* f24;
+    int f28;
+};
+
+struct Loc {
+    unsigned char a;
+    int b;
+};
+
+struct Self : Iface {
+    char p0[0xb0 - 4];
+    int fb0;
+    int fb4;
+    char pb8[4];
+    int fbc;
+    int fc0;
+    char pc4[0xd0 - 0xc4];
+    int fd0;
+
+    void sub_004430D0(int v);
+    void sub_005EF620(void);
+};
+
+struct Str {
+    int a,b;
+    void sub_0043FEE0(char* s);
+};
+
+extern "C" char DAT_007d9d38[];
+extern "C" char DAT_007b8c70[];
+extern "C" int sub_00444540(int a, int b);
+extern "C" void sub_0049AEC0(int p);
+extern "C" int sub_007027CC(int a, int b, int c, int d, int e);
+extern "C" int __cdecl sub_0049C3D0(void* p);
+extern "C" void __cdecl sub_0049AFD0(int a, int b);
+extern "C" void sub_0049AFB0(int a, int b);
+extern "C" void sub_0049CD30(int a, const Str* b, int c, int d);
+
+extern "C" void __fastcall sub_005EF690(Self* self, void* unused, int arg) {
+    self->sub_004430D0(arg);
+    self->fc0 = 0;
+    if (self->fd0)
+        self->fc0 = sub_00444540(self->fd0, 0);
+    char* edi = 0;
+    Node* n = (Node*)self->fc0;
+    if (n)
+        edi = n->f24;
+    self->fb0 = 0;
+    if (n)
+        self->fb0 = sub_007027CC(sub_00444540(n->f28, 0), 0, (int)DAT_007b8c70, (int)DAT_007d9d38, 0);
+    if (self->fbc) {
+        sub_0049AEC0(self->fbc);
+        self->fbc = 0;
+    }
+    if (edi && *edi) {
+        Loc loc;
+        loc.b = 2;
+        loc.a = 1;
+        self->fbc = sub_0049C3D0(&loc);
+        sub_0049AFD0(self->fbc, 1);
+        sub_0049AFB0(self->fbc, 1);
+        Str s;
+        s.sub_0043FEE0(edi);
+        sub_0049CD30(self->fbc, &s, self->fb4, 0);
+    }
+    self->v29(self->fb4);
+    self->sub_005EF620();
 }
 

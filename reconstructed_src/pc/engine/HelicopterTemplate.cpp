@@ -61,49 +61,49 @@ HelicopterTemplate* HelicopterTemplate::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] HelicopterTemplate::vfunc_04 (0x0061CCE0, 89 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Refreshes two cached result fields from handle lookups, each offset by 112 when found, and returns the second.
 // ============================================================================
 // bin: pc
 // va: 0x0061CCE0
 // what: Refreshes two cached result fields from handle lookups, each offset by 112 when found, and returns the second.
+// tool: claude-haiku
 // how: read
-// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_0061CCE0.cpp --va 0x0061CCE0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@HelicopterTemplate@@|vfunc_04@HelicopterTemplate@' --size 89
+
 extern "C" int __cdecl sub_00443A00(int);
 extern "C" void __stdcall sub_0062E510(int);
 
-class Class_0061CCE0
-{
-public:
-    int sub_0061CCE0(int a1);
-    char m_pad00[0x94];
-    int m_Field94; // +0x94
-    int m_Field98; // +0x98
-    char m_pad9C[0x50];
-    int m_FieldEC; // +0xEC
-    int m_FieldF0; // +0xF0
+class Class_0061CCE0 {
+  public:
+    int sub_0061CCE0(int arg0);
+    char m_pad00[0x94]; /* off 0x0 */
+    int m_Field94;      // +0x94
+    int m_Field98;      // +0x98
+    char m_pad9C[0x50]; /* off 0x9C */
+    int m_FieldEC;      // +0xEC
+    int m_FieldF0;      // +0xF0
 };
 
-int Class_0061CCE0::sub_0061CCE0(int a1)
-{
-    int r_eax;
+int Class_0061CCE0::sub_0061CCE0(int arg0) {
+    int result;
 
-    r_eax = a1;
-    sub_0062E510(a1);
-    r_eax = sub_00443A00(m_Field94);
-    if (r_eax) {
-        r_eax += 112;
+    result = arg0;
+    sub_0062E510(arg0);
+    result = sub_00443A00(m_Field94);
+    if (result) {
+        result += 112;
     } else {
-        r_eax = 0;
+        result = 0;
     }
-    m_FieldEC = r_eax;
-    r_eax = sub_00443A00(m_Field98);
-    if (r_eax) {
-        r_eax += 112;
+    m_FieldEC = result;
+    result = sub_00443A00(m_Field98);
+    if (result) {
+        result += 112;
     } else {
-        r_eax = 0;
+        result = 0;
     }
-    m_FieldF0 = r_eax;
-    return r_eax;
+    m_FieldF0 = result;
+    return result;
 }
 

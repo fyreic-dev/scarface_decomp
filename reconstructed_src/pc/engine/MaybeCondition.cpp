@@ -44,17 +44,19 @@ int MaybeCondition::vfunc_08(int a1)
 
 // ============================================================================
 // [VERIFIED] fight::MaybeCondition::vfunc_15 (0x00648550, 74 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns 1 when the scaled current time is below the stored threshold, otherwise 0.
 // ============================================================================
 // bin: pc
 // va: 0x00648550
 // what: Returns 1 when the scaled current time is below the stored threshold, otherwise 0.
+// tool: claude-haiku
 // how: read
-// tool: x86-msvc71-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_00648550.cpp --va 0x00648550 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_15@MaybeCondition@fight@@|vfunc_15@MaybeCondition@fight@' --size 74
+
 // Same machine code as sub_00227930 (0x00227930), which was matched first;
 // its addresses and names were swapped for this function's.
-// origin-what: 
+// origin-what:
 // origin-tool: the portal's starter code (no AI)
 
 // sub_00648550 (0x00648550, 74 bytes)
@@ -66,24 +68,22 @@ extern "C" float DAT_0072F994;
 extern "C" int DAT_00830870;
 extern "C" float DAT_0072FA40;
 
-class Class_00648550
-{
-public:
+class Class_00648550 {
+  public:
     int sub_00648550(int a1, int a2);
     char m_pad00[0x10];
     float m_Field10; // +0x10
 };
 
-int Class_00648550::sub_00648550(int a1, int a2)
-{
-    float t1;
+int Class_00648550::sub_00648550(int arg0, int arg1) {
+    float result;
 
     if (!DAT_007EBAB8) {
-        t1 = DAT_0072F994;
+        result = DAT_0072F994;
     } else {
-        t1 = ((float (__cdecl*)(int, int))DAT_007EBAB8)(a1, DAT_00830870);
+        result = ((float(__cdecl *)(int, int))DAT_007EBAB8)(arg0, DAT_00830870);
     }
-    if (t1 * DAT_0072FA40 < m_Field10) {
+    if (result * DAT_0072FA40 < m_Field10) {
         return 1;
     }
     return 0;

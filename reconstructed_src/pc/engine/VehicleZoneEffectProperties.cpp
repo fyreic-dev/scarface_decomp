@@ -61,30 +61,36 @@ VehicleZoneEffectProperties* VehicleZoneEffectProperties::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] VehicleZoneEffectProperties::vfunc_04 (0x0062C850, 57 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0062C850.cpp --va 0x0062C850 --bin pc --match 'vfunc_04@VehicleZoneEffectProperties@@|vfunc_04@VehicleZoneEffectProperties@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x0062C850
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0062C850.cpp --va 0x0062C850 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@VehicleZoneEffectProperties@@|vfunc_04@VehicleZoneEffectProperties@' --size 57
+
 // unit: same source as xb 0x0020E5B0 (VehicleZoneEffectProperties::vfunc_04): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
-// Same machine code as VehicleZoneEffectProperties::vfunc_05 (Proto 0x001D34E0), which was matched first;
-// its addresses and names were swapped for this function's.
-// VehicleZoneEffectProperties::vfunc_04 (Proto 0x0020E5B0, 55 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+struct Unk_0062C850_2 {
+    char pad_00[0x0C]; /* off 0x00 */
+};
 
-struct Object
-{
-    void sub_0062C750(int);
+struct Object {
+    void sub_0062C750(Unk_0062C850_2 *);
+    char pad_00[0x10]; /* off 0x00 */
+};
+
+struct Unk_0062C850 {
+    char pad_00[0x20];        /* off 0x00 */
+    Unk_0062C850_2 unk20[30]; /* off 0x20 */
+    Object unk188[30];        /* off 0x188 */
 };
 
 extern "C" void __stdcall sub_004444D0(int);
 
-class VehicleZoneEffectProperties
-{
-public:
+class VehicleZoneEffectProperties {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -92,20 +98,20 @@ public:
     virtual void vfunc_04(int a1);
 };
 
-void VehicleZoneEffectProperties::vfunc_04(int a1)
-{
-    int r_ebx, r_edi, r_esi;
+void VehicleZoneEffectProperties::vfunc_04(int arg0) {
+    Unk_0062C850 *self;
+    Unk_0062C850_2 *ptr0;
+    Object *ptr1;
+    int count;
 
-    r_esi = (int)this;
-    sub_004444D0(a1);
-    r_edi = r_esi + 392;
-    r_esi += 32;
-    r_ebx = 30;
-    do {
-        ((Object*)r_edi)->sub_0062C750(r_esi);
-        r_esi += 12;
-        r_edi += 16;
-        r_ebx -= 1;
-    } while (r_ebx);
+    self = (Unk_0062C850 *)this;
+    sub_004444D0(arg0);
+    ptr1 = self->unk188;
+    ptr0 = self->unk20;
+    for (count = 30; count != 0; count--) {
+        ptr1->sub_0062C750(ptr0);
+        ptr0++;
+        ptr1++;
+    }
 }
 

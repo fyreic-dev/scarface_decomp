@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, ai/AIActionMoveTowards.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, ai/AIActionMoveTowards.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -124,5 +122,61 @@ public:
 void AIActionMoveTowards::vfunc_07()
 {
     m_Field08->sub_00574010()->sub_004FB480(1, 0);
+}
+
+// ============================================================================
+// [VERIFIED] AIActionMoveTowards::vfunc_05 (0x0052CE00, 100 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Refreshes cached coordinates when needed and returns whether the linked object's position is within the stored radius.
+// ============================================================================
+// bin: pc
+// va: 0x0052CE00
+// what: Refreshes cached coordinates when needed and returns whether the linked object's position is within the stored radius.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Vec_0052CE00 {
+    int i;
+    float x;
+    float y;
+    float z;
+    void sub_004015D0();
+};
+
+struct Obj_0052CE00 {
+    char pad[0x64];
+    float x, y, z;
+};
+
+struct Pt_0052CE00 {
+    float x, y, z;
+};
+
+class Class_0052CE00 {
+public:
+    int sub_0052CE00();
+    char pad0[8];
+    Obj_0052CE00* m_08;
+    Vec_0052CE00 m_0c;
+    int m_1c;
+    float m_20;
+};
+
+int Class_0052CE00::sub_0052CE00()
+{
+    Class_0052CE00* self = this;
+    Vec_0052CE00* v = &self->m_0c;
+    if (self->m_1c != 0 || v->i != 0) {
+        v->sub_004015D0();
+    }
+    Obj_0052CE00* o = self->m_08;
+    Pt_0052CE00* p = (Pt_0052CE00*)((char*)o + 0x64);
+    float d0 = p->x - v->x;
+    float d1 = p->y - v->y;
+    float d2 = p->z - v->z;
+    float s = self->m_20;
+    float s2 = d0 * d0 + (d1 * d1 + d2 * d2);
+    if (s2 <= s * s) return 1;
+    return 0;
 }
 

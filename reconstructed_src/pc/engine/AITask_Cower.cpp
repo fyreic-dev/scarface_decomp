@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_Cower.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_Cower.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 7 functions matched (42.86%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -108,6 +108,51 @@ public:
 void AITask_Cower::vfunc_00(int a1)
 {
     ((Object*)((Object*)(int)this + -88)->sub_0050D6C0())->sub_00501300();
+}
+
+// ============================================================================
+// [VERIFIED] AITask_Cower::vfunc_49 (0x00534BB0, 153 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Registers embedded state, records the current clock, and sends a named event when a queried state byte equals 2.
+// ============================================================================
+// bin: pc
+// va: 0x00534BB0
+// what: Registers embedded state, records the current clock, and sends a named event when a queried state byte equals 2.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00534BB0.cpp --va 0x00534BB0 --bin pc --match sub_00534BB0
+
+extern "C" char DAT_00712E08[];
+extern "C" char DAT_0073ECC8[];
+extern "C" void* DAT_0080AC04;
+extern "C" void __cdecl sub_00511EC0(void* p) throw(...);
+extern "C" void __cdecl sub_0049BA80(void* obj, char* tag) throw(...);
+class Mem_00571F50 { public: void sub_00571F50(); };
+class Mem_0050D6B0;
+class Mem_0051EBA0 { public: unsigned char* sub_0051EBA0(); };
+struct Class_0041A6E0{char pad[0x2c]; Class_0041A6E0(char*tag){sub_0049BA80(this,tag);} ~Class_0041A6E0();};
+class Self
+{
+public:
+    void sub_00534BB0();
+ unsigned char* set(int x){m_FieldC8=x;return ((Mem_0051EBA0*)&m_Field64)->sub_0051EBA0();}
+    unsigned char* sub_0050D6B0(void* p);
+    char m_pad00[0x54];
+    char m_pad54[0x10];
+    int m_Field64;
+    char m_pad68[0x60];
+    int m_FieldC8;
+};
+void Self::sub_00534BB0()
+{
+    sub_00511EC0(this ? (char*)this + 0x54 : 0);
+    char* g = (char*)DAT_0080AC04;
+    unsigned char* r=set(*(int*)(g+0x2c));
+    if (r[1] == 2) {
+        Class_0041A6E0 loc(DAT_0073ECC8);
+        unsigned char* q = this->sub_0050D6B0(&loc);
+        ((Mem_00571F50*)q)->sub_00571F50();
+    }
 }
 
 // ============================================================================

@@ -89,13 +89,30 @@ void* MountedWeaponStateProp::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] MountedWeaponStateProp::vfunc_04 (0x0060E240, 130 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Runs the base setup, creates a helper object on first use, and creates a secondary helper if one is linked.
 // ============================================================================
 // bin: pc
 // va: 0x0060E240
 // what: Runs the base setup, creates a helper object on first use, and creates a secondary helper if one is linked.
-// tool: claude-haiku
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0060E240.cpp --va 0x0060E240 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@MountedWeaponStateProp@@|vfunc_04@MountedWeaponStateProp@' --size 130
+
+struct Unk_0060E240_2 {
+  char pad_00[0xF8]; /* off 0x0 */
+  void* unkF8;       /* off 0xf8 */
+};
+
+struct Unk_0060E240 {
+  char pad_00[0xBC];      /* off 0x0 */
+  void* unkBC;            /* off 0xbc */
+  char pad_C0[0x90];      /* off 0xc0 */
+  Unk_0060E240_2* unk150; /* off 0x150 */
+  char pad_154[0x30];     /* off 0x154 */
+  void* unk184;           /* off 0x184 */
+};
+
 class Base_60E240 {
 public:
   void sub_0060DE40(int a1);
@@ -113,22 +130,22 @@ public:
   void sub_0060E240(int a1);
 };
 
-void Self_60E240::sub_0060E240(int a1) {
-  unsigned char* self = (unsigned char*)this;
-  ((Base_60E240*)this)->sub_0060DE40(a1);
-  if (*(void**)(self + 0x150) == 0) {
-    void* t = *(void**)(self + 0xbc);
-    void* r = sub_00444540(t, 0);
-    void* obj = sub_007027CC(r, 0, DAT_007B8C70, DAT_007D04C4, 0);
-    *(void**)(self + 0x150) = obj;
+void Self_60E240::sub_0060E240(int arg0) {
+  Unk_0060E240* self = (Unk_0060E240*)this;
+  ((Base_60E240*)this)->sub_0060DE40(arg0);
+  if (self->unk150 == 0) {
+    void* ptr = self->unkBC;
+    void* temp = sub_00444540(ptr, 0);
+    Unk_0060E240_2* obj = (Unk_0060E240_2*)sub_007027CC(temp, 0, DAT_007B8C70, DAT_007D04C4, 0);
+    self->unk150 = obj;
     ((Base_60E240*)obj)->sub_0061AAF0(this);
   }
-  void* o = *(void**)(self + 0x150);
-  void* v = *(void**)((char*)o + 0xf8);
-  if (v) {
-    void* r2 = sub_00444540(v, 0);
-    void* w = sub_007027CC(r2, 0, DAT_007B8C70, DAT_007DCE70, 0);
-    *(void**)(self + 0x184) = w;
+  Unk_0060E240_2* subObj = self->unk150;
+  void* value = subObj->unkF8;
+  if (value) {
+    void* temp2 = sub_00444540(value, 0);
+    void* result = sub_007027CC(temp2, 0, DAT_007B8C70, DAT_007DCE70, 0);
+    self->unk184 = result;
   }
 }
 

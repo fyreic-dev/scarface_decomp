@@ -9,8 +9,14 @@
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventCondition::vfunc_01 (0x006F7410, 64 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006F7410
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F7410.cpp --va 0x006F7410 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@SeqEventCondition@audio@@|vfunc_01@SeqEventCondition@audio@' --size 64
+
 // Same machine code as audio::SeqEventCondition::vfunc_01 (0x002D9810), which was matched first;
 // its addresses and names were swapped for this function's.
 // audio::SeqEventCondition::vfunc_01 (0x006F7410, 64 bytes)
@@ -22,31 +28,36 @@ extern "C" bool __stdcall sub_006F5760(int);
 
 namespace audio {
 
-class SeqEventCondition
-{
-public:
+class SeqEventCondition {
+  public:
     virtual void vfunc_00();
     virtual int vfunc_01(int a1);
     bool sub_006F5AC0(int);
 };
 
-int SeqEventCondition::vfunc_01(int a1)
-{
+int SeqEventCondition::vfunc_01(int a1) {
     if (sub_006F5760(a1)) {
-        if (!sub_006F5AC0(a1)) goto L_39;
-        if (!sub_006ECBD0(a1, (int)this + 16)) goto L_39;
-        return 1;
+        if (sub_006F5AC0(a1)) {
+            if (sub_006ECBD0(a1, (int)this + 16)) {
+                return 1;
+            }
+        }
     }
-L_39:
     return 0;
 }
 
-}
+} // namespace audio
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventCondition::vfunc_00 (0x006F7480, 64 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006F7480
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F7480.cpp --va 0x006F7480 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@SeqEventCondition@audio@@|vfunc_00@SeqEventCondition@audio@' --size 64
+
 // Same machine code as audio::SeqEventCondition::vfunc_01 (0x002D9810), which was matched first;
 // its addresses and names were swapped for this function's.
 // audio::SeqEventCondition::vfunc_00 (0x006F7480, 64 bytes)
@@ -58,26 +69,25 @@ extern "C" bool __stdcall sub_006F5740(int);
 
 namespace audio {
 
-class SeqEventCondition
-{
-public:
+class SeqEventCondition {
+  public:
     virtual void vfunc_00();
     virtual int vfunc_00(int a1);
     bool sub_006F5A60(int);
 };
 
-int SeqEventCondition::vfunc_00(int a1)
-{
+int SeqEventCondition::vfunc_00(int a1) {
     if (sub_006F5740(a1)) {
-        if (!sub_006F5A60(a1)) goto L_39;
-        if (!sub_006ECC20(a1, (int)this + 16)) goto L_39;
-        return 1;
+        if (sub_006F5A60(a1)) {
+            if (sub_006ECC20(a1, (int)this + 16)) {
+                return 1;
+            }
+        }
     }
-L_39:
     return 0;
 }
 
-}
+} // namespace audio
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventCondition::vfunc_03 (0x006F74F0, 6 B)
@@ -112,8 +122,14 @@ int SeqEventCondition::vfunc_03()
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventCondition::vfunc_04 (0x006F7500, 72 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006F7500
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F7500.cpp --va 0x006F7500 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@SeqEventCondition@audio@@|vfunc_04@SeqEventCondition@audio@' --size 72
+
 // Same machine code as audio::SeqEventCondition::vfunc_04 (0x002D9900), which was matched first;
 // its addresses and names were swapped for this function's.
 // audio::SeqEventCondition::vfunc_04 (0x006F7500, 72 bytes)
@@ -157,12 +173,12 @@ public:
 
 SeqEventCondition* SeqEventCondition::vfunc_04(int a1)
 {
-    int t1;
+    int value;
 
-    t1 = m_Field1C;
+    value = m_Field1C;
     *(int*)this = (int)DAT_007730EC;
     if (m_Field1C) {
-        ((Object*)t1)->vfunc_04(1);
+        ((Object*)value)->vfunc_04(1);
         m_Field1C = 0;
     }
     m_Field10.sub_006EBBD0();

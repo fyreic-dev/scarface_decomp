@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BroadPhaseDetectorSweepAndPrune.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BroadPhaseDetectorSweepAndPrune.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 14 functions matched (50.00%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 14 functions matched (57.14%). NOT COMPLETE YET.
+// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -264,5 +264,127 @@ BroadPhaseDetectorSweepAndPrune* BroadPhaseDetectorSweepAndPrune::vfunc_03(int a
     return this;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] ravenphysics::BroadPhaseDetectorSweepAndPrune::vfunc_12 (0x006CF1E0, 430 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates two object sets, processes candidate pairs with overlapping intervals and changed state, refreshes changed entries, and clears flags.
+// ============================================================================
+// bin: pc
+// va: 0x006CF1E0
+// what: Updates two object sets, processes candidate pairs with overlapping intervals and changed state, refreshes changed entries, and clears flags.
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006CF1E0.cpp --va 0x006CF1E0 --bin pc --match sub_006CF1E0
+
+struct Obj
+{
+    char p0[0xc];
+    float f0c;
+    char p10[8];
+    float f18;
+    char p1c[0x18];
+    unsigned char flags;
+};
+
+struct Ent
+{
+    Obj* p;
+    int a4;
+    int a8;
+};
+
+struct Vec
+{
+    Ent* b;
+    Ent* e;
+};
+
+struct Node
+{
+    char p0[0x10];
+    unsigned short i10;
+    unsigned short i12;
+};
+
+struct List
+{
+    Node* sub_006F2450(void);
+    Node* sub_006F2470(Node*);
+};
+
+struct Mgr
+{
+    char p0[8];
+    Vec A;
+    char p10[8];
+    Vec B;
+    char p20[0x68 - 0x20];
+    List L1;
+    char p69[0x84 - 0x69];
+    List L2;
+
+    void sub_006CEEF0(void);
+    void sub_006CF070(void);
+    void sub_006CCF90(Vec*);
+    void sub_006CDA40(Ent*, int);
+    void sub_006CDD70(Ent*, int);
+    void sub_006CF1E0(int arg);
+};
+
+extern "C" void __cdecl sub_006C6150(Obj*, Obj*, int);
+
+void Mgr::sub_006CF1E0(int arg)
+{
+    Ent* p;
+    Node* n;
+    Obj* x;
+    Obj* y;
+    Vec* v;
+
+    sub_006CEEF0();
+    sub_006CF070();
+    v = &A;
+    sub_006CCF90(v);
+    for (p = v->b; p != v->e; p++) {
+        if (p->p) {
+            p->p->flags |= 0x20;
+        }
+    }
+    n = L1.sub_006F2450();
+    while (n) {
+        x = A.b[n->i12].p;
+        y = A.b[n->i10].p;
+        if (x && y && ((x->flags & 2) || (y->flags & 2))) {
+            if (x->f18 >= y->f0c && x->f0c <= y->f18) {
+                sub_006C6150(x, y, arg);
+            }
+        }
+        n = L1.sub_006F2470(n);
+    }
+    n = L2.sub_006F2450();
+    while (n) {
+        x = A.b[n->i12].p;
+        y = B.b[n->i10].p;
+        if (x && y && (x->flags & 2)) {
+            if (x->f18 >= y->f0c && x->f0c <= y->f18) {
+                sub_006C6150(x, y, arg);
+            }
+        }
+        n = L2.sub_006F2470(n);
+    }
+    for (p = v->b; p != A.e; p++) {
+        if (p->p && (p->p->flags & 2)) {
+            sub_006CDA40(p, (int)(p - v->b));
+            p->p->flags &= 0xfd;
+        }
+    }
+    for (p = B.b; p != B.e; p++) {
+        if (p->p && (p->p->flags & 2)) {
+            sub_006CDD70(p, (int)(p - B.b));
+            p->p->flags &= 0xfd;
+        }
+    }
 }
 

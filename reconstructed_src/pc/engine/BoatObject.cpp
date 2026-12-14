@@ -90,19 +90,22 @@ extern "C" void __cdecl sub_00633E20(void)
 
 // ============================================================================
 // [VERIFIED] BoatObject::vfunc_58 (0x00633E40, 59 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x00633E40
-// what: 
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00633E40.cpp --va 0x00633E40 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_58@BoatObject@@|vfunc_58@BoatObject@' --size 59
+
+// origin-what:
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // BoatObject::vfunc_58 (PC 0x00633E40, 59 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     float sub_006365F0();
 };
 
@@ -110,9 +113,8 @@ extern "C" float DAT_0072F994;
 extern "C" float DAT_00746614;
 extern "C" int __cdecl sub_00636650(void);
 
-class BoatObject
-{
-public:
+class BoatObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -176,18 +178,18 @@ public:
     float m_Field68; // +0x68
 };
 
-int BoatObject::vfunc_58()
-{
-    int t1;
+int BoatObject::vfunc_58() {
+    int value;
 
-    t1 = sub_00636650();
-    if (t1) {
-        if (((Object*)t1)->sub_006365F0() <= DAT_0072F994) {
-            if (m_Field68 < DAT_00746614) goto L_34;
+    value = sub_00636650();
+    if (value) {
+        if (((Object *)value)->sub_006365F0() <= DAT_0072F994) {
+            if (m_Field68 < DAT_00746614) {
+                return 1;
+            }
         }
         return 0;
     }
-L_34:
     return 1;
 }
 

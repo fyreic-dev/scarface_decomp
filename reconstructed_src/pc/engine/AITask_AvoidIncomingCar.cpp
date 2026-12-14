@@ -11,43 +11,44 @@
 
 // ============================================================================
 // [VERIFIED] AITask_AvoidIncomingCar::vfunc_49 (0x0052ECA0, 41 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x0052ECA0
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0052ECA0.cpp --va 0x0052ECA0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_49@AITask_AvoidIncomingCar@@|vfunc_49@AITask_AvoidIncomingCar@' --size 41
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_0052ECA0 (PC 0x0052ECA0, 41 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_004FA500(int);
 };
 
 extern "C" void __cdecl sub_00511EC0(int);
 
-class Class_0052ECA0
-{
-public:
+class Class_0052ECA0 {
+  public:
     void sub_0052ECA0();
     int sub_0050D6C0();
     char m_pad00[0x6C];
     int m_Field6C; // +0x6C
 };
 
-void Class_0052ECA0::sub_0052ECA0()
-{
-    int r_eax;
+void Class_0052ECA0::sub_0052ECA0() {
+    int value;
 
     if (this) {
-        r_eax = (int)(&m_Field6C);
+        value = (int)(&m_Field6C);
     } else {
-        r_eax = 0;
+        value = 0;
     }
-    sub_00511EC0(r_eax);
-    ((Object*)sub_0050D6C0())->sub_004FA500(10);
+    sub_00511EC0(value);
+    ((Object *)sub_0050D6C0())->sub_004FA500(10);
 }
 
 // ============================================================================

@@ -11,15 +11,16 @@
 
 // ============================================================================
 // [VERIFIED] StrcatExprNode::vfunc_04 (0x0048E030, 144 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Probably writes a short sequence of command codes into an output array using two sub-component indices and a mode value.
 // ============================================================================
 // bin: pc
 // va: 0x0048E030
 // what: Probably writes a short sequence of command codes into an output array using two sub-component indices and a mode value.
+// tool: claude-haiku
 // how: read
-// tool: x86-msvc71-r001 (fine-tuned local model)
-// verify: python portal/verify.py reports/to_submit/pc_0048E030.cpp --va 0x0048E030 --bin pc --match 'sub_0048E030'
+// verify: python portal/verify.py reports/to_submit/pc_0048E030.cpp --va 0x0048E030 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@StrcatExprNode@@|vfunc_04@StrcatExprNode@' --size 144
+
 // unit: byte twin of xb 0x0006D240 (sub_0006D240): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
 // origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
@@ -27,8 +28,11 @@
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field14
-{
+struct Unk_0048E030 {
+    unsigned short unk00[0x80]; /* off 0x0 */
+};
+
+struct Field14 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -36,8 +40,7 @@ struct Field14
     virtual unsigned int vfunc_04(int, int, int);
 };
 
-struct Field18
-{
+struct Field18 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -45,42 +48,40 @@ struct Field18
     virtual unsigned int vfunc_04(int, int, int);
 };
 
-class Class_0048E030
-{
-public:
-    int sub_0048E030(int a1, int a2, int a3);
-    char m_pad00[0x14];
-    Field14* m_Field14; // +0x14
-    Field18* m_Field18; // +0x18
-    int m_Field1C; // +0x1C
+class Class_0048E030 {
+  public:
+    int sub_0048E030(int arg0, int arg1, int arg2);
+    char m_pad00[0x14]; /* off 0x0 */
+    Field14 *m_Field14; /* off 0x14 */
+    Field18 *m_Field18; /* off 0x18 */
+    int m_Field1C;      /* off 0x1C */
 };
 
-int Class_0048E030::sub_0048E030(int a1, int a2, int a3)
-{
-    int r_eax, t2;
+int Class_0048E030::sub_0048E030(int arg0, int arg1, int arg2) {
+    Unk_0048E030 *buf = (Unk_0048E030 *)arg0;
+    int value;
 
-    r_eax = *(int*)m_Field14;
-    r_eax = m_Field14->vfunc_04(a1, a2, 3);
+    value = m_Field14->vfunc_04(arg0, arg1, 3);
     if (!m_Field1C) {
-        *(unsigned short*)(a1 + ((unsigned short)r_eax) * 2) = 77;
+        buf->unk00[(unsigned short)value] = 77;
     } else {
-        *(unsigned short*)(a1 + ((unsigned short)r_eax) * 2) = 78;
-        r_eax += 1;
-        *(unsigned short*)(a1 + ((unsigned short)r_eax) * 2) = (unsigned short)m_Field1C;
+        buf->unk00[(unsigned short)value] = 78;
+        value += 1;
+        buf->unk00[(unsigned short)value] = (unsigned short)m_Field1C;
     }
-    r_eax = m_Field18->vfunc_04(a1, r_eax + 1, 3);
-    *(unsigned short*)(a1 + ((unsigned short)r_eax) * 2) = 81;
-    r_eax += 1;
-    if (a3 == 1) {
-        *(unsigned short*)(a1 + ((unsigned short)r_eax) * 2) = 60;
-        r_eax = (unsigned short)(r_eax + a3);
-        return r_eax;
+    value = m_Field18->vfunc_04(arg0, value + 1, 3);
+    buf->unk00[(unsigned short)value] = 81;
+    value += 1;
+    if (arg2 == 1) {
+        buf->unk00[(unsigned short)value] = 60;
+        value = (unsigned short)(value + arg2);
+        return value;
     }
-    if (a3 == 2) {
-        *(unsigned short*)(a1 + ((unsigned short)r_eax) * 2) = 61;
-        r_eax += 1;
+    if (arg2 == 2) {
+        buf->unk00[(unsigned short)value] = 61;
+        value += 1;
     }
-    r_eax = (unsigned short)r_eax;
-    return r_eax;
+    value = (unsigned short)value;
+    return value;
 }
 

@@ -32,27 +32,31 @@ void* FireObject::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] FireObject::vfunc_04 (0x0059BC40, 143 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x0059BC40
-// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0059BC40.cpp --va 0x0059BC40 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@FireObject@@|vfunc_04@FireObject@' --size 143
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Fable 5.2
 
 // FireObject::vfunc_04 (PC 0x0059BC40, 143 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 // Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
 
-struct Field74
-{
+struct Field74 {
     void sub_00435F30(int);
 };
 
 // ScopedHeap, written under the name that carries its destructor's address
-class Class_0043C730
-{
-public:
-    Class_0043C730(int a1) { sub_0043C710(a1); }
+class Class_0043C730 {
+  public:
+    Class_0043C730(int a1) {
+        sub_0043C710(a1);
+    }
     void sub_0043C710(int);
     ~Class_0043C730();
     char m_pad00[0x4];
@@ -60,9 +64,8 @@ public:
 
 int __cdecl sub_00443A00(int);
 
-class FireObject
-{
-public:
+class FireObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -77,16 +80,14 @@ public:
     int m_Field8C; // +0x8C
 };
 
-void FireObject::vfunc_04(int a1)
-{
-    Class_0043C730 local_10(14);
+void FireObject::vfunc_04(int a1) {
+    Class_0043C730 value(14);
     sub_004444D0(a1);
     if (sub_00443A00(m_Field8C)) {
-        if (!*(unsigned char*)(sub_00443A00(m_Field8C) + 34)) goto L_6C;
-        m_Field74.sub_00435F30((int)(&m_Field34));
+        if (*(unsigned char *)(sub_00443A00(m_Field8C) + 34)) {
+            m_Field74.sub_00435F30((int)(&m_Field34));
+        }
     }
-L_6C:
-    ;
 }
 
 // ============================================================================
@@ -133,33 +134,33 @@ void C59::m(const int* a1)
 
 // ============================================================================
 // [VERIFIED] FireObject::vfunc_30 (0x0059BE60, 69 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// Same machine code as FireObject::vfunc_32 (PC 0x0059BEB0), which was matched first;
-// its addresses and names were swapped for this function's.
-// verify: python portal/verify.py reports/to_submit/pc_0059BE60.cpp --va 0x0059BE60 --bin pc --match 'vfunc_30@FireObject@@|vfunc_30@FireObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x0059BE60
-// unit: same source as xb 0x001883C0 (FireObject::vfunc_30): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0059BE60.cpp --va 0x0059BE60 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_30@FireObject@@|vfunc_30@FireObject@' --size 69
 
-// Same machine code as FireObject::vfunc_30 (0x00188370), which was matched first;
+// Same machine code as FireObject::vfunc_32 (PC 0x0059BEB0), which was matched first;
 // its addresses and names were swapped for this function's.
-// FireObject::vfunc_30 (0x001883C0, 70 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// unit: same source as xb 0x001883C0 (FireObject::vfunc_30): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
-struct Field74
-{
+struct Field74 {
     void sub_00435F30(int);
 };
 
-extern "C" void __stdcall sub_00442160(int);
-extern "C" int __cdecl sub_00443A00(int);
+struct Unk_0059BE60 {
+    char pad_00[0x22]; /* off 0x0 */
+    bool unk22;        /* off 0x22 */
+};
 
-class FireObject
-{
-public:
+extern "C" void __stdcall sub_00442160(int);
+extern "C" Unk_0059BE60 *__cdecl sub_00443A00(int);
+
+class FireObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -199,44 +200,40 @@ public:
     int m_Field8C; // +0x8C
 };
 
-void FireObject::vfunc_30(int a1)
-{
-    sub_00442160(a1);
-    if (sub_00443A00(m_Field8C)) {
-        if (!*(bool*)(sub_00443A00(m_Field8C) + 34)) goto L_42;
+void FireObject::vfunc_30(int arg0) {
+    sub_00442160(arg0);
+    if (sub_00443A00(m_Field8C) && sub_00443A00(m_Field8C)->unk22) {
         m_Field74.sub_00435F30((int)(&m_Field34));
     }
-L_42:
-    ;
 }
 
 // ============================================================================
 // [VERIFIED] FireObject::vfunc_32 (0x0059BEB0, 69 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0059BEB0.cpp --va 0x0059BEB0 --bin pc --match 'vfunc_32@FireObject@@|vfunc_32@FireObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x0059BEB0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0059BEB0.cpp --va 0x0059BEB0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_32@FireObject@@|vfunc_32@FireObject@' --size 69
+
 // unit: same source as xb 0x001883C0 (FireObject::vfunc_32): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
-// Same machine code as FireObject::vfunc_30 (0x00188370), which was matched first;
-// its addresses and names were swapped for this function's.
-// FireObject::vfunc_32 (0x001883C0, 70 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Field74
-{
+struct Field74 {
     void sub_00435F30(int);
 };
 
-extern "C" void __stdcall sub_00442090(int);
-extern "C" int __cdecl sub_00443A00(int);
+struct Unk_0059BEB0 {
+    char pad_00[0x22]; /* off 0x0 */
+    bool unk22;        /* off 0x22 */
+};
 
-class FireObject
-{
-public:
+extern "C" void __stdcall sub_00442090(int);
+extern "C" Unk_0059BEB0 *__cdecl sub_00443A00(int);
+
+class FireObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -276,15 +273,11 @@ public:
     int m_Field8C; // +0x8C
 };
 
-void FireObject::vfunc_32(int a1)
-{
-    sub_00442090(a1);
-    if (sub_00443A00(m_Field8C)) {
-        if (!*(bool*)(sub_00443A00(m_Field8C) + 34)) goto L_42;
+void FireObject::vfunc_32(int arg0) {
+    sub_00442090(arg0);
+    if (sub_00443A00(m_Field8C) && sub_00443A00(m_Field8C)->unk22) {
         m_Field74.sub_00435F30((int)(&m_Field34));
     }
-L_42:
-    ;
 }
 
 // ============================================================================

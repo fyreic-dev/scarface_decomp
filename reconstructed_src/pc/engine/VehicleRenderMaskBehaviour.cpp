@@ -37,43 +37,34 @@ VehicleRenderMaskBehaviour* VehicleRenderMaskBehaviour::vfunc_00(int a1)
 
 // ============================================================================
 // [VERIFIED] VehicleRenderMaskBehaviour::vfunc_02 (0x004DBC80, 52 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Calls a routine on a linked entry, if one is set.
 // ============================================================================
 // bin: pc
 // va: 0x004DBC80
 // what: Calls a routine on a linked entry, if one is set.
-// tool: x86-msvc71-r001 (fine-tuned local model)
-// verify: python portal/verify.py reports/to_submit/pc_004DBC80.cpp --va 0x004DBC80 --bin pc --match 'sub_004DBC80'
-// bin: pc
-// va: 0x004DBC80
-// unit: byte twin of xb 0x000B7760 (sub_000B7760): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004DBC80.cpp --va 0x004DBC80 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_02@VehicleRenderMaskBehaviour@@|vfunc_02@VehicleRenderMaskBehaviour@' --size 52
 
-// sub_004DBC80 (0x000B7760, 52 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// unit: byte twin of xb 0x000B7760 (sub_000B7760): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 extern "C" int __cdecl sub_00443A00(int);
 extern "C" void __cdecl sub_00462370(int, int);
 
-class Class_004DBC80
-{
-public:
+class Class_004DBC80 {
+  public:
     void sub_004DBC80();
-    char m_pad00[0x8];
-    int m_Field08; // +0x08
-    int m_Field0C; // +0x0C
+    char m_pad00[0x8]; // +0x00
+    int m_Field08;     // +0x08
+    int m_Field0C;     // +0x0C
 };
 
-void Class_004DBC80::sub_004DBC80()
-{
-    if (m_Field0C) {
-        if (!sub_00443A00(m_Field08)) goto L_32;
+void Class_004DBC80::sub_004DBC80() {
+    if (m_Field0C && sub_00443A00(m_Field08)) {
         sub_00462370(m_Field0C, sub_00443A00(m_Field08) + 52);
     }
-L_32:
-    ;
 }
 
 // ============================================================================

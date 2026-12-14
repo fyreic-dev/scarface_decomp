@@ -9,16 +9,21 @@
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventCrossFade::vfunc_00 (0x006FB040, 192 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006FB040
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006FB040.cpp --va 0x006FB040 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@SeqEventCrossFade@audio@@|vfunc_00@SeqEventCrossFade@audio@' --size 192
+
 // Same machine code as audio::SeqEventCrossFade::vfunc_00 (0x002DD430), which was matched first;
 // its addresses and names were swapped for this function's.
 // audio::SeqEventCrossFade::vfunc_00 (0x006FB040, 192 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field2C
-{
+struct Field2C {
     bool sub_00700D90(int);
 };
 
@@ -30,9 +35,8 @@ extern "C" bool __stdcall sub_006F5740(int);
 
 namespace audio {
 
-class SeqEventCrossFade
-{
-public:
+class SeqEventCrossFade {
+  public:
     virtual int vfunc_00(int a1);
     char m_pad04[0x4];
     int m_Field08; // +0x08
@@ -42,29 +46,21 @@ public:
     int m_Field18; // +0x18
     int m_Field1C; // +0x1C
     char m_pad20[0x8];
-    int m_Field28; // +0x28
+    int m_Field28;     // +0x28
     Field2C m_Field2C; // +0x2C
 };
 
-int SeqEventCrossFade::vfunc_00(int a1)
-{
-    if (sub_006F5740(a1)) {
-        if (!sub_006F33D0(a1, (int)(&m_Field08))) goto L_B9;
-        if (!sub_006F33D0(a1, (int)(&m_Field0C))) goto L_B9;
-        if (!sub_006F33D0(a1, (int)(&m_Field10))) goto L_B9;
-        if (!sub_006F33D0(a1, (int)(&m_Field14))) goto L_B9;
-        if (!sub_006F3300(a1, (int)(&m_Field18))) goto L_B9;
-        if (!sub_006F3300(a1, (int)(((char*)this + 0x19)))) goto L_B9;
-        if (!sub_006ECC20(a1, (int)(&m_Field1C))) goto L_B9;
-        if (!sub_006ED500(a1, (int)(&m_Field28))) goto L_B9;
-        if (!m_Field2C.sub_00700D90(a1)) goto L_B9;
+int SeqEventCrossFade::vfunc_00(int a1) {
+    if (sub_006F5740(a1) && sub_006F33D0(a1, (int)&m_Field08) && sub_006F33D0(a1, (int)&m_Field0C) &&
+        sub_006F33D0(a1, (int)&m_Field10) && sub_006F33D0(a1, (int)&m_Field14) && sub_006F3300(a1, (int)&m_Field18) &&
+        sub_006F3300(a1, (int)(((char *)this) + 0x19)) && sub_006ECC20(a1, (int)&m_Field1C) &&
+        sub_006ED500(a1, (int)&m_Field28) && m_Field2C.sub_00700D90(a1)) {
         return 1;
     }
-L_B9:
     return 0;
 }
 
-}
+} // namespace audio
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventCrossFade::vfunc_03 (0x006FB240, 6 B)
@@ -153,15 +149,16 @@ SeqEventCrossFade* SeqEventCrossFade::vfunc_04(int a1)
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventCrossFade::vfunc_01 (0x006FB290, 194 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Loads a particle effect template and reports failure if any required read fails.
 // ============================================================================
 // bin: pc
 // va: 0x006FB290
 // what: Loads a particle effect template and reports failure if any required read fails.
-// how: read
 // tool: gpt-6.1-sol
-// verify: python portal/verify.py reports/to_submit/pc_006FB290.cpp --va 0x006FB290 --bin pc --match 'vfunc_04@ParticleEffectTemplate@pure3d@@|vfunc_04@ParticleEffectTemplate@pure3d@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006FB290.cpp --va 0x006FB290 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@ParticleEffectTemplate@pure3d@@|vfunc_04@ParticleEffectTemplate@pure3d@' --size 194
+
 // unit: same source as proto 0x002D0A90 (pure3d::ParticleEffectTemplate::vfunc_04): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
 // origin-tool: the portal's starter code (no AI) (the proto match), carried over by port_twins.py
 
@@ -207,18 +204,18 @@ public:
 int ParticleEffectTemplate::vfunc_04(void* a1)
 {
     if (sub_006F5760(a1)) {
-        if (!sub_006F33F0(a1, m_Field08)) goto L_BB;
-        if (!sub_006F33F0(a1, m_Field0C)) goto L_BB;
-        if (!sub_006F33F0(a1, m_Field10)) goto L_BB;
-        if (!sub_006F33F0(a1, m_Field14)) goto L_BB;
-        if (!sub_006F3330(a1, m_Field18)) goto L_BB;
-        if (!sub_006F3330(a1, m_Field19)) goto L_BB;
-        if (!sub_006ECBD0(a1, (int)(&m_Field1C))) goto L_BB;
-        if (!sub_006ECBD0(a1, sub_006EE9B0())) goto L_BB;
-        if (!m_Field2C.sub_00700D20(a1)) goto L_BB;
-        return 1;
+        if (!sub_006F33F0(a1, m_Field08)) return 0;
+        if (!sub_006F33F0(a1, m_Field0C)) return 0;
+        if (!sub_006F33F0(a1, m_Field10)) return 0;
+        if (!sub_006F33F0(a1, m_Field14)) return 0;
+        if (!sub_006F3330(a1, m_Field18)) return 0;
+        if (!sub_006F3330(a1, m_Field19)) return 0;
+        if (!sub_006ECBD0(a1, (int)(&m_Field1C))) return 0;
+        if (!sub_006ECBD0(a1, sub_006EE9B0())) return 0;
+        if (m_Field2C.sub_00700D20(a1)) {
+            return 1;
+        }
     }
-L_BB:
     return 0;
 }
 

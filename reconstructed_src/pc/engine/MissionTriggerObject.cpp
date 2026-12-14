@@ -216,22 +216,32 @@ void MissionTriggerObject::vfunc_32(int a1)
 
 // ============================================================================
 // [VERIFIED] MissionTriggerObject::vfunc_29 (0x00631D10, 40 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00631D10
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00631D10.cpp --va 0x00631D10 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_29@MissionTriggerObject@@|vfunc_29@MissionTriggerObject@' --size 40
+
 // Same machine code as MissionTriggerObject::vfunc_29 (0x00212F80), which was matched first;
 // its addresses and names were swapped for this function's.
 // MissionTriggerObject::vfunc_29 (0x00631D10, 40 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_004BEB00(int);
 };
 
-class MissionTriggerObject
-{
-public:
+struct Unk_00631D10 {
+    int unk00; /* off 0x0 */
+    int unk04; /* off 0x4 */
+    int unk08; /* off 0x8 */
+};
+
+class MissionTriggerObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -270,17 +280,13 @@ public:
     int m_Field74; // +0x74
 };
 
-void MissionTriggerObject::vfunc_29(int a1)
-{
-    int t1, t2;
-
-    m_Field64 = *(int*)a1;
-    m_Field68 = *(int*)(a1 + 4);
-    m_Field6C = *(int*)(a1 + 8);
-    t1 = m_Field74;
+void MissionTriggerObject::vfunc_29(int a1) {
+    Unk_00631D10 *src = (Unk_00631D10 *)a1;
+    m_Field64 = src->unk00;
+    m_Field68 = src->unk04;
+    m_Field6C = src->unk08;
     if (m_Field74) {
-        a1 = a1;
-        t2 = ((Object*)t1)->sub_004BEB00(a1);
+        ((Object *)m_Field74)->sub_004BEB00(a1);
         return;
     }
 }

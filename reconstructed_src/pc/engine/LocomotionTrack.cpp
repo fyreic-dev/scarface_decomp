@@ -9,25 +9,25 @@
 
 // ============================================================================
 // [VERIFIED] LocomotionTrack::vfunc_08 (0x0041E930, 25 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0041E930.cpp --va 0x0041E930 --bin pc --match 'vfunc_08@LocomotionTrack@@|vfunc_08@LocomotionTrack@'
 // bin: pc
 // va: 0x0041E930
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0041E930.cpp --va 0x0041E930 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@LocomotionTrack@@|vfunc_08@LocomotionTrack@' --size 25
+
 // unit: byte twin of xb 0x000E9950 (LocomotionTrack::vfunc_08): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as LocomotionTrack::vfunc_08 (Proto 0x000D72C0), which was matched first;
 // its addresses and names were swapped for this function's.
 // LocomotionTrack::vfunc_08 (Proto 0x000E9950, 25 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 extern "C" int DAT_007BB414[];
 
-class LocomotionTrack
-{
-public:
+class LocomotionTrack {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -39,17 +39,13 @@ public:
     virtual int vfunc_08(int a1);
 };
 
-int LocomotionTrack::vfunc_08(int a1)
-{
-    int r_eax;
+int LocomotionTrack::vfunc_08(int arg0) {
+    int result = 0;
 
-    r_eax = 0;
-    if (a1 >= 0) {
-        if ((unsigned int)a1 >= (unsigned int)4) goto L_16;
-        r_eax = DAT_007BB414[a1];
+    if (arg0 >= 0 && (unsigned int)arg0 < 4) {
+        result = DAT_007BB414[arg0];
     }
-L_16:
-    return r_eax;
+    return result;
 }
 
 // ============================================================================

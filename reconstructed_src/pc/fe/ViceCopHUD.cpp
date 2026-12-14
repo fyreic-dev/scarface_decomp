@@ -11,18 +11,25 @@
 
 // ============================================================================
 // [VERIFIED] ViceCopHUD::vfunc_45 (0x005B1240, 125 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005B1240
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005B1240.cpp --va 0x005B1240 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_45@ViceCopHUD@@|vfunc_45@ViceCopHUD@' --size 125
+
 // Same machine code as ViceCopHUD::vfunc_45 (0x001AE7A0), which was matched first;
 // its addresses and names were swapped for this function's.
 // ViceCopHUD::vfunc_45 (0x005B1240, 125 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00(int);
     void sub_005AAB50(int);
+    char pad_04[0x160]; /* off 0x4 */
+    bool unk164;        /* off 0x164 */
 };
 
 extern "C" char DAT_0074FF9C[];
@@ -30,9 +37,8 @@ extern "C" int DAT_00827514;
 extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
 extern "C" bool __stdcall sub_005A44F0(int);
 
-class ViceCopHUD
-{
-public:
+class ViceCopHUD {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -87,48 +93,44 @@ public:
     int m_Field84; // +0x84
 };
 
-bool ViceCopHUD::vfunc_45(int a1)
-{
-    int r_ebx, t3, t5;
+bool ViceCopHUD::vfunc_45(int a1) {
+    int value, ptr;
 
     if (sub_005A44F0(a1)) {
         return true;
     }
-    r_ebx = 0;
-    ((Object*)DAT_00827514)->sub_005AAB50(0);
-    *(bool*)(DAT_00827514 + 356) = false;
-    t3 = m_Field84;
+    ((Object *)DAT_00827514)->sub_005AAB50(0);
+    ((Object *)DAT_00827514)->unk164 = false;
+    ptr = m_Field84;
     m_Field74 = 0;
     m_Field78 = 0;
     if (m_Field84) {
-        ((Object*)t3)->vfunc_00(1);
+        ((Object *)ptr)->vfunc_00(1);
         m_Field84 = 0;
     }
-    t5 = m_Field80;
-    if (m_Field80 != r_ebx) {
-        ((Object*)t5)->vfunc_00(1);
-        m_Field80 = r_ebx;
+    value = m_Field80;
+    if (m_Field80 != 0) {
+        ((Object *)value)->vfunc_00(1);
+        m_Field80 = 0;
     }
-    sub_004922D0((int)DAT_0074FF9C, r_ebx, r_ebx, r_ebx, -1);
+    sub_004922D0((int)DAT_0074FF9C, 0, 0, 0, -1);
     return false;
 }
 
 // ============================================================================
 // [VERIFIED] ViceCopHUD::vfunc_00 (0x005B1440, 28 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005B1440.cpp --va 0x005B1440 --bin pc --match 'vfunc_00@ViceCopHUD@@|vfunc_00@ViceCopHUD@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005B1440
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005B1440.cpp --va 0x005B1440 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@ViceCopHUD@@|vfunc_00@ViceCopHUD@' --size 28
+
 // unit: same source as xb 0x001AE870 (ViceCopHUD::vfunc_00): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
-// ViceCopHUD::vfunc_00 (0x001AE870, 29 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02(int, int);
@@ -136,42 +138,44 @@ struct Object
 
 extern "C" char DAT_0074FDA4[];
 
-class ViceCopHUD
-{
-public:
+struct Unk_005B1460 {
+    char pad_00[0x18]; /* off 0x0 */
+    void *unk18;       /* off 0x18 */
+};
+
+struct Unk_005B1460_2 {
+    unsigned char unk00; /* off 0x0 */
+    char pad_01[7];      /* off 0x1 */
+};
+
+class ViceCopHUD {
+  public:
     virtual void vfunc_00();
 };
 
-void ViceCopHUD::vfunc_00()
-{
-    int r_ecx;
+void ViceCopHUD::vfunc_00() {
+    Object *obj;
 
-    r_ecx = (int)this;
-    if (!(*(unsigned char*)(r_ecx + -8) & 16)) {
-        if (!*(int*)(r_ecx + 24)) goto L_1C;
+    if ((((Unk_005B1460_2 *)this)[-1].unk00 & 16) || ((Unk_005B1460 *)this)->unk18) {
+        obj = (Object *)((Unk_005B1460 *)this)->unk18;
+        obj->vfunc_02(0, (int)DAT_0074FDA4);
     }
-    r_ecx = *(int*)(r_ecx + 24);
-    ((Object*)r_ecx)->vfunc_02(0, (int)DAT_0074FDA4);
-L_1C:
-    ;
 }
 
 // ============================================================================
 // [VERIFIED] ViceCopHUD::vfunc_01 (0x005B1460, 28 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005B1460.cpp --va 0x005B1460 --bin pc --match 'vfunc_01@ViceCopHUD@@|vfunc_01@ViceCopHUD@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005B1460
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005B1460.cpp --va 0x005B1460 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@ViceCopHUD@@|vfunc_01@ViceCopHUD@' --size 28
+
 // unit: same source as xb 0x001AE890 (ViceCopHUD::vfunc_01): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
-// ViceCopHUD::vfunc_01 (0x001AE890, 29 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -180,25 +184,29 @@ struct Object
 
 extern "C" char DAT_0074FDA4[];
 
-class ViceCopHUD
-{
-public:
+struct Unk_005B1460 {
+    char pad_00[0x18]; /* off 0x0 */
+    void *unk18;       /* off 0x18 */
+};
+
+struct Unk_005B1460_2 {
+    unsigned char unk00; /* off 0x0 */
+    char pad_01[7];      /* off 0x1 */
+};
+
+class ViceCopHUD {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
 };
 
-void ViceCopHUD::vfunc_01()
-{
-    int r_ecx;
+void ViceCopHUD::vfunc_01() {
+    Object *obj;
 
-    r_ecx = (int)this;
-    if (!(*(unsigned char*)(r_ecx + -8) & 16)) {
-        if (!*(int*)(r_ecx + 24)) goto L_1C;
+    if ((((Unk_005B1460_2 *)this)[-1].unk00 & 16) || ((Unk_005B1460 *)this)->unk18) {
+        obj = (Object *)((Unk_005B1460 *)this)->unk18;
+        obj->vfunc_03(0, (int)DAT_0074FDA4);
     }
-    r_ecx = *(int*)(r_ecx + 24);
-    ((Object*)r_ecx)->vfunc_03(0, (int)DAT_0074FDA4);
-L_1C:
-    ;
 }
 
 // ============================================================================
@@ -287,8 +295,14 @@ void* ViceCopHUD::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] ViceCopHUD::vfunc_29 (0x005D5370, 29 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005D5370
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005D5370.cpp --va 0x005D5370 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_29@ViceCopHUD@@|vfunc_29@ViceCopHUD@' --size 29
+
 // Same machine code as ViceCopHUD::vfunc_29 (0x001C21F0), which was matched first;
 // its addresses and names were swapped for this function's.
 // ViceCopHUD::vfunc_29 (0x005D5370, 29 bytes)
@@ -298,9 +312,8 @@ void* ViceCopHUD::vfunc_00()
 extern "C" int __cdecl sub_00438F20(int);
 extern "C" void __cdecl sub_005A3870(void);
 
-class ViceCopHUD
-{
-public:
+class ViceCopHUD {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -336,17 +349,16 @@ public:
     int m_Field70; // +0x70
 };
 
-int ViceCopHUD::vfunc_29()
-{
-    int r_eax;
+int ViceCopHUD::vfunc_29() {
+    int result;
 
     sub_005A3870();
-    r_eax = m_Field70;
-    if (r_eax) {
-        r_eax = sub_00438F20(r_eax);
-        m_Field6C = r_eax;
+    result = m_Field70;
+    if (result) {
+        result = sub_00438F20(result);
+        m_Field6C = result;
     }
-    return r_eax;
+    return result;
 }
 
 // ============================================================================
@@ -497,29 +509,30 @@ bool Obj_005D53E0::sub_005D53E0(int a1, int a2, int a3) {
 
 // ============================================================================
 // [VERIFIED] ViceCopHUD::vfunc_36 (0x005D5450, 71 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005D5450.cpp --va 0x005D5450 --bin pc --match 'vfunc_36@ViceCopHUD@@|vfunc_36@ViceCopHUD@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005D5450
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005D5450.cpp --va 0x005D5450 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_36@ViceCopHUD@@|vfunc_36@ViceCopHUD@' --size 71
+
 // unit: same source as xb 0x001C22C0 (ViceCopHUD::vfunc_36): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // ViceCopHUD::vfunc_36 (0x001C22C0, 72 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_005A69F0(int);
 };
 
 extern "C" int DAT_00827508;
 extern "C" bool __stdcall sub_005A42F0(int, int);
 
-class ViceCopHUD
-{
-public:
+class ViceCopHUD {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -561,18 +574,17 @@ public:
     bool m_Field7C; // +0x7C
 };
 
-bool ViceCopHUD::vfunc_36(int a1, int a2)
-{
-    if (sub_005A42F0(a1, a2)) {
+bool ViceCopHUD::vfunc_36(int arg0, int arg1) {
+    if (sub_005A42F0(arg0, arg1)) {
         return true;
     }
-    if ((unsigned char)a1) {
-        if (m_Field7C) goto L_41;
-        ((Object*)DAT_00827508)->sub_005A69F0(34);
+    if ((unsigned char)arg0) {
+        if (!m_Field7C) {
+            ((Object *)DAT_00827508)->sub_005A69F0(34);
+        }
         return false;
     }
     m_Field7C = false;
-L_41:
     return false;
 }
 

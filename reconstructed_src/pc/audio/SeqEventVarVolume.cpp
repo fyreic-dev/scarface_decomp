@@ -9,8 +9,14 @@
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventVarVolume::vfunc_01 (0x006F91F0, 52 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006F91F0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F91F0.cpp --va 0x006F91F0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@SeqEventVarVolume@audio@@|vfunc_01@SeqEventVarVolume@audio@' --size 52
+
 // Same machine code as audio::SeqEventVarVolume::vfunc_01 (0x002DB5B0), which was matched first;
 // its addresses and names were swapped for this function's.
 // audio::SeqEventVarVolume::vfunc_01 (0x006F91F0, 52 bytes)
@@ -22,26 +28,24 @@ extern "C" bool __stdcall sub_006F5760(int);
 
 namespace audio {
 
-class SeqEventVarVolume
-{
-public:
+class SeqEventVarVolume {
+  public:
     virtual void vfunc_00();
     virtual int vfunc_01(int a1);
     char m_pad04[0x4];
     int m_Field08; // +0x08
 };
 
-int SeqEventVarVolume::vfunc_01(int a1)
-{
+int SeqEventVarVolume::vfunc_01(int a1) {
     if (sub_006F5760(a1)) {
-        if (!sub_006F33F0(a1, m_Field08)) goto L_2D;
-        return 1;
+        if (sub_006F33F0(a1, m_Field08)) {
+            return 1;
+        }
     }
-L_2D:
     return 0;
 }
 
-}
+} // namespace audio
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventVarVolume::vfunc_00 (0x006F9230, 32 B)

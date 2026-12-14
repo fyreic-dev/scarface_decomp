@@ -237,24 +237,22 @@ void MissionFailHUD::vfunc_54(int a1)
 
 // ============================================================================
 // [VERIFIED] MissionFailHUD::vfunc_42 (0x005AF840, 25 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// Same machine code as MissionFailHUD::vfunc_42 (0x001ACF40), which was matched first;
-// its addresses and names were swapped for this function's.
-// MissionFailHUD::vfunc_42 (0x005AF840, 25 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// bin: pc
+// va: 0x005AF840
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005AF840.cpp --va 0x005AF840 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_42@MissionFailHUD@@|vfunc_42@MissionFailHUD@' --size 25
 
-struct Object
-{
+struct Unk_005AF840 {
     bool sub_004E87C0();
 };
 
-extern "C" int DAT_00822AF8;
+extern "C" Unk_005AF840 *DAT_00822AF8;
 
-class MissionFailHUD
-{
-public:
+class MissionFailHUD {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -300,13 +298,10 @@ public:
     virtual bool vfunc_42();
 };
 
-bool MissionFailHUD::vfunc_42()
-{
-    if (DAT_00822AF8) {
-        if (!((Object*)DAT_00822AF8)->sub_004E87C0()) goto L_16;
+bool MissionFailHUD::vfunc_42() {
+    if (DAT_00822AF8 && DAT_00822AF8->sub_004E87C0()) {
         return false;
     }
-L_16:
     return true;
 }
 

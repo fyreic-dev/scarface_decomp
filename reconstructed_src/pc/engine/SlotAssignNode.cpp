@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/SlotAssignNode.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/SlotAssignNode.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 2 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -90,5 +88,67 @@ extern "C" int __fastcall sub_0048EDF0(Obj* self, int dummy, int a1, int a2, int
   out[(unsigned short)esi] = ch;
   esi++;
   return (unsigned short)esi;
+}
+
+// ============================================================================
+// [VERIFIED] SlotAssignNode::vfunc_03 (0x0048FE20, 122 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Computes output size from required and optional child sizes plus fixed overhead, optionally registering a formatted identifier.
+// ============================================================================
+// bin: pc
+// va: 0x0048FE20
+// what: Computes output size from required and optional child sizes plus fixed overhead, optionally registering a formatted identifier.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Field1C {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual int vfunc_03(int);
+};
+
+struct Object {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual int vfunc_03(int);
+    void sub_0048F890(int, int, int);
+};
+
+extern "C" Object DAT_00815068;
+extern "C" int __cdecl sub_00498A00(int);
+
+class Class_0048FE20 {
+  public:
+    int sub_0048FE20(int input);
+    char m_pad00[0x10]; /* off 0x0 */
+    Field1C *m_Field10; /* off 0x10 */
+    Field1C *m_Field14; /* off 0x14 */
+    int m_Field18;      /* off 0x18 */
+    Field1C *m_Field1C; /* off 0x1C */
+};
+
+int Class_0048FE20::sub_0048FE20(int input) {
+    int value, temp;
+
+    value = 0;
+    if (input != 3) {
+        value = 1;
+    }
+    temp = m_Field18;
+    if (m_Field18) {
+        DAT_00815068.sub_0048F890(sub_00498A00(temp), 1, 0);
+    }
+    value += m_Field1C->vfunc_03(3);
+    if (m_Field10) {
+        value = value + m_Field10->vfunc_03(3) + 6;
+    } else {
+        value += 6;
+    }
+    if (m_Field14) {
+        value = value + m_Field14->vfunc_03(3) + 3;
+    }
+    return value + 1;
 }
 

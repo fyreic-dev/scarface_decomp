@@ -96,13 +96,16 @@ int LayeredAnimationTrack::vfunc_08(int a1)
 
 // ============================================================================
 // [VERIFIED] LayeredAnimationTrack::vfunc_20 (0x0041E4A0, 42 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0041E4A0.cpp --va 0x0041E4A0 --bin pc --match 'vfunc_20@LayeredAnimationTrack@@|vfunc_20@LayeredAnimationTrack@'
 // bin: pc
 // va: 0x0041E4A0
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0041E4A0.cpp --va 0x0041E4A0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_20@LayeredAnimationTrack@@|vfunc_20@LayeredAnimationTrack@' --size 42
+
 // unit: byte twin of xb 0x000E95B0 (LayeredAnimationTrack::vfunc_20): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as LayeredAnimationTrack::vfunc_20 (Proto 0x000D6F20), which was matched first;
 // its addresses and names were swapped for this function's.
@@ -110,16 +113,14 @@ int LayeredAnimationTrack::vfunc_08(int a1)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_0041E4A0 {
     int sub_00419470(int, int);
 };
 
 extern "C" int __cdecl sub_0043CE20(int, int);
 
-class LayeredAnimationTrack
-{
-public:
+class LayeredAnimationTrack {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -143,13 +144,12 @@ public:
     virtual int vfunc_20(int a1);
 };
 
-int LayeredAnimationTrack::vfunc_20(int a1)
-{
-    int t1;
+int LayeredAnimationTrack::vfunc_20(int arg0) {
+    int value;
 
-    t1 = sub_0043CE20(20, 10);
-    if (t1) {
-        return ((Object*)t1)->sub_00419470((int)this, a1);
+    value = sub_0043CE20(20, 10);
+    if (value) {
+        return ((Unk_0041E4A0 *)value)->sub_00419470((int)this, arg0);
     }
     return 0;
 }

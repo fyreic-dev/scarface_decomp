@@ -69,13 +69,16 @@ void Class_004C34B0::sub_004C34B0()
 
 // ============================================================================
 // [VERIFIED] WheeledLocomotion::vfunc_02 (0x004C3510, 76 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_004C3510.cpp --va 0x004C3510 --bin pc --match 'vfunc_02@WheeledLocomotion@@|vfunc_02@WheeledLocomotion@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x004C3510
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004C3510.cpp --va 0x004C3510 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_02@WheeledLocomotion@@|vfunc_02@WheeledLocomotion@' --size 76
+
 // unit: same source as xb 0x0009CC20 (WheeledLocomotion::vfunc_02): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // WheeledLocomotion::vfunc_02 (0x0009CC20, 85 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -89,6 +92,11 @@ struct Field08
 struct Object
 {
     void sub_004E1D00(int, int);
+};
+
+struct Unk_004C3510
+{
+    char pad_00[0x224]; /* off 0x00 */
 };
 
 extern "C" void __stdcall sub_00438400(int);
@@ -107,20 +115,13 @@ public:
 
 void WheeledLocomotion::vfunc_02(int a1)
 {
-    int r_ebp, r_ebx, r_edi, t4;
+    int value;
 
     sub_00438400(a1);
-    r_ebp = m_Field08->sub_004E5DD0();
-    if (r_ebp) {
-        r_edi = 0;
-        if (m_Field0C > 0) {
-            r_ebx = 0;
-            do {
-                ((Object*)m_Field10 + r_ebx)->sub_004E1D00(a1, r_ebp);
-                t4 = m_Field0C;
-                r_edi += 1;
-                r_ebx += 548;
-            } while (r_edi < t4);
+    value = m_Field08->sub_004E5DD0();
+    if (value) {
+        for (int i = 0; i < m_Field0C; i++) {
+            ((Object*)&((Unk_004C3510*)m_Field10)[i])->sub_004E1D00(a1, value);
         }
     }
 }
@@ -208,22 +209,24 @@ void WheeledLocomotion::vfunc_06(int a1)
 
 // ============================================================================
 // [VERIFIED] WheeledLocomotion::vfunc_07 (0x004C3840, 51 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x004C3840
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004C3840.cpp --va 0x004C3840 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_07@WheeledLocomotion@@|vfunc_07@WheeledLocomotion@' --size 51
+
 // Same machine code as WheeledLocomotion::vfunc_06 (PC 0x004C3730), which was matched first;
 // its addresses and names were swapped for this function's.
 // WheeledLocomotion::vfunc_07 (PC 0x004C3840, 51 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_004E38B0(int);
 };
 
-class WheeledLocomotion
-{
-public:
+class WheeledLocomotion {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -237,19 +240,16 @@ public:
     int m_Field10; // +0x10
 };
 
-void WheeledLocomotion::vfunc_07(int a1)
-{
-    int r_ebp, r_ebx, r_edi;
+void WheeledLocomotion::vfunc_07(int arg0) {
+    int i = 0;
 
-    r_edi = 0;
-    if (m_Field0C > 0) {
-        r_ebp = a1;
-        r_ebx = 0;
+    if (m_Field0C > i) {
+        int offset = 0;
         do {
-            ((Object*)m_Field10 + r_ebx)->sub_004E38B0(r_ebp);
-            r_edi += 1;
-            r_ebx += 548;
-        } while (r_edi < m_Field0C);
+            ((Object *)m_Field10 + offset)->sub_004E38B0(arg0);
+            i++;
+            offset += 548;
+        } while (i < m_Field0C);
     }
 }
 

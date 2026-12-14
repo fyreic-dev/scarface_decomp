@@ -42,28 +42,39 @@ bool NISSequencePlayAction::vfunc_04()
 
 // ============================================================================
 // [VERIFIED] NISSequencePlayAction::vfunc_08 (0x00590030, 38 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00590030.cpp --va 0x00590030 --bin pc --match 'vfunc_08@NISSequencePlayAction@@|vfunc_08@NISSequencePlayAction@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00590030
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00590030.cpp --va 0x00590030 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@NISSequencePlayAction@@|vfunc_08@NISSequencePlayAction@' --size 38
+
 // unit: same source as xb 0x0017EDF0 (NISSequencePlayAction::vfunc_08): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // NISSequencePlayAction::vfunc_08 (0x0017EDF0, 37 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_00655AA0();
+};
+
+struct Unk_00590030_2 {
+    char pad_00[0x1FC]; /* off 0x0 */
+    int unk1FC;         /* off 0x1FC */
+};
+
+struct Unk_00590030_3 {
+    char pad_00[0x24]; /* off 0x0 */
+    int unk24;         /* off 0x24 */
 };
 
 extern "C" int DAT_008251A8;
 
-class NISSequencePlayAction
-{
-public:
+class NISSequencePlayAction {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -77,18 +88,20 @@ public:
     int m_Field10; // +0x10
 };
 
-int NISSequencePlayAction::vfunc_08()
-{
-    int r_eax;
+int NISSequencePlayAction::vfunc_08() {
+    int result;
+    Unk_00590030_2 *obj;
+    Unk_00590030_3 *ptr;
 
-    r_eax = ((Object*)DAT_008251A8)->sub_00655AA0();
-    *(int*)(r_eax + 508) = 0;
-    r_eax = m_Field10;
-    if (r_eax) {
-        *(int*)(r_eax + 36) -= 1;
+    obj = (Unk_00590030_2 *)((Object *)DAT_008251A8)->sub_00655AA0();
+    obj->unk1FC = 0;
+    result = m_Field10;
+    if (result) {
+        ptr = (Unk_00590030_3 *)result;
+        ptr->unk24 -= 1;
         m_Field10 = 0;
     }
-    return r_eax;
+    return result;
 }
 
 // ============================================================================

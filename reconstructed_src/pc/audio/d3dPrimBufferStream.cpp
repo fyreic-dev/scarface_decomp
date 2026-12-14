@@ -122,12 +122,16 @@ void d3dPrimBufferStream::vfunc_00(int a1, int a2, int a3)
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimBufferStream::vfunc_11 (0x007041B0, 42 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x007041B0
-// what: 
-// tool: the portal's starter code (no AI)
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_007041B0.cpp --va 0x007041B0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_11@d3dPrimBufferStream@pure3d@@|vfunc_11@d3dPrimBufferStream@pure3d@' --size 42
+
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
 // pure3d::d3dPrimBufferStream::vfunc_11 (PC 0x007041B0, 42 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -135,11 +139,18 @@ void d3dPrimBufferStream::vfunc_00(int a1, int a2, int a3)
 
 extern "C" void __cdecl sub_00703DE0(void);
 
+struct Unk_007041B0 {
+    int unk00[1]; /* off 0x0 */
+};
+
+struct Unk_007041B0_2 {
+    int unk00[1]; /* off 0x0 */
+};
+
 namespace pure3d {
 
-class d3dPrimBufferStream
-{
-public:
+class d3dPrimBufferStream {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -158,22 +169,19 @@ public:
     int m_Field44; // +0x44
 };
 
-int d3dPrimBufferStream::vfunc_11(int a1, int a2)
-{
-    int r_eax, r_edx;
-
+int d3dPrimBufferStream::vfunc_11(int a1, int a2) {
     sub_00703DE0();
-    r_eax = a2;
-    r_edx = a1;
     if (a2 < 2) {
-        *(int*)(m_Field30 + (r_eax * 4)) = a1;
-        return r_eax;
+        Unk_007041B0 *tbl = (Unk_007041B0 *)m_Field30;
+        tbl->unk00[a2] = a1;
+        return a2;
     }
-    *(int*)(m_Field44 + (r_eax * 4) + -8) = r_edx;
-    return r_eax;
+    Unk_007041B0_2 *tbl2 = (Unk_007041B0_2 *)((int *)m_Field44 - 2);
+    tbl2->unk00[a2] = a1;
+    return a2;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimBufferStream::vfunc_13 (0x007041E0, 37 B)
@@ -225,12 +233,16 @@ int d3dPrimBufferStream::vfunc_13(float a1, float a2, int a3)
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimBufferStream::vfunc_16 (0x00704210, 21 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x00704210
-// what: 
-// tool: the portal's starter code (no AI)
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00704210.cpp --va 0x00704210 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_16@d3dPrimBufferStream@pure3d@@|vfunc_16@d3dPrimBufferStream@pure3d@' --size 21
+
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
 // pure3d::d3dPrimBufferStream::vfunc_16 (PC 0x00704210, 21 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -240,9 +252,8 @@ extern "C" void __cdecl sub_00703DE0(void);
 
 namespace pure3d {
 
-class d3dPrimBufferStream
-{
-public:
+class d3dPrimBufferStream {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -264,17 +275,16 @@ public:
     int m_Field34; // +0x34
 };
 
-int d3dPrimBufferStream::vfunc_16(int a1)
-{
-    int t2;
+int d3dPrimBufferStream::vfunc_16(int arg0) {
+    int result;
 
     sub_00703DE0();
-    t2 = m_Field34;
-    *(int*)m_Field34 = a1;
-    return t2;
+    result = m_Field34;
+    *(int *)m_Field34 = arg0;
+    return result;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimBufferStream::vfunc_09 (0x00704230, 41 B)
@@ -534,12 +544,13 @@ int d3dPrimBufferStream::vfunc_18(int a1, int a2, int a3)
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimBufferStream::vfunc_23 (0x00704360, 51 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x00704360
-// what: 
-// tool: the portal's starter code (no AI)
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00704360.cpp --va 0x00704360 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_23@d3dPrimBufferStream@pure3d@@|vfunc_23@d3dPrimBufferStream@pure3d@' --size 51
 
 // pure3d::d3dPrimBufferStream::vfunc_23 (PC 0x00704360, 51 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -549,9 +560,8 @@ extern "C" void __cdecl sub_00703DE0(void);
 
 namespace pure3d {
 
-class d3dPrimBufferStream
-{
-public:
+class d3dPrimBufferStream {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -583,41 +593,57 @@ public:
     int m_Field30; // +0x30
 };
 
-void d3dPrimBufferStream::vfunc_23(int a1, int a2)
-{
-    int t2;
+struct Unk_00704360_2 {
+    int unk00; /* off 0x0 */
+    int unk04; /* off 0x4 */
+    int unk08; /* off 0x8 */
+};
+
+struct Unk_00704360_3 {
+    int unk00; /* off 0x0 */
+    int unk04; /* off 0x4 */
+    int unk08; /* off 0x8 */
+};
+
+void d3dPrimBufferStream::vfunc_23(int a1, int a2) {
+    Unk_00704360_2 *src = (Unk_00704360_2 *)a1;
+    Unk_00704360_3 *dst;
 
     sub_00703DE0();
-    t2 = m_Field24;
-    *(int*)m_Field24 = *(int*)a1;
-    *(int*)(t2 + 4) = *(int*)(a1 + 4);
-    *(int*)(t2 + 8) = *(int*)(a1 + 8);
-    *(int*)m_Field30 = a2;
+    dst = (Unk_00704360_3 *)m_Field24;
+    dst->unk00 = src->unk00;
+    dst->unk04 = src->unk04;
+    dst->unk08 = src->unk08;
+    *(int *)m_Field30 = a2;
     sub_007037B0();
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimBufferStream::vfunc_22 (0x007043A0, 64 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x007043A0
-// what: 
-// tool: the portal's starter code (no AI)
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_007043A0.cpp --va 0x007043A0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_22@d3dPrimBufferStream@pure3d@@|vfunc_22@d3dPrimBufferStream@pure3d@' --size 64
 
 // pure3d::d3dPrimBufferStream::vfunc_22 (PC 0x007043A0, 64 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 extern "C" void __cdecl sub_00703DE0(void);
 
 namespace pure3d {
 
-class d3dPrimBufferStream
-{
-public:
+struct Unk_007043A0 {
+    int unk00; /* off 0x0 */
+    int unk04; /* off 0x4 */
+    int unk08; /* off 0x8 */
+};
+
+class d3dPrimBufferStream {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01(int, int, int);
     virtual void vfunc_02();
@@ -646,20 +672,19 @@ public:
     int m_Field24; // +0x24
 };
 
-void d3dPrimBufferStream::vfunc_22(int a1, int a2)
-{
-    int t2;
-
+void d3dPrimBufferStream::vfunc_22(int arg0, int arg1) {
     sub_00703DE0();
-    t2 = m_Field24;
-    *(int*)m_Field24 = *(int*)a1;
-    *(int*)(t2 + 4) = *(int*)(a1 + 4);
-    *(int*)(t2 + 8) = *(int*)(a1 + 8);
-    vfunc_01(*(int*)a2, *(int*)(a2 + 4), *(int*)(a2 + 8));
+    Unk_007043A0 *dst = (Unk_007043A0 *)m_Field24;
+    Unk_007043A0 *src = (Unk_007043A0 *)arg0;
+    dst->unk00 = src->unk00;
+    dst->unk04 = src->unk04;
+    dst->unk08 = src->unk08;
+    Unk_007043A0 *arg = (Unk_007043A0 *)arg1;
+    vfunc_01(arg->unk00, arg->unk04, arg->unk08);
     sub_007037B0();
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimBufferStream::vfunc_21 (0x007043E0, 59 B)

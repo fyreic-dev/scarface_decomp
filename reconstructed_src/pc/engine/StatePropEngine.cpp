@@ -11,76 +11,90 @@
 
 // ============================================================================
 // [VERIFIED] StatePropEngine::vfunc_00 (0x004ACE40, 60 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Notifies a linked object, copies a timer value from another, and sets flag bits when it reaches the threshold.
 // ============================================================================
 // bin: pc
 // va: 0x004ACE40
 // what: Notifies a linked object, copies a timer value from another, and sets flag bits when it reaches the threshold.
-// tool: claude-haiku
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004ACE40.cpp --va 0x004ACE40 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@StatePropEngine@@|vfunc_00@StatePropEngine@' --size 60
+
 extern "C" float DAT_0072F994;
 
-struct Object_004ACE40 {
-  virtual void v00();
-  virtual void v01();
-  virtual void v02();
-  virtual void v03();
-  virtual void v04();
-  virtual void v05(int a);
+struct Unk_004ACE40;
+
+struct Unk_004ACE40_2 {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05(Unk_004ACE40 *arg0);
+};
+
+struct Unk_004ACE40_3 {
+    char pad_00[0xcc]; /* off 0x0 */
+    float unkCC;       /* off 0xcc */
+};
+
+struct Unk_004ACE40 {
+    char pad_00[0xbc];     /* off 0x0 */
+    Unk_004ACE40_3 *unkBC; /* off 0xbc */
+    Unk_004ACE40_2 *unkC0; /* off 0xc0 */
+    char pad_C4[0x7c];     /* off 0xc4 */
+    float unk140;          /* off 0x140 */
+    char pad_144[0xc];     /* off 0x144 */
+    unsigned char unk150;  /* off 0x150 */
 };
 
 class Class_004ACE40 {
-public:
-  void sub_004ACE40();
+  public:
+    void sub_004ACE40();
 };
 
 void Class_004ACE40::sub_004ACE40() {
-  char* esi = (char*)this - 0x10;
-  Object_004ACE40* p = *(Object_004ACE40**)(esi + 0xc0);
-  if (p != 0) {
-    p->v05((int)esi);
-  }
-  char* c = *(char**)(esi + 0xbc);
-  float t2 = *(float*)(c + 0xcc);
-  *(float*)(esi + 0x140) = t2;
-  if (t2 >= DAT_0072F994) {
-    unsigned char t = *(unsigned char*)(esi + 0x150);
-    *(unsigned char*)(esi + 0x150) = (unsigned char)(t | 0x14);
-  }
+    Unk_004ACE40 *ptr = (Unk_004ACE40 *)((char *)this - 0x10);
+    Unk_004ACE40_2 *target = ptr->unkC0;
+    if (target != 0) {
+        target->vfunc_05(ptr);
+    }
+    float value = ptr->unkBC->unkCC;
+    ptr->unk140 = value;
+    if (value >= DAT_0072F994) {
+        ptr->unk150 |= 0x14;
+    }
 }
 
 // ============================================================================
 // [VERIFIED] StatePropEngine::vfunc_00 (0x004AD5F0, 67 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x004AD5F0
-// tool: the portal's starter code (no AI), from the starter fixes in #286
-
-// sub_004AD5F0 (PC 0x004AD5F0, 67 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004AD5F0.cpp --va 0x004AD5F0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@StatePropEngine@@|vfunc_00@StatePropEngine@' --size 67
 
 extern "C" char DAT_0073B9D8[];
 extern "C" int __cdecl sub_00443A00(int);
 extern "C" void __cdecl sub_00492520(int, int, int, int);
 extern "C" int __cdecl sub_004C0CE0(int);
 
-class Class_004AD5F0
-{
-public:
-    void sub_004AD5F0(int a1);
-    char m_pad00[0xA4];
-    int m_FieldA4; // +0xA4
+class Class_004AD5F0 {
+  public:
+    void sub_004AD5F0(int arg0);
+    char m_pad00[0xA4]; /* off 0x0 */
+    int m_FieldA4;      /* off 0xA4 */
 };
 
-void Class_004AD5F0::sub_004AD5F0(int a1)
-{
-    int t3;
+void Class_004AD5F0::sub_004AD5F0(int arg0) {
+    int result;
 
     if (sub_00443A00(m_FieldA4)) {
-        t3 = sub_00443A00(m_FieldA4);
-        sub_00492520(t3, 2, (int)DAT_0073B9D8, sub_004C0CE0(a1));
+        result = sub_00443A00(m_FieldA4);
+        sub_00492520(result, 2, (int)DAT_0073B9D8, sub_004C0CE0(arg0));
     }
 }
 

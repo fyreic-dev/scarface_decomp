@@ -126,30 +126,29 @@ DrivingRewardsObject* DrivingRewardsObject::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] DrivingRewardsObject::vfunc_29 (0x0063BE20, 54 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// Same machine code as DrivingRewardsObject::vfunc_27 (Proto 0x001E07A0), which was matched first;
-// its addresses and names were swapped for this function's.
-// DrivingRewardsObject::vfunc_29 (Proto 0x0063BE20, 54 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// bin: pc
+// va: 0x0063BE20
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0063BE20.cpp --va 0x0063BE20 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_29@DrivingRewardsObject@@|vfunc_29@DrivingRewardsObject@' --size 54
 
-struct Field30
-{
+// DrivingRewardsObject::vfunc_29 (Proto 0x0063BE20, 54 bytes)
+
+struct Field30 {
     int sub_004979A0();
     int sub_004E6DA0();
 };
 
-struct Object
-{
+struct Object {
     void sub_004E7170(int, int);
 };
 
 extern "C" void __cdecl sub_0063BDC0(int);
 
-class DrivingRewardsObject
-{
-public:
+class DrivingRewardsObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -184,14 +183,13 @@ public:
     Field30 m_Field30; // +0x30
 };
 
-void DrivingRewardsObject::vfunc_29(int a1)
-{
-    int t2;
+void DrivingRewardsObject::vfunc_29(int a1) {
+    int value;
 
     if (m_Field30.sub_004979A0()) {
-        t2 = m_Field30.sub_004E6DA0();
-        sub_0063BDC0(t2);
-        ((Object*)t2)->sub_004E7170(a1, (int)this);
+        value = m_Field30.sub_004E6DA0();
+        sub_0063BDC0(value);
+        ((Object *)value)->sub_004E7170(a1, (int)this);
     }
 }
 

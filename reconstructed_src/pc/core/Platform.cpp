@@ -40,25 +40,23 @@ void Platform::vfunc_01()
 
 // ============================================================================
 // [VERIFIED] core::Platform::vfunc_04 (0x006DF4C0, 24 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006DF4C0
-// what: 
-// tool: the portal's starter code (no AI)
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006DF4C0.cpp --va 0x006DF4C0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@Platform@core@@|vfunc_04@Platform@core@' --size 24
 
 // core::Platform::vfunc_04 (PC 0x006DF4C0, 24 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 extern "C" int DAT_0072F268;
 extern "C" int DAT_0072F288;
 
 namespace core {
 
-class Platform
-{
-public:
+class Platform {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -67,21 +65,18 @@ public:
     int m_Field04; // +0x04
 };
 
-int Platform::vfunc_04()
-{
-    int r_eax;
-
-    r_eax = m_Field04;
-    if (!r_eax) {
-        r_eax = ((int (__cdecl*)(void))DAT_0072F288)();
-        if (r_eax) goto L_17;
-        return ((int (__cdecl*)(void))DAT_0072F268)();
+int Platform::vfunc_04() {
+    int value = m_Field04;
+    if (value == 0) {
+        value = ((int(__cdecl *)(void))DAT_0072F288)();
+        if (value == 0) {
+            return ((int(__cdecl *)(void))DAT_0072F268)();
+        }
     }
-L_17:
-    return r_eax;
+    return value;
 }
 
-}
+} // namespace core
 
 // ============================================================================
 // [VERIFIED] core::Platform::vfunc_07 (0x006DF4E0, 68 B)
@@ -134,12 +129,16 @@ void Platform::vfunc_07(Class_006DF4E0_Handler* handler)
 
 // ============================================================================
 // [VERIFIED] core::Platform::vfunc_06 (0x006DF590, 50 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006DF590
-// what: 
-// tool: the portal's starter code (no AI)
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006DF590.cpp --va 0x006DF590 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_06@Platform@core@@|vfunc_06@Platform@core@' --size 50
+
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
 // core::Platform::vfunc_06 (PC 0x006DF590, 50 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -150,9 +149,13 @@ extern "C" char sub_006DF530[];
 
 namespace core {
 
-class Platform
-{
-public:
+struct Unk_006DF590_2 {
+    char pad_00[0x4]; /* off 0x0 */
+    int unk04;        /* off 0x4 */
+};
+
+class Platform {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -166,20 +169,19 @@ public:
     int m_Field10; // +0x10
 };
 
-int Platform::vfunc_06(int a1)
-{
-    int t1;
+int Platform::vfunc_06(int a1) {
+    Unk_006DF590_2 *ptr;
 
     if (!m_Field10) {
-        t1 = m_Field04;
-        if (!m_Field04) goto L_21;
-        m_Field0C = ((int (__stdcall*)(int, int, int))DAT_0072F28C)(t1, -4, (int)sub_006DF530);
+        if (m_Field04) {
+            m_Field0C = ((int(__stdcall *)(int, int, int))DAT_0072F28C)(m_Field04, -4, (int)sub_006DF530);
+        }
     }
-L_21:
-    *(int*)(a1 + 4) = m_Field10;
+    ptr = (Unk_006DF590_2 *)a1;
+    ptr->unk04 = m_Field10;
     m_Field10 = a1;
     return a1;
 }
 
-}
+} // namespace core
 

@@ -9,18 +9,19 @@
 
 // ============================================================================
 // [VERIFIED] NISRenderableAction::vfunc_07 (0x0058F800, 72 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x0058F800
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0058F800.cpp --va 0x0058F800 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_07@NISRenderableAction@@|vfunc_07@NISRenderableAction@' --size 72
 
 // sub_0058F800 (PC 0x0058F800, 72 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_0043DF20();
     void sub_0043DF40(int, int);
 };
@@ -29,22 +30,21 @@ extern "C" int DAT_0080ECF4;
 extern "C" int __cdecl sub_00466310(int, int, int, int);
 extern "C" int __cdecl sub_0047E700(int);
 
-class Class_0058F800
-{
-public:
+class Class_0058F800 {
+  public:
     bool sub_0058F800(int a1);
     char m_pad00[0x8];
     int m_Field08; // +0x08
 };
 
-bool Class_0058F800::sub_0058F800(int a1)
-{
-    int t2, t4;
+bool Class_0058F800::sub_0058F800(int a1) {
+    int value;
+    int result;
 
-    t2 = sub_0047E700(((Object*)DAT_0080ECF4)->sub_0043DF20());
-    t4 = sub_00466310(m_Field08 + 20, t2, 0, 0);
-    if (t4) {
-        ((Object*)DAT_0080ECF4)->sub_0043DF40(m_Field08 + 148, t4);
+    value = sub_0047E700(((Object *)DAT_0080ECF4)->sub_0043DF20());
+    result = sub_00466310(m_Field08 + 20, value, 0, 0);
+    if (result) {
+        ((Object *)DAT_0080ECF4)->sub_0043DF40(m_Field08 + 148, result);
     }
     return false;
 }

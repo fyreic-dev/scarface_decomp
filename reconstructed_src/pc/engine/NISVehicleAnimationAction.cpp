@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/NISVehicleAnimationAction.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/NISVehicleAnimationAction.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -73,6 +73,81 @@ extern "C" void __fastcall sub_00590F70(char* value, int unused)
         }
     }
     return;
+}
+
+// ============================================================================
+// [VERIFIED] NISVehicleAnimationAction::vfunc_01 (0x00591000, 245 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies each part after index zero from a linked animation source to the target, including 64-byte and 16-byte blocks, and marks dirty.
+// ============================================================================
+// bin: pc
+// va: 0x00591000
+// what: Copies each part after index zero from a linked animation source to the target, including 64-byte and 16-byte blocks, and marks dirty.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void *memcpy(void *d, const void *s, unsigned int n);
+extern "C" void *__fastcall sub_00636740(void *self);
+extern "C" void *__fastcall sub_004D0880(void *self);
+extern "C" void *__fastcall sub_0055EFB0(void *self);
+
+struct Unk_00591000 {
+    char pad_00[0x4c]; /* off 0x0 */
+    void *unk4c;       /* off 0x4c */
+    void *unk50;       /* off 0x50 */
+};
+
+struct Unk_00591000_2 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual int v4(int);
+    virtual void v5(int, int);
+    char pad_04[0xc];    /* off 0x4 */
+    char *unk10;         /* off 0x10 */
+    char *unk14;         /* off 0x14 */
+    char pad_18[4];      /* off 0x18 */
+    unsigned char unk1c; /* off 0x1c */
+    unsigned char unk1d; /* off 0x1d */
+};
+
+extern "C" void __fastcall sub_00591000(Unk_00591000 *self) {
+    void *ptr0 = self->unk4c;
+    if (ptr0 == 0) {
+        return;
+    }
+    if (self->unk50 == 0) {
+        return;
+    }
+    void *ptr1 = sub_00636740(ptr0);
+    if (ptr1 == 0) {
+        return;
+    }
+    Unk_00591000_2 *obj0 = (Unk_00591000_2 *)sub_004D0880(ptr1);
+    if (obj0 == 0) {
+        return;
+    }
+    Unk_00591000_2 *obj1 = (Unk_00591000_2 *)sub_0055EFB0(self->unk50);
+    if (obj1 == 0) {
+        return;
+    }
+    unsigned int i = 1;
+    if (obj1->unk1c <= 1) {
+        return;
+    }
+    int off16 = 0x10;
+    int off64 = 0x40;
+    do {
+        obj0->v5(i, obj1->v4(i));
+        memcpy(obj0->unk10 + off64, obj1->unk10 + off64, 64);
+        obj0->unk1d |= 2;
+        memcpy(obj0->unk14 + off16, obj1->unk14 + off16, 16);
+        obj0->unk1d |= 2;
+        i++;
+        off64 += 0x40;
+        off16 += 0x10;
+    } while (i < obj1->unk1c);
 }
 
 // ============================================================================

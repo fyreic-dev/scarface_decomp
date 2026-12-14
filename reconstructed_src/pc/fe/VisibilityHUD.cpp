@@ -68,16 +68,19 @@ void Class_005C2280::sub_005C2280()
 
 // ============================================================================
 // [VERIFIED] VisibilityHUD::vfunc_04 (0x005C22B0, 46 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005C22B0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005C22B0.cpp --va 0x005C22B0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@VisibilityHUD@@|vfunc_04@VisibilityHUD@' --size 46
+
 // Same machine code as VisibilityHUD::vfunc_04 (0x001C2450), which was matched first;
 // its addresses and names were swapped for this function's.
 // VisibilityHUD::vfunc_04 (0x005C22B0, 46 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -95,11 +98,20 @@ struct Object
     virtual void vfunc_14(int);
 };
 
+struct Unk_005C22B0_2 {
+    char pad_00[0x38]; /* off 0x00 */
+    Object *unk38;     /* off 0x38 */
+};
+
+struct Unk_005C22B0 {
+    char pad_00[0x2C];     /* off 0x00 */
+    Unk_005C22B0_2 *unk2C; /* off 0x2C */
+};
+
 extern "C" void __stdcall sub_005A38A0(int);
 
-class VisibilityHUD
-{
-public:
+class VisibilityHUD {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -135,16 +147,16 @@ public:
     int m_Field6C; // +0x6C
 };
 
-void VisibilityHUD::vfunc_04(int a1)
-{
-    int t4;
+void VisibilityHUD::vfunc_04(int arg0) {
+    Unk_005C22B0 *ptr;
+    Object *obj;
 
-    sub_005A38A0(a1);
+    sub_005A38A0(arg0);
     vfunc_29();
-    t4 = *(int*)(*(int*)(m_Field68 + 44) + 56);
-    m_Field6C = *(int*)(*(int*)(m_Field68 + 44) + 56);
-    a1 = 0;
-    ((Object*)t4)->vfunc_14(a1);
+    ptr = (Unk_005C22B0 *)m_Field68;
+    obj = ptr->unk2C->unk38;
+    m_Field6C = (int)obj;
+    obj->vfunc_14(0);
 }
 
 // ============================================================================
@@ -386,13 +398,16 @@ bool VisibilityHUD::vfunc_37(int a1, int a2)
 
 // ============================================================================
 // [VERIFIED] VisibilityHUD::vfunc_44 (0x005C2670, 77 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005C2670.cpp --va 0x005C2670 --bin pc --match 'vfunc_44@VisibilityHUD@@|vfunc_44@VisibilityHUD@'
 // bin: pc
 // va: 0x005C2670
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005C2670.cpp --va 0x005C2670 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_44@VisibilityHUD@@|vfunc_44@VisibilityHUD@' --size 77
+
 // unit: same source as xb 0x001C2710 (VisibilityHUD::vfunc_44): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // VisibilityHUD::vfunc_44 (0x001C2710, 75 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -476,14 +491,14 @@ public:
 
 bool VisibilityHUD::vfunc_44(int a1)
 {
-    int t2;
+    int value;
 
     if (sub_005A3D20(a1)) {
         return true;
     }
-    t2 = m_Field70;
+    value = m_Field70;
     m_Field6C->vfunc_14(((float)m_Field70) / (((float)m_Field74) * DAT_0072FA30));
-    m_Field70 = t2;
+    m_Field70 = value;
     return false;
 }
 

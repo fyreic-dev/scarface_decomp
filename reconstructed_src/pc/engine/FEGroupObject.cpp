@@ -240,21 +240,24 @@ void FEGroupObject::vfunc_17(bool a1)
 
 // ============================================================================
 // [VERIFIED] FEGroupObject::vfunc_34 (0x00438B30, 15 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00438B30.cpp --va 0x00438B30 --bin pc --match 'vfunc_34@FEGroupObject@@|vfunc_34@FEGroupObject@'
 // bin: pc
 // va: 0x00438B30
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00438B30.cpp --va 0x00438B30 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_34@FEGroupObject@@|vfunc_34@FEGroupObject@' --size 15
+
 // unit: byte twin of xb 0x00023B90 (FEGroupObject::vfunc_34): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
-// FEGroupObject::vfunc_34 (0x00023B90, 15 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+struct Unk_00438B30 {
+    char pad_00[0x13]; /* off 0x0 */
+    bool unk13;        /* off 0x13 */
+};
 
-class FEGroupObject
-{
-public:
+class FEGroupObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -294,13 +297,12 @@ public:
     int m_Field40; // +0x40
 };
 
-int FEGroupObject::vfunc_34(int a1)
-{
-    int t1;
+int FEGroupObject::vfunc_34(int arg0) {
+    Unk_00438B30 *ptr = (Unk_00438B30 *)m_Field40;
+    bool *out = (bool *)arg0;
 
-    t1 = m_Field40;
-    *(bool*)a1 = *(bool*)(m_Field40 + 19);
-    return t1;
+    *out = ptr->unk13;
+    return (int)ptr;
 }
 
 // ============================================================================
@@ -334,32 +336,32 @@ FEGroupObject* FEGroupObject::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] FEGroupObject::vfunc_30 (0x00441B30, 46 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00441B30.cpp --va 0x00441B30 --bin pc --match 'vfunc_30@FEGroupObject@@|vfunc_30@FEGroupObject@'
 // bin: pc
 // va: 0x00441B30
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00441B30.cpp --va 0x00441B30 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_30@FEGroupObject@@|vfunc_30@FEGroupObject@' --size 46
+
 // unit: byte twin of xb 0x00029060 (FEGroupObject::vfunc_30): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // FEGroupObject::vfunc_30 (0x00029060, 46 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field30
-{
+struct Field30 {
     void sub_004C03E0(int);
 };
 
-struct Object
-{
+struct Object {
     int sub_004439C0();
     void sub_00443F20(int);
 };
 
-class FEGroupObject
-{
-public:
+class FEGroupObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -395,15 +397,13 @@ public:
     Field30 m_Field30; // +0x30
 };
 
-void FEGroupObject::vfunc_30(int a1)
-{
+void FEGroupObject::vfunc_30(int a1) {
     if (a1) {
-        if (((Object*)a1)->sub_004439C0() != (int)this) goto L_29;
-        m_Field30.sub_004C03E0(a1);
-        ((Object*)a1)->sub_00443F20(0);
+        if (((Object *)a1)->sub_004439C0() == (int)this) {
+            m_Field30.sub_004C03E0(a1);
+            ((Object *)a1)->sub_00443F20(0);
+        }
     }
-L_29:
-    ;
 }
 
 // ============================================================================
@@ -505,20 +505,22 @@ void FEGroupObject::vfunc_31()
 
 // ============================================================================
 // [VERIFIED] FEGroupObject::vfunc_19 (0x00442860, 51 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00442860.cpp --va 0x00442860 --bin pc --match 'vfunc_19@FEGroupObject@@|vfunc_19@FEGroupObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00442860
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00442860.cpp --va 0x00442860 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_19@FEGroupObject@@|vfunc_19@FEGroupObject@' --size 51
+
 // unit: same source as xb 0x00029BF0 (FEGroupObject::vfunc_19): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // FEGroupObject::vfunc_19 (0x00029BF0, 49 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -541,9 +543,8 @@ struct Object
     virtual void vfunc_19(int);
 };
 
-class FEGroupObject
-{
-public:
+class FEGroupObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -570,38 +571,39 @@ public:
     short m_Field38; // +0x38
 };
 
-bool FEGroupObject::vfunc_19(int a1)
-{
-    int r_ebp, r_ebx, r_esi;
+bool FEGroupObject::vfunc_19(int a1) {
+    int count;
+    int index;
 
-    r_ebx = m_Field38;
-    r_esi = 0;
-    if (r_ebx > 0) {
-        r_ebp = a1;
+    count = m_Field38;
+    index = 0;
+    if (count > 0) {
         do {
-            ((Object*)*(int*)(m_Field30 + (((short)((unsigned short)r_esi)) * 4)))->vfunc_19(r_ebp);
-            r_esi += 1;
-        } while (r_esi < r_ebx);
+            ((Object *)*(int *)(m_Field30 + (((short)((unsigned short)index)) * 4)))->vfunc_19(a1);
+            index += 1;
+        } while (index < count);
     }
     return true;
 }
 
 // ============================================================================
 // [VERIFIED] FEGroupObject::vfunc_10 (0x004428A0, 41 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_004428A0.cpp --va 0x004428A0 --bin pc --match 'vfunc_10@FEGroupObject@@|vfunc_10@FEGroupObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x004428A0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004428A0.cpp --va 0x004428A0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_10@FEGroupObject@@|vfunc_10@FEGroupObject@' --size 41
+
 // unit: same source as xb 0x00029C30 (FEGroupObject::vfunc_10): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // FEGroupObject::vfunc_10 (0x00029C30, 39 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -615,9 +617,8 @@ struct Object
     virtual void vfunc_10();
 };
 
-class FEGroupObject
-{
-public:
+class FEGroupObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -635,36 +636,37 @@ public:
     short m_Field38; // +0x38
 };
 
-void FEGroupObject::vfunc_10()
-{
-    int r_ebx, r_esi;
+void FEGroupObject::vfunc_10() {
+    int count, index;
 
-    r_ebx = m_Field38;
-    r_esi = 0;
-    if (r_ebx > 0) {
+    count = m_Field38;
+    index = 0;
+    if (count > 0) {
         do {
-            ((Object*)*(int*)(m_Field30 + (((short)((unsigned short)r_esi)) * 4)))->vfunc_10();
-            r_esi += 1;
-        } while (r_esi < r_ebx);
+            ((Object *)*(int *)(m_Field30 + (((short)((unsigned short)index)) * 4)))->vfunc_10();
+            index += 1;
+        } while (index < count);
     }
 }
 
 // ============================================================================
 // [VERIFIED] FEGroupObject::vfunc_11 (0x004428D0, 41 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_004428D0.cpp --va 0x004428D0 --bin pc --match 'vfunc_11@FEGroupObject@@|vfunc_11@FEGroupObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x004428D0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004428D0.cpp --va 0x004428D0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_11@FEGroupObject@@|vfunc_11@FEGroupObject@' --size 41
+
 // unit: same source as xb 0x00029C60 (FEGroupObject::vfunc_11): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // FEGroupObject::vfunc_11 (0x00029C60, 39 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -679,9 +681,8 @@ struct Object
     virtual void vfunc_11();
 };
 
-class FEGroupObject
-{
-public:
+class FEGroupObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -700,36 +701,37 @@ public:
     short m_Field38; // +0x38
 };
 
-void FEGroupObject::vfunc_11()
-{
-    int r_ebx, r_esi;
+void FEGroupObject::vfunc_11() {
+    int count, index;
 
-    r_ebx = m_Field38;
-    r_esi = 0;
-    if (r_ebx > 0) {
+    count = m_Field38;
+    index = 0;
+    if (count > 0) {
         do {
-            ((Object*)*(int*)(m_Field30 + (((short)((unsigned short)r_esi)) * 4)))->vfunc_11();
-            r_esi += 1;
-        } while (r_esi < r_ebx);
+            ((Object *)*(int *)(m_Field30 + (((short)((unsigned short)index)) * 4)))->vfunc_11();
+            index += 1;
+        } while (index < count);
     }
 }
 
 // ============================================================================
 // [VERIFIED] FEGroupObject::vfunc_12 (0x00442900, 49 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00442900.cpp --va 0x00442900 --bin pc --match 'vfunc_12@FEGroupObject@@|vfunc_12@FEGroupObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00442900
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00442900.cpp --va 0x00442900 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_12@FEGroupObject@@|vfunc_12@FEGroupObject@' --size 49
+
 // unit: same source as xb 0x00029C90 (FEGroupObject::vfunc_12): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // FEGroupObject::vfunc_12 (0x00029C90, 47 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -745,9 +747,8 @@ struct Object
     virtual void vfunc_12(int);
 };
 
-class FEGroupObject
-{
-public:
+class FEGroupObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -767,18 +768,17 @@ public:
     short m_Field38; // +0x38
 };
 
-void FEGroupObject::vfunc_12(int a1)
-{
-    int r_ebp, r_ebx, r_esi;
+void FEGroupObject::vfunc_12(int a1) {
+    int count;
+    int index;
 
-    r_ebx = m_Field38;
-    r_esi = 0;
-    if (r_ebx > 0) {
-        r_ebp = a1;
+    count = m_Field38;
+    index = 0;
+    if (count > 0) {
         do {
-            ((Object*)*(int*)(m_Field30 + (((short)((unsigned short)r_esi)) * 4)))->vfunc_12(r_ebp);
-            r_esi += 1;
-        } while (r_esi < r_ebx);
+            ((Object *)*(int *)(m_Field30 + (((short)((unsigned short)index)) * 4)))->vfunc_12(a1);
+            index += 1;
+        } while (index < count);
     }
 }
 
@@ -881,13 +881,16 @@ void FEGroupObject::vfunc_24(int a1)
 
 // ============================================================================
 // [VERIFIED] FEGroupObject::vfunc_25 (0x00442BA0, 41 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00442BA0.cpp --va 0x00442BA0 --bin pc --match 'vfunc_25@FEGroupObject@@|vfunc_25@FEGroupObject@'
 // bin: pc
 // va: 0x00442BA0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00442BA0.cpp --va 0x00442BA0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_25@FEGroupObject@@|vfunc_25@FEGroupObject@' --size 41
+
 // unit: byte twin of xb 0x00029F10 (FEGroupObject::vfunc_25): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as FEGroupObject::vfunc_23 (Proto 0x00027760), which was matched first;
 // its addresses and names were swapped for this function's.
@@ -899,9 +902,8 @@ void FEGroupObject::vfunc_24(int a1)
 extern "C" int __cdecl sub_004439C0(void);
 extern "C" bool __cdecl sub_00445920(int, int, int);
 
-class FEGroupObject
-{
-public:
+class FEGroupObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -930,19 +932,14 @@ public:
     virtual bool vfunc_25(int a1);
 };
 
-bool FEGroupObject::vfunc_25(int a1)
-{
-    int r_ecx, r_esi, t1;
+bool FEGroupObject::vfunc_25(int a1) {
+    int value;
 
-    r_ecx = (int)this;
-    r_esi = (int)this;
-    t1 = sub_004439C0();
-    r_ecx = a1;
-    if (t1 == a1) {
+    value = sub_004439C0();
+    if (value == a1) {
         return true;
     }
-    r_esi += 32;
-    return sub_00445920(r_ecx, r_esi, 8);
+    return sub_00445920(a1, (int)this + 32, 8);
 }
 
 // ============================================================================

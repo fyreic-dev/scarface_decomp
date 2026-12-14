@@ -9,17 +9,25 @@
 
 // ============================================================================
 // [VERIFIED] VehicleSelectionHUD::VehicleSelectionHUDMenuItem::vfunc_05 (0x005B1D80, 54 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005B1D80.cpp --va 0x005B1D80 --bin pc --match 'vfunc_05@VehicleSelectionHUDMenuItem@VehicleSelectionHUD@@|vfunc_05@VehicleSelectionHUDMenuItem@VehicleSelectionHUD@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005B1D80
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005B1D80.cpp --va 0x005B1D80 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@VehicleSelectionHUDMenuItem@VehicleSelectionHUD@@|vfunc_05@VehicleSelectionHUDMenuItem@VehicleSelectionHUD@' --size 54
+
 // unit: same source as xb 0x001AF040 (VehicleSelectionHUD::VehicleSelectionHUDMenuItem::vfunc_05): its verified C++ with the addresses renamed; the PC row gives other bytes than the Xbox one (portal/scripts/families/pc_port_at.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // VehicleSelectionHUD::VehicleSelectionHUDMenuItem::vfunc_05 (0x001AF040, 55 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Unk_005B1D80
+{
+    char pad_00[8]; // +0x00
+    int unk08;      // +0x08
+    int unk0C;      // +0x0C
+};
 
 struct Field34
 {
@@ -83,17 +91,16 @@ public:
     Field34* m_Field34; // +0x34
 };
 
-int VehicleSelectionHUDMenuItem::vfunc_05(int a1)
+int VehicleSelectionHUDMenuItem::vfunc_05(int arg0)
 {
-    int r_eax, t1;
-
-    r_eax = *(int*)(a1 + 8);
-    t1 = *(int*)(a1 + 12);
+    Unk_005B1D80* ptr = (Unk_005B1D80*)arg0;
+    int result = ptr->unk08;
+    int value = ptr->unk0C;
     if (m_Field34) {
-        r_eax = sub_00491A70((int)DAT_00750214, t1, r_eax);
-        r_eax = m_Field34->vfunc_39(r_eax, 0, 0);
+        result = sub_00491A70((int)DAT_00750214, value, result);
+        result = m_Field34->vfunc_39(result, 0, 0);
     }
-    return r_eax;
+    return result;
 }
 
 }
@@ -308,16 +315,21 @@ void VehicleSelectionHUD::VehicleSelectionHUDMenuItem::sub_005B4020()
 
 // ============================================================================
 // [VERIFIED] VehicleSelectionHUD::VehicleSelectionHUDMenuItem::vfunc_03 (0x005B68A0, 42 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005B68A0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005B68A0.cpp --va 0x005B68A0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@VehicleSelectionHUDMenuItem@VehicleSelectionHUD@@|vfunc_03@VehicleSelectionHUDMenuItem@VehicleSelectionHUD@' --size 42
+
 // Same machine code as VehicleSelectionHUD::VehicleSelectionHUDMenuItem::vfunc_03 (0x001AF080), which was matched first;
 // its addresses and names were swapped for this function's.
 // VehicleSelectionHUD::VehicleSelectionHUDMenuItem::vfunc_03 (0x005B68A0, 42 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -340,9 +352,8 @@ struct Object
 
 namespace VehicleSelectionHUD {
 
-class VehicleSelectionHUDMenuItem
-{
-public:
+class VehicleSelectionHUDMenuItem {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -354,20 +365,20 @@ public:
     int m_Field34; // +0x34
 };
 
-void VehicleSelectionHUDMenuItem::vfunc_03(int a1)
-{
-    int t1, t3;
+void VehicleSelectionHUDMenuItem::vfunc_03(int a1) {
+    int ptr_34;
+    int ptr_30;
 
-    t1 = m_Field34;
+    ptr_34 = m_Field34;
     if (m_Field34) {
-        ((Object*)t1)->vfunc_17(a1);
+        ((Object *)ptr_34)->vfunc_17(a1);
     }
-    t3 = m_Field30;
+    ptr_30 = m_Field30;
     if (m_Field30) {
-        ((Object*)t3)->vfunc_17(a1);
+        ((Object *)ptr_30)->vfunc_17(a1);
     }
     m_Field05 = (unsigned char)a1;
 }
 
-}
+} // namespace VehicleSelectionHUD
 

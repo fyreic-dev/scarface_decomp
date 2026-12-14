@@ -9,16 +9,21 @@
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventVarTempo::vfunc_01 (0x006F93E0, 65 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006F93E0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F93E0.cpp --va 0x006F93E0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@SeqEventVarTempo@audio@@|vfunc_01@SeqEventVarTempo@audio@' --size 65
+
 // Same machine code as audio::SeqEventVarTempo::vfunc_01 (0x002DB7A0), which was matched first;
 // its addresses and names were swapped for this function's.
 // audio::SeqEventVarTempo::vfunc_01 (0x006F93E0, 65 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field08
-{
+struct Field08 {
     bool sub_00700CE0(int);
 };
 
@@ -27,9 +32,8 @@ extern "C" bool __stdcall sub_006F5760(int);
 
 namespace audio {
 
-class SeqEventVarTempo
-{
-public:
+class SeqEventVarTempo {
+  public:
     virtual void vfunc_00();
     virtual int vfunc_01(int a1);
     char m_pad04[0x4];
@@ -38,31 +42,36 @@ public:
     int m_Field10; // +0x10
 };
 
-int SeqEventVarTempo::vfunc_01(int a1)
-{
+int SeqEventVarTempo::vfunc_01(int a1) {
     if (sub_006F5760(a1)) {
-        if (!m_Field08.sub_00700CE0(a1)) goto L_3A;
-        if (!sub_006F33F0(a1, m_Field10)) goto L_3A;
-        return 1;
+        if (m_Field08.sub_00700CE0(a1)) {
+            if (sub_006F33F0(a1, m_Field10)) {
+                return 1;
+            }
+        }
     }
-L_3A:
     return 0;
 }
 
-}
+} // namespace audio
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventVarTempo::vfunc_00 (0x006F9430, 65 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006F9430
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F9430.cpp --va 0x006F9430 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@SeqEventVarTempo@audio@@|vfunc_00@SeqEventVarTempo@audio@' --size 65
+
 // Same machine code as audio::SeqEventVarTempo::vfunc_00 (0x002DB7F0), which was matched first;
 // its addresses and names were swapped for this function's.
 // audio::SeqEventVarTempo::vfunc_00 (0x006F9430, 65 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field08
-{
+struct Field08 {
     bool sub_00700CA0(int);
 };
 
@@ -71,26 +80,25 @@ extern "C" bool __stdcall sub_006F5740(int);
 
 namespace audio {
 
-class SeqEventVarTempo
-{
-public:
+class SeqEventVarTempo {
+  public:
     virtual int vfunc_00(int a1);
     char m_pad04[0x4];
     Field08 m_Field08; // +0x08
 };
 
-int SeqEventVarTempo::vfunc_00(int a1)
-{
+int SeqEventVarTempo::vfunc_00(int a1) {
     if (sub_006F5740(a1)) {
-        if (!m_Field08.sub_00700CA0(a1)) goto L_3A;
-        if (!sub_006F33D0(a1, (int)this + 16)) goto L_3A;
-        return 1;
+        if (m_Field08.sub_00700CA0(a1)) {
+            if (sub_006F33D0(a1, (int)this + 16)) {
+                return 1;
+            }
+        }
     }
-L_3A:
     return 0;
 }
 
-}
+} // namespace audio
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventVarTempo::vfunc_03 (0x006F94B0, 6 B)

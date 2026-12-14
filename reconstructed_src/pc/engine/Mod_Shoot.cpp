@@ -11,35 +11,38 @@
 
 // ============================================================================
 // [VERIFIED] AICommandMods::Mod_Shoot::vfunc_01 (0x00543100, 50 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Records a field from the argument object when a flag is set and asks it to switch to state 4 if the value is below 4.
 // ============================================================================
 // bin: pc
 // va: 0x00543100
 // what: Records a field from the argument object when a flag is set and asks it to switch to state 4 if the value is below 4.
-// tool: claude-haiku
-class Obj_00543100
-{
-public:
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00543100.cpp --va 0x00543100 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@Mod_Shoot@AICommandMods@@|vfunc_01@Mod_Shoot@AICommandMods@' --size 50
+
+class Unk_00543100 {
+  public:
     void sub_00577040(int, int);
+    char pad_00[0xAC]; /* off 0x0 */
+    int unkAC;         /* off 0xAC */
 };
 
-class Class_00543100
-{
-public:
-    void sub_00543100(int a1, int a2);
-    char m_pad00[0x8];
-    int m_Field08; // +0x08
-    bool m_Field0C; // +0x0C
+class Class_00543100 {
+  public:
+    void sub_00543100(int arg0, int arg1);
+    char m_pad00[0x8]; // +0x00
+    int m_Field08;     // +0x08
+    bool m_Field0C;    // +0x0C
 };
 
-void Class_00543100::sub_00543100(int a1, int a2)
-{
+void Class_00543100::sub_00543100(int arg0, int arg1) {
     if (m_Field0C) {
-        int t1 = *(int*)(a2 + 0xac);
-        m_Field08 = t1;
-        if (t1 < 4) {
-            ((Obj_00543100*)a2)->sub_00577040(4, 0);
+        Unk_00543100 *ptr = (Unk_00543100 *)arg1;
+        int value = ptr->unkAC;
+        m_Field08 = value;
+        if (value < 4) {
+            ptr->sub_00577040(4, 0);
         }
     }
 }

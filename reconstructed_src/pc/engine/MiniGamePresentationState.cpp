@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MiniGamePresentationState.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MiniGamePresentationState.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 9 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -11,15 +9,13 @@
 
 // ============================================================================
 // [VERIFIED] MiniGamePresentationState::vfunc_06 (0x004F2100, 228 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x004F2100
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
-
-// sub_004F2100 (PC 0x004F2100, 228 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004F2100.cpp --va 0x004F2100 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_06@MiniGamePresentationState@@|vfunc_06@MiniGamePresentationState@' --size 228
 
 extern "C" char DAT_0073D8E8[];
 extern "C" char DAT_0073D904[];
@@ -27,76 +23,59 @@ extern "C" char DAT_0073D920[];
 extern "C" char DAT_0073D93C[];
 extern "C" char DAT_0073D954[];
 extern "C" char DAT_0073D970[];
-extern "C" int __cdecl sub_004922D0(int, int, int, int, int);
+extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
 
-class Class_004F2100
-{
-public:
-    int sub_004F2100();
+class Class_004F2100 {
+  public:
+    void sub_004F2100();
     char m_pad00[0x8];
     int m_Field08; // +0x08
     int m_Field0C; // +0x0C
 };
 
-int Class_004F2100::sub_004F2100()
-{
-    int r_eax;
+void Class_004F2100::sub_004F2100() {
+    int value;
 
-    r_eax = m_Field0C;
-    switch (r_eax) {
+    value = m_Field0C;
+    switch ((unsigned int)value) {
     case 0:
-        goto L_16;
+        sub_004922D0((int)DAT_0073D970, 0, 0, 0, -1);
+        m_Field08 = 4;
+        return;
     case 1:
-        goto L_34;
+        sub_004922D0((int)DAT_0073D954, 0, 0, 0, -1);
+        m_Field08 = 4;
+        return;
     case 2:
-        goto L_52;
+        sub_004922D0((int)DAT_0073D93C, 0, 0, 0, -1);
+        m_Field08 = 4;
+        return;
     case 3:
-        goto L_70;
+        sub_004922D0((int)DAT_0073D920, 0, 0, 0, -1);
+        m_Field08 = 4;
+        return;
     case 4:
-        goto L_8E;
+        sub_004922D0((int)DAT_0073D904, 0, 0, 0, -1);
+        m_Field08 = 4;
+        return;
     case 5:
-        goto L_AC;
-    default:
-        goto L_C1;
+        sub_004922D0((int)DAT_0073D8E8, 0, 0, 0, -1);
     }
-L_16:
-    r_eax = sub_004922D0((int)DAT_0073D970, 0, 0, 0, -1);
     m_Field08 = 4;
-    return r_eax;
-L_34:
-    r_eax = sub_004922D0((int)DAT_0073D954, 0, 0, 0, -1);
-    m_Field08 = 4;
-    return r_eax;
-L_52:
-    r_eax = sub_004922D0((int)DAT_0073D93C, 0, 0, 0, -1);
-    m_Field08 = 4;
-    return r_eax;
-L_70:
-    r_eax = sub_004922D0((int)DAT_0073D920, 0, 0, 0, -1);
-    m_Field08 = 4;
-    return r_eax;
-L_8E:
-    r_eax = sub_004922D0((int)DAT_0073D904, 0, 0, 0, -1);
-    m_Field08 = 4;
-    return r_eax;
-L_AC:
-    r_eax = sub_004922D0((int)DAT_0073D8E8, 0, 0, 0, -1);
-L_C1:
-    m_Field08 = 4;
-    return r_eax;
 }
 
 // ============================================================================
 // [VERIFIED] MiniGamePresentationState::vfunc_08 (0x004F21F0, 196 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x004F21F0
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004F21F0.cpp --va 0x004F21F0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@MiniGamePresentationState@@|vfunc_08@MiniGamePresentationState@' --size 196
 
 // sub_004F21F0 (PC 0x004F21F0, 196 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// Polished: the goto jump table is a switch with breaks; neutral locals.
 
 extern "C" char DAT_0073D990[];
 extern "C" char DAT_0073D9AC[];
@@ -105,57 +84,40 @@ extern "C" char DAT_0073D9DC[];
 extern "C" char DAT_0073D9F4[];
 extern "C" int __cdecl sub_004922D0(int, int, int, int, int);
 
-class Class_004F21F0
-{
-public:
+class Class_004F21F0 {
+  public:
     int sub_004F21F0();
     char m_pad00[0x8];
     int m_Field08; // +0x08
     int m_Field0C; // +0x0C
 };
 
-int Class_004F21F0::sub_004F21F0()
-{
-    int r_eax;
+int Class_004F21F0::sub_004F21F0() {
+    int result;
 
-    r_eax = m_Field0C;
-    switch (r_eax) {
+    result = m_Field0C;
+    switch (result) {
     case 0:
-        goto L_16;
+        result = sub_004922D0((int)DAT_0073D9F4, 0, 0, 0, -1);
+        break;
     case 1:
-        goto L_34;
+        result = sub_004922D0((int)DAT_0073D9DC, 0, 0, 0, -1);
+        break;
     case 2:
-        goto L_52;
-    case 3:
-        goto L_A3;
+        result = sub_004922D0((int)DAT_0073D9C8, 0, 0, 0, -1);
+        break;
     case 4:
-        goto L_70;
+        result = sub_004922D0((int)DAT_0073D9AC, 0, 0, 0, -1);
+        break;
     case 5:
-        goto L_8E;
+        result = sub_004922D0((int)DAT_0073D990, 0, 0, 0, -1);
+        break;
     default:
-        goto L_A3;
+        /* case 3 and out-of-range values keep the stored value as the result */
+        break;
     }
-L_16:
-    r_eax = sub_004922D0((int)DAT_0073D9F4, 0, 0, 0, -1);
     m_Field08 = 6;
-    return r_eax;
-L_34:
-    r_eax = sub_004922D0((int)DAT_0073D9DC, 0, 0, 0, -1);
-    m_Field08 = 6;
-    return r_eax;
-L_52:
-    r_eax = sub_004922D0((int)DAT_0073D9C8, 0, 0, 0, -1);
-    m_Field08 = 6;
-    return r_eax;
-L_70:
-    r_eax = sub_004922D0((int)DAT_0073D9AC, 0, 0, 0, -1);
-    m_Field08 = 6;
-    return r_eax;
-L_8E:
-    r_eax = sub_004922D0((int)DAT_0073D990, 0, 0, 0, -1);
-L_A3:
-    m_Field08 = 6;
-    return r_eax;
+    return result;
 }
 
 // ============================================================================
@@ -208,89 +170,145 @@ void MiniGamePresentationState::vfunc_10()
 
 // ============================================================================
 // [VERIFIED] MiniGamePresentationState::vfunc_12 (0x004F22F0, 316 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x004F22F0
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004F22F0.cpp --va 0x004F22F0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_12@MiniGamePresentationState@@|vfunc_12@MiniGamePresentationState@' --size 316
 
-// sub_004F22F0 (PC 0x004F22F0, 316 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-extern "C" char DAT_0073DA28[];
-extern "C" char DAT_0073DA48[];
-extern "C" char DAT_0073DA64[];
-extern "C" char DAT_0073DA80[];
-extern "C" char DAT_0073DA9C[];
-extern "C" char DAT_0073DAB4[];
-extern "C" char DAT_0073DAC8[];
-extern "C" char DAT_0073DAE4[];
-extern "C" char DAT_0073DAFC[];
 extern "C" char DAT_0073DB1C[];
-extern "C" int __cdecl sub_004922D0(int, int, int, int, int);
+extern "C" char DAT_0073DAFC[];
+extern "C" char DAT_0073DAE4[];
+extern "C" char DAT_0073DAC8[];
+extern "C" char DAT_0073DAB4[];
+extern "C" char DAT_0073DA9C[];
+extern "C" char DAT_0073DA80[];
+extern "C" char DAT_0073DA64[];
+extern "C" char DAT_0073DA48[];
+extern "C" char DAT_0073DA28[];
+extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
 
-class Class_004F22F0
-{
-public:
-    int sub_004F22F0();
+class Class_004F22F0 {
+  public:
+    void sub_004F22F0();
     char m_pad00[0x8];
     int m_Field08; // +0x08
     int m_Field0C; // +0x0C
 };
 
-int Class_004F22F0::sub_004F22F0()
-{
-    int r_eax;
+void Class_004F22F0::sub_004F22F0() {
+    int value;
 
-    r_eax = m_Field0C;
-    switch (r_eax) {
+    value = m_Field0C;
+    switch ((unsigned int)value) {
     case 0:
         sub_004922D0((int)DAT_0073DB1C, 0, 0, 0, -1);
-        r_eax = sub_004922D0((int)DAT_0073DAFC, 0, 0, 0, -1);
+        sub_004922D0((int)DAT_0073DAFC, 0, 0, 0, -1);
         m_Field08 = 10;
-        return r_eax;
+        return;
     case 1:
         sub_004922D0((int)DAT_0073DAE4, 0, 0, 0, -1);
-        r_eax = sub_004922D0((int)DAT_0073DAC8, 0, 0, 0, -1);
+        sub_004922D0((int)DAT_0073DAC8, 0, 0, 0, -1);
         m_Field08 = 10;
-        return r_eax;
+        return;
     case 2:
         sub_004922D0((int)DAT_0073DAB4, 0, 0, 0, -1);
-        r_eax = sub_004922D0((int)DAT_0073DA9C, 0, 0, 0, -1);
+        sub_004922D0((int)DAT_0073DA9C, 0, 0, 0, -1);
         m_Field08 = 10;
-        return r_eax;
+        return;
     case 3:
-        r_eax = sub_004922D0((int)DAT_0073DA80, 0, 0, 0, -1);
+        sub_004922D0((int)DAT_0073DA80, 0, 0, 0, -1);
         m_Field08 = 10;
-        return r_eax;
+        return;
     case 4:
         sub_004922D0((int)DAT_0073DA64, 0, 0, 0, -1);
-        r_eax = sub_004922D0((int)DAT_0073DA48, 0, 0, 0, -1);
+        sub_004922D0((int)DAT_0073DA48, 0, 0, 0, -1);
         m_Field08 = 10;
-        return r_eax;
+        return;
     case 5:
         sub_004922D0((int)DAT_0073DA64, 0, 0, 0, -1);
-        r_eax = sub_004922D0((int)DAT_0073DA28, 0, 0, 0, -1);
-    default:
-        goto L_11B;
+        sub_004922D0((int)DAT_0073DA28, 0, 0, 0, -1);
     }
-L_11B:
     m_Field08 = 10;
-    return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] MiniGamePresentationState::vfunc_04 (0x004F2FC0, 316 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When two global progress values match, creates a named heap, evaluates mode-selected console commands, and sets state to 2.
+// ============================================================================
+// bin: pc
+// va: 0x004F2FC0
+// what: When two global progress values match, creates a named heap, evaluates mode-selected console commands, and sets state to 2.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Ctx { int pad[5]; int f14; int f18; };
+extern "C" Ctx* DAT_00822C18;
+extern "C" int DAT_007C7D80;
+extern "C" int DAT_007BE338;
+extern "C" int DAT_007BE33C;
+extern "C" int DAT_007BE340;
+extern "C" int DAT_007BE330;
+extern "C" int DAT_007BE334;
+extern "C" char DAT_0073DDFC;
+extern "C" char DAT_0073DDDC;
+extern "C" char DAT_0073DDBC;
+extern "C" char DAT_0073DDA0;
+extern "C" char DAT_0073DD80;
+extern "C" char DAT_0073DD60;
+extern "C" char DAT_0073DD40;
+
+extern "C" void sub_005E1BB0(int a);
+
+struct MemoryManager { static int CreateGameHeap(int a, int b, int c, int d); };
+struct Con { static int evaluate(int,int,int,int,int); };
+
+struct Obj {
+    int pad[2];
+    int state;
+    int kind;
+    void sub_004F2FC0();
+};
+
+void Obj::sub_004F2FC0() {
+    Ctx* g = DAT_00822C18;
+    if (g->f14 != g->f18) return;
+    sub_005E1BB0(DAT_007C7D80);
+    MemoryManager::CreateGameHeap((int)&DAT_0073DDFC, DAT_007BE334 + DAT_007BE330 + DAT_007BE340 + DAT_007BE33C + DAT_007BE338, DAT_007C7D80, 0x10);
+    switch (kind) {
+    case 0: Con::evaluate((int)&DAT_0073DDDC, 0, 0, 0, -1); break;
+    case 1: Con::evaluate((int)&DAT_0073DDBC, 0, 0, 0, -1); break;
+    case 2: Con::evaluate((int)&DAT_0073DDA0, 0, 0, 0, -1); break;
+    case 4:
+        Con::evaluate((int)&DAT_0073DD80, 0, 0, 0, -1);
+        Con::evaluate((int)&DAT_0073DD60, 0, 0, 0, -1);
+        break;
+    case 5:
+        Con::evaluate((int)&DAT_0073DD80, 0, 0, 0, -1);
+        Con::evaluate((int)&DAT_0073DD40, 0, 0, 0, -1);
+        break;
+    case 3: break;
+    default: break;
+    }
+    state = 2;
 }
 
 // ============================================================================
 // [VERIFIED] MiniGamePresentationState::vfunc_05 (0x004F3100, 216 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x004F3100
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004F3100.cpp --va 0x004F3100 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@MiniGamePresentationState@@|vfunc_05@MiniGamePresentationState@' --size 216
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_004F3100 (PC 0x004F3100, 216 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 extern "C" char DAT_0073DE10[];
 extern "C" char DAT_0073DE30[];
@@ -300,60 +318,53 @@ extern "C" char DAT_0073DE8C[];
 extern "C" int DAT_00822C18;
 extern "C" int __cdecl sub_004922D0(int, int, int, int, int);
 
-class Class_004F3100
-{
-public:
+struct Unk_004F3100 {
+    char pad_00[0x14]; /* off 0x0 */
+    int unk14;         /* off 0x14 */
+    int unk18;         /* off 0x18 */
+};
+
+class Class_004F3100 {
+  public:
     int sub_004F3100();
     char m_pad00[0x8];
     int m_Field08; // +0x08
     int m_Field0C; // +0x0C
 };
 
-int Class_004F3100::sub_004F3100()
-{
-    int r_eax;
+int Class_004F3100::sub_004F3100() {
+    int result;
 
-    r_eax = DAT_00822C18;
-    if (*(int*)(r_eax + 20) != *(int*)(r_eax + 24)) goto L_BB;
-    r_eax = m_Field0C;
-    switch (r_eax) {
-    case 0:
-        goto L_27;
-    case 1:
-        goto L_45;
-    case 2:
-        goto L_63;
-    case 3:
-        goto L_B4;
-    case 4:
-        goto L_81;
-    case 5:
-        goto L_9F;
-    default:
-        goto L_B4;
+    result = DAT_00822C18;
+    if (((Unk_004F3100 *)result)->unk14 == ((Unk_004F3100 *)result)->unk18) {
+        result = m_Field0C;
+        switch (result) {
+        case 0:
+            result = sub_004922D0((int)DAT_0073DE8C, 0, 0, 0, -1);
+            m_Field08 = 3;
+            return result;
+        case 1:
+            result = sub_004922D0((int)DAT_0073DE6C, 0, 0, 0, -1);
+            m_Field08 = 3;
+            return result;
+        case 2:
+            result = sub_004922D0((int)DAT_0073DE50, 0, 0, 0, -1);
+            m_Field08 = 3;
+            return result;
+        case 4:
+            result = sub_004922D0((int)DAT_0073DE30, 0, 0, 0, -1);
+            m_Field08 = 3;
+            return result;
+        case 5:
+            result = sub_004922D0((int)DAT_0073DE10, 0, 0, 0, -1);
+            m_Field08 = 3;
+            return result;
+        default:
+            m_Field08 = 3;
+            return result;
+        }
     }
-L_27:
-    r_eax = sub_004922D0((int)DAT_0073DE8C, 0, 0, 0, -1);
-    m_Field08 = 3;
-    return r_eax;
-L_45:
-    r_eax = sub_004922D0((int)DAT_0073DE6C, 0, 0, 0, -1);
-    m_Field08 = 3;
-    return r_eax;
-L_63:
-    r_eax = sub_004922D0((int)DAT_0073DE50, 0, 0, 0, -1);
-    m_Field08 = 3;
-    return r_eax;
-L_81:
-    r_eax = sub_004922D0((int)DAT_0073DE30, 0, 0, 0, -1);
-    m_Field08 = 3;
-    return r_eax;
-L_9F:
-    r_eax = sub_004922D0((int)DAT_0073DE10, 0, 0, 0, -1);
-L_B4:
-    m_Field08 = 3;
-L_BB:
-    return r_eax;
+    return result;
 }
 
 // ============================================================================

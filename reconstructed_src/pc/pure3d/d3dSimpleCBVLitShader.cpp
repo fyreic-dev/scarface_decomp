@@ -260,15 +260,21 @@ void* d3dSimpleCBVLitShader::vfunc_04()
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dSimpleCBVLitShader::vfunc_03 (0x0065FDF0, 53 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0065FDF0
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0065FDF0.cpp --va 0x0065FDF0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@d3dSimpleCBVLitShader@pure3d@@|vfunc_03@d3dSimpleCBVLitShader@pure3d@' --size 53
+
 // Same machine code as pure3d::d3dSimpleCBVLitShader::vfunc_03 (Proto 0x00287930), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::d3dSimpleCBVLitShader::vfunc_03 (Proto 0x0065FDF0, 53 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
+struct Unk_0065FDF0
 {
     virtual void vfunc_00();
     virtual void vfunc_01();
@@ -293,12 +299,12 @@ public:
 
 d3dSimpleCBVLitShader* d3dSimpleCBVLitShader::vfunc_03(int a1)
 {
-    int t1;
+    int value;
 
-    t1 = m_Field90;
+    value = m_Field90;
     *(int*)this = (int)DAT_0076898C;
     if (m_Field90) {
-        ((Object*)t1)->vfunc_01();
+        ((Unk_0065FDF0*)value)->vfunc_01();
     }
     sub_006527F0();
     if (a1 & 1) {

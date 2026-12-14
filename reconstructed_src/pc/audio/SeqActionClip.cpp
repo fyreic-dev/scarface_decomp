@@ -40,22 +40,25 @@ void Obj::sub_006FB7E0(int a, unsigned char b)
 
 // ============================================================================
 // [VERIFIED] audio::SeqActionClip::vfunc_03 (0x006FB810, 54 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006FB810
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006FB810.cpp --va 0x006FB810 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@SeqActionClip@audio@@|vfunc_03@SeqActionClip@audio@' --size 54
+
 // Same machine code as audio::SeqActionClip::vfunc_03 (0x002DDC10), which was matched first;
 // its addresses and names were swapped for this function's.
 // audio::SeqActionClip::vfunc_03 (0x006FB810, 54 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 extern "C" void __cdecl sub_006EFC90(int);
 extern "C" int __cdecl sub_006EFCE0(int);
 
 namespace audio {
 
-class SeqActionClip
-{
-public:
+class SeqActionClip {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -65,39 +68,36 @@ public:
     int m_Field1C; // +0x1C
 };
 
-void SeqActionClip::vfunc_03(int a1)
-{
-    int t1;
-
-    t1 = m_Field1C;
-    if (m_Field1C) {
-        if (sub_006EFCE0(t1) != 1) goto L_24;
+void SeqActionClip::vfunc_03(int arg0) {
+    if (m_Field1C && sub_006EFCE0(m_Field1C) == 1) {
         sub_006EFC90(m_Field1C);
     }
-L_24:
-    sub_006F57A0(4, a1);
+    sub_006F57A0(4, arg0);
 }
 
-}
+} // namespace audio
 
 // ============================================================================
 // [VERIFIED] audio::SeqActionClip::vfunc_04 (0x006FB850, 54 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006FB850
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006FB850.cpp --va 0x006FB850 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@SeqActionClip@audio@@|vfunc_04@SeqActionClip@audio@' --size 54
+
 // Same machine code as audio::SeqActionClip::vfunc_04 (0x002DDC50), which was matched first;
 // its addresses and names were swapped for this function's.
 // audio::SeqActionClip::vfunc_04 (0x006FB850, 54 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 extern "C" void __cdecl sub_006EFC90(int);
 extern "C" int __cdecl sub_006EFCE0(int);
 
 namespace audio {
 
-class SeqActionClip
-{
-public:
+class SeqActionClip {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -108,20 +108,14 @@ public:
     int m_Field1C; // +0x1C
 };
 
-void SeqActionClip::vfunc_04(int a1)
-{
-    int t1;
-
-    t1 = m_Field1C;
-    if (m_Field1C) {
-        if (sub_006EFCE0(t1) != 1) goto L_24;
+void SeqActionClip::vfunc_04(int arg0) {
+    if (m_Field1C && sub_006EFCE0(m_Field1C) == 1) {
         sub_006EFC90(m_Field1C);
     }
-L_24:
-    sub_006F57A0(5, a1);
+    sub_006F57A0(5, arg0);
 }
 
-}
+} // namespace audio
 
 // ============================================================================
 // [VERIFIED] audio::SeqActionClip::vfunc_00 (0x006FB9B0, 36 B)
@@ -158,47 +152,51 @@ SeqActionClip* SeqActionClip::vfunc_00(int a1)
 
 // ============================================================================
 // [VERIFIED] audio::SeqActionClip::vfunc_01 (0x006FBF40, 105 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006FBF40
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
-
-// sub_006FBF40 (PC 0x006FBF40, 105 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006FBF40.cpp --va 0x006FBF40 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@SeqActionClip@audio@@|vfunc_01@SeqActionClip@audio@' --size 105
 
 extern "C" void __cdecl sub_006EFCB0(int);
 extern "C" void __cdecl sub_006EFD30(int, bool);
 extern "C" void __stdcall sub_006FB9E0(int, int);
 
-class Class_006FBF40
-{
-public:
-    void sub_006FBF40(int a1);
+struct Unk_006FBF40 {
+    char pad_00[0xC]; /* off 0x0 */
+    bool unk0C;       /* off 0xC */
+};
+
+namespace audio {
+
+class SeqActionCrossFade {
+  public:
+    virtual void vfunc_00();
+    virtual void vfunc_01(int a1);
     void sub_006F57A0(int, int);
     void sub_006FB890(int);
     void sub_006FBB60(int);
-    char m_pad00[0x4];
     int m_Field04; // +0x04
     char m_pad08[0x10];
     int m_Field18; // +0x18
     int m_Field1C; // +0x1C
 };
 
-void Class_006FBF40::sub_006FBF40(int a1)
-{
-    if (m_Field18) {
-        if (!m_Field1C) goto L_57;
-        sub_006FB9E0(a1, 1);
-        sub_006FBB60(a1);
-        sub_006FB890(a1);
-        sub_006EFD30(m_Field1C, *(bool*)(m_Field04 + 12));
+void SeqActionCrossFade::vfunc_01(int arg0) {
+    if (m_Field18 && m_Field1C) {
+        sub_006FB9E0(arg0, 1);
+        sub_006FBB60(arg0);
+        sub_006FB890(arg0);
+        Unk_006FBF40 *ptr = (Unk_006FBF40 *)m_Field04;
+        sub_006EFD30(m_Field1C, ptr->unk0C);
         sub_006EFCB0(m_Field1C);
-        sub_006F57A0(3, a1);
+        sub_006F57A0(3, arg0);
         return;
     }
-L_57:
-    sub_006F57A0(5, a1);
+    sub_006F57A0(5, arg0);
 }
+
+} // namespace audio
 

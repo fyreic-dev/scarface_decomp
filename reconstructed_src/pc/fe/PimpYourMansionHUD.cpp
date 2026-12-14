@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PimpYourMansionHUD.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PimpYourMansionHUD.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 11 functions matched (90.91%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 11 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -11,18 +9,21 @@
 
 // ============================================================================
 // [VERIFIED] PimpYourMansionHUD::vfunc_45 (0x005B8040, 166 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005B8040
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005B8040.cpp --va 0x005B8040 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_45@PimpYourMansionHUD@@|vfunc_45@PimpYourMansionHUD@' --size 166
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_005B8040 (PC 0x005B8040, 166 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00(int);
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -96,9 +97,8 @@ extern "C" void __cdecl sub_0043CE70(int);
 extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
 extern "C" bool __stdcall sub_005A44F0(int);
 
-class Class_005B8040
-{
-public:
+class Class_005B8040 {
+  public:
     bool sub_005B8040(int a1);
     char m_pad00[0x60];
     unsigned char m_Field60; // +0x60
@@ -108,37 +108,167 @@ public:
     int m_Field74; // +0x74
 };
 
-bool Class_005B8040::sub_005B8040(int a1)
-{
-    int t2, t4, t6, t11;
+bool Class_005B8040::sub_005B8040(int a1) {
+    int ptr, ptr2, ptr3, value;
 
     if (sub_005A44F0(a1)) {
         return true;
     }
-    t2 = m_Field6C;
+    ptr = m_Field6C;
     if (m_Field6C) {
-        ((Object*)t2)->vfunc_00(1);
+        ((Object *)ptr)->vfunc_00(1);
         m_Field6C = 0;
     }
-    t4 = m_Field74;
+    ptr2 = m_Field74;
     if (m_Field74) {
-        ((Object*)t4)->vfunc_00(1);
+        ((Object *)ptr2)->vfunc_00(1);
         m_Field74 = 0;
     }
-    t6 = m_Field70;
+    ptr3 = m_Field70;
     if (m_Field70) {
-        ((Object*)t6)->sub_005E1BB0();
-        sub_0043CE70(t6);
+        ((Object *)ptr3)->sub_005E1BB0();
+        sub_0043CE70(ptr3);
         m_Field70 = 0;
     }
     m_Field60 &= 254;
     sub_004922D0((int)DAT_007515DC, 0, 0, 0, -1);
     sub_004922D0((int)DAT_007515B4, 0, 0, 0, -1);
-    t11 = DAT_00825A78;
+    value = DAT_00825A78;
     if (DAT_00825A78) {
-        ((Object*)t11)->vfunc_62(0, 1);
+        ((Object *)value)->vfunc_62(0, 1);
     }
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] PimpYourMansionHUD::vfunc_44 (0x005B92F0, 545 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Activates the HUD screen, runs setup commands, builds ten menu rows and supporting controls, populates entries, and returns false.
+// ============================================================================
+// bin: pc
+// va: 0x005B92F0
+// what: Activates the HUD screen, runs setup commands, builds ten menu rows and supporting controls, populates entries, and returns false.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" char DAT_00751850[],DAT_0073DBBC[],DAT_00751844[],DAT_00751820[],DAT_0075180C[],DAT_007517F8[],DAT_007517E4[],DAT_007517D4[],DAT_007517C4[],DAT_0074E81C[];
+extern "C" const char* DAT_007D479C;
+extern "C" void* __cdecl sub_0043CC30(const char*);
+extern "C" void* __cdecl sub_0043CE20(unsigned,void*);
+extern "C" const char* __cdecl sub_004C0D70(const char*,...);
+extern "C" const char* __cdecl sub_00438F20(const char*);
+extern "C" int __cdecl sub_00431600();
+extern "C" void __cdecl sub_004A4500(const char*);
+namespace Con {const char* __cdecl evaluate(const char*,bool,bool,bool,int);}
+struct Input{virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17();
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual void v24();
+virtual void v25();
+virtual void v26();
+virtual void v27();
+virtual void v28();
+virtual void v29();
+virtual void v30();
+virtual void v31();
+virtual void v32();
+virtual void v33();
+virtual void v34();
+virtual void v35();
+virtual void v36();
+virtual void v37();
+virtual void v38();
+virtual void v39();
+virtual void v40();
+virtual void v41();
+virtual void v42();
+virtual void v43();
+virtual void v44();
+virtual void v45();
+virtual void v46();
+virtual void v47();
+virtual void v48();
+virtual void v49();
+virtual void v50();
+virtual void v51();
+virtual void v52();
+virtual void v53();
+virtual void v54();
+virtual void v55();
+virtual void v56();
+virtual void v57();
+virtual void v58();
+virtual void v59();
+virtual void v60();
+virtual void v61();
+virtual void set(int,int);};
+extern "C" Input* DAT_00825A78;
+struct Timer{void sub_004366C0(int,const char*);};
+extern "C" Timer* DAT_0080AC04;
+struct Item{
+ Item* sub_005B6730(const char*,const char*,int,int);
+ Item* sub_005C4710();void sub_005C4980();void sub_005C4CE0(const char*,const char*,Item*);
+};
+struct Items{void sub_005C50B0(Item*);Item* sub_0058E810(const char*);void sub_005C5ED0();};
+struct Menu{char pad[20];Items items;Menu* sub_005C60A0(void*);void sub_005C5320();Item* sub_005DBF70(int,int);};
+struct Control{Control* sub_005C45F0();void sub_005C4670(int,int,int);void sub_005C4700(int*);};
+struct HUDElement2{bool ActivateElement(int);};
+struct Obj:HUDElement2{
+ char pad[96];unsigned char flags;char pad61[7];int field68;Menu* menu;Item*item;Control* control;char pad78[16];int value88,time8c;
+ void sub_005B7EC0(int);void sub_005B8EA0();void sub_005B65D0();bool sub_005B92F0(int);
+};
+bool Obj::sub_005B92F0(int a){
+ if(HUDElement2::ActivateElement(a))return true;
+ if(DAT_00825A78)DAT_00825A78->set(1,1);
+ Con::evaluate(DAT_00751850,0,0,0,-1);
+ Con::evaluate(DAT_0073DBBC,0,0,0,-1);
+ Con::evaluate(DAT_00751844,0,0,0,-1);
+ DAT_0080AC04->sub_004366C0(0,DAT_00751820);
+ void* heap=sub_0043CC30(DAT_007D479C);
+ Menu* m=(Menu*)sub_0043CE20(68,heap);
+ if(m)m=m->sub_005C60A0(heap);else m=0;
+ menu=m;
+ Items* items=&m->items;
+ for(int i=0;i<10;++i){
+ Item* row=(Item*)sub_0043CE20(64,heap);
+ if(row)row=row->sub_005B6730(sub_00438F20(sub_004C0D70(DAT_007517F8,i+1)),sub_00438F20(sub_004C0D70(DAT_0075180C,i+1)),0,i);else row=0;
+ items->sub_005C50B0(row);
+ }
+ items->sub_0058E810(sub_00438F20(DAT_007517E4))->sub_005C4980();
+ time8c=sub_00431600();
+ sub_005B7EC0(-1);
+ items->sub_005C5ED0();menu->sub_005C5320();
+ Item* x=(Item*)sub_0043CE20(40,heap);
+ if(x)x=x->sub_005C4710();else x=0;item=x;
+ item->sub_005C4CE0(sub_00438F20(DAT_007517C4),sub_00438F20(DAT_007517D4),menu->sub_005DBF70(10,0));
+ sub_004A4500(DAT_0074E81C);
+ sub_005B8EA0();sub_005B65D0();flags|=1;value88=0;
+ Control* c=(Control*)sub_0043CE20(76,heap);
+ if(c)c=c->sub_005C45F0();else c=0;control=c;
+ control->sub_005C4670(1,0,0);
+ control->sub_005C4700(&field68);
+ return false;
 }
 
 // ============================================================================

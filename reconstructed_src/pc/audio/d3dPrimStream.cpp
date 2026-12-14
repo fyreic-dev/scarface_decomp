@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/d3dPrimStream.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/d3dPrimStream.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 12 functions matched (83.33%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 12 functions matched (91.67%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -79,54 +79,61 @@ void d3dPrimStream::Coord(int a1, int a2, int a3)
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimStream::vfunc_01 (0x00657A80, 32 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Writes a normal's three numbers where the stream's normal pointer (+0x0C) points.
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00657A80.cpp --va 0x00657A80 --bin pc --match '?Normal@'
 // bin: pc
 // va: 0x00657A80
 // what: Writes a normal's three numbers where the stream's normal pointer (+0x0C) points.
-// tool: the portal's starter code, named by claude-fable-5-2
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00657A80.cpp --va 0x00657A80 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match '?Normal@' --size 32
 
-// pure3d::d3dPrimStream::Normal (PC 0x00657A80, 32 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void Normal(float, float, float)`). The argument and member types below are stand-ins read from
-// this function's own instructions, not that declaration's.
+// origin-what: Writes a normal's three numbers where the stream's normal pointer (+0x0C) points.
+// origin-tool: the portal's starter code, named by claude-fable-5-2
+
+struct Unk_00657A80 {
+    int unk00; /* off 0x00 */
+    int unk04; /* off 0x04 */
+    int unk08; /* off 0x08 */
+};
 
 namespace pure3d {
 
-class d3dPrimStream
-{
-public:
+class d3dPrimStream {
+  public:
     virtual void vfunc_00();
     virtual int Normal(int a1, int a2, int a3);
     char m_pad04[0x8];
     int m_Field0C; // +0x0C
 };
 
-int d3dPrimStream::Normal(int a1, int a2, int a3)
-{
-    int t1;
+int d3dPrimStream::Normal(int arg0, int arg1, int arg2) {
+    int result;
 
-    *(int*)m_Field0C = a1;
-    *(int*)(m_Field0C + 4) = a2;
-    t1 = m_Field0C;
-    *(int*)(m_Field0C + 8) = a3;
-    return t1;
+    ((Unk_00657A80 *)m_Field0C)->unk00 = arg0;
+    ((Unk_00657A80 *)m_Field0C)->unk04 = arg1;
+    result = m_Field0C;
+    ((Unk_00657A80 *)m_Field0C)->unk08 = arg2;
+    return result;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimStream::vfunc_04 (0x00657AA0, 17 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Writes a colour into the numbered slot of the stream's colour array (+0x10).
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00657AA0.cpp --va 0x00657AA0 --bin pc --match '?Colour@'
 // bin: pc
 // va: 0x00657AA0
 // what: Writes a colour into the numbered slot of the stream's colour array (+0x10).
-// tool: the portal's starter code, named by claude-fable-5-2
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00657AA0.cpp --va 0x00657AA0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match '?Colour@' --size 17
+
+// origin-what: Writes a colour into the numbered slot of the stream's colour array (+0x10).
+// origin-tool: the portal's starter code, named by claude-fable-5-2
 
 // pure3d::d3dPrimStream::Colour (PC 0x00657AA0, 17 bytes)
 // The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
@@ -135,9 +142,8 @@ int d3dPrimStream::Normal(int a1, int a2, int a3)
 
 namespace pure3d {
 
-class d3dPrimStream
-{
-public:
+class d3dPrimStream {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -147,16 +153,15 @@ public:
     int m_Field10; // +0x10
 };
 
-int d3dPrimStream::Colour(int a1, int a2)
-{
-    int t1;
+int d3dPrimStream::Colour(int arg0, int arg1) {
+    int result;
 
-    t1 = m_Field10;
-    *(int*)(m_Field10 + (a2 * 4)) = a1;
-    return t1;
+    result = m_Field10;
+    *(int *)(m_Field10 + (arg1 * 4)) = arg0;
+    return result;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimStream::vfunc_05 (0x00657AC0, 28 B)
@@ -240,52 +245,55 @@ void Class_00657AE0::sub_00657AE0(int a1, int a2)
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimStream::vfunc_13 (0x00657B10, 56 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Copies two three-value vertices into two buffers and advances the primitive stream to the next vertex.
 // ============================================================================
 // bin: pc
 // va: 0x00657B10
 // what: Copies two three-value vertices into two buffers and advances the primitive stream to the next vertex.
-// tool: x86-msvc71-r001 (fine-tuned local model)
-// Same machine code as sub_00274420 (Proto 0x00274420), which was matched first;
-// its addresses and names were swapped for this function's.
-// sub_00657B10 (Proto 0x00657B10, 56 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00657B10.cpp --va 0x00657B10 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_13@d3dPrimStream@pure3d@@|vfunc_13@d3dPrimStream@pure3d@' --size 56
 
 namespace pure3d {
 
-class d3dBasePrimStream
-{
-public:
+struct Unk_00657B10 {
+    int unk00; /* off 0x0 */
+    int unk04; /* off 0x4 */
+    int unk08; /* off 0x8 */
+};
+
+class d3dBasePrimStream {
+  public:
     void NextVertex();
 };
 
-class Class_00657B10
-{
-public:
-    void sub_00657B10(int a1, int a2);
-    char m_pad00[0x8];
-    int m_Field08; // +0x08
-    int m_Field0C; // +0x0C
+class Class_00657B10 {
+  public:
+    void sub_00657B10(int arg0, int arg1);
+
+    char m_pad00[0x8];       // +0x00
+    Unk_00657B10 *m_Field08; // +0x08
+    Unk_00657B10 *m_Field0C; // +0x0C
 };
 
-void Class_00657B10::sub_00657B10(int a1, int a2)
-{
-    int t1, t2;
+void Class_00657B10::sub_00657B10(int arg0, int arg1) {
+    Unk_00657B10 *src0 = (Unk_00657B10 *)arg0;
+    Unk_00657B10 *dst0 = m_Field08;
+    dst0->unk00 = src0->unk00;
+    dst0->unk04 = src0->unk04;
+    dst0->unk08 = src0->unk08;
 
-    t1 = m_Field08;
-    *(int*)m_Field08 = *(int*)a1;
-    *(int*)(t1 + 4) = *(int*)(a1 + 4);
-    *(int*)(t1 + 8) = *(int*)(a1 + 8);
-    t2 = m_Field0C;
-    *(int*)m_Field0C = *(int*)a2;
-    *(int*)(t2 + 4) = *(int*)(a2 + 4);
-    *(int*)(t2 + 8) = *(int*)(a2 + 8);
-    ((d3dBasePrimStream*)this)->NextVertex();
+    Unk_00657B10 *src1 = (Unk_00657B10 *)arg1;
+    Unk_00657B10 *dst1 = m_Field0C;
+    dst1->unk00 = src1->unk00;
+    dst1->unk04 = src1->unk04;
+    dst1->unk08 = src1->unk08;
+
+    ((d3dBasePrimStream *)this)->NextVertex();
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimStream::vfunc_12 (0x00657B50, 50 B)
@@ -416,5 +424,106 @@ void pure3d::d3dBasePrimStream::sub_00657BD0(Vec3* v1, Vec3* v2, Vec2* v3)
     ptr2->z = v2->z;
     *m_Field14 = *v3;
     NextVertex();
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimStream::vfunc_15 (0x00657D30, 251 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Locks a buffer, optionally copies pending data, and computes stride and attribute pointers from flags and component counts.
+// ============================================================================
+// bin: pc
+// va: 0x00657D30
+// what: Locks a buffer, optionally copies pending data, and computes stride and attribute pointers from flags and component counts.
+// tool: gpt-6.1-sol
+// how: read
+
+typedef int(__stdcall *VFn)(void *, int, int, int *, int);
+
+extern "C" int __cdecl sub_005E1BB0(int);
+extern "C" void *__cdecl memcpy(void *, const void *, unsigned int);
+
+struct Unk_00657D30_2 {
+    char pad_00[8]; /* off 0x0 */
+    int unk08;      /* off 0x8 */
+};
+
+struct Unk_00657D30_3 {
+    VFn *vtable; /* off 0x0 */
+};
+
+class Class_00657D30 {
+  public:
+    char pad_00[4];              /* off 0x0 */
+    int unk04;                   /* off 0x4 */
+    int unk08;                   /* off 0x8 */
+    int unk0C;                   /* off 0xc */
+    int unk10;                   /* off 0x10 */
+    int unk14;                   /* off 0x14 */
+    char pad_18[4];              /* off 0x18 */
+    int unk1C;                   /* off 0x1c */
+    int unk20;                   /* off 0x20 */
+    char unk24[0x130 - 0x24];    /* off 0x24 */
+    Unk_00657D30_3 *unk130;      /* off 0x130 */
+    unsigned char unk134;        /* off 0x134 */
+    char pad_135[0x148 - 0x135]; /* off 0x135 */
+    int unk148;                  /* off 0x148 */
+    int unk14C;                  /* off 0x14c */
+    char pad_150[8];             /* off 0x150 */
+    Unk_00657D30_2 *unk158;      /* off 0x158 */
+    int unk15C;                  /* off 0x15c */
+    void sub_00657D30(unsigned char flag);
+};
+
+void Class_00657D30::sub_00657D30(unsigned char flag) {
+    int out = 0;
+    Unk_00657D30_3 *obj = unk130;
+    sub_005E1BB0(obj->vtable[11]((void *)obj, 0, 0, &out, 0));
+    int eax = out;
+    unk134 = 1;
+    if (flag && unk20 > 0) {
+        int sz = unk04 * unk20;
+        memcpy((void *)eax, unk24, sz);
+        eax += unk04 * unk20;
+        unk15C += unk20;
+        unk1C = unk20;
+    } else {
+        unk1C = 0;
+    }
+    Unk_00657D30_2 *desc = unk158;
+    unk08 = eax;
+    unk04 = 0xc;
+    eax += 0xc;
+    if (desc->unk08 & 0x10) {
+        unk0C = eax;
+        unk04 = 0x18;
+        eax += 0xc;
+    } else {
+        unk0C = 0;
+    }
+    int f = desc->unk08;
+    if (f & 0x20) {
+        unk04 += 4;
+        unk10 = eax;
+        eax += 4;
+    } else if (f & 0x4000) {
+        int c = unk148;
+        if (c > 0) {
+            c = c * 4;
+            unk04 += c;
+            unk10 = eax;
+            eax += c;
+        } else {
+            unk10 = 0;
+        }
+    } else {
+        unk10 = 0;
+    }
+    int d = unk14C;
+    if (d != 0) {
+        unk14 = eax;
+        unk04 += d * 8;
+    } else {
+        unk14 = 0;
+    }
 }
 

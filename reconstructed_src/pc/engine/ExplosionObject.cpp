@@ -9,25 +9,26 @@
 
 // ============================================================================
 // [VERIFIED] ExplosionObject::vfunc_08 (0x00605DC0, 41 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00605DC0.cpp --va 0x00605DC0 --bin pc --match 'vfunc_08@ExplosionObject@@|vfunc_08@ExplosionObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00605DC0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00605DC0.cpp --va 0x00605DC0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@ExplosionObject@@|vfunc_08@ExplosionObject@' --size 41
+
 // unit: same source as xb 0x001EB940 (ExplosionObject::vfunc_08): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // ExplosionObject::vfunc_08 (0x001EB940, 42 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field74
-{
+struct Field74 {
     void sub_00434460(int);
 };
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -61,11 +62,15 @@ struct Object
     virtual int vfunc_30(int);
 };
 
+struct Unk_00605DC0 {
+    char pad_00[0xC]; /* off 0x0 */
+    int unkC;         /* off 0xC */
+};
+
 extern "C" int DAT_00822BC4;
 
-class ExplosionObject
-{
-public:
+class ExplosionObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -77,18 +82,13 @@ public:
     virtual void vfunc_08(int a1);
     char m_pad04[0x70];
     Field74 m_Field74; // +0x74
-    bool m_Field75; // +0x75
+    bool m_Field75;    // +0x75
 };
 
-void ExplosionObject::vfunc_08(int a1)
-{
-    int r_eax;
-
-    r_eax = a1;
+void ExplosionObject::vfunc_08(int a1) {
     m_Field74.sub_00434460(a1);
-    r_eax = m_Field75;
-    if (!((unsigned char)r_eax)) {
-        r_eax = ((Object*)*(int*)(DAT_00822BC4 + 12))->vfunc_30((int)this);
+    if (!m_Field75) {
+        ((Object *)((Unk_00605DC0 *)DAT_00822BC4)->unkC)->vfunc_30((int)this);
     }
 }
 

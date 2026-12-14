@@ -110,20 +110,28 @@ void Class_0054BC00::sub_0054BC00() {
 
 // ============================================================================
 // [VERIFIED] BoatAITask_Enemy::vfunc_30 (0x0054BE60, 41 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// Same machine code as BoatAITask_Enemy::vfunc_30 (0x0013CE10), which was matched first;
-// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x0054BE60
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0054BE60.cpp --va 0x0054BE60 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_30@BoatAITask_Enemy@@|vfunc_30@BoatAITask_Enemy@' --size 41
+
 // BoatAITask_Enemy::vfunc_30 (0x0054BE60, 41 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 extern "C" int __cdecl sub_00443A00(int);
 extern "C" void __cdecl sub_005E1BB0(void);
 
-class BoatAITask_Enemy
-{
-public:
+struct Unk_0054BE60 {
+    char pad_00[0x24]; /* off 0x0 */
+    int unk24;         /* off 0x24 */
+    char pad_28[0x24]; /* off 0x28 */
+    int unk4C;         /* off 0x4C */
+};
+
+class BoatAITask_Enemy {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -161,14 +169,13 @@ public:
     int m_Field30; // +0x30
 };
 
-void BoatAITask_Enemy::vfunc_30()
-{
-    int t3;
+void BoatAITask_Enemy::vfunc_30() {
+    Unk_0054BE60 *ptr;
 
     sub_005E1BB0();
-    t3 = sub_00443A00(m_Field2C);
-    *(int*)(t3 + 36) = m_Field30;
-    *(int*)(t3 + 76) = 2;
+    ptr = (Unk_0054BE60 *)sub_00443A00(m_Field2C);
+    ptr->unk24 = m_Field30;
+    ptr->unk4C = 2;
     sub_0054BC40();
 }
 

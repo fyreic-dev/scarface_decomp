@@ -43,12 +43,16 @@ void* d3dVertexFadeShader::vfunc_04()
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dVertexFadeShader::vfunc_24 (0x007094B0, 20 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x007094B0
-// what: 
-// tool: the portal's starter code (no AI)
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_007094B0.cpp --va 0x007094B0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_24@d3dVertexFadeShader@pure3d@@|vfunc_24@d3dVertexFadeShader@pure3d@' --size 20
+
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
 // pure3d::d3dVertexFadeShader::vfunc_24 (PC 0x007094B0, 20 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -59,9 +63,8 @@ extern "C" char DAT_007680BC[];
 
 namespace pure3d {
 
-class d3dVertexFadeShader
-{
-public:
+class d3dVertexFadeShader {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -91,18 +94,17 @@ public:
     int m_Field80; // +0x80
 };
 
-int d3dVertexFadeShader::vfunc_24()
-{
-    int r_eax;
+int d3dVertexFadeShader::vfunc_24() {
+    int value;
 
-    r_eax = (int)DAT_007680A8;
+    value = (int)DAT_007680A8;
     if (!m_Field80) {
-        r_eax = (int)DAT_007680BC;
+        value = (int)DAT_007680BC;
     }
-    return r_eax;
+    return value;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dVertexFadeShader::vfunc_16 (0x007099F0, 6 B)

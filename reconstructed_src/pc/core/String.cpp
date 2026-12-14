@@ -172,26 +172,29 @@ int Class_006E00C0::sub_006E00C0()
 
 // ============================================================================
 // [VERIFIED] core::String::vfunc_23 (0x006E00D0, 100 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006E00D0
-// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006E00D0.cpp --va 0x006E00D0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_23@String@core@@|vfunc_23@String@core@' --size 100
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Fable 5.2
 
 // core::String::vfunc_23 (PC 0x006E00D0, 100 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-#include <string.h>
+extern "C" char *__cdecl strcpy(char *, const char *);
 
 extern "C" int __cdecl sub_006DC390(int, int);
 extern "C" void __cdecl sub_006DC430(int, int);
 
 namespace core {
 
-class String
-{
-public:
+class String {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -219,36 +222,37 @@ public:
     virtual int vfunc_24();
     char m_pad04[0x4];
     int m_Field08; // +0x08
-    int Get08() { return m_Field08; }
+    int Get08() {
+        return m_Field08;
+    }
     char m_pad0C[0x4];
     int m_Field10; // +0x10
-    int Get10() { return m_Field10; }
+    int Get10() {
+        return m_Field10;
+    }
     int m_Field14; // +0x14
 };
 
-void String::vfunc_23(int a1)
-{
-    int r_ecx, r_edi, r_edx, t4;
-    bool t5;
+void String::vfunc_23(int a1) {
+    int ptr;
+    int dst;
+    int src;
 
-    r_ecx = (int)this;
     if ((unsigned int)a1 > (unsigned int)vfunc_24()) {
         if (Get10()) {
-            t4 = sub_006DC390(Get08(), a1);
-            r_ecx = m_Field10;
-            r_edi = t4;
-            r_edx = r_edi;
-            strcpy((char*)r_edx, (const char*)r_ecx);
-            r_ecx = m_Field10;
-            r_edx = m_Field08;
-            sub_006DC430(r_edx, r_ecx);
-            m_Field10 = r_edi;
+            ptr = sub_006DC390(Get08(), a1);
+            src = m_Field10;
+            dst = ptr;
+            strcpy((char *)dst, (const char *)src);
+            src = m_Field10;
+            dst = m_Field08;
+            sub_006DC430(dst, src);
+            m_Field10 = ptr;
         }
         m_Field14 ^= (m_Field14 ^ a1) & 0x7FFFFFFF;
     }
 }
-
-}
+} // namespace core
 
 // ============================================================================
 // [VERIFIED] core::String::vfunc_07 (0x006E0140, 160 B)
@@ -312,19 +316,17 @@ void S::sub_006E0140(const char* src) {
 
 // ============================================================================
 // [VERIFIED] core::String::vfunc_06 (0x006E01E0, 34 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006E01E0
-// what: 
-// tool: the portal's starter code (no AI)
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006E01E0.cpp --va 0x006E01E0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_06@String@core@@|vfunc_06@String@core@' --size 34
 
-// core::String::vfunc_06 (PC 0x006E01E0, 34 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// String::vfunc_06: the goto is replaced by one combined condition (same bytes).
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -338,9 +340,8 @@ struct Object
 
 namespace core {
 
-class String
-{
-public:
+class String {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -351,17 +352,13 @@ public:
     virtual void vfunc_07(int);
 };
 
-void String::vfunc_06(int a1)
-{
-    if (a1) {
-        if (a1 == (int)this) goto L_1E;
-        vfunc_07(((Object*)a1)->vfunc_08());
+void String::vfunc_06(int arg0) {
+    if (arg0 && arg0 != (int)this) {
+        vfunc_07(((Object *)arg0)->vfunc_08());
     }
-L_1E:
-    ;
 }
 
-}
+} // namespace core
 
 // ============================================================================
 // [VERIFIED] core::String::vfunc_09 (0x006E0210, 54 B)

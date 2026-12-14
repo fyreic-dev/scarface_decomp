@@ -44,38 +44,28 @@ int CarSound::vfunc_12()
 
 // ============================================================================
 // [VERIFIED] CarSound::vfunc_03 (0x00481990, 61 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// Same machine code as GlobalVehicleSound::vfunc_03 (PC 0x00481790), which was matched first;
-// its addresses and names were swapped for this function's.
 // bin: pc
 // va: 0x00481990
-// what: Runs a setup step and, when the flag bit is set, sends the stored pointer plus an offset to a handler, returning itself.
-// how: read
 // tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00481990.cpp --va 0x00481990 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@CarSound@@|vfunc_03@CarSound@' --size 61
+
 extern "C" int DAT_00811D84;
-extern "C" void __cdecl sub_004819D0(void);
 extern "C" void __cdecl sub_006EE890(int, int);
 
-class Class_00481990
-{
-public:
+class Class_00481990 {
+  public:
     int sub_00481990(int a1);
+    void sub_004819D0();
 };
 
-int Class_00481990::sub_00481990(int a1)
-{
-    int t;
-
+int Class_00481990::sub_00481990(int a1) {
     sub_004819D0();
     if (a1 & 1) {
-        t = DAT_00811D84;
-        if (t) {
-            t = t + 4;
-        } else {
-            t = 0;
-        }
-        sub_006EE890(t, (int)this);
+        int value = DAT_00811D84;
+        sub_006EE890(value ? value + 4 : 0, (int)this);
     }
     return (int)this;
 }

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_SlowDownCarForCorpses.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_SlowDownCarForCorpses.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 12 functions matched (83.33%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 12 functions matched (91.67%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -560,8 +560,14 @@ void AITask_SlowDownCarForCorpses::sub_00536D50() {
 
 // ============================================================================
 // [VERIFIED] AITask_SlowDownCarForCorpses::vfunc_39 (0x00536DD0, 51 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00536DD0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00536DD0.cpp --va 0x00536DD0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_39@AITask_SlowDownCarForCorpses@@|vfunc_39@AITask_SlowDownCarForCorpses@' --size 51
+
 // Same machine code as AITask_SlowDownCarForCorpses::vfunc_39 (0x001296D0), which was matched first;
 // its addresses and names were swapped for this function's.
 // AITask_SlowDownCarForCorpses::vfunc_39 (0x00536DD0, 51 bytes)
@@ -640,16 +646,102 @@ public:
 
 void AITask_SlowDownCarForCorpses::vfunc_39()
 {
-    Field4C* t2;
+    Field4C* value;
 
     m_Field4C->sub_00529510();
-    t2 = m_Field4C;
+    value = m_Field4C;
     if (m_Field4C) {
-        ((Object*)(int)t2)->vfunc_00(1);
+        ((Object*)(int)value)->vfunc_00(1);
     }
     m_Field4C = 0;
     m_Field50 = false;
     vfunc_50();
     m_Field51 = false;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_SlowDownCarForCorpses::vfunc_40 (0x00536E10, 97 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns a virtual result when the selected mode's readiness checks pass, otherwise returns null.
+// ============================================================================
+// bin: pc
+// va: 0x00536E10
+// what: Returns a virtual result when the selected mode's readiness checks pass, otherwise returns null.
+// tool: gpt-6.1-sol
+// how: read
+
+class Sub_4c {
+public:
+    virtual void d0();
+    virtual int vt1();
+};
+
+class Ctx_W {
+public:
+    virtual void d0();
+    virtual void d1();
+    virtual void d2();
+    virtual void d3();
+    virtual void d5();
+    virtual void d4();
+    virtual void d6();
+    virtual void d7();
+    virtual void d8();
+    virtual void d9();
+    virtual void d10();
+    virtual void d11();
+    virtual void d12();
+    virtual void d13();
+    virtual void d14();
+    virtual void d15();
+    virtual void d16();
+    virtual void d17();
+    virtual void d18();
+    virtual void d19();
+    virtual void d20();
+    virtual void d21();
+    virtual void d22();
+    virtual void d23();
+    virtual void d24();
+    virtual void d25();
+    virtual void d26();
+    virtual void d27();
+    virtual void d28();
+    virtual void d29();
+    virtual void d30();
+    virtual void d32();
+    virtual void d31();
+    virtual void d33();
+    virtual void d34();
+    virtual void d35();
+    virtual void d36();
+    virtual void d37();
+    virtual void d38();
+    virtual void d39();
+    virtual void d40();
+    virtual void d41();
+    virtual void d42();
+    virtual void d43();
+    virtual void d44();
+    virtual bool v45();
+    virtual bool v46();
+    virtual void* v47();
+    char pad_4[0x48];
+    Sub_4c* p_4c;
+    bool b_50;
+    bool b_51;
+    bool sub_00536D80();
+    void* sub_00536E10();
+};
+
+void* Ctx_W::sub_00536E10()
+{
+    void* r=0;
+    if (b_50) {
+        if (!b_51 && v46() && p_4c->vt1()==1) r=v47();
+    } else {
+        if (v45() && sub_00536D80()) r=v47();
+    }
+    return r;
 }
 

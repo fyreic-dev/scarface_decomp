@@ -9,9 +9,16 @@
 
 // ============================================================================
 // [VERIFIED] om::ContentStream::vfunc_00 (0x006EDE70, 45 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: om::ContentStream's deleting destructor: destroys the object, frees its memory when asked (flag bit 0), and returns it.
 // ============================================================================
+// bin: pc
+// va: 0x006EDE70
+// what: om::ContentStream's deleting destructor: destroys the object, frees its memory when asked (flag bit 0), and returns it.
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006EDE70.cpp --va 0x006EDE70 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@ContentStream@om@@|vfunc_00@ContentStream@om@' --size 45
+
 // Same machine code as om::ContentStream::vfunc_00 (Proto 0x00293E50), which was matched first;
 // its addresses and names were swapped for this function's.
 // om::ContentStream::vfunc_00 (Proto 0x006EDE70, 45 bytes)
@@ -40,11 +47,11 @@ public:
 
 ContentStream* ContentStream::vfunc_00(int a1)
 {
-    int t1;
+    int value;
 
-    t1 = m_Field20;
+    value = m_Field20;
     *(int*)this = (int)DAT_00772678;
-    ((Object*)t1)->vfunc_01();
+    ((Object*)value)->vfunc_01();
     *(int*)this = (int)DAT_0073C2A8;
     if (a1 & 1) {
         sub_0043CE70((int)this);

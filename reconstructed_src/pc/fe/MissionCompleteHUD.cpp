@@ -98,19 +98,17 @@ float MissionCompleteHUD::vfunc_41()
 
 // ============================================================================
 // [VERIFIED] MissionCompleteHUD::vfunc_45 (0x005C90D0, 281 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005C90D0
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005C90D0.cpp --va 0x005C90D0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_45@MissionCompleteHUD@@|vfunc_45@MissionCompleteHUD@' --size 281
 
-// sub_005C90D0 (PC 0x005C90D0, 281 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
+struct Object {
     virtual void vfunc_00(int);
+    int unk04; /* off 0x4 */
     void sub_004366C0(int, int);
     void sub_004F0D90(int);
     void sub_004F1C40(int);
@@ -132,68 +130,64 @@ extern "C" int __cdecl sub_0049BE20(int);
 extern "C" int __cdecl sub_004F1010(void);
 extern "C" bool __stdcall sub_005A44F0(int);
 
-class Class_005C90D0
-{
-public:
+class Class_005C90D0 {
+  public:
     bool sub_005C90D0(int a1);
-    char m_pad00[0x64];
-    int m_Field64; // +0x64
-    char m_pad68[0x30];
-    int m_Field98; // +0x98
-    char m_pad9C[0x48];
-    int m_FieldE4; // +0xE4
+    char m_pad00[0x64]; // +0x0
+    int m_Field64[6];   // +0x64
+    char m_pad7C[0x1C]; // +0x7C
+    int m_Field98[6];   // +0x98
+    char m_padB0[0x34]; // +0xB0
+    int m_FieldE4;      // +0xE4
 };
 
-bool Class_005C90D0::sub_005C90D0(int a1)
-{
-    int r_ebx, r_edi, r_esi, t4, t7, t11, t15;
+bool Class_005C90D0::sub_005C90D0(int a1) {
+    Object *ptr;
+    Object *ptr2;
+    int index;
 
     if (sub_005A44F0(a1)) {
         return true;
     }
     if (DAT_008251AC) {
-        ((Object*)DAT_008251A8)->sub_0055F490(0, 0, 0);
+        ((Object *)DAT_008251A8)->sub_0055F490(0, 0, 0);
     }
-    ((Object*)DAT_0080AC04)->sub_004366C0(0, (int)DAT_00754690);
-    r_esi = (int)(&m_Field98);
-    r_ebx = 6;
+    ((Object *)DAT_0080AC04)->sub_004366C0(0, (int)DAT_00754690);
+    index = 0;
     do {
-        t4 = *(int*)r_esi;
-        if (*(int*)r_esi) {
-            r_edi = *(int*)(t4 + 4);
-            if (r_edi) {
-                ((Object*)r_edi)->sub_0055C110();
-                sub_0043CE70(r_edi);
+        ptr = (Object *)m_Field98[index];
+        if (ptr) {
+            ptr2 = (Object *)ptr->unk04;
+            if (ptr2) {
+                ptr2->sub_0055C110();
+                sub_0043CE70((int)ptr2);
             }
-            t7 = *(int*)r_esi;
-            if (*(int*)r_esi) {
-                ((Object*)t7)->vfunc_00(1);
+            ptr = (Object *)m_Field98[index];
+            if (ptr) {
+                ptr->vfunc_00(1);
             }
-            *(int*)r_esi = 0;
+            m_Field98[index] = 0;
         }
-        r_esi += 4;
-        r_ebx -= 1;
-    } while (r_ebx);
-    r_esi = (int)(&m_Field64);
-    r_edi = 6;
+        index += 1;
+    } while (index < 6);
+    index = 0;
     do {
-        t11 = *(int*)r_esi;
-        if (*(int*)r_esi) {
-            ((Object*)t11)->vfunc_00(1);
+        ptr = (Object *)m_Field64[index];
+        if (ptr) {
+            ptr->vfunc_00(1);
         }
-        *(int*)r_esi = 0;
-        r_esi += 4;
-        r_edi -= 1;
-    } while (r_edi);
-    t15 = m_FieldE4;
-    if (m_FieldE4) {
-        ((Object*)t15)->vfunc_00(1);
+        m_Field64[index] = 0;
+        index += 1;
+    } while (index < 6);
+    ptr = (Object *)m_FieldE4;
+    if (ptr) {
+        ptr->vfunc_00(1);
         m_FieldE4 = 0;
     }
-    ((Object*)DAT_00822C18)->sub_004F1C40(0);
+    ((Object *)DAT_00822C18)->sub_004F1C40(0);
     sub_0049B6A0(sub_0049BE20((int)DAT_0074D9D4), 500, 0, 0);
     sub_004922D0((int)DAT_007396A8, 0, 0, 0, -1);
-    ((Object*)sub_004F1010())->sub_004F0D90(1);
+    ((Object *)sub_004F1010())->sub_004F0D90(1);
     return false;
 }
 

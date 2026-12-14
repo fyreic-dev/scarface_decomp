@@ -61,20 +61,22 @@ CubeVan* CubeVan::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] CubeVan::vfunc_67 (0x0063B5E0, 81 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0063B5E0.cpp --va 0x0063B5E0 --bin pc --match 'vfunc_67@CubeVan@@|vfunc_67@CubeVan@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x0063B5E0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0063B5E0.cpp --va 0x0063B5E0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_67@CubeVan@@|vfunc_67@CubeVan@' --size 81
+
 // unit: same source as xb 0x0021C390 (CubeVan::vfunc_67): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // CubeVan::vfunc_67 (0x0021C390, 82 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field104
-{
+struct Field104 {
     void sub_004BF5B0(int);
 };
 
@@ -83,9 +85,8 @@ extern "C" char DAT_007B8CBC[];
 extern "C" void __stdcall sub_00637CA0(int, int);
 extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
 
-class CubeVan
-{
-public:
+class CubeVan {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -160,16 +161,14 @@ public:
     bool m_Field10C; // +0x10C
 };
 
-void CubeVan::vfunc_67(int a1, int a2)
-{
+void CubeVan::vfunc_67(int a1, int a2) {
     sub_00637CA0(a1, a2);
     if (!m_Field10C) {
-        if (!((unsigned char)a2)) goto L_4C;
-        m_Field104.sub_004BF5B0(sub_007027CC(a1, 0, (int)DAT_007B8C70, (int)DAT_007B8CBC, 0));
-        m_Field10C = true;
+        if ((unsigned char)a2) {
+            m_Field104.sub_004BF5B0(sub_007027CC(a1, 0, (int)DAT_007B8C70, (int)DAT_007B8CBC, 0));
+            m_Field10C = true;
+        }
     }
-L_4C:
-    ;
 }
 
 // ============================================================================

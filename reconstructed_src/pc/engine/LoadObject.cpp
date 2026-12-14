@@ -32,8 +32,14 @@ void* LoadObject::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] LoadObject::vfunc_04 (0x005DC720, 38 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005DC720
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005DC720.cpp --va 0x005DC720 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@LoadObject@@|vfunc_04@LoadObject@' --size 38
+
 // Same machine code as LoadObject::vfunc_05 (Proto 0x00190340), which was matched first;
 // its addresses and names were swapped for this function's.
 // LoadObject::vfunc_04 (Proto 0x005DC720, 38 bytes)
@@ -43,9 +49,8 @@ void* LoadObject::vfunc_00()
 extern "C" void __stdcall sub_004444D0(int);
 extern "C" int __cdecl sub_00444540(int, int);
 
-class LoadObject
-{
-public:
+class LoadObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -56,18 +61,16 @@ public:
     int m_Field24; // +0x24
 };
 
-int LoadObject::vfunc_04(int a1)
-{
-    int r_eax;
+int LoadObject::vfunc_04(int a1) {
+    int result;
 
-    r_eax = a1;
     sub_004444D0(a1);
-    r_eax = m_Field20;
-    if (r_eax) {
-        r_eax = sub_00444540(r_eax, 0);
-        m_Field24 = r_eax;
+    result = m_Field20;
+    if (result) {
+        result = sub_00444540(result, 0);
+        m_Field24 = result;
     }
-    return r_eax;
+    return result;
 }
 
 // ============================================================================

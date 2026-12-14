@@ -34,28 +34,35 @@ void* CarAITask_CallForCar::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] CarAITask_CallForCar::vfunc_30 (0x00554A00, 60 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00554A00.cpp --va 0x00554A00 --bin pc --match 'vfunc_30@CarAITask_CallForCar@@|vfunc_30@CarAITask_CallForCar@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00554A00
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00554A00.cpp --va 0x00554A00 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_30@CarAITask_CallForCar@@|vfunc_30@CarAITask_CallForCar@' --size 60
+
 // unit: same source as xb 0x001461C0 (CarAITask_CallForCar::vfunc_30): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // CarAITask_CallForCar::vfunc_30 (0x001461C0, 67 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_00554A00 {
+    char pad_00[0xB8];    /* off 0x0 */
+    int unkB8;            /* off 0xB8 */
+    int unkBC;            /* off 0xBC */
+    char pad_C0[0x4];     /* off 0xC0 */
+    bool unkC4;           /* off 0xC4 */
+    char pad_C5[0xAC];    /* off 0xC5 */
+    unsigned char unk171; /* off 0x171 */
+
     void sub_0054C210(int);
 };
 
-extern "C" int __cdecl sub_00443A00(int);
+extern "C" Unk_00554A00 *__cdecl sub_00443A00(int);
 
-class CarAITask_CallForCar
-{
-public:
+class CarAITask_CallForCar {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -91,39 +98,40 @@ public:
     int m_Field28; // +0x28
 };
 
-void CarAITask_CallForCar::vfunc_30()
-{
-    int t2, t4;
+void CarAITask_CallForCar::vfunc_30() {
+    Unk_00554A00 *ptr = sub_00443A00(m_Field28);
 
-    t2 = sub_00443A00(m_Field28);
-    ((Object*)t2)->sub_0054C210(2);
-    t4 = *(bool*)(t2 + 369) | 8;
-    *(int*)(t2 + 184) = -1;
-    *(int*)(t2 + 188) = 0;
-    *(unsigned char*)(t2 + 369) = (unsigned char)t4;
-    *(bool*)(t2 + 196) = true;
+    ptr->sub_0054C210(2);
+    ptr->unk171 |= 8;
+    ptr->unkB8 = -1;
+    ptr->unkBC = 0;
+    ptr->unkC4 = true;
 }
 
 // ============================================================================
 // [VERIFIED] CarAITask_CallForCar::vfunc_31 (0x00554A40, 26 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00554A40
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00554A40.cpp --va 0x00554A40 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_31@CarAITask_CallForCar@@|vfunc_31@CarAITask_CallForCar@' --size 26
+
 // Same machine code as CarAITask_CallForCar::vfunc_31 (0x00146210), which was matched first;
 // its addresses and names were swapped for this function's.
 // CarAITask_CallForCar::vfunc_31 (0x00554A40, 26 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_0054C210(int);
 };
 
 extern "C" int __cdecl sub_00443A00(int);
 
-class CarAITask_CallForCar
-{
-public:
+class CarAITask_CallForCar {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -160,13 +168,12 @@ public:
     int m_Field28; // +0x28
 };
 
-void CarAITask_CallForCar::vfunc_31()
-{
-    int t2;
+void CarAITask_CallForCar::vfunc_31() {
+    int value;
 
-    t2 = sub_00443A00(m_Field28);
-    if (t2) {
-        ((Object*)t2)->sub_0054C210(1);
+    value = sub_00443A00(m_Field28);
+    if (value) {
+        ((Object *)value)->sub_0054C210(1);
     }
 }
 

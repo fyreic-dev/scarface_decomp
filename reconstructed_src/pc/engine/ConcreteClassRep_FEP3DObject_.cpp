@@ -9,39 +9,38 @@
 
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<FEP3DObject>::vfunc_01 (0x0043AA40, 42 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0043AA40
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0043AA40.cpp --va 0x0043AA40 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@?$ConcreteClassRep@VFEP3DObject@@@@|vfunc_01@?$ConcreteClassRep@VFEP3DObject@@@|vfunc_01@?$ConcreteClassRep@UFEP3DObject@@@' --size 42
+
 // Same machine code as ConcreteClassRep<ActionMap>::vfunc_01 (0x00020A10), which was matched first;
 // its addresses and names were swapped for this function's.
 // ConcreteClassRep<FEP3DObject>::vfunc_01 (0x0043AA40, 42 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_0043AA70 {
     int sub_0043AA70(int, int);
 };
 
 extern "C" int __cdecl sub_0043CE20(int, int);
 
-class FEP3DObject;
-
-template <class T0> class ConcreteClassRep
-{
-public:
+class Class_0043AA40 {
+  public:
     virtual void vfunc_00();
     virtual int vfunc_01();
-    char m_pad04[0x24];
-    char m_Field28; // +0x28
+    char pad_04[0x24]; /* off 0x4 */
+    char field_28;     /* off 0x28 */
 };
 
-template <> int ConcreteClassRep<FEP3DObject>::vfunc_01()
-{
-    int t2;
+int Class_0043AA40::vfunc_01() {
+    int value;
 
-    t2 = sub_0043CE20(60, m_Field28);
-    if (t2) {
-        return ((Object*)t2)->sub_0043AA70(0, m_Field28);
+    value = sub_0043CE20(60, field_28);
+    if (value) {
+        return ((Unk_0043AA70 *)value)->sub_0043AA70(0, field_28);
     }
     return 0;
 }

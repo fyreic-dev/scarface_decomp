@@ -98,23 +98,26 @@ void Class_00557E40::sub_00557E40()
 
 // ============================================================================
 // [VERIFIED] HelicopterAITask::vfunc_31 (0x00557E90, 45 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00557E90.cpp --va 0x00557E90 --bin pc --match 'vfunc_31@HelicopterAITask@@|vfunc_31@HelicopterAITask@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00557E90
-// unit: same source as xb 0x001498B0 (HelicopterAITask::vfunc_31): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00557E90.cpp --va 0x00557E90 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_31@HelicopterAITask@@|vfunc_31@HelicopterAITask@' --size 45
 
-// HelicopterAITask::vfunc_31 (0x001498B0, 47 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// unit: same source as xb 0x001498B0 (HelicopterAITask::vfunc_31): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 extern "C" int __cdecl sub_00443A00(int);
 
-class HelicopterAITask
-{
-public:
+struct Unk_00557E90 {
+    char pad_00[0x30]; // +0x00
+    int field_30;      // +0x30
+};
+
+class HelicopterAITask {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -155,21 +158,22 @@ public:
     bool m_Field5D; // +0x5D
 };
 
-int HelicopterAITask::vfunc_31()
-{
-    int r_eax;
+int HelicopterAITask::vfunc_31() {
+    int result;
 
-    r_eax = 5;
+    result = 5;
     if (m_Field54 != 5) {
+        Unk_00557E90 *ptr;
+
         m_Field54 = 5;
-        r_eax = m_Field2C;
-        r_eax = sub_00443A00(r_eax);
-        if (r_eax) {
-            *(int*)(r_eax + 48) = 1;
+        result = sub_00443A00(m_Field2C);
+        ptr = (Unk_00557E90 *)result;
+        if (ptr) {
+            ptr->field_30 = 1;
         }
         m_Field5D = false;
     }
-    return r_eax;
+    return result;
 }
 
 // ============================================================================

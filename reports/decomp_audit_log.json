@@ -1,5 +1,29 @@
 [
   {
+    "time": "2026-12-14 08:27:51",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "625 function(s) submitted by Dnb4ever",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
+    "time": "2026-12-14 08:24:20",
+    "user": "dnb4ever",
+    "action": "VERIFIED",
+    "symbol": "1 look-alike(s) of sub_00670880",
+    "va": "PC 0x00670880",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-14 08:22:35",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "0 function(s) submitted by Dnb4ever",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
     "time": "2026-12-14 05:05:17",
     "user": "RRutherrfordd (Founder)",
     "action": "REVISED",
@@ -1963,29 +1987,5 @@
     "symbol": "sub_005C3600",
     "va": "PC 0x005C3600",
     "bytes": "173/173 B"
-  },
-  {
-    "time": "2026-12-12 03:13:10",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_005C3340",
-    "va": "PC 0x005C3340",
-    "bytes": "139/139 B"
-  },
-  {
-    "time": "2026-12-12 03:13:07",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_005C2DE0",
-    "va": "PC 0x005C2DE0",
-    "bytes": "83/83 B"
-  },
-  {
-    "time": "2026-12-12 03:13:05",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_005C1F10",
-    "va": "PC 0x005C1F10",
-    "bytes": "97/97 B"
   }
 ]

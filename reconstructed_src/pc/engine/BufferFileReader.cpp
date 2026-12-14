@@ -44,19 +44,20 @@ int BufferFileReader::vfunc_05()
 
 // ============================================================================
 // [VERIFIED] fight::BufferFileReader::vfunc_06 (0x00645D80, 13 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// Same machine code as fight::BufferFileReader::vfunc_06 (Proto 0x001F9320), which was matched first;
-// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00645D80
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00645D80.cpp --va 0x00645D80 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_06@BufferFileReader@fight@@|vfunc_06@BufferFileReader@fight@' --size 13
+
 // fight::BufferFileReader::vfunc_06 (Proto 0x00645D80, 13 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 namespace fight {
 
-class BufferFileReader
-{
-public:
+class BufferFileReader {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -69,16 +70,15 @@ public:
     int m_Field20; // +0x20
 };
 
-int BufferFileReader::vfunc_06(int a1)
-{
-    int t1;
+int BufferFileReader::vfunc_06(int arg0) {
+    int result;
 
-    t1 = a1 - m_Field20;
-    m_Field1C = a1 - m_Field20;
-    return t1;
+    result = arg0 - m_Field20;
+    m_Field1C = result;
+    return result;
 }
 
-}
+} // namespace fight
 
 // ============================================================================
 // [VERIFIED] fight::BufferFileReader::vfunc_08 (0x00645D90, 16 B)
@@ -155,8 +155,14 @@ BufferFileReader* BufferFileReader::vfunc_03(int a1)
 
 // ============================================================================
 // [VERIFIED] fight::BufferFileReader::vfunc_07 (0x00648000, 33 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00648000
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00648000.cpp --va 0x00648000 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_07@BufferFileReader@fight@@|vfunc_07@BufferFileReader@fight@' --size 33
+
 // Same machine code as fight::BufferFileReader::vfunc_07 (0x0023DA40), which was matched first;
 // its addresses and names were swapped for this function's.
 // fight::BufferFileReader::vfunc_07 (0x00648000, 33 bytes)
@@ -165,9 +171,8 @@ BufferFileReader* BufferFileReader::vfunc_03(int a1)
 
 namespace fight {
 
-class BufferFileReader
-{
-public:
+class BufferFileReader {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -184,17 +189,16 @@ public:
     int m_Field1C; // +0x1C
 };
 
-bool BufferFileReader::vfunc_07()
-{
-    bool t2;
+bool BufferFileReader::vfunc_07() {
+    bool result;
 
     if ((unsigned int)m_Field1C >= (unsigned int)m_Field18) {
         sub_00647E90();
     }
-    t2 = *(bool*)(m_Field1C + m_Field10);
+    result = *(bool *)(m_Field1C + m_Field10);
     m_Field1C = m_Field1C + 1;
-    return t2;
+    return result;
 }
 
-}
+} // namespace fight
 

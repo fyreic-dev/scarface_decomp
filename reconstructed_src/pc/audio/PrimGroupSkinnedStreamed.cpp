@@ -153,13 +153,16 @@ void PrimGroupSkinnedStreamed::vfunc_17(int a1)
 
 // ============================================================================
 // [VERIFIED] pure3d::PrimGroupSkinnedStreamed::vfunc_05 (0x006A51B0, 31 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006A51B0.cpp --va 0x006A51B0 --bin pc --match 'vfunc_05@PrimGroupSkinnedStreamed@pure3d@@|vfunc_05@PrimGroupSkinnedStreamed@pure3d@'
 // bin: pc
 // va: 0x006A51B0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006A51B0.cpp --va 0x006A51B0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@PrimGroupSkinnedStreamed@pure3d@@|vfunc_05@PrimGroupSkinnedStreamed@pure3d@' --size 31
+
 // unit: byte twin of xb 0x00293430 (pure3d::PrimGroupSkinnedStreamed::vfunc_05): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as pure3d::PrimGroupSkinnedStreamed::vfunc_05 (Proto 0x0024FCB0), which was matched first;
 // its addresses and names were swapped for this function's.
@@ -167,8 +170,7 @@ void PrimGroupSkinnedStreamed::vfunc_17(int a1)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_006A50D0(int);
 };
 
@@ -176,9 +178,8 @@ extern "C" int __cdecl sub_006E97D0(int);
 
 namespace pure3d {
 
-class PrimGroupSkinnedStreamed
-{
-public:
+class PrimGroupSkinnedStreamed {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -187,18 +188,17 @@ public:
     virtual int vfunc_05();
 };
 
-int PrimGroupSkinnedStreamed::vfunc_05()
-{
-    int t1;
+int PrimGroupSkinnedStreamed::vfunc_05() {
+    int value;
 
-    t1 = sub_006E97D0(92);
-    if (t1) {
-        return ((Object*)t1)->sub_006A50D0((int)this);
+    value = sub_006E97D0(92);
+    if (value) {
+        return ((Object *)value)->sub_006A50D0((int)this);
     }
     return 0;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::PrimGroupSkinnedStreamed::vfunc_13 (0x006A51D0, 127 B)

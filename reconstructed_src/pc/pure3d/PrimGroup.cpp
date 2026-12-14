@@ -270,11 +270,15 @@ void sub_006A4C60_Owner::sub_006A4C60(Ev* p) throw(...) {
 
 // ============================================================================
 // [VERIFIED] pure3d::PrimGroup::vfunc_03 (0x006A5F80, 57 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006A5F80
-// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006A5F80.cpp --va 0x006A5F80 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@PrimGroup@pure3d@@|vfunc_03@PrimGroup@pure3d@' --size 57
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Fable 5.2
 
 // pure3d::PrimGroup::vfunc_03 (PC 0x006A5F80, 57 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -313,8 +317,6 @@ template <class T> inline void Release_01(T*& p)
 
 PrimGroup* PrimGroup::vfunc_03(int a1)
 {
-    int t1;
-
     *(int*)this = (int)DAT_0076C07C;
     Release_01(*(Object**)&(m_Field38));
     sub_00685FB0();

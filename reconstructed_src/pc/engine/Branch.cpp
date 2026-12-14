@@ -9,31 +9,22 @@
 
 // ============================================================================
 // [VERIFIED] fight::Branch::vfunc_07 (0x006454F0, 36 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006454F0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006454F0.cpp --va 0x006454F0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_07@Branch@fight@@|vfunc_07@Branch@fight@' --size 36
+
 // Same machine code as fight::Branch::vfunc_07 (Proto 0x001F83F0), which was matched first;
 // its addresses and names were swapped for this function's.
 // fight::Branch::vfunc_07 (Proto 0x006454F0, 36 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-};
 
 namespace fight {
 
-class Branch
-{
-public:
+class Branch {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -44,22 +35,27 @@ public:
     virtual void vfunc_07();
 };
 
-void Branch::vfunc_07()
-{
-    int r_ebx, r_edi, r_esi;
+struct Unk_006454F0 {
+    char pad_00[0x20]; /* off 0x00 */
+    int field_20;      /* off 0x20 */
+    Branch **field_24; /* off 0x24 */
+};
 
-    r_edi = (int)this;
-    r_ebx = *(int*)(r_edi + 32);
-    r_esi = 0;
-    if (r_ebx > 0) {
+void Branch::vfunc_07() {
+    int count, index;
+    Unk_006454F0 *self = (Unk_006454F0 *)this;
+
+    count = self->field_20;
+    index = 0;
+    if (count > 0) {
         do {
-            ((Object*)*(int*)(*(int*)(r_edi + 36) + (r_esi * 4)))->vfunc_07();
-            r_esi += 1;
-        } while (r_esi < r_ebx);
+            self->field_24[index]->vfunc_07();
+            index += 1;
+        } while (index < count);
     }
 }
 
-}
+} // namespace fight
 
 // ============================================================================
 // [VERIFIED] fight::Branch::vfunc_10 (0x00645520, 72 B)
@@ -123,21 +119,23 @@ void Class_00645520::sub_00645520() {
 
 // ============================================================================
 // [VERIFIED] fight::Branch::vfunc_08 (0x006455B0, 45 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006455B0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006455B0.cpp --va 0x006455B0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@Branch@fight@@|vfunc_08@Branch@fight@' --size 45
+
 // Same machine code as fight::Branch::vfunc_08 (Proto 0x001F84B0), which was matched first;
 // its addresses and names were swapped for this function's.
 // fight::Branch::vfunc_08 (Proto 0x006455B0, 45 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field10
-{
+struct Field10 {
     void sub_006446B0(int);
 };
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -151,9 +149,8 @@ struct Object
 
 namespace fight {
 
-class Branch
-{
-public:
+class Branch {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -170,41 +167,40 @@ public:
     int m_Field24; // +0x24
 };
 
-bool Branch::vfunc_08()
-{
-    int r_ebx, r_esi;
+bool Branch::vfunc_08() {
+    int count, index;
 
     m_Field10.sub_006446B0((int)this);
-    r_ebx = m_Field20;
-    r_esi = 0;
-    if (r_ebx > 0) {
-        do {
-            ((Object*)*(int*)(m_Field24 + (r_esi * 4)))->vfunc_08();
-            r_esi += 1;
-        } while (r_esi < r_ebx);
+    count = m_Field20;
+    for (index = 0; index < count; index += 1) {
+        ((Object *)*(int *)(m_Field24 + (index * 4)))->vfunc_08();
     }
     return true;
 }
 
-}
+} // namespace fight
 
 // ============================================================================
 // [VERIFIED] fight::Branch::vfunc_09 (0x006455E0, 44 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006455E0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006455E0.cpp --va 0x006455E0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_09@Branch@fight@@|vfunc_09@Branch@fight@' --size 44
+
 // Same machine code as fight::Branch::vfunc_09 (Proto 0x001F84E0), which was matched first;
 // its addresses and names were swapped for this function's.
 // fight::Branch::vfunc_09 (Proto 0x006455E0, 44 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field10
-{
+struct Field10 {
     void sub_006446E0(int);
 };
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -219,9 +215,8 @@ struct Object
 
 namespace fight {
 
-class Branch
-{
-public:
+class Branch {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -239,23 +234,20 @@ public:
     int m_Field24; // +0x24
 };
 
-bool Branch::vfunc_09()
-{
-    int r_esi;
-
-    r_esi = m_Field20;
-    r_esi -= 1;
-    if (r_esi >= 0) {
+bool Branch::vfunc_09() {
+    int index = m_Field20;
+    index -= 1;
+    if (index >= 0) {
         do {
-            ((Object*)*(int*)(m_Field24 + (r_esi * 4)))->vfunc_09();
-            r_esi -= 1;
-        } while (r_esi >= 0);
+            ((Object *)((int *)m_Field24)[index])->vfunc_09();
+            index -= 1;
+        } while (index >= 0);
     }
     m_Field10.sub_006446E0((int)this);
     return true;
 }
 
-}
+} // namespace fight
 
 // ============================================================================
 // [VERIFIED] fight::Branch::vfunc_03 (0x00645D00, 30 B)

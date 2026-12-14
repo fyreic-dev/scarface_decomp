@@ -195,180 +195,21 @@ void Cls_005A48D0::sub_005A48D0(int arg1, Arg_005A48D0* arg2) {
 
 // ============================================================================
 // [VERIFIED] LaunderCashHUD::vfunc_54 (0x005A4970, 1054 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Runs the cash-laundering screen in steps: takes the dirty cash, works out the fee (a percentage, rounded up), shows the three amounts, hands over the rest.
 // ============================================================================
 // bin: pc
 // va: 0x005A4970
-// what: Runs the cash-laundering screen in steps: takes the dirty cash, works out the fee (a percentage, rounded up), shows the three amounts, hands over the rest.
-// tool: Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005A4970.cpp --va 0x005A4970 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_54@LaunderCashHUD@@|vfunc_54@LaunderCashHUD@' --size 1054
+
+// origin-what: Runs the cash-laundering screen in steps: takes the dirty cash, works out the fee (a percentage, rounded up), shows the three amounts, hands over the rest.
+// origin-tool: Claude Opus 5.5
 
 // LaunderCashHUD::vfunc_54 (PC 0x005A4970, 1054 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Field68
-{
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17(int);
-};
-
-struct Field6C
-{
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17(int);
-};
-
-struct Field70
-{
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03(int);
-    void sub_005A6BF0(int);
-};
-
-struct Field74
-{
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17(int);
-};
-
-struct Field78
-{
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17(int);
-    virtual void vfunc_18();
-    virtual void vfunc_19();
-    virtual void vfunc_20();
-    virtual void vfunc_21();
-    virtual void vfunc_22();
-    virtual void vfunc_23();
-    virtual void vfunc_24();
-    virtual void vfunc_25();
-    virtual void vfunc_26();
-    virtual void vfunc_27();
-    virtual void vfunc_28();
-    virtual void vfunc_29();
-    virtual void vfunc_30();
-    virtual void vfunc_31();
-    virtual void vfunc_32();
-    virtual void vfunc_33();
-    virtual void vfunc_34();
-    virtual void vfunc_35();
-    virtual void vfunc_36();
-    virtual void vfunc_37();
-    virtual void vfunc_38();
-    virtual void vfunc_39(int, int, int);
-};
-
-struct Field7C
-{
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17(int);
-    virtual void vfunc_18();
-    virtual void vfunc_19();
-    virtual void vfunc_20();
-    virtual void vfunc_21();
-    virtual void vfunc_22();
-    virtual void vfunc_23();
-    virtual void vfunc_24();
-    virtual void vfunc_25();
-    virtual void vfunc_26();
-    virtual void vfunc_27();
-    virtual void vfunc_28();
-    virtual void vfunc_29();
-    virtual void vfunc_30();
-    virtual void vfunc_31();
-    virtual void vfunc_32();
-    virtual void vfunc_33();
-    virtual void vfunc_34();
-    virtual void vfunc_35();
-    virtual void vfunc_36();
-    virtual void vfunc_37();
-    virtual void vfunc_38();
-    virtual void vfunc_39(int, int, int);
-};
 
 struct Object
 {
@@ -431,8 +272,8 @@ extern "C" char DAT_0074E044[];
 extern "C" char DAT_0074E058[];
 extern "C" char DAT_0074E078[];
 #define _DLL
-#include <math.h>
-#include <string.h>
+extern "C" __declspec(dllimport) double __cdecl ceil(double);
+extern "C" __declspec(dllimport) int __cdecl _strcmpi(const char*, const char*);
 extern "C" char DAT_0074E07C[];
 extern "C" char DAT_0074E098[];
 extern "C" float DAT_00763FFC;
@@ -572,19 +413,49 @@ public:
     int m_Field94; // +0x94
 };
 
+struct Unk_005A4970_2
+{
+    char pad_00[0x60];        /* off 0x0 */
+    unsigned char field_60;   /* off 0x60 */
+};
+
+struct Unk_005A4970_3
+{
+    char pad_00[0x71];        /* off 0x0 */
+    unsigned char field_71;   /* off 0x71 */
+};
+
+struct Unk_005A4970_4
+{
+    char pad_00[0x32];        /* off 0x0 */
+    unsigned char field_32;   /* off 0x32 */
+};
+
+struct Unk_005A4970_5
+{
+    char pad_00[0x60];        /* off 0x0 */
+    unsigned char field_60;   /* off 0x60 */
+};
+
+struct Unk_005A4970_6
+{
+    char pad_00[0x8];         /* off 0x0 */
+    float field_08;           /* off 0x8 */
+};
+
 void LaunderCashHUD::vfunc_54(int a1)
 {
     if (!(m_Field60 & 1))
         return;
-    int player = DAT_0082A2A8;
+    Unk_005A4970_2* player = (Unk_005A4970_2*)DAT_0082A2A8;
     int screen = ((Object*)DAT_00827508)->sub_005A52B0(79);
-    if (player && (*(unsigned char*)(player + 96) & 8))
+    if (player && (player->field_60 & 8))
         return;
-    if (screen && *(unsigned char*)(screen + 113))
+    if (screen && ((Unk_005A4970_3*)screen)->field_71)
         return;
     if (m_Field70)
         ((Object*)m_Field70)->vfunc_01(a1);
-    m_Field90 += *(float*)(a1 + 8);
+    m_Field90 += ((Unk_005A4970_6*)a1)->field_08;
     float elapsed = m_Field90 * DAT_00768A68;
     int manager = sub_00430570();
     int state = m_Field94;
@@ -639,8 +510,10 @@ void LaunderCashHUD::vfunc_54(int a1)
         sub_004922D0((int)DAT_0074E058, 0, 0, 0, -1);
         unsigned char first = sub_004C05C0(sub_004922D0((int)DAT_0074E044, 0, 0, 0, -1));
         unsigned char second = sub_004C05C0(sub_004922D0((int)DAT_0074E030, 0, 0, 0, -1));
-        if (((Object*)sub_004F1010())->sub_004F0F80() || *(unsigned char*)(sub_004F1010() + 50) || first || second != first)
-            goto L_3C7;
+        if (((Object*)sub_004F1010())->sub_004F0F80() || ((Unk_005A4970_4*)sub_004F1010())->field_32 || first || second != first) {
+            m_Field94 = 5;
+            return;
+        }
         int message = sub_00438F20((int)DAT_0074E01C);
         sub_005A3D90(message, 0);
         sub_004922D0((int)DAT_007398E4, 0, 0, 0, -1);
@@ -649,17 +522,16 @@ void LaunderCashHUD::vfunc_54(int a1)
         return;
     }
     if (state == 4) {
-        if (*(unsigned char*)(sub_005D9BA0() + 96) & 8)
+        if (((Unk_005A4970_5*)sub_005D9BA0())->field_60 & 8)
             return;
         ((Object*)sub_005D9BA0())->sub_005DACC0(1);
-L_3C7:
         m_Field94 = 5;
         return;
     }
     if (state == 5) {
         int input = sub_004F1010();
-        if (((Object*)input)->sub_004F0F80() || *(unsigned char*)(input + 50) || ((Object*)input)->sub_004F0FF0()) {
-            if (!(*(unsigned char*)(sub_005D9BA0() + 96) & 8))
+        if (((Object*)input)->sub_004F0F80() || ((Unk_005A4970_4*)input)->field_32 || ((Object*)input)->sub_004F0FF0()) {
+            if (!(((Unk_005A4970_5*)sub_005D9BA0())->field_60 & 8))
                 vfunc_36(0, 1);
         }
     }
@@ -705,16 +577,21 @@ bool Obj_005A4D90::sub_005A4D90(int a1, int a2, int a3) {
 
 // ============================================================================
 // [VERIFIED] LaunderCashHUD::vfunc_45 (0x005A4FC0, 83 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005A4FC0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005A4FC0.cpp --va 0x005A4FC0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_45@LaunderCashHUD@@|vfunc_45@LaunderCashHUD@' --size 83
+
 // Same machine code as LaunderCashHUD::vfunc_45 (0x001950C0), which was matched first;
 // its addresses and names were swapped for this function's.
 // LaunderCashHUD::vfunc_45 (0x005A4FC0, 83 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00(int);
     void sub_004F1C40(int);
 };
@@ -724,9 +601,8 @@ extern "C" int DAT_00822C18;
 extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
 extern "C" bool __stdcall sub_005A44F0(int);
 
-class LaunderCashHUD
-{
-public:
+class LaunderCashHUD {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -777,17 +653,16 @@ public:
     int m_Field70; // +0x70
 };
 
-bool LaunderCashHUD::vfunc_45(int a1)
-{
-    int t3;
+bool LaunderCashHUD::vfunc_45(int a1) {
+    int value;
 
     if (sub_005A44F0(a1)) {
         return true;
     }
-    ((Object*)DAT_00822C18)->sub_004F1C40(0);
-    t3 = m_Field70;
-    if (m_Field70) {
-        ((Object*)t3)->vfunc_00(1);
+    ((Object *)DAT_00822C18)->sub_004F1C40(0);
+    value = m_Field70;
+    if (value) {
+        ((Object *)value)->vfunc_00(1);
         m_Field70 = 0;
     }
     sub_004922D0((int)DAT_007396A8, 0, 0, 0, -1);

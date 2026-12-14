@@ -63,11 +63,15 @@ SlotMachineHUD* SlotMachineHUD::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] SlotMachineHUD::vfunc_29 (0x005C1550, 261 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005C1550
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005C1550.cpp --va 0x005C1550 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_29@SlotMachineHUD@@|vfunc_29@SlotMachineHUD@' --size 261
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_005C1550 (PC 0x005C1550, 261 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -167,35 +171,35 @@ public:
 
 void Class_005C1550::sub_005C1550()
 {
-    char local_8[8];
-    int r_eax;
+    char buf[8];
+    int value;
 
     sub_005AF720();
-    r_eax = sub_00438F20((int)DAT_00752924);
-    m_Field34 = r_eax;
-    r_eax = sub_00438F20((int)DAT_0075291C);
-    m_Field38 = r_eax;
-    r_eax = sub_00438F20((int)DAT_00752914);
-    m_Field3C = r_eax;
-    r_eax = sub_00438F20((int)DAT_00752908);
-    m_Field40 = r_eax;
-    ((Object*)r_eax)->vfunc_39((int)DAT_007528EC, 0, 0);
-    r_eax = sub_00438F20((int)DAT_007528E0);
-    m_Field44 = r_eax;
-    ((Object*)r_eax)->vfunc_17(0);
-    r_eax = sub_00438F20((int)DAT_007528D4);
-    m_Field48 = r_eax;
-    r_eax = sub_0043CC30((int)DAT_0073DDFC);
-    int mem1 = sub_0043CE20(96, r_eax);
-    r_eax = mem1 ? (((Object*)mem1)->sub_005A6CE0()) : 0;
-    m_Field4C = (Field4C*)r_eax;
-    ((Object*)r_eax)->vfunc_07((int)DAT_007528C4, (int)DAT_0074C928, (int)DAT_0072FC64);
+    value = sub_00438F20((int)DAT_00752924);
+    m_Field34 = value;
+    value = sub_00438F20((int)DAT_0075291C);
+    m_Field38 = value;
+    value = sub_00438F20((int)DAT_00752914);
+    m_Field3C = value;
+    value = sub_00438F20((int)DAT_00752908);
+    m_Field40 = value;
+    ((Object*)value)->vfunc_39((int)DAT_007528EC, 0, 0);
+    value = sub_00438F20((int)DAT_007528E0);
+    m_Field44 = value;
+    ((Object*)value)->vfunc_17(0);
+    value = sub_00438F20((int)DAT_007528D4);
+    m_Field48 = value;
+    value = sub_0043CC30((int)DAT_0073DDFC);
+    int ptr = sub_0043CE20(96, value);
+    value = ptr ? (((Object*)ptr)->sub_005A6CE0()) : 0;
+    m_Field4C = (Field4C*)value;
+    ((Object*)value)->vfunc_07((int)DAT_007528C4, (int)DAT_0074C928, (int)DAT_0072FC64);
     m_Field4C->vfunc_04(m_Field50);
-    r_eax = sub_00438F20((int)DAT_007528B0);
-    m_Field30 = r_eax;
-    ((Object*)r_eax)->vfunc_17(1);
-    ((Object*)((int)(&local_8)))->sub_0043FEE0((int)DAT_0074CAA4);
-    r_eax = (int)(&local_8);
-    sub_0049CD30(m_Field28, r_eax, 0, 0);
+    value = sub_00438F20((int)DAT_007528B0);
+    m_Field30 = value;
+    ((Object*)value)->vfunc_17(1);
+    ((Object*)((int)(&buf)))->sub_0043FEE0((int)DAT_0074CAA4);
+    value = (int)(&buf);
+    sub_0049CD30(m_Field28, value, 0, 0);
 }
 

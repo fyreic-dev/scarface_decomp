@@ -167,69 +167,62 @@ void Class_0066DB30::sub_0066DB30(int a1, int a2, int a3)
 
 // ============================================================================
 // [VERIFIED] pure3d::PoseAnimationController::vfunc_29 (0x0066DBF0, 33 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0066DBF0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0066DBF0.cpp --va 0x0066DBF0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_29@PoseAnimationController@pure3d@@|vfunc_29@PoseAnimationController@pure3d@' --size 33
+
 // Same machine code as pure3d::PoseAnimationController::vfunc_29 (Proto 0x00242FE0), which was matched first;
 // its addresses and names were swapped for this function's.
-// bin: proto
-// va: 0x0066DBF0
-// what: Reads the controller's frame at its current time and applies it to the pose.
-// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
-// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+// origin-what: Reads the controller's frame at its current time and applies it to the pose.
+// origin-how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// origin-tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
 
-struct il2c_gm0 { double m(unsigned int); };
-typedef double (il2c_gm0::*il2c_gp0)(unsigned int);
-struct il2c_vc1 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual void s7();
-    virtual void s8();
-    virtual void s9();
-    virtual void s10();
-    virtual void s11();
-    virtual void s12();
-    virtual void s13();
-    virtual void s14();
-    virtual void s15();
-    virtual void s16();
-    virtual void s17();
-    virtual void s18();
-    virtual void s19();
-    virtual void s20();
-    virtual void s21();
-    virtual void s22();
-    virtual void s23();
-    virtual void s24();
-    virtual void s25();
-    virtual void s26();
-    virtual int s27(float);
+struct Unk_0066DBF0 {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual double vfunc_15(unsigned int);
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual int vfunc_27(float);
+
+    char pad_04[0x34];  /* off 0x04 */
+    unsigned int unk38; /* off 0x38 */
+
+    int sub_0066D270(unsigned int);
 };
 
-struct C_0066D270 { int sub_0066D270(unsigned int); };
-
-extern "C" void __fastcall sub_0066DBF0(char* self, int edx_unused)
-{
-    int t1002;
-    int t1003;
-    int t1004;
-    double t3;
-    int t1009;
-    int t1010;
-    int t1013;
-    t1002 = (int)((int)(self));
-    t1003 = (int)(*(int*)((char*)(t1002) + 56));
-    t1004 = (int)(*(int*)((char*)(t1002)));
-    t3 = (double)(((il2c_gm0*)((int)(self)))->*(*(il2c_gp0*)&(*(int*)((char*)(t1004) + 60))))((unsigned int)(t1003));
-    t1009 = (int)(t1002);
-    t1010 = (int)((il2c_vc1*)(t1009))->s27((float)((t3)));
-    t1013 = (int)(t1002);
-    ((C_0066D270*)(t1013))->sub_0066D270((unsigned int)(t1010));
-    return;
+extern "C" void __fastcall sub_0066DBF0(char *self, int edx_unused) {
+    Unk_0066DBF0 *obj = (Unk_0066DBF0 *)self;
+    unsigned int val = obj->unk38;
+    double value = obj->vfunc_15(val);
+    int result = obj->vfunc_27((float)value);
+    obj->sub_0066D270((unsigned int)result);
 }
 
 // ============================================================================
@@ -291,28 +284,35 @@ StatePropSpawnObject* StatePropSpawnObject::vfunc_01(unsigned int flags)
 
 // ============================================================================
 // [VERIFIED] pure3d::PoseAnimationController::vfunc_05 (0x0066DDB0, 69 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0066DDB0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0066DDB0.cpp --va 0x0066DDB0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@PoseAnimationController@pure3d@@|vfunc_05@PoseAnimationController@pure3d@' --size 69
+
 // Same machine code as pure3d::PoseAnimationController::vfunc_05 (Proto 0x002431B0), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::PoseAnimationController::vfunc_05 (Proto 0x0066DDB0, 69 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
-    void sub_0066A730(int);
-    void sub_0066DB60(int);
-};
 
 extern "C" char DAT_00769114[];
 extern "C" int __cdecl sub_006E97D0(int);
 
+struct Unk_0066DDB0 {
+    char *vtable;      /* off 0x00 */
+    char pad_04[0x30]; /* off 0x04 */
+    int unk34;         /* off 0x34 */
+    int unk38;         /* off 0x38 */
+
+    void sub_0066A730(int);
+    void sub_0066DB60(int);
+};
+
 namespace pure3d {
 
-class PoseAnimationController
-{
-public:
+class PoseAnimationController {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -323,36 +323,39 @@ public:
     int m_Field34; // +0x34
 };
 
-int PoseAnimationController::vfunc_05()
-{
-    int t1;
+int PoseAnimationController::vfunc_05() {
+    Unk_0066DDB0 *result = (Unk_0066DDB0 *)sub_006E97D0(60);
 
-    t1 = sub_006E97D0(60);
-    if (t1) {
-        ((Object*)t1)->sub_0066A730((int)this);
-        *(int*)t1 = (int)DAT_00769114;
-        *(int*)(t1 + 52) = 0;
-        *(int*)(t1 + 56) = 0;
-        ((Object*)t1)->sub_0066DB60(m_Field34);
-        return t1;
+    if (result) {
+        result->sub_0066A730((int)this);
+        result->vtable = DAT_00769114;
+        result->unk34 = 0;
+        result->unk38 = 0;
+        result->sub_0066DB60(m_Field34);
+        return (int)result;
     }
     return 0;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::PoseAnimationController::vfunc_07 (0x0066DE00, 91 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0066DE00
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0066DE00.cpp --va 0x0066DE00 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_07@PoseAnimationController@pure3d@@|vfunc_07@PoseAnimationController@pure3d@' --size 91
+
 // Same machine code as pure3d::PoseAnimationController::vfunc_07 (Proto 0x00243200), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::PoseAnimationController::vfunc_07 (Proto 0x0066DE00, 91 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -376,9 +379,8 @@ extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
 
 namespace pure3d {
 
-class PoseAnimationController
-{
-public:
+class PoseAnimationController {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -390,17 +392,16 @@ public:
     void sub_0066DB60(int);
 };
 
-void PoseAnimationController::vfunc_07(int a1)
-{
-    int t1;
+void PoseAnimationController::vfunc_07(int a1) {
+    int value;
 
-    t1 = sub_007027CC(a1, 0, (int)DAT_007B9190, (int)DAT_007C0164, 0);
-    if (t1) {
-        sub_0066DB60(((Object*)t1)->vfunc_13());
+    value = sub_007027CC(a1, 0, (int)DAT_007B9190, (int)DAT_007C0164, 0);
+    if (value) {
+        sub_0066DB60(((Object *)value)->vfunc_13());
         return;
     }
     sub_0066DB60(sub_007027CC(a1, 0, (int)DAT_007B9190, (int)DAT_007F2064, 0));
 }
 
-}
+} // namespace pure3d
 

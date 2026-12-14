@@ -34,18 +34,31 @@ void* PauseMenuPageHome::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] PauseMenuPageHome::vfunc_63 (0x005E32B0, 187 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005E32B0
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005E32B0.cpp --va 0x005E32B0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_63@PauseMenuPageHome@@|vfunc_63@PauseMenuPageHome@' --size 187
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_005E32B0 (PC 0x005E32B0, 187 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field68
-{
+struct Unk_005E32B0_2 {
+    char pad_00[0x8]; /* off 0x0 */
+    int unk8;         /* off 0x8 */
+};
+
+struct Unk_005E32B0_3 {
+    char pad_00[0x78];   /* off 0x0 */
+    unsigned char unk78; /* off 0x78 */
+};
+
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -53,17 +66,6 @@ struct Field68
     virtual void vfunc_04();
     virtual void vfunc_05();
     virtual void vfunc_06(int, int);
-};
-
-struct Object
-{
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
     virtual int vfunc_07();
     void sub_004310C0(int, int, int);
     void sub_005D9F50(int, int, int, int);
@@ -81,41 +83,37 @@ extern "C" int __cdecl sub_00430570(void);
 extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
 extern "C" int __cdecl sub_005E14B0(void);
 
-class Class_005E32B0
-{
-public:
+class Class_005E32B0 {
+  public:
     void sub_005E32B0();
-    char m_pad00[0x68];
-    Field68* m_Field68; // +0x68
-    char m_pad6C[0x10];
-    int m_Field7C; // +0x7C
+    char m_pad00[0x68]; /* off 0x0 */
+    Object *m_Field68;  /* off 0x68 */
+    char m_pad6C[0x10]; /* off 0x6C */
+    int m_Field7C;      /* off 0x7C */
 };
 
-void Class_005E32B0::sub_005E32B0()
-{
-    int r_esi;
-    Field68* t1;
+void Class_005E32B0::sub_005E32B0() {
+    int value;
+    int ptr;
 
-    t1 = m_Field68;
-    if (!m_Field68) goto L_B9;
-    r_esi = *(int*)(((Object*)(int)t1)->vfunc_07() + 8);
-    if (r_esi == 10) {
-        r_esi = DAT_0082A2A8;
-        if (!r_esi) goto L_B8;
-        ((Object*)r_esi)->sub_005D9F50((int)DAT_007586D8, (int)DAT_0072FC64, (int)DAT_0072FC64, (int)DAT_0072FC64);
-        ((Object*)r_esi)->sub_005DAAE0((int)DAT_0072FC64, (int)DAT_007586C0, 1, 6, 0, 0, 0, 0);
-        return;
+    if (m_Field68) {
+        value = ((Unk_005E32B0_2 *)m_Field68->vfunc_07())->unk8;
+        if (value == 10) {
+            ptr = DAT_0082A2A8;
+            if (ptr) {
+                ((Object *)ptr)
+                    ->sub_005D9F50((int)DAT_007586D8, (int)DAT_0072FC64, (int)DAT_0072FC64, (int)DAT_0072FC64);
+                ((Object *)ptr)->sub_005DAAE0((int)DAT_0072FC64, (int)DAT_007586C0, 1, 6, 0, 0, 0, 0);
+            }
+        } else if (((Unk_005E32B0_3 *)((Object *)sub_005E14B0())->sub_005E1760(value))->unk78) {
+            m_Field68->vfunc_06(0, (int)DAT_00758590);
+            ((Object *)sub_00430570())->sub_004310C0(208, value, 0);
+            m_Field7C = value;
+            if (value == 4) {
+                sub_004922D0((int)DAT_0073940C, 0, 0, 0, -1);
+            }
+        }
     }
-    if (*(unsigned char*)(((Object*)sub_005E14B0())->sub_005E1760(r_esi) + 120)) {
-        m_Field68->vfunc_06(0, (int)DAT_00758590);
-        ((Object*)sub_00430570())->sub_004310C0(208, r_esi, 0);
-        m_Field7C = r_esi;
-        if (r_esi != 4) goto L_B8;
-        sub_004922D0((int)DAT_0073940C, 0, 0, 0, -1);
-    }
-L_B8:
-L_B9:
-    ;
 }
 
 // ============================================================================

@@ -200,42 +200,42 @@ float DecalContainer::vfunc_21()
 
 // ============================================================================
 // [VERIFIED] renderer::DecalContainer::vfunc_15 (0x0067BFD0, 38 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0067BFD0.cpp --va 0x0067BFD0 --bin pc --match 'sub_0067BFD0'
 // bin: pc
 // va: 0x0067BFD0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0067BFD0.cpp --va 0x0067BFD0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match sub_0067BFD0 --size 38
+
 // unit: byte twin of xb 0x0023F7B0 (sub_0023F7B0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // sub_0067BFD0 (0x0023F7B0, 38 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
 };
 
-class Class_0067BFD0
-{
-public:
+class Class_0067BFD0 {
+  public:
     void sub_0067BFD0(int a1);
     char m_pad00[0xC];
     int m_Field0C; // +0x0C
 };
 
-void Class_0067BFD0::sub_0067BFD0(int a1)
-{
-    int t2;
+void Class_0067BFD0::sub_0067BFD0(int a1) {
+    int value;
 
     if (a1) {
-        ((Object*)a1)->vfunc_00();
+        ((Object *)a1)->vfunc_00();
     }
-    t2 = m_Field0C;
-    if (m_Field0C) {
-        ((Object*)t2)->vfunc_01();
+    value = m_Field0C;
+    if (value) {
+        ((Object *)value)->vfunc_01();
     }
     m_Field0C = a1;
 }
@@ -431,31 +431,30 @@ int Self::sub_00683690(unsigned index)
 
 // ============================================================================
 // [VERIFIED] renderer::DecalContainer::vfunc_16 (0x006ACFA0, 24 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006ACFA0.cpp --va 0x006ACFA0 --bin pc --match 'vfunc_16@DecalContainer@renderer@@|vfunc_16@DecalContainer@renderer@'
 // bin: pc
 // va: 0x006ACFA0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006ACFA0.cpp --va 0x006ACFA0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_16@DecalContainer@renderer@@|vfunc_16@DecalContainer@renderer@' --size 24
+
 // unit: byte twin of xb 0x00280730 (renderer::DecalContainer::vfunc_16): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as renderer::DecalContainer::vfunc_16 (Proto 0x002327D0), which was matched first;
 // its addresses and names were swapped for this function's.
 // renderer::DecalContainer::vfunc_16 (Proto 0x00280730, 24 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
 };
 
 namespace renderer {
 
-class DecalContainer
-{
-public:
+class DecalContainer {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -477,16 +476,15 @@ public:
     int m_Field0C; // +0x0C
 };
 
-void DecalContainer::vfunc_16()
-{
-    int t1;
+void DecalContainer::vfunc_16() {
+    Object *value;
 
-    t1 = m_Field0C;
-    if (m_Field0C) {
-        ((Object*)t1)->vfunc_01();
+    value = (Object *)m_Field0C;
+    if (value) {
+        value->vfunc_01();
         m_Field0C = 0;
     }
 }
 
-}
+} // namespace renderer
 

@@ -98,25 +98,26 @@ void MortarTemplate::vfunc_04(int a1)
 
 // ============================================================================
 // [VERIFIED] MortarTemplate::vfunc_11 (0x00630AE0, 131 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00630AE0.cpp --va 0x00630AE0 --bin pc --match 'vfunc_11@MortarTemplate@@|vfunc_11@MortarTemplate@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00630AE0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00630AE0.cpp --va 0x00630AE0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_11@MortarTemplate@@|vfunc_11@MortarTemplate@' --size 131
+
 // unit: same source as xb 0x002120F0 (MortarTemplate::vfunc_11): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // MortarTemplate::vfunc_11 (0x002120F0, 131 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field24
-{
+struct Field24 {
     void sub_004AC2D0();
 };
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -133,9 +134,8 @@ struct Object
 
 extern "C" int __cdecl sub_00443A00(int);
 
-class MortarTemplate
-{
-public:
+class MortarTemplate {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -170,21 +170,16 @@ public:
     int m_Field160; // +0x160
 };
 
-void MortarTemplate::vfunc_11()
-{
-    int r_ebp, r_esi;
+void MortarTemplate::vfunc_11() {
+    int i;
 
-    r_esi = (int)(&m_Field13C);
-    r_ebp = 2;
-L_13:
-    if (sub_00443A00(*(int*)r_esi)) {
-        if (!*(bool*)(sub_00443A00(*(int*)r_esi) + 34)) goto L_46;
-        ((Object*)sub_00443A00(*(int*)r_esi))->vfunc_11();
+    for (i = 0; i < 2; i++) {
+        if (sub_00443A00((&m_Field13C)[i])) {
+            if (*(bool *)(sub_00443A00((&m_Field13C)[i]) + 34)) {
+                ((Object *)sub_00443A00((&m_Field13C)[i]))->vfunc_11();
+            }
+        }
     }
-L_46:
-    r_esi += 4;
-    r_ebp -= 1;
-    if (r_ebp) goto L_13;
     m_Field24.sub_004AC2D0();
     m_Field150 = 0;
     m_Field138 = 0;

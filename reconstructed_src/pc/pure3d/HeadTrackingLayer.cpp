@@ -49,42 +49,42 @@ void Self::sub_0066C640(int a1,int a2,int a3) {
 
 // ============================================================================
 // [VERIFIED] pure3d::HeadTrackingLayer::vfunc_03 (0x0066CA40, 56 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Releases the held object and frees this object when the flag argument's low bit is set.
 // ============================================================================
 // bin: pc
 // va: 0x0066CA40
 // what: Releases the held object and frees this object when the flag argument's low bit is set.
-// tool: claude-haiku
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0066CA40.cpp --va 0x0066CA40 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@HeadTrackingLayer@pure3d@@|vfunc_03@HeadTrackingLayer@pure3d@' --size 56
+
 extern "C" char DAT_00769028;
 extern "C" char DAT_0073523C;
-extern "C" void __cdecl OperatorDelete(void* p);
+extern "C" void __cdecl OperatorDelete(void *p);
 
-struct Obj66
-{
+struct Unk_0066CA40 {
     virtual void vfunc_00();
     virtual void vfunc_01();
 };
 
-class Class_0066CA40
-{
-public:
-    Class_0066CA40* sub_0066CA40(int a1);
-    int m_Field00; // +0x00
-    char m_pad04[0x74];
-    Obj66* m_Field78; // +0x78
+class Class_0066CA40 {
+  public:
+    Class_0066CA40 *sub_0066CA40(int arg0);
+    volatile int m_Field00;           /* off 0x00 */
+    char m_pad04[0x74];               /* off 0x04 */
+    Unk_0066CA40 *volatile m_Field78; /* off 0x78 */
 };
 
-Class_0066CA40* Class_0066CA40::sub_0066CA40(int a1)
-{
-    *(volatile int*)&m_Field00 = (int)&DAT_00769028;
-    Obj66* p = *(Obj66* volatile*)&m_Field78;
-    if (p != 0) {
-        p->vfunc_01();
+Class_0066CA40 *Class_0066CA40::sub_0066CA40(int arg0) {
+    m_Field00 = (int)&DAT_00769028;
+    Unk_0066CA40 *ptr = m_Field78;
+    if (ptr != 0) {
+        ptr->vfunc_01();
         m_Field78 = 0;
     }
-    *(volatile int*)&m_Field00 = (int)&DAT_0073523C;
-    if (a1 & 1) {
+    m_Field00 = (int)&DAT_0073523C;
+    if (arg0 & 1) {
         OperatorDelete(this);
     }
     return this;

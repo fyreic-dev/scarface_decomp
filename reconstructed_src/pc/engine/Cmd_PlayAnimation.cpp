@@ -11,14 +11,18 @@
 
 // ============================================================================
 // [VERIFIED] AICommands::Cmd_PlayAnimation::vfunc_01 (0x0053C640, 11 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0053C640
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0053C640.cpp --va 0x0053C640 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@Cmd_PlayAnimation@AICommands@@|vfunc_01@Cmd_PlayAnimation@AICommands@' --size 11
+
 // Same machine code as AICommands::Cmd_PlayAnimation::vfunc_01 (Proto 0x00112BE0), which was matched first;
 // its addresses and names were swapped for this function's.
-// bin: proto
-// va: 0x0053C640
-// what: 
-// tool: the portal's starter code (no AI)
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
 // AICommands::Cmd_PlayAnimation::vfunc_01 (Proto 0x0053C640, 11 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -26,9 +30,8 @@
 
 namespace AICommands {
 
-class Cmd_PlayAnimation
-{
-public:
+class Cmd_PlayAnimation {
+  public:
     virtual void vfunc_00();
     virtual unsigned short vfunc_01(int a1, int a2);
     char m_pad04[0x10];
@@ -36,16 +39,15 @@ public:
     unsigned short m_Field16; // +0x16
 };
 
-unsigned short Cmd_PlayAnimation::vfunc_01(int a1, int a2)
-{
-    unsigned short t1;
+unsigned short Cmd_PlayAnimation::vfunc_01(int a1, int a2) {
+    unsigned short result;
 
-    t1 = m_Field14;
+    result = m_Field14;
     m_Field16 = m_Field14;
-    return t1;
+    return result;
 }
 
-}
+} // namespace AICommands
 
 // ============================================================================
 // [VERIFIED] AICommands::Cmd_PlayAnimation::vfunc_04 (0x0053C650, 12 B)

@@ -1,13 +1,65 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AssignExprNode.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AssignExprNode.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] AssignExprNode::vfunc_04 (0x0048E7F0, 331 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Emits child operations, an encoded identifier, mode-specific codes, and any required conversion code, returning the buffer position.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0048E7F0.cpp --va 0x0048E7F0 --bin pc --match sub_0048E7F0@Self
+// bin: pc
+// what: Emits child operations, an encoded identifier, mode-specific codes, and any required conversion code, returning the buffer position.
+// va: 0x0048E7F0
+// tool: gpt-6.1-sol
+// how: read
+
+static __declspec(noinline) unsigned short sub_0048D260(unsigned sel,unsigned code) {
+if(sel==3){switch(code){case 0:return 62;case 1:return 60;case 2:return 61;}}
+else if(sel==2){switch(code){case 0:return 65;case 1:return 63;case 3:return 64;}}
+else if(sel==1){switch(code){case 0:return 68;case 2:return 66;case 3:return 67;}}
+return 89;
+}
+extern "C" unsigned (__cdecl *DAT_007C1ECC)(int,unsigned short);
+struct V{virtual void v0();virtual void v1();virtual void v2();virtual void v3();
+ virtual unsigned v4(unsigned short*,unsigned short,unsigned);
+};
+struct Self{
+ char p0[0x10];int id;bool flag;char p15[3];V*a,*b;unsigned mode;
+ unsigned sub_0048E7F0(unsigned short*,unsigned short,unsigned);
+};
+unsigned Self::sub_0048E7F0(unsigned short*out,unsigned short initial,unsigned other){
+ unsigned short n=a->v4(out,initial,mode);
+ if(b){
+  if(mode==3)out[n++]=0x4d;
+  out[n++]=0x49;
+  unsigned value=DAT_007C1ECC(id,n);
+  out[n++]=(unsigned short)(value>>16);
+  out[n++]=(unsigned short)value;
+  out[n++]=0x4d;
+  n=b->v4(out,n,3);
+  out[n++]=0x51;
+  out[n++]=(flag?1:0)+0x2a;
+  if(mode==3)out[n++]=0x52;
+ }else{
+  out[n++]=(flag?1:0)+0x26;
+  unsigned value=DAT_007C1ECC(id,n);
+  out[n++]=(unsigned short)(value>>16);
+  out[n++]=(unsigned short)value;
+ }
+ switch(mode){
+ case 1:out[n++]=0x2f;break;
+ case 2:out[n++]=0x30;break;
+ case 3:out[n++]=0x31;break;
+ }
+ if(other!=mode)out[n++]=sub_0048D260(mode,other);
+ return n;
+}
 
 // ============================================================================
 // [VERIFIED] AssignExprNode::vfunc_05 (0x0048E940, 8 B)

@@ -87,8 +87,14 @@ bool HalRadicalAdpcmDecodeStream::vfunc_08(int* result)
 
 // ============================================================================
 // [VERIFIED] audio::HalRadicalAdpcmDecodeStream::vfunc_00 (0x006F54C0, 32 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006F54C0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F54C0.cpp --va 0x006F54C0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@HalRadicalAdpcmDecodeStream@audio@@|vfunc_00@HalRadicalAdpcmDecodeStream@audio@' --size 32
+
 // Same machine code as audio::HalRadicalAdpcmDecodeStream::vfunc_00 (Proto 0x002AD350), which was matched first;
 // its addresses and names were swapped for this function's.
 // audio::HalRadicalAdpcmDecodeStream::vfunc_00 (Proto 0x006F54C0, 32 bytes)
@@ -119,11 +125,11 @@ public:
 
 void HalRadicalAdpcmDecodeStream::vfunc_00()
 {
-    Field04* t1;
+    Field04* value;
 
-    t1 = m_Field04;
+    value = m_Field04;
     m_Field1C = 1;
-    if (!((Object*)(int)t1)->vfunc_01()) {
+    if (!((Object*)value)->vfunc_01()) {
         m_Field04->vfunc_00();
         return;
     }
@@ -190,18 +196,21 @@ unsigned int Outer::sub_006F5520() {
 
 // ============================================================================
 // [VERIFIED] audio::HalRadicalAdpcmDecodeStream::vfunc_04 (0x006F5560, 53 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006F5560
-// tool: Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F5560.cpp --va 0x006F5560 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@HalRadicalAdpcmDecodeStream@audio@@|vfunc_04@HalRadicalAdpcmDecodeStream@audio@' --size 53
+
+// origin-tool: Claude Opus 5.5
 
 // sub_006F5560 (PC 0x006F5560, 53 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual int vfunc_02();
@@ -212,27 +221,26 @@ struct Object
 extern "C" int __cdecl sub_006F13E0(int, int);
 extern "C" int __cdecl sub_006F1410(int, int);
 
-class Class_006F5560
-{
-public:
+class Class_006F5560 {
+  public:
     int sub_006F5560();
+    char m_pad00[0x4]; /* off 0x0 */
+    void *m_Field04;   /* off 0x4 */
+    int m_Field08;     /* off 0x8 */
 };
 
-int Class_006F5560::sub_006F5560()
-{
-    int r_eax, r_esi;
+int Class_006F5560::sub_006F5560() {
+    int result;
 
-    r_esi = (int)this;
-    r_eax = ((Object*)*(int*)(r_esi + 4))->vfunc_04();
-    if (r_eax == -1) {
-        r_eax |= r_eax;
-        return r_eax;
+    result = ((Object *)m_Field04)->vfunc_04();
+    if (result == -1) {
+        result |= result;
+        return result;
     }
-    r_eax = sub_006F1410(((Object*)*(int*)(r_esi + 4))->vfunc_02(), r_eax);
-    r_eax <<= 5;
-    r_esi += 8;
-    r_eax = sub_006F13E0(r_esi, r_eax);
-    return r_eax;
+    result = sub_006F1410(((Object *)m_Field04)->vfunc_02(), result);
+    result <<= 5;
+    result = sub_006F13E0((int)&m_Field08, result);
+    return result;
 }
 
 // ============================================================================
@@ -314,9 +322,16 @@ void Self::sub_006F5600(int p1, int p2, int p3) {
 
 // ============================================================================
 // [VERIFIED] audio::HalRadicalAdpcmDecodeStream::vfunc_17 (0x006F5660, 44 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: audio::HalRadicalAdpcmDecodeStream's deleting destructor: destroys the object, frees its memory when asked (flag bit 0), and returns it.
 // ============================================================================
+// bin: pc
+// va: 0x006F5660
+// what: audio::HalRadicalAdpcmDecodeStream's deleting destructor: destroys the object, frees its memory when asked (flag bit 0), and returns it.
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F5660.cpp --va 0x006F5660 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_17@HalRadicalAdpcmDecodeStream@audio@@|vfunc_17@HalRadicalAdpcmDecodeStream@audio@' --size 44
+
 // Same machine code as audio::HalRadicalAdpcmDecodeStream::vfunc_13 (Proto 0x002AD500), which was matched first;
 // its addresses and names were swapped for this function's.
 // audio::HalRadicalAdpcmDecodeStream::vfunc_17 (Proto 0x006F5660, 44 bytes)
@@ -372,11 +387,11 @@ public:
 
 HalRadicalAdpcmDecodeStream* HalRadicalAdpcmDecodeStream::vfunc_17(int a1)
 {
-    int t1;
+    int value;
 
-    t1 = m_Field04;
+    value = m_Field04;
     *(int*)this = (int)DAT_00772D64;
-    ((Object*)t1)->vfunc_12();
+    ((Object*)value)->vfunc_12();
     if (a1 & 1) {
         sub_006EE890((int)DAT_007F6DBC, (int)this);
     }

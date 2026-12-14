@@ -71,19 +71,22 @@ void LoadObject_0040F3A0::sub_0040F3A0()
 
 // ============================================================================
 // [VERIFIED] UpperBodyAnimStateCondition::vfunc_08 (0x0040F420, 25 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0040F420
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0040F420.cpp --va 0x0040F420 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@UpperBodyAnimStateCondition@@|vfunc_08@UpperBodyAnimStateCondition@' --size 25
+
 // Same machine code as UpperBodyAnimStateCondition::vfunc_08 (0x000DD100), which was matched first;
 // its addresses and names were swapped for this function's.
 // UpperBodyAnimStateCondition::vfunc_08 (0x0040F420, 25 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 extern "C" int DAT_007B908C[];
 
-class UpperBodyAnimStateCondition
-{
-public:
+class UpperBodyAnimStateCondition {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -95,51 +98,54 @@ public:
     virtual int vfunc_08(int a1);
 };
 
-int UpperBodyAnimStateCondition::vfunc_08(int a1)
-{
-    int r_eax;
+int UpperBodyAnimStateCondition::vfunc_08(int arg0) {
+    int result = 0;
 
-    r_eax = 0;
-    if (a1 >= 0) {
-        if ((unsigned int)a1 >= (unsigned int)1) goto L_16;
-        r_eax = DAT_007B908C[a1];
+    if (arg0 >= 0 && (unsigned int)arg0 < 1) {
+        result = DAT_007B908C[arg0];
     }
-L_16:
-    return r_eax;
+    return result;
 }
 
 // ============================================================================
 // [VERIFIED] UpperBodyAnimStateCondition::vfunc_15 (0x0040F440, 31 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Upper-body animation condition: asks the target's object at +0x0C about this condition's data, and says no when there is no target.
 // ============================================================================
 // bin: pc
 // va: 0x0040F440
 // what: Upper-body animation condition: asks the target's object at +0x0C about this condition's data, and says no when there is no target.
-// tool: Claude Opus 5.5
-// UpperBodyAnimStateCondition::vfunc_15 (PC 0x0040F440, 31 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-struct Object { bool sub_00401F90(void*); };
-struct Target { char m_pad00[0x0C]; Object* m_Field0C; };
-class UpperBodyAnimStateCondition
-{
-public:
-    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
-    virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06(); virtual void vfunc_07();
-    virtual void vfunc_08(); virtual void vfunc_09(); virtual void vfunc_10(); virtual void vfunc_11();
-    virtual void vfunc_12(); virtual void vfunc_13(); virtual void vfunc_14();
-    virtual bool vfunc_15(Target* a1, int a2);
-    char m_pad04[0x0C];
-    char m_Field10[4];
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0040F440.cpp --va 0x0040F440 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_15@UpperBodyAnimStateCondition@@|vfunc_15@UpperBodyAnimStateCondition@' --size 31
+
+// Same machine code as sub_000E55B0 (0x000E55B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0040F440 (0x0040F440, 31 bytes)
+
+struct Object {
+    bool sub_00401F90(int);
 };
-bool UpperBodyAnimStateCondition::vfunc_15(Target* a1, int a2)
-{
+
+struct Unk_0040F440 {
+    char pad_00[0xC]; /* off 0x00 */
+    Object *unk0C;    /* off 0x0C */
+};
+
+class Class_0040F440 {
+  public:
+    bool sub_0040F440(int arg0, int arg1);
+    char m_pad00[0x10]; /* off 0x00 */
+    int m_Field10;      /* off 0x10 */
+};
+
+bool Class_0040F440::sub_0040F440(int arg0, int arg1) {
+    Unk_0040F440 *ptr = (Unk_0040F440 *)arg0;
     bool result = false;
-    if (a1) {
-        Object* o = a1->m_Field0C;
-        if (o)
-            result = o->sub_00401F90(m_Field10);
+
+    if (ptr && ptr->unk0C) {
+        Object *obj = ptr->unk0C;
+        result = obj->sub_00401F90((int)&m_Field10);
     }
     return result;
 }
@@ -332,25 +338,29 @@ extern "C" bool __fastcall sub_00643410(char* self, int edx_unused, int a4)
 
 // ============================================================================
 // [VERIFIED] UpperBodyAnimStateCondition::vfunc_10 (0x00643450, 65 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00643450
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00643450.cpp --va 0x00643450 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_10@UpperBodyAnimStateCondition@@|vfunc_10@UpperBodyAnimStateCondition@' --size 65
+
 // Same machine code as Condition::vfunc_10 (Proto 0x001F77B0), which was matched first;
 // its addresses and names were swapped for this function's.
 // UpperBodyAnimStateCondition::vfunc_10 (Proto 0x00643450, 65 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
     virtual void vfunc_03(int, int);
 };
 
-class UpperBodyAnimStateCondition
-{
-public:
+class UpperBodyAnimStateCondition {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -364,23 +374,15 @@ public:
     virtual bool vfunc_10(int a1);
 };
 
-bool UpperBodyAnimStateCondition::vfunc_10(int a1)
-{
-    int r_ebx, r_edi;
+bool UpperBodyAnimStateCondition::vfunc_10(int arg0) {
+    int index;
 
-    r_edi = 0;
-    if (vfunc_08(0)) {
-        do {
-            r_edi += 1;
-        } while (vfunc_08(r_edi));
+    index = 0;
+    while (vfunc_08(index)) {
+        index += 1;
     }
-    r_edi -= 1;
-    if (r_edi >= 0) {
-        r_ebx = a1;
-        do {
-            ((Object*)vfunc_08(r_edi))->vfunc_03((int)this, r_ebx);
-            r_edi -= 1;
-        } while (r_edi >= 0);
+    for (index -= 1; index >= 0; index -= 1) {
+        ((Object *)vfunc_08(index))->vfunc_03((int)this, arg0);
     }
     return true;
 }

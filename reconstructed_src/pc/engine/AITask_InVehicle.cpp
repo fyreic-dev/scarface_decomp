@@ -11,31 +11,30 @@
 
 // ============================================================================
 // [VERIFIED] AITask_InVehicle::vfunc_41 (0x00515EB0, 81 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00515EB0.cpp --va 0x00515EB0 --bin pc --match 'vfunc_41@AITask_InVehicle@@|vfunc_41@AITask_InVehicle@'
 // bin: pc
 // va: 0x00515EB0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00515EB0.cpp --va 0x00515EB0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_41@AITask_InVehicle@@|vfunc_41@AITask_InVehicle@' --size 81
+
 // unit: byte twin of xb 0x0010D030 (AITask_InVehicle::vfunc_41): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
-// AITask_InVehicle::vfunc_41 (0x0010D030, 81 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
+struct Unk_00515EB0 {
     void sub_004FA500(int);
     void sub_004FAEC0(int);
     int sub_004FB7D0();
     void sub_004FF480(int);
+    char pad_00[0x31C]; /* off 0x0 */
+    int unk31C;         /* off 0x31C */
 };
 
-extern "C" int __cdecl sub_00443A00(int);
+extern "C" Unk_00515EB0 *__cdecl sub_00443A00(int);
 
-class AITask_InVehicle
-{
-public:
+class AITask_InVehicle {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -84,19 +83,17 @@ public:
     int m_Field4C; // +0x4C
 };
 
-void AITask_InVehicle::vfunc_41()
-{
-    int r_esi, t3, t6;
+void AITask_InVehicle::vfunc_41() {
+    Unk_00515EB0 *ptr = sub_00443A00(m_Field24);
+    int value = m_Field4C;
 
-    r_esi = sub_00443A00(m_Field24);
-    t3 = m_Field4C;
     if (m_Field4C) {
-        ((Object*)r_esi)->sub_004FAEC0(t3);
+        ptr->sub_004FAEC0(value);
     }
-    if (!sub_00443A00(*(int*)(r_esi + 796))) {
-        t6 = ((Object*)r_esi)->sub_004FB7D0();
-        ((Object*)r_esi)->sub_004FA500(10);
-        ((Object*)r_esi)->sub_004FF480(t6);
+    if (!sub_00443A00(ptr->unk31C)) {
+        int result = ptr->sub_004FB7D0();
+        ptr->sub_004FA500(10);
+        ptr->sub_004FF480(result);
     }
 }
 

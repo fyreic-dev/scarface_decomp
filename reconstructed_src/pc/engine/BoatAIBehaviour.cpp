@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BoatAIBehaviour.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BoatAIBehaviour.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 7 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -134,21 +132,28 @@ int Class_00548220::sub_00548220()
 
 // ============================================================================
 // [VERIFIED] BoatAIBehaviour::vfunc_36 (0x00548260, 37 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00548260.cpp --va 0x00548260 --bin pc --match 'vfunc_36@BoatAIBehaviour@@|vfunc_36@BoatAIBehaviour@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00548260
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00548260.cpp --va 0x00548260 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_36@BoatAIBehaviour@@|vfunc_36@BoatAIBehaviour@' --size 37
+
 // unit: same source as xb 0x00138D00 (BoatAIBehaviour::vfunc_36): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // BoatAIBehaviour::vfunc_36 (0x00138D00, 41 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-class BoatAIBehaviour
-{
-public:
+struct Unk_00548260_2 {
+    char pad_00[0x578]; /* off 0x0 */
+    int unk578;         /* off 0x578 */
+    char pad_57C[0x3E]; /* off 0x57C */
+    bool unk5BA;        /* off 0x5BA */
+};
+
+class BoatAIBehaviour {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -190,20 +195,17 @@ public:
     int m_Field34; // +0x34
 };
 
-int BoatAIBehaviour::vfunc_36()
-{
-    int r_eax, t1;
+int BoatAIBehaviour::vfunc_36() {
+    int result;
 
-    r_eax = 2;
-    t1 = m_Field34;
+    result = 2;
     if (m_Field34) {
-        r_eax = 4;
-        if (*(int*)(t1 + 1400) == 4) goto L_28;
-        r_eax = 0;
-        r_eax = !*(bool*)(t1 + 1466);
+        result = 4;
+        if (((Unk_00548260_2 *)m_Field34)->unk578 != 4) {
+            result = !((Unk_00548260_2 *)m_Field34)->unk5BA;
+        }
     }
-L_28:
-    return r_eax;
+    return result;
 }
 
 // ============================================================================
@@ -577,5 +579,89 @@ void BoatAIBehaviour::vfunc_37()
     velocity *= m_Boat->GetSpawnSpeed();
     m_EngineVehicle->GetRigidBody()->sub_006C81F0(velocity);
     m_EngineVehicle->GetRigidBody()->sub_006C8230(math::Vector(0.0f, 0.0f, 0.0f));
+}
+
+// ============================================================================
+// [VERIFIED] BoatAIBehaviour::vfunc_30 (0x0054AE90, 532 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates boat AI timers and state, applies temporary oscillating steering when active, or dispatches the current behaviour update.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0054AE90.cpp --va 0x0054AE90 --bin pc --match sub_0054AE90@Unk_0054AE90
+// bin: pc
+// what: Updates boat AI timers and state, applies temporary oscillating steering when active, or dispatches the current behaviour update.
+// va: 0x0054AE90
+// tool: gpt-6.1-sol
+// how: read
+
+namespace math { struct Vector2 { void Clear(); }; }
+struct Vec {
+ float sub_006605D0();
+ float x,y,z;
+ Vec() {}
+ Vec(float a,float b,float c):x(a),y(b),z(c){}
+ Vec scaled(float f) const {double a=x; a*=f; double b=y; b*=f; double c=z; c*=f; return Vec((float)a,(float)b,(float)c);}
+ Vec operator*(float f) const {return Vec(x*f,y*f,z*f);}
+ Vec& operator+=(const Vec& a) {double t=x; t+=a.x; x=(float)t;y+=a.y;z+=a.z;return *this;}
+};
+struct Frame {char pad[0x4c];Vec dir;char gap[0xc];Vec pos;};
+struct Obj {char pad[0x1b8];Frame frame;};
+struct Timer {char pad[0x2c];int time;};
+struct Arg {char pad[12];float dt;};
+struct Service {float sub_006365F0();};
+struct Unk_0054AE90 {
+ char pad_00[0x28]; /* off 0x0 */
+ float unk28;       /* off 0x28 */
+ char pad_2C[8];    /* off 0x2c */
+ Obj *unk34;        /* off 0x34 */
+ Service *unk38;    /* off 0x38 */
+ char *unk3C;       /* off 0x3c */
+ int pad_40;        /* off 0x40 */
+ int field_44;      /* off 0x44 */
+ float unk48;       /* off 0x48 */
+ int pad_4C;        /* off 0x4c */
+ int field_50;      /* off 0x50 */
+ float unk54;       /* off 0x54 */
+ char pad_58[0x28]; /* off 0x58 */
+ float unk80;       /* off 0x80 */
+ char pad_84[0xa8]; /* off 0x84 */
+ unsigned char unk12C; /* off 0x12c */
+void sub_00548990(Vec*,float); void sub_005484F0();void sub_0054A140(float);void sub_0054AC10(float);void sub_0054ADF0(float);void sub_0054A1B0(float);void sub_00548DF0(float);void sub_00549E00(float);void sub_005488C0(float);bool sub_0054AE90(Arg*);
+};
+extern "C" {
+extern float DAT_0072F994,DAT_007644EC,DAT_0073CB48,DAT_00745E2C,DAT_00763E28;
+extern Timer* DAT_0080AC04;
+double __cdecl sin(double);
+}
+bool Unk_0054AE90::sub_0054AE90(Arg* a) { Unk_0054AE90* s=this;
+ ((math::Vector2*)(s->unk3C+0x18))->Clear();
+ double dt=a->dt; dt+=s->unk48; s->unk48=(float)dt; s->unk54+=a->dt;
+ if(s->unk38->sub_006365F0()<=DAT_0072F994) {
+  if(s->field_44!=7) {
+   s->field_44=7;s->unk48=0;
+   if(s->field_50!=0) {s->field_50=0;s->unk54=0;}
+  }
+ }
+ if(s->unk80>DAT_0072F994) {
+  s->unk80-=a->dt;
+  Frame* frame=&s->unk34->frame;
+  Vec pos=frame->pos;
+  Vec dir=frame->dir.scaled(DAT_007644EC);
+  float sn=(float)sin(DAT_0080AC04->time*DAT_0073CB48);
+  pos+=dir*sn;
+  pos.sub_006605D0();
+  double scale=s->unk28; scale*=DAT_00745E2C;
+  s->sub_00548990(&pos,(float)(scale-DAT_00763E28));
+  return true;
+ }
+ s->sub_005484F0();
+ switch(s->field_44) {
+ case 1:s->sub_0054A140(a->dt);break;
+ case 2:s->sub_0054AC10(a->dt);break;
+ case 3:s->sub_0054ADF0(a->dt);if(s->unk12C>1)s->sub_00549E00(a->dt);break;
+ case 4:s->sub_0054A1B0(a->dt);break;
+ case 5:s->sub_00548DF0(a->dt);if(s->unk12C>1)s->sub_00549E00(a->dt);break;
+ case 6:s->sub_005488C0(a->dt);if(s->unk12C>1)s->sub_00549E00(a->dt);break;
+ }
+ return true;
 }
 

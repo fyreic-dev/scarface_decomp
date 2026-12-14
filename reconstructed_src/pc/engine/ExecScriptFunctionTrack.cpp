@@ -9,19 +9,22 @@
 
 // ============================================================================
 // [VERIFIED] ExecScriptFunctionTrack::vfunc_08 (0x0041EC70, 25 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0041EC70
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0041EC70.cpp --va 0x0041EC70 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@ExecScriptFunctionTrack@@|vfunc_08@ExecScriptFunctionTrack@' --size 25
+
 // Same machine code as ExecScriptFunctionTrack::vfunc_08 (Proto 0x000D7540), which was matched first;
 // its addresses and names were swapped for this function's.
 // ExecScriptFunctionTrack::vfunc_08 (Proto 0x0041EC70, 25 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 extern "C" int DAT_007BB50C[];
 
-class ExecScriptFunctionTrack
-{
-public:
+class ExecScriptFunctionTrack {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -33,40 +36,40 @@ public:
     virtual int vfunc_08(int a1);
 };
 
-int ExecScriptFunctionTrack::vfunc_08(int a1)
-{
-    int r_eax;
+int ExecScriptFunctionTrack::vfunc_08(int arg0) {
+    int result = 0;
 
-    r_eax = 0;
-    if (a1 >= 0) {
-        if ((unsigned int)a1 >= (unsigned int)2) goto L_16;
-        r_eax = DAT_007BB50C[a1];
+    if (arg0 >= 0 && (unsigned int)arg0 < 2) {
+        result = DAT_007BB50C[arg0];
     }
-L_16:
-    return r_eax;
+    return result;
 }
 
 // ============================================================================
 // [VERIFIED] ExecScriptFunctionTrack::vfunc_20 (0x0041EC90, 46 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0041EC90
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0041EC90.cpp --va 0x0041EC90 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_20@ExecScriptFunctionTrack@@|vfunc_20@ExecScriptFunctionTrack@' --size 46
+
 // Same machine code as ExecScriptFunctionTrack::vfunc_20 (0x000E9BE0), which was matched first;
 // its addresses and names were swapped for this function's.
 // ExecScriptFunctionTrack::vfunc_20 (0x0041EC90, 46 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_0041EC90 {
     int sub_0041A2D0(int, int);
 };
 
 extern "C" int DAT_007BD6D0;
 extern "C" int __cdecl sub_0043CE20(int, int);
 
-class ExecScriptFunctionTrack
-{
-public:
+class ExecScriptFunctionTrack {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -90,13 +93,12 @@ public:
     virtual int vfunc_20(int a1);
 };
 
-int ExecScriptFunctionTrack::vfunc_20(int a1)
-{
-    int t2;
+int ExecScriptFunctionTrack::vfunc_20(int arg0) {
+    int value;
 
-    t2 = sub_0043CE20(24, DAT_007BD6D0);
-    if (t2) {
-        return ((Object*)t2)->sub_0041A2D0((int)this, a1);
+    value = sub_0043CE20(24, DAT_007BD6D0);
+    if (value) {
+        return ((Unk_0041EC90 *)value)->sub_0041A2D0((int)this, arg0);
     }
     return 0;
 }

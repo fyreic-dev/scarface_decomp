@@ -105,18 +105,21 @@ bool Self::sub_0041A3B0(int a1) {
 
 // ============================================================================
 // [VERIFIED] ExecScriptFunctionAction::vfunc_08 (0x0041A420, 80 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x0041A420
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0041A420.cpp --va 0x0041A420 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@ExecScriptFunctionAction@@|vfunc_08@ExecScriptFunctionAction@' --size 80
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_0041A420 (PC 0x0041A420, 80 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field08
-{
+struct Field08 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -137,8 +140,7 @@ struct Field08
     int sub_004E6DA0();
 };
 
-struct Field0C
-{
+struct Field0C {
     int sub_00402D20();
 };
 
@@ -146,32 +148,27 @@ extern "C" float DAT_0072F994;
 extern "C" char DAT_00731054[];
 extern "C" void __cdecl sub_00491A70(int, int, int);
 
-class Class_0041A420
-{
-public:
+class Class_0041A420 {
+  public:
     void sub_0041A420();
-    char m_pad00[0x8];
-    Field08* m_Field08; // +0x08
-    Field0C* m_Field0C; // +0x0C
-    unsigned char m_Field10; // +0x10
+    char m_pad00[0x8];       /* off 0x0 */
+    Field08 *m_Field08;      /* off 0x8 */
+    Field0C *m_Field0C;      /* off 0xC */
+    unsigned char m_Field10; /* off 0x10 */
 };
 
-void Class_0041A420::sub_0041A420()
-{
-    int t2, t3;
+void Class_0041A420::sub_0041A420() {
+    int value;
+    int ptr;
 
-    if (!(m_Field08->vfunc_16() < DAT_0072F994)) goto L_4E;
-    if (m_Field10) goto L_4E;
-    t2 = m_Field0C->sub_00402D20();
-    t3 = m_Field08->sub_004E6DA0();
-    if (t3) {
-        if (!*(unsigned char*)t3) goto L_49;
-        sub_00491A70((int)DAT_00731054, t2, t3);
+    if (m_Field08->vfunc_16() < DAT_0072F994 && !m_Field10) {
+        value = m_Field0C->sub_00402D20();
+        ptr = m_Field08->sub_004E6DA0();
+        if (ptr && *(unsigned char *)ptr) {
+            sub_00491A70((int)DAT_00731054, value, ptr);
+        }
+        m_Field10 = 1;
     }
-L_49:
-    m_Field10 = 1;
-L_4E:
-    ;
 }
 
 // ============================================================================

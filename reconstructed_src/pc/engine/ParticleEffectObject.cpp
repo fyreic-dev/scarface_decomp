@@ -32,11 +32,15 @@ void* ParticleEffectObject::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] ParticleEffectObject::vfunc_04 (0x005EABE0, 141 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005EABE0
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005EABE0.cpp --va 0x005EABE0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@ParticleEffectObject@@|vfunc_04@ParticleEffectObject@' --size 141
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_005EABE0 (PC 0x005EABE0, 141 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -50,9 +54,14 @@ extern "C" void __cdecl sub_00462340(int);
 extern "C" int __cdecl sub_00465840(int, int, int);
 extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
 
-class Class_005EABE0
-{
-public:
+struct Unk_005EABE0_2 {
+    char pad_00[0x28]; /* off 0x0 */
+    int unk28;         /* off 0x28 */
+    int unk2c;         /* off 0x2c */
+};
+
+class Class_005EABE0 {
+  public:
     void sub_005EABE0(int a1);
     char m_pad00[0xA5];
     unsigned char m_FieldA5; // +0xA5
@@ -62,31 +71,22 @@ public:
     int m_FieldB0; // +0xB0
 };
 
-void Class_005EABE0::sub_005EABE0(int a1)
-{
-    int r_ebx, r_edi, t2, t6;
-
+void Class_005EABE0::sub_005EABE0(int a1) {
     sub_004430D0(a1);
-    r_ebx = 0;
-    t2 = m_FieldB0;
+    int value = 0;
     if (m_FieldB0) {
-        r_ebx = sub_007027CC(sub_00444540(t2, 0), 0, (int)DAT_007B8C70, (int)DAT_007D9BB0, 0);
+        value = sub_007027CC(sub_00444540(m_FieldB0, 0), 0, (int)DAT_007B8C70, (int)DAT_007D9BB0, 0);
     }
-    r_edi = (int)(&m_FieldA8);
-    if (m_FieldA8) {
-        if (!(m_FieldA5 & 1)) goto L_63;
+    if (m_FieldA8 != 0 && (m_FieldA5 & 1)) {
         sub_00462340((int)(&m_FieldA8));
-        *(int*)r_edi = 0;
+        m_FieldA8 = 0;
     }
-L_63:
-    if (r_ebx) {
-        if (*(int*)r_edi) goto L_87;
-        t6 = sub_00465840(*(int*)(r_ebx + 40), *(int*)(r_ebx + 44), 1);
+    if (value != 0 && m_FieldA8 == 0) {
+        Unk_005EABE0_2 *obj = (Unk_005EABE0_2 *)value;
+        int ptr = sub_00465840(obj->unk28, obj->unk2c, 1);
         m_FieldA5 |= 2;
-        *(int*)r_edi = t6;
+        m_FieldA8 = ptr;
     }
-L_87:
-    ;
 }
 
 // ============================================================================

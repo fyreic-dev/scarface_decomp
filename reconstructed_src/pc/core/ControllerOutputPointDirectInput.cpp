@@ -38,13 +38,16 @@ void* Class_0050C210::sub_0050C210()
 
 // ============================================================================
 // [VERIFIED] core::ControllerOutputPointDirectInput::vfunc_05 (0x006DCF50, 20 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns one of two fixed data addresses, chosen by a state field.
 // ============================================================================
 // bin: pc
 // va: 0x006DCF50
 // what: Returns one of two fixed data addresses, chosen by a state field.
-// tool: x86-msvc71-r001 (fine-tuned local model)
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006DCF50.cpp --va 0x006DCF50 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@ControllerOutputPointDirectInput@core@@|vfunc_05@ControllerOutputPointDirectInput@core@' --size 20
+
 // Same machine code as sub_002A0510 (Proto 0x002A0510), which was matched first;
 // its addresses and names were swapped for this function's.
 // sub_006DCF50 (Proto 0x006DCF50, 20 bytes)
@@ -54,23 +57,21 @@ void* Class_0050C210::sub_0050C210()
 extern "C" char DAT_00733A28[];
 extern "C" char DAT_00771770[];
 
-class Class_006DCF50
-{
-public:
+class Class_006DCF50 {
+  public:
     int sub_006DCF50();
     char m_pad00[0x138];
     int m_Field138; // +0x138
 };
 
-int Class_006DCF50::sub_006DCF50()
-{
-    int r_eax;
+int Class_006DCF50::sub_006DCF50() {
+    int result;
 
-    r_eax = (int)DAT_00771770;
+    result = (int)DAT_00771770;
     if (m_Field138 != 1) {
-        r_eax = (int)DAT_00733A28;
+        result = (int)DAT_00733A28;
     }
-    return r_eax;
+    return result;
 }
 
 // ============================================================================

@@ -89,19 +89,27 @@ void* BoatAITask_CallForBoat::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] BoatAITask_CallForBoat::vfunc_31 (0x0054B1B0, 31 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0054B1B0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0054B1B0.cpp --va 0x0054B1B0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_31@BoatAITask_CallForBoat@@|vfunc_31@BoatAITask_CallForBoat@' --size 31
+
 // Same machine code as BoatAITask_CallForBoat::vfunc_31 (0x0013C050), which was matched first;
 // its addresses and names were swapped for this function's.
 // BoatAITask_CallForBoat::vfunc_31 (0x0054B1B0, 31 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-extern "C" int __cdecl sub_00443A00(int);
+struct Unk_0054B1B0 {
+    char pad_00[0x74]; /* off 0x0 */
+    bool unk74;        /* off 0x74 */
+};
 
-class BoatAITask_CallForBoat
-{
-public:
+extern "C" Unk_0054B1B0 *__cdecl sub_00443A00(int);
+
+class BoatAITask_CallForBoat {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -139,30 +147,28 @@ public:
     int m_Field2C; // +0x2C
 };
 
-void BoatAITask_CallForBoat::vfunc_31()
-{
-    int r_eax;
+void BoatAITask_CallForBoat::vfunc_31() {
+    Unk_0054B1B0 *ptr = sub_00443A00(m_Field2C);
 
-    r_eax = m_Field2C;
-    r_eax = sub_00443A00(r_eax);
-    if (r_eax) {
-        *(bool*)(r_eax + 116) = false;
+    if (ptr) {
+        ptr->unk74 = false;
     }
     sub_0054B140();
 }
 
 // ============================================================================
 // [VERIFIED] BoatAITask_CallForBoat::vfunc_30 (0x0054BAD0, 77 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Activates the linked object, copies this entry's four settings into it, sets its flag, and sets a fixed value.
 // ============================================================================
 // bin: pc
 // va: 0x0054BAD0
 // what: Activates the linked object, copies this entry's four settings into it, sets its flag, and sets a fixed value.
+// tool: claude-haiku
 // how: read
-// tool: gemini-4 (high effort)
-struct Object
-{
+// verify: python portal/verify.py reports/to_submit/pc_0054BAD0.cpp --va 0x0054BAD0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_30@BoatAITask_CallForBoat@@|vfunc_30@BoatAITask_CallForBoat@' --size 77
+
+struct Object {
     void sub_00548970(int);
     char m_pad00[0x28];
     float m_Field28; // +0x28
@@ -175,11 +181,10 @@ struct Object
     bool m_Field74; // +0x74
 };
 
-extern "C" Object* __cdecl sub_00443A00(int);
+extern "C" Object *__cdecl sub_00443A00(int);
 
-class Class_0054BAD0
-{
-public:
+class Class_0054BAD0 {
+  public:
     void sub_0054BAD0();
     void sub_005E1BB0();
     void sub_0054B340();
@@ -192,17 +197,16 @@ public:
     int m_Field40; // +0x40
 };
 
-void Class_0054BAD0::sub_0054BAD0()
-{
+void Class_0054BAD0::sub_0054BAD0() {
     sub_005E1BB0();
-    Object* t2 = sub_00443A00(m_Field2C);
+    Object *ptr = sub_00443A00(m_Field2C);
     sub_0054B340();
-    t2->sub_00548970(1);
-    t2->m_Field5C = m_Field34;
-    t2->m_Field60 = m_Field38;
-    t2->m_Field64 = m_Field3C;
-    t2->m_Field68 = m_Field40;
-    t2->m_Field74 = true;
-    t2->m_Field28 = 35.0f;
+    ptr->sub_00548970(1);
+    ptr->m_Field5C = m_Field34;
+    ptr->m_Field60 = m_Field38;
+    ptr->m_Field64 = m_Field3C;
+    ptr->m_Field68 = m_Field40;
+    ptr->m_Field74 = true;
+    ptr->m_Field28 = 35.0f;
 }
 

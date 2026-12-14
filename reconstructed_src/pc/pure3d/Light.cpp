@@ -52,22 +52,25 @@ void Light::vfunc_07(int a1)
 
 // ============================================================================
 // [VERIFIED] pure3d::Light::vfunc_08 (0x00688BF0, 41 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Frees the light's hardware slot.
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00688BF0.cpp --va 0x00688BF0 --bin pc --match '?Deactivate@'
 // bin: pc
 // va: 0x00688BF0
 // what: Frees the light's hardware slot.
-// tool: the portal's starter code, named by claude-fable-5-2
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00688BF0.cpp --va 0x00688BF0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match '?Deactivate@' --size 41
+
+// origin-what: Frees the light's hardware slot.
+// origin-tool: the portal's starter code, named by claude-fable-5-2
 
 // pure3d::Light::Deactivate (PC 0x00688BF0, 41 bytes)
 // The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
 // twin class (declared there as `void Deactivate()`). The argument and member types below are stand-ins read from
 // this function's own instructions, not that declaration's.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -121,9 +124,8 @@ extern "C" int DAT_00831684;
 
 namespace pure3d {
 
-class Light
-{
-public:
+class Light {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -139,20 +141,19 @@ public:
     int m_Field24; // +0x24
 };
 
-int Light::Deactivate()
-{
-    int r_eax;
+int Light::Deactivate() {
+    int value;
 
-    r_eax = m_Field24;
-    if (r_eax != -1) {
-        r_eax = ((Object*)DAT_00831684)->vfunc_46(r_eax, 0);
+    value = m_Field24;
+    if (value != -1) {
+        value = ((Object *)DAT_00831684)->vfunc_46(value, 0);
         m_Field0C = false;
         m_Field24 = -1;
     }
-    return r_eax;
+    return value;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::Light::vfunc_10 (0x00688C40, 25 B)

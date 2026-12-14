@@ -54,47 +54,50 @@ template class MetaAttribScalar<bool >;
 
 // ============================================================================
 // [VERIFIED] om::MetaAttribScalar<bool>::vfunc_02 (0x004A7D40, 27 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Passes the byte at a given offset in an object's buffer, along with a first argument, to a routine.
 // ============================================================================
 // bin: pc
 // va: 0x004A7D40
 // what: Passes the byte at a given offset in an object's buffer, along with a first argument, to a routine.
-// tool: claude-haiku
+// tool: glm
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004A7D40.cpp --va 0x004A7D40 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_02@?$MetaAttribScalar@_N@om@@|vfunc_02@?$MetaAttribScalar@Vbool@@@om@|vfunc_02@?$MetaAttribScalar@Ubool@@@om@' --size 27
+
 extern "C" void __cdecl sub_006F3330(int a, unsigned char b);
 
-class Class_004A7D40
-{
-public:
+class Class_004A7D40 {
+  public:
     void sub_004A7D40(int a1, int a2);
-    char m_pad00[0x14];
-    unsigned char* m_Field14; // +0x14
+    char m_pad00[0x14];                /* off 0x0 */
+    unsigned char *volatile m_Field14; /* off 0x14 */
 };
 
-void Class_004A7D40::sub_004A7D40(int a1, int a2)
-{
-    unsigned char* p = *(unsigned char* volatile*)&m_Field14;
-    sub_006F3330(a1, p[a2]);
+void Class_004A7D40::sub_004A7D40(int a1, int a2) {
+    unsigned char *ptr = m_Field14;
+    sub_006F3330(a1, ptr[a2]);
 }
 
 // ============================================================================
 // [VERIFIED] om::MetaAttribScalar<bool>::vfunc_03 (0x004A81A0, 16 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_004A81A0.cpp --va 0x004A81A0 --bin pc --match 'vfunc_03@?$MetaAttribScalar@_N@om@@|vfunc_03@?$MetaAttribScalar@Vbool@@@om@|vfunc_03@?$MetaAttribScalar@Ubool@@@om@'
 // bin: pc
 // va: 0x004A81A0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004A81A0.cpp --va 0x004A81A0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@?$MetaAttribScalar@_N@om@@|vfunc_03@?$MetaAttribScalar@Vbool@@@om@|vfunc_03@?$MetaAttribScalar@Ubool@@@om@' --size 16
+
 // unit: byte twin of xb 0x00083970 (om::MetaAttribScalar<bool>::vfunc_03): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // om::MetaAttribScalar<bool>::vfunc_03 (0x00083970, 16 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-namespace om { 
-template <class T0> class MetaAttribScalar
-{
-public:
+namespace om {
+template <class T0> class MetaAttribScalar {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -104,14 +107,10 @@ public:
     char m_pad18[0x6];
     bool m_Field1E; // +0x1E
 };
-}
+} // namespace om
 
-template <> void om::MetaAttribScalar<bool>::vfunc_03(int a1)
-{
-    int t1;
-
-    t1 = m_Field14;
-    *(bool*)(a1 + m_Field14) = m_Field1E;
+template <> void om::MetaAttribScalar<bool>::vfunc_03(int a1) {
+    *(bool *)(a1 + m_Field14) = m_Field1E;
 }
 
 // ============================================================================

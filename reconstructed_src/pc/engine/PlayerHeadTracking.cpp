@@ -9,16 +9,23 @@
 
 // ============================================================================
 // [VERIFIED] PlayerHeadTracking::vfunc_08 (0x0056EEF0, 131 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0056EEF0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0056EEF0.cpp --va 0x0056EEF0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@PlayerHeadTracking@@|vfunc_08@PlayerHeadTracking@' --size 131
+
 // Same machine code as PlayerHeadTracking::vfunc_08 (0x00160B40), which was matched first;
 // its addresses and names were swapped for this function's.
 // PlayerHeadTracking::vfunc_08 (0x0056EEF0, 131 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
+    char pad_00[0x1B0]; /* off 0x0 */
+    int unk1B0;         /* off 0x1B0 */
     bool sub_0056B9F0();
     void sub_005709F0();
     bool sub_00571620();
@@ -28,9 +35,8 @@ struct Object
 extern "C" int DAT_00825A78;
 extern "C" int __cdecl sub_0056C6E0(void);
 
-class PlayerHeadTracking
-{
-public:
+class PlayerHeadTracking {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -48,30 +54,40 @@ public:
     int m_Field34; // +0x34
 };
 
-void PlayerHeadTracking::vfunc_08(int a1)
-{
-    int r_ebx, r_edi;
+void PlayerHeadTracking::vfunc_08(int a1) {
+    int obj;
+    int ptr;
+    bool proceed;
 
-    r_edi = DAT_00825A78;
-    r_ebx = 0;
-    if (!r_edi) goto L_7D;
-    if (!((Object*)r_edi)->sub_00571620()) {
+    obj = DAT_00825A78;
+    if (!obj) {
+        return;
+    }
+    if (!((Object *)obj)->sub_00571620()) {
         m_Field30 = 0;
         m_Field34 = 0;
         return;
     }
-    r_ebx = r_edi + 432;
-    if (!((Object*)r_edi)->sub_005755D0()) {
+    ptr = (int)&((Object *)obj)->unk1B0;
+    if (!((Object *)obj)->sub_005755D0()) {
+        proceed = false;
         if (sub_0056C6E0()) {
-            if (((Object*)sub_0056C6E0())->sub_0056B9F0()) goto L_76;
+            if (((Object *)sub_0056C6E0())->sub_0056B9F0()) {
+                proceed = true;
+            }
         }
-        if (sub_0056E4F0(r_ebx)) goto L_7D;
-        if (sub_0056E9A0(r_ebx)) goto L_7D;
-        if (sub_0056E590(r_ebx)) goto L_7D;
+        if (!proceed) {
+            if (sub_0056E4F0(ptr)) {
+                return;
+            }
+            if (sub_0056E9A0(ptr)) {
+                return;
+            }
+            if (sub_0056E590(ptr)) {
+                return;
+            }
+        }
     }
-L_76:
-    ((Object*)r_ebx)->sub_005709F0();
-L_7D:
-    ;
+    ((Object *)ptr)->sub_005709F0();
 }
 

@@ -617,250 +617,100 @@ d3dVehicleShader* d3dVehicleShader::vfunc_03(int a1)
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dVehicleShader::vfunc_15 (0x007088D0, 292 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x007088D0
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_007088D0.cpp --va 0x007088D0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_15@d3dVehicleShader@pure3d@@|vfunc_15@d3dVehicleShader@pure3d@' --size 292
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_007088D0 (PC 0x007088D0, 292 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17();
-    virtual void vfunc_18();
-    virtual void vfunc_19();
-    virtual void vfunc_20();
-    virtual void vfunc_21();
-    virtual void vfunc_22();
-    virtual void vfunc_23();
-    virtual void vfunc_24();
-    virtual void vfunc_25();
-    virtual void vfunc_26();
-    virtual void vfunc_27();
-    virtual void vfunc_28();
-    virtual void vfunc_29();
-    virtual void vfunc_30();
-    virtual void vfunc_31();
-    virtual void vfunc_32();
-    virtual void vfunc_33();
-    virtual void vfunc_34();
-    virtual void vfunc_35();
-    virtual void vfunc_36();
-    virtual void vfunc_37();
-    virtual void vfunc_38();
-    virtual void vfunc_39();
-    virtual void vfunc_40();
-    virtual void vfunc_41();
-    virtual void vfunc_42();
-    virtual void vfunc_43();
-    virtual void vfunc_44();
-    virtual void vfunc_45();
-    virtual void vfunc_46();
-    virtual void vfunc_47();
-    virtual void vfunc_48();
-    virtual void vfunc_49();
-    virtual void vfunc_50();
-    virtual void vfunc_51();
-    virtual void vfunc_52();
-    virtual void vfunc_53();
-    virtual void vfunc_54();
-    virtual void vfunc_55();
-    virtual void vfunc_56();
-    virtual void __stdcall vfunc_57(int, int);
-    void sub_0065B020(int, int);
-    void sub_0065B2A0(bool, bool, int, bool);
-    void sub_0065B4A0();
+// Object reached through the pointer at +0x4 of Unk_007088D0: only its vtable is used.
+struct Unk_007088D0_2 {
+    void **vtable; /* off 0x0 */
+};
+
+typedef void(__stdcall *Unk_007088D0_slot57)(Unk_007088D0_2 *self, int, int);
+
+// Object at this->+0x14 (its +0x4 pointer is Unk_007088D0_2).
+struct Unk_007088D0 {
     void sub_0065BC40(int, int, int, int, int);
     void sub_00707DD0(int, int, int);
-};
-
-struct Object2
-{
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17();
-    virtual void vfunc_18();
-    virtual void vfunc_19();
-    virtual void vfunc_20();
-    virtual void vfunc_21();
-    virtual void vfunc_22();
-    virtual void vfunc_23();
-    virtual void vfunc_24();
-    virtual void vfunc_25();
-    virtual void vfunc_26();
-    virtual void vfunc_27();
-    virtual void vfunc_28();
-    virtual void vfunc_29();
-    virtual void vfunc_30();
-    virtual void vfunc_31();
-    virtual void vfunc_32();
-    virtual void vfunc_33();
-    virtual void vfunc_34();
-    virtual void vfunc_35();
-    virtual void vfunc_36();
-    virtual void vfunc_37();
-    virtual void vfunc_38();
-    virtual void vfunc_39();
-    virtual void vfunc_40();
-    virtual void vfunc_41();
-    virtual void vfunc_42();
-    virtual void vfunc_43();
-    virtual void vfunc_44();
-    virtual void vfunc_45();
-    virtual void vfunc_46();
-    virtual void vfunc_47();
-    virtual void vfunc_48();
-    virtual void vfunc_49();
-    virtual void vfunc_50();
-    virtual void vfunc_51();
-    virtual void vfunc_52();
-    virtual void vfunc_53();
-    virtual void vfunc_54();
-    virtual void vfunc_55();
-    virtual void vfunc_56();
-    virtual void __stdcall vfunc_57(int, int);
-};
-
-struct Object3
-{
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17();
-    virtual void vfunc_18();
-    virtual void vfunc_19();
-    virtual void vfunc_20();
-    virtual void vfunc_21();
-    virtual void vfunc_22();
-    virtual void vfunc_23();
-    virtual void vfunc_24();
-    virtual void vfunc_25();
-    virtual void vfunc_26();
-    virtual void vfunc_27();
-    virtual void vfunc_28();
-    virtual void vfunc_29();
-    virtual void vfunc_30();
-    virtual void vfunc_31();
-    virtual void vfunc_32();
-    virtual void vfunc_33();
-    virtual void vfunc_34();
-    virtual void vfunc_35();
-    virtual void vfunc_36();
-    virtual void vfunc_37();
-    virtual void vfunc_38();
-    virtual void vfunc_39();
-    virtual void vfunc_40();
-    virtual void vfunc_41();
-    virtual void vfunc_42();
-    virtual void vfunc_43();
-    virtual void vfunc_44();
-    virtual void vfunc_45();
-    virtual void vfunc_46();
-    virtual void vfunc_47();
-    virtual void vfunc_48();
-    virtual void vfunc_49();
-    virtual void vfunc_50();
-    virtual void vfunc_51();
-    virtual void vfunc_52();
-    virtual void vfunc_53();
-    virtual void vfunc_54();
-    virtual void vfunc_55();
-    virtual void vfunc_56();
-    virtual void __stdcall vfunc_57(int, int);
+    void sub_0065B020(int, int);
+    void sub_0065B2A0(bool, bool, int, bool);
+    char pad_00[0x4];     /* off 0x0 */
+    Unk_007088D0_2 *unk4; /* off 0x4 */
+    char pad_08[0x40];    /* off 0x8 */
+    int unk48;            /* off 0x48 */
+    char pad_4C[0xC1];    /* off 0x4C */
+    unsigned char unk10D; /* off 0x10D */
 };
 
 extern "C" int DAT_007EC924[];
 extern "C" bool DAT_00830A37;
 extern "C" unsigned char DAT_008315AC;
 
-class Class_007088D0
-{
-public:
+class Class_007088D0 {
+  public:
     void sub_007088D0(int a1);
+    void sub_0065B4A0();
+    char pad_00[0x14];   /* off 0x0 */
+    Unk_007088D0 *unk14; /* off 0x14 */
+    char pad_18[0x30];   /* off 0x18 */
+    bool unk48;          /* off 0x48 */
+    char pad_49[0x3];    /* off 0x49 */
+    int unk4C;           /* off 0x4C */
+    int unk50;           /* off 0x50 */
+    char pad_54[0xC];    /* off 0x54 */
+    int unk60;           /* off 0x60 */
+    char pad_64[0x18];   /* off 0x64 */
+    bool unk7C;          /* off 0x7C */
+    char pad_7D[0x73];   /* off 0x7D */
+    int unkF0;           /* off 0xF0 */
+    int unkF4;           /* off 0xF4 */
+    int unkF8;           /* off 0xF8 */
+    int unkFC;           /* off 0xFC */
 };
 
-void Class_007088D0::sub_007088D0(int a1)
-{
-    int r_esi, t10, t12, t13;
+void Class_007088D0::sub_007088D0(int a1) {
+    Unk_007088D0 *obj;
+    Unk_007088D0_2 *target;
+    int value;
 
-    r_esi = (int)this;
-    *(int*)(r_esi + 96) = 0x40A00000;
-    ((Object*)*(int*)(r_esi + 20))->sub_0065BC40(4, *(int*)(r_esi + 240), *(int*)(r_esi + 244), *(int*)(r_esi + 248), *(int*)(r_esi + 252));
-    ((Object*)*(int*)(r_esi + 20))->sub_00707DD0(0, 2, 2);
-    ((Object*)*(int*)(r_esi + 20))->sub_00707DD0(1, 2, 2);
-    ((Object*)*(int*)(r_esi + 20))->sub_00707DD0(2, 2, 2);
-    ((Object*)*(int*)(r_esi + 20))->sub_00707DD0(3, 2, 2);
-    ((Object*)*(int*)(r_esi + 20))->sub_0065B020(0, 1);
-    ((Object*)*(int*)(r_esi + 20))->sub_0065B020(1, 1);
-    ((Object*)*(int*)(r_esi + 20))->sub_0065B020(2, 0);
-    ((Object*)*(int*)(r_esi + 20))->sub_0065B020(3, 1);
-    t10 = *(int*)(r_esi + 20);
+    unk60 = 0x40A00000;
+    unk14->sub_0065BC40(4, unkF0, unkF4, unkF8, unkFC);
+    unk14->sub_00707DD0(0, 2, 2);
+    unk14->sub_00707DD0(1, 2, 2);
+    unk14->sub_00707DD0(2, 2, 2);
+    unk14->sub_00707DD0(3, 2, 2);
+    unk14->sub_0065B020(0, 1);
+    unk14->sub_0065B020(1, 1);
+    unk14->sub_0065B020(2, 0);
+    unk14->sub_0065B020(3, 1);
+    obj = unk14;
     if (DAT_008315AC != 1) {
         DAT_008315AC = 1;
-        ((Object*)*(int*)(t10 + 4))->vfunc_57(29, 1);
+        target = obj->unk4;
+        ((Unk_007088D0_slot57)target->vtable[57])(target, 29, 1);
     }
-    t12 = *(int*)(r_esi + 76);
-    t13 = *(int*)(r_esi + 20);
-    if (*(int*)(r_esi + 76) != *(int*)(*(int*)(r_esi + 20) + 72)) {
-        *(int*)(t13 + 72) = t12;
-        ((Object2*)*(int*)(t13 + 4))->vfunc_57(9, DAT_007EC924[t12]);
+    value = unk4C;
+    obj = unk14;
+    if (unk4C != obj->unk48) {
+        obj->unk48 = value;
+        target = obj->unk4;
+        ((Unk_007088D0_slot57)target->vtable[57])(target, 9, DAT_007EC924[value]);
     }
-    ((Object*)*(int*)(r_esi + 20))->sub_0065B2A0(*(bool*)(r_esi + 72), *(bool*)(r_esi + 124), r_esi + 80, DAT_00830A37);
-    ((Object*)r_esi)->sub_0065B4A0();
-    r_esi = *(int*)(r_esi + 20);
-    if (*(unsigned char*)(r_esi + 269) != 1) {
-        *(bool*)(r_esi + 269) = true;
-        r_esi = *(int*)(r_esi + 4);
-        ((Object3*)r_esi)->vfunc_57(22, 1);
+    unk14->sub_0065B2A0(unk48, unk7C, (int)&unk50, DAT_00830A37);
+    sub_0065B4A0();
+    obj = unk14;
+    if (obj->unk10D != 1) {
+        obj->unk10D = true;
+        target = obj->unk4;
+        ((Unk_007088D0_slot57)target->vtable[57])(target, 22, 1);
     }
 }
 

@@ -9,23 +9,28 @@
 
 // ============================================================================
 // [VERIFIED] ObjectVehicleCollisionBroker::vfunc_00 (0x0042B2F0, 69 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Collision handler: gets the hit object's data, follows it to an owning object, calls that object's 13th virtual with the hit, then runs the broker's own step.
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0042B2F0.cpp --va 0x0042B2F0 --bin pc --match 'vfunc_00@ObjectVehicleCollisionBroker@@|vfunc_00@ObjectVehicleCollisionBroker@'
 // bin: pc
 // va: 0x0042B2F0
-// what: Collision handler: gets the hit object's data, follows it to an owning object, calls that object's 13th virtual with the hit, then runs the broker's own step.
-// how: twin
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0042B2F0.cpp --va 0x0042B2F0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@ObjectVehicleCollisionBroker@@|vfunc_00@ObjectVehicleCollisionBroker@' --size 69
+
+// origin-what: Collision handler: gets the hit object's data, follows it to an owning object, calls that object's 13th virtual with the hit, then runs the broker's own step.
+// origin-how: twin
 // unit: byte twin of xb 0x0001D080 (ObjectVehicleCollisionBroker::vfunc_00): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // ObjectVehicleCollisionBroker::vfunc_00 (0x0001D080, 69 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_0042B2F0 {
+    char pad_00[0x14]; /* off 0x0 */
+    int unk14;         /* off 0x14 */
+};
+
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -44,26 +49,27 @@ struct Object
     int sub_00636650();
 };
 
-class ObjectVehicleCollisionBroker
-{
-public:
+class ObjectVehicleCollisionBroker {
+  public:
     virtual void vfunc_00(int a1);
     void sub_0042B200(int, int, int);
 };
 
-void ObjectVehicleCollisionBroker::vfunc_00(int a1)
-{
-    int t1, t2, t3;
+void ObjectVehicleCollisionBroker::vfunc_00(int a1) {
+    Unk_0042B2F0 *ptr;
+    int value;
+    int result;
 
-    t1 = ((Object*)a1)->sub_004979A0();
-    if (*(int*)(t1 + 20)) {
-        t2 = ((Object*)*(int*)(t1 + 20))->sub_004D1690();
-        if (!t2) goto L_34;
-        t3 = ((Object*)t2)->sub_00636650();
-        if (!t3) goto L_34;
-        ((Object*)t3)->vfunc_12(a1, 0);
+    ptr = (Unk_0042B2F0 *)((Object *)a1)->sub_004979A0();
+    if (ptr->unk14) {
+        value = ((Object *)ptr->unk14)->sub_004D1690();
+        if (value) {
+            result = ((Object *)value)->sub_00636650();
+            if (result) {
+                ((Object *)result)->vfunc_12(a1, 0);
+            }
+        }
     }
-L_34:
     sub_0042B200(a1, 1, 0);
 }
 

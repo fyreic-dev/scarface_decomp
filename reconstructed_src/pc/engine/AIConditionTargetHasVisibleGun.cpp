@@ -9,41 +9,39 @@
 
 // ============================================================================
 // [VERIFIED] AIConditionTargetHasVisibleGun::vfunc_04 (0x0052DBE0, 58 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns 1 when the entry for this object's stored id resolves and passes its check, otherwise 0.
 // ============================================================================
 // bin: pc
 // va: 0x0052DBE0
 // what: Returns 1 when the entry for this object's stored id resolves and passes its check, otherwise 0.
+// tool: gemini-4 (high effort)
 // how: read
-// tool: claude-haiku
+// verify: python portal/verify.py reports/to_submit/pc_0052DBE0.cpp --va 0x0052DBE0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@AIConditionTargetHasVisibleGun@@|vfunc_04@AIConditionTargetHasVisibleGun@' --size 58
+
 extern "C" char DAT_007B8C70[];
 extern "C" char DAT_007B8CBC[];
 extern "C" int __cdecl sub_00443A30(int, int);
 extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
 
-struct Obj_00576A30
-{
+struct Unk_0052DBE0 {
     bool sub_00576A30();
 };
 
-class Class_0052DBE0
-{
-public:
+class Class_0052DBE0 {
+  public:
     int sub_0052DBE0();
-    char m_pad00[0x8];
-    int m_Field08;
+    char m_pad00[0x8]; /* off 0x0 */
+    int m_Field08;     /* off 0x8 */
 };
 
-int Class_0052DBE0::sub_0052DBE0()
-{
-    int t1 = m_Field08;
-    int t2 = sub_00443A30(t1, 0);
-    int t3 = sub_007027CC(t2, 0, (int)DAT_007B8C70, (int)DAT_007B8CBC, 0);
-    if (t3 != 0) {
-        if (((Obj_00576A30*)t3)->sub_00576A30()) {
-            return 1;
-        }
+int Class_0052DBE0::sub_0052DBE0() {
+    int value = m_Field08;
+    int obj = sub_00443A30(value, 0);
+    Unk_0052DBE0 *ptr = (Unk_0052DBE0 *)sub_007027CC(obj, 0, (int)DAT_007B8C70, (int)DAT_007B8CBC, 0);
+
+    if (ptr != 0 && ptr->sub_00576A30()) {
+        return 1;
     }
     return 0;
 }

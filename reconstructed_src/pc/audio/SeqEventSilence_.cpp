@@ -9,45 +9,59 @@
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventType<audio::SeqEventSilence>::vfunc_01 (0x006FA7B0, 55 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006FA7B0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006FA7B0.cpp --va 0x006FA7B0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@?$SeqEventType@VSeqEventSilence@audio@@@audio@@|vfunc_01@?$SeqEventType@' --size 55
+
 // Same machine code as audio::SeqEventType<audio::SeqEventSilence>::vfunc_01 (0x002DCBC0), which was matched first;
 // its addresses and names were swapped for this function's.
 // audio::SeqEventType<audio::SeqEventSilence>::vfunc_01 (0x006FA7B0, 55 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_006F5850();
+};
+
+struct Unk_006FA7B0 {
+    int unk00;      /* off 0x0 */
+    char pad_04[4]; /* off 0x4 */
+    int unk08;      /* off 0x8 */
+    int unk0C;      /* off 0xC */
 };
 
 extern "C" char DAT_007737B4[];
 extern "C" char DAT_007F7C4C[];
 extern "C" int __cdecl sub_006EE870(int);
 
-namespace audio { class SeqEventSilence; }
+namespace audio {
+class SeqEventSilence;
+}
 
-namespace audio { 
-template <class T0> class SeqEventType
-{
-public:
+namespace audio {
+template <class T0> class SeqEventType {
+  public:
     virtual void vfunc_00();
     virtual int vfunc_01();
 };
-}
+} // namespace audio
 
-template <> int audio::SeqEventType<audio::SeqEventSilence>::vfunc_01()
-{
-    int t1;
+template <> int audio::SeqEventType<audio::SeqEventSilence>::vfunc_01() {
+    int result;
+    Unk_006FA7B0 *obj;
 
-    t1 = sub_006EE870((int)DAT_007F7C4C);
-    if (t1) {
-        ((Object*)t1)->sub_006F5850();
-        *(int*)t1 = (int)DAT_007737B4;
-        *(int*)(t1 + 8) = 500;
-        *(int*)(t1 + 12) = 1000;
-        return t1;
+    result = sub_006EE870((int)DAT_007F7C4C);
+    if (result) {
+        obj = (Unk_006FA7B0 *)result;
+        ((Object *)result)->sub_006F5850();
+        obj->unk00 = (int)DAT_007737B4;
+        obj->unk08 = 500;
+        obj->unk0C = 1000;
+        return result;
     }
     return 0;
 }

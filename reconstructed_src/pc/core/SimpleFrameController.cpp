@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/SimpleFrameController.cpp (13 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/SimpleFrameController.cpp (14 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13 of 15 functions matched (86.67%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 14 of 15 functions matched (93.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -186,8 +186,14 @@ float Class_00669FF0::sub_00669FF0()
 
 // ============================================================================
 // [VERIFIED] pure3d::SimpleFrameController::vfunc_17 (0x0066A010, 21 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0066A010
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0066A010.cpp --va 0x0066A010 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_17@SimpleFrameController@pure3d@@|vfunc_17@SimpleFrameController@pure3d@' --size 21
+
 // Same machine code as pure3d::SimpleFrameController::vfunc_17 (Proto 0x002251C0), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::SimpleFrameController::vfunc_17 (Proto 0x0066A010, 21 bytes)
@@ -196,9 +202,8 @@ float Class_00669FF0::sub_00669FF0()
 
 namespace pure3d {
 
-class SimpleFrameController
-{
-public:
+class SimpleFrameController {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -222,30 +227,33 @@ public:
     int m_Field24; // +0x24
 };
 
-int SimpleFrameController::vfunc_17(int a1, int a2)
-{
-    int t1;
+int SimpleFrameController::vfunc_17(int a1, int a2) {
+    int value;
 
-    *(int*)a1 = m_Field20;
-    t1 = m_Field24;
-    *(int*)a2 = m_Field24;
-    return t1;
+    *(int *)a1 = m_Field20;
+    value = m_Field24;
+    *(int *)a2 = m_Field24;
+    return value;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::SimpleFrameController::vfunc_18 (0x0066A030, 85 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Sets the frame controller's play mode and, when it changes, refreshes its frame and whether it is playing.
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0066A030.cpp --va 0x0066A030 --bin pc --match 'vfunc_18@SimpleFrameController@pure3d@@|vfunc_18@SimpleFrameController@pure3d@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x0066A030
 // what: Sets the frame controller's play mode and, when it changes, refreshes its frame and whether it is playing.
-// how: twin
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0066A030.cpp --va 0x0066A030 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_18@SimpleFrameController@pure3d@@|vfunc_18@SimpleFrameController@pure3d@' --size 85
+
+// origin-what: Sets the frame controller's play mode and, when it changes, refreshes its frame and whether it is playing.
+// origin-how: twin
 // unit: same source as proto 0x002251E0 (pure3d::SimpleFrameController::vfunc_18): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the proto match), carried over by port_twins.py
+// origin-tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the proto match), carried over by port_twins.py
 
 struct VObject {
     virtual void Unk_00();
@@ -273,54 +281,63 @@ struct VObject {
     virtual double Unk_16();
 };
 
+struct Unk_0066A030 {
+    char pad_00[0x14];   /* off 0x0 */
+    int unk14;           /* off 0x14 */
+    int unk18;           /* off 0x18 */
+    float unk1C;         /* off 0x1C */
+    char pad_20[0xC];    /* off 0x20 */
+    unsigned char unk2C; /* off 0x2C */
+};
+
 extern "C" unsigned char DAT_00768D7C[];
 
-extern "C" int __fastcall sub_0066A030(char* value, int unused, int value2)
-{
+extern "C" int __fastcall sub_0066A030(char *arg0, int arg1, int arg2) {
+    Unk_0066A030 *self = (Unk_0066A030 *)arg0;
     int result;
-    int ptr;
-    int ptr2;
     double f;
     int value3;
     int result2;
-    result = value2;
-    ptr = (int)value;
-    if (result != *(int*)((char*)ptr + 0x14)) {
-        *(int*)((char*)ptr + 0x14) = result;
-        ptr2 = ptr;
-        f = ((VObject*)ptr2)->Unk_16();
-        *(float*)((char*)ptr + 0x1c) = (float)f;
-        value3 = *(int*)((char*)ptr + 0x14);
+    result = arg2;
+    if (result != self->unk14) {
+        self->unk14 = result;
+        f = ((VObject *)self)->Unk_16();
+        self->unk1C = (float)f;
+        value3 = self->unk14;
         if (value3 == 0) {
-            if (!(f != *(float*)DAT_00768D7C)) {
-                *(int*)((char*)ptr + 0x18) = value3;
+            if (!(f != *(float *)DAT_00768D7C)) {
+                self->unk18 = value3;
             }
         }
         if (value3 != 3) {
             if (value3 != 5) {
                 result2 = 1;
-                *(unsigned char*)((char*)ptr + 0x2c) = (unsigned char)result2;
+                self->unk2C = (unsigned char)result2;
                 return result2;
             }
         }
         result = 0;
-        *(unsigned char*)((char*)ptr + 0x2c) = (unsigned char)result;
+        self->unk2C = (unsigned char)result;
     }
     return result;
 }
 
 // ============================================================================
 // [VERIFIED] pure3d::SimpleFrameController::vfunc_20 (0x0066A090, 85 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Sets the frame controller's second mode value and, when it changes, refreshes its frame and whether it is playing.
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0066A090.cpp --va 0x0066A090 --bin pc --match 'vfunc_20@SimpleFrameController@pure3d@@|vfunc_20@SimpleFrameController@pure3d@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x0066A090
 // what: Sets the frame controller's second mode value and, when it changes, refreshes its frame and whether it is playing.
-// how: twin
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0066A090.cpp --va 0x0066A090 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_20@SimpleFrameController@pure3d@@|vfunc_20@SimpleFrameController@pure3d@' --size 85
+
+// origin-what: Sets the frame controller's second mode value and, when it changes, refreshes its frame and whether it is playing.
+// origin-how: twin
 // unit: same source as proto 0x00225240 (pure3d::SimpleFrameController::vfunc_20): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the proto match), carried over by port_twins.py
+// origin-tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the proto match), carried over by port_twins.py
 
 struct VObject {
     virtual void Unk_00();
@@ -348,51 +365,59 @@ struct VObject {
     virtual double Unk_16();
 };
 
+struct Unk_0066A090 {
+    char pad_00[0x14];   /* off 0x0 */
+    int unk14;           /* off 0x14 */
+    int unk18;           /* off 0x18 */
+    float unk1C;         /* off 0x1C */
+    char pad_20[0xC];    /* off 0x20 */
+    unsigned char unk2C; /* off 0x2C */
+};
+
 extern "C" unsigned char DAT_00768D7C[];
 
-extern "C" int __fastcall sub_0066A090(char* value, int unused, int value2)
-{
+extern "C" int __fastcall sub_0066A090(char *arg0, int arg1, int arg2) {
+    Unk_0066A090 *self = (Unk_0066A090 *)arg0;
     int result;
-    int ptr;
-    int ptr2;
     double f;
     int value3;
     int result2;
-    result = value2;
-    ptr = (int)value;
-    if (*(int*)((char*)ptr + 0x18) != result) {
-        *(int*)((char*)ptr + 0x18) = result;
-        ptr2 = ptr;
-        f = ((VObject*)ptr2)->Unk_16();
-        *(float*)((char*)ptr + 0x1c) = (float)f;
-        value3 = *(int*)((char*)ptr + 0x14);
+    result = arg2;
+    if (self->unk18 != result) {
+        self->unk18 = result;
+        f = ((VObject *)self)->Unk_16();
+        self->unk1C = (float)f;
+        value3 = self->unk14;
         if (value3 == 0) {
-            if (!(f != *(float*)DAT_00768D7C)) {
-                *(int*)((char*)ptr + 0x18) = value3;
+            if (!(f != *(float *)DAT_00768D7C)) {
+                self->unk18 = value3;
             }
         }
         if (value3 != 3) {
             if (value3 != 5) {
                 result2 = 1;
-                *(unsigned char*)((char*)ptr + 0x2c) = (unsigned char)result2;
+                self->unk2C = (unsigned char)result2;
                 return result2;
             }
         }
         result = 0;
-        *(unsigned char*)((char*)ptr + 0x2c) = (unsigned char)result;
+        self->unk2C = (unsigned char)result;
     }
     return result;
 }
 
 // ============================================================================
 // [VERIFIED] pure3d::SimpleFrameController::vfunc_21 (0x0066A0F0, 28 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0066A0F0.cpp --va 0x0066A0F0 --bin pc --match 'vfunc_21@SimpleFrameController@pure3d@@|vfunc_21@SimpleFrameController@pure3d@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x0066A0F0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0066A0F0.cpp --va 0x0066A0F0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_21@SimpleFrameController@pure3d@@|vfunc_21@SimpleFrameController@pure3d@' --size 28
+
 // unit: same source as xb 0x00273520 (pure3d::SimpleFrameController::vfunc_21): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as pure3d::SimpleFrameController::vfunc_21 (Proto 0x002252A0), which was matched first;
 // its addresses and names were swapped for this function's.
@@ -400,11 +425,23 @@ extern "C" int __fastcall sub_0066A090(char* value, int unused, int value2)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
+struct Unk_0066A0F0_2 {
+    char pad_00[0x14]; /* off 0x0 */
+    bool unk14;        /* off 0x14 */
+};
+
+struct Unk_0066A0F0 {
+    char pad_00[0x14];     /* off 0x0 */
+    int unk14;             /* off 0x14 */
+    int unk18;             /* off 0x18 */
+    char pad_1C[0x14];     /* off 0x1C */
+    Unk_0066A0F0_2 *unk30; /* off 0x30 */
+};
+
 namespace pure3d {
 
-class SimpleFrameController
-{
-public:
+class SimpleFrameController {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -429,23 +466,15 @@ public:
     virtual int vfunc_21();
 };
 
-int SimpleFrameController::vfunc_21()
-{
-    int r_ecx, t1;
-
-    r_ecx = (int)this;
-    if (!*(int*)(r_ecx + 20)) {
-        t1 = *(int*)(r_ecx + 48);
-        if (!*(int*)(r_ecx + 48)) goto L_1B;
-        r_ecx = 0;
-        r_ecx = !*(bool*)(t1 + 20);
-        return r_ecx;
+int SimpleFrameController::vfunc_21() {
+    Unk_0066A0F0 *self = (Unk_0066A0F0 *)this;
+    if (!self->unk14 && self->unk30) {
+        return !self->unk30->unk14;
     }
-L_1B:
-    return *(int*)(r_ecx + 24);
+    return self->unk18;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::SimpleFrameController::vfunc_24 (0x0066A110, 25 B)
@@ -563,6 +592,83 @@ void Class_0066A860::sub_0066A860(float a1)
     m_Field28 = v;
     m_Field1C = vfunc_22();
     m_Field2C = (m_Field14 == 3 || m_Field14 == 5) ? 0 : 1;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::SimpleFrameController::vfunc_16 (0x0066A8C0, 148 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Changes the stored range, clamps the current value into it, refreshes a derived value, and sets direction from the playback mode.
+// ============================================================================
+// bin: pc
+// va: 0x0066A8C0
+// what: Changes the stored range, clamps the current value into it, refreshes a derived value, and sets direction from the playback mode.
+// tool: gpt-6.1-sol
+// how: read
+
+__forceinline float clamp(float v,float lo,float hi){if(v>=lo&&v<=hi)return v;return v>hi?hi:lo;}
+struct Unk_0066A8C0 {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual float vfunc_22();
+    char pad_04[0x10];             /* off 0x4 */
+    int unk14;                     /* off 0x14 */
+    char pad_18[4];                /* off 0x18 */
+    float unk1C;                   /* off 0x1C */
+    union {
+        volatile float unk20;      /* off 0x20 */
+        volatile int field_20;     /* off 0x20 */
+    };
+    union {
+        volatile float unk24;      /* off 0x24 */
+        volatile int field_24;     /* off 0x24 */
+    };
+    volatile float unk28;          /* off 0x28 */
+    unsigned char unk2C;           /* off 0x2C */
+    void sub_0066A8C0(float arg0, float arg1);
+};
+
+void Unk_0066A8C0::sub_0066A8C0(float arg0, float arg1) {
+    if (arg0 != unk20 || arg1 != unk24) {
+        field_20 = *(int*)&arg0;
+        field_24 = *(int*)&arg1;
+        float result;
+        if (unk28 >= unk20 && unk28 <= unk24) {
+            result = unk28;
+        } else if (unk28 > unk24) {
+            result = unk24;
+        } else {
+            result = unk20;
+        }
+        unk28 = result;
+        unk1C = vfunc_22();
+        int d;
+        if (unk14 == 3 || unk14 == 5) {
+            d = 0;
+        } else {
+            d = 1;
+        }
+        unk2C = (unsigned char)d;
+    }
 }
 
 // ============================================================================

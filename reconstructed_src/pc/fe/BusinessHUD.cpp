@@ -11,20 +11,28 @@
 
 // ============================================================================
 // [VERIFIED] BusinessHUD::vfunc_45 (0x005B1DF0, 128 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005B1DF0
-// tool: Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005B1DF0.cpp --va 0x005B1DF0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_45@BusinessHUD@@|vfunc_45@BusinessHUD@' --size 128
+
+// origin-tool: Claude Opus 5.5
 
 // sub_005B1DF0 (PC 0x005B1DF0, 128 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00(int);
+};
+
+struct Unk_005B1DF0_Owner {
     void sub_005AAB50(int);
+    char pad_00[0x164];   /* off 0x0 */
+    unsigned char unk164; /* off 0x164 */
 };
 
 extern "C" char DAT_0075024C[];
@@ -33,9 +41,8 @@ extern "C" int DAT_00827514;
 extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
 extern "C" bool __stdcall sub_005A44F0(int);
 
-class Class_005B1DF0
-{
-public:
+class Class_005B1DF0 {
+  public:
     bool sub_005B1DF0(int a1);
     char m_pad00[0x6C];
     int m_Field6C; // +0x6C
@@ -44,29 +51,29 @@ public:
     int m_Field80; // +0x80
 };
 
-bool Class_005B1DF0::sub_005B1DF0(int a1)
-{
-    int r_ebx, t3, t5;
+bool Class_005B1DF0::sub_005B1DF0(int a1) {
+    int value;
+    Object *ptr;
 
     if (sub_005A44F0(a1)) {
         return true;
     }
-    r_ebx = 0;
-    ((Object*)DAT_00827514)->sub_005AAB50(0);
-    t3 = m_Field6C;
+    value = 0;
+    ((Unk_005B1DF0_Owner *)DAT_00827514)->sub_005AAB50(0);
+    ptr = (Object *)m_Field6C;
     m_Field80 = 0;
     if (m_Field6C) {
-        ((Object*)t3)->vfunc_00(1);
+        ((Object *)ptr)->vfunc_00(1);
         m_Field6C = 0;
     }
-    t5 = m_Field70;
-    if (m_Field70 != r_ebx) {
-        ((Object*)t5)->vfunc_00(1);
-        m_Field70 = r_ebx;
+    ptr = (Object *)m_Field70;
+    if (m_Field70 != value) {
+        ((Object *)ptr)->vfunc_00(1);
+        m_Field70 = value;
     }
-    sub_004922D0((int)DAT_00750274, r_ebx, r_ebx, r_ebx, -1);
-    *(unsigned char*)(DAT_00827514 + 356) = (unsigned char)r_ebx;
-    sub_004922D0((int)DAT_0075024C, r_ebx, r_ebx, r_ebx, -1);
+    sub_004922D0((int)DAT_00750274, value, value, value, -1);
+    ((Unk_005B1DF0_Owner *)DAT_00827514)->unk164 = (unsigned char)value;
+    sub_004922D0((int)DAT_0075024C, value, value, value, -1);
     return false;
 }
 
@@ -282,18 +289,21 @@ void BusinessHUD::vfunc_54(int a1)
 
 // ============================================================================
 // [VERIFIED] BusinessHUD::vfunc_35 (0x005C2B20, 167 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005C2B20
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005C2B20.cpp --va 0x005C2B20 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_35@BusinessHUD@@|vfunc_35@BusinessHUD@' --size 167
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_005C2B20 (PC 0x005C2B20, 167 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_005C2B20 {
     void sub_00430920(int, int, int);
     void sub_004309D0(int, int);
 };
@@ -301,49 +311,47 @@ struct Object
 extern "C" int __cdecl sub_00430570(void);
 extern "C" int __stdcall sub_005A3AF0(int, int, int);
 
-class Class_005C2B20
-{
-public:
-    bool sub_005C2B20(int a1, int a2, int a3);
-    char m_pad00[0x64];
-    int m_Field64; // +0x64
+class Class_005C2B20 {
+  public:
+    bool sub_005C2B20(int arg0, int arg1, int arg2);
+    char m_pad00[0x64]; /* off 0x0 */
+    int m_Field64;      /* off 0x64 */
 };
 
-bool Class_005C2B20::sub_005C2B20(int a1, int a2, int a3)
-{
-    int r_eax;
+bool Class_005C2B20::sub_005C2B20(int arg0, int arg1, int arg2) {
+    int value;
 
-    r_eax = sub_005A3AF0(a1, 0, 0);
-    if ((unsigned char)r_eax) {
+    value = sub_005A3AF0(arg0, 0, 0);
+    if ((unsigned char)value) {
         return true;
     }
-    if ((unsigned char)a1) {
+    if ((unsigned char)arg0) {
         if (this) {
-            r_eax = (int)(&m_Field64);
+            value = (int)(&m_Field64);
         } else {
-            r_eax = 0;
+            value = 0;
         }
-        ((Object*)sub_00430570())->sub_00430920(200, r_eax, 0);
+        ((Unk_005C2B20 *)sub_00430570())->sub_00430920(200, value, 0);
         if (this) {
-            r_eax = (int)(&m_Field64);
+            value = (int)(&m_Field64);
         } else {
-            r_eax = 0;
+            value = 0;
         }
-        ((Object*)sub_00430570())->sub_00430920(202, r_eax, 0);
+        ((Unk_005C2B20 *)sub_00430570())->sub_00430920(202, value, 0);
         return false;
     }
     if (this) {
-        r_eax = (int)(&m_Field64);
+        value = (int)(&m_Field64);
     } else {
-        r_eax = 0;
+        value = 0;
     }
-    ((Object*)sub_00430570())->sub_004309D0(200, r_eax);
+    ((Unk_005C2B20 *)sub_00430570())->sub_004309D0(200, value);
     if (this) {
-        r_eax = (int)(&m_Field64);
+        value = (int)(&m_Field64);
     } else {
-        r_eax = 0;
+        value = 0;
     }
-    ((Object*)sub_00430570())->sub_004309D0(202, r_eax);
+    ((Unk_005C2B20 *)sub_00430570())->sub_004309D0(202, value);
     return false;
 }
 

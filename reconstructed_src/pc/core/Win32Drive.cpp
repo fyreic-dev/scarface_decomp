@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/Win32Drive.cpp (15 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/Win32Drive.cpp (16 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 15 of 17 functions matched (88.24%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 16 of 17 functions matched (94.12%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -297,12 +297,16 @@ Win32Drive* Win32Drive::vfunc_03(int a1)
 
 // ============================================================================
 // [VERIFIED] core::Win32Drive::vfunc_09 (0x006E78E0, 80 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006E78E0
-// what: 
-// tool: the portal's starter code (no AI)
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006E78E0.cpp --va 0x006E78E0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_09@Win32Drive@core@@|vfunc_09@Win32Drive@core@' --size 80
+
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
 // core::Win32Drive::vfunc_09 (PC 0x006E78E0, 80 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -312,9 +316,8 @@ extern "C" int __cdecl sub_006E74F0(void);
 
 namespace core {
 
-class Win32Drive
-{
-public:
+class Win32Drive {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -335,23 +338,23 @@ public:
     int m_FieldF4; // +0xF4
 };
 
-int Win32Drive::vfunc_09()
-{
+int Win32Drive::vfunc_09() {
     if (m_FieldDC) {
-        if (sub_006E74F0() == m_FieldF4) goto L_43;
-        if (m_FieldCC != 4) {
-            m_FieldCC = 3;
-            m_Field78 = 3;
+        if (sub_006E74F0() != m_FieldF4) {
+            if (m_FieldCC != 4) {
+                m_FieldCC = 3;
+                m_Field78 = 3;
+            }
+            return 0;
         }
-        return 0;
+    } else {
+        sub_006E74F0();
+        m_FieldF4 = 0;
     }
-    sub_006E74F0();
-    m_FieldF4 = 0;
-L_43:
     return !m_FieldCC;
 }
 
-}
+} // namespace core
 
 // ============================================================================
 // [VERIFIED] core::Win32Drive::vfunc_10 (0x006E7930, 265 B)
@@ -383,26 +386,29 @@ int core::Win32Drive::sub_006E7930(const char*file,int mode,unsigned char flag,v
 
 // ============================================================================
 // [VERIFIED] core::Win32Drive::vfunc_14 (0x006E7A40, 111 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006E7A40
-// what: 
-// tool: the portal's starter code (no AI)
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006E7A40.cpp --va 0x006E7A40 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_14@Win32Drive@core@@|vfunc_14@Win32Drive@core@' --size 111
+
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
 // core::Win32Drive::vfunc_14 (PC 0x006E7A40, 111 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-extern "C" int DAT_0072F054;
-extern "C" int DAT_0072F07C;
-extern "C" int DAT_0072F080;
+extern "C" int DAT_0072F054; // KERNEL32.dll!GetLastError
+extern "C" int DAT_0072F07C; // KERNEL32.dll!SetFilePointer
+extern "C" int DAT_0072F080; // KERNEL32.dll!ReadFile
 
 namespace core {
 
-class Win32Drive
-{
-public:
+class Win32Drive {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -423,28 +429,30 @@ public:
     int m_FieldCC; // +0xCC
 };
 
-int Win32Drive::vfunc_14(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
-{
-    if (((int (__stdcall*)(int, int, int, int))DAT_0072F07C)(a1, a4, 0, 0) == a4) {
-        if (!((int (__stdcall*)(int, int, int, int, int))DAT_0072F080)(a1, a5, a6, a7, 0)) goto L_52;
-        *(int*)a7 = a6;
+int Win32Drive::vfunc_14(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7) {
+    if (((int(__stdcall *)(int, int, int, int))DAT_0072F07C)(arg0, arg3, 0, 0) == arg3 &&
+        ((int(__stdcall *)(int, int, int, int, int))DAT_0072F080)(arg0, arg4, arg5, arg6, 0)) {
+        *(int *)arg6 = arg5;
         m_FieldCC = 0;
         return 1;
     }
-L_52:
-    m_FieldCC = sub_006E7670(((int (__cdecl*)(void))DAT_0072F054)());
+    m_FieldCC = sub_006E7670(((int(__cdecl *)(void))DAT_0072F054)());
     return 0;
 }
 
-}
+} // namespace core
 
 // ============================================================================
 // [VERIFIED] core::Win32Drive::vfunc_20 (0x006E7B70, 137 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006E7B70
-// tool: Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006E7B70.cpp --va 0x006E7B70 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_20@Win32Drive@core@@|vfunc_20@Win32Drive@core@' --size 137
+
+// origin-tool: Claude Opus 5.5
 
 // sub_006E7B70 (PC 0x006E7B70, 137 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -453,9 +461,8 @@ L_52:
 extern "C" int DAT_0072F070;
 extern "C" int DAT_0072F104;
 
-class Class_006E7B70
-{
-public:
+class Class_006E7B70 {
+  public:
     int sub_006E7B70(int a1, int a2, int a3, bool a4);
     void sub_006E75D0(int, int, int);
     int sub_006E7730(int, int, int);
@@ -463,31 +470,94 @@ public:
     int m_FieldCC; // +0xCC
 };
 
-int Class_006E7B70::sub_006E7B70(int a1, int a2, int a3, bool a4)
-{
-    char local_140[320], local_244[260];
-    int t2, t5;
+int Class_006E7B70::sub_006E7B70(int a1, int a2, int a3, bool a4) {
+    char find_data[320], path_buf[260];
+    int handle, result;
 
-    sub_006E75D0(a1, (int)(&local_244), 257);
+    sub_006E75D0(a1, (int)(&path_buf), 257);
     if (!a4) {
-        t2 = *(int*)a3;
-        if (*(int*)a3 == -1) goto L_42;
-        ((void (__stdcall*)(int))DAT_0072F104)(t2);
+        handle = *(int *)a3;
+        if (handle != -1) {
+            ((void(__stdcall *)(int))DAT_0072F104)(handle);
+        }
     }
-L_42:
-    *(int*)a3 = ((int (__stdcall*)(int, int))DAT_0072F070)((int)(&local_244), (int)(&local_140));
-    t5 = sub_006E7730(a2, (int)(&local_140), a3);
-    m_FieldCC = t5;
-    return !t5;
+    *(int *)a3 = ((int(__stdcall *)(int, int))DAT_0072F070)((int)(&path_buf), (int)(&find_data));
+    result = sub_006E7730(a2, (int)(&find_data), a3);
+    m_FieldCC = result;
+    return !result;
+}
+
+// ============================================================================
+// [VERIFIED] core::Win32Drive::vfunc_21 (0x006E7C00, 140 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances a valid Windows directory search, translates the result and stores its status, returning whether translation succeeded.
+// ============================================================================
+// bin: pc
+// va: 0x006E7C00
+// what: Advances a valid Windows directory search, translates the result and stores its status, returning whether translation succeeded.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" __declspec(dllimport) int __stdcall FindNextFileA(void* search, void* info);
+
+namespace core {
+
+struct Win32DirEntry
+{
+    unsigned int dwFileAttributes;
+    unsigned int ftCreationTime[2];
+    unsigned int ftLastAccessTime[2];
+    unsigned int ftLastWriteTime[2];
+    unsigned int nFileSizeHigh;
+    unsigned int nFileSizeLow;
+    unsigned int dwReserved0;
+    unsigned int dwReserved1;
+    char cFileName[260];
+    char cAlternateFileName[14];
+};
+
+class Win32Drive
+{
+public:
+    int sub_006E7C00(void* search, int a2);
+    int TranslateDirInfo(int a2, Win32DirEntry* entry, int* a3);
+    char m_pad00[0xCC];
+    int m_FieldCC; // +0xCC
+};
+
+int Win32Drive::sub_006E7C00(void* search, int a2)
+{
+    if (*(int*)search == -1)
+    {
+        m_FieldCC = 1;
+        return false;
+    }
+    Win32DirEntry entry;
+    if (!FindNextFileA(*(void**)search, &entry))
+    {
+        int lc = -1;
+        m_FieldCC = TranslateDirInfo(a2, &entry, &lc);
+    }
+    else
+    {
+        m_FieldCC = TranslateDirInfo(a2, &entry, (int*)search);
+    }
+    return m_FieldCC == 0;
+}
+
 }
 
 // ============================================================================
 // [VERIFIED] core::Win32Drive::vfunc_17 (0x006E7C90, 108 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006E7C90
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006E7C90.cpp --va 0x006E7C90 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_17@Win32Drive@core@@|vfunc_17@Win32Drive@core@' --size 108
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_006E7C90 (PC 0x006E7C90, 108 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -496,36 +566,38 @@ L_42:
 extern "C" int DAT_0072F054;
 extern "C" int DAT_0072F068;
 
-class Class_006E7C90
-{
-public:
-    int sub_006E7C90(int a1);
+class Class_006E7C90 {
+  public:
+    int sub_006E7C90(int arg0);
     void sub_006E75D0(int, int, int);
     int sub_006E7670(int);
-    char m_pad00[0xCC];
-    int m_FieldCC; // +0xCC
+    char m_pad00[0xCC]; /* off 0x0 */
+    int m_FieldCC;      /* off 0xCC */
 };
 
-int Class_006E7C90::sub_006E7C90(int a1)
-{
-    char local_104[260];
+int Class_006E7C90::sub_006E7C90(int arg0) {
+    char buffer[260];
 
-    sub_006E75D0(a1, (int)(&local_104), 257);
-    if (((int (__stdcall*)(int, int))DAT_0072F068)((int)(&local_104), 0)) {
+    sub_006E75D0(arg0, (int)(&buffer), 257);
+    if (((int(__stdcall *)(int, int))DAT_0072F068)((int)(&buffer), 0)) {
         m_FieldCC = 0;
         return 1;
     }
-    m_FieldCC = sub_006E7670(((int (__cdecl*)(void))DAT_0072F054)());
+    m_FieldCC = sub_006E7670(((int(__cdecl *)(void))DAT_0072F054)());
     return 0;
 }
 
 // ============================================================================
 // [VERIFIED] core::Win32Drive::vfunc_18 (0x006E7D00, 106 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006E7D00
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006E7D00.cpp --va 0x006E7D00 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_18@Win32Drive@core@@|vfunc_18@Win32Drive@core@' --size 106
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_006E7D00 (PC 0x006E7D00, 106 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -534,36 +606,38 @@ int Class_006E7C90::sub_006E7C90(int a1)
 extern "C" int DAT_0072F054;
 extern "C" int DAT_0072F064;
 
-class Class_006E7D00
-{
-public:
-    int sub_006E7D00(int a1);
+class Class_006E7D00 {
+  public:
+    int sub_006E7D00(int arg0);
     void sub_006E75D0(int, int, int);
     int sub_006E7670(int);
-    char m_pad00[0xCC];
-    int m_FieldCC; // +0xCC
+    char m_pad00[0xCC]; /* off 0x0 */
+    int m_FieldCC;      /* off 0xCC */
 };
 
-int Class_006E7D00::sub_006E7D00(int a1)
-{
-    char local_104[260];
+int Class_006E7D00::sub_006E7D00(int arg0) {
+    char buf[260];
 
-    sub_006E75D0(a1, (int)(&local_104), 257);
-    if (((int (__stdcall*)(int))DAT_0072F064)((int)(&local_104))) {
+    sub_006E75D0(arg0, (int)(&buf), 257);
+    if (((int(__stdcall *)(int))DAT_0072F064)((int)(&buf))) {
         m_FieldCC = 0;
         return 1;
     }
-    m_FieldCC = sub_006E7670(((int (__cdecl*)(void))DAT_0072F054)());
+    m_FieldCC = sub_006E7670(((int(__cdecl *)(void))DAT_0072F054)());
     return 0;
 }
 
 // ============================================================================
 // [VERIFIED] core::Win32Drive::vfunc_19 (0x006E7D70, 106 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006E7D70
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006E7D70.cpp --va 0x006E7D70 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_19@Win32Drive@core@@|vfunc_19@Win32Drive@core@' --size 106
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_006E7D70 (PC 0x006E7D70, 106 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -572,26 +646,24 @@ int Class_006E7D00::sub_006E7D00(int a1)
 extern "C" int DAT_0072F054;
 extern "C" int DAT_0072F060;
 
-class Class_006E7D70
-{
-public:
-    int sub_006E7D70(int a1);
+class Class_006E7D70 {
+  public:
+    int sub_006E7D70(int arg0);
     void sub_006E75D0(int, int, int);
     int sub_006E7670(int);
-    char m_pad00[0xCC];
-    int m_FieldCC; // +0xCC
+    char m_pad00[0xCC]; /* off 0x0 */
+    int m_FieldCC;      /* off 0xCC */
 };
 
-int Class_006E7D70::sub_006E7D70(int a1)
-{
-    char local_104[260];
+int Class_006E7D70::sub_006E7D70(int arg0) {
+    char buf[260];
 
-    sub_006E75D0(a1, (int)(&local_104), 257);
-    if (((int (__stdcall*)(int))DAT_0072F060)((int)(&local_104))) {
+    sub_006E75D0(arg0, (int)(&buf), 257);
+    if (((int(__stdcall *)(int))DAT_0072F060)((int)(&buf))) {
         m_FieldCC = 0;
         return 1;
     }
-    m_FieldCC = sub_006E7670(((int (__cdecl*)(void))DAT_0072F054)());
+    m_FieldCC = sub_006E7670(((int(__cdecl *)(void))DAT_0072F054)());
     return 0;
 }
 

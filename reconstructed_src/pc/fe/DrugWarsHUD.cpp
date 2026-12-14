@@ -143,17 +143,16 @@ void Class_005C33E0::sub_005C33E0()
 
 // ============================================================================
 // [VERIFIED] DrugWarsHUD::vfunc_54 (0x005C34A0, 127 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005C34A0.cpp --va 0x005C34A0 --bin pc --match 'vfunc_54@DrugWarsHUD@@|vfunc_54@DrugWarsHUD@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005C34A0
-// unit: same source as xb 0x00192E70 (DrugWarsHUD::vfunc_54): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005C34A0.cpp --va 0x005C34A0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_54@DrugWarsHUD@@|vfunc_54@DrugWarsHUD@' --size 127
 
-// DrugWarsHUD::vfunc_54 (0x00192E70, 128 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// unit: same source as xb 0x00192E70 (DrugWarsHUD::vfunc_54): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 struct Field5C
 {
@@ -269,33 +268,30 @@ public:
     bool m_FieldBC; // +0xBC
 };
 
-void DrugWarsHUD::vfunc_54(int a1)
+void DrugWarsHUD::vfunc_54(int arg0)
 {
-    int t2, t4;
-
-    sub_005A3990(a1);
+    sub_005A3990(arg0);
     if (m_Field60 & 1) {
-        t2 = m_Field74;
         if (m_Field74) {
-            ((Object*)t2)->vfunc_01(a1);
+            ((Object*)m_Field74)->vfunc_01(arg0);
         }
-        t4 = m_Field78;
         if (m_Field78) {
-            ((Object2*)t4)->vfunc_01(a1, 0);
+            ((Object2*)m_Field78)->vfunc_01(arg0, 0);
         }
         if (m_Field74 == m_Field70) {
-            m_Field98->vfunc_06(a1);
-            m_Field9C->vfunc_06(a1);
+            m_Field98->vfunc_06(arg0);
+            m_Field9C->vfunc_06(arg0);
         }
-        if (!m_FieldBC) goto L_7B;
-        if (m_Field5C) {
-            if (!m_Field5C->sub_0043AED0()) goto L_7B;
-            m_Field5C->sub_0043B7C0(0);
+        if (m_FieldBC) {
+            if (m_Field5C) {
+                if (!m_Field5C->sub_0043AED0()) {
+                    return;
+                }
+                m_Field5C->sub_0043B7C0(0);
+            }
+            m_FieldBC = false;
         }
-        m_FieldBC = false;
     }
-L_7B:
-    ;
 }
 
 // ============================================================================

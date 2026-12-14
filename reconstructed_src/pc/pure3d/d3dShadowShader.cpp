@@ -177,23 +177,34 @@ void* d3dShadowShader::vfunc_04()
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dShadowShader::vfunc_15 (0x00708FA0, 136 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x00708FA0
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00708FA0.cpp --va 0x00708FA0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_15@d3dShadowShader@pure3d@@|vfunc_15@d3dShadowShader@pure3d@' --size 136
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_00708FA0 (PC 0x00708FA0, 136 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field14
-{
+struct Unk_00708FA0_2;
+
+struct Unk_00708FA0 {
     void sub_0065B2A0(bool, bool, int, bool);
+    char pad_00[0x4];         /* off 0x0 */
+    Unk_00708FA0_2 *field_04; /* off 0x4 */
+    int field_08;             /* off 0x8 */
+    char pad_0C[0x3C];        /* off 0xC */
+    int field_48;             /* off 0x48 */
+    char pad_4C[0xD0];        /* off 0x4C */
+    int field_11C;            /* off 0x11C */
 };
 
-struct Object
-{
+struct Unk_00708FA0_2 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -307,42 +318,41 @@ struct Object
 extern "C" int DAT_007EC924[];
 extern "C" bool DAT_00830A37;
 
-class Class_00708FA0
-{
-public:
-    void sub_00708FA0(int a1);
+class Class_00708FA0 {
+  public:
+    void sub_00708FA0(int arg0);
     void sub_0065B4A0();
-    char m_pad00[0x14];
-    Field14* m_Field14; // +0x14
-    char m_pad18[0x30];
-    bool m_Field48; // +0x48
-    char m_pad49[0x3];
-    int m_Field4C; // +0x4C
-    int m_Field50; // +0x50
-    char m_pad54[0x28];
-    bool m_Field7C; // +0x7C
+    char m_pad00[0x14];      // +0x00
+    Unk_00708FA0 *m_Field14; // +0x14
+    char m_pad18[0x30];      // +0x18
+    bool m_Field48;          // +0x48
+    char m_pad49[0x3];       // +0x49
+    int m_Field4C;           // +0x4C
+    int m_Field50;           // +0x50
+    char m_pad54[0x28];      // +0x54
+    bool m_Field7C;          // +0x7C
 };
 
-void Class_00708FA0::sub_00708FA0(int a1)
-{
-    Field14* t1;
-    Field14* t3;
-    Field14* t6;
-    int t5;
+void Class_00708FA0::sub_00708FA0(int arg0) {
+    Unk_00708FA0 *ptr;
+    Unk_00708FA0 *ptr_2;
+    Unk_00708FA0 *ptr_3;
+    int value;
 
-    t1 = m_Field14;
-    if (*(int*)((int)m_Field14 + 8)) {
-        *(int*)((int)t1 + 8) = 0;
-        ((Object*)*(int*)((int)t1 + 4))->vfunc_65(0, 0);
+    ptr = m_Field14;
+    if (m_Field14->field_08) {
+        ptr->field_08 = 0;
+        Unk_00708FA0_2 *ptr_4 = ptr->field_04;
+        ptr_4->vfunc_65(0, 0);
     }
-    t3 = m_Field14;
-    *(int*)((int)m_Field14 + 284) = 0;
-    ((Object*)*(int*)((int)t3 + 4))->vfunc_107(0);
-    t5 = m_Field4C;
-    t6 = m_Field14;
-    if (m_Field4C != *(int*)((int)m_Field14 + 72)) {
-        *(int*)((int)t6 + 72) = t5;
-        ((Object*)*(int*)((int)t6 + 4))->vfunc_57(9, DAT_007EC924[t5]);
+    ptr_2 = m_Field14;
+    m_Field14->field_11C = 0;
+    ptr_2->field_04->vfunc_107(0);
+    value = m_Field4C;
+    ptr_3 = m_Field14;
+    if (m_Field4C != m_Field14->field_48) {
+        ptr_3->field_48 = value;
+        ptr_3->field_04->vfunc_57(9, DAT_007EC924[value]);
     }
     m_Field14->sub_0065B2A0(m_Field48, m_Field7C, (int)(&m_Field50), DAT_00830A37);
     sub_0065B4A0();
@@ -350,8 +360,14 @@ void Class_00708FA0::sub_00708FA0(int a1)
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dShadowShader::vfunc_03 (0x00709060, 53 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00709060
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00709060.cpp --va 0x00709060 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@d3dShadowShader@pure3d@@|vfunc_03@d3dShadowShader@pure3d@' --size 53
+
 // Same machine code as pure3d::d3dSimpleShader::vfunc_03 (Proto 0x00263DB0), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::d3dShadowShader::vfunc_03 (Proto 0x00709060, 53 bytes)
@@ -383,12 +399,12 @@ public:
 
 d3dShadowShader* d3dShadowShader::vfunc_03(int a1)
 {
-    int t1;
+    int ptr;
 
-    t1 = m_Field80;
+    ptr = m_Field80;
     *(int*)this = (int)DAT_00774D94;
     if (m_Field80) {
-        ((Object*)t1)->vfunc_01();
+        ((Object*)ptr)->vfunc_01();
     }
     sub_006527F0();
     if (a1 & 1) {

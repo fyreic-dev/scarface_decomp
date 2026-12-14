@@ -175,8 +175,14 @@ int Class_006F8E20::sub_006F8E20(int a1) {
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventChannelVolumes::vfunc_00 (0x006F8E80, 86 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006F8E80
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F8E80.cpp --va 0x006F8E80 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@SeqEventChannelVolumes@audio@@|vfunc_00@SeqEventChannelVolumes@audio@' --size 86
+
 // Same machine code as audio::SeqEventChannelVolumes::vfunc_00 (0x002DB240), which was matched first;
 // its addresses and names were swapped for this function's.
 // audio::SeqEventChannelVolumes::vfunc_00 (0x006F8E80, 86 bytes)
@@ -185,31 +191,26 @@ int Class_006F8E20::sub_006F8E20(int a1) {
 
 extern "C" bool __cdecl sub_006ED500(int, int);
 extern "C" bool __cdecl sub_006F33D0(int, int);
-extern "C" bool __stdcall sub_006F5740(int);
+extern "C" bool __stdcall sub_006F5740(int); // audio::SeqEvent::vfunc_00
 extern "C" bool __cdecl sub_006F8D60(int, int);
 
 namespace audio {
 
-class SeqEventChannelVolumes
-{
-public:
+class SeqEventChannelVolumes {
+  public:
     virtual int vfunc_00(int a1);
     char m_pad04[0x14];
     int m_Field18; // +0x18
     int m_Field1C; // +0x1C
 };
 
-int SeqEventChannelVolumes::vfunc_00(int a1)
-{
-    if (sub_006F5740(a1)) {
-        if (!sub_006F33D0(a1, (int)(&m_Field18))) goto L_4F;
-        if (!sub_006ED500(a1, (int)(&m_Field1C))) goto L_4F;
-        if (!sub_006F8D60(a1, (int)this + 8)) goto L_4F;
+int SeqEventChannelVolumes::vfunc_00(int arg0) {
+    if (sub_006F5740(arg0) && sub_006F33D0(arg0, (int)(&m_Field18)) && sub_006ED500(arg0, (int)(&m_Field1C)) &&
+        sub_006F8D60(arg0, (int)this + 8)) {
         return 1;
     }
-L_4F:
     return 0;
 }
 
-}
+} // namespace audio
 

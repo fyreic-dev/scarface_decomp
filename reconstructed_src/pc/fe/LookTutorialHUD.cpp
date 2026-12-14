@@ -32,23 +32,41 @@ void* LookTutorialHUD::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] LookTutorialHUD::vfunc_30 (0x005B6290, 80 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005B6290.cpp --va 0x005B6290 --bin pc --match 'vfunc_30@LookTutorialHUD@@|vfunc_30@LookTutorialHUD@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005B6290
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005B6290.cpp --va 0x005B6290 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_30@LookTutorialHUD@@|vfunc_30@LookTutorialHUD@' --size 80
+
 // unit: same source as xb 0x001B2FD0 (LookTutorialHUD::vfunc_30): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // LookTutorialHUD::vfunc_30 (0x001B2FD0, 72 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Unk_005B6290_2 {
+    char pad_00[0x8]; // +0x00
+    bool field_08;    // +0x08
+    bool field_09;    // +0x09
+    bool field_0A;    // +0x0A
+    bool field_0B;    // +0x0B
+    bool field_0C;    // +0x0C
+    bool field_0D;    // +0x0D
+    bool field_0E;    // +0x0E
+    bool field_0F;    // +0x0F
+    int field_10;     // +0x10
+};
+
+struct Unk_005B6290 {
+    char pad_00[0x4];         // +0x00
+    Unk_005B6290_2 *field_04; // +0x04
+};
 
 extern "C" void __stdcall sub_005A3A80(int);
 
-class LookTutorialHUD
-{
-public:
+class LookTutorialHUD {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -93,21 +111,20 @@ public:
     bool m_Field7F; // +0x7F
 };
 
-void LookTutorialHUD::vfunc_30(int a1)
-{
-    int t1;
+void LookTutorialHUD::vfunc_30(int arg0) {
+    Unk_005B6290 *ptr = (Unk_005B6290 *)arg0;
+    Unk_005B6290_2 *value = ptr->field_04;
 
-    t1 = *(int*)(a1 + 4);
-    m_Field79 = *(bool*)(*(int*)(a1 + 4) + 9);
-    m_Field78 = *(bool*)(t1 + 8);
-    m_Field7B = *(bool*)(t1 + 11);
-    m_Field7A = *(bool*)(t1 + 10);
-    m_Field7D = *(bool*)(t1 + 13);
-    m_Field7C = *(bool*)(t1 + 12);
-    m_Field7F = *(bool*)(t1 + 15);
-    m_Field7E = *(bool*)(t1 + 14);
-    m_Field68 = *(int*)(t1 + 16);
-    sub_005A3A80(a1);
+    m_Field79 = value->field_09;
+    m_Field78 = value->field_08;
+    m_Field7B = value->field_0B;
+    m_Field7A = value->field_0A;
+    m_Field7D = value->field_0D;
+    m_Field7C = value->field_0C;
+    m_Field7F = value->field_0F;
+    m_Field7E = value->field_0E;
+    m_Field68 = value->field_10;
+    sub_005A3A80(arg0);
 }
 
 // ============================================================================
@@ -141,28 +158,35 @@ LookTutorialHUD* LookTutorialHUD::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] LookTutorialHUD::vfunc_31 (0x005B7610, 103 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005B7610.cpp --va 0x005B7610 --bin pc --match 'vfunc_31@LookTutorialHUD@@|vfunc_31@LookTutorialHUD@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005B7610
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005B7610.cpp --va 0x005B7610 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_31@LookTutorialHUD@@|vfunc_31@LookTutorialHUD@' --size 103
+
 // unit: same source as xb 0x001B48B0 (LookTutorialHUD::vfunc_31): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
-// LookTutorialHUD::vfunc_31 (0x001B48B0, 95 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
-    int sub_005B74D0();
+struct Unk_005B7610 {
+    char pad_00[0x8]; /* off 0x0 */
+    bool unk08;       /* off 0x8 */
+    bool unk09;       /* off 0x9 */
+    bool unk0A;       /* off 0xA */
+    bool unk0B;       /* off 0xB */
+    bool unk0C;       /* off 0xC */
+    bool unk0D;       /* off 0xD */
+    bool unk0E;       /* off 0xE */
+    bool unk0F;       /* off 0xF */
+    int unk10;        /* off 0x10 */
+    Unk_005B7610 *sub_005B74D0();
 };
 
-extern "C" int __cdecl sub_0043CE20(int, int);
+extern "C" void *__cdecl sub_0043CE20(int, int);
 
-class LookTutorialHUD
-{
-public:
+class LookTutorialHUD {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -211,26 +235,23 @@ public:
     bool m_Field7F; // +0x7F
 };
 
-void LookTutorialHUD::vfunc_31()
-{
-    int r_eax;
-
-    r_eax = sub_0043CE20(20, 7);
-    if (r_eax) {
-        r_eax = ((Object*)r_eax)->sub_005B74D0();
+void LookTutorialHUD::vfunc_31() {
+    Unk_005B7610 *ptr = (Unk_005B7610 *)sub_0043CE20(20, 7);
+    if (ptr) {
+        ptr = ptr->sub_005B74D0();
     } else {
-        r_eax = 0;
+        ptr = 0;
     }
-    *(bool*)(r_eax + 9) = m_Field79;
-    *(bool*)(r_eax + 8) = m_Field78;
-    *(bool*)(r_eax + 11) = m_Field7B;
-    *(bool*)(r_eax + 10) = m_Field7A;
-    *(bool*)(r_eax + 13) = m_Field7D;
-    *(bool*)(r_eax + 12) = m_Field7C;
-    *(bool*)(r_eax + 15) = m_Field7F;
-    *(bool*)(r_eax + 14) = m_Field7E;
-    *(int*)(r_eax + 16) = m_Field68;
-    m_Field4C = r_eax;
+    ptr->unk09 = m_Field79;
+    ptr->unk08 = m_Field78;
+    ptr->unk0B = m_Field7B;
+    ptr->unk0A = m_Field7A;
+    ptr->unk0D = m_Field7D;
+    ptr->unk0C = m_Field7C;
+    ptr->unk0F = m_Field7F;
+    ptr->unk0E = m_Field7E;
+    ptr->unk10 = m_Field68;
+    m_Field4C = (int)ptr;
     sub_005A40D0();
 }
 

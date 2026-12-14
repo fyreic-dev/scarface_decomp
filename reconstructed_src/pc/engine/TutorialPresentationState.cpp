@@ -95,27 +95,26 @@ void Class_004F3440::sub_004F3440() {
 
 // ============================================================================
 // [VERIFIED] TutorialPresentationState::vfunc_05 (0x004F3490, 46 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// Same machine code as HUDPresentationState::vfunc_05 (PC 0x004F27F0), which was matched first;
-// its addresses and names were swapped for this function's.
-// verify: python portal/verify.py reports/to_submit/pc_004F3490.cpp --va 0x004F3490 --bin pc --match 'vfunc_05@TutorialPresentationState@@|vfunc_05@TutorialPresentationState@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x004F3490
-// unit: same source as xb 0x0022E2E0 (TutorialPresentationState::vfunc_05): its verified C++ with the addresses renamed; the PC row gives other bytes than the Xbox one (portal/scripts/families/pc_port_at.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004F3490.cpp --va 0x004F3490 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@TutorialPresentationState@@|vfunc_05@TutorialPresentationState@' --size 46
 
-// TutorialPresentationState::vfunc_05 (0x0022E2E0, 48 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// unit: same source as xb 0x0022E2E0 (TutorialPresentationState::vfunc_05): its verified C++ with the addresses renamed; the PC row gives other bytes than the Xbox one (portal/scripts/families/pc_port_at.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// Same machine code as HUDPresentationState::vfunc_05 (PC 0x004F27F0), which was matched first;
+// its addresses and names were swapped for this function's.
 
 extern "C" char DAT_0073DF8C[];
 extern "C" int DAT_00822C18;
 extern "C" int __cdecl sub_004922D0(int, int, int, int, int);
 
-class TutorialPresentationState
-{
-public:
+class TutorialPresentationState {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -126,16 +125,23 @@ public:
     int m_Field08; // +0x08
 };
 
-int TutorialPresentationState::vfunc_05()
-{
-    int r_eax;
+struct Unk_004F3490_2 {
+    char pad_00[0x14]; /* off 0x0 */
+    int unk14;         /* off 0x14 */
+    int unk18;         /* off 0x18 */
+};
 
-    r_eax = DAT_00822C18;
-    if (*(int*)(r_eax + 20) == *(int*)(r_eax + 24)) {
-        r_eax = sub_004922D0((int)DAT_0073DF8C, 0, 0, 0, -1);
+int TutorialPresentationState::vfunc_05() {
+    int result;
+    Unk_004F3490_2 *ptr;
+
+    ptr = (Unk_004F3490_2 *)DAT_00822C18;
+    result = (int)ptr;
+    if (ptr->unk14 == ptr->unk18) {
+        result = sub_004922D0((int)DAT_0073DF8C, 0, 0, 0, -1);
         m_Field08 = 3;
     }
-    return r_eax;
+    return result;
 }
 
 // ============================================================================
@@ -185,27 +191,26 @@ void Class_004F34C0::sub_004F34C0() {
 
 // ============================================================================
 // [VERIFIED] TutorialPresentationState::vfunc_07 (0x004F3520, 46 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// Same machine code as ExoticsPresentationState::vfunc_07 (PC 0x004F2CF0), which was matched first;
-// its addresses and names were swapped for this function's.
-// verify: python portal/verify.py reports/to_submit/pc_004F3520.cpp --va 0x004F3520 --bin pc --match 'vfunc_07@TutorialPresentationState@@|vfunc_07@TutorialPresentationState@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x004F3520
-// unit: same source as xb 0x0022E800 (TutorialPresentationState::vfunc_07): its verified C++ with the addresses renamed; the PC row gives other bytes than the Xbox one (portal/scripts/families/pc_port_at.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004F3520.cpp --va 0x004F3520 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_07@TutorialPresentationState@@|vfunc_07@TutorialPresentationState@' --size 46
 
-// TutorialPresentationState::vfunc_07 (0x0022E800, 48 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// unit: same source as xb 0x0022E800 (TutorialPresentationState::vfunc_07): its verified C++ with the addresses renamed; the PC row gives other bytes than the Xbox one (portal/scripts/families/pc_port_at.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// Same machine code as ExoticsPresentationState::vfunc_07 (PC 0x004F2CF0), which was matched first;
+// its addresses and names were swapped for this function's.
 
 extern "C" char DAT_0073DFC8[];
 extern "C" int DAT_00822C18;
 extern "C" int __cdecl sub_004922D0(int, int, int, int, int);
 
-class TutorialPresentationState
-{
-public:
+class TutorialPresentationState {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -218,41 +223,54 @@ public:
     int m_Field08; // +0x08
 };
 
-int TutorialPresentationState::vfunc_07()
-{
-    int r_eax;
+struct Unk_004F3520_2 {
+    char pad_00[0x14]; /* off 0x0 */
+    int unk14;         /* off 0x14 */
+    int unk18;         /* off 0x18 */
+};
 
-    r_eax = DAT_00822C18;
-    if (*(int*)(r_eax + 20) == *(int*)(r_eax + 24)) {
-        r_eax = sub_004922D0((int)DAT_0073DFC8, 0, 0, 0, -1);
+int TutorialPresentationState::vfunc_07() {
+    int result;
+    Unk_004F3520_2 *ptr;
+
+    ptr = (Unk_004F3520_2 *)DAT_00822C18;
+    result = (int)ptr;
+    if (ptr->unk14 == ptr->unk18) {
+        result = sub_004922D0((int)DAT_0073DFC8, 0, 0, 0, -1);
         m_Field08 = 5;
     }
-    return r_eax;
+    return result;
 }
 
 // ============================================================================
 // [VERIFIED] TutorialPresentationState::vfunc_08 (0x004F3550, 46 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_004F3550.cpp --va 0x004F3550 --bin pc --match 'vfunc_08@TutorialPresentationState@@|vfunc_08@TutorialPresentationState@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x004F3550
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004F3550.cpp --va 0x004F3550 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@TutorialPresentationState@@|vfunc_08@TutorialPresentationState@' --size 46
+
 // unit: same source as xb 0x0022F070 (TutorialPresentationState::vfunc_08): its verified C++ with the addresses renamed; the PC row gives other bytes than the Xbox one (portal/scripts/families/pc_port_at.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as TutorialPresentationState::vfunc_08 (Proto 0x001EE210), which was matched first;
 // its addresses and names were swapped for this function's.
 // TutorialPresentationState::vfunc_08 (Proto 0x0022F070, 48 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Unk_004F3550 {
+    char pad_00[0x14]; /* off 0x00 */
+    int field_14;      /* off 0x14 */
+    int field_18;      /* off 0x18 */
+};
 
 extern "C" char DAT_0073DFE8[];
-extern "C" int DAT_00822C18;
+extern "C" Unk_004F3550 *DAT_00822C18;
 extern "C" int __cdecl sub_004922D0(int, int, int, int, int);
 
-class TutorialPresentationState
-{
-public:
+class TutorialPresentationState {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -266,53 +284,73 @@ public:
     int m_Field08; // +0x08
 };
 
-int TutorialPresentationState::vfunc_08()
-{
-    int r_eax;
+int TutorialPresentationState::vfunc_08() {
+    Unk_004F3550 *ptr = DAT_00822C18;
+    int result = (int)ptr;
 
-    r_eax = DAT_00822C18;
-    if (*(int*)(r_eax + 20) == *(int*)(r_eax + 24)) {
-        r_eax = sub_004922D0((int)DAT_0073DFE8, 0, 0, 0, -1);
+    if (ptr->field_14 == ptr->field_18) {
+        result = sub_004922D0((int)DAT_0073DFE8, 0, 0, 0, -1);
         m_Field08 = 6;
     }
-    return r_eax;
+    return result;
 }
 
 // ============================================================================
 // [VERIFIED] TutorialPresentationState::vfunc_10 (0x004F3580, 100 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: When the tutorial's queue is done, restores three game settings, tells the HUD manager and moves the state on to its next step.
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_004F3580.cpp --va 0x004F3580 --bin pc --match 'vfunc_10@TutorialPresentationState@@|vfunc_10@TutorialPresentationState@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x004F3580
 // what: When the tutorial's queue is done, restores three game settings, tells the HUD manager and moves the state on to its next step.
-// how: twin
-// unit: same source as xb 0x0022F0A0 (TutorialPresentationState::vfunc_10): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004F3580.cpp --va 0x004F3580 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_10@TutorialPresentationState@@|vfunc_10@TutorialPresentationState@' --size 100
 
+extern "C" int DAT_00822C18;
 extern "C" int DAT_0080AC04;
 extern "C" int DAT_00827508;
-extern "C" int DAT_00822C18;
-extern "C" void __cdecl sub_00461E00(...);
-extern "C" int __cdecl sub_00464E00(...);
-struct C_00195a70 { void sub_005A5540(unsigned int); };
+extern "C" void __cdecl sub_00461E00(int);
+extern "C" void __cdecl sub_00464E00(int, int);
 
-extern "C" int __fastcall sub_004F3580(char* value, int unused)
-{
-    int result = DAT_00822C18;
-    if (*(int*)((char*)result + 0x14) == *(int*)((char*)result + 0x18)) {
-        sub_00464E00((unsigned int)0, (unsigned int)1);
-        sub_00464E00((unsigned int)1, (unsigned int)1);
-        if ((*(unsigned char*)((char*)DAT_0080AC04 + 0x4c) & 8) != 0) {
-            sub_00461E00((unsigned int)-1);
+struct Unk_004F3580 {
+    char pad_00[0x14]; /* off 0x0 */
+    int unk14;         /* off 0x14 */
+    int unk18;         /* off 0x18 */
+};
+
+struct Unk_004F3580_2 {
+    char pad_00[0x4C]; /* off 0x0 */
+    int unk4C;         /* off 0x4C */
+};
+
+class Class_005A5540 {
+  public:
+    void sub_005A5540(int arg0);
+};
+
+class Class_004F3580 {
+  public:
+    void sub_004F3580();
+    char m_pad00[0x4];
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+};
+
+void Class_004F3580::sub_004F3580() {
+    Unk_004F3580 *ptr = (Unk_004F3580 *)DAT_00822C18;
+    if (ptr->unk14 == ptr->unk18) {
+        sub_00464E00(0, 1);
+        sub_00464E00(1, 1);
+        Unk_004F3580_2 *ptr2 = (Unk_004F3580_2 *)DAT_0080AC04;
+        if (ptr2->unk4C & 8) {
+            sub_00461E00(-1);
         }
-        ((C_00195a70*)DAT_00827508)->sub_005A5540((unsigned int)1);
-        result = (int)sub_00464E00((unsigned int)2, (unsigned int)1);
-        *(int*)((char*)(int)value + 8) = 8;
-        *(int*)((char*)(int)value + 4) = 4;
+        ((Class_005A5540 *)DAT_00827508)->sub_005A5540(1);
+        sub_00464E00(2, 1);
+        m_Field08 = 8;
+        m_Field04 = 4;
     }
-    return result;
 }
 
 // ============================================================================

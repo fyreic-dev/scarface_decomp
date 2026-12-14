@@ -50,13 +50,16 @@ void FightContext::vfunc_05()
 
 // ============================================================================
 // [VERIFIED] FightContext::vfunc_09 (0x00434AD0, 39 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00434AD0.cpp --va 0x00434AD0 --bin pc --match 'vfunc_09@FightContext@@|vfunc_09@FightContext@'
 // bin: pc
 // va: 0x00434AD0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00434AD0.cpp --va 0x00434AD0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_09@FightContext@@|vfunc_09@FightContext@' --size 39
+
 // unit: byte twin of xb 0x00021980 (FightContext::vfunc_09): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 struct Field0C
 {
@@ -85,15 +88,12 @@ public:
 
 void FightContext::vfunc_09(int a1)
 {
-    int t1;
+    int value;
 
-    t1 = m_Field0C->sub_00402D20();
-    if (a1) {
-        if (!*(char*)a1) goto L_24;
-        sub_00491A70((int)DAT_00731054, t1, a1);
+    value = m_Field0C->sub_00402D20();
+    if (a1 && *(char*)a1) {
+        sub_00491A70((int)DAT_00731054, value, a1);
     }
-L_24:
-    ;
 }
 
 // ============================================================================
@@ -150,29 +150,32 @@ bool Class_00434B80::sub_00434B80()
 
 // ============================================================================
 // [VERIFIED] FightContext::vfunc_10 (0x00434BE0, 75 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00434BE0.cpp --va 0x00434BE0 --bin pc --match 'vfunc_10@FightContext@@|vfunc_10@FightContext@'
 // bin: pc
 // va: 0x00434BE0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00434BE0.cpp --va 0x00434BE0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_10@FightContext@@|vfunc_10@FightContext@' --size 75
+
 // unit: byte twin of xb 0x00021A60 (FightContext::vfunc_10): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
-// FightContext::vfunc_10 (0x00021A60, 75 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+struct Unk_00434BE0 {
+    char pad_00[8];      /* off 0x00 */
+    int unk08;           /* off 0x08 */
+    Unk_00434BE0 *unk0C; /* off 0x0C */
+};
 
-struct Object
-{
+struct Object {
     int sub_0041D400();
 };
 
 extern "C" char DAT_00735280[];
 extern "C" int __cdecl sub_006683B0(int);
 
-class FightContext
-{
-public:
+class FightContext {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -186,50 +189,50 @@ public:
     virtual void vfunc_10(int a1);
 };
 
-void FightContext::vfunc_10(int a1)
-{
-    int r_edi, t2, t6;
-
-    r_edi = a1;
-    t2 = vfunc_08(a1);
-    if (t2) {
-        vfunc_09(((Object*)t2)->sub_0041D400());
+void FightContext::vfunc_10(int arg0) {
+    int obj = vfunc_08(arg0);
+    if (obj) {
+        vfunc_09(((Object *)obj)->sub_0041D400());
     }
-    r_edi = *(int*)(r_edi + 12);
-    if (r_edi) {
-        t6 = *(int*)(r_edi + 8);
-        if (t6 == sub_006683B0((int)DAT_00735280)) goto L_45;
-        vfunc_10(r_edi);
+    Unk_00434BE0 *ptr = ((Unk_00434BE0 *)arg0)->unk0C;
+    if (ptr) {
+        int value = ptr->unk08;
+        if (value != sub_006683B0((int)DAT_00735280)) {
+            vfunc_10((int)ptr);
+        }
     }
-L_45:
-    ;
 }
 
 // ============================================================================
 // [VERIFIED] FightContext::vfunc_11 (0x00434C30, 79 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00434C30.cpp --va 0x00434C30 --bin pc --match 'vfunc_11@FightContext@@|vfunc_11@FightContext@'
 // bin: pc
 // va: 0x00434C30
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00434C30.cpp --va 0x00434C30 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_11@FightContext@@|vfunc_11@FightContext@' --size 79
+
 // unit: byte twin of xb 0x00021AB0 (FightContext::vfunc_11): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // FightContext::vfunc_11 (0x00021AB0, 79 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
-    int sub_006E6420();
-};
 
 extern "C" char DAT_00735280[];
 extern "C" int __cdecl sub_006683B0(int);
 
-class FightContext
-{
-public:
+struct Object {
+    int sub_006E6420();
+};
+
+struct Unk_00434C30 {
+    char pad_00[0x8];    /* off 0x0 */
+    int unk08;           /* off 0x8 */
+    Unk_00434C30 *unk0C; /* off 0xC */
+};
+
+class FightContext {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -244,20 +247,21 @@ public:
     virtual void vfunc_11(int a1);
 };
 
-void FightContext::vfunc_11(int a1)
-{
-    int t1, t2, t5;
+void FightContext::vfunc_11(int arg0) {
+    Unk_00434C30 *ptr = (Unk_00434C30 *)arg0;
+    Unk_00434C30 *field0C = ptr->unk0C;
+    int value;
 
-    t1 = *(int*)(a1 + 12);
-    if (*(int*)(a1 + 12)) {
-        t2 = *(int*)(t1 + 8);
-        if (t2 == sub_006683B0((int)DAT_00735280)) goto L_2E;
-        vfunc_11(t1);
+    if (field0C) {
+        value = field0C->unk08;
+        if (value != sub_006683B0((int)DAT_00735280)) {
+            vfunc_11((int)field0C);
+        }
     }
-L_2E:
-    t5 = vfunc_08(a1);
-    if (t5) {
-        vfunc_09(((Object*)t5)->sub_006E6420());
+
+    Object *obj = (Object *)vfunc_08(arg0);
+    if (obj) {
+        vfunc_09(obj->sub_006E6420());
     }
 }
 

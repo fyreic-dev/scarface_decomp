@@ -186,24 +186,28 @@ int AITask_ReactToDangerReaction::vfunc_47()
 
 // ============================================================================
 // [VERIFIED] AITask_ReactToDangerReaction::vfunc_49 (0x00534560, 50 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00534560
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00534560.cpp --va 0x00534560 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_49@AITask_ReactToDangerReaction@@|vfunc_49@AITask_ReactToDangerReaction@' --size 50
+
 // Same machine code as AITask_ReactToDangerReaction::vfunc_46 (Proto 0x0010B970), which was matched first;
 // its addresses and names were swapped for this function's.
 // AITask_ReactToDangerReaction::vfunc_49 (Proto 0x00534560, 50 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_0057A5D0();
 };
 
 extern "C" void __cdecl sub_00511EC0(int);
 
-class AITask_ReactToDangerReaction
-{
-public:
+class AITask_ReactToDangerReaction {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -261,18 +265,17 @@ public:
     bool m_Field74; // +0x74
 };
 
-void AITask_ReactToDangerReaction::vfunc_49()
-{
-    int r_eax;
+void AITask_ReactToDangerReaction::vfunc_49() {
+    int value;
 
     if (this) {
-        r_eax = (int)(&m_Field54);
+        value = (int)(&m_Field54);
     } else {
-        r_eax = 0;
+        value = 0;
     }
-    sub_00511EC0(r_eax);
-    r_eax = sub_0050D6B0(3, 4000);
-    ((Object*)r_eax)->sub_0057A5D0();
+    sub_00511EC0(value);
+    value = sub_0050D6B0(3, 4000);
+    ((Object *)value)->sub_0057A5D0();
     m_Field74 = false;
 }
 
@@ -341,23 +344,31 @@ int Self::sub_005345B0(Manager* m) {
 
 // ============================================================================
 // [VERIFIED] AITask_ReactToDangerReaction::vfunc_02 (0x005346F0, 36 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005346F0.cpp --va 0x005346F0 --bin pc --match 'vfunc_02@AITask_ReactToDangerReaction@@|vfunc_02@AITask_ReactToDangerReaction@'
 // bin: pc
 // va: 0x005346F0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005346F0.cpp --va 0x005346F0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_02@AITask_ReactToDangerReaction@@|vfunc_02@AITask_ReactToDangerReaction@' --size 36
+
 // unit: byte twin of xb 0x00127610 (AITask_ReactToDangerReaction::vfunc_02): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as AITask_ReactToDangerReaction::vfunc_02 (Proto 0x0010BC20), which was matched first;
 // its addresses and names were swapped for this function's.
 // AITask_ReactToDangerReaction::vfunc_02 (Proto 0x00127610, 36 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-class AITask_ReactToDangerReaction
-{
-public:
+struct Unk_005346F0 {
+    int unk00; /* off 0x00 */
+    int unk04; /* off 0x04 */
+    int unk08; /* off 0x08 */
+    int unk0C; /* off 0x0C */
+    int unk10; /* off 0x10 */
+};
+
+class AITask_ReactToDangerReaction {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual int vfunc_02(int a1);
@@ -369,14 +380,14 @@ public:
     int m_Field18; // +0x18
 };
 
-int AITask_ReactToDangerReaction::vfunc_02(int a1)
-{
-    *(int*)a1 = m_Field08;
-    *(int*)(a1 + 4) = m_Field0C;
-    *(int*)(a1 + 8) = m_Field10;
-    *(int*)(a1 + 12) = m_Field14;
-    *(int*)(a1 + 16) = m_Field18;
-    return a1;
+int AITask_ReactToDangerReaction::vfunc_02(int arg0) {
+    Unk_005346F0 *ptr = (Unk_005346F0 *)arg0;
+    ptr->unk00 = m_Field08;
+    ptr->unk04 = m_Field0C;
+    ptr->unk08 = m_Field10;
+    ptr->unk0C = m_Field14;
+    ptr->unk10 = m_Field18;
+    return arg0;
 }
 
 // ============================================================================

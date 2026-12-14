@@ -9,16 +9,21 @@
 
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<SpawnTriggerObject>::vfunc_01 (0x00601B80, 42 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00601B80
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00601B80.cpp --va 0x00601B80 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@?$ConcreteClassRep@VSpawnTriggerObject@@@@|vfunc_01@?$ConcreteClassRep@VSpawnTriggerObject@@@|vfunc_01@?$ConcreteClassRep@USpawnTriggerObject@@@' --size 42
+
 // Same machine code as ConcreteClassRep<SpawnTriggerObject>::vfunc_01 (0x001E7AC0), which was matched first;
 // its addresses and names were swapped for this function's.
 // ConcreteClassRep<SpawnTriggerObject>::vfunc_01 (0x00601B80, 42 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_006048C0(int, int);
 };
 
@@ -26,22 +31,20 @@ extern "C" int __cdecl sub_0043CE20(int, int);
 
 class SpawnTriggerObject;
 
-template <class T0> class ConcreteClassRep
-{
-public:
+template <class T0> class ConcreteClassRep {
+  public:
     virtual void vfunc_00();
     virtual int vfunc_01();
     char m_pad04[0x24];
     char m_Field28; // +0x28
 };
 
-template <> int ConcreteClassRep<SpawnTriggerObject>::vfunc_01()
-{
-    int t2;
+template <> int ConcreteClassRep<SpawnTriggerObject>::vfunc_01() {
+    int value;
 
-    t2 = sub_0043CE20(36, m_Field28);
-    if (t2) {
-        return ((Object*)t2)->sub_006048C0(0, m_Field28);
+    value = sub_0043CE20(36, m_Field28);
+    if (value) {
+        return ((Object *)value)->sub_006048C0(0, m_Field28);
     }
     return 0;
 }

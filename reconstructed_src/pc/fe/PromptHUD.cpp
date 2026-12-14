@@ -282,21 +282,36 @@ PromptHUD* PromptHUD::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] PromptHUD::vfunc_44 (0x005D8FA0, 111 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005D8FA0.cpp --va 0x005D8FA0 --bin pc --match 'vfunc_44@PromptHUD@@|vfunc_44@PromptHUD@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005D8FA0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005D8FA0.cpp --va 0x005D8FA0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_44@PromptHUD@@|vfunc_44@PromptHUD@' --size 111
+
 // unit: same source as xb 0x001AC8C0 (PromptHUD::vfunc_44): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // PromptHUD::vfunc_44 (0x001AC8C0, 114 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 struct Field8C
 {
     void sub_0042C1F0();
+};
+
+struct Unk_005D8FA0
+{
+    char pad_00[0x2A]; // +0x00
+    bool field_2A;     // +0x2A
+};
+
+struct Unk_005D8FA0_2
+{
+    char pad_00[0x44]; // +0x00
+    int field_44;      // +0x44
+    char pad_48[0x5];  // +0x48
+    bool field_4D;     // +0x4D
 };
 
 extern "C" int DAT_00829F2C;
@@ -358,26 +373,28 @@ public:
     Field8C* m_Field90; // +0x90
 };
 
-bool PromptHUD::vfunc_44(int a1)
+bool PromptHUD::vfunc_44(int arg0)
 {
-    int t3;
+    Unk_005D8FA0* field8C;
+    Unk_005D8FA0* field90;
+    Unk_005D8FA0_2* ptr;
 
-    if (sub_005A3D20(a1)) {
+    if (sub_005A3D20(arg0)) {
         return true;
     }
-    if (DAT_00829F2C < 0x7FFFFFFF) {
-        if (DAT_00829F35) goto L_3E;
-        if (*(bool*)((int)m_Field8C + 42)) goto L_3E;
-        m_Field8C->sub_0042C1F0();
+    if (DAT_00829F2C < 0x7FFFFFFF && !DAT_00829F35) {
+        field8C = (Unk_005D8FA0*)m_Field8C;
+        if (!field8C->field_2A) {
+            m_Field8C->sub_0042C1F0();
+        }
     }
-L_3E:
-    t3 = DAT_0082A028;
-    if (*(int*)(DAT_0082A028 + 68) < 0x7FFFFFFF) {
-        if (*(bool*)(t3 + 77)) goto L_65;
-        if (*(bool*)((int)m_Field90 + 42)) goto L_65;
-        m_Field90->sub_0042C1F0();
+    ptr = (Unk_005D8FA0_2*)DAT_0082A028;
+    if (ptr->field_44 < 0x7FFFFFFF && !ptr->field_4D) {
+        field90 = (Unk_005D8FA0*)m_Field90;
+        if (!field90->field_2A) {
+            m_Field90->sub_0042C1F0();
+        }
     }
-L_65:
     sub_005D8D90();
     return false;
 }

@@ -156,8 +156,14 @@ void HUDTimer::vfunc_04(int a1)
 
 // ============================================================================
 // [VERIFIED] HUDTimer::vfunc_30 (0x005CEAA0, 25 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005CEAA0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005CEAA0.cpp --va 0x005CEAA0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_30@HUDTimer@@|vfunc_30@HUDTimer@' --size 25
+
 // Same machine code as HUDTimer::vfunc_30 (0x001A2140), which was matched first;
 // its addresses and names were swapped for this function's.
 // HUDTimer::vfunc_30 (0x005CEAA0, 25 bytes)
@@ -166,9 +172,8 @@ void HUDTimer::vfunc_04(int a1)
 
 extern "C" void __stdcall sub_005A3A80(int);
 
-class HUDTimer
-{
-public:
+class HUDTimer {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -204,10 +209,8 @@ public:
     int m_Field80; // +0x80
 };
 
-void HUDTimer::vfunc_30(int a1)
-{
-    m_Field80 = *(int*)(*(int*)(a1 + 4) + 8);
-    a1 = a1;
+void HUDTimer::vfunc_30(int a1) {
+    m_Field80 = *(int *)(*(int *)(a1 + 4) + 8);
     sub_005A3A80(a1);
 }
 
@@ -384,13 +387,17 @@ bool HUDTimer::vfunc_37(int a1, int a2)
 
 // ============================================================================
 // [VERIFIED] HUDTimer::vfunc_45 (0x005CEBC0, 178 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005CEBC0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005CEBC0.cpp --va 0x005CEBC0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_45@HUDTimer@@|vfunc_45@HUDTimer@' --size 178
+
 // Same machine code as HUDTimer::vfunc_45 (0x001A2260), which was matched first;
 // its addresses and names were swapped for this function's.
 // HUDTimer::vfunc_45 (0x005CEBC0, 178 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 struct Field6C
 {
@@ -538,34 +545,36 @@ public:
 
 bool HUDTimer::vfunc_45(int a1)
 {
-    int r_ebx, t5, t7, t9;
-    Field6C* t2;
+    int zero;
+    Field6C* obj;
+    int value;
+    Object* item;
 
     if (sub_005A44F0(a1)) {
         return true;
     }
-    r_ebx = 0;
-    t2 = m_Field6C;
+    zero = 0;
+    obj = m_Field6C;
     m_Field7C = 0;
     m_Field80 = 0;
     m_Field90 = 0;
-    ((Object*)(int)t2)->vfunc_33(265, 120);
+    ((Object*)obj)->vfunc_33(265, 120);
     m_Field6C->vfunc_35(100, 64);
-    t5 = m_Field8C;
-    if (m_Field8C) {
-        sub_0043CE70(t5);
+    value = m_Field8C;
+    if (value) {
+        sub_0043CE70(value);
         m_Field8C = 0;
     }
-    t7 = m_Field88;
-    if (m_Field88 != r_ebx) {
-        sub_0043CE70(t7);
-        m_Field88 = r_ebx;
+    value = m_Field88;
+    if (value != zero) {
+        sub_0043CE70(value);
+        m_Field88 = zero;
     }
-    t9 = m_Field84;
-    if (m_Field84 != r_ebx) {
-        ((Object*)t9)->sub_0055C110();
-        sub_0043CE70(t9);
-        m_Field84 = r_ebx;
+    item = (Object*)m_Field84;
+    if (m_Field84 != zero) {
+        item->sub_0055C110();
+        sub_0043CE70((int)item);
+        m_Field84 = zero;
     }
     sub_004A4500((int)DAT_00755168);
     return false;

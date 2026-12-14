@@ -214,23 +214,25 @@ void CementLibrary::vfunc_06(int a1, int a2)
 
 // ============================================================================
 // [VERIFIED] core::CementLibrary::vfunc_08 (0x006E6810, 151 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006E6810
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006E6810.cpp --va 0x006E6810 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@CementLibrary@core@@|vfunc_08@CementLibrary@core@' --size 151
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_006E6810 (PC 0x006E6810, 151 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field18
-{
+struct Field18 {
     void sub_006E6370(int, int, int);
 };
 
-struct Object
-{
+struct Object {
     int sub_006E46A0(int, int, int);
     int sub_006E5350(int, int, int, int, int, int, int, int, int);
 };
@@ -240,41 +242,48 @@ extern "C" char DAT_00738CB4[];
 extern "C" int __cdecl sub_006E3670(int);
 extern "C" int __cdecl sub_006E4CC0(int);
 
-class Class_006E6810
-{
-public:
-    void sub_006E6810(int a1, int a2, int a3, int a4, int a5, int a6);
-    char m_pad00[0x18];
-    Field18* m_Field18; // +0x18
+class Class_006E6810 {
+  public:
+    void sub_006E6810(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5);
+    char m_pad00[0x18]; /* off 0x0 */
+    Field18 *m_Field18; /* off 0x18 */
 };
 
-void Class_006E6810::sub_006E6810(int a1, int a2, int a3, int a4, int a5, int a6)
-{
-    char local_10[16];
-    int r_eax, r_edi;
+void Class_006E6810::sub_006E6810(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
+    char buffer[16];
+    int buf_ptr;
+    int result;
+    int ptr;
+    int ptr2;
+    int value;
 
-    r_eax = (int)(&local_10);
-    ((void (__cdecl*)(int, int, int))DAT_0072F200)(r_eax, (int)DAT_00738CB4, a2);
-    int mem1 = sub_006E4CC0(360);
-    r_edi = mem1 ? (((Object*)mem1)->sub_006E5350((int)m_Field18, (int)(&local_10), 0, 0, a3, a4, a5, a6, 0)) : 0;
-    *(int*)a1 = r_edi;
-    int mem2 = sub_006E3670(20);
-    r_eax = mem2 ? (((Object*)mem2)->sub_006E46A0(r_edi, a2, (int)this)) : 0;
-    m_Field18->sub_006E6370(r_eax, a3, 0);
+    buf_ptr = (int)(&buffer);
+    ((void(__cdecl *)(int, int, int))DAT_0072F200)(buf_ptr, (int)DAT_00738CB4, arg1);
+    ptr = sub_006E4CC0(360);
+    result = ptr ? (((Object *)ptr)->sub_006E5350((int)m_Field18, (int)(&buffer), 0, 0, arg2, arg3, arg4, arg5, 0)) : 0;
+    *(int *)arg0 = result;
+    ptr2 = sub_006E3670(20);
+    value = ptr2 ? (((Object *)ptr2)->sub_006E46A0(result, arg1, (int)this)) : 0;
+    m_Field18->sub_006E6370(value, arg2, 0);
 }
 
 // ============================================================================
 // [VERIFIED] core::CementLibrary::vfunc_09 (0x006E68B0, 51 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006E68B0
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006E68B0.cpp --va 0x006E68B0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_09@CementLibrary@core@@|vfunc_09@CementLibrary@core@' --size 51
+
 // Same machine code as core::CementLibrary::vfunc_09 (Proto 0x0026F300), which was matched first;
 // its addresses and names were swapped for this function's.
 // core::CementLibrary::vfunc_09 (Proto 0x006E68B0, 51 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_006E68B0 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -302,9 +311,8 @@ struct Object
 
 namespace core {
 
-class CementLibrary
-{
-public:
+class CementLibrary {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -317,18 +325,17 @@ public:
     virtual void vfunc_09(int a1, int a2, int a3, int a4, int a5, int a6);
 };
 
-void CementLibrary::vfunc_09(int a1, int a2, int a3, int a4, int a5, int a6)
-{
-    int t2;
+void CementLibrary::vfunc_09(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
+    Unk_006E68B0 *ptr;
 
-    vfunc_08(a1, a2, a3, a4, a5, a6);
-    t2 = *(int*)a1;
-    if (*(int*)a1) {
-        ((Object*)t2)->vfunc_22();
+    vfunc_08(arg0, arg1, arg2, arg3, arg4, arg5);
+    ptr = *(Unk_006E68B0 **)arg0;
+    if (ptr) {
+        ptr->vfunc_22();
     }
 }
 
-}
+} // namespace core
 
 // ============================================================================
 // [VERIFIED] core::CementLibrary::vfunc_00 (0x006E6B50, 23 B)

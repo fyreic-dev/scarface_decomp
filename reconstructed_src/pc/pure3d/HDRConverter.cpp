@@ -137,16 +137,15 @@ void Class_006A9960::sub_006A9960(int a0, Holder_006A9960* a1, int a2)
 
 // ============================================================================
 // [VERIFIED] pure3d::HDRConverter::vfunc_04 (0x006A9E30, 67 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// Same machine code as pure3d::ImageConverter::vfunc_04 (Proto 0x00254EB0), which was matched first;
-// its addresses and names were swapped for this function's.
-// pure3d::HDRConverter::vfunc_04 (Proto 0x006A9E30, 67 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// bin: pc
+// va: 0x006A9E30
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006A9E30.cpp --va 0x006A9E30 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@HDRConverter@pure3d@@|vfunc_04@HDRConverter@pure3d@' --size 67
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -155,16 +154,20 @@ struct Object
     virtual void vfunc_05();
     virtual void vfunc_06();
     virtual void vfunc_07(int, int);
-    int sub_0068BF40();
+    Object *sub_0068BF40();
 };
 
-extern "C" int __cdecl sub_006E97D0(int);
+struct Unk_006A9E30 {
+    int unk00; /* off 0x0 */
+    int unk04; /* off 0x4 */
+};
+
+extern "C" Object *__cdecl sub_006E97D0(int);
 
 namespace pure3d {
 
-class HDRConverter
-{
-public:
+class HDRConverter {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -176,22 +179,22 @@ public:
     virtual void vfunc_08(int, int);
 };
 
-int HDRConverter::vfunc_04(int a1)
-{
-    int r_esi, t1;
+int HDRConverter::vfunc_04(int arg0) {
+    Unk_006A9E30 *ptr = (Unk_006A9E30 *)arg0;
+    Object *mem = sub_006E97D0(40);
+    Object *result;
 
-    t1 = sub_006E97D0(40);
-    if (t1) {
-        r_esi = ((Object*)t1)->sub_0068BF40();
+    if (mem) {
+        result = mem->sub_0068BF40();
     } else {
-        r_esi = 0;
+        result = 0;
     }
-    ((Object*)r_esi)->vfunc_07(*(int*)a1, *(int*)(a1 + 4));
-    vfunc_08(a1, r_esi);
-    return r_esi;
+    result->vfunc_07(ptr->unk00, ptr->unk04);
+    vfunc_08(arg0, (int)result);
+    return (int)result;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::HDRConverter::vfunc_07 (0x006AA0B0, 144 B)

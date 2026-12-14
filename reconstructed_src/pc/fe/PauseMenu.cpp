@@ -79,20 +79,20 @@ bool Obj_005E1500::sub_005E1500(int a1, int a2, int a3) {
 
 // ============================================================================
 // [VERIFIED] PauseMenu::vfunc_32 (0x005E15C0, 81 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005E15C0.cpp --va 0x005E15C0 --bin pc --match 'vfunc_32@PauseMenu@@|vfunc_32@PauseMenu@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005E15C0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005E15C0.cpp --va 0x005E15C0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_32@PauseMenu@@|vfunc_32@PauseMenu@' --size 81
+
 // unit: same source as xb 0x001CA160 (PauseMenu::vfunc_32): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // PauseMenu::vfunc_32 (0x001CA160, 79 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -128,9 +128,8 @@ struct Object
     virtual void vfunc_32(int);
 };
 
-class PauseMenu
-{
-public:
+class PauseMenu {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -174,30 +173,17 @@ public:
     int m_Field6C; // +0x6C
 };
 
-void PauseMenu::vfunc_32(int a1)
-{
-    int r_ebp, r_ebx, r_esi, t2;
-
-    if (!(m_Field60 & 1)) {
-        if (m_Field28 == -1) goto L_4B;
-    }
-    r_ebp = a1;
-    sub_005A3910(a1);
-    r_esi = m_Field6C;
-    r_esi -= m_Field68;
-    r_esi >>= 2;
-    r_ebx = 0;
-    if (r_esi > 0) {
-        do {
-            t2 = *(int*)(m_Field68 + (r_ebx * 4));
-            if (*(int*)(m_Field68 + (r_ebx * 4))) {
-                ((Object*)t2)->vfunc_32(r_ebp);
+void PauseMenu::vfunc_32(int a1) {
+    if ((m_Field60 & 1) || m_Field28 != -1) {
+        sub_005A3910(a1);
+        int count = (m_Field6C - m_Field68) >> 2;
+        for (int i = 0; i < count; i++) {
+            int ptr = *(int *)(m_Field68 + i * 4);
+            if (ptr) {
+                ((Object *)ptr)->vfunc_32(a1);
             }
-            r_ebx += 1;
-        } while (r_ebx < r_esi);
+        }
     }
-L_4B:
-    ;
 }
 
 // ============================================================================

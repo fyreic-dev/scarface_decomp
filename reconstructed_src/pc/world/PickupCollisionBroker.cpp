@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, world/PickupCollisionBroker.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, world/PickupCollisionBroker.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 2 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -33,5 +31,77 @@ public:
 int PickupCollisionBroker::vfunc_01(int a1)
 {
     return *(int*)(a1 + 20);
+}
+
+// ============================================================================
+// [VERIFIED] PickupCollisionBroker::vfunc_00 (0x0042AE00, 265 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Passes an item to a linked object and conditionally sends a message containing its identifier and a calculated value.
+// ============================================================================
+// bin: pc
+// va: 0x0042AE00
+// what: Passes an item to a linked object and conditionally sends a message containing its identifier and a calculated value.
+// tool: claude-opus
+// how: read
+
+struct Arg {
+    int sub_00673C00();
+    int sub_004979A0();
+};
+struct Item;
+struct Bar {
+    bool sub_004AD5A0(Item*);
+    float sub_004ACD80();
+};
+struct Item { char pad[0x10]; int f10; };
+struct Info { char pad[0xc0]; float fc0; };
+struct Foo {
+    virtual void v0();
+    virtual Item* v1(int);
+    char pad[0xbc];
+    int fc0;
+    char pad2[4];
+    Bar* bar;
+    void sub_0060A520(Item*);
+    int sub_00609D60();
+    float sub_006099C0();
+    bool sub_0042AE00(Arg* arg);
+};
+
+extern "C" Foo* __cdecl sub_00609C40(int, int, bool*, int);
+extern "C" Info* __cdecl sub_00443A00(int);
+extern "C" int __cdecl sub_004C0CE0(int);
+extern "C" int __cdecl sub_004C1230(float);
+extern "C" void __cdecl sub_00492520(Foo*, int, char*, int, int);
+extern "C" float DAT_0073CB48;
+extern "C" float DAT_0072FA30;
+extern "C" char DAT_00732D34[];
+
+bool Foo::sub_0042AE00(Arg* arg)
+{
+    Item* item = v1(arg->sub_00673C00());
+    bool flag = false;
+    Foo* s = sub_00609C40(arg->sub_004979A0(), 1, &flag, 1);
+    Bar* bp = 0;
+    if (s)
+        bp = s->bar;
+    if (item && s) {
+        Info* info = sub_00443A00(s->fc0);
+        if (info) {
+            bool b = bp->sub_004AD5A0(item);
+            s->sub_0060A520(item);
+            if (!b) {
+                float f;
+                if (s->sub_00609D60() >= 0) {
+                    f = (float)s->sub_00609D60();
+                } else if (bp->sub_004ACD80() > DAT_0073CB48) {
+                    f = s->sub_006099C0() * info->fc0 * DAT_0072FA30;
+                }
+                int id = item->f10;
+                sub_00492520(s, 3, DAT_00732D34, sub_004C1230(f), sub_004C0CE0(id));
+            }
+        }
+    }
+    return false;
 }
 

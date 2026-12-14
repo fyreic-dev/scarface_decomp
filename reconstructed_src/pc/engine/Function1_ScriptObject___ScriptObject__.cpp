@@ -9,8 +9,14 @@
 
 // ============================================================================
 // [VERIFIED] CScript::Function1<ScriptObject*, ScriptObject*>::vfunc_00 (0x0059C650, 25 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0059C650
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0059C650.cpp --va 0x0059C650 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@?$Function1@PAVScriptObject@@PAV1@@CScript@@|vfunc_00@?$Function1@' --size 25
+
 // Same machine code as CScript::Function1<ScriptObject*, ScriptObject*>::vfunc_00 (Proto 0x00166850), which was matched first;
 // its addresses and names were swapped for this function's.
 // CScript::Function1<ScriptObject*, ScriptObject*>::vfunc_00 (Proto 0x0059C650, 25 bytes)
@@ -21,21 +27,19 @@ extern "C" int __cdecl sub_0041FB30(void);
 
 namespace CScript {
 
-class Function1_ScriptObject___ScriptObject__
-{
-public:
+class Function1_ScriptObject___ScriptObject__ {
+  public:
     virtual void vfunc_00(int a1, int a2);
     char m_pad04[0x8];
     int m_Field0C; // +0x0C
 };
 
-void Function1_ScriptObject___ScriptObject__::vfunc_00(int a1, int a2)
-{
-    int t1;
+void Function1_ScriptObject___ScriptObject__::vfunc_00(int a1, int a2) {
+    int ptr;
 
-    t1 = m_Field0C;
-    *(int*)a2 = ((int (__cdecl*)(int))t1)(sub_0041FB30());
+    ptr = m_Field0C;
+    *(int *)a2 = ((int(__cdecl *)(int))ptr)(sub_0041FB30());
 }
 
-}
+} // namespace CScript
 

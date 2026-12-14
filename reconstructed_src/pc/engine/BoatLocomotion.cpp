@@ -11,20 +11,19 @@
 
 // ============================================================================
 // [VERIFIED] BoatLocomotion::vfunc_03 (0x004C7150, 65 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_004C7150.cpp --va 0x004C7150 --bin pc --match 'vfunc_03@BoatLocomotion@@|vfunc_03@BoatLocomotion@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x004C7150
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004C7150.cpp --va 0x004C7150 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@BoatLocomotion@@|vfunc_03@BoatLocomotion@' --size 65
+
 // unit: same source as xb 0x000A1210 (BoatLocomotion::vfunc_03): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as BoatLocomotion::vfunc_05 (Proto 0x00095560), which was matched first;
 // its addresses and names were swapped for this function's.
-
-// BoatLocomotion::vfunc_03 (Proto 0x000A1210, 66 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 struct Field08
 {
@@ -53,20 +52,17 @@ public:
 
 void BoatLocomotion::vfunc_03()
 {
-    int t3, t4;
+    int value0;
+    int value1;
 
     sub_005E1BB0();
-    if (!m_Field04) goto L_40;
-    if (!m_Field08) goto L_40;
-    t3 = m_Field08->sub_004C6B70();
-    t4 = m_Field08->sub_004C6C20();
-    if (t3) {
-        if (!t4) goto L_3F;
-        m_Field0C.sub_004E0330(t3, t4, m_Field04 + 52);
+    if (m_Field04 && m_Field08) {
+        value0 = m_Field08->sub_004C6B70();
+        value1 = m_Field08->sub_004C6C20();
+        if (value0 && value1) {
+            m_Field0C.sub_004E0330(value0, value1, m_Field04 + 0x34);
+        }
     }
-L_3F:
-L_40:
-    ;
 }
 
 // ============================================================================
@@ -183,8 +179,14 @@ void Class_004C72C0::sub_004C72C0(int arg0) {
 
 // ============================================================================
 // [VERIFIED] BoatLocomotion::vfunc_04 (0x004C7310, 41 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x004C7310
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004C7310.cpp --va 0x004C7310 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@BoatLocomotion@@|vfunc_04@BoatLocomotion@' --size 41
+
 // Same machine code as BoatLocomotion::vfunc_04 (0x000A13A0), which was matched first;
 // its addresses and names were swapped for this function's.
 // BoatLocomotion::vfunc_04 (0x004C7310, 41 bytes)
@@ -218,17 +220,17 @@ public:
 
 int BoatLocomotion::vfunc_04()
 {
-    int r_eax;
+    int result;
 
     sub_005E1BB0();
     if (m_Field08) {
         m_Field08->sub_004C6B10();
     }
-    r_eax = m_Field04;
-    if (r_eax) {
-        r_eax += 100;
-        r_eax = m_Field0C.sub_004DD8F0(r_eax);
+    result = m_Field04;
+    if (result) {
+        result += 100;
+        result = m_Field0C.sub_004DD8F0(result);
     }
-    return r_eax;
+    return result;
 }
 

@@ -39,12 +39,16 @@ BinkCallback::BinkCallback() {}                  // building one is what makes t
 
 // ============================================================================
 // [VERIFIED] movie::BinkCallback::vfunc_00 (0x00702690, 63 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x00702690
-// what: 
-// tool: the portal's starter code (no AI)
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00702690.cpp --va 0x00702690 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@BinkCallback@movie@@|vfunc_00@BinkCallback@movie@' --size 63
+
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
 // movie::BinkCallback::vfunc_00 (PC 0x00702690, 63 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -55,35 +59,39 @@ extern "C" char DAT_00736074[];
 extern "C" int DAT_007F5A70;
 extern "C" void __cdecl sub_006DC430(int, int);
 
+struct Unk_00702690 {
+    int vtable; /* off 0x0 */
+};
+
 namespace movie {
 
-class BinkCallback
-{
-public:
+class BinkCallback {
+  public:
     virtual int vfunc_00(int a1);
     int m_Field04; // +0x04
     int m_Field08; // +0x08
 };
 
-int BinkCallback::vfunc_00(int a1)
-{
-    int r_eax;
+int BinkCallback::vfunc_00(int arg0) {
+    int *ptr;
+    int result;
+    Unk_00702690 *self = (Unk_00702690 *)this;
 
     if (this) {
-        r_eax = (int)(&m_Field08);
+        ptr = &m_Field08;
     } else {
-        r_eax = 0;
+        ptr = 0;
     }
-    *(int*)r_eax = (int)DAT_0073523C;
-    r_eax = m_Field04;
-    DAT_007F5A70 = r_eax;
-    *(int*)this = (int)DAT_00736074;
-    if (a1 & 1) {
+    *ptr = (int)DAT_0073523C;
+    result = m_Field04;
+    DAT_007F5A70 = result;
+    self->vtable = (int)DAT_00736074;
+    if (arg0 & 1) {
         sub_006DC430(DAT_007F5A70, (int)this);
     }
-    r_eax = (int)this;
-    return r_eax;
+    result = (int)this;
+    return result;
 }
 
-}
+} // namespace movie
 

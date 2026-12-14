@@ -34,14 +34,18 @@ void* DistanceBubble::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] DistanceBubble::vfunc_29 (0x005C24C0, 52 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005C24C0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005C24C0.cpp --va 0x005C24C0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_29@DistanceBubble@@|vfunc_29@DistanceBubble@' --size 52
+
 // Same machine code as DistanceBubble::vfunc_29 (0x001C25F0), which was matched first;
 // its addresses and names were swapped for this function's.
-// bin: xb
-// va: 0x005C24C0
-// what: 
-// tool: the portal's starter code (no AI)
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
 // DistanceBubble::vfunc_29 (0x005C24C0, 52 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -53,9 +57,8 @@ extern "C" int __cdecl sub_00438F20(int);
 extern "C" void __cdecl sub_005A3870(void);
 extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
 
-class DistanceBubble
-{
-public:
+class DistanceBubble {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -91,14 +94,13 @@ public:
     int m_Field68; // +0x68
 };
 
-void DistanceBubble::vfunc_29()
-{
-    int t2;
+void DistanceBubble::vfunc_29() {
+    int value;
 
     sub_005A3870();
-    t2 = m_Field68;
+    value = m_Field68;
     if (m_Field68) {
-        m_Field64 = sub_007027CC(sub_00438F20(t2), 0, (int)DAT_007B8C70, (int)DAT_007BD914, 0);
+        m_Field64 = sub_007027CC(sub_00438F20(value), 0, (int)DAT_007B8C70, (int)DAT_007BD914, 0);
     }
 }
 
@@ -186,84 +188,50 @@ void Class_005C2500::sub_005C2500(bool a1)
 
 // ============================================================================
 // [VERIFIED] DistanceBubble::vfunc_31 (0x005C2540, 65 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005C2540
-// what: 
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005C2540.cpp --va 0x005C2540 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_31@DistanceBubble@@|vfunc_31@DistanceBubble@' --size 65
 
-// DistanceBubble::vfunc_31 (PC 0x005C2540, 65 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
-    int sub_005C2420();
+struct Unk_005C2540 {
+    Unk_005C2540 *sub_005C2420();
+    char pad_00[8]; /* off 0x0 */
+    int unk08;      /* off 0x8 */
+    int unk0C;      /* off 0xc */
+    int unk10;      /* off 0x10 */
+    int unk14;      /* off 0x14 */
 };
 
-extern "C" int __cdecl sub_0043CE20(int, int);
+extern "C" Unk_005C2540 *__cdecl sub_0043CE20(int, int);
 
-class DistanceBubble
-{
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17();
-    virtual void vfunc_18();
-    virtual void vfunc_19();
-    virtual void vfunc_20();
-    virtual void vfunc_21();
-    virtual void vfunc_22();
-    virtual void vfunc_23();
-    virtual void vfunc_24();
-    virtual void vfunc_25();
-    virtual void vfunc_26();
-    virtual void vfunc_27();
-    virtual void vfunc_28();
-    virtual void vfunc_29();
-    virtual void vfunc_30();
-    virtual void vfunc_31();
+class Class_005C2540 {
+  public:
+    void sub_005C2540();
     void sub_005A40D0();
-    char m_pad04[0x48];
-    int m_Field4C; // +0x4C
-    char m_pad50[0x1C];
-    int m_Field6C; // +0x6C
-    int m_Field70; // +0x70
-    int m_Field74; // +0x74
-    int m_Field78; // +0x78
+    char m_pad00[0x4C];      /* off 0x0 */
+    Unk_005C2540 *m_Field4C; /* off 0x4c */
+    char m_pad50[0x1C];      /* off 0x50 */
+    int m_Field6C;           /* off 0x6c */
+    int m_Field70;           /* off 0x70 */
+    int m_Field74;           /* off 0x74 */
+    int m_Field78;           /* off 0x78 */
 };
 
-void DistanceBubble::vfunc_31()
-{
-    int r_eax;
-
-    r_eax = sub_0043CE20(24, 7);
-    if (r_eax) {
-        r_eax = ((Object*)r_eax)->sub_005C2420();
+void Class_005C2540::sub_005C2540() {
+    Unk_005C2540 *ptr = sub_0043CE20(24, 7);
+    if (ptr) {
+        ptr = ptr->sub_005C2420();
     } else {
-        r_eax = 0;
+        ptr = 0;
     }
-    *(int*)(r_eax + 8) = m_Field6C;
-    *(int*)(r_eax + 12) = m_Field70;
-    *(int*)(r_eax + 16) = m_Field74;
-    *(int*)(r_eax + 20) = m_Field78;
-    m_Field4C = r_eax;
+    ptr->unk08 = m_Field6C;
+    ptr->unk0C = m_Field70;
+    ptr->unk10 = m_Field74;
+    ptr->unk14 = m_Field78;
+    m_Field4C = ptr;
     sub_005A40D0();
 }
 

@@ -9,25 +9,27 @@
 
 // ============================================================================
 // [VERIFIED] renderer::VehicleRenderable::vfunc_10 (0x00478B90, 27 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00478B90.cpp --va 0x00478B90 --bin pc --match 'vfunc_10@VehicleRenderable@renderer@@|vfunc_10@VehicleRenderable@renderer@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00478B90
-// unit: same source as xb 0x0005D830 (renderer::VehicleRenderable::vfunc_10): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00478B90.cpp --va 0x00478B90 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_10@VehicleRenderable@renderer@@|vfunc_10@VehicleRenderable@renderer@' --size 27
 
-// renderer::VehicleRenderable::vfunc_10 (0x0005D830, 27 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// unit: same source as xb 0x0005D830 (renderer::VehicleRenderable::vfunc_10): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 extern "C" bool DAT_007C0D33;
 
 namespace renderer {
 
-class VehicleRenderable
-{
-public:
+struct Unk_00478B90 {
+    void(__cdecl **vtable)(void); // +0x00
+};
+
+class VehicleRenderable {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -42,19 +44,14 @@ public:
     int sub_004740F0();
 };
 
-void VehicleRenderable::vfunc_10()
-{
-    int r_eax;
-
-    r_eax = *(int*)this;
-    ((void (__cdecl*)(void))*(int*)(r_eax + 56))();
-    r_eax = DAT_007C0D33;
-    if ((unsigned char)r_eax) {
+void VehicleRenderable::vfunc_10() {
+    ((Unk_00478B90 *)this)->vtable[14]();
+    if (DAT_007C0D33) {
         sub_004740F0();
     }
 }
 
-}
+} // namespace renderer
 
 // ============================================================================
 // [VERIFIED] renderer::VehicleRenderable::vfunc_03 (0x00479780, 30 B)
@@ -93,13 +90,16 @@ VehicleRenderable* VehicleRenderable::vfunc_03(int a1)
 
 // ============================================================================
 // [VERIFIED] renderer::VehicleRenderable::vfunc_09 (0x00479CC0, 44 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00479CC0.cpp --va 0x00479CC0 --bin pc --match 'vfunc_09@VehicleRenderable@renderer@@|vfunc_09@VehicleRenderable@renderer@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00479CC0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00479CC0.cpp --va 0x00479CC0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_09@VehicleRenderable@renderer@@|vfunc_09@VehicleRenderable@renderer@' --size 44
+
 // unit: same source as xb 0x0005EC70 (renderer::VehicleRenderable::vfunc_09): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // renderer::VehicleRenderable::vfunc_09 (0x0005EC70, 44 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -135,14 +135,10 @@ public:
 
 void VehicleRenderable::vfunc_09(int a1)
 {
-    int r_eax;
-
-    r_eax = a1;
     sub_00438400(a1);
-    r_eax = DAT_007C0D33;
-    if ((unsigned char)r_eax) {
+    if (DAT_007C0D33) {
         m_FieldB8->sub_00479B90();
-        r_eax = sub_00473CC0();
+        sub_00473CC0();
     }
 }
 

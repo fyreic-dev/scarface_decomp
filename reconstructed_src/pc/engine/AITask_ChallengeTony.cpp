@@ -134,42 +134,46 @@ void Class_0050E090::sub_0050E090()
 
 // ============================================================================
 // [VERIFIED] AITask_ChallengeTony::vfunc_39 (0x0050E0F0, 53 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x0050E0F0
-// tool: the portal's starter code (no AI), from the starter fixes in #286
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0050E0F0.cpp --va 0x0050E0F0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_39@AITask_ChallengeTony@@|vfunc_39@AITask_ChallengeTony@' --size 53
+
+// origin-tool: the portal's starter code (no AI), from the starter fixes in #286
 
 // sub_0050E0F0 (PC 0x0050E0F0, 53 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_004F9C80(int);
     void sub_00577040(int, int);
 };
 
 extern "C" int __cdecl sub_00443A00(int);
 
-class Class_0050E0F0
-{
-public:
-    void sub_0050E0F0();
-    int sub_0050D6C0();
-    char m_pad00[0x20];
-    int m_Field20; // +0x20
+struct Unk_0050E0F0_2 {
+    char pad_00[0xAC]; /* off 0x0 */
+    int unkAC;         /* off 0xAC */
 };
 
-void Class_0050E0F0::sub_0050E0F0()
-{
-    int t2;
+class Class_0050E0F0 {
+  public:
+    void sub_0050E0F0();
+    int sub_0050D6C0();
+    char pad_00[0x20]; /* off 0x0 */
+    int unk20;         /* off 0x20 */
+};
 
-    t2 = sub_00443A00(m_Field20);
-    if (*(int*)(t2 + 172) == 3) {
-        ((Object*)t2)->sub_00577040(2, 0);
+void Class_0050E0F0::sub_0050E0F0() {
+    Unk_0050E0F0_2 *value = (Unk_0050E0F0_2 *)sub_00443A00(unk20);
+    if (value->unkAC == 3) {
+        ((Object *)value)->sub_00577040(2, 0);
     }
-    ((Object*)sub_0050D6C0())->sub_004F9C80(1);
+    ((Object *)sub_0050D6C0())->sub_004F9C80(1);
 }
 
 // ============================================================================

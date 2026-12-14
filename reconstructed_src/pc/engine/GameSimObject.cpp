@@ -489,21 +489,23 @@ void Class_00442EA0::sub_00442EA0(int a1) {
 
 // ============================================================================
 // [VERIFIED] GameSimObject::vfunc_62 (0x00442ED0, 35 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00442ED0.cpp --va 0x00442ED0 --bin pc --match 'vfunc_62@GameSimObject@@|vfunc_62@GameSimObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00442ED0
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00442ED0.cpp --va 0x00442ED0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_62@GameSimObject@@|vfunc_62@GameSimObject@' --size 35
+
 // unit: same source as xb 0x0002A210 (GameSimObject::vfunc_62): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // GameSimObject::vfunc_62 (0x0002A210, 52 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-class GameSimObject
-{
-public:
+class GameSimObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -571,16 +573,12 @@ public:
     unsigned char m_FieldA4; // +0xA4
 };
 
-void GameSimObject::vfunc_62(bool a1, bool a2)
-{
-    int t1;
-
-    if (a1) {
-        m_FieldA4 = (unsigned char)(m_FieldA4 | a2);
+void GameSimObject::vfunc_62(bool arg0, bool arg1) {
+    if (arg0) {
+        m_FieldA4 = (unsigned char)(m_FieldA4 | arg1);
         return;
     }
-    t1 = m_FieldA4 & ((unsigned char)(~a2));
-    m_FieldA4 = (unsigned char)(m_FieldA4 & ((unsigned char)(~a2)));
+    m_FieldA4 = (unsigned char)(m_FieldA4 & ((unsigned char)(~arg1)));
 }
 
 // ============================================================================

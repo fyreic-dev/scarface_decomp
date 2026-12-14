@@ -9,13 +9,17 @@
 
 // ============================================================================
 // [VERIFIED] PlayerVehicleIntention::vfunc_00 (0x004CB120, 44 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x004CB120
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004CB120.cpp --va 0x004CB120 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@PlayerVehicleIntention@@|vfunc_00@PlayerVehicleIntention@' --size 44
+
 // Same machine code as PlayerVehicleIntention::vfunc_00 (0x000A5860), which was matched first;
 // its addresses and names were swapped for this function's.
 // PlayerVehicleIntention::vfunc_00 (0x004CB120, 44 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 struct Field04
 {
@@ -35,10 +39,9 @@ void PlayerVehicleIntention::vfunc_00(int a1)
 {
     m_Field08 = 0;
     if (m_Field04) {
-        if (!m_Field04->sub_004D2190(0)) goto L_28;
-        m_Field08 = vfunc_01(a1);
+        if (m_Field04->sub_004D2190(0)) {
+            m_Field08 = vfunc_01(a1);
+        }
     }
-L_28:
-    ;
 }
 

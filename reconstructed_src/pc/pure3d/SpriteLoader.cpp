@@ -1,13 +1,65 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/SpriteLoader.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/SpriteLoader.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] pure3d::SpriteLoader::vfunc_10 (0x0068DC50, 544 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Reads texture metadata and format hints, loads image data from named or embedded chunks, assigns the texture name, and returns it.
+// ============================================================================
+// bin: pc
+// va: 0x0068DC50
+// what: Reads texture metadata and format hints, loads image data from named or embedded chunks, assigns the texture name, and returns it.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Stream {void sub_006EB050(void*,int,int,int);};
+struct Chunk {char pad[644];Stream*stream;bool sub_006EB110();int sub_006EB150();void* sub_006EB360();void sub_00438400(void*);void sub_006EB300();};
+struct Texture {virtual void d0();virtual void d1();virtual void d2();virtual void d3();virtual void d4();virtual void d5();virtual void setName(const char*);};
+struct tImageFactory {char pad[140];unsigned flags;void SetTextureHints(int,int,int,int);Texture* sub_0068B2D0(const char*);Texture* sub_0068B3C0(void*,unsigned,unsigned);};
+struct Obj {char pad[28];tImageFactory*factory;Texture*sub_0068DC50(Chunk*,int);};
+Texture* Obj::sub_0068DC50(Chunk*c,int) {
+ Texture*result=0;
+ unsigned char len;
+ char name[128];
+ unsigned flags,format;
+ c->stream->sub_006EB050(&len,1,1,1);
+ unsigned n=len;
+ c->stream->sub_006EB050(name,n,1,1);
+ name[n]=0;
+ c->stream->sub_006EB050(&flags,1,4,1);
+ c->stream->sub_006EB050(&flags,1,4,1);
+ c->stream->sub_006EB050(&flags,1,4,1);
+ c->stream->sub_006EB050(&flags,1,4,1);
+ c->stream->sub_006EB050(&format,1,4,1);
+ c->stream->sub_006EB050(&format,1,4,1);
+ c->stream->sub_006EB050(&format,1,4,1);
+ factory->flags=flags;
+ switch(format) {
+ case 11:factory->SetTextureHints(8,0,13,0);break;
+ case 12:factory->SetTextureHints(8,0,14,0);break;
+ case 14:factory->SetTextureHints(8,0,16,0);break;
+ case 15:factory->SetTextureHints(8,0,17,0);break;
+ }
+ if(c->sub_006EB110()) {
+ do{
+ switch(c->sub_006EB150()) {
+ case 0x19003: {char file[256]; c->stream->sub_006EB050(&len,1,1,1);unsigned m=len;c->stream->sub_006EB050(file,m,1,1);file[m]=0;result=factory->sub_0068B2D0(file);break;}
+ case 0x19002: {c->stream->sub_006EB050(&flags,1,4,1);void*buf=c->sub_006EB360();result=factory->sub_0068B3C0(buf,flags,format);c->sub_00438400(buf);break;}
+ }
+ c->sub_006EB300();
+ }while(c->sub_006EB110());
+ if(result)result->setName(name);
+ }
+ return result;
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::SpriteLoader::vfunc_07 (0x0068E0E0, 10 B)
@@ -46,8 +98,14 @@ bool SpriteLoader::vfunc_07(bool a1)
 
 // ============================================================================
 // [VERIFIED] pure3d::SpriteLoader::vfunc_03 (0x0068E780, 83 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0068E780
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0068E780.cpp --va 0x0068E780 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@SpriteLoader@pure3d@@|vfunc_03@SpriteLoader@pure3d@' --size 83
+
 // Same machine code as pure3d::SpriteLoader::vfunc_03 (Proto 0x0021F230), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::SpriteLoader::vfunc_03 (Proto 0x0068E780, 83 bytes)
@@ -81,24 +139,23 @@ public:
     int m_Field1C; // +0x1C
 };
 
-SpriteLoader* SpriteLoader::vfunc_03(int a1)
+SpriteLoader* SpriteLoader::vfunc_03(int flags)
 {
-    int t1, t3, t5;
+    Object* ptr;
 
-    t1 = m_Field18;
+    ptr = (Object*)m_Field18;
     *(int*)this = (int)DAT_0076A93C;
-    ((Object*)t1)->vfunc_01();
-    t3 = m_Field14;
+    ptr->vfunc_01();
     if (m_Field14) {
-        ((Object*)t3)->vfunc_00(1);
+        ((Object*)m_Field14)->vfunc_00(1);
     }
-    t5 = m_Field1C;
-    if (m_Field1C) {
-        ((Object*)t5)->sub_0068AE90();
-        sub_0043CE70(t5);
+    ptr = (Object*)m_Field1C;
+    if (ptr) {
+        ptr->sub_0068AE90();
+        sub_0043CE70((int)ptr);
     }
     *(int*)this = (int)DAT_0073523C;
-    if (a1 & 1) {
+    if (flags & 1) {
         sub_006E9810((int)this);
     }
     return this;

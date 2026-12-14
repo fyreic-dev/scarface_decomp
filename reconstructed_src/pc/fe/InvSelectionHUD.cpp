@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/InvSelectionHUD.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/InvSelectionHUD.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 9 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -317,19 +315,144 @@ void Class_005D09C0::sub_005D09C0()
 }
 
 // ============================================================================
+// [VERIFIED] InvSelectionHUD::vfunc_44 (0x005D0B30, 314 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Activates a selection HUD, creates its menu and controller, runs setup commands and a resource request, and initializes display state.
+// ============================================================================
+// bin: pc
+// va: 0x005D0B30
+// what: Activates a selection HUD, creates its menu and controller, runs setup commands and a resource request, and initializes display state.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" char DAT_00755a68;
+extern "C" char DAT_00755a54;
+extern "C" char DAT_00753094;
+extern "C" void* DAT_00827508;
+
+extern "C" void* sub_0049BE20(int);
+extern "C" void sub_0049BF00(void*,int,int,int,int);
+extern "C" void* sub_0043CE20(int,int);
+namespace Con{int __cdecl evaluate(const char*,int,int,int,int);}
+extern "C" int sub_00431600(const char*,const char*);
+extern "C" int sub_00437A40(int);
+extern "C" char DAT_0072FC64[],DAT_0074C928[];
+
+struct Obj2 { bool sub_005A5190(); };
+struct Sub14 { void sub_005C5ED0(); };
+struct Node { char p0[0x14]; Sub14 s14; void sub_005C5320(); };
+struct Comp { Comp* sub_005C45F0(); void sub_005C4670(int a,int b,int c); void sub_005C4700(void* p); void sub_00517CC0(float f); };
+
+struct IR{virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17();
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual void v24();
+virtual void v25();
+virtual void v26();
+virtual void v27();
+virtual void v28();
+virtual void v29();
+virtual void v30();
+virtual void v31();
+virtual void v32();
+virtual void v33();
+virtual void v34();
+virtual void v35();
+virtual void v36();
+virtual void v37();
+virtual void v38();
+virtual void v39(int,int,int);};
+struct HUDElement2 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(const char* s, float f);
+    char p0[0x64 - 4];
+    char p64[0x1b0 - 0x64];
+    IR* f1b0;
+    unsigned char f1b4;
+    char p1b5[3];
+    int f1b8;
+    unsigned char f1bc;
+    char p1bd[7];
+    Node* f1c4;
+    Comp* f1c8;
+
+    bool ActivateElement(int a);
+    void sub_005D09F0(int a);
+    void sub_005D07B0(int a);
+    bool sub_005D0B30(int a);
+};
+
+bool HUDElement2::sub_005D0B30(int a)
+{
+    if (this->ActivateElement(a)) return true;
+    if (((Obj2*)DAT_00827508)->sub_005A5190()) return true;
+    this->sub_005D09F0(1);
+    this->v33(&DAT_00755a68, -1.0f);
+    Con::evaluate(&DAT_00755a54, 0, 0, 0, -1);
+    if (this->f1c4) {
+        this->f1c4->s14.sub_005C5ED0();
+        this->f1c4->sub_005C5320();
+    }
+    sub_0049BF00(sub_0049BE20((int)&DAT_00753094),500,0,3,0);
+    Comp* c = (Comp*)sub_0043CE20(0x4c,0x16);
+    if (c) {
+        c=c->sub_005C45F0();
+    } else {
+        c = 0;
+    }
+    this->f1c8 = c;
+    this->f1c8->sub_005C4670(1,1,0);
+    this->f1c8->sub_00517CC0(150.0f);
+    this->f1c8->sub_005C4700(&this->p64);
+    this->sub_005D07B0(0);
+    f1b0->v39(sub_00437A40(sub_00431600(DAT_0074C928,DAT_0072FC64)),0,1);
+    f1bc=1;f1b4=0;f1b8=0;
+    return false;
+}
+
+// ============================================================================
 // [VERIFIED] InvSelectionHUD::vfunc_45 (0x005D0C70, 234 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005D0C70
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005D0C70.cpp --va 0x005D0C70 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_45@InvSelectionHUD@@|vfunc_45@InvSelectionHUD@' --size 234
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_005D0C70 (PC 0x005D0C70, 234 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00(int);
     void sub_004310C0(int, int, int);
 };
@@ -344,9 +467,8 @@ extern "C" int __cdecl sub_0049BE20(int);
 extern "C" void __cdecl sub_004A44D0(int);
 extern "C" bool __stdcall sub_005A44F0(int);
 
-class Class_005D0C70
-{
-public:
+class Class_005D0C70 {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -391,35 +513,42 @@ public:
     int m_Field1C8; // +0x1C8
 };
 
-bool Class_005D0C70::sub_005D0C70(int a1)
-{
-    int t2, t7, t14;
+struct Unk_005D0C70_2 {
+    char pad_00[0x28]; /* off 0x0 */
+    int unk28;         /* off 0x28 */
+    char pad_2c[0xc];  /* off 0x2c */
+    int unk38;         /* off 0x38 */
+};
+
+bool Class_005D0C70::sub_005D0C70(int a1) {
+    int ptr;
+    Unk_005D0C70_2 *obj;
+    int ptr2;
 
     if (sub_005A44F0(a1)) {
         return true;
     }
-    t2 = m_Field1C8;
+    ptr = m_Field1C8;
     if (m_Field1C8) {
-        ((Object*)t2)->vfunc_00(1);
+        ((Object *)ptr)->vfunc_00(1);
         m_Field1C8 = 0;
     }
     sub_004922D0((int)DAT_00755A8C, 0, 0, 0, -1);
     sub_005D07B0(1);
     if (m_Field1BC) {
         vfunc_34();
-        goto L_AB;
+    } else {
+        obj = (Unk_005D0C70_2 *)m_Field1C4;
+        if (m_Field1C4) {
+            sub_004922D0(((obj->unk38 + obj->unk28) << 6) + (int)this + 104, 0, 0, 0, -1);
+            sub_004A44D0((int)DAT_007503C8);
+            ((Object *)sub_00430570())->sub_004310C0(154, 1, 0);
+        }
     }
-    t7 = m_Field1C4;
-    if (m_Field1C4) {
-        sub_004922D0(((*(int*)(t7 + 56) + *(int*)(t7 + 40)) << 6) + (int)this + 104, 0, 0, 0, -1);
-        sub_004A44D0((int)DAT_007503C8);
-        ((Object*)sub_00430570())->sub_004310C0(154, 1, 0);
-    }
-L_AB:
     sub_0049B6A0(sub_0049BE20((int)DAT_00753094), 500, 0, 0);
-    t14 = m_Field1C4;
+    ptr2 = m_Field1C4;
     if (m_Field1C4) {
-        ((Object*)t14)->vfunc_00(1);
+        ((Object *)ptr2)->vfunc_00(1);
         m_Field1C4 = 0;
     }
     return false;

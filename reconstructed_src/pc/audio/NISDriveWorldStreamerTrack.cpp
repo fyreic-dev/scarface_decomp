@@ -40,25 +40,29 @@ int NISDriveWorldStreamerTrack::vfunc_08(int a1)
 
 // ============================================================================
 // [VERIFIED] NISDriveWorldStreamerTrack::vfunc_20 (0x00599400, 46 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00599400
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00599400.cpp --va 0x00599400 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_20@NISDriveWorldStreamerTrack@@|vfunc_20@NISDriveWorldStreamerTrack@' --size 46
+
 // Same machine code as DramaticCameraTrack::vfunc_20 (0x000E8A00), which was matched first;
 // its addresses and names were swapped for this function's.
 // NISDriveWorldStreamerTrack::vfunc_20 (0x00599400, 46 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_00590170(int, int);
 };
 
 extern "C" int DAT_007BD6D0;
 extern "C" int __cdecl sub_0043CE20(int, int);
 
-class NISDriveWorldStreamerTrack
-{
-public:
+class NISDriveWorldStreamerTrack {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -82,13 +86,12 @@ public:
     virtual int vfunc_20(int a1);
 };
 
-int NISDriveWorldStreamerTrack::vfunc_20(int a1)
-{
-    int t2;
+int NISDriveWorldStreamerTrack::vfunc_20(int a1) {
+    int ptr;
 
-    t2 = sub_0043CE20(16, DAT_007BD6D0);
-    if (t2) {
-        return ((Object*)t2)->sub_00590170((int)this, a1);
+    ptr = sub_0043CE20(16, DAT_007BD6D0);
+    if (ptr) {
+        return ((Object *)ptr)->sub_00590170((int)this, a1);
     }
     return 0;
 }

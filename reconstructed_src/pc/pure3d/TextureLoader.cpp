@@ -9,8 +9,14 @@
 
 // ============================================================================
 // [VERIFIED] pure3d::TextureLoader::vfunc_03 (0x0069C550, 75 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0069C550
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0069C550.cpp --va 0x0069C550 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@TextureLoader@pure3d@@|vfunc_03@TextureLoader@pure3d@' --size 75
+
 // Same machine code as pure3d::TextureLoader::vfunc_03 (Proto 0x00231E40), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::TextureLoader::vfunc_03 (Proto 0x0069C550, 75 bytes)
@@ -44,17 +50,17 @@ public:
 
 TextureLoader* TextureLoader::vfunc_03(int a1)
 {
-    int t1, t4;
+    int ptr, value;
 
-    t1 = m_Field14;
+    ptr = m_Field14;
     *(int*)this = (int)DAT_0076B33C;
     if (m_Field14) {
-        ((Object*)t1)->sub_0068AE90();
-        sub_0043CE70(t1);
+        ((Object*)ptr)->sub_0068AE90();
+        sub_0043CE70(ptr);
     }
-    t4 = m_Field18;
+    value = m_Field18;
     if (m_Field18) {
-        ((Object*)t4)->vfunc_00(1);
+        ((Object*)value)->vfunc_00(1);
     }
     *(int*)this = (int)DAT_0073523C;
     if (a1 & 1) {
@@ -67,14 +73,18 @@ TextureLoader* TextureLoader::vfunc_03(int a1)
 
 // ============================================================================
 // [VERIFIED] pure3d::TextureLoader::vfunc_06 (0x0069C5A0, 32 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0069C5A0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0069C5A0.cpp --va 0x0069C5A0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_06@TextureLoader@pure3d@@|vfunc_06@TextureLoader@pure3d@' --size 32
+
 // Same machine code as pure3d::TextureLoader::vfunc_06 (Proto 0x00231E90), which was matched first;
 // its addresses and names were swapped for this function's.
-// bin: proto
-// va: 0x0069C5A0
-// what: 
-// tool: the portal's starter code (no AI)
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
 // pure3d::TextureLoader::vfunc_06 (Proto 0x0069C5A0, 32 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -82,11 +92,23 @@ TextureLoader* TextureLoader::vfunc_03(int a1)
 
 extern "C" int __stdcall sub_0069C2A0(int);
 
+struct Unk_0069C5A0 {
+    char pad_00[0x8]; /* off 0x0 */
+    int unk08;        /* off 0x8 */
+};
+
+struct Unk_0069C5A0_2 {
+    int unk00; /* off 0x0 */
+};
+
+struct Unk_0069C5A0_3 {
+    int unk00; /* off 0x0 */
+};
+
 namespace pure3d {
 
-class TextureLoader
-{
-public:
+class TextureLoader {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -96,16 +118,19 @@ public:
     virtual void vfunc_06(int a1, int a2, int a3, int a4);
 };
 
-void TextureLoader::vfunc_06(int a1, int a2, int a3, int a4)
-{
-    int t1;
+void TextureLoader::vfunc_06(int arg0, int arg1, int arg2, int arg3) {
+    Unk_0069C5A0 *result;
+    Unk_0069C5A0_2 *out0;
+    Unk_0069C5A0_3 *out1;
 
-    t1 = sub_0069C2A0(a3);
-    if (t1) {
-        *(int*)a1 = t1;
-        *(int*)a2 = *(int*)(t1 + 8);
+    result = (Unk_0069C5A0 *)sub_0069C2A0(arg2);
+    if (result) {
+        out0 = (Unk_0069C5A0_2 *)arg0;
+        out1 = (Unk_0069C5A0_3 *)arg1;
+        out0->unk00 = (int)result;
+        out1->unk00 = result->unk08;
     }
 }
 
-}
+} // namespace pure3d
 

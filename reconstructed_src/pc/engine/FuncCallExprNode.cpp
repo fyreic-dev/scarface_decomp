@@ -11,66 +11,64 @@
 
 // ============================================================================
 // [VERIFIED] FuncCallExprNode::vfunc_03 (0x0048FD40, 115 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0048FD40.cpp --va 0x0048FD40 --bin pc --match 'vfunc_03@FuncCallExprNode@@|vfunc_03@FuncCallExprNode@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x0048FD40
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0048FD40.cpp --va 0x0048FD40 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@FuncCallExprNode@@|vfunc_03@FuncCallExprNode@' --size 115
+
 // unit: same source as xb 0x0006E600 (FuncCallExprNode::vfunc_03): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
-// Same machine code as FuncCallExprNode::vfunc_03 (Proto 0x00064330), which was matched first;
-// its addresses and names were swapped for this function's.
-// FuncCallExprNode::vfunc_03 (Proto 0x0006E600, 124 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
+struct Unk_0048FD40 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
     virtual int vfunc_03(int);
+    Unk_0048FD40 *next; /* off 0x04 */
+};
+
+struct Unk_0048FD40_2 {
     void sub_0048F890(int, int, int);
 };
 
-extern "C" Object DAT_00815068;
+struct Unk_0048FD40_3 {
+    char pad_00[0x10];   /* off 0x00 */
+    int unk10;           /* off 0x10 */
+    int unk14;           /* off 0x14 */
+    Unk_0048FD40 *unk18; /* off 0x18 */
+};
+
+extern "C" Unk_0048FD40_2 DAT_00815068;
 extern "C" int __cdecl sub_00498A00(int);
 
-class FuncCallExprNode
-{
-public:
+class FuncCallExprNode {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
     virtual int vfunc_03(int a1);
 };
 
-int FuncCallExprNode::vfunc_03(int a1)
-{
-    int r_edi, r_esi, t1, t4, t8;
+int FuncCallExprNode::vfunc_03(int arg0) {
+    Unk_0048FD40_3 *self = (Unk_0048FD40_3 *)this;
+    int value = 0;
+    Unk_0048FD40 *ptr;
 
-    r_edi = 0;
-    r_esi = (int)this;
-    if (a1 != 3) {
-        r_edi = 1;
+    if (arg0 != 3) {
+        value = 1;
     }
-    t1 = *(int*)(r_esi + 16);
-    if (*(int*)(r_esi + 16)) {
-        DAT_00815068.sub_0048F890(sub_00498A00(t1), 1, 0);
+    if (self->unk10) {
+        DAT_00815068.sub_0048F890(sub_00498A00(self->unk10), 1, 0);
     }
-    t4 = *(int*)(r_esi + 20);
-    if (*(int*)(r_esi + 20)) {
-        DAT_00815068.sub_0048F890(sub_00498A00(t4), 1, 0);
+    if (self->unk14) {
+        DAT_00815068.sub_0048F890(sub_00498A00(self->unk14), 1, 0);
     }
-    r_esi = *(int*)(r_esi + 24);
-    if (r_esi) {
-        do {
-            t8 = ((Object*)r_esi)->vfunc_03(3);
-            r_esi = *(int*)(r_esi + 4);
-            r_edi = r_edi + t8 + 1;
-        } while (r_esi);
+    for (ptr = self->unk18; ptr != 0; ptr = ptr->next) {
+        value += ptr->vfunc_03(3) + 1;
     }
-    return r_edi + 7;
+    return value + 7;
 }
 

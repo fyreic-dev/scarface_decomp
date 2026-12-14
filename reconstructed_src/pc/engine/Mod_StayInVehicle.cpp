@@ -39,19 +39,27 @@ int Mod_StayInVehicle::vfunc_01(int a1, int a2)
 
 // ============================================================================
 // [VERIFIED] AICommandMods::Mod_StayInVehicle::vfunc_03 (0x005431B0, 16 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005431B0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005431B0.cpp --va 0x005431B0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@Mod_StayInVehicle@AICommandMods@@|vfunc_03@Mod_StayInVehicle@AICommandMods@' --size 16
+
 // Same machine code as AICommandMods::Mod_StayInVehicle::vfunc_03 (0x001349C0), which was matched first;
 // its addresses and names were swapped for this function's.
 // AICommandMods::Mod_StayInVehicle::vfunc_03 (0x005431B0, 16 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Unk_005431B0 {
+    char pad_00[0x19C]; /* off 0x0 */
+    int unk19C;         /* off 0x19C */
+};
 
 namespace AICommandMods {
 
-class Mod_StayInVehicle
-{
-public:
+class Mod_StayInVehicle {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -60,14 +68,13 @@ public:
     int m_Field08; // +0x08
 };
 
-int Mod_StayInVehicle::vfunc_03(int a1, int a2)
-{
-    int t1;
+int Mod_StayInVehicle::vfunc_03(int arg0, int arg1) {
+    int result = m_Field08;
+    Unk_005431B0 *ptr = (Unk_005431B0 *)arg1;
 
-    t1 = m_Field08;
-    *(int*)(a2 + 412) = m_Field08;
-    return t1;
+    ptr->unk19C = m_Field08;
+    return result;
 }
 
-}
+} // namespace AICommandMods
 

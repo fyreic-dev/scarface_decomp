@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/FightBettingHUD.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/FightBettingHUD.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 8 functions matched (50.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 8 functions matched (62.50%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -89,6 +89,61 @@ void Class_005A0870::sub_005A0870() {
         m1e0[m18c] -= m190;
     }
     ((Tgt_005A0870*)((char*)this - 0x28))->sub_005A00D0();
+}
+
+// ============================================================================
+// [VERIFIED] FightBettingHUD::vfunc_03 (0x005A08A0, 140 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Adds to the selected counter within a command-selected cap and stored limit, clears the other counter, and refreshes the display.
+// ============================================================================
+// bin: pc
+// va: 0x005A08A0
+// what: Adds to the selected counter within a command-selected cap and stored limit, clears the other counter, and refreshes the display.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" char DAT_0074C934[];
+extern "C" int __cdecl sub_004922D0(int, int, int, int, int);
+extern "C" bool __cdecl sub_004C05C0(int);
+
+class Class_005A00D0 {
+  public:
+    void sub_005A00D0();
+};
+
+class Class_005A08A0 {
+  public:
+    void sub_005A08A0();
+    char m_pad00[0x188];
+    int m_Field188; // +0x188
+    int m_Field18C; // +0x18C
+    int m_Field190; // +0x190
+    char m_pad194[0x4C];
+    int m_Field1E0[32]; // +0x1E0
+};
+
+void Class_005A08A0::sub_005A08A0() {
+    int value;
+    int result;
+    int value2;
+
+    value = 25000;
+    result = sub_004922D0((int)DAT_0074C934, 0, 0, 0, -1);
+    if (sub_004C05C0(result)) {
+        value = 250000;
+    }
+    result = m_Field190;
+    value2 = m_Field18C;
+    value2 = m_Field1E0[value2];
+    value -= result;
+    if (value2 <= value) {
+        if (value2 < m_Field188) {
+            m_Field1E0[m_Field18C] += result;
+        }
+    }
+    result = (m_Field18C + 1) % 2;
+    m_Field1E0[result] = 0;
+    ((Class_005A00D0 *)((char *)this - 0x28))->sub_005A00D0();
 }
 
 // ============================================================================

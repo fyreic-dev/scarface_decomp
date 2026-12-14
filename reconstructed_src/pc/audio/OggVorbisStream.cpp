@@ -350,12 +350,16 @@ bool OggVorbisStream::vfunc_08(int a1)
 
 // ============================================================================
 // [VERIFIED] audio::OggVorbisStream::vfunc_17 (0x006F4F60, 95 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006F4F60
-// what: 
-// tool: the portal's starter code (no AI)
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F4F60.cpp --va 0x006F4F60 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_17@OggVorbisStream@audio@@|vfunc_17@OggVorbisStream@audio@' --size 95
+
+// origin-what: 
+// origin-tool: the portal's starter code (no AI)
 
 // audio::OggVorbisStream::vfunc_17 (PC 0x006F4F60, 95 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -417,11 +421,11 @@ public:
 
 OggVorbisStream* OggVorbisStream::vfunc_17(int a1)
 {
-    int t1;
+    int value;
 
-    t1 = m_Field04;
+    value = m_Field04;
     *(int*)this = (int)DAT_00772B5C;
-    ((Object*)t1)->vfunc_12();
+    ((Object*)value)->vfunc_12();
     sub_0043CE70(m_Field2F0);
     if (m_Field2D8) {
         sub_00702724((int)(&m_Field08));

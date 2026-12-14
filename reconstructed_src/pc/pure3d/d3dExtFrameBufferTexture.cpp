@@ -9,12 +9,16 @@
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtFrameBufferTexture::vfunc_01 (0x0064F6F0, 107 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x0064F6F0
-// what: 
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0064F6F0.cpp --va 0x0064F6F0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@d3dExtFrameBufferTexture@pure3d@@|vfunc_01@d3dExtFrameBufferTexture@pure3d@' --size 107
+
+// origin-what: 
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // pure3d::d3dExtFrameBufferTexture::vfunc_01 (PC 0x0064F6F0, 107 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -76,6 +80,18 @@ struct Object
     int sub_00655960(int, int);
 };
 
+struct Unk_0064F6F0_2
+{
+    char pad_00[0x10];   /* off 0x0 */
+    void *unk10;         /* off 0x10 */
+};
+
+struct Unk_0064F6F0
+{
+    char pad_00[0x21C];  /* off 0x0 */
+    void *unk21C;        /* off 0x21C */
+};
+
 extern "C" int __cdecl sub_0043CE00(int);
 
 namespace pure3d {
@@ -92,26 +108,26 @@ public:
 
 int d3dExtFrameBufferTexture::vfunc_01(int a1)
 {
-    int r_eax;
+    int value;
 
     if (!m_Field08) {
-        r_eax = sub_0043CE00(252);
-        if (r_eax) {
-            r_eax = ((Object*)r_eax)->sub_00655960(m_Field04, 0);
+        value = sub_0043CE00(252);
+        if (value) {
+            value = ((Object*)value)->sub_00655960(m_Field04, 0);
         } else {
-            r_eax = 0;
+            value = 0;
         }
-        m_Field08 = (Field08*)r_eax;
-        ((Object*)r_eax)->vfunc_00();
-        r_eax = m_Field04;
-        r_eax = *(int*)(*(int*)(r_eax + 540) + 16);
-        ((Object*)r_eax)->vfunc_38(0, (int)(&m_Field0C));
-        r_eax = (int)m_Field0C;
-        m_Field08->sub_00655B20(r_eax);
+        m_Field08 = (Field08*)value;
+        ((Object*)value)->vfunc_00();
+        value = (int)((Unk_0064F6F0*)m_Field04)->unk21C;
+        value = (int)((Unk_0064F6F0_2*)value)->unk10;
+        ((Object*)value)->vfunc_38(0, (int)(&m_Field0C));
+        value = (int)m_Field0C;
+        m_Field08->sub_00655B20(value);
         m_Field0C->vfunc_02();
     }
-    r_eax = (int)m_Field08;
-    return r_eax;
+    value = (int)m_Field08;
+    return value;
 }
 
 }

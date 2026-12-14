@@ -9,16 +9,19 @@
 
 // ============================================================================
 // [VERIFIED] PauseMenuPageHome::PauseMenuPageHomeItem::vfunc_03 (0x005E3410, 26 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005E3410
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005E3410.cpp --va 0x005E3410 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@PauseMenuPageHomeItem@PauseMenuPageHome@@|vfunc_03@PauseMenuPageHomeItem@PauseMenuPageHome@' --size 26
+
 // Same machine code as PauseMenuPageHome::PauseMenuPageHomeItem::vfunc_03 (0x001CB930), which was matched first;
 // its addresses and names were swapped for this function's.
 // PauseMenuPageHome::PauseMenuPageHomeItem::vfunc_03 (0x005E3410, 26 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -41,9 +44,8 @@ struct Object
 
 namespace PauseMenuPageHome {
 
-class PauseMenuPageHomeItem
-{
-public:
+class PauseMenuPageHomeItem {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -54,20 +56,14 @@ public:
     int m_Field34; // +0x34
 };
 
-void PauseMenuPageHomeItem::vfunc_03(int a1)
-{
-    int t1, t3;
-
-    m_Field05 = (unsigned char)a1;
-    t1 = m_Field34;
+void PauseMenuPageHomeItem::vfunc_03(int arg0) {
+    m_Field05 = (unsigned char)arg0;
     if (m_Field34) {
-        a1 = a1;
-        t3 = ((Object*)t1)->vfunc_17(a1);
-        return;
+        ((Object *)m_Field34)->vfunc_17(arg0);
     }
 }
 
-}
+} // namespace PauseMenuPageHome
 
 // ============================================================================
 // [VERIFIED] PauseMenuPageHome::PauseMenuPageHomeItem::vfunc_00 (0x005E3900, 30 B)

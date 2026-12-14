@@ -104,12 +104,16 @@ void Self::sub_004A6AF0(Obj* a, int want) {
 
 // ============================================================================
 // [VERIFIED] audio::StreamPlayerAllocator::vfunc_00 (0x006F09B0, 44 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006F09B0
-// what: 
-// tool: the portal's starter code (no AI)
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F09B0.cpp --va 0x006F09B0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@StreamPlayerAllocator@audio@@|vfunc_00@StreamPlayerAllocator@audio@' --size 44
+
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
 // audio::StreamPlayerAllocator::vfunc_00 (PC 0x006F09B0, 44 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -119,22 +123,20 @@ extern "C" int __cdecl sub_006F2080(int, int, int, int, int, int, int);
 
 namespace audio {
 
-class StreamPlayerAllocator
-{
-public:
+class StreamPlayerAllocator {
+  public:
     virtual int vfunc_00(int a1, int a2, int a3, int a4, int a5, int a6);
 };
 
-int StreamPlayerAllocator::vfunc_00(int a1, int a2, int a3, int a4, int a5, int a6)
-{
-    int t1;
+int StreamPlayerAllocator::vfunc_00(int a1, int a2, int a3, int a4, int a5, int a6) {
+    int value;
 
-    t1 = sub_006F2080(a4, 1, a3, a5, 0, 0, 1);
-    *(int*)a6 = 0x20000;
-    return t1;
+    value = sub_006F2080(a4, 1, a3, a5, 0, 0, 1);
+    *(int *)a6 = 0x20000;
+    return value;
 }
 
-}
+} // namespace audio
 
 // ============================================================================
 // [VERIFIED] audio::StreamPlayerAllocator::vfunc_01 (0x006F09E0, 14 B)

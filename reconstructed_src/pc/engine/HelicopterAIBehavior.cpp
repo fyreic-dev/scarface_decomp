@@ -9,21 +9,28 @@
 
 // ============================================================================
 // [VERIFIED] HelicopterAIBehavior::vfunc_36 (0x00555D00, 37 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00555D00.cpp --va 0x00555D00 --bin pc --match 'vfunc_36@HelicopterAIBehavior@@|vfunc_36@HelicopterAIBehavior@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00555D00
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00555D00.cpp --va 0x00555D00 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_36@HelicopterAIBehavior@@|vfunc_36@HelicopterAIBehavior@' --size 37
+
 // unit: same source as xb 0x001477D0 (HelicopterAIBehavior::vfunc_36): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // HelicopterAIBehavior::vfunc_36 (0x001477D0, 41 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-class HelicopterAIBehavior
-{
-public:
+struct Unk_00555D00_2 {
+    char pad_00[0x578]; /* off 0x0 */
+    int unk578;         /* off 0x578 */
+    char pad_57C[0x3E]; /* off 0x57C */
+    bool unk5BA;        /* off 0x5BA */
+};
+
+class HelicopterAIBehavior {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -65,20 +72,17 @@ public:
     int m_Field38; // +0x38
 };
 
-int HelicopterAIBehavior::vfunc_36()
-{
-    int r_eax, t1;
+int HelicopterAIBehavior::vfunc_36() {
+    int result;
 
-    r_eax = 2;
-    t1 = m_Field38;
+    result = 2;
     if (m_Field38) {
-        r_eax = 4;
-        if (*(int*)(t1 + 1400) == 4) goto L_28;
-        r_eax = 0;
-        r_eax = !*(bool*)(t1 + 1466);
+        result = 4;
+        if (((Unk_00555D00_2 *)m_Field38)->unk578 != 4) {
+            result = !((Unk_00555D00_2 *)m_Field38)->unk5BA;
+        }
     }
-L_28:
-    return r_eax;
+    return result;
 }
 
 // ============================================================================
@@ -135,26 +139,26 @@ HelicopterAIBehavior* HelicopterAIBehavior::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] HelicopterAIBehavior::vfunc_37 (0x005569E0, 65 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Links this object to its counterpart, reads its values, derives two offset fields, and triggers the linked update.
 // ============================================================================
 // bin: pc
 // va: 0x005569E0
 // what: Links this object to its counterpart, reads its values, derives two offset fields, and triggers the linked update.
-// how: read
 // tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005569E0.cpp --va 0x005569E0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_37@HelicopterAIBehavior@@|vfunc_37@HelicopterAIBehavior@' --size 65
+
 extern "C" int __cdecl sub_00443A00(int);
 
-struct Obj_005569E0
-{
+struct Obj_005569E0 {
     int sub_00636650();
     int sub_00636740();
     void sub_004D15F0();
 };
 
-class Class_005569E0
-{
-public:
+class Class_005569E0 {
+  public:
     void sub_005569E0();
     char m_pad00[0x20];
     int m_Field20;
@@ -166,15 +170,14 @@ public:
     int m_Field44;
 };
 
-void Class_005569E0::sub_005569E0()
-{
+void Class_005569E0::sub_005569E0() {
     m_Field34 = sub_00443A00(m_Field20);
-    m_Field3C = ((Obj_005569E0*)m_Field34)->sub_00636650();
-    int t2 = ((Obj_005569E0*)m_Field34)->sub_00636740();
+    m_Field3C = ((Obj_005569E0 *)m_Field34)->sub_00636650();
+    int value = ((Obj_005569E0 *)m_Field34)->sub_00636740();
     m_Field40 = m_Field3C + 1632;
     m_Field44 = m_Field40 + 8;
-    m_Field38 = t2;
-    ((Obj_005569E0*)t2)->sub_004D15F0();
+    m_Field38 = value;
+    ((Obj_005569E0 *)value)->sub_004D15F0();
 }
 
 // ============================================================================

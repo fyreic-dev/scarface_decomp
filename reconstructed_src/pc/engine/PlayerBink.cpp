@@ -136,19 +136,21 @@ float PlayerBink::vfunc_15()
 
 // ============================================================================
 // [VERIFIED] movie::PlayerBink::vfunc_16 (0x00701150, 14 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// Same machine code as movie::PlayerBink::vfunc_16 (Proto 0x002AFEE0), which was matched first;
-// its addresses and names were swapped for this function's.
-// movie::PlayerBink::vfunc_16 (Proto 0x00701150, 14 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// bin: pc
+// va: 0x00701150
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00701150.cpp --va 0x00701150 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_16@PlayerBink@movie@@|vfunc_16@PlayerBink@movie@' --size 14
+
+// movie::PlayerBink::vfunc_16 (Proto 0x002AFEE0), same machine code.
+// movie::PlayerBink::vfunc_16 (0x00701150, 14 bytes)
 
 namespace movie {
 
-class PlayerBink
-{
-public:
+class PlayerBink {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -170,40 +172,48 @@ public:
     int m_Field1C; // +0x1C
 };
 
-int PlayerBink::vfunc_16()
-{
-    int t1;
+struct Unk_00701150 {
+    char pad_00[0xC]; /* off 0x0 */
+    int unk0C;        /* off 0xC */
+};
 
-    t1 = m_Field1C;
-    if (m_Field1C) {
-        return *(int*)(t1 + 12);
+int PlayerBink::vfunc_16() {
+    Unk_00701150 *obj;
+
+    obj = (Unk_00701150 *)m_Field1C;
+    if (obj) {
+        return obj->unk0C;
     }
     return 0;
 }
 
-}
+} // namespace movie
 
 // ============================================================================
 // [VERIFIED] movie::PlayerBink::vfunc_04 (0x00701230, 75 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00701230
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00701230.cpp --va 0x00701230 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@PlayerBink@movie@@|vfunc_04@PlayerBink@movie@' --size 75
+
 // Same machine code as movie::PlayerBink::vfunc_04 (Proto 0x002AFFC0), which was matched first;
 // its addresses and names were swapped for this function's.
 // movie::PlayerBink::vfunc_04 (Proto 0x00701230, 75 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
 };
 
 namespace movie {
 
-class PlayerBink
-{
-public:
+class PlayerBink {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -214,34 +224,32 @@ public:
     int m_Field14; // +0x14
 };
 
-void PlayerBink::vfunc_04(int a1, int a2, int a3)
-{
-    int r_edi;
+void PlayerBink::vfunc_04(int a1, int a2, int a3) {
+    int value;
 
-    r_edi = m_Field10;
-    if (r_edi != a1) {
+    value = m_Field10;
+    if (value != a1) {
         m_Field10 = a1;
         if (a1) {
-            ((Object*)a1)->vfunc_00();
+            ((Object *)a1)->vfunc_00();
         }
-        if (!r_edi) goto L_25;
-        ((Object*)r_edi)->vfunc_01();
+        if (value) {
+            ((Object *)value)->vfunc_01();
+        }
     }
-L_25:
-    r_edi = m_Field14;
-    if (r_edi != a2) {
+    value = m_Field14;
+    if (value != a2) {
         m_Field14 = a2;
         if (a2) {
-            ((Object*)a2)->vfunc_00();
+            ((Object *)a2)->vfunc_00();
         }
-        if (!r_edi) goto L_46;
-        ((Object*)r_edi)->vfunc_01();
+        if (value) {
+            ((Object *)value)->vfunc_01();
+        }
     }
-L_46:
-    ;
 }
 
-}
+} // namespace movie
 
 // ============================================================================
 // [VERIFIED] movie::PlayerBink::vfunc_05 (0x00701280, 12 B)
@@ -443,12 +451,16 @@ void PlayerBink::vfunc_08()
 
 // ============================================================================
 // [VERIFIED] movie::PlayerBink::vfunc_09 (0x00701390, 46 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x00701390
-// what: 
-// tool: the portal's starter code (no AI)
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00701390.cpp --va 0x00701390 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_09@PlayerBink@movie@@|vfunc_09@PlayerBink@movie@' --size 46
+
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
 // movie::PlayerBink::vfunc_09 (PC 0x00701390, 46 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -458,9 +470,8 @@ extern "C" int DAT_0072F2E0;
 
 namespace movie {
 
-class PlayerBink
-{
-public:
+class PlayerBink {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -476,33 +487,36 @@ public:
     int m_Field1C; // +0x1C
 };
 
-int PlayerBink::vfunc_09()
-{
-    int r_eax;
+int PlayerBink::vfunc_09() {
+    int value;
 
-    r_eax = m_Field18;
-    if (r_eax == 3) {
-        r_eax = m_Field1C;
-        r_eax = ((int (__stdcall*)(int, int))DAT_0072F2E0)(r_eax, 0);
+    value = m_Field18;
+    if (value == 3) {
+        value = m_Field1C;
+        value = ((int(__stdcall *)(int, int))DAT_0072F2E0)(value, 0);
         m_Field18 = 4;
-        return r_eax;
+        return value;
     }
-    if (r_eax == 1) {
+    if (value == 1) {
         m_Field18 = 2;
     }
-    return r_eax;
+    return value;
 }
 
-}
+} // namespace movie
 
 // ============================================================================
 // [VERIFIED] movie::PlayerBink::vfunc_10 (0x007013C0, 46 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x007013C0
-// what: 
-// tool: the portal's starter code (no AI)
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_007013C0.cpp --va 0x007013C0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_10@PlayerBink@movie@@|vfunc_10@PlayerBink@movie@' --size 46
+
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
 // movie::PlayerBink::vfunc_10 (PC 0x007013C0, 46 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -512,9 +526,8 @@ extern "C" int DAT_0072F2E0;
 
 namespace movie {
 
-class PlayerBink
-{
-public:
+class PlayerBink {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -531,24 +544,23 @@ public:
     int m_Field1C; // +0x1C
 };
 
-int PlayerBink::vfunc_10()
-{
-    int r_eax;
+int PlayerBink::vfunc_10() {
+    int result;
 
-    r_eax = m_Field18;
-    if (r_eax == 4) {
-        r_eax = m_Field1C;
-        r_eax = ((int (__stdcall*)(int, int))DAT_0072F2E0)(r_eax, 1);
+    result = m_Field18;
+    if (result == 4) {
+        result = m_Field1C;
+        result = ((int(__stdcall *)(int, int))DAT_0072F2E0)(result, 1);
         m_Field18 = 3;
-        return r_eax;
+        return result;
     }
-    if (r_eax == 2) {
+    if (result == 2) {
         m_Field18 = 1;
     }
-    return r_eax;
+    return result;
 }
 
-}
+} // namespace movie
 
 // ============================================================================
 // [VERIFIED] movie::PlayerBink::vfunc_00 (0x00701580, 8 B)

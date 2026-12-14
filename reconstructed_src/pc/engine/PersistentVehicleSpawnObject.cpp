@@ -32,31 +32,29 @@ void* PersistentVehicleSpawnObject::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] PersistentVehicleSpawnObject::vfunc_57 (0x005FC990, 63 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005FC990.cpp --va 0x005FC990 --bin pc --match 'vfunc_57@PersistentVehicleSpawnObject@@|vfunc_57@PersistentVehicleSpawnObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005FC990
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005FC990.cpp --va 0x005FC990 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_57@PersistentVehicleSpawnObject@@|vfunc_57@PersistentVehicleSpawnObject@' --size 63
+
 // unit: same source as xb 0x001E3620 (PersistentVehicleSpawnObject::vfunc_57): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // PersistentVehicleSpawnObject::vfunc_57 (0x001E3620, 64 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field208
-{
+struct Field208 {
     void sub_004DF730(int);
 };
 
-struct Object
-{
+struct Object {
     int sub_00636740();
 };
 
-class PersistentVehicleSpawnObject
-{
-public:
+class PersistentVehicleSpawnObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -121,50 +119,46 @@ public:
     bool m_Field284; // +0x284
 };
 
-void PersistentVehicleSpawnObject::vfunc_57(int a1)
-{
-    int t1;
+void PersistentVehicleSpawnObject::vfunc_57(int arg0) {
+    int value;
 
-    if (!a1) goto L_3C;
-    t1 = ((Object*)a1)->sub_00636740();
-    if (t1) {
-        if (!vfunc_43()) goto L_3B;
-        if (!m_Field284) goto L_3B;
-        m_Field208.sub_004DF730(t1);
+    if (arg0) {
+        value = ((Object *)arg0)->sub_00636740();
+        if (value && vfunc_43() && m_Field284) {
+            m_Field208.sub_004DF730(value);
+        }
     }
-L_3B:
-L_3C:
-    ;
 }
 
 // ============================================================================
 // [VERIFIED] PersistentVehicleSpawnObject::vfunc_53 (0x005FC9D0, 74 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005FC9D0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005FC9D0.cpp --va 0x005FC9D0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_53@PersistentVehicleSpawnObject@@|vfunc_53@PersistentVehicleSpawnObject@' --size 74
+
 // Same machine code as PersistentVehicleSpawnObject::vfunc_53 (0x001E3660), which was matched first;
 // its addresses and names were swapped for this function's.
-// bin: xb
-// va: 0x005FC9D0
-// what: 
-// tool: the portal's starter code (no AI)
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
 // PersistentVehicleSpawnObject::vfunc_53 (0x005FC9D0, 74 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field208
-{
+struct Field208 {
     void sub_004DD9D0(int);
 };
 
-struct Object
-{
+struct Object {
     int sub_00636740();
 };
 
-class PersistentVehicleSpawnObject
-{
-public:
+class PersistentVehicleSpawnObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -225,22 +219,19 @@ public:
     bool m_Field284; // +0x284
 };
 
-void PersistentVehicleSpawnObject::vfunc_53(int a1, int a2)
-{
-    int t1;
+void PersistentVehicleSpawnObject::vfunc_53(int a1, int a2) {
+    int value;
 
-    if (!a2) goto L_46;
-    if (a2 >= 5) goto L_46;
-    if (!a1) goto L_46;
-    t1 = ((Object*)a1)->sub_00636740();
-    if (t1) {
-        if (!vfunc_43()) goto L_45;
-        m_Field208.sub_004DD9D0(t1);
-        m_Field284 = true;
+    if (!a2 || a2 >= 5 || !a1) {
+        return;
     }
-L_45:
-L_46:
-    ;
+    value = ((Object *)a1)->sub_00636740();
+    if (value) {
+        if (vfunc_43()) {
+            m_Field208.sub_004DD9D0(value);
+            m_Field284 = true;
+        }
+    }
 }
 
 // ============================================================================

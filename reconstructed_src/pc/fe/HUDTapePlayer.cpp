@@ -480,18 +480,21 @@ void HUDTapePlayer::sub_005A3990(const Class_FrameTime& time)
 
 // ============================================================================
 // [VERIFIED] HUDTapePlayer::vfunc_35 (0x005CD8B0, 161 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005CD8B0
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005CD8B0.cpp --va 0x005CD8B0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_35@HUDTapePlayer@@|vfunc_35@HUDTapePlayer@' --size 161
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_005CD8B0 (PC 0x005CD8B0, 161 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_00430920(int, int, int);
     void sub_004309D0(int, int);
 };
@@ -499,68 +502,54 @@ struct Object
 extern "C" int __cdecl sub_00430570(void);
 extern "C" int __stdcall sub_005A3AF0(int, int, int);
 
-class Class_005CD8B0
-{
-public:
+class Class_005CD8B0 {
+  public:
     bool sub_005CD8B0(int a1, int a2, int a3);
     char m_pad00[0x64];
     int m_Field64; // +0x64
 };
 
-bool Class_005CD8B0::sub_005CD8B0(int a1, int a2, int a3)
-{
-    int r_eax;
+bool Class_005CD8B0::sub_005CD8B0(int a1, int a2, int a3) {
+    int result;
 
-    r_eax = sub_005A3AF0(a1, 0, 0);
-    if ((unsigned char)r_eax) {
+    result = sub_005A3AF0(a1, 0, 0);
+    if ((unsigned char)result) {
         return true;
     }
     if ((unsigned char)a1) {
-        if (this) {
-            r_eax = (int)(&m_Field64);
-        } else {
-            r_eax = 0;
-        }
-        ((Object*)sub_00430570())->sub_00430920(213, r_eax, 0);
-        if (this) {
-            r_eax = (int)(&m_Field64);
-        } else {
-            r_eax = 0;
-        }
-        ((Object*)sub_00430570())->sub_00430920(119, r_eax, 0);
+        result = this ? (int)(&m_Field64) : 0;
+        ((Object *)sub_00430570())->sub_00430920(213, result, 0);
+        result = this ? (int)(&m_Field64) : 0;
+        ((Object *)sub_00430570())->sub_00430920(119, result, 0);
         return false;
     }
-    if (this) {
-        r_eax = (int)(&m_Field64);
-    } else {
-        r_eax = 0;
-    }
-    ((Object*)sub_00430570())->sub_004309D0(213, r_eax);
-    if (this) {
-        r_eax = (int)(&m_Field64);
-    } else {
-        r_eax = 0;
-    }
-    ((Object*)sub_00430570())->sub_004309D0(119, r_eax);
+    result = this ? (int)(&m_Field64) : 0;
+    ((Object *)sub_00430570())->sub_004309D0(213, result);
+    result = this ? (int)(&m_Field64) : 0;
+    ((Object *)sub_00430570())->sub_004309D0(119, result);
     return false;
 }
 
 // ============================================================================
 // [VERIFIED] HUDTapePlayer::vfunc_44 (0x005CDAB0, 1416 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Sets up the tape player HUD screen: looks up its text and sprite parts and builds its two lists of 9 and 16 entries, each with four pictures.
 // ============================================================================
 // bin: pc
 // va: 0x005CDAB0
 // what: Sets up the tape player HUD screen: looks up its text and sprite parts and builds its two lists of 9 and 16 entries, each with four pictures.
-// tool: Claude Opus 5.5
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005CDAB0.cpp --va 0x005CDAB0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_44@HUDTapePlayer@@|vfunc_44@HUDTapePlayer@' --size 1416
+
+// origin-what: Sets up the tape player HUD screen: looks up its text and sprite parts and builds its two lists of 9 and 16 entries, each with four pictures.
+// origin-tool: Claude Opus 5.5
 
 // HUDTapePlayer::vfunc_44 (PC 0x005CDAB0, 1416 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -622,6 +611,31 @@ struct Object
     int sub_005DBF70();
 };
 
+struct Unk_005CDAB0 {
+    char pad_00[0x68];   /* off 0x0 */
+    char field_68[0x14]; /* off 0x68 */
+    int field_7C;        /* off 0x7C */
+    int field_80;        /* off 0x80 */
+    int field_84;        /* off 0x84 */
+    int field_88;        /* off 0x88 */
+    int field_8C;        /* off 0x8C */
+    int field_90;        /* off 0x90 */
+    int field_94;        /* off 0x94 */
+    int field_98;        /* off 0x98 */
+    int field_9C;        /* off 0x9C */
+    int field_A0;        /* off 0xA0 */
+    int field_A4;        /* off 0xA4 */
+    int field_A8;        /* off 0xA8 */
+    int field_AC;        /* off 0xAC */
+    int field_B0;        /* off 0xB0 */
+    int field_B4;        /* off 0xB4 */
+};
+
+struct Unk_005CDAB0_2 {
+    char pad_00[0x14]; /* off 0x0 */
+    Object field_14;   /* off 0x14 */
+};
+
 extern "C" char DAT_00751BD4[];
 extern "C" char DAT_00751BF0[];
 extern "C" char DAT_00754E18[];
@@ -668,9 +682,8 @@ extern "C" int __cdecl sub_004C0D70(...);
 extern "C" int __stdcall sub_005A3D20(int);
 extern "C" void __stdcall sub_005BC8F0(int, int);
 
-class HUDTapePlayer
-{
-public:
+class HUDTapePlayer {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -718,154 +731,159 @@ public:
     virtual bool vfunc_44(int a1);
 };
 
-bool HUDTapePlayer::vfunc_44(int a1)
-{
-    int r_eax, r_ebp, r_ebx, r_edi, r_esi, t47, t73;
+bool HUDTapePlayer::vfunc_44(int arg0) {
+    int value, value2, i;
+    Unk_005CDAB0 *self;
 
-    r_eax = a1;
-    r_esi = (int)this;
-    r_eax = sub_005A3D20(a1);
-    if ((unsigned char)r_eax) {
+    value = arg0;
+    self = (Unk_005CDAB0 *)this;
+    value = sub_005A3D20(arg0);
+    if ((unsigned char)value) {
         return true;
     }
-    r_eax = ((Object*)sub_00430570())->sub_00430580(165, 0);
-    if (r_eax == 1) {
-        DAT_00828956 = (unsigned char)r_eax;
+    value = ((Object *)sub_00430570())->sub_00430580(165, 0);
+    if (value == 1) {
+        DAT_00828956 = (unsigned char)value;
     }
-    r_eax = sub_0043CC30(DAT_007D5C74);
-    r_ebx = r_eax;
-    a1 = r_ebx;
-    r_eax = sub_00438F20(sub_004C0D70((int)DAT_00754FC8));
-    *(int*)(r_esi + 124) = r_eax;
-    r_eax = sub_00438F20(sub_004C0D70((int)DAT_00754FBC));
-    *(int*)(r_esi + 128) = r_eax;
-    r_eax = sub_00438F20(sub_004C0D70((int)DAT_00754FAC));
-    *(int*)(r_esi + 132) = r_eax;
-    r_eax = sub_00438F20(sub_004C0D70((int)DAT_00754F9C));
-    *(int*)(r_esi + 136) = r_eax;
-    r_eax = sub_00438F20(sub_004C0D70((int)DAT_00754F8C));
-    *(int*)(r_esi + 140) = r_eax;
-    r_eax = sub_00438F20(sub_004C0D70((int)DAT_00754F7C));
-    *(int*)(r_esi + 144) = r_eax;
-    r_eax = sub_00438F20(sub_004C0D70((int)DAT_00754F70));
-    *(int*)(r_esi + 148) = r_eax;
-    r_eax = sub_004C0D70((int)DAT_00754F60);
-    r_eax = sub_00438F20(r_eax);
-    *(int*)(r_esi + 152) = r_eax;
-    r_eax = sub_00438F20(sub_004C0D70((int)DAT_00754F50));
-    *(int*)(r_esi + 156) = r_eax;
-    r_eax = sub_00438F20(sub_004C0D70((int)DAT_00754F40));
-    *(int*)(r_esi + 160) = r_eax;
+    value = sub_0043CC30(DAT_007D5C74);
+    value2 = value;
+    arg0 = value2;
+    value = sub_00438F20(sub_004C0D70((int)DAT_00754FC8));
+    self->field_7C = value;
+    value = sub_00438F20(sub_004C0D70((int)DAT_00754FBC));
+    self->field_80 = value;
+    value = sub_00438F20(sub_004C0D70((int)DAT_00754FAC));
+    self->field_84 = value;
+    value = sub_00438F20(sub_004C0D70((int)DAT_00754F9C));
+    self->field_88 = value;
+    value = sub_00438F20(sub_004C0D70((int)DAT_00754F8C));
+    self->field_8C = value;
+    value = sub_00438F20(sub_004C0D70((int)DAT_00754F7C));
+    self->field_90 = value;
+    value = sub_00438F20(sub_004C0D70((int)DAT_00754F70));
+    self->field_94 = value;
+    value = sub_004C0D70((int)DAT_00754F60);
+    value = sub_00438F20(value);
+    self->field_98 = value;
+    value = sub_00438F20(sub_004C0D70((int)DAT_00754F50));
+    self->field_9C = value;
+    value = sub_00438F20(sub_004C0D70((int)DAT_00754F40));
+    self->field_A0 = value;
     {
-        int mem = sub_0043CE20(68, a1);
-        *(int*)(r_esi + 164) = mem ? (((Object*)mem)->sub_005C60A0(a1)) : 0;
-    }
-    {
-        int mem = sub_0043CE20(40, a1);
-        *(int*)(r_esi + 176) = mem ? (((Object*)mem)->sub_005C4710()) : 0;
+        int mem = sub_0043CE20(68, arg0);
+        self->field_A4 = mem ? (((Object *)mem)->sub_005C60A0(arg0)) : 0;
     }
     {
-        Object* list = (Object*)(*(int*)(r_esi + 164) + 20);
+        int mem = sub_0043CE20(40, arg0);
+        self->field_B0 = mem ? (((Object *)mem)->sub_005C4710()) : 0;
+    }
+    {
+        Object *list = &((Unk_005CDAB0_2 *)self->field_A4)->field_14;
         for (int i = 0; i < 9; i++) {
-            int mem = sub_0043CE20(68, a1);
-            list->sub_005C50B0(mem ? ((Object*)mem)->sub_005BA8E0(
-                sub_00438F20(sub_004C0D70((int)DAT_00754EFC, i + 1)),
-                sub_00438F20(sub_004C0D70((int)DAT_00754F08, i + 1)),
-                sub_00438F20(sub_004C0D70((int)DAT_00754F18, i + 1)),
-                sub_00438F20(sub_004C0D70((int)DAT_00754F28, i + 1)),
-                i) : 0);
+            int mem = sub_0043CE20(68, arg0);
+            list->sub_005C50B0(mem ? ((Object *)mem)
+                                         ->sub_005BA8E0(sub_00438F20(sub_004C0D70((int)DAT_00754EFC, i + 1)),
+                                                        sub_00438F20(sub_004C0D70((int)DAT_00754F08, i + 1)),
+                                                        sub_00438F20(sub_004C0D70((int)DAT_00754F18, i + 1)),
+                                                        sub_00438F20(sub_004C0D70((int)DAT_00754F28, i + 1)), i)
+                                   : 0);
         }
-        ((Object*)list->sub_0058E810())->sub_005C4980(sub_00438F20((int)DAT_00754EF0));
+        ((Object *)list->sub_0058E810())->sub_005C4980(sub_00438F20((int)DAT_00754EF0));
         list->sub_005C5ED0();
-        ((Object*)*(int*)(r_esi + 176))->sub_005C4CE0(sub_00438F20((int)DAT_00754ECC), sub_00438F20((int)DAT_00754EE0), ((Object*)*(int*)(r_esi + 164))->sub_005DBF70(), 9, 0);
-        ((Object*)*(int*)(r_esi + 164))->sub_005C5320();
+        ((Object *)self->field_B0)
+            ->sub_005C4CE0(sub_00438F20((int)DAT_00754ECC), sub_00438F20((int)DAT_00754EE0),
+                           ((Object *)self->field_A4)->sub_005DBF70(), 9, 0);
+        ((Object *)self->field_A4)->sub_005C5320();
     }
     {
-        int mem = sub_0043CE20(68, a1);
-        *(int*)(r_esi + 168) = mem ? (((Object*)mem)->sub_005C60A0(a1)) : 0;
+        int mem = sub_0043CE20(68, arg0);
+        self->field_A8 = mem ? (((Object *)mem)->sub_005C60A0(arg0)) : 0;
     }
     {
-        int mem = sub_0043CE20(40, a1);
-        *(int*)(r_esi + 180) = mem ? (((Object*)mem)->sub_005C4710()) : 0;
+        int mem = sub_0043CE20(40, arg0);
+        self->field_B4 = mem ? (((Object *)mem)->sub_005C4710()) : 0;
     }
     {
-        Object* list = (Object*)(*(int*)(r_esi + 168) + 20);
+        Object *list = &((Unk_005CDAB0_2 *)self->field_A8)->field_14;
         for (int i = 0; i < 16; i++) {
-            int mem = sub_0043CE20(68, a1);
-            list->sub_005C50B0(mem ? ((Object*)mem)->sub_005BA8E0(
-                sub_00438F20(sub_004C0D70((int)DAT_00754E78, i + 1)),
-                sub_00438F20(sub_004C0D70((int)DAT_00754E88, i + 1)),
-                sub_00438F20(sub_004C0D70((int)DAT_00754E9C, i + 1)),
-                sub_00438F20(sub_004C0D70((int)DAT_00754EB0, i + 1)),
-                i) : 0);
+            int mem = sub_0043CE20(68, arg0);
+            list->sub_005C50B0(mem ? ((Object *)mem)
+                                         ->sub_005BA8E0(sub_00438F20(sub_004C0D70((int)DAT_00754E78, i + 1)),
+                                                        sub_00438F20(sub_004C0D70((int)DAT_00754E88, i + 1)),
+                                                        sub_00438F20(sub_004C0D70((int)DAT_00754E9C, i + 1)),
+                                                        sub_00438F20(sub_004C0D70((int)DAT_00754EB0, i + 1)), i)
+                                   : 0);
         }
-        ((Object*)list->sub_0058E810())->sub_005C4980(sub_00438F20((int)DAT_00754E68));
+        ((Object *)list->sub_0058E810())->sub_005C4980(sub_00438F20((int)DAT_00754E68));
         list->sub_005C5ED0();
-        ((Object*)*(int*)(r_esi + 180))->sub_005C4CE0(sub_00438F20((int)DAT_00754E3C), sub_00438F20((int)DAT_00754E54), ((Object*)*(int*)(r_esi + 168))->sub_005DBF70(), 16, 0);
-        ((Object*)*(int*)(r_esi + 168))->sub_005C5320();
+        ((Object *)self->field_B4)
+            ->sub_005C4CE0(sub_00438F20((int)DAT_00754E3C), sub_00438F20((int)DAT_00754E54),
+                           ((Object *)self->field_A8)->sub_005DBF70(), 16, 0);
+        ((Object *)self->field_A8)->sub_005C5320();
     }
     sub_004922D0((int)DAT_00754E20, 0, 0, 0, -1);
-    ((Object*)r_esi)->sub_005BC8F0(-1, 2);
+    ((Object *)self)->sub_005BC8F0(-1, 2);
     if (DAT_00828958 == 3) {
-        r_eax = DAT_007D5C94;
-        if (r_eax == 13) {
-            ((Object*)r_esi)->sub_005BC8F0(-1, 1);
-            ((Object*)r_esi)->sub_005BA440(2);
-            r_edi = 0;
-            if (DAT_007D5C90 <= 0) goto L_4DF;
-            do {
-                ((Object*)r_esi)->sub_005BA500(1, 0, 0);
-                r_edi += 1;
-            } while (r_edi < DAT_007D5C90);
-            goto L_4DF;
+        value = DAT_007D5C94;
+        if (value == 13) {
+            ((Object *)self)->sub_005BC8F0(-1, 1);
+            ((Object *)self)->sub_005BA440(2);
+            i = 0;
+            if (DAT_007D5C90 > 0) {
+                do {
+                    ((Object *)self)->sub_005BA500(1, 0, 0);
+                    i += 1;
+                } while (i < DAT_007D5C90);
+            }
+        } else {
+            ((Object *)self)->sub_005BC8F0(value, 1);
+            ((Object *)self)->sub_005BA440(1);
+            i = 0;
+            if (DAT_007D5C94 > 0) {
+                do {
+                    ((Object *)self)->sub_005BA500(1, 0, 0);
+                    i += 1;
+                } while (i < DAT_007D5C94);
+            }
+            i = 0;
+            if (DAT_007D5C90 >= 0) {
+                do {
+                    ((Object *)self)->sub_005BA500(1, 0, 0);
+                    i += 1;
+                } while (i <= DAT_007D5C90);
+            }
         }
-        ((Object*)r_esi)->sub_005BC8F0(r_eax, 1);
-        ((Object*)r_esi)->sub_005BA440(1);
-        r_edi = 0;
-        if (DAT_007D5C94 > 0) {
-            do {
-                ((Object*)r_esi)->sub_005BA500(1, 0, 0);
-                r_edi += 1;
-            } while (r_edi < DAT_007D5C94);
-        }
-        r_edi = 0;
-        if (DAT_007D5C90 < 0) goto L_4DF;
-        do {
-            ((Object*)r_esi)->sub_005BA500(1, 0, 0);
-            r_edi += 1;
-        } while (r_edi <= DAT_007D5C90);
-        goto L_4DF;
-    }
-    r_eax = DAT_007D5C9C;
-    if (r_eax == 13) {
-        ((Object*)r_esi)->sub_005BC8F0(-1, 1);
-        ((Object*)r_esi)->sub_005BA440(2);
-        goto L_4DF;
-    }
-    ((Object*)r_esi)->sub_005BC8F0(r_eax, 1);
-    ((Object*)r_esi)->sub_005BA440(1);
-    r_edi = 0;
-    if (DAT_007D5C9C > 0) {
-        do {
-            ((Object*)r_esi)->sub_005BA500(1, 0, 0);
-            r_edi += 1;
-        } while (r_edi < DAT_007D5C9C);
-    }
-L_4DF:
-    r_eax = DAT_00828960;
-    ((Object*)r_esi)->sub_005BA0A0(r_eax);
-    int mem5 = sub_0043CE20(76, a1);
-    r_eax = mem5 ? (((Object*)mem5)->sub_005C45F0()) : 0;
-    *(int*)(r_esi + 172) = r_eax;
-    ((Object*)r_eax)->sub_005C4670(1, 1, 0);
-    ((Object*)*(int*)(r_esi + 172))->sub_005C4700(r_esi + 104);
-    if (DAT_00828954) {
-        ((Object*)*(int*)(r_esi + 144))->vfunc_39((int)DAT_00751BF0, 0, 0);
     } else {
-        ((Object*)*(int*)(r_esi + 144))->vfunc_39((int)DAT_00751BD4, 0, 0);
+        value = DAT_007D5C9C;
+        if (value == 13) {
+            ((Object *)self)->sub_005BC8F0(-1, 1);
+            ((Object *)self)->sub_005BA440(2);
+        } else {
+            ((Object *)self)->sub_005BC8F0(value, 1);
+            ((Object *)self)->sub_005BA440(1);
+            i = 0;
+            if (DAT_007D5C9C > 0) {
+                do {
+                    ((Object *)self)->sub_005BA500(1, 0, 0);
+                    i += 1;
+                } while (i < DAT_007D5C9C);
+            }
+        }
+    }
+    value = DAT_00828960;
+    ((Object *)self)->sub_005BA0A0(value);
+    int mem5 = sub_0043CE20(76, arg0);
+    value = mem5 ? (((Object *)mem5)->sub_005C45F0()) : 0;
+    self->field_AC = value;
+    ((Object *)value)->sub_005C4670(1, 1, 0);
+    ((Object *)self->field_AC)->sub_005C4700((int)&self->field_68);
+    if (DAT_00828954) {
+        ((Object *)self->field_90)->vfunc_39((int)DAT_00751BF0, 0, 0);
+    } else {
+        ((Object *)self->field_90)->vfunc_39((int)DAT_00751BD4, 0, 0);
     }
     sub_004A44D0((int)DAT_00754E18);
-    ((Object*)sub_00430570())->sub_004310C0(154, 0, 0);
+    ((Object *)sub_00430570())->sub_004310C0(154, 0, 0);
     return false;
 }
 
@@ -1136,13 +1154,16 @@ bool HUDTapePlayer::sub_005A44F0(bool autoVisible)
 
 // ============================================================================
 // [VERIFIED] HUDTapePlayer::vfunc_61 (0x005CE350, 120 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005CE350.cpp --va 0x005CE350 --bin pc --match 'vfunc_61@HUDTapePlayer@@|vfunc_61@HUDTapePlayer@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005CE350
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005CE350.cpp --va 0x005CE350 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_61@HUDTapePlayer@@|vfunc_61@HUDTapePlayer@' --size 120
+
 // unit: same source as xb 0x001A1970 (HUDTapePlayer::vfunc_61): its verified C++ with the addresses renamed; the PC row gives other bytes than the Xbox one (portal/scripts/families/pc_port_at.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // HUDTapePlayer::vfunc_61 (0x001A1970, 122 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -1235,12 +1256,9 @@ public:
 
 void HUDTapePlayer::vfunc_61(int a1, bool a2, bool a3)
 {
-    int t1;
-
-    t1 = DAT_00828960;
     DAT_00828958 = 1;
     if (DAT_00828960) {
-        sub_005BA0A0(t1);
+        sub_005BA0A0(DAT_00828960);
     }
     if (m_FieldA4) {
         m_FieldA4->sub_005C5320();

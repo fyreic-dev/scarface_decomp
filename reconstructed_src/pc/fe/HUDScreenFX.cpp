@@ -67,18 +67,19 @@ void Obj_005CC0B0::sub_005CC0B0()
 
 // ============================================================================
 // [VERIFIED] HUDScreenFX::vfunc_35 (0x005CC170, 131 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005CC170
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005CC170.cpp --va 0x005CC170 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_35@HUDScreenFX@@|vfunc_35@HUDScreenFX@' --size 131
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_005CC170 (PC 0x005CC170, 131 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -104,36 +105,34 @@ extern "C" int __cdecl sub_0043CE20(int, int);
 extern "C" void __cdecl sub_0043CE70(int);
 extern "C" int __stdcall sub_005A3AF0(int, int, int);
 
-class Class_005CC170
-{
-public:
-    bool sub_005CC170(int a1, int a2, int a3);
-    char m_pad00[0x78];
-    int m_Field78; // +0x78
-    char m_pad7C[0xC];
-    int m_Field88; // +0x88
-    int m_Field8C; // +0x8C
+class Class_005CC170 {
+  public:
+    bool sub_005CC170(int arg0, int arg1, int arg2);
+    char m_pad00[0x78]; /* off 0x0 */
+    int m_Field78;      /* off 0x78 */
+    char m_pad7C[0xC];  /* off 0x7C */
+    int m_Field88;      /* off 0x88 */
+    int m_Field8C;      /* off 0x8C */
 };
 
-bool Class_005CC170::sub_005CC170(int a1, int a2, int a3)
-{
-    int r_eax, t5;
+bool Class_005CC170::sub_005CC170(int arg0, int arg1, int arg2) {
+    int result;
+    int ptr;
 
-    r_eax = a2;
-    r_eax = sub_005A3AF0(a1, a2, 0);
-    if ((unsigned char)r_eax) {
+    result = sub_005A3AF0(arg0, arg1, 0);
+    if ((unsigned char)result) {
         return true;
     }
-    if ((unsigned char)a1) {
+    if ((unsigned char)arg0) {
         int mem1 = sub_0043CE20(60, 7);
-        r_eax = mem1 ? (((Object*)mem1)->sub_005DAF00(m_Field88, 2, 1, 1)) : 0;
-        t5 = m_Field78;
-        m_Field8C = r_eax;
-        ((Object*)t5)->vfunc_17(0);
+        result = mem1 ? (((Object *)mem1)->sub_005DAF00(m_Field88, 2, 1, 1)) : 0;
+        ptr = m_Field78;
+        m_Field8C = result;
+        ((Object *)ptr)->vfunc_17(0);
         return false;
     }
-    r_eax = m_Field8C;
-    sub_0043CE70(r_eax);
+    result = m_Field8C;
+    sub_0043CE70(result);
     m_Field8C = 0;
     return false;
 }

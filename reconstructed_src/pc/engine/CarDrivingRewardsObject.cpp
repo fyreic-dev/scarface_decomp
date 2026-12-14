@@ -104,35 +104,33 @@ CarDrivingRewardsObject* CarDrivingRewardsObject::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] CarDrivingRewardsObject::vfunc_29 (0x0063BEB0, 68 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// Same machine code as CarDrivingRewardsObject::vfunc_29 (0x0021CC00), which was matched first;
-// its addresses and names were swapped for this function's.
-// CarDrivingRewardsObject::vfunc_29 (0x0063BEB0, 68 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// bin: pc
+// va: 0x0063BEB0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0063BEB0.cpp --va 0x0063BEB0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_29@CarDrivingRewardsObject@@|vfunc_29@CarDrivingRewardsObject@' --size 68
 
-struct Field1CC
-{
+// CarDrivingRewardsObject::vfunc_29 (0x0063BEB0, 68 bytes)
+
+struct Field1CC {
     void sub_004E7C10(int);
 };
 
-struct Field30
-{
+struct Field30 {
     int sub_004979A0();
     int sub_004E6DA0();
 };
 
-struct Object
-{
+struct Object {
     void sub_004E7170(int, int);
 };
 
 extern "C" void __cdecl sub_0063BDC0(int);
 
-class CarDrivingRewardsObject
-{
-public:
+class CarDrivingRewardsObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -169,14 +167,13 @@ public:
     Field1CC m_Field1CC; // +0x1CC
 };
 
-void CarDrivingRewardsObject::vfunc_29(int a1)
-{
-    int t2;
+void CarDrivingRewardsObject::vfunc_29(int a1) {
+    int value;
 
     if (m_Field30.sub_004979A0()) {
-        t2 = m_Field30.sub_004E6DA0();
-        sub_0063BDC0(t2);
-        ((Object*)t2)->sub_004E7170(a1, (int)this);
+        value = m_Field30.sub_004E6DA0();
+        sub_0063BDC0(value);
+        ((Object *)value)->sub_004E7170(a1, (int)this);
     }
     m_Field1CC.sub_004E7C10(a1);
 }

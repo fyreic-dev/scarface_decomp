@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AirplaneLocomotion.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AirplaneLocomotion.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 8 functions matched (62.50%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -11,20 +11,19 @@
 
 // ============================================================================
 // [VERIFIED] AirplaneLocomotion::vfunc_03 (0x004C1CE0, 93 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_004C1CE0.cpp --va 0x004C1CE0 --bin pc --match 'vfunc_03@AirplaneLocomotion@@|vfunc_03@AirplaneLocomotion@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x004C1CE0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004C1CE0.cpp --va 0x004C1CE0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@AirplaneLocomotion@@|vfunc_03@AirplaneLocomotion@' --size 93
+
 // unit: same source as xb 0x0009B300 (AirplaneLocomotion::vfunc_03): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as AirplaneLocomotion::vfunc_05 (Proto 0x0008FBC0), which was matched first;
 // its addresses and names were swapped for this function's.
-
-// AirplaneLocomotion::vfunc_03 (Proto 0x0009B300, 94 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 struct Field08
 {
@@ -63,24 +62,21 @@ public:
 
 void AirplaneLocomotion::vfunc_03()
 {
-    int t6, t7;
+    int value0;
+    int value1;
 
     sub_005E1BB0();
     if (m_Field08->sub_004C1B50()) {
         m_Field18.sub_004D7AB0();
     }
     m_Field0C.sub_004D7AB0();
-    if (!m_Field04) goto L_5C;
-    if (!m_Field08) goto L_5C;
-    t6 = m_Field08->sub_004E5D20();
-    t7 = m_Field08->sub_004C1BE0();
-    if (t6) {
-        if (!t7) goto L_5B;
-        m_Field24.sub_004E0330(t6, t7, m_Field04 + 52);
+    if (m_Field04 && m_Field08) {
+        value0 = m_Field08->sub_004E5D20();
+        value1 = m_Field08->sub_004C1BE0();
+        if (value0 && value1) {
+            m_Field24.sub_004E0330(value0, value1, m_Field04 + 0x34);
+        }
     }
-L_5B:
-L_5C:
-    ;
 }
 
 // ============================================================================
@@ -149,8 +145,14 @@ bool AirplaneLocomotion::vfunc_05(int a1)
 
 // ============================================================================
 // [VERIFIED] AirplaneLocomotion::vfunc_04 (0x004C2040, 41 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x004C2040
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004C2040.cpp --va 0x004C2040 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@AirplaneLocomotion@@|vfunc_04@AirplaneLocomotion@' --size 41
+
 // Same machine code as AirplaneLocomotion::vfunc_04 (0x0009B630), which was matched first;
 // its addresses and names were swapped for this function's.
 // AirplaneLocomotion::vfunc_04 (0x004C2040, 41 bytes)
@@ -185,18 +187,90 @@ public:
 
 int AirplaneLocomotion::vfunc_04()
 {
-    int r_eax;
+    int result;
 
     sub_005E1BB0();
     if (m_Field08) {
         m_Field08->sub_004C1A60();
     }
-    r_eax = m_Field04;
-    if (r_eax) {
-        r_eax += 100;
-        r_eax = m_Field24.sub_004DD8F0(r_eax);
+    result = m_Field04;
+    if (result) {
+        result += 100;
+        result = m_Field24.sub_004DD8F0(result);
     }
-    return r_eax;
+    return result;
+}
+
+// ============================================================================
+// [VERIFIED] AirplaneLocomotion::vfunc_10 (0x004C2970, 83 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When linked flags allow, scales a stored float and passes it to a linked range mapper, then returns the local flag.
+// ============================================================================
+// bin: pc
+// va: 0x004C2970
+// what: When linked flags allow, scales a stored float and passes it to a linked range mapper, then returns the local flag.
+// tool: gpt-6.1-sol
+// how: read
+
+class W_004CD250
+{
+public:
+    void sub_004CD250(float v);
+};
+
+struct X_004C2970
+{
+    char pad[0x50];
+    float m_Field50;
+};
+
+struct M_004C2970
+{
+    char pad[0x28];
+    X_004C2970* m_Field28;
+    char pad2[0x5ba - 0x2c];
+    unsigned char m_Field5BA;
+};
+
+struct A_004C2970
+{
+    char pad[0x10];
+    W_004CD250* m_Field10;
+};
+
+class O_004C2970
+{
+public:
+    A_004C2970* sub_004C1B20();
+};
+
+extern "C" float DAT_0073c464;
+
+class Class_004C2970
+{
+public:
+    unsigned char sub_004C2970();
+    char pad[4];
+    M_004C2970* m_Field04;
+    O_004C2970* m_Field08;
+    char pad2[0x50 - 0x0C];
+    unsigned char m_Field50;
+};
+
+unsigned char Class_004C2970::sub_004C2970()
+{
+    if (m_Field08 && m_Field04 && m_Field04->m_Field5BA && m_Field50)
+    {
+        A_004C2970* r = m_Field08->sub_004C1B20();
+        X_004C2970* x = m_Field04->m_Field28;
+        if (r && x && r->m_Field10)
+        {
+            double v = x->m_Field50;
+            v *= DAT_0073c464;
+            r->m_Field10->sub_004CD250((float)v);
+        }
+    }
+    return m_Field50;
 }
 
 // ============================================================================
@@ -225,5 +299,76 @@ AirplaneLocomotion* AirplaneLocomotion::vfunc_00(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] AirplaneLocomotion::vfunc_02 (0x004C2B20, 130 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies a linked four-float block and, when both linked lookups succeed, updates embedded state using transform data and a byte flag.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004C2B20.cpp --va 0x004C2B20 --bin pc --match sub_004C2B20@Obj
+// bin: pc
+// what: Copies a linked four-float block and, when both linked lookups succeed, updates embedded state using transform data and a byte flag.
+// va: 0x004C2B20
+// tool: gpt-6.1-sol
+// how: read
+
+struct Block{float x,y,z,w;Block&operator=(const Block&p){x=p.x;y=p.y;z=p.z;w=p.w;return*this;}};
+
+class Y {
+public:
+  int sub_004E5D20();
+  void* sub_004C1BE0();
+};
+
+class W {
+public:
+  void sub_004E03D0(void* p, void* q, unsigned char r);
+};
+
+class Obj {
+public:
+  void sub_004C2B20(int a1);
+  void sub_00438400(int a);
+};
+
+struct Unk_004C2B20 {
+  char pad_00[0x4];   /* off 0x0 */
+  void* field_04;     /* off 0x4 */
+  void* field_08;     /* off 0x8 */
+  char pad_0c[0x18];  /* off 0xc */
+  char field_24;      /* off 0x24 */
+  char pad_25[0x3];   /* off 0x25 */
+  Block field_28;     /* off 0x28 */
+};
+
+struct Unk_004C2B20_2 {
+  char pad_00[0x34];      /* off 0x0 */
+  char field_34[0x4];     /* off 0x34 */
+  char pad_38[0x4f5];     /* off 0x38 */
+  unsigned char field_52d; /* off 0x52d */
+  char pad_52e[0x2];      /* off 0x52e */
+  Block field_530;        /* off 0x530 */
+};
+
+void Obj::sub_004C2B20(int a1) {
+  Unk_004C2B20 *self = (Unk_004C2B20 *)this;
+  sub_00438400(a1);
+  Unk_004C2B20_2 *eax = (Unk_004C2B20_2 *)self->field_04;
+  if (eax) {
+    self->field_28 = eax->field_530;
+    self->field_28.w = eax->field_530.w;
+  }
+  if (self->field_04 != 0) {
+    if (self->field_08 != 0) {
+      int edi = ((Y *)self->field_08)->sub_004E5D20();
+      void *r = ((Y *)self->field_08)->sub_004C1BE0();
+      if (edi && r) {
+        Unk_004C2B20_2 *ecx = (Unk_004C2B20_2 *)self->field_04;
+        unsigned char dl = ecx->field_52d;
+        ((W *)&self->field_24)->sub_004E03D0(ecx->field_34, r, dl);
+      }
+    }
+  }
 }
 

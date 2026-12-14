@@ -9,36 +9,60 @@
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtReadPixels::vfunc_01 (0x00649D20, 53 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x00649D20
-// what: 
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00649D20.cpp --va 0x00649D20 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@d3dExtReadPixels@pure3d@@|vfunc_01@d3dExtReadPixels@pure3d@' --size 53
 
-// pure3d::d3dExtReadPixels::vfunc_01 (PC 0x00649D20, 53 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// origin-what:
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
-struct Object
-{
+struct Object {
     void sub_006532D0(int, int, int, int);
+};
+
+struct Unk_00649D20 {
+    int unk00; /* off 0x0 */
+    int unk04; /* off 0x4 */
+    int unk08; /* off 0x8 */
+    int unk0C; /* off 0xC */
+};
+
+struct Unk_00649D20_2 {
+    char pad_00[0x21C]; /* off 0x0 */
+    void *unk21C;       /* off 0x21C */
 };
 
 namespace pure3d {
 
-class d3dExtReadPixels
-{
-public:
+class d3dExtReadPixels {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01(int a1, int a2, int a3);
     int m_Field04; // +0x04
 };
 
-void d3dExtReadPixels::vfunc_01(int a1, int a2, int a3)
-{
-    ((Object*)*(int*)(m_Field04 + 540))->sub_006532D0(a3, ((*(int*)(a2 + 12) - *(int*)(a2 + 4)) * (*(int*)(a2 + 8) - *(int*)a2)) + ((*(int*)(a2 + 12) - *(int*)(a2 + 4)) * (*(int*)(a2 + 8) - *(int*)a2)) + ((*(int*)(a2 + 12) - *(int*)(a2 + 4)) * (*(int*)(a2 + 8) - *(int*)a2)) + ((*(int*)(a2 + 12) - *(int*)(a2 + 4)) * (*(int*)(a2 + 8) - *(int*)a2)), a2, a1);
+void d3dExtReadPixels::vfunc_01(int arg0, int arg1, int arg2) {
+    Unk_00649D20_2 *owner;
+    Object *obj;
+    Unk_00649D20 *rect;
+    int width;
+    int height;
+    int area;
+    int total;
+
+    owner = (Unk_00649D20_2 *)m_Field04;
+    obj = (Object *)owner->unk21C;
+    rect = (Unk_00649D20 *)arg1;
+    width = rect->unk0C - rect->unk04;
+    height = rect->unk08 - rect->unk00;
+    area = width * height;
+    total = area + area + area + area;
+    obj->sub_006532D0(arg2, total, arg1, arg0);
 }
 
-}
+} // namespace pure3d
 

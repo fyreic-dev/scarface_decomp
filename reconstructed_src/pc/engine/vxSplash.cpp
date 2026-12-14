@@ -9,13 +9,17 @@
 
 // ============================================================================
 // [VERIFIED] vxSplash::vfunc_00 (0x004F7AF0, 73 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x004F7AF0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004F7AF0.cpp --va 0x004F7AF0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@vxSplash@@|vfunc_00@vxSplash@' --size 73
+
 // Same machine code as vxSplash::vfunc_00 (0x002332C0), which was matched first;
 // its addresses and names were swapped for this function's.
 // vxSplash::vfunc_00 (0x004F7AF0, 73 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 struct Object
 {
@@ -37,17 +41,17 @@ public:
 
 vxSplash* vxSplash::vfunc_00(int a1)
 {
-    int t1, t3;
+    int value, ptr;
 
-    t1 = m_Field04;
+    value = m_Field04;
     *(int*)this = (int)DAT_0073E7DC;
     if (m_Field04) {
-        sub_0043CE70(t1);
+        sub_0043CE70(value);
         m_Field04 = 0;
     }
-    t3 = m_Field0C;
+    ptr = m_Field0C;
     if (m_Field0C) {
-        ((Object*)t3)->vfunc_01();
+        ((Object*)ptr)->vfunc_01();
         m_Field0C = 0;
     }
     if (a1 & 1) {

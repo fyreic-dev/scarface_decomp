@@ -72,8 +72,14 @@ int CompletionEventRequest::vfunc_06()
 
 // ============================================================================
 // [VERIFIED] core::CompletionEventRequest::vfunc_00 (0x006E4400, 74 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006E4400
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006E4400.cpp --va 0x006E4400 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@CompletionEventRequest@core@@|vfunc_00@CompletionEventRequest@core@' --size 74
+
 // Same machine code as core::CompletionEventRequest::vfunc_00 (Proto 0x0026CE10), which was matched first;
 // its addresses and names were swapped for this function's.
 // core::CompletionEventRequest::vfunc_00 (Proto 0x006E4400, 74 bytes)
@@ -109,11 +115,11 @@ public:
 
 CompletionEventRequest* CompletionEventRequest::vfunc_00(int a1)
 {
-    int t1;
+    int value;
 
-    t1 = m_Field0C;
+    value = m_Field0C;
     *(int*)this = (int)DAT_00771CB8;
-    ((Object*)t1)->vfunc_01();
+    ((Object*)value)->vfunc_01();
     *(int*)this = (int)DAT_00771C98;
     if (a1 & 1) {
         sub_006DF080((int)DAT_0085CDDC);

@@ -47,17 +47,16 @@ void pddiObject::Release()
 
 // ============================================================================
 // [VERIFIED] Animation360Action::vfunc_08 (0x00415020, 81 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00415020.cpp --va 0x00415020 --bin pc --match 'vfunc_08@Animation360Action@@|vfunc_08@Animation360Action@'
 // bin: pc
 // va: 0x00415020
-// unit: byte twin of xb 0x000E1050 (Animation360Action::vfunc_08): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00415020.cpp --va 0x00415020 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@Animation360Action@@|vfunc_08@Animation360Action@' --size 81
 
-// Animation360Action::vfunc_08 (0x000E1050, 81 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// unit: byte twin of xb 0x000E1050 (Animation360Action::vfunc_08): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 struct Field10
 {
@@ -92,18 +91,15 @@ public:
 
 void Animation360Action::vfunc_08()
 {
-    int t4, t5;
+    int value;
 
     m_Field10->sub_0040AA60();
     m_Field10->sub_0040AAE0(0);
-    t4 = sub_00443A00(m_Field0C);
-    t5 = DAT_00825A78;
-    if (DAT_00825A78) {
-        if (t4 != t5) goto L_3A;
-        ((Object*)t4)->sub_00576330(16);
+    value = sub_00443A00(m_Field0C);
+    if (DAT_00825A78 && value == DAT_00825A78) {
+        ((Object*)value)->sub_00576330(16);
         return;
     }
-L_3A:
     ((Object*)sub_00443A00(m_Field0C))->sub_00576330(21);
 }
 

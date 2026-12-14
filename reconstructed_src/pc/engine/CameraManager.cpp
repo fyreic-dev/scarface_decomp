@@ -93,18 +93,21 @@ void Object::sub_0055F2B0(int arg) {
 
 // ============================================================================
 // [VERIFIED] CameraManager::vfunc_09 (0x00560210, 312 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x00560210
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00560210.cpp --va 0x00560210 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_09@CameraManager@@|vfunc_09@CameraManager@' --size 312
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_00560210 (PC 0x00560210, 312 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -158,78 +161,99 @@ extern "C" void __stdcall sub_00401A90(int, int, int, int);
 extern "C" void __cdecl sub_00420830(int, int);
 extern "C" int __cdecl sub_00443A00(int);
 
-class Class_00560210
-{
-public:
+// object reached through a slot table entry: field at 0x84
+struct Unk_00560210_2 {
+    char pad_00[0x84]; /* off 0x0 */
+    int unk84;         /* off 0x84 */
+};
+
+// subobject at +0x48 of the object returned by sub_00636650: field at 0x20
+struct Unk_00560210_4 {
+    char pad_00[0x20]; /* off 0x0 */
+    int unk20;         /* off 0x20 */
+};
+
+// object returned by sub_00636650: its +0x48 subobject is queried
+struct Unk_00560210_3 {
+    char pad_00[0x48];    /* off 0x0 */
+    Unk_00560210_4 unk48; /* off 0x48 */
+};
+
+class Class_00560210 {
+  public:
     void sub_00560210(int a1);
     void sub_0055F5A0(int);
     void sub_0055F600(int);
     int sub_0055F7D0(int);
     void sub_0055F9B0(int, int, int);
     void sub_00560150();
-    char m_pad00[0x30];
-    int m_Field30; // +0x30
-    char m_pad34[0x8C];
-    int m_FieldC0; // +0xC0
-    char m_padC4[0x24];
-    int m_FieldE8; // +0xE8
-    char m_padEC[0x12];
-    unsigned char m_FieldFE; // +0xFE
+    char pad_00[0x30];   /* off 0x0 */
+    int unk30;           /* off 0x30 */
+    char pad_34[0x8C];   /* off 0x34 */
+    int unkC0;           /* off 0xC0 */
+    int unkC4[9];        /* off 0xC4 */
+    int unkE8;           /* off 0xE8 */
+    char padEC[0x12];    /* off 0xEC */
+    unsigned char unkFE; /* off 0xFE */
 };
 
-void Class_00560210::sub_00560210(int a1)
-{
-    char local_18[24];
-    int r_eax, r_ebp, r_ebx, r_edi;
+void Class_00560210::sub_00560210(int a1) {
+    Class_00560210 *self = this;
+    char buf[24];
+    int ptr;
+    int value;
+    int value_b;
+    Unk_00560210_2 *child;
+    Unk_00560210_3 *obj;
+    Unk_00560210_4 *sub;
 
-    if (m_FieldFE) {
-        r_edi = m_Field30;
+    if (self->unkFE) {
+        ptr = self->unk30;
     } else {
-        r_eax = m_FieldE8;
-        if (r_eax < 0) goto L_130;
-        if (r_eax >= 9) goto L_130;
-        r_edi = *(int*)((int)this + (r_eax * 4) + 196);
+        value = self->unkE8;
+        if (value < 0 || value >= 9) {
+            ptr = 0;
+        } else {
+            ptr = self->unkC4[value];
+        }
     }
-    if (!r_edi) goto L_130;
-    ((Object*)r_edi)->vfunc_09(a1);
-    ((Object*)r_edi)->sub_00561590();
-    sub_0055F5A0(*(int*)(r_edi + 132));
-    r_eax = ((Object*)r_edi)->vfunc_41();
-    if (!((unsigned char)r_eax)) goto L_124;
-    r_ebp = (int)(&m_FieldC0);
-    r_ebx = 0;
-    r_eax = sub_00443A00(m_FieldC0);
-    if (!r_eax) goto L_C8;
-    r_eax = sub_00443A00(*(int*)r_ebp);
-    if (r_eax) {
-        r_eax = ((Object*)r_eax)->sub_00636650();
-        if (!r_eax) goto L_BF;
-        r_eax += 72;
-        if (!r_eax) goto L_BF;
-        r_ebx = *(int*)(r_eax + 32);
-        if (!r_ebx) goto L_BF;
-        sub_00420830(r_ebx, 0);
-        goto L_C8;
+    if (ptr) {
+        child = (Unk_00560210_2 *)ptr;
+        ((Object *)ptr)->vfunc_09(a1);
+        ((Object *)ptr)->sub_00561590();
+        sub_0055F5A0(child->unk84);
+        value = ((Object *)ptr)->vfunc_41();
+        if ((unsigned char)value) {
+            value_b = 0;
+            if (sub_00443A00(self->unkC0)) {
+                value = sub_00443A00(self->unkC0);
+                if (value) {
+                    obj = (Unk_00560210_3 *)((Object *)value)->sub_00636650();
+                    if (obj) {
+                        sub = &obj->unk48;
+                        if (sub)
+                            value_b = sub->unk20;
+                    }
+                }
+                if (value_b) {
+                    sub_00420830(value_b, 0);
+                } else {
+                    ((Object *)&self->unkC0)->sub_004BF5B0(0);
+                }
+            }
+            sub_00401A90((int)buf, 12, 2, (int)sub_0046D130);
+            value = ((Object *)ptr)->vfunc_42((int)buf);
+            if (value <= 0) {
+                value = sub_0055F7D0((int)buf);
+            }
+            sub_0055F9B0(value, (int)buf, a1);
+            sub_00560150();
+            if (value_b) {
+                sub_00420830(value_b, 1);
+            }
+        }
+        sub_0055F600(a1);
     }
-L_BF:
-    ((Object*)r_ebp)->sub_004BF5B0(0);
-L_C8:
-    r_eax = (int)(&local_18);
-    sub_00401A90(r_eax, 12, 2, (int)sub_0046D130);
-    r_eax = (int)(&local_18);
-    r_eax = ((Object*)r_edi)->vfunc_42(r_eax);
-    if (r_eax <= 0) {
-        r_eax = sub_0055F7D0((int)(&local_18));
-    }
-    sub_0055F9B0(r_eax, (int)(&local_18), a1);
-    sub_00560150();
-    if (r_ebx) {
-        sub_00420830(r_ebx, 1);
-    }
-L_124:
-    sub_0055F600(a1);
-L_130:
-    ;
 }
 
 // ============================================================================

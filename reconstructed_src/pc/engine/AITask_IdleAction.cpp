@@ -75,24 +75,31 @@ void AITask_IdleAction::vfunc_42()
 
 // ============================================================================
 // [VERIFIED] AITask_IdleAction::vfunc_37 (0x005101B0, 52 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005101B0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005101B0.cpp --va 0x005101B0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_37@AITask_IdleAction@@|vfunc_37@AITask_IdleAction@' --size 52
+
 // Same machine code as AITask_IdleAction::vfunc_37 (0x00107870), which was matched first;
 // its addresses and names were swapped for this function's.
 // AITask_IdleAction::vfunc_37 (0x005101B0, 52 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_0051F8E0();
+};
+
+struct Unk_005101B0 {
+    char pad_00[0x154]; /* off 0x0 */
+    Object *unk154;     /* off 0x154 */
 };
 
 extern "C" void __cdecl sub_00511EC0(int);
 
-class AITask_IdleAction
-{
-public:
+class AITask_IdleAction {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -138,19 +145,15 @@ public:
     int m_Field170; // +0x170
 };
 
-void AITask_IdleAction::vfunc_37()
-{
-    int r_eax;
+void AITask_IdleAction::vfunc_37() {
+    Unk_005101B0 *ptr;
+    Object *obj;
 
-    if (this) {
-        r_eax = (int)(&m_Field54);
-    } else {
-        r_eax = 0;
-    }
-    sub_00511EC0(r_eax);
+    sub_00511EC0(this ? (int)&m_Field54 : 0);
     m_Field170 = 0;
-    r_eax = sub_0050D6C0();
-    ((Object*)*(int*)(r_eax + 340))->sub_0051F8E0();
+    ptr = (Unk_005101B0 *)sub_0050D6C0();
+    obj = ptr->unk154;
+    obj->sub_0051F8E0();
 }
 
 // ============================================================================

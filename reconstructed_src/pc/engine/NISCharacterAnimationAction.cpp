@@ -11,21 +11,20 @@
 
 // ============================================================================
 // [VERIFIED] NISCharacterAnimationAction::vfunc_08 (0x0058FC70, 76 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0058FC70
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0058FC70.cpp --va 0x0058FC70 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@NISCharacterAnimationAction@@|vfunc_08@NISCharacterAnimationAction@' --size 76
+
 // Same machine code as NISCharacterAnimationAction::vfunc_08 (0x0017EC30), which was matched first;
 // its addresses and names were swapped for this function's.
-// bin: xb
-// va: 0x0058FC70
-// what: 
-// tool: the portal's starter code (no AI)
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
-// NISCharacterAnimationAction::vfunc_08 (0x0058FC70, 76 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
+struct Unk_0058FC70_5 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -35,12 +34,37 @@ struct Object
     virtual void vfunc_06();
     virtual void vfunc_07();
     virtual void vfunc_08(int, int);
+
+    char pad_04[0x20]; /* off 0x04 */
+    bool unk24;        /* off 0x24 */
+};
+
+struct Unk_0058FC70_4 {
+    char pad_00[0x0C];     /* off 0x00 */
+    Unk_0058FC70_5 *unk0C; /* off 0x0C */
+};
+
+struct Unk_0058FC70_3 {
+    char pad_00[0x0C];     /* off 0x00 */
+    Unk_0058FC70_4 *unk0C; /* off 0x0C */
+    char pad_10[0x130];    /* off 0x10 */
+    int unk140;            /* off 0x140 */
+
     void sub_0040AA60();
 };
 
-class NISCharacterAnimationAction
-{
-public:
+struct Unk_0058FC70_2 {
+    char pad_00[0x178];     /* off 0x00 */
+    Unk_0058FC70_3 *unk178; /* off 0x178 */
+};
+
+struct Unk_0058FC70 {
+    char pad_00[0x1AC];     /* off 0x00 */
+    Unk_0058FC70_2 *unk1AC; /* off 0x1AC */
+};
+
+class NISCharacterAnimationAction {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -54,28 +78,36 @@ public:
     int m_Field10; // +0x10
 };
 
-void NISCharacterAnimationAction::vfunc_08()
-{
-    int t1, t2, t3, t5, t6;
+void NISCharacterAnimationAction::vfunc_08() {
+    Unk_0058FC70 *ptr;
+    Unk_0058FC70_2 *obj2;
+    Unk_0058FC70_3 *obj3;
+    Unk_0058FC70_4 *obj4;
+    Unk_0058FC70_5 *obj5;
 
-    t1 = m_Field10;
-    if (!m_Field10) goto L_4B;
-    t2 = *(int*)(t1 + 428);
-    if (!*(int*)(t1 + 428)) goto L_4B;
-    t3 = *(int*)(t2 + 376);
-    if (*(int*)(t2 + 376)) {
-        *(int*)(t3 + 320) = 0;
-        ((Object*)t3)->sub_0040AA60();
-        t5 = *(int*)(t3 + 12);
-        if (!*(int*)(t3 + 12)) goto L_4A;
-        t6 = *(int*)(t5 + 12);
-        if (!*(int*)(t5 + 12)) goto L_4A;
-        ((Object*)t6)->vfunc_08(0, 0);
-        *(bool*)(t6 + 36) = false;
+    if (!m_Field10) {
+        return;
     }
-L_4A:
-L_4B:
-    ;
+
+    ptr = (Unk_0058FC70 *)m_Field10;
+    obj2 = ptr->unk1AC;
+    if (!obj2) {
+        return;
+    }
+
+    obj3 = obj2->unk178;
+    if (obj3) {
+        obj3->unk140 = 0;
+        obj3->sub_0040AA60();
+        obj4 = obj3->unk0C;
+        if (obj4) {
+            obj5 = obj4->unk0C;
+            if (obj5) {
+                obj5->vfunc_08(0, 0);
+                obj5->unk24 = false;
+            }
+        }
+    }
 }
 
 // ============================================================================

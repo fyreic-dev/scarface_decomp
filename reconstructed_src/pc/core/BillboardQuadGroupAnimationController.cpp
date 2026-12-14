@@ -92,19 +92,33 @@ BillboardQuadGroupAnimationController* BillboardQuadGroupAnimationController::vf
 
 // ============================================================================
 // [VERIFIED] pure3d::BillboardQuadGroupAnimationController::vfunc_05 (0x006A2F70, 79 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006A2F70
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006A2F70.cpp --va 0x006A2F70 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@BillboardQuadGroupAnimationController@pure3d@@|vfunc_05@BillboardQuadGroupAnimationController@pure3d@' --size 79
+
 // Same machine code as pure3d::VertexAnimController::vfunc_05 (0x002A6DF0), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::BillboardQuadGroupAnimationController::vfunc_05 (0x006A2F70, 79 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     void sub_0066A730(int);
+};
+
+struct Unk_006A2F70 {
+    int unk00;         /* off 0x0 */
+    char pad_04[0x30]; /* off 0x4 */
+    int unk34;         /* off 0x34 */
+};
+
+struct Unk_006A2F70_2 {
+    char pad_00[0x34]; /* off 0x0 */
+    int unk34;         /* off 0x34 */
 };
 
 extern "C" char DAT_0076BB74[];
@@ -112,9 +126,8 @@ extern "C" int __cdecl sub_006E97D0(int);
 
 namespace pure3d {
 
-class BillboardQuadGroupAnimationController
-{
-public:
+class BillboardQuadGroupAnimationController {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -123,44 +136,50 @@ public:
     virtual int vfunc_05();
 };
 
-int BillboardQuadGroupAnimationController::vfunc_05()
-{
-    int r_edi, r_esi, t4;
+int BillboardQuadGroupAnimationController::vfunc_05() {
+    Unk_006A2F70_2 *self = (Unk_006A2F70_2 *)this;
+    Unk_006A2F70 *obj;
+    int value;
+    int ptr;
 
-    r_edi = (int)this;
-    r_esi = sub_006E97D0(56);
-    if (r_esi) {
-        ((Object*)r_esi)->sub_0066A730((int)this);
-        *(int*)r_esi = (int)DAT_0076BB74;
-        *(int*)(r_esi + 52) = 0;
-        r_edi = *(int*)(r_edi + 52);
-        if (r_edi) {
-            ((Object*)r_edi)->vfunc_00();
+    obj = (Unk_006A2F70 *)sub_006E97D0(56);
+    if (obj) {
+        ((Object *)obj)->sub_0066A730((int)this);
+        obj->unk00 = (int)DAT_0076BB74;
+        obj->unk34 = 0;
+        value = self->unk34;
+        if (value) {
+            ((Object *)value)->vfunc_00();
         }
-        t4 = *(int*)(r_esi + 52);
-        if (*(int*)(r_esi + 52)) {
-            ((Object*)t4)->vfunc_01();
+        ptr = obj->unk34;
+        if (obj->unk34) {
+            ((Object *)ptr)->vfunc_01();
         }
-        *(int*)(r_esi + 52) = r_edi;
-        return r_esi;
+        obj->unk34 = value;
+        return (int)obj;
     }
     return 0;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::BillboardQuadGroupAnimationController::vfunc_07 (0x006A2FC0, 63 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006A2FC0
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006A2FC0.cpp --va 0x006A2FC0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_07@BillboardQuadGroupAnimationController@pure3d@@|vfunc_07@BillboardQuadGroupAnimationController@pure3d@' --size 63
+
 // Same machine code as pure3d::BillboardQuadGroupAnimationController::vfunc_07 (Proto 0x0025C950), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::BillboardQuadGroupAnimationController::vfunc_07 (Proto 0x006A2FC0, 63 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_006A2FC0 {
     virtual void vfunc_00();
     virtual void vfunc_01();
 };
@@ -171,9 +190,8 @@ extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
 
 namespace pure3d {
 
-class BillboardQuadGroupAnimationController
-{
-public:
+class BillboardQuadGroupAnimationController {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -186,20 +204,19 @@ public:
     int m_Field34; // +0x34
 };
 
-void BillboardQuadGroupAnimationController::vfunc_07(int a1)
-{
-    int r_esi, t3;
+void BillboardQuadGroupAnimationController::vfunc_07(int arg0) {
+    Unk_006A2FC0 *result, *value;
 
-    r_esi = sub_007027CC(a1, 0, (int)DAT_007B9190, (int)DAT_007C0C8C, 0);
-    if (r_esi) {
-        ((Object*)r_esi)->vfunc_00();
+    result = (Unk_006A2FC0 *)sub_007027CC(arg0, 0, (int)DAT_007B9190, (int)DAT_007C0C8C, 0);
+    if (result) {
+        result->vfunc_00();
     }
-    t3 = m_Field34;
+    value = (Unk_006A2FC0 *)m_Field34;
     if (m_Field34) {
-        ((Object*)t3)->vfunc_01();
+        value->vfunc_01();
     }
-    m_Field34 = r_esi;
+    m_Field34 = (int)result;
 }
 
-}
+} // namespace pure3d
 

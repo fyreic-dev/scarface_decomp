@@ -9,13 +9,16 @@
 
 // ============================================================================
 // [VERIFIED] ConditionalExprNode::vfunc_03 (0x0048D940, 86 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sums values from three helper objects and records a flag from one of them.
 // ============================================================================
 // bin: pc
 // va: 0x0048D940
 // what: Sums values from three helper objects and records a flag from one of them.
-// tool: model not recorded
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0048D940.cpp --va 0x0048D940 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@ConditionalExprNode@@|vfunc_03@ConditionalExprNode@' --size 86
+
 class Iface_E {
 public:
     virtual void s0();
@@ -38,18 +41,18 @@ public:
 
 int Obj_E::sub_0048D940(int arg)
 {
-    unsigned int r = this->p_10->vt5();
-    int b;
-    if (r == 1) {
-        b = this->p_10->vt3(r);
+    unsigned int result = this->p_10->vt5();
+    int value;
+    if (result == 1) {
+        value = this->p_10->vt3(result);
         this->b_1c = 1;
     } else {
-        b = this->p_10->vt3(2);
+        value = this->p_10->vt3(2);
         this->b_1c = 0;
     }
-    Iface_E* q = this->p_14;
-    register Iface_E* s = this->p_18;
-    return (s->vt3(arg)) + ((q->vt3(arg)) + b) + 4;
+    Iface_E* ptr_14 = this->p_14;
+    Iface_E* ptr_18 = this->p_18;
+    return (ptr_18->vt3(arg)) + ((ptr_14->vt3(arg)) + value) + 4;
 }
 
 // ============================================================================

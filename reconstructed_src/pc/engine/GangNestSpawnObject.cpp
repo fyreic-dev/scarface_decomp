@@ -61,8 +61,14 @@ void GangNestSpawnObject::vfunc_04()
 
 // ============================================================================
 // [VERIFIED] GangNestSpawnObject::vfunc_35 (0x005F8EE0, 24 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005F8EE0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005F8EE0.cpp --va 0x005F8EE0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_35@GangNestSpawnObject@@|vfunc_35@GangNestSpawnObject@' --size 24
+
 // Same machine code as GangNestSpawnObject::vfunc_35 (0x001DFC50), which was matched first;
 // its addresses and names were swapped for this function's.
 // GangNestSpawnObject::vfunc_35 (0x005F8EE0, 24 bytes)
@@ -71,9 +77,8 @@ void GangNestSpawnObject::vfunc_04()
 
 extern "C" bool __cdecl sub_005FC7E0(void);
 
-class GangNestSpawnObject
-{
-public:
+class GangNestSpawnObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -114,13 +119,10 @@ public:
     int m_Field60; // +0x60
 };
 
-int GangNestSpawnObject::vfunc_35()
-{
-    if (!(m_Field60 & 4)) {
-        if (!sub_005FC7E0()) goto L_15;
+int GangNestSpawnObject::vfunc_35() {
+    if (!(m_Field60 & 4) && sub_005FC7E0()) {
         return 1;
     }
-L_15:
     return 0;
 }
 
@@ -155,13 +157,16 @@ GangNestSpawnObject* GangNestSpawnObject::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] GangNestSpawnObject::vfunc_32 (0x005F8F70, 80 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005F8F70.cpp --va 0x005F8F70 --bin pc --match 'vfunc_32@GangNestSpawnObject@@|vfunc_32@GangNestSpawnObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005F8F70
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005F8F70.cpp --va 0x005F8F70 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_32@GangNestSpawnObject@@|vfunc_32@GangNestSpawnObject@' --size 80
+
 // unit: same source as xb 0x001DFCF0 (GangNestSpawnObject::vfunc_32): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // GangNestSpawnObject::vfunc_32 (0x001DFCF0, 85 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -172,9 +177,8 @@ extern "C" void __cdecl sub_00491BF0(int, int, int, int);
 extern "C" int __cdecl sub_004C0610(int);
 extern "C" int __cdecl sub_004C0CE0(int);
 
-class GangNestSpawnObject
-{
-public:
+class GangNestSpawnObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -216,25 +220,23 @@ public:
     unsigned char m_Field60; // +0x60
 };
 
-void GangNestSpawnObject::vfunc_32(int a1, int a2, int a3)
-{
-    unsigned char t1;
-    int t2, t3;
+void GangNestSpawnObject::vfunc_32(int arg0, int arg1, int arg2) {
+    unsigned char flags;
+    int value;
+    int value2;
 
-    t1 = m_Field60;
+    flags = m_Field60;
     if (m_Field60 & 1) {
-        if (m_Field54 < 0) goto L_51;
-        if (!(t1 & 32)) goto L_51;
-        if (!(t1 & 16)) {
-            t2 = m_Field10;
-            t3 = sub_004C0610(0);
-            sub_00491BF0(3, (int)DAT_0075BFBC, sub_004C0CE0(t2), t3);
-            m_Field60 = (unsigned char)(m_Field60 | 16);
+        if (m_Field54 >= 0 && (flags & 32)) {
+            if (!(flags & 16)) {
+                value = m_Field10;
+                value2 = sub_004C0610(0);
+                sub_00491BF0(3, (int)DAT_0075BFBC, sub_004C0CE0(value), value2);
+                m_Field60 = (unsigned char)(m_Field60 | 16);
+            }
+            m_Field54 = -1;
         }
-        m_Field54 = -1;
     }
-L_51:
-    ;
 }
 
 // ============================================================================

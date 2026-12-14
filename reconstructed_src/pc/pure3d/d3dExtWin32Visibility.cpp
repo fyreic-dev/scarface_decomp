@@ -67,18 +67,21 @@ int Class_00649880::sub_00649880(int a1)
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtWin32Visibility::vfunc_03 (0x00649890, 110 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x00649890
-// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00649890.cpp --va 0x00649890 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@d3dExtWin32Visibility@pure3d@@|vfunc_03@d3dExtWin32Visibility@pure3d@' --size 110
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Fable 5.2
 
 // pure3d::d3dExtWin32Visibility::vfunc_03 (PC 0x00649890, 110 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_00649890 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -89,52 +92,58 @@ struct Object
     virtual int __stdcall vfunc_07(int, int, int);
 };
 
+struct Unk_00649890_2 {
+    char pad_00[8];          /* off 0x0 */
+    Unk_00649890 *unk08[10]; /* off 0x8 */
+    int unk30[10];           /* off 0x30 */
+    unsigned char unk58;     /* off 0x58 */
+};
+
 namespace pure3d {
 
-class d3dExtWin32Visibility
-{
-public:
+class d3dExtWin32Visibility {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
     virtual void vfunc_03();
 };
 
-void d3dExtWin32Visibility::vfunc_03()
-{
-    int local_4, r_ecx, r_edi, r_esi;
+void d3dExtWin32Visibility::vfunc_03() {
+    Unk_00649890_2 *self = (Unk_00649890_2 *)this;
+    int value;
 
-    r_ecx = (int)this;
-    if (!*(unsigned char*)(r_ecx + 88)) {
-        *(int*)(r_ecx + 48) = 0;
-        *(int*)(r_ecx + 52) = 0;
-        *(int*)(r_ecx + 56) = 0;
-        *(int*)(r_ecx + 60) = 0;
-        *(int*)(r_ecx + 64) = 0;
-        *(int*)(r_ecx + 68) = 0;
-        *(int*)(r_ecx + 72) = 0;
-        *(int*)(r_ecx + 76) = 0;
-        *(int*)(r_ecx + 80) = 0;
-        *(int*)(r_ecx + 84) = 0;
+    if (!self->unk58) {
+        self->unk30[0] = 0;
+        self->unk30[1] = 0;
+        self->unk30[2] = 0;
+        self->unk30[3] = 0;
+        self->unk30[4] = 0;
+        self->unk30[5] = 0;
+        self->unk30[6] = 0;
+        self->unk30[7] = 0;
+        self->unk30[8] = 0;
+        self->unk30[9] = 0;
         return;
     }
-    r_esi = r_ecx + 48;
-    r_edi = 10;
+    int index = 0;
+    int count = 10;
     do {
-        if (*(int*)(r_esi + -40)) {
+        if (self->unk08[index]) {
+            Unk_00649890 *ptr2;
             do {
-                r_ecx = *(int*)*(int*)(r_esi + -40);
-            } while (((Object*)*(int*)(r_esi + -40))->vfunc_07((int)(&local_4), 4, 1) == 1);
-            *(int*)r_esi = local_4;
+                ptr2 = self->unk08[index];
+            } while (ptr2->vfunc_07((int)&value, 4, 1) == 1);
+            self->unk30[index] = value;
         } else {
-            *(int*)r_esi = 0;
+            self->unk30[index] = 0;
         }
-        r_esi += 4;
-        r_edi -= 1;
-    } while (r_edi);
+        ++index;
+        --count;
+    } while (count);
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtWin32Visibility::vfunc_00 (0x0064C000, 30 B)

@@ -40,29 +40,30 @@ int AITask_ReactToVisibleGun::vfunc_02(int a1)
 
 // ============================================================================
 // [VERIFIED] AITask_ReactToVisibleGun::vfunc_49 (0x00534890, 56 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00534890.cpp --va 0x00534890 --bin pc --match 'vfunc_49@AITask_ReactToVisibleGun@@|vfunc_49@AITask_ReactToVisibleGun@'
 // bin: pc
 // va: 0x00534890
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00534890.cpp --va 0x00534890 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_49@AITask_ReactToVisibleGun@@|vfunc_49@AITask_ReactToVisibleGun@' --size 56
+
 // unit: byte twin of xb 0x001276E0 (AITask_ReactToVisibleGun::vfunc_49): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // AITask_ReactToVisibleGun::vfunc_49 (0x001276E0, 56 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct FieldC4
-{
+struct FieldC4 {
     void sub_00401460(int, int);
 };
 
 extern "C" char sub_00015F90[];
 extern "C" void __cdecl sub_00511EC0(int);
 
-class AITask_ReactToVisibleGun
-{
-public:
+class AITask_ReactToVisibleGun {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -121,24 +122,29 @@ public:
     FieldC4 m_FieldC4; // +0xC4
 };
 
-void AITask_ReactToVisibleGun::vfunc_49()
-{
-    int r_eax;
+void AITask_ReactToVisibleGun::vfunc_49() {
+    int value;
 
     if (this) {
-        r_eax = (int)(&m_Field54);
+        value = (int)(&m_Field54);
     } else {
-        r_eax = 0;
+        value = 0;
     }
-    sub_00511EC0(r_eax);
+    sub_00511EC0(value);
     m_FieldC4.sub_00401460(30000, (int)sub_00015F90);
     m_FieldB0 = 2;
 }
 
 // ============================================================================
 // [VERIFIED] AITask_ReactToVisibleGun::vfunc_50 (0x005348D0, 35 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005348D0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005348D0.cpp --va 0x005348D0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_50@AITask_ReactToVisibleGun@@|vfunc_50@AITask_ReactToVisibleGun@' --size 35
+
 // Same machine code as AITask_ReactToVisibleGun::vfunc_47 (Proto 0x0010BD60), which was matched first;
 // its addresses and names were swapped for this function's.
 // AITask_ReactToVisibleGun::vfunc_50 (Proto 0x005348D0, 35 bytes)
@@ -147,9 +153,8 @@ void AITask_ReactToVisibleGun::vfunc_49()
 
 extern "C" void __cdecl sub_00511EE0(int);
 
-class AITask_ReactToVisibleGun
-{
-public:
+class AITask_ReactToVisibleGun {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -207,16 +212,15 @@ public:
     int m_FieldB0; // +0xB0
 };
 
-void AITask_ReactToVisibleGun::vfunc_50()
-{
-    int r_eax;
+void AITask_ReactToVisibleGun::vfunc_50() {
+    int value;
 
     if (this) {
-        r_eax = (int)(&m_Field54);
+        value = (int)(&m_Field54);
     } else {
-        r_eax = 0;
+        value = 0;
     }
-    sub_00511EE0(r_eax);
+    sub_00511EE0(value);
     m_FieldB0 = 0;
 }
 

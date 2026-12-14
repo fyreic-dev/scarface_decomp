@@ -96,13 +96,16 @@ void GamePlayScene::vfunc_03()
 
 // ============================================================================
 // [VERIFIED] renderer::GamePlayScene::vfunc_04 (0x00468C50, 111 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00468C50.cpp --va 0x00468C50 --bin pc --match 'vfunc_04@GamePlayScene@renderer@@|vfunc_04@GamePlayScene@renderer@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00468C50
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00468C50.cpp --va 0x00468C50 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@GamePlayScene@renderer@@|vfunc_04@GamePlayScene@renderer@' --size 111
+
 // unit: same source as xb 0x0004D7F0 (renderer::GamePlayScene::vfunc_04): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // renderer::GamePlayScene::vfunc_04 (0x0004D7F0, 111 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -129,6 +132,14 @@ struct Object
     void sub_004740C0(int);
 };
 
+struct Unk_00468C50
+{
+    char pad_00[0x54];   /* off 0x0 */
+    int unk54;           /* off 0x54 */
+    char pad_58[0x28];   /* off 0x58 */
+    unsigned char unk80; /* off 0x80 */
+};
+
 namespace renderer {
 
 class GamePlayScene
@@ -151,31 +162,28 @@ public:
 
 void GamePlayScene::vfunc_04(int a1)
 {
-    int r_ebp, r_ebx, r_edi, t2;
-
-    if (!m_Field10) goto L_6B;
-    r_ebx = a1;
-    r_ebp = m_Field08;
-    r_ebp -= m_Field04;
-    r_ebp >>= 2;
-    r_edi = 0;
-    if (r_ebp <= 0) goto L_5F;
-L_22:
-    if (*(int*)(m_Field04 + (r_edi * 4))) {
-        ((Object*)*(int*)(m_Field04 + (r_edi * 4)))->sub_004740C0(r_ebx);
-        t2 = *(int*)(m_Field04 + (r_edi * 4));
-        if (!(*(unsigned char*)(*(int*)(m_Field04 + (r_edi * 4)) + 128) & 16)) goto L_5A;
-        if (!(m_Field18 & *(int*)(t2 + 84))) goto L_5A;
-        ((Object*)t2)->vfunc_09(r_ebx);
-        ((Object*)*(int*)(m_Field04 + (r_edi * 4)))->vfunc_10();
+    if (m_Field10) {
+        int count = (m_Field08 - m_Field04) >> 2;
+        for (int index = 0; index < count; index += 1) {
+            Unk_00468C50 **items = (Unk_00468C50 **)m_Field04;
+            Unk_00468C50 *elem = items[index];
+            if (elem != 0) {
+                ((Object *)elem)->sub_004740C0(a1);
+                items = (Unk_00468C50 **)m_Field04;
+                Unk_00468C50 *node = items[index];
+                if ((node->unk80 & 16) != 0) {
+                    if ((m_Field18 & node->unk54) != 0) {
+                        ((Object *)node)->vfunc_09(a1);
+                        Unk_00468C50 **items2 = (Unk_00468C50 **)m_Field04;
+                        Unk_00468C50 *last = items2[index];
+                        ((Object *)last)->vfunc_10();
+                    }
+                }
+            }
+        }
+        Field20 *tail = m_Field20;
+        tail->sub_0045AD10(a1);
     }
-L_5A:
-    r_edi += 1;
-    if (r_edi < r_ebp) goto L_22;
-L_5F:
-    m_Field20->sub_0045AD10(r_ebx);
-L_6B:
-    ;
 }
 
 }
@@ -223,30 +231,42 @@ extern "C" void __stdcall sub_00468CC0(int a1) {
 
 // ============================================================================
 // [VERIFIED] renderer::GamePlayScene::vfunc_02 (0x00468D10, 66 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Handles a message by forwarding it, then reacting to the object's state and flag.
 // ============================================================================
 // bin: pc
 // va: 0x00468D10
 // what: Handles a message by forwarding it, then reacting to the object's state and flag.
-// tool: claude-haiku
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00468D10.cpp --va 0x00468D10 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_02@GamePlayScene@renderer@@|vfunc_02@GamePlayScene@renderer@' --size 66
+
 extern "C" int DAT_008111D0;
 extern "C" void __stdcall sub_00468B20(int);
 
-struct Obj { void sub_00475820() throw(...); };
-struct Mgr { void sub_00467950(int x, bool y) throw(...); };
+struct Unk_00468D10 {
+    void sub_00475820() throw(...);
+    char pad_00[0x54]; /* off 0x0 */
+    int unk54;         /* off 0x54 */
+    char pad_58[0x2c]; /* off 0x58 */
+    bool unk84;        /* off 0x84 */
+    char pad_85[0x3];  /* off 0x85 */
+    bool unk88;        /* off 0x88 */
+};
 
-extern "C" void __stdcall sub_00468D10(int a1)
-{
-    sub_00468B20(a1);
-    if (*(int*)(a1 + 84) == 256) {
-        if (*(bool*)(a1 + 132) == 0) {
-        } else {
-            ((Obj*)a1)->sub_00475820();
-        }
+struct Unk_00468D10_2 {
+    void sub_00467950(int arg0, bool arg1) throw(...);
+};
+
+extern "C" void __stdcall sub_00468D10(int arg0) {
+    Unk_00468D10 *ptr = (Unk_00468D10 *)arg0;
+    sub_00468B20(arg0);
+    if (ptr->unk54 == 0x100 && ptr->unk84) {
+        ptr->sub_00475820();
     }
-    if (*(int*)(a1 + 84) == 1) {
-        ((Mgr*)DAT_008111D0)->sub_00467950(0, *(bool*)(a1 + 136));
+    if (ptr->unk54 == 1) {
+        Unk_00468D10_2 *ptr2 = (Unk_00468D10_2 *)DAT_008111D0;
+        ptr2->sub_00467950(0, ptr->unk88);
     }
 }
 

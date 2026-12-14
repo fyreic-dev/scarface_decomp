@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/GlobalVehicleSound.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/GlobalVehicleSound.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 9 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -254,6 +252,63 @@ public:
 void GlobalVehicleSound::vfunc_07(int a1)
 {
     ((Object2*)((Object*)vfunc_12())->vfunc_02())->vfunc_02(a1, (int)this);
+}
+
+// ============================================================================
+// [VERIFIED] GlobalVehicleSound::vfunc_08 (0x006ECE00, 488 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Builds read contexts over allocated storage, creates and loads a selected object, destroys it on failure, and releases temporary storage.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006ECE00.cpp --va 0x006ECE00 --bin pc --match sub_006ECE00@12
+// bin: pc
+// what: Builds read contexts over allocated storage, creates and loads a selected object, destroys it on failure, and releases temporary storage.
+// va: 0x006ECE00
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" {
+extern char DAT_00772578[], DAT_00772570[], DAT_0072FC64[];
+void* __cdecl sub_006EE930(const char*,const char*,int,int);
+void __cdecl sub_006EE8B0(void*);
+int __cdecl sub_006EDCA0();
+}
+struct Stream { char d[48]; void sub_006EDEF0(void*,int,int); };
+struct Reader { char d[8]; void sub_006EDCB0(Stream*,int); };
+struct Str { char d[12]; void sub_006EB7A0(const char*,int); void sub_006EB9B0(const Str&); void sub_006EBBD0(); };
+struct TempStr : Str {
+__forceinline TempStr(const char* s,int n){sub_006EB7A0(s,n);}
+__forceinline ~TempStr(){sub_006EBBD0();}
+};
+struct Values {int a,b,c,d;};
+struct Packet {Reader* r; Values* v; int n; Str s[3];
+__forceinline void init(Reader* rr,Values* vv,int nn,const Str& a,const Str& b,const Str& c){
+r=rr;v=vv;n=nn;s[0].sub_006EB9B0(c);s[1].sub_006EB9B0(a);s[2].sub_006EB9B0(b);
+}
+};
+struct Request {Reader* r; Values* v; int n;};
+struct Finish {Values* v; Finish(Values* x):v(x){} };
+struct Obj {
+virtual void v0(); virtual Obj* v1(int); virtual void v2(); virtual void v3(int); virtual void v4(int); virtual void v5(); virtual bool v6(Request*); virtual bool v7(Packet*); virtual void v8(); virtual void v9(); virtual void v10(); virtual bool v11(const Finish&); virtual Obj* v12();
+Obj* sub_006ECE00(int);
+};
+extern "C" Obj* __fastcall sub_006ECE00(Obj* self,void*,int arg) {
+Obj* result=0;
+void* file=sub_006EE930(DAT_00772570,DAT_00772578,0x10000,4);
+Stream stream; stream.sub_006EDEF0(file,0x10000,1);
+Reader reader; reader.sub_006EDCB0(&stream,0);
+int a=sub_006EDCA0(); int b=sub_006EDCA0(); int c=sub_006EDCA0(); int d=sub_006EDCA0();
+Values values={d,c,b,a};
+Packet p; p.init(&reader,&values,3,TempStr(DAT_0072FC64,0),TempStr(DAT_0072FC64,0),TempStr(DAT_0072FC64,0));
+if(self->v7(&p)) {
+result=self->v12()->v1(arg); result->v4(arg);
+Stream stream2; stream2.sub_006EDEF0(file,0x100000,0);
+Reader reader2; reader2.sub_006EDCB0(&stream2,0);
+Request r={&reader2,&values,0};
+if(!result->v6(&r) || !result->v11(Finish(&values))) {result->v3(1);result=0;}
+}
+sub_006EE8B0(file);
+p.s[2].sub_006EBBD0();p.s[1].sub_006EBBD0();p.s[0].sub_006EBBD0();
+return result;
 }
 
 // ============================================================================

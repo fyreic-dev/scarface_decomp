@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Bank.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Bank.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -142,5 +140,46 @@ bool Class_00648340::sub_00648340(int a1, int a2)
         }
     }
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] fight::Bank::vfunc_13 (0x006483A0, 260 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Parses a named declaration, grows its buffer, clears and reads an optional nested list, and returns the reader's error result.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006483A0.cpp --va 0x006483A0 --bin pc --match sub_006483A0@Obj
+// bin: pc
+// what: Parses a named declaration, grows its buffer, clears and reads an optional nested list, and returns the reader's error result.
+// va: 0x006483A0
+// tool: gpt-6.1-sol
+// how: read
+
+namespace choreo{struct ScriptReader{
+virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual bool valid();virtual void v5();virtual void v6();virtual void begin(int);virtual void end();virtual void v9();virtual void v10();virtual void readString(int,char*,int,int);virtual void readFloat(int,float*,int);
+bool sub_00647E00(int);bool HandleError();
+};}
+extern "C" int DAT_00830868,DAT_0083086c,DAT_007eba78,DAT_007eba7c,DAT_007eba80,DAT_007eba84;
+struct List{char pad[12];void sub_00643EC0();void sub_006448F0(int,choreo::ScriptReader*);};
+struct Count{int a,value;void sub_00643E60(int);};
+struct Obj{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void setName(const char*);
+char pad[12];List list;Count count;
+void sub_00645A20(choreo::ScriptReader*,int);bool sub_006483A0(choreo::ScriptReader*);};
+__forceinline bool check(choreo::ScriptReader*r){if(!r->valid())return false;if(r->sub_00647E00(DAT_00830868))return true;return false;}
+bool Obj::sub_006483A0(choreo::ScriptReader*r){
+char buffer[256];
+if(!check(r))return false;
+r->begin(DAT_007eba78);
+r->readString(DAT_007eba7c,buffer,256,0);
+setName(buffer);
+int old=count.value;
+float amount=0;
+r->readFloat(DAT_007eba84,&amount,0);
+r->valid();
+count.sub_00643E60(old+(int)amount);
+list.sub_00643EC0();
+if(r->valid()&&r->sub_00647E00(DAT_0083086c))list.sub_006448F0(DAT_007eba80,r);
+sub_00645A20(r,-1);
+r->end();
+return r->HandleError();
 }
 

@@ -44,25 +44,23 @@ InstanceRenderable* InstanceRenderable::vfunc_03(int a1)
 
 // ============================================================================
 // [VERIFIED] renderer::InstanceRenderable::vfunc_09 (0x0046FC40, 25 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0046FC40.cpp --va 0x0046FC40 --bin pc --match 'vfunc_09@InstanceRenderable@renderer@@|vfunc_09@InstanceRenderable@renderer@'
 // bin: pc
 // va: 0x0046FC40
-// unit: byte twin of xb 0x00054730 (renderer::InstanceRenderable::vfunc_09): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0046FC40.cpp --va 0x0046FC40 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_09@InstanceRenderable@renderer@@|vfunc_09@InstanceRenderable@renderer@' --size 25
 
-// renderer::InstanceRenderable::vfunc_09 (0x00054730, 25 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// unit: byte twin of xb 0x00054730 (renderer::InstanceRenderable::vfunc_09): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 extern "C" int __stdcall sub_00473FC0(int);
 
 namespace renderer {
 
-class InstanceRenderable
-{
-public:
+class InstanceRenderable {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -75,16 +73,42 @@ public:
     virtual void vfunc_09(int a1);
 };
 
-void InstanceRenderable::vfunc_09(int a1)
-{
-    int t1, t2;
+// The object returned by sub_00473FC0; its +0x44 dword is read.
+struct Unk_0046FC40 {
+    char pad_00[0x44]; /* off 0x0 */
+    int unk44;         /* off 0x44 */
+};
 
-    t1 = sub_00473FC0(0);
-    t2 = *(int*)(a1 + 8);
-    *(int*)(*(int*)*(int*)(t1 + 68) + 84) = *(int*)(a1 + 8);
+// The argument; its +0x8 dword is read.
+struct Unk_0046FC40_2 {
+    char pad_00[0x8]; /* off 0x0 */
+    int unk08;        /* off 0x8 */
+};
+
+// The object at +0x44; its first dword is read.
+struct Unk_0046FC40_3 {
+    int unk00; /* off 0x0 */
+};
+
+// The object whose +0x54 dword is written.
+struct Unk_0046FC40_4 {
+    char pad_00[0x54]; /* off 0x0 */
+    int unk54;         /* off 0x54 */
+};
+
+void InstanceRenderable::vfunc_09(int a1) {
+    int obj;
+    int ptr;
+    int value;
+
+    obj = sub_00473FC0(0);
+    value = ((Unk_0046FC40_2 *)a1)->unk08;
+    ptr = ((Unk_0046FC40 *)obj)->unk44;
+    ptr = ((Unk_0046FC40_3 *)ptr)->unk00;
+    ((Unk_0046FC40_4 *)ptr)->unk54 = value;
 }
 
-}
+} // namespace renderer
 
 // ============================================================================
 // [VERIFIED] renderer::InstanceRenderable::vfunc_10 (0x00470810, 5 B)

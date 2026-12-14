@@ -78,18 +78,21 @@ void DeadBody::vfunc_14()
 
 // ============================================================================
 // [VERIFIED] DeadBody::vfunc_13 (0x0057C9C0, 170 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x0057C9C0
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0057C9C0.cpp --va 0x0057C9C0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_13@DeadBody@@|vfunc_13@DeadBody@' --size 170
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_0057C9C0 (PC 0x0057C9C0, 170 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_0057C9C0 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -120,7 +123,15 @@ struct Object
     virtual void vfunc_27();
     virtual void vfunc_28();
     virtual void vfunc_29(int);
+};
+
+class Class_0057C9C0_2 {
+  public:
     int sub_00444310(int, int);
+};
+
+class Class_0057C9C0_3 {
+  public:
     int sub_004BF5D0(int);
 };
 
@@ -128,14 +139,13 @@ extern "C" char DAT_0072FC64[];
 extern "C" char DAT_00748DB8[];
 extern "C" char DAT_00748DC4[];
 extern "C" char DAT_00748DD0[];
-extern "C" Object DAT_00825CF4;
+extern "C" Class_0057C9C0_3 DAT_00825CF4;
 extern "C" int DAT_00825CF8;
 extern "C" bool __cdecl sub_004C05C0(int);
 extern "C" void __stdcall sub_00572730(int);
 
-class Class_0057C9C0
-{
-public:
+class Class_0057C9C0 {
+  public:
     void sub_0057C9C0();
     int sub_00442E30();
     void sub_00573170(int);
@@ -143,30 +153,28 @@ public:
     void sub_00577040(int, int);
     void sub_005776B0(int);
     void sub_00577F20();
-    char m_pad00[0xB0];
-    int m_FieldB0; // +0xB0
+    char m_pad00[0xB0]; /* off 0x0 */
+    int m_FieldB0;      // +0xB0
 };
 
-void Class_0057C9C0::sub_0057C9C0()
-{
-    int r_ebx, r_edi;
+void Class_0057C9C0::sub_0057C9C0() {
+    Class_0057C9C0_2 *ptr_0;
+    const char *ptr;
 
     sub_00572730(0);
     sub_005776B0(0);
     sub_00577F20();
     sub_00577040(0, 0);
-    r_ebx = sub_00442E30();
-    r_edi = ((Object*)r_ebx)->sub_00444310((int)DAT_00748DD0, 0);
-    if (r_edi) {
-        if (*(unsigned char*)r_edi) goto L_4E;
+    ptr_0 = (Class_0057C9C0_2 *)sub_00442E30();
+    ptr = (const char *)ptr_0->sub_00444310((int)DAT_00748DD0, 0);
+    if (!ptr || !*ptr) {
+        ptr = DAT_00748DC4;
     }
-    r_edi = (int)DAT_00748DC4;
-L_4E:
-    if (sub_004C05C0(((Object*)r_ebx)->sub_00444310((int)DAT_00748DB8, 0))) {
-        ((Object*)DAT_00825CF4.sub_004BF5D0(DAT_00825CF8))->vfunc_29((int)this);
+    if (sub_004C05C0(ptr_0->sub_00444310((int)DAT_00748DB8, 0))) {
+        ((Unk_0057C9C0 *)DAT_00825CF4.sub_004BF5D0(DAT_00825CF8))->vfunc_29((int)this);
         m_FieldB0 = 3;
     }
     sub_00573170(1);
-    sub_00575770(r_edi, (int)DAT_0072FC64, -0x40800000);
+    sub_00575770((int)ptr, (int)DAT_0072FC64, -0x40800000);
 }
 

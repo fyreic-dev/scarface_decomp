@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, world/CollisionBehaviourTypeGroup.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, world/CollisionBehaviourTypeGroup.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 9 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -178,6 +176,59 @@ struct Obj {
  unsigned char sub_00443AB0(void*);
 };
 unsigned char Obj::sub_00443AB0(void* p) {return get()==p;}
+
+// ============================================================================
+// [VERIFIED] CollisionBehaviourTypeGroup::vfunc_03 (0x00443DE0, 114 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Hashes a nonempty name, optionally stores its lookup value, and replaces the object's hash-table registration when the key changes.
+// ============================================================================
+// bin: pc
+// va: 0x00443DE0
+// what: Hashes a nonempty name, optionally stores its lookup value, and replaces the object's hash-table registration when the key changes.
+// tool: gpt-6-luna
+// how: read
+
+extern "C" int __cdecl sub_006DC230(char* a, int b);
+extern "C" int __cdecl sub_004990B0(char* a, int b);
+struct G_00443DE0;
+extern "C" G_00443DE0* DAT_0080EE94;
+
+struct G_00443DE0 {
+    void sub_004BF0F0(void* a, unsigned key);
+    void sub_004BEF50(void* a, int b);
+};
+
+class sub_00443DE0_Obj {
+public:
+    virtual void f0();
+    void sub_00443DE0(char* a1);
+    virtual void f1();
+    virtual unsigned char f2();
+    unsigned long m4;
+    int pad8;
+    int mc;
+    char pad10[0x1e - 0x10];
+    struct Flag{unsigned char low:2,enabled:1,high:5;} b1e;
+};
+
+void sub_00443DE0_Obj::sub_00443DE0(char* a1)
+{
+    b1e.enabled = f2();
+    unsigned ebx = 0;
+    if (a1 && *a1 != 0) {
+        ebx = sub_006DC230(a1, 0);
+        if (b1e.enabled) {
+            m4 = sub_004990B0(a1, 0);
+        }
+    }
+    if (ebx != (unsigned)mc) {
+        if ((unsigned)mc > 0) {
+            DAT_0080EE94->sub_004BEF50(this, mc);
+        }
+        mc = ebx;
+        DAT_0080EE94->sub_004BF0F0(this,ebx);
+    }
+}
 
 // ============================================================================
 // [VERIFIED] CollisionBehaviourTypeGroup::vfunc_04 (0x004444D0, 8 B)

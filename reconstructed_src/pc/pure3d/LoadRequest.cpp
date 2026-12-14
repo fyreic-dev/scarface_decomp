@@ -9,15 +9,21 @@
 
 // ============================================================================
 // [VERIFIED] content::LoadRequest::vfunc_03 (0x006EB580, 76 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006EB580
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006EB580.cpp --va 0x006EB580 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@LoadRequest@content@@|vfunc_03@LoadRequest@content@' --size 76
+
 // Same machine code as content::LoadRequest::vfunc_03 (Proto 0x001FED30), which was matched first;
 // its addresses and names were swapped for this function's.
 // content::LoadRequest::vfunc_03 (Proto 0x006EB580, 76 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
+struct Unk_006EB580
 {
     virtual void vfunc_00();
     virtual void vfunc_01();
@@ -43,25 +49,22 @@ public:
     int m_Field124; // +0x124
 };
 
-LoadRequest* LoadRequest::vfunc_03(int a1)
+LoadRequest* LoadRequest::vfunc_03(int arg0)
 {
-    int t1, t3, t5;
+    Unk_006EB580* ptr0 = (Unk_006EB580*)m_Field18;
 
-    t1 = m_Field18;
     *(int*)this = (int)DAT_00772428;
-    if (m_Field18) {
-        ((Object*)t1)->vfunc_01();
+    if (ptr0) {
+        ptr0->vfunc_01();
     }
-    t3 = m_Field124;
     if (m_Field124) {
-        ((Object*)t3)->vfunc_01();
+        ((Unk_006EB580*)m_Field124)->vfunc_01();
     }
-    t5 = m_Field1C;
     if (m_Field1C) {
-        ((Object*)t5)->vfunc_01();
+        ((Unk_006EB580*)m_Field1C)->vfunc_01();
     }
     *(int*)this = (int)DAT_0073523C;
-    if (a1 & 1) {
+    if (arg0 & 1) {
         sub_006E9810((int)this);
     }
     return this;

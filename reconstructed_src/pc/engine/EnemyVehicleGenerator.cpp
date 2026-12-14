@@ -32,31 +32,29 @@ void* EnemyVehicleGenerator::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] EnemyVehicleGenerator::vfunc_56 (0x005F8690, 52 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005F8690.cpp --va 0x005F8690 --bin pc --match 'vfunc_56@EnemyVehicleGenerator@@|vfunc_56@EnemyVehicleGenerator@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005F8690
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005F8690.cpp --va 0x005F8690 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_56@EnemyVehicleGenerator@@|vfunc_56@EnemyVehicleGenerator@' --size 52
+
 // unit: same source as xb 0x001DF370 (EnemyVehicleGenerator::vfunc_56): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // EnemyVehicleGenerator::vfunc_56 (0x001DF370, 53 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field200
-{
+struct Field200 {
     void sub_004DF730(int);
 };
 
-struct Object
-{
+struct Object {
     int sub_00636740();
 };
 
-class EnemyVehicleGenerator
-{
-public:
+class EnemyVehicleGenerator {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -120,19 +118,16 @@ public:
     bool m_Field27C; // +0x27C
 };
 
-void EnemyVehicleGenerator::vfunc_56(int a1)
-{
-    int t1;
+void EnemyVehicleGenerator::vfunc_56(int arg0) {
+    int value;
 
-    if (a1) {
-        t1 = ((Object*)a1)->sub_00636740();
-        if (!t1) goto L_31;
-        if (!m_Field27C) goto L_31;
-        m_Field200.sub_004DF730(t1);
-        m_Field27C = false;
+    if (arg0) {
+        value = ((Object *)arg0)->sub_00636740();
+        if (value && m_Field27C) {
+            m_Field200.sub_004DF730(value);
+            m_Field27C = false;
+        }
     }
-L_31:
-    ;
 }
 
 // ============================================================================
@@ -261,18 +256,21 @@ void Class_005F8D20::sub_005F8D20(VBase* a2, int a1)
 
 // ============================================================================
 // [VERIFIED] EnemyVehicleGenerator::vfunc_49 (0x005F8DA0, 198 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005F8DA0
-// tool: Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005F8DA0.cpp --va 0x005F8DA0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_49@EnemyVehicleGenerator@@|vfunc_49@EnemyVehicleGenerator@' --size 198
+
+// origin-tool: Claude Opus 5.5
 
 // sub_005F8DA0 (PC 0x005F8DA0, 198 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     bool sub_004E9D60(int, int, int);
 };
 
@@ -281,9 +279,8 @@ extern "C" int DAT_00822AF8;
 extern "C" int __cdecl sub_006043C0(void);
 extern "C" bool __cdecl sub_006043D0(int, int);
 
-class Class_005F8DA0
-{
-public:
+class Class_005F8DA0 {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -338,31 +335,41 @@ public:
     int m_FieldF8; // +0xF8
     char m_padFC[0xF8];
     float m_Field1F4; // +0x1F4
-    int m_Field1F8; // +0x1F8
-    int m_Field1FC; // +0x1FC
+    int m_Field1F8;   // +0x1F8
+    int m_Field1FC;   // +0x1FC
 };
 
-void Class_005F8DA0::sub_005F8DA0(int a1)
-{
-    int local_10, local_14, t3;
-    char local_C[12];
+void Class_005F8DA0::sub_005F8DA0(int a1) {
+    int value, value2, value3;
+    char scratch[12];
 
-    if (!(m_Field1F4 > DAT_0072F994)) goto L_BF;
-    if (!m_FieldE8) goto L_BF;
-    if (vfunc_42()) goto L_BF;
-    if (m_FieldF4 >= (m_FieldF8 + 2)) goto L_BF;
-    t3 = m_FieldEC;
-    if (m_FieldEC > 0) {
-        if (m_FieldF0 >= t3) goto L_BF;
+    if (!(m_Field1F4 > DAT_0072F994)) {
+        return;
+    }
+    if (!m_FieldE8) {
+        return;
+    }
+    if (vfunc_42()) {
+        return;
+    }
+    if (m_FieldF4 >= (m_FieldF8 + 2)) {
+        return;
+    }
+    value3 = m_FieldEC;
+    if (value3 > 0) {
+        if (m_FieldF0 >= value3) {
+            return;
+        }
     }
     if (sub_006043D0((int)(&m_Field1FC), m_Field1F8)) {
-        if (!((Object*)DAT_00822AF8)->sub_004E9D60((int)(&local_10), (int)(&local_C), (int)(&local_14))) goto L_BE;
-        if (!sub_005F8760(local_10, local_14)) goto L_BE;
-        m_Field1F8 = *(int*)((char*)this + 0x1F4);
+        if (!((Object *)DAT_00822AF8)->sub_004E9D60((int)(&value), (int)(&scratch), (int)(&value2))) {
+            return;
+        }
+        if (!sub_005F8760(value, value2)) {
+            return;
+        }
+        m_Field1F8 = *(int *)(&m_Field1F4);
         m_Field1FC = sub_006043C0();
     }
-L_BE:
-L_BF:
-    ;
 }
 

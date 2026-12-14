@@ -257,13 +257,16 @@ CharacterPoseAnimationController* CharacterPoseAnimationController::vfunc_03(int
 
 // ============================================================================
 // [VERIFIED] pure3d::CharacterPoseAnimationController::vfunc_05 (0x0066DCC0, 34 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0066DCC0.cpp --va 0x0066DCC0 --bin pc --match 'vfunc_05@CharacterPoseAnimationController@pure3d@@|vfunc_05@CharacterPoseAnimationController@pure3d@'
 // bin: pc
 // va: 0x0066DCC0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0066DCC0.cpp --va 0x0066DCC0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@CharacterPoseAnimationController@pure3d@@|vfunc_05@CharacterPoseAnimationController@pure3d@' --size 34
+
 // unit: byte twin of xb 0x00286E70 (pure3d::CharacterPoseAnimationController::vfunc_05): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as pure3d::CharacterPoseAnimationController::vfunc_05 (Proto 0x002430C0), which was matched first;
 // its addresses and names were swapped for this function's.
@@ -271,8 +274,7 @@ CharacterPoseAnimationController* CharacterPoseAnimationController::vfunc_03(int
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_0066DC40(int);
 };
 
@@ -280,9 +282,8 @@ extern "C" int __cdecl sub_006E97D0(int);
 
 namespace pure3d {
 
-class CharacterPoseAnimationController
-{
-public:
+class CharacterPoseAnimationController {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -291,31 +292,35 @@ public:
     virtual int vfunc_05();
 };
 
-int CharacterPoseAnimationController::vfunc_05()
-{
-    int t1;
+int CharacterPoseAnimationController::vfunc_05() {
+    int value;
 
-    t1 = sub_006E97D0(216);
-    if (t1) {
-        return ((Object*)t1)->sub_0066DC40((int)this);
+    value = sub_006E97D0(216);
+    if (value) {
+        return ((Object *)value)->sub_0066DC40((int)this);
     }
     return 0;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::CharacterPoseAnimationController::vfunc_07 (0x0066DCF0, 99 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0066DCF0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0066DCF0.cpp --va 0x0066DCF0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_07@CharacterPoseAnimationController@pure3d@@|vfunc_07@CharacterPoseAnimationController@pure3d@' --size 99
+
 // Same machine code as pure3d::CharacterPoseAnimationController::vfunc_07 (Proto 0x002430F0), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::CharacterPoseAnimationController::vfunc_07 (Proto 0x0066DCF0, 99 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -340,9 +345,8 @@ extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
 
 namespace pure3d {
 
-class CharacterPoseAnimationController
-{
-public:
+class CharacterPoseAnimationController {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -354,17 +358,16 @@ public:
     void sub_0066D550(int);
 };
 
-void CharacterPoseAnimationController::vfunc_07(int a1)
-{
-    int t1;
+void CharacterPoseAnimationController::vfunc_07(int a1) {
+    int value;
 
-    t1 = sub_007027CC(a1, 0, (int)DAT_007B9190, (int)DAT_007C0164, 0);
-    if (t1) {
-        sub_0066D550(((Object*)*(int*)(((Object*)t1)->vfunc_13() + 8))->sub_006684F0());
+    value = sub_007027CC(a1, 0, (int)DAT_007B9190, (int)DAT_007C0164, 0);
+    if (value) {
+        sub_0066D550(((Object *)*(int *)(((Object *)value)->vfunc_13() + 8))->sub_006684F0());
         return;
     }
     sub_0066D550(sub_007027CC(a1, 0, (int)DAT_007B9190, (int)DAT_007F2080, 0));
 }
 
-}
+} // namespace pure3d
 

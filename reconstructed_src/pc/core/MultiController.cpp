@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/MultiController.cpp (12 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/MultiController.cpp (14 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12 of 15 functions matched (80.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 14 of 15 functions matched (93.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -224,6 +224,191 @@ extern "C" int __fastcall sub_00692880(char* value, int unused, int value2)
         *(unsigned char*)((char*)(int)value + 0x38) = (unsigned char)result;
     }
     return result;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::MultiController::vfunc_14 (0x006928C0, 226 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Clamps playback position to scaled bounds, propagates normalized time and mode to children, and updates derived direction state.
+// ============================================================================
+// bin: pc
+// va: 0x006928C0
+// what: Clamps playback position to scaled bounds, propagates normalized time and mode to children, and updates derived direction state.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" float DAT_0072f994;
+struct Child {
+    virtual void c0();
+    virtual void c1();
+    virtual void c2();
+    virtual void c3();
+    virtual void c4();
+    virtual void c5();
+    virtual void c6();
+    virtual void c7();
+    virtual void c8();
+    virtual void c9();
+    virtual void c10();
+    virtual void c11();
+    virtual float c12();
+    virtual void c13();
+    virtual void c14(float);
+    virtual void c15();
+    virtual void c16();
+    virtual void c17();
+    virtual void c18(int);
+};
+
+class Obj {
+  public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual float v22();
+    void sub_006928C0(float x);
+};
+
+struct Unk_006928C0 {
+    char pad_00[0x14];   /* off 0x0 */
+    float unk14;         /* off 0x14 */
+    char pad_18[0x4];    /* off 0x18 */
+    float unk1c;         /* off 0x1c */
+    float unk20;         /* off 0x20 */
+    float unk24;         /* off 0x24 */
+    char pad_28[0x4];    /* off 0x28 */
+    float unk2c;         /* off 0x2c */
+    char pad_30[0x4];    /* off 0x30 */
+    int unk34;           /* off 0x34 */
+    unsigned char unk38; /* off 0x38 */
+    char pad_39[0x3];    /* off 0x39 */
+    unsigned unk3c;      /* off 0x3c */
+    void *unk40;         /* off 0x40 */
+};
+
+void Obj::sub_006928C0(float x) {
+    Unk_006928C0 *self = (Unk_006928C0 *)this;
+    float value_a = self->unk24 * self->unk14;
+    float value_b = self->unk20 * self->unk14;
+    float r = (x >= value_b && x <= value_a) ? x : (x > value_a ? value_a : value_b);
+    self->unk1c = r;
+    if (r > 0.0f) {
+        r = r / self->unk14;
+    } else {
+        r = 0.0f;
+    }
+    x = r;
+    for (unsigned i = 0; i < self->unk3c; ++i) {
+        float t = ((Child **)self->unk40)[i]->c12();
+        ((Child **)self->unk40)[i]->c18(self->unk34);
+        ((Child **)self->unk40)[i]->c14(t * x);
+    }
+    self->unk2c = v22();
+    int k = self->unk34;
+    self->unk38 = (k == 3 || k == 5) ? 0 : 1;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::MultiController::vfunc_16 (0x006929B0, 271 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Normalizes new playback bounds, clamps current time, updates every child's scaled range and mode, and refreshes direction state.
+// ============================================================================
+// bin: pc
+// va: 0x006929B0
+// what: Normalizes new playback bounds, clamps current time, updates every child's scaled range and mode, and refreshes direction state.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" float DAT_00763ffc;
+
+struct Ent {
+  virtual void e00(); virtual void e01(); virtual void e02(); virtual void e03();
+  virtual void e04(); virtual void e05(); virtual void e06(); virtual void e07();
+  virtual void e08(); virtual void e09(); virtual void e10(); virtual void e11();
+  virtual float e12();
+  virtual void e13(); virtual void e14(); virtual void e15();
+  virtual void e16(float a, float b);
+  virtual void e17();
+  virtual void e18(int x);
+};
+
+class Cls {
+public:
+  virtual void c00(); virtual void c01(); virtual void c02(); virtual void c03();
+  virtual void c08(); virtual void c09(); virtual void c10(); virtual void c11();
+  virtual void c04(); virtual void c05(); virtual void c06(); virtual void c07();
+  virtual void c12(); virtual void c13(); virtual void c14(); virtual void c15();
+  virtual void c16(); virtual void c17(); virtual void c18(); virtual void c19();
+  virtual void c20(); virtual void c21();
+  virtual float c22();
+  int pad00[4];
+  void sub_006929B0(float a, float b);
+  float f14;
+  int pad28;
+  volatile float f1c;
+  float f20;
+  float f24;
+  float pad18;
+  float f2c;
+  int f30;
+  int f34;
+  unsigned char f38;
+  unsigned char pad39[3];
+  unsigned int f3c;
+  Ent** f40;
+};
+
+void Cls::sub_006929B0(float arg0, float arg1) {
+    float value1 = DAT_00763ffc / f14;
+    float value2 = arg0 * value1;
+    float value3 = value1 * arg1;
+    if (value2 == f20 && value3 == f24) return;
+
+    f24 = value3;
+    float& value = f20;
+    value = value2;
+
+    float value4;
+    if (f1c >= arg0 && f1c <= arg1) {
+        value4 = f1c;
+    } else if (f1c > arg1) {
+        value4 = arg1;
+    } else {
+        value4 = arg0;
+    }
+    f1c = value4;
+
+    unsigned i = 0;
+    if (f3c > 0) {
+        do {
+            float value5 = f40[i]->e12();
+            f40[i]->e18(f34);
+            f40[i]->e16(value5 * f20, value5 * f24);
+            ++i;
+        } while (i < (unsigned)f3c);
+    }
+
+    f2c = c22();
+    f38 = (f34 == 3 || f34 == 5) ? 0 : 1;
 }
 
 // ============================================================================
@@ -748,13 +933,16 @@ void MultiController::vfunc_09()
 
 // ============================================================================
 // [VERIFIED] pure3d::MultiController::vfunc_05 (0x00693230, 31 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00693230.cpp --va 0x00693230 --bin pc --match 'vfunc_05@MultiController@pure3d@@|vfunc_05@MultiController@pure3d@'
 // bin: pc
 // va: 0x00693230
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00693230.cpp --va 0x00693230 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@MultiController@pure3d@@|vfunc_05@MultiController@pure3d@' --size 31
+
 // unit: byte twin of xb 0x00272D40 (pure3d::MultiController::vfunc_05): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as pure3d::MultiController::vfunc_05 (Proto 0x00224AA0), which was matched first;
 // its addresses and names were swapped for this function's.
@@ -762,8 +950,7 @@ void MultiController::vfunc_09()
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_00693230 {
     int sub_006930E0(int);
 };
 
@@ -771,9 +958,8 @@ extern "C" int __cdecl sub_006E97D0(int);
 
 namespace pure3d {
 
-class MultiController
-{
-public:
+class MultiController {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -782,18 +968,17 @@ public:
     virtual int vfunc_05();
 };
 
-int MultiController::vfunc_05()
-{
-    int t1;
+int MultiController::vfunc_05() {
+    int value;
 
-    t1 = sub_006E97D0(76);
-    if (t1) {
-        return ((Object*)t1)->sub_006930E0((int)this);
+    value = sub_006E97D0(76);
+    if (value) {
+        return ((Unk_00693230 *)value)->sub_006930E0((int)this);
     }
     return 0;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::MultiController::vfunc_03 (0x00693250, 30 B)

@@ -11,30 +11,32 @@
 
 // ============================================================================
 // [VERIFIED] CharacterObject::vfunc_42 (0x00571580, 59 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00571580
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00571580.cpp --va 0x00571580 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_42@CharacterObject@@|vfunc_42@CharacterObject@' --size 59
+
 // Same machine code as CharacterObject::vfunc_42 (0x00163260), which was matched first;
 // its addresses and names were swapped for this function's.
-// bin: xb
-// va: 0x00571580
-// what: 
-// tool: the portal's starter code (no AI)
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
 // CharacterObject::vfunc_42 (0x00571580, 59 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_00401E90(int);
 };
 
 extern "C" int DAT_00825A78;
 extern "C" void __stdcall sub_00401DE0(int);
 
-class CharacterObject
-{
-public:
+class CharacterObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -82,25 +84,15 @@ public:
     int m_Field1AC; // +0x1AC
 };
 
-void CharacterObject::vfunc_42(int a1)
-{
-    int r_ebx, t1, t2;
-
-    t1 = m_Field1AC;
-    if (!m_Field1AC) goto L_38;
-    r_ebx = a1;
-    t2 = DAT_00825A78;
-    if (DAT_00825A78) {
-        if ((int)this != t2) goto L_31;
-        if ((unsigned char)a1) goto L_31;
-        a1 = 0;
-        ((Object*)t1)->sub_00401E90(a1);
+void CharacterObject::vfunc_42(int a1) {
+    if (m_Field1AC == 0) {
         return;
     }
-L_31:
-    sub_00401DE0(r_ebx);
-L_38:
-    ;
+    if (DAT_00825A78 != 0 && (int)this == DAT_00825A78 && (unsigned char)a1 == 0) {
+        ((Object *)m_Field1AC)->sub_00401E90(0);
+        return;
+    }
+    sub_00401DE0(a1);
 }
 
 // ============================================================================
@@ -209,24 +201,24 @@ void Class_005715D0::sub_005715D0(bool value)
 
 // ============================================================================
 // [VERIFIED] CharacterObject::vfunc_69 (0x005715F0, 36 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005715F0.cpp --va 0x005715F0 --bin pc --match 'vfunc_69@CharacterObject@@|vfunc_69@CharacterObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005715F0
-// unit: same source as xb 0x001632D0 (CharacterObject::vfunc_69): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
-
-// CharacterObject::vfunc_69 (0x001632D0, 37 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005715F0.cpp --va 0x005715F0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_69@CharacterObject@@|vfunc_69@CharacterObject@' --size 36
 
 extern "C" int DAT_00825A78;
 extern "C" int DAT_00822AF8;
 
-class CharacterObject
-{
-public:
+struct Unk_005715F0_2 {
+    char pad_000[0x3A0]; /* off 0x0 */
+    bool unk3A0;         /* off 0x3A0 */
+};
+
+class CharacterObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -299,17 +291,17 @@ public:
     virtual int vfunc_69();
 };
 
-int CharacterObject::vfunc_69()
-{
-    int t1;
+int CharacterObject::vfunc_69() {
+    Unk_005715F0_2 *state;
 
-    t1 = DAT_00825A78;
-    if (DAT_00825A78) {
-        if ((int)this != t1) goto L_1F;
-        if (*(bool*)(DAT_00822AF8 + 928)) goto L_1F;
-        return 0;
+    if (DAT_00825A78 != 0) {
+        if ((int)this == DAT_00825A78) {
+            state = (Unk_005715F0_2 *)DAT_00822AF8;
+            if (!state->unk3A0) {
+                return 0;
+            }
+        }
     }
-L_1F:
     return 1;
 }
 
@@ -552,21 +544,24 @@ float CharacterObject::vfunc_48()
 
 // ============================================================================
 // [VERIFIED] CharacterObject::vfunc_39 (0x00572EA0, 20 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00572EA0.cpp --va 0x00572EA0 --bin pc --match 'vfunc_39@CharacterObject@@|vfunc_39@CharacterObject@'
 // bin: pc
 // va: 0x00572EA0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00572EA0.cpp --va 0x00572EA0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_39@CharacterObject@@|vfunc_39@CharacterObject@' --size 20
+
 // unit: byte twin of xb 0x001648F0 (CharacterObject::vfunc_39): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
-// CharacterObject::vfunc_39 (0x001648F0, 20 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+struct Unk_00572EA0 {
+    char pad_00[0xAC]; /* off 0x0 */
+    int unkAC;         /* off 0xAC */
+};
 
-class CharacterObject
-{
-public:
+class CharacterObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -611,34 +606,36 @@ public:
     int m_Field1AC; // +0x1AC
 };
 
-int CharacterObject::vfunc_39()
-{
-    int t1;
+int CharacterObject::vfunc_39() {
+    Unk_00572EA0 *ptr;
 
-    t1 = m_Field1AC;
-    if (m_Field1AC) {
-        return *(int*)(t1 + 172);
+    ptr = (Unk_00572EA0 *)m_Field1AC;
+    if (ptr) {
+        return ptr->unkAC;
     }
     return 0;
 }
 
 // ============================================================================
 // [VERIFIED] CharacterObject::vfunc_40 (0x00572EC0, 20 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00572EC0.cpp --va 0x00572EC0 --bin pc --match 'vfunc_40@CharacterObject@@|vfunc_40@CharacterObject@'
 // bin: pc
 // va: 0x00572EC0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00572EC0.cpp --va 0x00572EC0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_40@CharacterObject@@|vfunc_40@CharacterObject@' --size 20
+
 // unit: byte twin of xb 0x00164910 (CharacterObject::vfunc_40): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
-// CharacterObject::vfunc_40 (0x00164910, 20 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+struct Unk_00572EC0 {
+    char pad_00[0xBC]; /* off 0x0 */
+    int unkBC;         /* off 0xBC */
+};
 
-class CharacterObject
-{
-public:
+class CharacterObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -684,13 +681,12 @@ public:
     int m_Field1AC; // +0x1AC
 };
 
-int CharacterObject::vfunc_40()
-{
-    int t1;
+int CharacterObject::vfunc_40() {
+    Unk_00572EC0 *ptr;
 
-    t1 = m_Field1AC;
-    if (m_Field1AC) {
-        return *(int*)(t1 + 188);
+    ptr = (Unk_00572EC0 *)m_Field1AC;
+    if (ptr) {
+        return ptr->unkBC;
     }
     return 0;
 }
@@ -1064,21 +1060,23 @@ bool CharacterObject::vfunc_50()
 
 // ============================================================================
 // [VERIFIED] CharacterObject::vfunc_10 (0x00573CF0, 20 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00573CF0.cpp --va 0x00573CF0 --bin pc --match 'vfunc_10@CharacterObject@@|vfunc_10@CharacterObject@'
 // bin: pc
 // va: 0x00573CF0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00573CF0.cpp --va 0x00573CF0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_10@CharacterObject@@|vfunc_10@CharacterObject@' --size 20
+
 // unit: byte twin of xb 0x001652C0 (CharacterObject::vfunc_10): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // CharacterObject::vfunc_10 (0x001652C0, 20 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-class CharacterObject
-{
-public:
+class CharacterObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -1094,34 +1092,32 @@ public:
     unsigned char m_Field1E; // +0x1E
 };
 
-void CharacterObject::vfunc_10()
-{
-    unsigned char t1;
-
-    t1 = m_Field1E;
+void CharacterObject::vfunc_10() {
     if (!(m_Field1E & 16)) {
-        m_Field1E = (unsigned char)(t1 | 16);
+        m_Field1E = (unsigned char)(m_Field1E | 16);
         vfunc_04(1);
     }
 }
 
 // ============================================================================
 // [VERIFIED] CharacterObject::vfunc_11 (0x00573D10, 20 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00573D10.cpp --va 0x00573D10 --bin pc --match 'vfunc_11@CharacterObject@@|vfunc_11@CharacterObject@'
 // bin: pc
 // va: 0x00573D10
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00573D10.cpp --va 0x00573D10 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_11@CharacterObject@@|vfunc_11@CharacterObject@' --size 20
+
 // unit: byte twin of xb 0x001652E0 (CharacterObject::vfunc_11): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // CharacterObject::vfunc_11 (0x001652E0, 20 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-class CharacterObject
-{
-public:
+class CharacterObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -1138,13 +1134,12 @@ public:
     unsigned char m_Field1E; // +0x1E
 };
 
-void CharacterObject::vfunc_11()
-{
-    unsigned char t1;
+void CharacterObject::vfunc_11() {
+    unsigned char flags;
 
-    t1 = m_Field1E;
-    if (m_Field1E & 16) {
-        m_Field1E = (unsigned char)(t1 & 239);
+    flags = m_Field1E;
+    if (flags & 16) {
+        m_Field1E = (unsigned char)(flags & 239);
         vfunc_04(1);
     }
 }
@@ -1545,26 +1540,31 @@ void CharacterObject::vfunc_09(const Class_Character_FrameTime& frameTime)
 
 // ============================================================================
 // [VERIFIED] CharacterObject::vfunc_29 (0x005741C0, 43 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005741C0.cpp --va 0x005741C0 --bin pc --match 'vfunc_29@CharacterObject@@|vfunc_29@CharacterObject@'
 // bin: pc
 // va: 0x005741C0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005741C0.cpp --va 0x005741C0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_29@CharacterObject@@|vfunc_29@CharacterObject@' --size 43
+
 // unit: byte twin of xb 0x00165770 (CharacterObject::vfunc_29): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // CharacterObject::vfunc_29 (0x00165770, 43 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_00402E60(int);
 };
 
-class CharacterObject
-{
-public:
+struct Unk_005741C0_2 {
+    int unk00; /* off 0x0 */
+    int unk04; /* off 0x4 */
+    int unk08; /* off 0x8 */
+};
+
+class CharacterObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -1603,17 +1603,14 @@ public:
     int m_Field1AC; // +0x1AC
 };
 
-void CharacterObject::vfunc_29(int a1)
-{
-    int t1, t2;
+void CharacterObject::vfunc_29(int a1) {
+    Unk_005741C0_2 *ptr = (Unk_005741C0_2 *)a1;
 
-    m_Field64 = *(int*)a1;
-    m_Field68 = *(int*)(a1 + 4);
-    m_Field6C = *(int*)(a1 + 8);
-    t1 = m_Field1AC;
+    m_Field64 = ptr->unk00;
+    m_Field68 = ptr->unk04;
+    m_Field6C = ptr->unk08;
     if (m_Field1AC) {
-        a1 = a1;
-        t2 = ((Object*)t1)->sub_00402E60(a1);
+        ((Object *)m_Field1AC)->sub_00402E60(a1);
         return;
     }
 }
@@ -3089,28 +3086,50 @@ void CharacterObject::vfunc_64(int a1, int a2)
 
 // ============================================================================
 // [VERIFIED] CharacterObject::vfunc_08 (0x0057BFC0, 291 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x0057BFC0
-// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0057BFC0.cpp --va 0x0057BFC0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@CharacterObject@@|vfunc_08@CharacterObject@' --size 291
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Fable 5.2
 
 // CharacterObject::vfunc_08 (PC 0x0057BFC0, 291 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 // Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
 
-struct Object
-{
+struct Object {
     int sub_0052C360();
     void sub_0052C390(int);
 };
 
+struct Unk_0057BFC0 {
+    char pad_00[0xC]; /* off 0x0 */
+    float unk0C;      /* off 0xC */
+};
+
+struct Unk_0057BFC0_2 {
+    char pad_00[0x2C]; /* off 0x0 */
+    int unk2C;         /* off 0x2C */
+};
+
+struct Unk_0057BFC0_3 {
+    char pad_00[4];   /* off 0x0 */
+    char unk04[0x2C]; /* off 0x4 */
+    Object unk30;     /* off 0x30 */
+    char pad_31[3];   /* off 0x31 */
+    int unk34;        /* off 0x34 */
+};
+
 // ScopedHeap, written under the name that carries its destructor's address
-class Class_0043C730
-{
-public:
-    Class_0043C730(int a1) { sub_0043C710(a1); }
+class Class_0043C730 {
+  public:
+    Class_0043C730(int a1) {
+        sub_0043C710(a1);
+    }
     void sub_0043C710(int);
     ~Class_0043C730();
     char m_pad00[0x4];
@@ -3120,9 +3139,8 @@ extern "C" int DAT_0080AC04;
 extern "C" int DAT_00825A78;
 int __cdecl sub_00576DB0(void);
 
-class CharacterObject
-{
-public:
+class CharacterObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -3154,47 +3172,38 @@ public:
     int m_Field3BC; // +0x3BC
 };
 
-void CharacterObject::vfunc_08(int a1)
-{
-    int r_edi, t2, t5, t7, t11;
+void CharacterObject::vfunc_08(int arg0) {
+    int ptr, value, value2, value3, value4;
 
     if (m_Field111) {
-        m_Field10C = *(float*)(a1 + 12) + m_Field10C;
+        m_Field10C = ((Unk_0057BFC0 *)arg0)->unk0C + m_Field10C;
     }
-    if (!m_Field3B4) {
-        if (!m_Field3B5) goto L_4F;
+    if (m_Field3B4 || m_Field3B5) {
+        sub_0057BBF0();
     }
-    sub_0057BBF0();
-L_4F:
-    t2 = *(int*)(DAT_0080AC04 + 44);
-    if (m_Field3B6) {
-        if (t2 < m_Field3BC) goto L_79;
+    value = ((Unk_0057BFC0_2 *)DAT_0080AC04)->unk2C;
+    if (m_Field3B6 && value >= m_Field3BC) {
         sub_00577040(m_Field3B8, 0);
     }
-L_79:
-    r_edi = sub_00576DB0();
-    t5 = *(int*)(r_edi + 52);
-    if ((unsigned int)*(int*)(r_edi + 52) > (unsigned int)0) {
-        if (t5 != m_Field10) goto L_C1;
-        t7 = *(int*)(DAT_0080AC04 + 44);
-        if (t7 >= ((Object*)(r_edi + 48))->sub_0052C360()) {
-            sub_00571F50(r_edi + 4);
-            ((Object*)(r_edi + 48))->sub_0052C390(0);
-            *(int*)(r_edi + 52) = 0;
+    ptr = sub_00576DB0();
+    value2 = ((Unk_0057BFC0_3 *)ptr)->unk34;
+    if ((unsigned int)((Unk_0057BFC0_3 *)ptr)->unk34 > (unsigned int)0 && value2 == m_Field10) {
+        value3 = ((Unk_0057BFC0_2 *)DAT_0080AC04)->unk2C;
+        Object *ptr2 = &((Unk_0057BFC0_3 *)ptr)->unk30;
+        if (value3 >= ptr2->sub_0052C360()) {
+            sub_00571F50((int)((Unk_0057BFC0_3 *)ptr)->unk04);
+            ptr2->sub_0052C390(0);
+            ((Unk_0057BFC0_3 *)ptr)->unk34 = 0;
         }
     }
-L_C1:
-    Class_0043C730 local_10(10);
-    r_edi = 0;
-    t11 = DAT_00825A78;
-    if (DAT_00825A78) {
-        if ((int)this != t11) goto L_ED;
-        sub_0057AB60(a1);
-        goto L_F9;
+    Class_0043C730 local(10);
+    ptr = 0;
+    value4 = DAT_00825A78;
+    if (DAT_00825A78 && (int)this == value4) {
+        sub_0057AB60(arg0);
+    } else {
+        sub_00576400(arg0);
     }
-L_ED:
-    sub_00576400(a1);
-L_F9:
-    m_Field194 = r_edi;
+    m_Field194 = ptr;
 }
 

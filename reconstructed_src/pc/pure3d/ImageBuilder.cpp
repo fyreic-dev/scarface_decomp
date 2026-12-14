@@ -115,14 +115,33 @@ extern "C" int __fastcall sub_0068A640(char* value, int unused, int obj)
 
 // ============================================================================
 // [VERIFIED] pure3d::ImageBuilder::vfunc_02 (0x0068A680, 105 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Copies incoming bytes into a buffer, either as one block or through a lookup table, then advances the write position and count.
 // ============================================================================
 // bin: pc
 // va: 0x0068A680
 // what: Copies incoming bytes into a buffer, either as one block or through a lookup table, then advances the write position and count.
-// tool: claude-haiku
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0068A680.cpp --va 0x0068A680 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_02@ImageBuilder@pure3d@@|vfunc_02@ImageBuilder@pure3d@' --size 105
+
 extern "C" void* memcpy(void* dst, const void* src, unsigned int n);
+
+struct Unk_0068A680_2 {
+    char pad_00[0xC];      /* off 0x00 */
+    int unk0C;             /* off 0x0C */
+    char pad_10[0x4];      /* off 0x10 */
+    int unk14;             /* off 0x14 */
+};
+
+struct Unk_0068A680 {
+    char pad_00[0x4];      /* off 0x00 */
+    Unk_0068A680_2* unk04; /* off 0x04 */
+    int* unk08;            /* off 0x08 */
+    char* unk0C;           /* off 0x0C */
+    int unk10;             /* off 0x10 */
+    int unk14;             /* off 0x14 */
+};
 
 struct Self {
     void sub_0068A680(const unsigned char* src);
@@ -130,22 +149,18 @@ struct Self {
 
 void Self::sub_0068A680(const unsigned char* src)
 {
-    char* self = (char*)this;
-    char* p = *(char**)(self + 4);
-    if (*(int*)(p + 0x14) == 8) {
-        int n = *(int*)(p + 0xc);
-        memcpy(*(void**)(self + 0xc), src, n);
+    Unk_0068A680* self = (Unk_0068A680*)this;
+    Unk_0068A680_2* ptr = self->unk04;
+    int count = ptr->unk0C;
+    if (ptr->unk14 == 8) {
+        memcpy(self->unk0C, src, count);
     } else {
-        int n = *(int*)(p + 0xc);
-        int i = 0;
-        if (n > 0) {
-            do {
-                ((int*)*(int**)(self + 0xc))[i] = ((int*)*(int**)(self + 8))[src[i]];
-                i++;
-            } while (i < n);
+        int i;
+        for (i = 0; i < count; i++) {
+            ((int*)self->unk0C)[i] = self->unk08[src[i]];
         }
     }
-    *(int*)(self + 0xc) += *(int*)(self + 0x14);
-    *(int*)(self + 0x10) += 1;
+    self->unk0C += self->unk14;
+    self->unk10 += 1;
 }
 

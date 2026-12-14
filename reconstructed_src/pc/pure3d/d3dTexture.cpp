@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dTexture.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dTexture.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 12 functions matched (91.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 12 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -241,6 +239,61 @@ int d3dTexture::vfunc_08()
     return m_FieldE0;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dTexture::vfunc_13 (0x006560E0, 182 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When unlocked, queries and locks one of two resource types, fills stored lock information, and returns that information buffer.
+// ============================================================================
+// bin: pc
+// va: 0x006560E0
+// what: When unlocked, queries and locks one of two resource types, fills stored lock information, and returns that information buffer.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void __cdecl sub_005E1BB0(int);
+extern "C" void __cdecl FillLockInfo(void*,void*,void*,int);
+extern "C" void __cdecl sub_006566D0(void*,void*,void*,int);
+struct Com {
+virtual void __stdcall v0();
+virtual void __stdcall v1();
+virtual void __stdcall v2();
+virtual void __stdcall v3();
+virtual void __stdcall v4();
+virtual void __stdcall v5();
+virtual void __stdcall v6();
+virtual void __stdcall v7();
+virtual void __stdcall v8();
+virtual void __stdcall v9();
+virtual void __stdcall v10();
+virtual void __stdcall v11();
+virtual void __stdcall v12();
+virtual void __stdcall v13();
+virtual void __stdcall v14();
+virtual void __stdcall v15();
+virtual void __stdcall v16();
+ virtual int __stdcall desc(int,void*);
+ virtual void __stdcall v18();
+ virtual int __stdcall lock(int,void*,int,int);
+};
+struct Obj{
+ char p[16];int flag;Com*a,*b;char locka[8],lockb[8];int pad;char desca[32],descb[32],out[16];
+ void*sub_006560E0(int,int);
+};
+void* Obj::sub_006560E0(int x,int) {
+ if(!flag) {
+  if(a) {
+   sub_005E1BB0(a->desc(x,desca));
+   sub_005E1BB0(a->lock(x,locka,0,0));
+   FillLockInfo(desca,locka,out,1);
+  }else if(b){
+   sub_005E1BB0(b->desc(x,descb));
+   sub_005E1BB0(b->lock(x,lockb,0,0));
+   sub_006566D0(descb,lockb,out,1);
+  }
+ }
+ return out;
 }
 
 // ============================================================================

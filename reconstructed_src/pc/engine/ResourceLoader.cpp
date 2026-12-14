@@ -32,76 +32,63 @@ void* ResourceLoader::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] ResourceLoader::vfunc_42 (0x005FE550, 42 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Returns true if any entry in the object's list has a nonzero status in its low seven bits.
 // ============================================================================
 // bin: pc
 // va: 0x005FE550
 // what: Returns true if any entry in the object's list has a nonzero status in its low seven bits.
-// tool: x86-msvc71-r001 (fine-tuned local model)
-// verify: python portal/verify.py reports/to_submit/pc_005FE550.cpp --va 0x005FE550 --bin pc --match 'sub_005FE550'
-// bin: pc
-// va: 0x005FE550
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005FE550.cpp --va 0x005FE550 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_42@ResourceLoader@@|vfunc_42@ResourceLoader@' --size 42
+
 // unit: byte twin of xb 0x001E6760 (sub_001E6760): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
-// sub_005FE550 (0x001E6760, 42 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-class Class_005FE550
-{
-public:
-    bool sub_005FE550();
-    char m_pad00[0x78];
-    int m_Field78; // +0x78
+struct Unk_005FE550 {
+    char pad_00[0x16];   /* off 0x0 */
+    unsigned char unk16; /* off 0x16 */
 };
 
-bool Class_005FE550::sub_005FE550()
-{
-    int r_eax, r_ecx, r_edx, r_esi;
+class Class_005FE550 {
+  public:
+    bool sub_005FE550();
+    char m_pad00[0x78];         /* off 0x0 */
+    int m_Field78;              /* off 0x78 */
+    Unk_005FE550 *m_Field7C[1]; /* off 0x7C */
+};
 
-    r_ecx = (int)this;
-    r_edx = m_Field78;
-    r_eax = 0;
-    if (r_edx > 0) {
-        r_ecx += 124;
-        do {
-            r_esi = *(int*)r_ecx;
-            if (*(unsigned char*)(r_esi + 22) & 127) goto L_26;
-            r_eax += 1;
-            r_ecx += 4;
-        } while (r_eax < r_edx);
+bool Class_005FE550::sub_005FE550() {
+    int count = m_Field78;
+    for (int i = 0; i < count; i++) {
+        if (m_Field7C[i]->unk16 & 0x7f) {
+            return true;
+        }
     }
-    r_eax = 0;
-    return r_eax;
-L_26:
-    r_eax = 1;
-    return r_eax;
+    return false;
 }
 
 // ============================================================================
 // [VERIFIED] ResourceLoader::vfunc_37 (0x005FE600, 63 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005FE600.cpp --va 0x005FE600 --bin pc --match 'vfunc_37@ResourceLoader@@|vfunc_37@ResourceLoader@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005FE600
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005FE600.cpp --va 0x005FE600 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_37@ResourceLoader@@|vfunc_37@ResourceLoader@' --size 63
+
 // unit: same source as xb 0x001E5160 (ResourceLoader::vfunc_37): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // ResourceLoader::vfunc_37 (0x001E5160, 63 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_005F76A0(int);
 };
 
-class ResourceLoader
-{
-public:
+class ResourceLoader {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -147,22 +134,17 @@ public:
     bool m_FieldB8; // +0xB8
 };
 
-void ResourceLoader::vfunc_37()
-{
-    int r_eax, r_edi, r_esi;
-
-    r_eax = m_FieldB8;
-    if ((unsigned char)r_eax) {
-        r_eax = m_Field78;
-        r_esi = 0;
-        if (r_eax > 0) {
-            r_edi = (int)(&m_Field7C);
+void ResourceLoader::vfunc_37() {
+    if (m_FieldB8) {
+        int i = 0;
+        if (m_Field78 > 0) {
+            int *ptr = &m_Field7C;
             do {
-                ((Object*)*(int*)r_edi)->sub_005F76A0(64);
-                r_eax = m_Field78;
-                r_esi += 1;
-                r_edi += 4;
-            } while (r_esi < r_eax);
+                Object *obj = (Object *)*ptr;
+                obj->sub_005F76A0(64);
+                i++;
+                ptr++;
+            } while (i < m_Field78);
         }
         m_FieldB8 = false;
     }
@@ -170,66 +152,67 @@ void ResourceLoader::vfunc_37()
 
 // ============================================================================
 // [VERIFIED] ResourceLoader::vfunc_38 (0x005FE640, 119 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005FE640
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005FE640.cpp --va 0x005FE640 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_38@ResourceLoader@@|vfunc_38@ResourceLoader@' --size 119
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_005FE640 (PC 0x005FE640, 119 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_005F76A0(int);
     void sub_005F7980(int);
 };
 
-class Class_005FE640
-{
-public:
+class Class_005FE640 {
+  public:
     void sub_005FE640(int a1);
     char m_pad00[0x77];
     unsigned char m_Field77; // +0x77
-    int m_Field78; // +0x78
-    int m_Field7C; // +0x7C
+    int m_Field78;           // +0x78
+    int m_Field7C;           // +0x7C
     char m_pad80[0x38];
     unsigned char m_FieldB8; // +0xB8
 };
 
-void Class_005FE640::sub_005FE640(int a1)
-{
-    int r_ebp, r_edi;
+void Class_005FE640::sub_005FE640(int a1) {
+    int i;
+    int *slot;
 
     if (m_Field77 & 1) {
-        if (m_FieldB8) goto L_71;
-        r_edi = 0;
-        if (m_Field78 > 0) {
-            r_ebp = (int)(&m_Field7C);
-            do {
-                ((Object*)*(int*)r_ebp)->sub_005F7980(64);
-                r_edi += 1;
-                r_ebp += 4;
-            } while (r_edi < m_Field78);
+        if (!m_FieldB8) {
+            i = 0;
+            if (m_Field78 > 0) {
+                slot = &m_Field7C;
+                do {
+                    ((Object *)*slot)->sub_005F7980(64);
+                    i += 1;
+                    slot += 1;
+                } while (i < m_Field78);
+            }
+            m_FieldB8 = 1;
         }
-        m_FieldB8 = 1;
         return;
     }
     if (m_FieldB8) {
-        r_edi = 0;
+        i = 0;
         if (m_Field78 > 0) {
-            r_ebp = (int)(&m_Field7C);
+            slot = &m_Field7C;
             do {
-                ((Object*)*(int*)r_ebp)->sub_005F76A0(64);
-                r_edi += 1;
-                r_ebp += 4;
-            } while (r_edi < m_Field78);
+                ((Object *)*slot)->sub_005F76A0(64);
+                i += 1;
+                slot += 1;
+            } while (i < m_Field78);
         }
         m_FieldB8 = 0;
     }
-L_71:
-    ;
 }
 
 // ============================================================================

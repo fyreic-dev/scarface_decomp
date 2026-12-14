@@ -183,29 +183,56 @@ int AITask_MonitorCustomLoopState::vfunc_47()
 
 // ============================================================================
 // [VERIFIED] AITask_MonitorCustomLoopState::vfunc_38 (0x005340F0, 77 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005340F0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005340F0.cpp --va 0x005340F0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_38@AITask_MonitorCustomLoopState@@|vfunc_38@AITask_MonitorCustomLoopState@' --size 77
+
 // Same machine code as AITask_MonitorCustomLoopState::vfunc_38 (0x001270F0), which was matched first;
 // its addresses and names were swapped for this function's.
-// bin: xb
-// va: 0x005340F0
-// what: Monitor-custom-loop task: saves the character's current position and another three-number vector of it.
-// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
-// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+// origin-what: Monitor-custom-loop task: saves the character's current position and another three-number vector of it.
+// origin-how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// origin-tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
 
-struct C_0050d6b0 { int sub_0050D6B0(); };
+struct Unk_005340F0_3 {
+    int unk00; /* off 0x00 */
+    int unk04; /* off 0x04 */
+    int unk08; /* off 0x08 */
+};
 
-extern "C" int __fastcall sub_005340F0(char* value, int unused)
-{
-    int ptr = (int)((C_0050d6b0*)(int)value)->sub_0050D6B0() + 100;
-    *(int*)((char*)(int)value + 0x164) = *(int*)ptr;
-    *(int*)((char*)(int)value + 0x168) = *(int*)((char*)ptr + 4);
-    *(int*)((char*)(int)value + 0x16c) = *(int*)((char*)ptr + 8);
-    int ptr2 = (int)((C_0050d6b0*)(int)value)->sub_0050D6B0() + 84;
-    *(int*)((char*)(int)value + 0x170) = *(int*)ptr2;
-    *(int*)((char*)(int)value + 0x174) = *(int*)((char*)ptr2 + 4);
-    int result = *(int*)((char*)ptr2 + 8);
-    *(int*)((char*)(int)value + 0x178) = result;
+struct Unk_005340F0_2 {
+    char pad_00[0x54];    /* off 0x00 */
+    Unk_005340F0_3 unk54; /* off 0x54 */
+    char pad_60[0x04];    /* off 0x60 */
+    Unk_005340F0_3 unk64; /* off 0x64 */
+};
+
+struct Unk_005340F0 {
+    Unk_005340F0_2 *sub_0050D6B0();
+
+    char pad_00[0x164]; /* off 0x00 */
+    int unk164;         /* off 0x164 */
+    int unk168;         /* off 0x168 */
+    int unk16C;         /* off 0x16C */
+    int unk170;         /* off 0x170 */
+    int unk174;         /* off 0x174 */
+    int unk178;         /* off 0x178 */
+};
+
+extern "C" int __fastcall sub_005340F0(char *arg0, int unused) {
+    Unk_005340F0 *self = (Unk_005340F0 *)arg0;
+    Unk_005340F0_3 *ptr = &self->sub_0050D6B0()->unk64;
+    self->unk164 = ptr->unk00;
+    self->unk168 = ptr->unk04;
+    self->unk16C = ptr->unk08;
+    Unk_005340F0_3 *ptr2 = &self->sub_0050D6B0()->unk54;
+    self->unk170 = ptr2->unk00;
+    self->unk174 = ptr2->unk04;
+    int result = ptr2->unk08;
+    self->unk178 = result;
     return result;
 }
 

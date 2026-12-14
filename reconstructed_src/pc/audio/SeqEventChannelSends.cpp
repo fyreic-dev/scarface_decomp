@@ -73,8 +73,14 @@ SeqEventChannelSends* SeqEventChannelSends::vfunc_04(int a1)
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventChannelSends::vfunc_00 (0x006F7230, 72 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006F7230
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F7230.cpp --va 0x006F7230 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@SeqEventChannelSends@audio@@|vfunc_00@SeqEventChannelSends@audio@' --size 72
+
 // Same machine code as audio::SeqEventChannelSends::vfunc_00 (0x002D9630), which was matched first;
 // its addresses and names were swapped for this function's.
 // audio::SeqEventChannelSends::vfunc_00 (0x006F7230, 72 bytes)
@@ -87,26 +93,25 @@ extern "C" bool __stdcall sub_006F5740(int);
 
 namespace audio {
 
-class SeqEventChannelSends
-{
-public:
+class SeqEventChannelSends {
+  public:
     virtual int vfunc_00(int a1);
     char m_pad04[0x104];
     int m_Field108; // +0x108
 };
 
-int SeqEventChannelSends::vfunc_00(int a1)
-{
+int SeqEventChannelSends::vfunc_00(int a1) {
     if (sub_006F5740(a1)) {
-        if (!sub_006ED500(a1, (int)(&m_Field108))) goto L_41;
-        if (!sub_006EC1E0(a1, (int)this + 8)) goto L_41;
-        return 1;
+        if (sub_006ED500(a1, (int)(&m_Field108))) {
+            if (sub_006EC1E0(a1, (int)this + 8)) {
+                return 1;
+            }
+        }
     }
-L_41:
     return 0;
 }
 
-}
+} // namespace audio
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventChannelSends::vfunc_02 (0x006F7280, 67 B)
@@ -170,43 +175,46 @@ void SeqEventChannelSends::vfunc_02(int a1)
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventChannelSends::vfunc_01 (0x006F73A0, 71 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Reads this channel-sends event from a stream: three reads in a row (0x2D6A20, 0x2CEFF0, 0x2D5D90 for +0x08); 1 when all work, else 0.
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006F73A0.cpp --va 0x006F73A0 --bin pc --match 'vfunc_01@SeqEventChannelSends@audio@'
 // bin: pc
 // va: 0x006F73A0
 // what: Reads this channel-sends event from a stream: three reads in a row (0x2D6A20, 0x2CEFF0, 0x2D5D90 for +0x08); 1 when all work, else 0.
-// how: twin
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F73A0.cpp --va 0x006F73A0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match vfunc_01@SeqEventChannelSends@audio@ --size 71
+
+// origin-what: Reads this channel-sends event from a stream: three reads in a row (0x2D6A20, 0x2CEFF0, 0x2D5D90 for +0x08); 1 when all work, else 0.
+// origin-how: twin
 // unit: byte twin of xb 0x002D97A0 (xb_002D97A0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+// origin-tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
 
 extern "C" bool __cdecl sub_006ECBD0(int, int);
 extern "C" int __cdecl sub_006EE9B0();
-extern "C" bool __cdecl sub_006EC230(int, int*);
+extern "C" bool __cdecl sub_006EC230(int, int *);
 
 namespace audio {
 
-class SeqEventChannelSends
-{
-public:
+class SeqEventChannelSends {
+  public:
     virtual void vfunc_00();
     virtual int vfunc_01(int a1);
-    bool sub_006F5760(int a1);   // the base class's read
+    bool sub_006F5760(int a1); // the base class's read
     char m_pad04[0x4];
-    int m_Field08;               // +0x08
+    int m_Field08; // +0x08
 };
 
-int SeqEventChannelSends::vfunc_01(int a1)
-{
+int SeqEventChannelSends::vfunc_01(int a1) {
     if (sub_006F5760(a1)) {
-        if (!sub_006ECBD0(a1, sub_006EE9B0())) goto L_40;
-        if (!sub_006EC230(a1, &m_Field08)) goto L_40;
-        return 1;
+        if (sub_006ECBD0(a1, sub_006EE9B0())) {
+            if (sub_006EC230(a1, &m_Field08)) {
+                return 1;
+            }
+        }
     }
-L_40:
     return 0;
 }
 
-}
+} // namespace audio
 

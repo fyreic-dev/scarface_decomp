@@ -186,8 +186,14 @@ int HalRsdFileStream::vfunc_03()
 
 // ============================================================================
 // [VERIFIED] audio::HalRsdFileStream::vfunc_09 (0x006F3570, 32 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006F3570
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F3570.cpp --va 0x006F3570 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_09@HalRsdFileStream@audio@@|vfunc_09@HalRsdFileStream@audio@' --size 32
+
 // Same machine code as audio::HalRsdFileStream::vfunc_09 (Proto 0x002AD670), which was matched first;
 // its addresses and names were swapped for this function's.
 // audio::HalRsdFileStream::vfunc_09 (Proto 0x006F3570, 32 bytes)
@@ -198,9 +204,8 @@ extern "C" char DAT_00772AD4[];
 
 namespace audio {
 
-class HalRsdFileStream
-{
-public:
+class HalRsdFileStream {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -215,20 +220,19 @@ public:
     int m_Field24; // +0x24
 };
 
-int HalRsdFileStream::vfunc_09(int a1)
-{
-    int r_eax;
+int HalRsdFileStream::vfunc_09(int a1) {
+    int result;
 
-    r_eax = m_Field24;
-    if (!r_eax) {
-        r_eax = (int)DAT_00772AD4;
-        return r_eax;
+    result = m_Field24;
+    if (!result) {
+        result = (int)DAT_00772AD4;
+        return result;
     }
-    r_eax = (a1 << 4) + r_eax + 164;
-    return r_eax;
+    result = (a1 << 4) + result + 164;
+    return result;
 }
 
-}
+} // namespace audio
 
 // ============================================================================
 // [VERIFIED] audio::HalRsdFileStream::vfunc_10 (0x006F3590, 8 B)
@@ -451,24 +455,25 @@ bool HalRsdFileStream::vfunc_08(int a1)
 
 // ============================================================================
 // [VERIFIED] audio::HalRsdFileStream::vfunc_15 (0x006F38C0, 45 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006F38C0
-// what: 
-// tool: the portal's starter code (no AI)
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F38C0.cpp --va 0x006F38C0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_15@HalRsdFileStream@audio@@|vfunc_15@HalRsdFileStream@audio@' --size 45
+
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
 // audio::HalRsdFileStream::vfunc_15 (PC 0x006F38C0, 45 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
 extern "C" int DAT_0085D360;
 
 namespace audio {
 
-class HalRsdFileStream
-{
-public:
+class HalRsdFileStream {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -491,30 +496,30 @@ public:
     int m_Field48; // +0x48
 };
 
-int HalRsdFileStream::vfunc_15(int a1)
-{
-    int r_eax;
+int HalRsdFileStream::vfunc_15(int arg0) {
+    int result = DAT_0085D360;
 
-    r_eax = DAT_0085D360;
-    if (r_eax) {
-        if (!m_Field41) goto L_29;
-        r_eax = ((int (__cdecl*)(int, int, int, int, int))r_eax)((int)(&m_Field48), a1, 0, 0, 0);
-        m_Field41 = (unsigned char)r_eax;
+    if (result && m_Field41) {
+        result = ((int(__cdecl *)(int, int, int, int, int))result)((int)(&m_Field48), arg0, 0, 0, 0);
+        m_Field41 = (unsigned char)result;
     }
-L_29:
-    return r_eax;
+    return result;
 }
 
-}
+} // namespace audio
 
 // ============================================================================
 // [VERIFIED] audio::HalRsdFileStream::vfunc_12 (0x006F3990, 77 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x006F3990
-// what: 
-// tool: the portal's starter code (no AI)
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F3990.cpp --va 0x006F3990 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_12@HalRsdFileStream@audio@@|vfunc_12@HalRsdFileStream@audio@' --size 77
+
+// origin-what: 
+// origin-tool: the portal's starter code (no AI)
 
 // audio::HalRsdFileStream::vfunc_12 (PC 0x006F3990, 77 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -566,15 +571,15 @@ public:
 
 void HalRsdFileStream::vfunc_12()
 {
-    int t3;
+    int value;
 
     if (m_Field20) {
         vfunc_15(4);
         m_Field20->vfunc_01();
     }
-    t3 = m_Field24;
+    value = m_Field24;
     if (m_Field24) {
-        sub_006EE890((int)DAT_007F6D44, t3);
+        sub_006EE890((int)DAT_007F6D44, value);
     }
     m_Field10.sub_006EBBD0();
     m_Field04.sub_006EBBD0();

@@ -44,24 +44,51 @@ SeqActionWaitBeat* SeqActionWaitBeat::vfunc_00(int a1)
 
 // ============================================================================
 // [VERIFIED] audio::SeqActionWaitBeat::vfunc_02 (0x006F7E80, 60 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006F7E80
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F7E80.cpp --va 0x006F7E80 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_02@SeqActionWaitBeat@audio@@|vfunc_02@SeqActionWaitBeat@audio@' --size 60
+
 // Same machine code as audio::SeqActionWaitBeat::vfunc_02 (0x002DA2A0), which was matched first;
 // its addresses and names were swapped for this function's.
 // audio::SeqActionWaitBeat::vfunc_02 (0x006F7E80, 60 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
-    int sub_006F0D00(int);
+struct Unk_006F7E80_6 {
+    char pad_00[0x38]; /* off 0x0 */
+    int unk38;         /* off 0x38 */
+};
+
+struct Unk_006F7E80_5 {
+    Unk_006F7E80_6 *sub_006F0D00(int);
+};
+
+struct Unk_006F7E80_4 {
+    char pad_00[0x2C];    /* off 0x0 */
+    Unk_006F7E80_5 unk2C; /* off 0x2C */
+};
+
+struct Unk_006F7E80_3 {
+    char pad_00[0x34];     /* off 0x0 */
+    Unk_006F7E80_4 *unk34; /* off 0x34 */
+};
+
+struct Unk_006F7E80_2 {
+    char pad_00[0x24];     /* off 0x0 */
+    Unk_006F7E80_3 *unk24; /* off 0x24 */
+};
+
+struct Unk_006F7E80 {
+    char pad_00[0x14];     /* off 0x0 */
+    Unk_006F7E80_2 *unk14; /* off 0x14 */
 };
 
 namespace audio {
 
-class SeqActionWaitBeat
-{
-public:
+class SeqActionWaitBeat {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02(int a1, int a2);
@@ -72,19 +99,19 @@ public:
     int m_Field18; // +0x18
 };
 
-void SeqActionWaitBeat::vfunc_02(int a1, int a2)
-{
-    int t2;
+void SeqActionWaitBeat::vfunc_02(int arg0, int arg1) {
+    Unk_006F7E80 *argPtr = (Unk_006F7E80 *)arg0;
+    Unk_006F7E80_6 *ptr;
 
-    t2 = ((Object*)*(int*)(*(int*)(*(int*)(a1 + 20) + 36) + 52) + 44)->sub_006F0D00(m_Field04 + 16);
-    m_Field18 = t2;
-    if (t2) {
-        m_Field14 = *(int*)(t2 + 56);
+    ptr = ((Unk_006F7E80_5 *)&argPtr->unk14->unk24->unk34->unk2C)->sub_006F0D00(m_Field04 + 16);
+    m_Field18 = (int)ptr;
+    if (ptr) {
+        m_Field14 = ptr->unk38;
     }
-    sub_006F57A0(2, a1);
+    sub_006F57A0(2, arg0);
 }
 
-}
+} // namespace audio
 
 // ============================================================================
 // [VERIFIED] audio::SeqActionWaitBeat::vfunc_03 (0x006FA6A0, 15 B)

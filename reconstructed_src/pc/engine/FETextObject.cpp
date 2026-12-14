@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FETextObject.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FETextObject.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 12 functions matched (91.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 12 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -451,43 +449,47 @@ void FETextObject::vfunc_47(int a1)
 
 // ============================================================================
 // [VERIFIED] FETextObject::vfunc_44 (0x00437CB0, 45 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Sets two values on the menu text object's first child element when it exists, refreshing it when the refresh flag is set.
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00437CB0.cpp --va 0x00437CB0 --bin pc --match 'vfunc_44@FETextObject@@|vfunc_44@FETextObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00437CB0
 // what: Sets two values on the menu text object's first child element when it exists, refreshing it when the refresh flag is set.
-// how: twin
-// unit: same source as xb 0x00022E20 (FETextObject::vfunc_44): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00437CB0.cpp --va 0x00437CB0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_44@FETextObject@@|vfunc_44@FETextObject@' --size 45
 
-struct VObject {
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual int Unk_08();
+// unit: same source as xb 0x000231A0 (sub_000231A0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+struct Field20 {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    void sub_00673790(int, int);
 };
 
-struct C_00248b00 { int sub_00673790(unsigned int, unsigned int); };
+class Class_00437CB0 {
+  public:
+    void sub_00437CB0(int arg0, int arg1);
+    char m_pad00[0x20]; // +0x00
+    Field20 *m_Field20; // +0x20
+    bool m_Field24;     // +0x24
+};
 
-extern "C" void __fastcall sub_00437CB0(char* value, int unused, int value2, int value3)
-{
-    unsigned char flag;
-    int ptr = *(int*)((char*)(int)value + 0x20);
-    if (ptr != 0) {
-        ((C_00248b00*)ptr)->sub_00673790((unsigned int)(int)(short)value2, (unsigned int)(int)(short)value3);
-        flag = *(unsigned char*)((char*)(int)value + 0x24);
-        if (flag != 0) {
-            *(int*)&flag = ((VObject*)*(int*)((char*)(int)value + 0x20))->Unk_08();
+void Class_00437CB0::sub_00437CB0(int arg0, int arg1) {
+    if (m_Field20) {
+        m_Field20->sub_00673790((short)arg0, (short)arg1);
+        if (m_Field24) {
+            m_Field20->vfunc_08();
         }
     }
-    return;
 }
 
 // ============================================================================
@@ -613,6 +615,68 @@ void Class_00438590::sub_00438590(void)
         m_Field20->vfunc_08();
     }
     m_Field2C = n;
+}
+
+// ============================================================================
+// [VERIFIED] FETextObject::vfunc_39 (0x00438800, 155 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Converts text into a 512-unit Unicode buffer with an optional fallback, then passes it to the text setter when allowed.
+// ============================================================================
+// bin: pc
+// va: 0x00438800
+// what: Converts text into a 512-unit Unicode buffer with an optional fallback, then passes it to the text setter when allowed.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" unsigned __cdecl strlen(const char *);
+extern "C" bool __cdecl sub_00438DB0(const char *, unsigned short *, int);
+extern "C" char DAT_0072FC64[];
+
+namespace p3d {
+int __cdecl AsciiToUnicode(const char *, unsigned short *, int);
+}
+
+class Class_004384D0 {
+  public:
+    void sub_004384D0(unsigned short *, bool);
+};
+
+class Obj_00438800 {
+  public:
+    char m_pad00[0x38];
+    int m_Field38;
+    int m_Field3C;
+};
+
+struct Frame_00438800 {
+    int len;
+    unsigned short buf[0x200];
+};
+
+class Class_00438800 {
+  public:
+    void sub_00438800(const char *text, int unused, bool flag);
+    char m_pad00[0x28];
+    Obj_00438800 *m_Field28;
+};
+
+void Class_00438800::sub_00438800(const char *text, int unused, bool flag) {
+    Obj_00438800 *o = m_Field28;
+    if (!o)
+        return;
+    int n = (o->m_Field3C - o->m_Field38) & ~3;
+    if (n > 4)
+        return;
+    Frame_00438800 f;
+    f.len = strlen(text);
+    if (f.len) {
+        if (!sub_00438DB0(text, f.buf, 0x200) && !flag) {
+            p3d::AsciiToUnicode((const char *)DAT_0072FC64, f.buf, 0x200);
+        }
+    } else {
+        p3d::AsciiToUnicode(text, f.buf, 0x200);
+    }
+    ((Class_004384D0 *)this)->sub_004384D0(f.buf, flag);
 }
 
 // ============================================================================

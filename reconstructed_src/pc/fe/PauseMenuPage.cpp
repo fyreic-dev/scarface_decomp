@@ -324,20 +324,20 @@ bool PauseMenuPage::vfunc_44(int a1)
 
 // ============================================================================
 // [VERIFIED] PauseMenuPage::vfunc_45 (0x005E1CE0, 128 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005E1CE0.cpp --va 0x005E1CE0 --bin pc --match 'vfunc_45@PauseMenuPage@@|vfunc_45@PauseMenuPage@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005E1CE0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005E1CE0.cpp --va 0x005E1CE0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_45@PauseMenuPage@@|vfunc_45@PauseMenuPage@' --size 128
+
 // unit: same source as xb 0x001CA7F0 (PauseMenuPage::vfunc_45): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // PauseMenuPage::vfunc_45 (0x001CA7F0, 129 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00(int);
     void sub_005E1BB0();
 };
@@ -347,9 +347,8 @@ extern "C" void __cdecl sub_0043CE70(int);
 extern "C" void __cdecl sub_00491A70(int, int);
 extern "C" bool __stdcall sub_005A44F0(int);
 
-class PauseMenuPage
-{
-public:
+class PauseMenuPage {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -405,27 +404,24 @@ public:
     bool m_Field78; // +0x78
 };
 
-bool PauseMenuPage::vfunc_45(int a1)
-{
-    int t2, t4, t6;
+bool PauseMenuPage::vfunc_45(int arg0) {
+    Object *ptr;
 
-    if (sub_005A44F0(a1)) {
+    if (sub_005A44F0(arg0)) {
         return true;
     }
-    t2 = m_Field68;
     if (m_Field68) {
-        ((Object*)t2)->vfunc_00(1);
+        ((Object *)m_Field68)->vfunc_00(1);
         m_Field68 = 0;
     }
-    t4 = m_Field70;
     if (m_Field70) {
-        ((Object*)t4)->vfunc_00(1);
+        ((Object *)m_Field70)->vfunc_00(1);
         m_Field70 = 0;
     }
-    t6 = m_Field6C;
-    if (m_Field6C) {
-        ((Object*)t6)->sub_005E1BB0();
-        sub_0043CE70(t6);
+    ptr = (Object *)m_Field6C;
+    if (ptr) {
+        ptr->sub_005E1BB0();
+        sub_0043CE70((int)ptr);
         m_Field6C = 0;
     }
     if (m_Field78) {
@@ -624,228 +620,114 @@ void PauseMenuPage::vfunc_01()
 
 // ============================================================================
 // [VERIFIED] PauseMenuPage::vfunc_59 (0x005E1D80, 73 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005E1D80
-// what: 
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005E1D80.cpp --va 0x005E1D80 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_59@PauseMenuPage@@|vfunc_59@PauseMenuPage@' --size 73
 
-// PauseMenuPage::vfunc_59 (PC 0x005E1D80, 73 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// Same machine code as sub_001B2E80 (Proto 0x001B2E80), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_005E1D80 (Proto 0x005E1D80, 73 bytes)
 
-struct Field68
-{
+struct Unk_005E1D80 {
     virtual void vfunc_00();
     virtual void vfunc_01();
-    virtual void vfunc_02(int, int);
+    virtual void vfunc_02(int, char *);
+    char pad_04[0x24]; /* off 0x04 */
+    int unk28;         /* off 0x28 */
+    char pad_2C[0xC];  /* off 0x2C */
+    int unk38;         /* off 0x38 */
 };
 
-struct Field6C
-{
+struct Unk_005E1D80_2 {
     void sub_005C4D90(int);
+    char pad_00[0x14]; /* off 0x00 */
+    int unk14;         /* off 0x14 */
 };
 
 extern "C" char DAT_0074C92C[];
 extern "C" char DAT_00757800[];
-extern "C" void __cdecl sub_004A4500(int);
+extern "C" void __cdecl sub_004A4500(char *);
 
-class PauseMenuPage
-{
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17();
-    virtual void vfunc_18();
-    virtual void vfunc_19();
-    virtual void vfunc_20();
-    virtual void vfunc_21();
-    virtual void vfunc_22();
-    virtual void vfunc_23();
-    virtual void vfunc_24();
-    virtual void vfunc_25();
-    virtual void vfunc_26();
-    virtual void vfunc_27();
-    virtual void vfunc_28();
-    virtual void vfunc_29();
-    virtual void vfunc_30();
-    virtual void vfunc_31();
-    virtual void vfunc_32();
-    virtual void vfunc_33();
-    virtual void vfunc_34();
-    virtual void vfunc_35();
-    virtual void vfunc_36();
-    virtual void vfunc_37();
-    virtual void vfunc_38();
-    virtual void vfunc_39();
-    virtual void vfunc_40();
-    virtual void vfunc_41();
-    virtual void vfunc_42();
-    virtual void vfunc_43();
-    virtual void vfunc_44();
-    virtual void vfunc_45();
-    virtual void vfunc_46();
-    virtual void vfunc_47();
-    virtual void vfunc_48();
-    virtual void vfunc_49();
-    virtual void vfunc_50();
-    virtual void vfunc_51();
-    virtual void vfunc_52();
-    virtual void vfunc_53();
-    virtual void vfunc_54();
-    virtual void vfunc_55();
-    virtual void vfunc_56();
-    virtual void vfunc_57();
-    virtual void vfunc_58();
-    virtual void vfunc_59();
-    char m_pad04[0x64];
-    Field68* m_Field68; // +0x68
-    Field6C* m_Field6C; // +0x6C
+class Class_005E1D80 {
+  public:
+    void sub_005E1D80();
+    char m_pad00[0x68];        /* off 0x00 */
+    Unk_005E1D80 *m_Field68;   /* off 0x68 */
+    Unk_005E1D80_2 *m_Field6C; /* off 0x6C */
 };
 
-void PauseMenuPage::vfunc_59()
-{
-    Field6C* t2;
+void Class_005E1D80::sub_005E1D80() {
+    Unk_005E1D80_2 *ptr;
 
     if (m_Field68) {
-        m_Field68->vfunc_02(0, (int)DAT_00757800);
-        t2 = m_Field6C;
-        if (!m_Field6C) goto L_3A;
-        *(int*)((int)t2 + 20) = *(int*)((int)m_Field68 + 56);
-        m_Field6C->sub_005C4D90(*(int*)((int)m_Field68 + 56) + *(int*)((int)m_Field68 + 40));
+        m_Field68->vfunc_02(0, DAT_00757800);
+        ptr = m_Field6C;
+        if (ptr) {
+            ptr->unk14 = m_Field68->unk38;
+            m_Field6C->sub_005C4D90(m_Field68->unk38 + m_Field68->unk28);
+        }
     }
-L_3A:
-    sub_004A4500((int)DAT_0074C92C);
+    sub_004A4500(DAT_0074C92C);
 }
 
 // ============================================================================
 // [VERIFIED] PauseMenuPage::vfunc_60 (0x005E1DD0, 73 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005E1DD0
-// what: 
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005E1DD0.cpp --va 0x005E1DD0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_60@PauseMenuPage@@|vfunc_60@PauseMenuPage@' --size 73
 
-// PauseMenuPage::vfunc_60 (PC 0x005E1DD0, 73 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// unit: same source as xb 0x001CB1E0 (sub_001CB1E0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
-struct Field68
-{
+struct Unk_005E1DD0 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
-    virtual void vfunc_03(int, int);
+    virtual void vfunc_03(int, char *);
+    char pad_04[0x24]; /* off 0x04 */
+    int unk28;         /* off 0x28 */
+    char pad_2C[0xC];  /* off 0x2C */
+    int unk38;         /* off 0x38 */
 };
 
-struct Field6C
-{
+struct Unk_005E1DD0_2 {
     void sub_005C4D90(int);
+    char pad_00[0x14]; /* off 0x00 */
+    int unk14;         /* off 0x14 */
 };
 
 extern "C" char DAT_0074C92C[];
 extern "C" char DAT_00757800[];
-extern "C" void __cdecl sub_004A4500(int);
+extern "C" void __cdecl sub_004A4500(char *);
 
-class PauseMenuPage
-{
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17();
-    virtual void vfunc_18();
-    virtual void vfunc_19();
-    virtual void vfunc_20();
-    virtual void vfunc_21();
-    virtual void vfunc_22();
-    virtual void vfunc_23();
-    virtual void vfunc_24();
-    virtual void vfunc_25();
-    virtual void vfunc_26();
-    virtual void vfunc_27();
-    virtual void vfunc_28();
-    virtual void vfunc_29();
-    virtual void vfunc_30();
-    virtual void vfunc_31();
-    virtual void vfunc_32();
-    virtual void vfunc_33();
-    virtual void vfunc_34();
-    virtual void vfunc_35();
-    virtual void vfunc_36();
-    virtual void vfunc_37();
-    virtual void vfunc_38();
-    virtual void vfunc_39();
-    virtual void vfunc_40();
-    virtual void vfunc_41();
-    virtual void vfunc_42();
-    virtual void vfunc_43();
-    virtual void vfunc_44();
-    virtual void vfunc_45();
-    virtual void vfunc_46();
-    virtual void vfunc_47();
-    virtual void vfunc_48();
-    virtual void vfunc_49();
-    virtual void vfunc_50();
-    virtual void vfunc_51();
-    virtual void vfunc_52();
-    virtual void vfunc_53();
-    virtual void vfunc_54();
-    virtual void vfunc_55();
-    virtual void vfunc_56();
-    virtual void vfunc_57();
-    virtual void vfunc_58();
-    virtual void vfunc_59();
-    virtual void vfunc_60();
-    char m_pad04[0x64];
-    Field68* m_Field68; // +0x68
-    Field6C* m_Field6C; // +0x6C
+class Class_005E1DD0 {
+  public:
+    void sub_005E1DD0();
+    char m_pad00[0x68];        /* off 0x00 */
+    Unk_005E1DD0 *m_Field68;   /* off 0x68 */
+    Unk_005E1DD0_2 *m_Field6C; /* off 0x6C */
 };
 
-void PauseMenuPage::vfunc_60()
-{
-    Field6C* t2;
+void Class_005E1DD0::sub_005E1DD0() {
+    Unk_005E1DD0_2 *ptr;
 
     if (m_Field68) {
-        m_Field68->vfunc_03(0, (int)DAT_00757800);
-        t2 = m_Field6C;
-        if (!m_Field6C) goto L_3A;
-        *(int*)((int)t2 + 20) = *(int*)((int)m_Field68 + 56);
-        m_Field6C->sub_005C4D90(*(int*)((int)m_Field68 + 56) + *(int*)((int)m_Field68 + 40));
+        m_Field68->vfunc_03(0, DAT_00757800);
+        ptr = m_Field6C;
+        if (ptr) {
+            ptr->unk14 = m_Field68->unk38;
+            m_Field6C->sub_005C4D90(m_Field68->unk38 + m_Field68->unk28);
+        }
     }
-L_3A:
-    sub_004A4500((int)DAT_0074C92C);
+    sub_004A4500(DAT_0074C92C);
 }
 
 // ============================================================================
@@ -1074,22 +956,26 @@ void PauseMenuPage::vfunc_63()
 
 // ============================================================================
 // [VERIFIED] PauseMenuPage::vfunc_66 (0x005E1E90, 13 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005E1E90
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005E1E90.cpp --va 0x005E1E90 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_66@PauseMenuPage@@|vfunc_66@PauseMenuPage@' --size 13
+
 // Same machine code as PauseMenuPage::vfunc_66 (0x001CA9B0), which was matched first;
 // its addresses and names were swapped for this function's.
 // PauseMenuPage::vfunc_66 (0x005E1E90, 13 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     void sub_005C5320();
 };
 
-class PauseMenuPage
-{
-public:
+class PauseMenuPage {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -1161,13 +1047,9 @@ public:
     int m_Field68; // +0x68
 };
 
-void PauseMenuPage::vfunc_66()
-{
-    int t1;
-
-    t1 = m_Field68;
+void PauseMenuPage::vfunc_66() {
     if (m_Field68) {
-        ((Object*)t1)->sub_005C5320();
+        ((Object *)m_Field68)->sub_005C5320();
         return;
     }
 }

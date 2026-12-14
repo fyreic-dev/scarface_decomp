@@ -9,20 +9,22 @@
 
 // ============================================================================
 // [VERIFIED] AK47ShotgunWeaponStateProp::vfunc_73 (0x00607C30, 59 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00607C30.cpp --va 0x00607C30 --bin pc --match 'vfunc_73@AK47ShotgunWeaponStateProp@@|vfunc_73@AK47ShotgunWeaponStateProp@'
 // bin: pc
 // va: 0x00607C30
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00607C30.cpp --va 0x00607C30 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_73@AK47ShotgunWeaponStateProp@@|vfunc_73@AK47ShotgunWeaponStateProp@' --size 59
+
 // unit: byte twin of xb 0x001ED760 (AK47ShotgunWeaponStateProp::vfunc_73): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // AK47ShotgunWeaponStateProp::vfunc_73 (0x001ED760, 59 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -60,9 +62,8 @@ extern "C" int DAT_00825A78;
 extern "C" int DAT_00822BC4;
 extern "C" int __cdecl sub_00575460(void);
 
-class AK47ShotgunWeaponStateProp
-{
-public:
+class AK47ShotgunWeaponStateProp {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -140,17 +141,22 @@ public:
     void sub_00607B30(int, int, int);
 };
 
-void AK47ShotgunWeaponStateProp::vfunc_73(int a1)
-{
-    int t1, t2;
+struct Unk_00607C30 {
+    char pad_00[0x2C]; /* off 0x0 */
+    int unk2C;         /* off 0x2C */
+};
 
-    t1 = sub_00575460();
-    t2 = DAT_00825A78;
+void AK47ShotgunWeaponStateProp::vfunc_73(int a1) {
+    int result;
+    int value;
+
+    result = sub_00575460();
+    value = DAT_00825A78;
     if (DAT_00825A78) {
-        if (t1 != t2) goto L_24;
-        ((Object*)*(int*)(DAT_00822BC4 + 44))->vfunc_29((int)this);
+        if (result == value) {
+            ((Object *)((Unk_00607C30 *)DAT_00822BC4)->unk2C)->vfunc_29((int)this);
+        }
     }
-L_24:
     sub_00607B30(a1, 1, (int)DAT_0075DCAC);
 }
 

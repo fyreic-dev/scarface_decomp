@@ -46,14 +46,18 @@ void ControllerInputPointDirectInput::SetRange(float minimum, float maximum)
 
 // ============================================================================
 // [VERIFIED] core::ControllerInputPointDirectInput::vfunc_12 (0x006DD1E0, 29 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Writes the input point's range (+0x24 and +0x28) to the two pointers given, each only when it is not null.
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006DD1E0.cpp --va 0x006DD1E0 --bin pc --match '?GetRange@'
 // bin: pc
 // va: 0x006DD1E0
 // what: Writes the input point's range (+0x24 and +0x28) to the two pointers given, each only when it is not null.
-// tool: the portal's starter code, named by claude-fable-5-2
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006DD1E0.cpp --va 0x006DD1E0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match '?GetRange@' --size 29
+
+// origin-what: Writes the input point's range (+0x24 and +0x28) to the two pointers given, each only when it is not null.
+// origin-tool: the portal's starter code, named by claude-fable-5-2
 
 // core::ControllerInputPointDirectInput::GetRange (PC 0x006DD1E0, 29 bytes)
 // The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
@@ -62,9 +66,8 @@ void ControllerInputPointDirectInput::SetRange(float minimum, float maximum)
 
 namespace core {
 
-class ControllerInputPointDirectInput
-{
-public:
+class ControllerInputPointDirectInput {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -80,24 +83,29 @@ public:
     virtual int GetRange(int a1, int a2);
 };
 
-int ControllerInputPointDirectInput::GetRange(int a1, int a2)
-{
-    int r_eax, r_ecx;
+struct Unk_006DD1E0 {
+    char pad_00[0x24]; /* off 0x0 */
+    int unk24;         /* off 0x24 */
+    int unk28;         /* off 0x28 */
+};
 
-    r_ecx = (int)this;
-    r_eax = a1;
+struct Unk_006DD1E0_2 {
+    int unk00; /* off 0x0 */
+};
+
+int ControllerInputPointDirectInput::GetRange(int a1, int a2) {
+    Unk_006DD1E0 *self = (Unk_006DD1E0 *)this;
+
     if (a1) {
-        *(int*)r_eax = *(int*)(r_ecx + 36);
+        ((Unk_006DD1E0_2 *)a1)->unk00 = self->unk24;
     }
-    r_eax = a2;
     if (a2) {
-        r_ecx = *(int*)(r_ecx + 40);
-        *(int*)r_eax = r_ecx;
+        ((Unk_006DD1E0_2 *)a2)->unk00 = self->unk28;
     }
-    return r_eax;
+    return a2;
 }
 
-}
+} // namespace core
 
 // ============================================================================
 // [VERIFIED] core::ControllerInputPointDirectInput::vfunc_06 (0x006DD200, 64 B)

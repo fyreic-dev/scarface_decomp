@@ -40,25 +40,29 @@ int NISSequenceCueTrack::vfunc_08(int a1)
 
 // ============================================================================
 // [VERIFIED] NISSequenceCueTrack::vfunc_20 (0x00599250, 46 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00599250
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00599250.cpp --va 0x00599250 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_20@NISSequenceCueTrack@@|vfunc_20@NISSequenceCueTrack@' --size 46
+
 // Same machine code as DramaticCameraTrack::vfunc_20 (0x000E8A00), which was matched first;
 // its addresses and names were swapped for this function's.
 // NISSequenceCueTrack::vfunc_20 (0x00599250, 46 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_0058FE00(int, int);
 };
 
 extern "C" int DAT_007BD6D0;
 extern "C" int __cdecl sub_0043CE20(int, int);
 
-class NISSequenceCueTrack
-{
-public:
+class NISSequenceCueTrack {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -82,13 +86,12 @@ public:
     virtual int vfunc_20(int a1);
 };
 
-int NISSequenceCueTrack::vfunc_20(int a1)
-{
-    int t2;
+int NISSequenceCueTrack::vfunc_20(int a1) {
+    int ptr;
 
-    t2 = sub_0043CE20(16, DAT_007BD6D0);
-    if (t2) {
-        return ((Object*)t2)->sub_0058FE00((int)this, a1);
+    ptr = sub_0043CE20(16, DAT_007BD6D0);
+    if (ptr) {
+        return ((Object *)ptr)->sub_0058FE00((int)this, a1);
     }
     return 0;
 }

@@ -351,20 +351,22 @@ bool VehicleSelectionHUD::vfunc_44(int a1)
 
 // ============================================================================
 // [VERIFIED] VehicleSelectionHUD::vfunc_45 (0x005B3DD0, 223 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005B3DD0.cpp --va 0x005B3DD0 --bin pc --match 'vfunc_45@VehicleSelectionHUD@@|vfunc_45@VehicleSelectionHUD@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005B3DD0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005B3DD0.cpp --va 0x005B3DD0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_45@VehicleSelectionHUD@@|vfunc_45@VehicleSelectionHUD@' --size 223
+
 // unit: same source as xb 0x001B10D0 (VehicleSelectionHUD::vfunc_45): its verified C++ with the addresses renamed; the PC row gives other bytes than the Xbox one (portal/scripts/families/pc_port_at.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // VehicleSelectionHUD::vfunc_45 (0x001B10D0, 221 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00(int);
     void sub_0043BDD0();
     void sub_004310C0(int, int, int);
@@ -376,9 +378,12 @@ extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
 extern "C" int __cdecl sub_00430570(void);
 extern "C" bool __stdcall sub_005A44F0(int);
 
-class VehicleSelectionHUD
-{
-public:
+struct Unk_005B3DD0 {
+    int unk00; /* off 0x0 */
+};
+
+class VehicleSelectionHUD {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -437,114 +442,120 @@ public:
     int m_Field138; // +0x138
 };
 
-bool VehicleSelectionHUD::vfunc_45(int a1)
-{
-    int r_ebp, r_ebx, r_esi, t2, t4, t6, t8;
+bool VehicleSelectionHUD::vfunc_45(int a1) {
+    Unk_005B3DD0 *slot;
+    int count;
+    int value;
+    int ptr;
+    int item;
 
     if (sub_005A44F0(a1)) {
         return true;
     }
-    r_esi = (int)(&m_Field138);
-    r_ebp = 5;
-    r_ebx = 0;
+    slot = (Unk_005B3DD0 *)&m_Field138;
+    count = 5;
+    value = 0;
     do {
-        t2 = *(int*)r_esi;
-        if (*(int*)r_esi != r_ebx) {
-            ((Object*)t2)->vfunc_00(1);
-            *(int*)r_esi = r_ebx;
+        item = slot->unk00;
+        if (slot->unk00 != value) {
+            ((Object *)item)->vfunc_00(1);
+            slot->unk00 = value;
         }
-        r_esi += 4;
-        r_ebp -= 1;
-    } while (r_ebp);
-    t4 = m_Field98;
-    if (m_Field98 != r_ebx) {
-        ((Object*)t4)->vfunc_00(1);
-        m_Field98 = r_ebx;
+        slot = &slot[1];
+        count -= 1;
+    } while (count);
+    item = m_Field98;
+    if (m_Field98 != value) {
+        ((Object *)item)->vfunc_00(1);
+        m_Field98 = value;
     }
-    t6 = m_Field6C;
-    if (m_Field6C != r_ebx) {
-        ((Object*)t6)->vfunc_00(1);
-        m_Field6C = r_ebx;
+    item = m_Field6C;
+    if (m_Field6C != value) {
+        ((Object *)item)->vfunc_00(1);
+        m_Field6C = value;
     }
-    t8 = m_Field128;
-    if (m_Field128 != r_ebx) {
-        ((Object*)t8)->vfunc_00(1);
-        m_Field128 = r_ebx;
+    item = m_Field128;
+    if (m_Field128 != value) {
+        ((Object *)item)->vfunc_00(1);
+        m_Field128 = value;
     }
-    r_esi = m_Field5C;
-    if (r_esi != r_ebx) {
-        ((Object*)r_esi)->sub_0043BDD0();
-        sub_0043CE70(r_esi);
-        m_Field5C = r_ebx;
+    ptr = m_Field5C;
+    if (ptr != value) {
+        ((Object *)ptr)->sub_0043BDD0();
+        sub_0043CE70(ptr);
+        m_Field5C = value;
     }
-    r_esi = sub_00430570();
-    ((Object*)r_esi)->sub_004310C0(150, r_ebx, r_ebx);
-    ((Object*)r_esi)->sub_004310C0(152, r_ebx, r_ebx);
-    ((Object*)r_esi)->sub_004310C0(151, r_ebx, r_ebx);
-    sub_004922D0((int)DAT_00750A68, r_ebx, r_ebx, r_ebx, -1);
+    ptr = sub_00430570();
+    ((Object *)ptr)->sub_004310C0(150, value, value);
+    ((Object *)ptr)->sub_004310C0(152, value, value);
+    ((Object *)ptr)->sub_004310C0(151, value, value);
+    sub_004922D0((int)DAT_00750A68, value, value, value, -1);
     return false;
 }
 
 // ============================================================================
 // [VERIFIED] VehicleSelectionHUD::vfunc_00 (0x005B3EB0, 96 B)
-// By: xRostro | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: xRostro | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: When the vehicle selection screen's checks pass, plays its effect, updates its progress values and notifies the screen it belongs to.
 // ============================================================================
-// VehicleSelectionHUD::vfunc_00 (PC 0x005B3EB0, 96 bytes)
-// Same shape as sub_005B3F10, with its own helper (0x0043BBB0) and virtual slot 2.
+// bin: pc
+// va: 0x005B3EB0
+// what: When the vehicle selection screen's checks pass, plays its effect, updates its progress values and notifies the screen it belongs to.
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005B3EB0.cpp --va 0x005B3EB0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@VehicleSelectionHUD@@|vfunc_00@VehicleSelectionHUD@' --size 96
+
 extern "C" char DAT_0074FDA4[];
 
-struct Unk_005B3EB0_4 {
-    bool sub_0043AED0();
-    void sub_0043BBB0(int, int);
-};
-
-struct Unk_005B3EB0_3 {
-    void sub_005C4D90(int);
-};
-
-struct Unk_005B3EB0_2 {
+struct Unk_005B3EB0_obj {
     virtual void vfunc_00();
     virtual void vfunc_01();
-    virtual void vfunc_02(int, int);
-    int sub_005DBF70();
+    virtual void vfunc_02(int a, void *b);
+    void *sub_005DBF70();
     char pad_04[0x24];  /* off 0x4 */
     int unk28;          /* off 0x28 */
-    char pad_2C[0xc];   /* off 0x2C */
+    char pad_2c[0xc];   /* off 0x2c */
     volatile int unk38; /* off 0x38 */
 };
 
-struct Unk_005B3EB0 {
-    char pad_00[0x4];  /* off 0x0 */
-    void *field_04;    /* off 0x4 */
-    char pad_08[0x14]; /* off 0x8 */
-    int field_1C;      /* off 0x1C */
+struct Unk_005B3EB0_v {
+    unsigned char sub_0043AED0();
+    void sub_0043BBB0(int p1, int p2);
 };
 
-/* The 0x68-byte object that ends right before self. Its field at 0x5C
-   is the pointer at self - 0xC. */
-struct Unk_005B3EB0_prev {
-    char pad_00[0x5C]; /* off 0x0 */
-    void *field_5C;    /* off 0x5C */
-    char pad_60[0x8];  /* off 0x60 */
+struct Unk_005B3EB0_d {
+    void sub_005C4D90(int a);
+};
+
+struct Unk_005B3EB0 {
+    char pad_00[0x4];        /* off 0x0 */
+    Unk_005B3EB0_obj *unk04; /* off 0x4 */
+    char pad_08[0x14];       /* off 0x8 */
+    int unk1c;               /* off 0x1c */
+    char pad_20[0x3c];       /* off 0x20 */
+    void *unk5c;             /* off 0x5c */
+    char pad_60[0x8];        /* off 0x60 */
     void sub_005B1A50();
 };
 
-extern "C" void __fastcall sub_005B3EB0(void *self, int unused) {
-    Unk_005B3EB0 *obj = (Unk_005B3EB0 *)self;
-    Unk_005B3EB0_2 *big = (Unk_005B3EB0_2 *)obj->field_04;
-    if (big == 0)
+extern "C" void __fastcall sub_005B3EB0(Unk_005B3EB0 *self, int unused) {
+    Unk_005B3EB0_obj *obj = self->unk04;
+    if (obj == 0) {
         return;
-    if (big->sub_005DBF70() == 0)
+    }
+    if (obj->sub_005DBF70() == 0) {
         return;
-    if (!((Unk_005B3EB0_4 *)(&((Unk_005B3EB0_prev *)self)[-1])->field_5C)->sub_0043AED0())
+    }
+    void *v = self[-1].unk5c;
+    if (!((Unk_005B3EB0_v *)v)->sub_0043AED0()) {
         return;
-    ((Unk_005B3EB0_4 *)(&((Unk_005B3EB0_prev *)self)[-1])->field_5C)->sub_0043BBB0(0xff, 0xf);
-    ((Unk_005B3EB0_2 *)obj->field_04)->vfunc_02(0, (int)DAT_0074FDA4);
-    Unk_005B3EB0_2 *b3 = (Unk_005B3EB0_2 *)obj->field_04;
-    obj->field_1C = b3->unk38;
-    ((Unk_005B3EB0_3 *)&obj->pad_08)->sub_005C4D90(b3->unk38 + b3->unk28);
-    (&((Unk_005B3EB0_prev *)self)[-1])->sub_005B1A50();
+    }
+    ((Unk_005B3EB0_v *)self[-1].unk5c)->sub_0043BBB0(0xff, 0xf);
+    self->unk04->vfunc_02(0, DAT_0074FDA4);
+    Unk_005B3EB0_obj *o2 = self->unk04;
+    self->unk1c = o2->unk38;
+    ((Unk_005B3EB0_d *)&self->pad_08)->sub_005C4D90(o2->unk38 + o2->unk28);
+    self[-1].sub_005B1A50();
 }
 
 // ============================================================================

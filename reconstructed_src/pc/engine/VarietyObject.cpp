@@ -32,16 +32,21 @@ void* VarietyObject::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] VarietyObject::vfunc_32 (0x004BB760, 59 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x004BB760
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004BB760.cpp --va 0x004BB760 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_32@VarietyObject@@|vfunc_32@VarietyObject@' --size 59
+
 // Same machine code as VarietyObject::vfunc_32 (0x000964C0), which was matched first;
 // its addresses and names were swapped for this function's.
 // VarietyObject::vfunc_32 (0x004BB760, 59 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_004B9D70(int);
     int sub_004BB0F0(int, int);
     int sub_00673C00();
@@ -51,9 +56,8 @@ extern "C" int DAT_0081D6A8;
 extern "C" int __cdecl sub_00443700(void);
 extern "C" int __cdecl sub_004B9900(void);
 
-class VarietyObject
-{
-public:
+class VarietyObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -90,13 +94,12 @@ public:
     int sub_00673C00();
 };
 
-void VarietyObject::vfunc_32()
-{
-    int t1, t4;
+void VarietyObject::vfunc_32() {
+    int ptr, value;
 
-    t1 = sub_004B9900();
-    t4 = ((Object*)t1)->sub_004B9D70(((Object*)sub_00443700())->sub_00673C00());
-    DAT_0081D6A8 = ((Object*)t1)->sub_004BB0F0(t4, sub_00673C00());
+    ptr = sub_004B9900();
+    value = ((Object *)ptr)->sub_004B9D70(((Object *)sub_00443700())->sub_00673C00());
+    DAT_0081D6A8 = ((Object *)ptr)->sub_004BB0F0(value, sub_00673C00());
 }
 
 // ============================================================================

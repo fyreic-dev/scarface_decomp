@@ -230,60 +230,92 @@ void HUDNPCHealthMeter::vfunc_59()
 
 // ============================================================================
 // [VERIFIED] HUDNPCHealthMeter::vfunc_29 (0x005C73B0, 176 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Looks up three linked objects from game data and sends them start-up messages.
 // ============================================================================
 // bin: pc
 // va: 0x005C73B0
 // what: Looks up three linked objects from game data and sends them start-up messages.
-// tool: claude-haiku
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005C73B0.cpp --va 0x005C73B0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_29@HUDNPCHealthMeter@@|vfunc_29@HUDNPCHealthMeter@' --size 176
+
 extern "C" char DAT_0073A14C[];
 extern "C" char DAT_007543F0[];
 extern "C" char DAT_007543E8[];
 extern "C" char DAT_007543E0[];
 extern "C" char DAT_0072FC64[];
-extern "C" char* __cdecl sub_004C0D70(char* a, char* b, char* c);
-extern "C" void* __cdecl sub_00438F20(char* a);
+extern "C" char *__cdecl sub_004C0D70(char *arg0, char *arg1, char *arg2);
+extern "C" void *__cdecl sub_00438F20(char *arg0);
 
-struct Obj_005C73B0 {
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
-    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
-    virtual void s16();
-    virtual void s17(int a);
-    virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21();
-    virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25();
-    virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29();
-    virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33();
-    virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37();
-    virtual void s38();
-    virtual void s39(int a, int b, int c);
+struct Unk_005C73B0_2 {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(int arg0);
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39(int arg0, int arg1, int arg2);
 };
 
-struct Class_005C73B0 {
+struct Unk_005C73B0 {
+    char pad_00[0x9C];     /* off 0x0 */
+    char *unk9C;           /* off 0x9C */
+    char pad_A0[0xC];      /* off 0xA0 */
+    void *unkAC;           /* off 0xAC */
+    Unk_005C73B0_2 *unkB0; /* off 0xB0 */
+    Unk_005C73B0_2 *unkB4; /* off 0xB4 */
+
     void sub_005C6260();
     void sub_005C73B0();
 };
 
-void Class_005C73B0::sub_005C73B0()
-{
-    char* self = (char*)this;
-    this->sub_005C6260();
-    char* p = *(char**)(self + 0x9c);
-    if (p != 0) {
-        *(void**)(self + 0xac) = sub_00438F20(sub_004C0D70(DAT_0073A14C, p, DAT_007543F0));
-        *(void**)(self + 0xb0) = sub_00438F20(sub_004C0D70(DAT_0073A14C, *(char**)(self + 0x9c), DAT_007543E8));
-        *(void**)(self + 0xb4) = sub_00438F20(sub_004C0D70(DAT_0073A14C, *(char**)(self + 0x9c), DAT_007543E0));
+void Unk_005C73B0::sub_005C73B0() {
+    sub_005C6260();
+    if (unk9C != 0) {
+        unkAC = sub_00438F20(sub_004C0D70(DAT_0073A14C, unk9C, DAT_007543F0));
+        unkB0 = (Unk_005C73B0_2 *)sub_00438F20(sub_004C0D70(DAT_0073A14C, unk9C, DAT_007543E8));
+        unkB4 = (Unk_005C73B0_2 *)sub_00438F20(sub_004C0D70(DAT_0073A14C, unk9C, DAT_007543E0));
     }
-    Obj_005C73B0* b0 = *(Obj_005C73B0**)(self + 0xb0);
-    if (b0 != 0) {
-        b0->s17(0);
+    if (unkB0 != 0) {
+        unkB0->vfunc_17(0);
     }
-    Obj_005C73B0* b4 = *(Obj_005C73B0**)(self + 0xb4);
-    if (b4 != 0) {
-        b4->s39((int)DAT_0072FC64, 0, 0);
-        (*(Obj_005C73B0**)(self + 0xb4))->s17(0);
+    if (unkB4 != 0) {
+        unkB4->vfunc_39((int)DAT_0072FC64, 0, 0);
+        unkB4->vfunc_17(0);
     }
 }
 
@@ -376,33 +408,43 @@ HUDNPCHealthMeter* HUDNPCHealthMeter::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] HUDNPCHealthMeter::vfunc_30 (0x005C8680, 163 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Resets two sub-objects, fills them from the record's counts, copies two flag bits, then runs setup.
 // ============================================================================
 // bin: pc
 // va: 0x005C8680
 // what: Resets two sub-objects, fills them from the record's counts, copies two flag bits, then runs setup.
+// tool: claude-haiku
 // how: read
-// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
-// Same machine code as sub_001A68E0 (0x001A68E0), which was matched first;
-// its addresses and names were swapped for this function's.
-// origin-what: 
-// origin-tool: the portal's starter code (no AI)
+// verify: python portal/verify.py reports/to_submit/pc_005C8680.cpp --va 0x005C8680 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_30@HUDNPCHealthMeter@@|vfunc_30@HUDNPCHealthMeter@' --size 163
 
 // sub_005C8680 (0x005C8680, 163 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// Polished: typed structs in place of raw offset casts; neutral locals.
 
-struct FieldC4
-{
+struct FieldC4 {
     void sub_004BF5B0(int);
 };
 
 extern "C" int __cdecl sub_00443A00(int);
 
-class Class_005C8680
-{
-public:
+/* Argument object: the pointer at +4 leads to the info block. */
+struct Unk_005C8680 {
+    char pad_00[0x4];             /* off 0x0 */
+    struct Unk_005C8680_2 *unk04; /* off 0x4 */
+};
+
+/* Info block read through the argument. */
+struct Unk_005C8680_2 {
+    char pad_00[0x8];    /* off 0x0 */
+    int unk08;           /* off 0x8 */
+    int unk0C;           /* off 0xC */
+    int unk10;           /* off 0x10 */
+    int unk14;           /* off 0x14 */
+    unsigned char unk18; /* off 0x18 */
+};
+
+class Class_005C8680 {
+  public:
     void sub_005C8680(int a1);
     void sub_005A3A80(int);
     void sub_005C7600(int, int, int, bool);
@@ -415,28 +457,31 @@ public:
     FieldC4 m_FieldC8; // +0xC8
 };
 
-void Class_005C8680::sub_005C8680(int a1)
-{
-    int r_ebp, r_ebx, t1, t5, t7;
-    unsigned char t2;
+void Class_005C8680::sub_005C8680(int a1) {
+    Unk_005C8680 *arg = (Unk_005C8680 *)a1;
+    Unk_005C8680_2 *info = arg->unk04;
+    FieldC4 *field_c4;
+    FieldC4 *field_c8;
+    unsigned char flag;
+    int value10;
+    int value14;
 
-    t1 = *(int*)(a1 + 4);
-    t2 = *(bool*)(*(int*)(a1 + 4) + 24) & 1;
-    sub_005C7600(0, *(int*)(t1 + 8), *(int*)(t1 + 12), t2);
-    r_ebx = (int)(&m_FieldC4);
-    m_FieldC4.sub_004BF5B0(0);
-    r_ebp = (int)(&m_FieldC8);
-    m_FieldC8.sub_004BF5B0(0);
-    t5 = *(int*)(t1 + 16);
-    if ((unsigned int)*(int*)(t1 + 16) > (unsigned int)0) {
-        m_FieldC4.sub_004BF5B0(sub_00443A00(t5));
+    flag = info->unk18 & 1;
+    sub_005C7600(0, info->unk08, info->unk0C, flag);
+    field_c4 = &m_FieldC4;
+    field_c4->sub_004BF5B0(0);
+    field_c8 = &m_FieldC8;
+    field_c8->sub_004BF5B0(0);
+    value10 = info->unk10;
+    if ((unsigned int)value10 > (unsigned int)0) {
+        field_c4->sub_004BF5B0(sub_00443A00(value10));
     }
-    t7 = *(int*)(t1 + 20);
-    if ((unsigned int)*(int*)(t1 + 20) > (unsigned int)0) {
-        m_FieldC8.sub_004BF5B0(sub_00443A00(t7));
+    value14 = info->unk14;
+    if ((unsigned int)value14 > (unsigned int)0) {
+        field_c8->sub_004BF5B0(sub_00443A00(value14));
     }
-    m_FieldC0 = (unsigned char)(((unsigned char)(*(unsigned char*)(t1 + 24) >> 1)) & 1);
-    m_FieldC1 = (unsigned char)(((unsigned char)(*(unsigned char*)(t1 + 24) >> 2)) & 1);
+    m_FieldC0 = (unsigned char)(((unsigned char)(info->unk18 >> 1)) & 1);
+    m_FieldC1 = (unsigned char)(((unsigned char)(info->unk18 >> 2)) & 1);
     sub_005A3A80(a1);
 }
 

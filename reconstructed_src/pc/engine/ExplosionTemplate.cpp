@@ -157,26 +157,27 @@ void ExplosionTemplate::vfunc_04(int a1)
 
 // ============================================================================
 // [VERIFIED] ExplosionTemplate::vfunc_10 (0x006164A0, 68 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006164A0.cpp --va 0x006164A0 --bin pc --match 'vfunc_10@ExplosionTemplate@@|vfunc_10@ExplosionTemplate@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x006164A0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006164A0.cpp --va 0x006164A0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_10@ExplosionTemplate@@|vfunc_10@ExplosionTemplate@' --size 68
+
 // unit: same source as xb 0x001FBE50 (ExplosionTemplate::vfunc_10): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // ExplosionTemplate::vfunc_10 (0x001FBE50, 69 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field28
-{
+struct Field28 {
     int sub_004347F0();
 };
 
-class ExplosionTemplate
-{
-public:
+class ExplosionTemplate {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -191,7 +192,7 @@ public:
     void sub_006162A0();
     char m_pad04[0x1C];
     short m_Field20; // +0x20
-    bool m_Field22; // +0x22
+    bool m_Field22;  // +0x22
     char m_pad23[0x5];
     Field28 m_Field28; // +0x28
     char m_pad29[0x33];
@@ -200,29 +201,26 @@ public:
     int m_Field84; // +0x84
 };
 
-void ExplosionTemplate::vfunc_10()
-{
-    int r_eax;
+struct Unk_006164A0_2 {
+    unsigned char unk00; /* off 0x0 */
+};
 
-    r_eax = m_Field22;
-    if ((unsigned char)r_eax) goto L_43;
-    r_eax = m_Field84;
-    if (r_eax) {
-        if (*(unsigned char*)r_eax) goto L_1C;
+void ExplosionTemplate::vfunc_10() {
+    Unk_006164A0_2 *value;
+
+    if (m_Field22) {
+        return;
     }
-    r_eax = m_Field5C;
-L_1C:
-    if (r_eax) {
-        if (*(unsigned char*)r_eax) goto L_38;
+    value = (Unk_006164A0_2 *)m_Field84;
+    if (!value || !value->unk00) {
+        value = (Unk_006164A0_2 *)m_Field5C;
     }
-    if (m_Field20 < 0) {
-        r_eax = m_Field28.sub_004347F0();
-        if ((unsigned char)r_eax) goto L_43;
+    if (!value || !value->unk00) {
+        if (m_Field20 < 0 && (unsigned char)m_Field28.sub_004347F0()) {
+            return;
+        }
     }
-L_38:
     sub_006162A0();
     m_Field22 = true;
-L_43:
-    ;
 }
 

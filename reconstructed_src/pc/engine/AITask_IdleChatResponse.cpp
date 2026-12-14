@@ -283,27 +283,27 @@ void AITask_IdleChatResponse::vfunc_24(int a1)
 
 // ============================================================================
 // [VERIFIED] AITask_IdleChatResponse::vfunc_25 (0x00533300, 44 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00533300.cpp --va 0x00533300 --bin pc --match 'vfunc_25@AITask_IdleChatResponse@@|vfunc_25@AITask_IdleChatResponse@'
 // bin: pc
 // va: 0x00533300
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00533300.cpp --va 0x00533300 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_25@AITask_IdleChatResponse@@|vfunc_25@AITask_IdleChatResponse@' --size 44
+
 // unit: byte twin of xb 0x00126390 (AITask_IdleChatResponse::vfunc_25): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
-
-// Same machine code as AITask_IdleChatResponse::vfunc_23 (Proto 0x0010A960), which was matched first;
-// its addresses and names were swapped for this function's.
-
-// AITask_IdleChatResponse::vfunc_25 (Proto 0x00126390, 44 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 extern "C" int __cdecl sub_004439C0(void);
-extern "C" bool __cdecl sub_00445920(int, int, int);
+extern "C" bool __cdecl sub_00445920(int, int *, int);
 
-class AITask_IdleChatResponse
-{
-public:
+struct Unk_00533300 {
+    char pad_00[0xC4]; /* off 0x00 */
+    int unkC4;         /* off 0xC4 */
+};
+
+class AITask_IdleChatResponse {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -332,19 +332,13 @@ public:
     virtual bool vfunc_25(int a1);
 };
 
-bool AITask_IdleChatResponse::vfunc_25(int a1)
-{
-    int r_ecx, r_esi, t1;
+bool AITask_IdleChatResponse::vfunc_25(int arg0) {
+    Unk_00533300 *self = (Unk_00533300 *)this;
 
-    r_ecx = (int)this;
-    r_esi = (int)this;
-    t1 = sub_004439C0();
-    r_ecx = a1;
-    if (t1 == a1) {
+    if (sub_004439C0() == arg0) {
         return true;
     }
-    r_esi += 196;
-    return sub_00445920(r_ecx, r_esi, 2);
+    return sub_00445920(arg0, &self->unkC4, 2);
 }
 
 // ============================================================================
@@ -571,16 +565,21 @@ void AITask_IdleChatResponse::vfunc_47()
 
 // ============================================================================
 // [VERIFIED] AITask_IdleChatResponse::vfunc_44 (0x00533DD0, 59 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00533DD0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00533DD0.cpp --va 0x00533DD0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_44@AITask_IdleChatResponse@@|vfunc_44@AITask_IdleChatResponse@' --size 59
+
 // Same machine code as AITask_IdleChatResponse::vfunc_44 (0x00126E00), which was matched first;
 // its addresses and names were swapped for this function's.
 // AITask_IdleChatResponse::vfunc_44 (0x00533DD0, 59 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -616,9 +615,8 @@ struct Object
 
 extern "C" int __cdecl sub_00533CA0(void);
 
-class AITask_IdleChatResponse
-{
-public:
+class AITask_IdleChatResponse {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -666,14 +664,18 @@ public:
     virtual void vfunc_44();
 };
 
-void AITask_IdleChatResponse::vfunc_44()
-{
-    int t1, t5;
+struct Unk_00533DD0 {
+    char pad_00[4]; /* off 0x0 */
+    int unk04;      /* off 0x4 */
+};
 
-    t1 = sub_00533CA0();
-    if (!vfunc_25(((Object*)t1)->sub_004BF5D0(*(int*)(t1 + 4)))) {
-        t5 = sub_00533CA0();
-        ((Object*)((Object*)t5)->sub_004BF5D0(*(int*)(t5 + 4)))->vfunc_29((int)this);
+void AITask_IdleChatResponse::vfunc_44() {
+    int value;
+
+    value = sub_00533CA0();
+    if (!vfunc_25(((Object *)value)->sub_004BF5D0(((Unk_00533DD0 *)value)->unk04))) {
+        value = sub_00533CA0();
+        ((Object *)((Object *)value)->sub_004BF5D0(((Unk_00533DD0 *)value)->unk04))->vfunc_29((int)this);
     }
 }
 

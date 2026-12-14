@@ -82,20 +82,18 @@ void AITask_FleeWhenOutGunned::vfunc_39()
 
 // ============================================================================
 // [VERIFIED] AITask_FleeWhenOutGunned::vfunc_37 (0x0050FD10, 109 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0050FD10.cpp --va 0x0050FD10 --bin pc --match 'vfunc_37@AITask_FleeWhenOutGunned@@|vfunc_37@AITask_FleeWhenOutGunned@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x0050FD10
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0050FD10.cpp --va 0x0050FD10 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_37@AITask_FleeWhenOutGunned@@|vfunc_37@AITask_FleeWhenOutGunned@' --size 109
+
 // unit: same source as xb 0x001074B0 (AITask_FleeWhenOutGunned::vfunc_37): its verified C++ with the addresses renamed; the PC row gives other bytes than the Xbox one (portal/scripts/families/pc_port_at.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
-// AITask_FleeWhenOutGunned::vfunc_37 (0x001074B0, 111 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
+struct Object {
     bool sub_004444E0(int);
     void sub_00501300();
     void sub_00577040(int, int);
@@ -106,9 +104,8 @@ extern "C" int __cdecl sub_00443A00(int);
 extern "C" void __cdecl sub_00492520(int, int, int);
 extern "C" void __stdcall sub_0050EFB0(int);
 
-class AITask_FleeWhenOutGunned
-{
-public:
+class AITask_FleeWhenOutGunned {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -155,22 +152,18 @@ public:
     bool m_Field142; // +0x142
 };
 
-void AITask_FleeWhenOutGunned::vfunc_37()
-{
-    int r_edi;
+void AITask_FleeWhenOutGunned::vfunc_37() {
+    Object *ptr;
 
     sub_0050EFB0(1);
-    r_edi = sub_00443A00(m_Field20);
-    if (!m_Field141) {
-        if (!((Object*)r_edi)->sub_004444E0(34)) goto L_40;
+    ptr = (Object *)sub_00443A00(m_Field20);
+    if (!m_Field141 && ptr->sub_004444E0(34)) {
         sub_00492520((int)this, 1, (int)DAT_0073A370);
     }
-L_40:
     m_Field141 = true;
-    ((Object*)r_edi)->sub_00577040(6, 0);
+    ptr->sub_00577040(6, 0);
     if (m_Field142) {
-        ((Object*)sub_0050D6C0())->sub_00501300();
-        return;
+        ((Object *)sub_0050D6C0())->sub_00501300();
     }
 }
 

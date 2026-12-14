@@ -34,8 +34,14 @@ void* CharacterTemplate::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] CharacterTemplate::vfunc_04 (0x006153D0, 43 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006153D0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006153D0.cpp --va 0x006153D0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@CharacterTemplate@@|vfunc_04@CharacterTemplate@' --size 43
+
 // Same machine code as CharacterTemplate::vfunc_04 (0x001FAE80), which was matched first;
 // its addresses and names were swapped for this function's.
 // CharacterTemplate::vfunc_04 (0x006153D0, 43 bytes)
@@ -45,9 +51,8 @@ void* CharacterTemplate::vfunc_00()
 extern "C" void __stdcall sub_004444D0(int);
 extern "C" int __cdecl sub_006683B0(int);
 
-class CharacterTemplate
-{
-public:
+class CharacterTemplate {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -58,25 +63,29 @@ public:
     int m_Field5C; // +0x5C
 };
 
-int CharacterTemplate::vfunc_04(int a1)
-{
-    int r_eax;
+int CharacterTemplate::vfunc_04(int a1) {
+    int result;
 
-    r_eax = a1;
     sub_004444D0(a1);
-    r_eax = m_Field58;
+    result = m_Field58;
     m_Field5C = 0;
-    if (r_eax) {
-        r_eax = sub_006683B0(r_eax);
-        m_Field5C = r_eax;
+    if (result) {
+        result = sub_006683B0(result);
+        m_Field5C = result;
     }
-    return r_eax;
+    return result;
 }
 
 // ============================================================================
 // [VERIFIED] CharacterTemplate::vfunc_11 (0x00615400, 18 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00615400
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00615400.cpp --va 0x00615400 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_11@CharacterTemplate@@|vfunc_11@CharacterTemplate@' --size 18
+
 // Same machine code as CharacterTemplate::vfunc_11 (0x001FAEB0), which was matched first;
 // its addresses and names were swapped for this function's.
 // CharacterTemplate::vfunc_11 (0x00615400, 18 bytes)
@@ -85,9 +94,8 @@ int CharacterTemplate::vfunc_04(int a1)
 
 extern "C" int __cdecl sub_00423330(int);
 
-class CharacterTemplate
-{
-public:
+class CharacterTemplate {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -104,13 +112,9 @@ public:
     int m_Field80; // +0x80
 };
 
-void CharacterTemplate::vfunc_11()
-{
-    int r_eax;
-
-    r_eax = m_Field80;
-    if (r_eax) {
-        r_eax = sub_00423330(r_eax);
+void CharacterTemplate::vfunc_11() {
+    if (m_Field80) {
+        sub_00423330(m_Field80);
     }
 }
 

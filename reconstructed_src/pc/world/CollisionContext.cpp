@@ -9,15 +9,21 @@
 
 // ============================================================================
 // [VERIFIED] ravenphysics::CollisionContext::vfunc_03 (0x006CCE90, 45 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006CCE90
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006CCE90.cpp --va 0x006CCE90 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@CollisionContext@ravenphysics@@|vfunc_03@CollisionContext@ravenphysics@' --size 45
+
 // Same machine code as fight::ScriptReader::vfunc_03 (Proto 0x001FB3F0), which was matched first;
 // its addresses and names were swapped for this function's.
 // ravenphysics::CollisionContext::vfunc_03 (Proto 0x006CCE90, 45 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
+struct Unk_006CCE90
 {
     virtual void vfunc_00();
     virtual void vfunc_01();
@@ -26,6 +32,11 @@ struct Object
 extern "C" char DAT_0073523C[];
 extern "C" char DAT_007711DC[];
 extern "C" void __cdecl sub_006E9810(int);
+
+struct Unk_006CCE90_2
+{
+    char* vtable; /* off 0x00 */
+};
 
 namespace ravenphysics {
 
@@ -40,15 +51,16 @@ public:
     int m_Field08; // +0x08
 };
 
-CollisionContext* CollisionContext::vfunc_03(int a1)
+CollisionContext* CollisionContext::vfunc_03(int arg0)
 {
-    int t1;
+    Unk_006CCE90_2* self = (Unk_006CCE90_2*)this;
+    Unk_006CCE90* ptr;
 
-    t1 = m_Field08;
-    *(int*)this = (int)DAT_007711DC;
-    ((Object*)t1)->vfunc_01();
-    *(int*)this = (int)DAT_0073523C;
-    if (a1 & 1) {
+    ptr = (Unk_006CCE90*)m_Field08;
+    self->vtable = DAT_007711DC;
+    ptr->vfunc_01();
+    self->vtable = DAT_0073523C;
+    if (arg0 & 1) {
         sub_006E9810((int)this);
     }
     return this;

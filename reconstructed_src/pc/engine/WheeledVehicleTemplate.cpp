@@ -63,72 +63,75 @@ WheeledVehicleTemplate* WheeledVehicleTemplate::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] WheeledVehicleTemplate::vfunc_04 (0x0062FF10, 192 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Copies derived values into this object's fields, zeroing each when its source is zero, and returns the last one.
 // ============================================================================
 // bin: pc
 // va: 0x0062FF10
 // what: Copies derived values into this object's fields, zeroing each when its source is zero, and returns the last one.
+// tool: claude-haiku
 // how: read
-// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_0062FF10.cpp --va 0x0062FF10 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@WheeledVehicleTemplate@@|vfunc_04@WheeledVehicleTemplate@' --size 192
+
 extern "C" int __cdecl sub_00443A00(int);
 extern "C" void __stdcall sub_0062E510(int);
 
-struct FieldFC { void sub_004BF5B0(int); };
-
-class Class_0062FF10
-{
-public:
-    int sub_0062FF10(int a1);
-    char m_pad00[0x90];
-    int m_Field90;
-    int m_Field94;
-    int m_Field98;
-    int m_Field9C;
-    char m_padA0[0x4C];
-    int m_FieldEC;
-    int m_FieldF0;
-    int m_FieldF4;
-    int m_FieldF8;
-    FieldFC m_FieldFC;
+struct Unk_0062FF10_2 {
+    void sub_004BF5B0(int);
+    int m_Field00; /* off 0x0 */
 };
 
-int Class_0062FF10::sub_0062FF10(int a1)
-{
-    int r_eax;
+class Class_0062FF10 {
+  public:
+    int sub_0062FF10(int a1);
+    char m_pad00[0x90];       /* off 0x0 */
+    int m_Field90;            /* off 0x90 */
+    int m_Field94;            /* off 0x94 */
+    int m_Field98;            /* off 0x98 */
+    int m_Field9C;            /* off 0x9C */
+    char m_padA0[0x4C];       /* off 0xA0 */
+    int m_FieldEC;            /* off 0xEC */
+    int m_FieldF0;            /* off 0xF0 */
+    int m_FieldF4;            /* off 0xF4 */
+    int m_FieldF8;            /* off 0xF8 */
+    Unk_0062FF10_2 m_FieldFC; /* off 0xFC */
+};
 
-    r_eax = a1;
+int Class_0062FF10::sub_0062FF10(int a1) {
+    int result;
+
+    result = a1;
     sub_0062E510(a1);
-    r_eax = sub_00443A00(m_Field90);
-    m_FieldFC.sub_004BF5B0(r_eax);
-    r_eax = sub_00443A00(*(int*)((char*)this + 0xFC));
-    if (r_eax) {
-        r_eax = sub_00443A00(*(int*)((char*)this + 0xFC));
-        r_eax += 300;
-        m_FieldEC = r_eax;
+    result = sub_00443A00(m_Field90);
+    m_FieldFC.sub_004BF5B0(result);
+    result = sub_00443A00(m_FieldFC.m_Field00);
+    if (result) {
+        result = sub_00443A00(m_FieldFC.m_Field00);
+        result += 300;
+        m_FieldEC = result;
     }
-    r_eax = sub_00443A00(m_Field9C);
-    if (r_eax) {
-        r_eax += 212;
+    result = sub_00443A00(m_Field9C);
+    if (result) {
+        result += 212;
     } else {
-        r_eax = 0;
+        result = 0;
     }
-    m_FieldF0 = r_eax;
-    r_eax = sub_00443A00(m_Field94);
-    if (r_eax) {
-        r_eax += 112;
+    m_FieldF0 = result;
+    result = sub_00443A00(m_Field94);
+    if (result) {
+        result += 112;
     } else {
-        r_eax = 0;
+        result = 0;
     }
-    m_FieldF4 = r_eax;
-    r_eax = sub_00443A00(m_Field98);
-    if (r_eax) {
-        r_eax += 112;
+    m_FieldF4 = result;
+    result = sub_00443A00(m_Field98);
+    if (result) {
+        result += 112;
     } else {
-        r_eax = 0;
+        result = 0;
     }
-    m_FieldF8 = r_eax;
-    return r_eax;
+    m_FieldF8 = result;
+    return result;
 }
 
 // ============================================================================

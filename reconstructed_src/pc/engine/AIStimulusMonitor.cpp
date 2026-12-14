@@ -9,39 +9,43 @@
 
 // ============================================================================
 // [VERIFIED] AIStimulusMonitor::vfunc_00 (0x00529380, 18 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00529380.cpp --va 0x00529380 --bin pc --match 'vfunc_00@AIStimulusMonitor@@|vfunc_00@AIStimulusMonitor@'
 // bin: pc
 // va: 0x00529380
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00529380.cpp --va 0x00529380 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@AIStimulusMonitor@@|vfunc_00@AIStimulusMonitor@' --size 18
+
 // unit: byte twin of xb 0x0011E020 (AIStimulusMonitor::vfunc_00): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as AIStimulusMonitor::vfunc_00 (Proto 0x00102E50), which was matched first;
 // its addresses and names were swapped for this function's.
 // AIStimulusMonitor::vfunc_00 (Proto 0x0011E020, 18 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-extern "C" int DAT_0080AC04;
+struct Unk_00529380 {
+    char pad_00[0x2C]; /* off 0x0 */
+    int unk2C;         /* off 0x2C */
+};
 
-class AIStimulusMonitor
-{
-public:
+extern "C" Unk_00529380 *DAT_0080AC04;
+
+class AIStimulusMonitor {
+  public:
     virtual int vfunc_00(int a1);
     char m_pad04[0x4];
-    int m_Field08; // +0x08
+    int m_Field08;  // +0x08
     bool m_Field0C; // +0x0C
 };
 
-int AIStimulusMonitor::vfunc_00(int a1)
-{
-    int t1;
+int AIStimulusMonitor::vfunc_00(int arg0) {
+    Unk_00529380 *result;
 
     m_Field0C = true;
-    t1 = DAT_0080AC04;
-    m_Field08 = *(int*)(DAT_0080AC04 + 44);
-    return t1;
+    result = DAT_0080AC04;
+    m_Field08 = result->unk2C;
+    return (int)result;
 }
 
 // ============================================================================

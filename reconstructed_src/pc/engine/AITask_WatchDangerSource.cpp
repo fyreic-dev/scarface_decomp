@@ -11,23 +11,27 @@
 
 // ============================================================================
 // [VERIFIED] AITask_WatchDangerSource::vfunc_46 (0x00534910, 37 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00534910
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00534910.cpp --va 0x00534910 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_46@AITask_WatchDangerSource@@|vfunc_46@AITask_WatchDangerSource@' --size 37
+
 // Same machine code as AITask_WatchDangerSource::vfunc_46 (0x00127760), which was matched first;
 // its addresses and names were swapped for this function's.
 // AITask_WatchDangerSource::vfunc_46 (0x00534910, 37 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Field64
-{
+struct Field64 {
     int sub_0050C1F0();
     bool sub_0050C2A0();
 };
 
-class AITask_WatchDangerSource
-{
-public:
+class AITask_WatchDangerSource {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -79,13 +83,12 @@ public:
     Field64 m_Field64; // +0x64
 };
 
-int AITask_WatchDangerSource::vfunc_46()
-{
+int AITask_WatchDangerSource::vfunc_46() {
     if (m_Field64.sub_0050C1F0()) {
-        if (m_Field64.sub_0050C2A0()) goto L_1E;
-        return 0;
+        if (!m_Field64.sub_0050C2A0()) {
+            return 0;
+        }
     }
-L_1E:
     return 1;
 }
 
@@ -220,20 +223,30 @@ bool AITask_WatchDangerSource::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] AITask_WatchDangerSource::vfunc_50 (0x00534A20, 39 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00534A20
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00534A20.cpp --va 0x00534A20 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_50@AITask_WatchDangerSource@@|vfunc_50@AITask_WatchDangerSource@' --size 39
+
 // Same machine code as AITask_WatchDangerSource::vfunc_50 (0x00127820), which was matched first;
 // its addresses and names were swapped for this function's.
 // AITask_WatchDangerSource::vfunc_50 (0x00534A20, 39 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-extern "C" int DAT_0080AC04;
+struct Unk_00534A20 {
+    char pad_00[0x2C]; /* off 0x0 */
+    int unk2C;         /* off 0x2C */
+};
+
+extern "C" Unk_00534A20 *DAT_0080AC04;
 extern "C" void __cdecl sub_00511EE0(int);
 
-class AITask_WatchDangerSource
-{
-public:
+class AITask_WatchDangerSource {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -291,62 +304,89 @@ public:
     int m_FieldCC; // +0xCC
 };
 
-int AITask_WatchDangerSource::vfunc_50()
-{
-    int r_eax;
+int AITask_WatchDangerSource::vfunc_50() {
+    Unk_00534A20 *ptr;
 
-    if (this) {
-        r_eax = (int)(&m_Field54);
-    } else {
-        r_eax = 0;
-    }
-    sub_00511EE0(r_eax);
-    r_eax = DAT_0080AC04;
-    m_FieldCC = *(int*)(r_eax + 44);
-    return r_eax;
+    sub_00511EE0(this ? (int)&m_Field54 : 0);
+    ptr = DAT_0080AC04;
+    m_FieldCC = ptr->unk2C;
+    return (int)ptr;
 }
 
 // ============================================================================
 // [VERIFIED] AITask_WatchDangerSource::vfunc_49 (0x00535110, 129 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00535110
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00535110.cpp --va 0x00535110 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_49@AITask_WatchDangerSource@@|vfunc_49@AITask_WatchDangerSource@' --size 129
+
 // Same machine code as AITask_WatchDangerSource::vfunc_49 (0x00127DC0), which was matched first;
 // its addresses and names were swapped for this function's.
-// bin: xb
-// va: 0x00535110
-// what: Watch-danger-source task: starts the task, records the danger source, the current time and details of the danger.
-// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
-// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+// origin-what: Watch-danger-source task: starts the task, records the danger source, the current time and details of the danger.
+// origin-how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// origin-tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
 
-extern "C" int DAT_0080AC04;
-struct C_0050C1F0 { int sub_0050C1F0(); };
-struct C_0050c430 { int sub_0050C430(unsigned int); };
+struct Unk_00535110_4 {
+    char pad_00[0x2C]; /* off 0x0 */
+    int unk2C;         /* off 0x2c */
+};
+
+struct Unk_00535110_3 {
+    int unk00; /* off 0x0 */
+    int unk04; /* off 0x4 */
+    int unk08; /* off 0x8 */
+    int unk0C; /* off 0xc */
+    int unk10; /* off 0x10 */
+};
+
+struct C_0050C1F0 {
+    int sub_0050C1F0();
+};
+struct C_0050c430 {
+    int sub_0050C430(unsigned int);
+};
+
+struct Unk_00535110 {
+    char pad_00[0x54]; /* off 0x0 */
+    char unk54[0x10];  /* off 0x54 */
+    int unk64;         /* off 0x64 */
+    char pad_68[0x60]; /* off 0x68 */
+    int unkC8;         /* off 0xc8 */
+    char pad_CC[4];    /* off 0xcc */
+    int unkD0;         /* off 0xd0 */
+    int unkD4;         /* off 0xd4 */
+    int unkD8;         /* off 0xd8 */
+    int unkDC;         /* off 0xdc */
+    int unkE0;         /* off 0xe0 */
+    int unkE4;         /* off 0xe4 */
+    char pad_E8[4];    /* off 0xe8 */
+    int unkEC;         /* off 0xec */
+};
+
+extern "C" Unk_00535110_4 *DAT_0080AC04;
 extern "C" void __cdecl sub_00511EC0(...);
 
-extern "C" int __fastcall sub_00535110(char* value, int unused)
-{
-    int v_l20[5];
-    int value2;
-    if ((int)value != 0) {
-        value2 = (int)value + 84;
-    } else {
-        value2 = 0;
-    }
-    sub_00511EC0((unsigned int)value2);
-    int ptr = (int)value + 100;
-    *(int*)((char*)(int)value + 0xec) = (int)((C_0050C1F0*)ptr)->sub_0050C1F0();
-    int value3 = *(int*)((char*)DAT_0080AC04 + 0x2c);
-    int value4 = (int)&v_l20;
-    *(int*)((char*)(int)value + 0xc8) = value3;
-    int ptr2 = ptr;
-    *(int*)((char*)(int)value + 0xe4) = 0;
-    int ptr3 = (int)((C_0050c430*)ptr2)->sub_0050C430((unsigned int)value4);
-    *(int*)((char*)(int)value + 0xd0) = *(int*)ptr3;
-    *(int*)((char*)(int)value + 0xd4) = *(int*)((char*)ptr3 + 4);
-    *(int*)((char*)(int)value + 0xd8) = *(int*)((char*)ptr3 + 8);
-    *(int*)((char*)(int)value + 0xdc) = *(int*)((char*)ptr3 + 0xc);
-    int result = *(int*)((char*)ptr3 + 0x10);
-    *(int*)((char*)(int)value + 0xe0) = result;
+extern "C" int __fastcall sub_00535110(char *arg0, int unused) {
+    Unk_00535110 *self = (Unk_00535110 *)arg0;
+    int tmp[5];
+    char *ptr = self ? self->unk54 : 0;
+
+    sub_00511EC0(ptr);
+    C_0050C1F0 *subObj = (C_0050C1F0 *)&self->unk64;
+    self->unkEC = subObj->sub_0050C1F0();
+    self->unkC8 = DAT_0080AC04->unk2C;
+    self->unkE4 = 0;
+
+    Unk_00535110_3 *src = (Unk_00535110_3 *)((C_0050c430 *)subObj)->sub_0050C430((unsigned int)tmp);
+    self->unkD0 = src->unk00;
+    self->unkD4 = src->unk04;
+    self->unkD8 = src->unk08;
+    self->unkDC = src->unk0C;
+    int result = src->unk10;
+    self->unkE0 = result;
     return result;
 }
 
@@ -395,17 +435,30 @@ void Class_005352F0::sub_005352F0(int a1) {
 
 // ============================================================================
 // [VERIFIED] AITask_WatchDangerSource::vfunc_02 (0x00535350, 48 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00535350
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00535350.cpp --va 0x00535350 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_02@AITask_WatchDangerSource@@|vfunc_02@AITask_WatchDangerSource@' --size 48
+
 // Same machine code as AITask_WatchDangerSource::vfunc_02 (0x00127FA0), which was matched first;
 // its addresses and names were swapped for this function's.
 // AITask_WatchDangerSource::vfunc_02 (0x00535350, 48 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-class AITask_WatchDangerSource
-{
-public:
+struct Unk_00535350 {
+    int unk00; /* off 0x00 */
+    int unk04; /* off 0x04 */
+    int unk08; /* off 0x08 */
+    int unk0C; /* off 0x0C */
+    int unk10; /* off 0x10 */
+};
+
+class AITask_WatchDangerSource {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual int vfunc_02(int a1);
@@ -417,14 +470,14 @@ public:
     int m_Field8C; // +0x8C
 };
 
-int AITask_WatchDangerSource::vfunc_02(int a1)
-{
-    *(int*)a1 = m_Field7C;
-    *(int*)(a1 + 4) = m_Field80;
-    *(int*)(a1 + 8) = m_Field84;
-    *(int*)(a1 + 12) = m_Field88;
-    *(int*)(a1 + 16) = m_Field8C;
-    return a1;
+int AITask_WatchDangerSource::vfunc_02(int arg0) {
+    Unk_00535350 *ptr = (Unk_00535350 *)arg0;
+    ptr->unk00 = m_Field7C;
+    ptr->unk04 = m_Field80;
+    ptr->unk08 = m_Field84;
+    ptr->unk0C = m_Field88;
+    ptr->unk10 = m_Field8C;
+    return arg0;
 }
 
 // ============================================================================

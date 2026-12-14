@@ -154,20 +154,20 @@ void Class_0059EA90::sub_0059EA90()
 
 // ============================================================================
 // [VERIFIED] ExoticsHUD2::ExoticsHUDMenuItem::vfunc_03 (0x0059EAE0, 55 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0059EAE0.cpp --va 0x0059EAE0 --bin pc --match 'vfunc_03@ExoticsHUDMenuItem@ExoticsHUD2@@|vfunc_03@ExoticsHUDMenuItem@ExoticsHUD2@'
 // bin: pc
 // va: 0x0059EAE0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0059EAE0.cpp --va 0x0059EAE0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@ExoticsHUDMenuItem@ExoticsHUD2@@|vfunc_03@ExoticsHUDMenuItem@ExoticsHUD2@' --size 55
+
 // unit: byte twin of xb 0x0018B740 (ExoticsHUD2::ExoticsHUDMenuItem::vfunc_03): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // ExoticsHUD2::ExoticsHUDMenuItem::vfunc_03 (0x0018B740, 55 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -190,9 +190,8 @@ struct Object
 
 namespace ExoticsHUD2 {
 
-class ExoticsHUDMenuItem
-{
-public:
+class ExoticsHUDMenuItem {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -206,26 +205,25 @@ public:
     int m_Field3C; // +0x3C
 };
 
-void ExoticsHUDMenuItem::vfunc_03(int a1)
-{
-    int t1, t3, t5;
+void ExoticsHUDMenuItem::vfunc_03(int arg0) {
+    Object *ptr;
 
-    t1 = m_Field34;
-    if (m_Field34) {
-        ((Object*)t1)->vfunc_17(a1);
+    ptr = (Object *)m_Field34;
+    if (ptr) {
+        ptr->vfunc_17(arg0);
     }
-    t3 = m_Field30;
-    if (m_Field30) {
-        ((Object*)t3)->vfunc_17(a1);
+    ptr = (Object *)m_Field30;
+    if (ptr) {
+        ptr->vfunc_17(arg0);
     }
-    t5 = m_Field3C;
-    if (m_Field3C) {
-        ((Object*)t5)->vfunc_17(a1);
+    ptr = (Object *)m_Field3C;
+    if (ptr) {
+        ptr->vfunc_17(arg0);
     }
-    m_Field05 = (unsigned char)a1;
+    m_Field05 = (unsigned char)arg0;
 }
 
-}
+} // namespace ExoticsHUD2
 
 // ============================================================================
 // [VERIFIED] ExoticsHUD2::ExoticsHUDMenuItem::vfunc_02 (0x0059F190, 107 B)

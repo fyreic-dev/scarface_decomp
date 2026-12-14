@@ -135,46 +135,45 @@ void __stdcall sub_005C45D0(bool a1, int a2)
 
 // ============================================================================
 // [VERIFIED] GenericMenuClient::vfunc_09 (0x005C5140, 71 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Menu client: deletes the item at the given position and removes it from its list; returns true.
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005C5140.cpp --va 0x005C5140 --bin pc --match 'vfunc_09@GenericMenuClient@@|vfunc_09@GenericMenuClient@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005C5140
 // what: Menu client: deletes the item at the given position and removes it from its list; returns true.
-// how: twin
-// unit: same source as xb 0x00197A00 (GenericMenuClient::vfunc_09): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005C5140.cpp --va 0x005C5140 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_09@GenericMenuClient@@|vfunc_09@GenericMenuClient@' --size 71
 
-struct VObject {
-    virtual void Unk_00(int);
+struct Unk_005C5140_2 {
+    virtual void vfunc_00(int arg0);
 };
 
-extern "C" bool __fastcall sub_005C5140(char* value, int unused, int value2)
-{
-    int value3;
-    int value4;
-    int ptr3;
-    int ptr4;
-    int cursor = *(int*)((char*)(int)value + 4);
-    int ptr = value2 << 2;
-    int ptr2 = *(int*)((char*)ptr + cursor);
-    if (ptr2 != 0) {
-        ((VObject*)ptr2)->Unk_00(1);
-        value3 = *(int*)((char*)(int)value + 4);
-        value4 = *(int*)((char*)(int)value + 8);
-        ptr3 = value3 + ptr;
-        cursor = ptr3 + 4;
-        if (cursor != value4) {
-            ptr4 = ptr3 - cursor;
+class Class_005C5140 {
+  public:
+    bool sub_005C5140(int arg0);
+    char m_pad00[0x4]; /* off 0x00 */
+    int *m_Field04;    /* off 0x04 */
+    int *m_Field08;    /* off 0x08 */
+};
+
+bool Class_005C5140::sub_005C5140(int arg0) {
+    Unk_005C5140_2 *ptr = (Unk_005C5140_2 *)m_Field04[arg0];
+    if (ptr) {
+        ptr->vfunc_00(1);
+        int *dst = &m_Field04[arg0];
+        int *end = m_Field08;
+        int *src = &dst[1];
+        if (src != end) {
+            int diff = (int)dst - (int)src;
             do {
-                *(int*)((char*)ptr4 + cursor) = *(int*)cursor;
-                cursor += 4;
-            } while (cursor != value4);
+                *(int *)((int)src + diff) = *src;
+                src++;
+            } while (src != end);
         }
-        *(int*)((char*)(int)value + 8) += -4;
+        m_Field08--;
     }
-    return (bool)true;
+    return true;
 }
 
 // ============================================================================
@@ -229,13 +228,16 @@ bool Class_005C5190::sub_005C5190() {
 
 // ============================================================================
 // [VERIFIED] GenericMenuClient::vfunc_02 (0x005C5F60, 28 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005C5F60.cpp --va 0x005C5F60 --bin pc --match 'vfunc_02@GenericMenuClient@@|vfunc_02@GenericMenuClient@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005C5F60
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005C5F60.cpp --va 0x005C5F60 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_02@GenericMenuClient@@|vfunc_02@GenericMenuClient@' --size 28
+
 // unit: same source as xb 0x001982A0 (GenericMenuClient::vfunc_02): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // GenericMenuClient::vfunc_02 (0x001982A0, 29 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -244,35 +246,32 @@ bool Class_005C5190::sub_005C5190() {
 extern "C" int __cdecl sub_004A44D0(int);
 extern "C" void __stdcall sub_005C5230(int);
 
-class GenericMenuClient
-{
-public:
+class GenericMenuClient {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02(bool a1, int a2);
 };
 
-void GenericMenuClient::vfunc_02(bool a1, int a2)
-{
-    int r_eax;
-
+void GenericMenuClient::vfunc_02(bool arg0, int arg1) {
     sub_005C5230(1);
-    r_eax = a1;
-    if (!a1) {
-        r_eax = a2;
-        r_eax = sub_004A44D0(a2);
+    if (!arg0) {
+        sub_004A44D0(arg1);
     }
 }
 
 // ============================================================================
 // [VERIFIED] GenericMenuClient::vfunc_03 (0x005C5F80, 28 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005C5F80.cpp --va 0x005C5F80 --bin pc --match 'vfunc_03@GenericMenuClient@@|vfunc_03@GenericMenuClient@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005C5F80
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005C5F80.cpp --va 0x005C5F80 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@GenericMenuClient@@|vfunc_03@GenericMenuClient@' --size 28
+
 // unit: same source as xb 0x001982C0 (GenericMenuClient::vfunc_03): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // GenericMenuClient::vfunc_03 (0x001982C0, 29 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -281,24 +280,18 @@ void GenericMenuClient::vfunc_02(bool a1, int a2)
 extern "C" int __cdecl sub_004A44D0(int);
 extern "C" void __stdcall sub_005C5230(int);
 
-class GenericMenuClient
-{
-public:
+class GenericMenuClient {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
     virtual void vfunc_03(bool a1, int a2);
 };
 
-void GenericMenuClient::vfunc_03(bool a1, int a2)
-{
-    int r_eax;
-
+void GenericMenuClient::vfunc_03(bool arg0, int arg1) {
     sub_005C5230(0);
-    r_eax = a1;
-    if (!a1) {
-        r_eax = a2;
-        r_eax = sub_004A44D0(a2);
+    if (!arg0) {
+        sub_004A44D0(arg1);
     }
 }
 

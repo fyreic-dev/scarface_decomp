@@ -9,38 +9,55 @@
 
 // ============================================================================
 // [VERIFIED] GenericTriggerVolumeBroker::vfunc_00 (0x0042AF10, 52 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0042AF10.cpp --va 0x0042AF10 --bin pc --match 'vfunc_00@GenericTriggerVolumeBroker@@|vfunc_00@GenericTriggerVolumeBroker@'
 // bin: pc
 // va: 0x0042AF10
-// unit: byte twin of xb 0x0001CD70 (GenericTriggerVolumeBroker::vfunc_00): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0042AF10.cpp --va 0x0042AF10 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@GenericTriggerVolumeBroker@@|vfunc_00@GenericTriggerVolumeBroker@' --size 52
 
-struct Object
-{
+struct Object {
     void sub_004BE6D0(int);
     int sub_00673C00();
     int sub_004979A0();
 };
 
-class GenericTriggerVolumeBroker
-{
-public:
+struct Unk_0042AF10 {
+    char pad_00[0x14]; /* off 0x0 */
+    int unk14;         /* off 0x14 */
+};
+
+struct Unk_0042AF10_2 {
+    char pad_00[0x14]; /* off 0x0 */
+    int unk14;         /* off 0x14 */
+};
+
+struct Unk_0042AF10_3 {
+    char pad_00[0x10]; /* off 0x0 */
+    int unk10;         /* off 0x10 */
+};
+
+class GenericTriggerVolumeBroker {
+  public:
     virtual bool vfunc_00(int a1);
 };
 
-bool GenericTriggerVolumeBroker::vfunc_00(int a1)
-{
-    int t2, t4;
+bool GenericTriggerVolumeBroker::vfunc_00(int a1) {
+    Unk_0042AF10 *ptr1;
+    Unk_0042AF10_2 *ptr2;
+    Unk_0042AF10_3 *ptr3;
+    int value;
 
-    t2 = *(int*)(((Object*)a1)->sub_00673C00() + 20);
-    t4 = *(int*)(((Object*)a1)->sub_004979A0() + 20);
-    if (t2) {
-        if (!t4) goto L_2D;
-        ((Object*)t2)->sub_004BE6D0(*(int*)(t4 + 16));
+    ptr1 = (Unk_0042AF10 *)((Object *)a1)->sub_00673C00();
+    value = ptr1->unk14;
+    ptr2 = (Unk_0042AF10_2 *)((Object *)a1)->sub_004979A0();
+    ptr3 = (Unk_0042AF10_3 *)ptr2->unk14;
+    if (value) {
+        if (ptr3) {
+            ((Object *)value)->sub_004BE6D0(ptr3->unk10);
+        }
     }
-L_2D:
     return 0;
 }
 

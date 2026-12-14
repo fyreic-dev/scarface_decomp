@@ -37,13 +37,16 @@ extern "C" float __fastcall sub_00604C80(Self* self, int unused, int a1, int a2)
 
 // ============================================================================
 // [VERIFIED] VehicleSpawnObject::vfunc_53 (0x00604CB0, 24 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00604CB0.cpp --va 0x00604CB0 --bin pc --match 'vfunc_53@VehicleSpawnObject@@|vfunc_53@VehicleSpawnObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00604CB0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00604CB0.cpp --va 0x00604CB0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_53@VehicleSpawnObject@@|vfunc_53@VehicleSpawnObject@' --size 24
+
 // unit: same source as xb 0x001EA920 (VehicleSpawnObject::vfunc_53): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 // VehicleSpawnObject::vfunc_53 (0x001EA920, 23 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -51,9 +54,8 @@ extern "C" float __fastcall sub_00604C80(Self* self, int unused, int a1, int a2)
 
 extern "C" int DAT_0082C038;
 
-class VehicleSpawnObject
-{
-public:
+class VehicleSpawnObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -110,25 +112,25 @@ public:
     virtual int vfunc_53(int a1, int a2);
 };
 
-int VehicleSpawnObject::vfunc_53(int a1, int a2)
-{
-    if (a2 >= 1) {
-        if (a2 > 4) goto L_14;
+int VehicleSpawnObject::vfunc_53(int arg0, int arg1) {
+    if (arg1 >= 1 && arg1 <= 4) {
         DAT_0082C038 -= 1;
     }
-L_14:
-    return a2;
+    return arg1;
 }
 
 // ============================================================================
 // [VERIFIED] VehicleSpawnObject::vfunc_13 (0x00604D00, 93 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00604D00.cpp --va 0x00604D00 --bin pc --match 'vfunc_13@VehicleSpawnObject@@|vfunc_13@VehicleSpawnObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00604D00
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00604D00.cpp --va 0x00604D00 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_13@VehicleSpawnObject@@|vfunc_13@VehicleSpawnObject@' --size 93
+
 // unit: same source as xb 0x001EA970 (VehicleSpawnObject::vfunc_13): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // VehicleSpawnObject::vfunc_13 (0x001EA970, 91 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
@@ -139,9 +141,8 @@ extern "C" char DAT_007BF710[];
 extern "C" int __cdecl sub_004447B0(int);
 extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
 
-class VehicleSpawnObject
-{
-public:
+class VehicleSpawnObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -161,23 +162,15 @@ public:
     int m_Field1FC; // +0x1FC
 };
 
-void VehicleSpawnObject::vfunc_13()
-{
-    int r_ebx, r_edi, t1, t2;
+void VehicleSpawnObject::vfunc_13() {
+    int count = (m_Field1FC - m_Field1F8) >> 2;
+    int i;
 
-    r_edi = m_Field1FC;
-    r_edi -= m_Field1F8;
-    r_edi >>= 2;
-    r_ebx = 0;
-    if (r_edi > 0) {
-        do {
-            t1 = *(int*)(m_Field1F8 + (r_ebx * 4));
-            t2 = m_Field1F8 + (r_ebx * 4);
-            if (*(int*)(m_Field1F8 + (r_ebx * 4))) {
-                *(int*)t2 = sub_007027CC(sub_004447B0(t1), 0, (int)DAT_007B8C70, (int)DAT_007BF710, 0);
-            }
-            r_ebx += 1;
-        } while (r_ebx < r_edi);
+    for (i = 0; i < count; i++) {
+        int *ptr = (int *)m_Field1F8 + i;
+        if (*ptr) {
+            *ptr = sub_007027CC(sub_004447B0(*ptr), 0, (int)DAT_007B8C70, (int)DAT_007BF710, 0);
+        }
     }
 }
 
@@ -274,13 +267,16 @@ bool Class_00605060::sub_00605060()
 
 // ============================================================================
 // [VERIFIED] VehicleSpawnObject::vfunc_56 (0x006050C0, 42 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Bumps a global counter and computes the item count of the list, storing -1 in two fields when any items exist.
 // ============================================================================
 // bin: pc
 // va: 0x006050C0
 // what: Bumps a global counter and computes the item count of the list, storing -1 in two fields when any items exist.
-// tool: x86-msvc71-r001 (fine-tuned local model)
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006050C0.cpp --va 0x006050C0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_56@VehicleSpawnObject@@|vfunc_56@VehicleSpawnObject@' --size 42
+
 // Same machine code as sub_001E9F80 (0x001E9F80), which was matched first;
 // its addresses and names were swapped for this function's.
 // sub_006050C0 (0x006050C0, 42 bytes)
@@ -289,9 +285,8 @@ bool Class_00605060::sub_00605060()
 
 extern "C" int DAT_0082C038;
 
-class Class_006050C0
-{
-public:
+class Class_006050C0 {
+  public:
     int sub_006050C0(int a1);
     char m_pad00[0x1F8];
     int m_Field1F8; // +0x1F8
@@ -302,20 +297,19 @@ public:
     int m_Field210; // +0x210
 };
 
-int Class_006050C0::sub_006050C0(int a1)
-{
-    int r_eax;
+int Class_006050C0::sub_006050C0(int a1) {
+    int value;
 
     DAT_0082C038 += 1;
-    r_eax = m_Field1FC;
-    r_eax -= m_Field1F8;
-    r_eax >>= 2;
-    if (r_eax) {
-        r_eax |= -1;
-        m_Field208 = r_eax;
-        m_Field210 = r_eax;
+    value = m_Field1FC;
+    value -= m_Field1F8;
+    value >>= 2;
+    if (value) {
+        value |= -1;
+        m_Field208 = value;
+        m_Field210 = value;
     }
-    return r_eax;
+    return value;
 }
 
 // ============================================================================

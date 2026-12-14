@@ -9,33 +9,34 @@
 
 // ============================================================================
 // [VERIFIED] pure3d::BillboardObject::vfunc_05 (0x00696780, 55 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00696780.cpp --va 0x00696780 --bin pc --match 'vfunc_05@BillboardObject@pure3d@@|vfunc_05@BillboardObject@pure3d@'
 // bin: pc
 // va: 0x00696780
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00696780.cpp --va 0x00696780 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@BillboardObject@pure3d@@|vfunc_05@BillboardObject@pure3d@' --size 55
+
 // unit: byte twin of xb 0x0027A220 (pure3d::BillboardObject::vfunc_05): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
-
-// Same machine code as pure3d::BillboardObject::vfunc_05 (Proto 0x0022BC00), which was matched first;
-// its addresses and names were swapped for this function's.
-// pure3d::BillboardObject::vfunc_05 (Proto 0x0027A220, 55 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
-    void sub_00683BA0(int);
-};
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 extern "C" char DAT_0076AF04[];
 extern "C" int __cdecl sub_006E97D0(int);
 
+struct Unk_00696780 {
+    char *vtable;      /* off 0x00 */
+    char pad_04[0x4C]; /* off 0x04 */
+    bool unk50;        /* off 0x50 */
+    char pad_51[0x3];  /* off 0x51 */
+    int unk54;         /* off 0x54 */
+
+    void sub_00683BA0(int);
+};
+
 namespace pure3d {
 
-class BillboardObject
-{
-public:
+class BillboardObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -44,22 +45,20 @@ public:
     virtual int vfunc_05();
 };
 
-int BillboardObject::vfunc_05()
-{
-    int t1;
+int BillboardObject::vfunc_05() {
+    Unk_00696780 *result = (Unk_00696780 *)sub_006E97D0(92);
 
-    t1 = sub_006E97D0(92);
-    if (t1) {
-        ((Object*)t1)->sub_00683BA0((int)this);
-        *(int*)t1 = (int)DAT_0076AF04;
-        *(bool*)(t1 + 80) = false;
-        *(int*)(t1 + 84) = 0;
-        return t1;
+    if (result) {
+        result->sub_00683BA0((int)this);
+        result->vtable = DAT_0076AF04;
+        result->unk50 = false;
+        result->unk54 = 0;
+        return (int)result;
     }
     return 0;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::BillboardObject::vfunc_03 (0x00697630, 36 B)

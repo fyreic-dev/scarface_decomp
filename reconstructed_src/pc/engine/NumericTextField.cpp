@@ -84,118 +84,149 @@ NumericTextField* NumericTextField::vfunc_00(int a1)
 
 // ============================================================================
 // [VERIFIED] NumericTextField::vfunc_04 (0x005A6D60, 63 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x005A6D60
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005A6D60.cpp --va 0x005A6D60 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_04@NumericTextField@@|vfunc_04@NumericTextField@' --size 63
+
 // Same machine code as NumericTextField::vfunc_04 (0x0019D550), which was matched first;
 // its addresses and names were swapped for this function's.
-// bin: xb
-// va: 0x005A6D60
-// what: Sets the numeric text field's value, clears its flag and passes the converted value to its display object when it has one.
-// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
-// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+// origin-what: Sets the numeric text field's value, clears its flag and passes the converted value to its display object when it has one.
+// origin-how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// origin-tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
 
-struct il2c_gm0 { int m(unsigned int, unsigned int, unsigned int); };
+struct il2c_gm0 {
+    int m(unsigned int, unsigned int, unsigned int);
+};
 typedef int (il2c_gm0::*il2c_gp0)(unsigned int, unsigned int, unsigned int);
 
 extern "C" int __cdecl sub_00437A40(...);
 
-extern "C" int __fastcall sub_005A6D60(char* self, int edx_unused, int a4)
-{
-    int t1000;
-    int t1003;
-    int t1004;
-    int t1005;
-    int t1007;
-    t1000 = (int)((int)(a4));
-    t1003 = (int)((int)(self));
-    t1004 = (int)(*(int*)((char*)(t1003) + 4));
-    *(int*)((char*)(t1003) + 16) = (int)(t1000);
-    *(int*)((char*)(t1003) + 8) = (int)(t1000);
-    *(unsigned char*)((char*)(t1003) + 20) = (unsigned char)((int)0);
-    if (t1004 != (int)0) {
-        t1005 = (int)(*(int*)((char*)(t1003) + 24));
-        t1007 = (int)(*(int*)((char*)(t1004)));
-        t1000 = (int)(((il2c_gm0*)((int)(*(int*)((char*)(t1003) + 4))))->*(*(il2c_gp0*)&(*(int*)((char*)(t1007) + 156))))((unsigned int)((int)sub_00437A40((unsigned int)(t1000), (unsigned int)(t1005), (unsigned int)((int)(*(int*)((char*)(t1003) + 28))))), (unsigned int)((int)0), (unsigned int)((int)1));
+struct Unk_005A6D60_Disp {
+    void **vtable; /* off 0x0 */
+};
+
+struct Unk_005A6D60 {
+    char pad_00[0x4];    /* off 0x0 */
+    void *unk04;         /* off 0x4 */
+    int unk08;           /* off 0x8 */
+    char pad_0C[0x4];    /* off 0xC */
+    int unk10;           /* off 0x10 */
+    unsigned char unk14; /* off 0x14 */
+    char pad_15[0x3];    /* off 0x15 */
+    int unk18;           /* off 0x18 */
+    int unk1C;           /* off 0x1C */
+};
+
+extern "C" int __fastcall sub_005A6D60(Unk_005A6D60 *self, int edx_unused, int value) {
+    int result;
+    void *display;
+    int field18;
+    void **vtable;
+
+    display = self->unk04;
+    result = value;
+    self->unk10 = result;
+    self->unk08 = result;
+    self->unk14 = 0;
+    if (display != 0) {
+        field18 = self->unk18;
+        vtable = ((Unk_005A6D60_Disp *)display)->vtable;
+        result =
+            (((il2c_gm0 *)self->unk04)->*(*(il2c_gp0 *)&vtable[39]))(sub_00437A40(result, field18, self->unk1C), 0, 1);
     }
-    return (int)(t1000);
+    return result;
 }
 
 // ============================================================================
 // [VERIFIED] NumericTextField::vfunc_03 (0x005A7240, 142 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x005A7240
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005A7240.cpp --va 0x005A7240 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_03@NumericTextField@@|vfunc_03@NumericTextField@' --size 142
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
 
 // sub_005A7240 (PC 0x005A7240, 142 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-extern "C" int __cdecl sub_004C0CE0(int);
-
-class Class_005A7240
-{
-public:
-    int sub_005A7240(int a1);
-    int sub_005A6DA0();
-    int sub_005A6E10();
-    char m_pad00[0x8];
-    int m_Field08; // +0x08
-    int m_Field0C; // +0x0C
-    int m_Field10; // +0x10
-    unsigned char m_Field14; // +0x14
-    char m_pad15[0x47];
-    int m_Field5C; // +0x5C
+struct Unk_005A7240 {
+    bool unk00; /* off 0x0 */
 };
 
-int Class_005A7240::sub_005A7240(int a1)
-{
-    int r_eax, r_ebx, r_edi, r_edx, t1;
-    bool t4, t6;
+extern "C" int __cdecl sub_004C0CE0(int);
 
-    r_eax = a1;
+class Class_005A7240 {
+  public:
+    int sub_005A7240(int arg0);
+    int sub_005A6DA0();
+    int sub_005A6E10();
+    char m_pad00[0x8];       /* off 0x00 */
+    int m_Field08;           // +0x08
+    int m_Field0C;           // +0x0C
+    int m_Field10;           // +0x10
+    unsigned char m_Field14; // +0x14
+    char m_pad15[0x47];      /* off 0x15 */
+    int m_Field5C;           // +0x5C
+};
+
+int Class_005A7240::sub_005A7240(int arg0) {
+    int result, value_1, value, value_3;
+    Unk_005A7240 *ptr;
+    Unk_005A7240 *ptr_2;
+    bool value_4, value_5;
+
+    result = arg0;
     if (m_Field14) {
-        t1 = a1 - m_Field10;
-        m_Field10 = a1;
-        m_Field0C += t1;
+        value_3 = arg0 - m_Field10;
+        m_Field10 = arg0;
+        m_Field0C += value_3;
     } else {
-        m_Field10 = r_eax;
-        r_eax -= m_Field08;
-        m_Field0C = r_eax;
+        m_Field10 = result;
+        result -= m_Field08;
+        m_Field0C = result;
     }
     if (m_Field0C) {
-        r_eax = sub_005A6DA0();
-        r_edi = r_eax;
-        r_eax = sub_004C0CE0(r_edi);
-        r_edx = r_eax + 1;
+        result = sub_005A6DA0();
+        value = result;
+        ptr = (Unk_005A7240 *)sub_004C0CE0(value);
+        ptr_2 = ptr;
+        ++ptr_2;
         do {
-            t4 = *(bool*)r_eax;
-            r_eax += 1;
-        } while (t4);
-        r_eax -= r_edx;
-        r_ebx = r_eax;
-        if (r_edi < 0) {
-            r_ebx -= 1;
+            value_4 = ptr->unk00;
+            ++ptr;
+        } while (value_4);
+        result = ptr - ptr_2;
+        value_1 = result;
+        if (value < 0) {
+            value_1 -= 1;
         }
-        r_edi = m_Field10;
-        r_eax = sub_004C0CE0(r_edi);
-        r_edx = r_eax + 1;
+        value = m_Field10;
+        ptr = (Unk_005A7240 *)sub_004C0CE0(value);
+        ptr_2 = ptr;
+        ++ptr_2;
         do {
-            t6 = *(bool*)r_eax;
-            r_eax += 1;
-        } while (t6);
-        r_eax -= r_edx;
-        if (r_edi < 0) {
-            r_eax -= 1;
+            value_5 = ptr->unk00;
+            ++ptr;
+        } while (value_5);
+        result = ptr - ptr_2;
+        if (value < 0) {
+            result -= 1;
         }
-        if (r_eax < r_ebx) {
-            r_eax = r_ebx;
+        if (result < value_1) {
+            result = value_1;
         }
-        m_Field5C = r_eax;
-        r_eax = sub_005A6E10();
-        m_Field14 = (unsigned char)r_eax;
+        m_Field5C = result;
+        result = sub_005A6E10();
+        m_Field14 = (unsigned char)result;
     }
-    return r_eax;
+    return result;
 }
 

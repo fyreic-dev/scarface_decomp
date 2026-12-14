@@ -9,15 +9,22 @@
 
 // ============================================================================
 // [VERIFIED] DrugWarsHUD::DrugWarsHUDTurfMenuItem::vfunc_05 (0x005B0FA0, 52 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Looks up a value from the given record and passes it to the owned component.
 // ============================================================================
 // bin: pc
 // va: 0x005B0FA0
 // what: Looks up a value from the given record and passes it to the owned component.
-// tool: claude-haiku
-struct Field38
-{
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005B0FA0.cpp --va 0x005B0FA0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@DrugWarsHUDTurfMenuItem@DrugWarsHUD@@|vfunc_05@DrugWarsHUDTurfMenuItem@DrugWarsHUD@' --size 52
+
+struct Unk_005B0FA0 {
+    char pad_00[0x8]; /* off 0x0 */
+    int unk08;        /* off 0x8 */
+};
+
+struct Field38 {
     virtual void vfunc_00();
     virtual void vfunc_01(float);
 };
@@ -26,20 +33,18 @@ extern "C" char DAT_0074FDEC[];
 extern "C" int __cdecl sub_00491A70(int, int);
 extern "C" float __cdecl sub_004C0880(int);
 
-class Class_005B0FA0
-{
-public:
-    void sub_005B0FA0(int a1);
-    char m_pad00[0x38];
-    Field38 m_Field38; // +0x38
+class Class_005B0FA0 {
+  public:
+    void sub_005B0FA0(int arg0);
+    char m_pad00[0x38]; /* off 0x0 */
+    Field38 m_Field38;  /* off 0x38 */
 };
 
-void Class_005B0FA0::sub_005B0FA0(int a1)
-{
-    float t3;
-    int v = *(int*)(a1 + 8);
-    t3 = sub_004C0880(sub_00491A70((int)DAT_0074FDEC, v));
-    m_Field38.vfunc_01(t3);
+void Class_005B0FA0::sub_005B0FA0(int arg0) {
+    Unk_005B0FA0 *ptr = (Unk_005B0FA0 *)arg0;
+    int unk08 = ptr->unk08;
+    float value = sub_004C0880(sub_00491A70((int)DAT_0074FDEC, unk08));
+    m_Field38.vfunc_01(value);
 }
 
 // ============================================================================

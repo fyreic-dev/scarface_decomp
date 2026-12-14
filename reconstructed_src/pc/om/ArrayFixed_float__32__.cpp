@@ -114,25 +114,23 @@ template class MetaAttrib<container::ArrayFixed<float, 32> >;
 
 // ============================================================================
 // [VERIFIED] om::MetaAttrib<container::ArrayFixed<float, 32>>::vfunc_02 (0x004A8370, 57 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_004A8370.cpp --va 0x004A8370 --bin pc --size 57 --match 'vfunc_02@?$MetaAttrib@V?$ArrayFixed@M$0CA@@container@@@om@@|vfunc_02@?$MetaAttrib@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x004A8370
-// unit: same source as xb 0x00083BF0 (om::MetaAttrib<container::ArrayFixed<float, 32>>::vfunc_02): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004A8370.cpp --va 0x004A8370 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_02@?$MetaAttrib@V?$ArrayFixed@M$0CA@@container@@@om@@|vfunc_02@?$MetaAttrib@' --size 57
 
-// om::MetaAttrib<container::ArrayFixed<float, 32>>::vfunc_02 (0x00083BF0, 57 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// unit: same source as xb 0x00083BF0 (om::MetaAttrib<container::ArrayFixed<float, 32>>::vfunc_02): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 extern "C" bool __cdecl sub_006F33F0(int, int);
 
 namespace om {
 
-class MetaAttrib_container__ArrayFixed_float__32__
-{
-public:
+class MetaAttrib_container__ArrayFixed_float__32__ {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual bool vfunc_02(int a1, int a2);
@@ -140,21 +138,15 @@ public:
     int m_Field14; // +0x14
 };
 
-bool MetaAttrib_container__ArrayFixed_float__32__::vfunc_02(int a1, int a2)
-{
-    int r_edi, r_esi;
-
-    r_edi = m_Field14;
-    r_edi += a2;
-    r_esi = 0;
-L_12:
-    if (sub_006F33F0(a1, *(int*)(r_edi + (r_esi * 4)))) {
-        r_esi += 1;
-        if ((unsigned int)r_esi < (unsigned int)32) goto L_12;
-        return true;
+bool MetaAttrib_container__ArrayFixed_float__32__::vfunc_02(int arg0, int arg1) {
+    int *arr = (int *)(m_Field14 + arg1);
+    for (unsigned int i = 0; i < 32; i++) {
+        if (!sub_006F33F0(arg0, arr[i])) {
+            return false;
+        }
     }
-    return false;
+    return true;
 }
 
-}
+} // namespace om
 

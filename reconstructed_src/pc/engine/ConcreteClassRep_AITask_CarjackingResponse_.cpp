@@ -9,16 +9,21 @@
 
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<AITask_CarjackingResponse>::vfunc_01 (0x00526820, 45 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00526820
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00526820.cpp --va 0x00526820 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@?$ConcreteClassRep@VAITask_CarjackingResponse@@@@|vfunc_01@?$ConcreteClassRep@VAITask_CarjackingResponse@@@|vfunc_01@?$ConcreteClassRep@UAITask_CarjackingResponse@@@' --size 45
+
 // Same machine code as ConcreteClassRep<AttractPoint>::vfunc_01 (0x0011AE60), which was matched first;
 // its addresses and names were swapped for this function's.
 // ConcreteClassRep<AITask_CarjackingResponse>::vfunc_01 (0x00526820, 45 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_00537110(int, int);
 };
 
@@ -26,22 +31,20 @@ extern "C" int __cdecl sub_0043CE20(int, int);
 
 class AITask_CarjackingResponse;
 
-template <class T0> class ConcreteClassRep
-{
-public:
+template <class T0> class ConcreteClassRep {
+  public:
     virtual void vfunc_00();
     virtual int vfunc_01();
     char m_pad04[0x24];
     char m_Field28; // +0x28
 };
 
-template <> int ConcreteClassRep<AITask_CarjackingResponse>::vfunc_01()
-{
-    int t2;
+template <> int ConcreteClassRep<AITask_CarjackingResponse>::vfunc_01() {
+    int value;
 
-    t2 = sub_0043CE20(152, m_Field28);
-    if (t2) {
-        return ((Object*)t2)->sub_00537110(0, m_Field28);
+    value = sub_0043CE20(152, m_Field28);
+    if (value) {
+        return ((Object *)value)->sub_00537110(0, m_Field28);
     }
     return 0;
 }

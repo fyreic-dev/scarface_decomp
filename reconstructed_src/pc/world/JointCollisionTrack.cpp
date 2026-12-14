@@ -87,25 +87,29 @@ int JointCollisionTrack::vfunc_08(int a1)
 
 // ============================================================================
 // [VERIFIED] JointCollisionTrack::vfunc_20 (0x0041CDA0, 46 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0041CDA0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0041CDA0.cpp --va 0x0041CDA0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_20@JointCollisionTrack@@|vfunc_20@JointCollisionTrack@' --size 46
+
 // Same machine code as JointCollisionTrack::vfunc_20 (0x000E8380), which was matched first;
 // its addresses and names were swapped for this function's.
 // JointCollisionTrack::vfunc_20 (0x0041CDA0, 46 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_00418100(int, int);
 };
 
 extern "C" int DAT_007BD6D0;
 extern "C" int __cdecl sub_0043CE20(int, int);
 
-class JointCollisionTrack
-{
-public:
+class JointCollisionTrack {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -129,13 +133,12 @@ public:
     virtual int vfunc_20(int a1);
 };
 
-int JointCollisionTrack::vfunc_20(int a1)
-{
-    int t2;
+int JointCollisionTrack::vfunc_20(int a1) {
+    int value;
 
-    t2 = sub_0043CE20(28, DAT_007BD6D0);
-    if (t2) {
-        return ((Object*)t2)->sub_00418100((int)this, a1);
+    value = sub_0043CE20(28, DAT_007BD6D0);
+    if (value) {
+        return ((Object *)value)->sub_00418100((int)this, a1);
     }
     return 0;
 }

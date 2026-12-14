@@ -9,13 +9,16 @@
 
 // ============================================================================
 // [VERIFIED] SoundCueAction::vfunc_07 (0x0041A810, 23 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0041A810.cpp --va 0x0041A810 --bin pc --match 'vfunc_07@SoundCueAction@@|vfunc_07@SoundCueAction@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x0041A810
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0041A810.cpp --va 0x0041A810 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_07@SoundCueAction@@|vfunc_07@SoundCueAction@' --size 23
+
 // unit: same source as xb 0x000E6380 (SoundCueAction::vfunc_07): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as SoundCueAction::vfunc_06 (Proto 0x000D3F60), which was matched first;
 // its addresses and names were swapped for this function's.
@@ -46,11 +49,9 @@ public:
 
 bool SoundCueAction::vfunc_07(int a1)
 {
-    if (m_Field0C) {
-        if (!m_Field08) goto L_13;
+    if (m_Field0C && m_Field08) {
         m_Field08->sub_0041EF40();
     }
-L_13:
     return true;
 }
 

@@ -162,19 +162,30 @@ void ScriptCharacter::vfunc_14()
 
 // ============================================================================
 // [VERIFIED] ScriptCharacter::vfunc_65 (0x0057CAB0, 92 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x0057CAB0
-// tool: the portal's starter code (no AI), from the starter fixes in #286
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0057CAB0.cpp --va 0x0057CAB0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_65@ScriptCharacter@@|vfunc_65@ScriptCharacter@' --size 92
+
+// origin-tool: the portal's starter code (no AI), from the starter fixes in #286
 
 // sub_0057CAB0 (PC 0x0057CAB0, 92 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_005DEE50(int);
+};
+
+struct Unk_0057CAB0 {
+    char pad_00[0xC];     /* off 0x0 */
+    int unkC;             /* off 0xC */
+    int unk10;            /* off 0x10 */
+    char pad_14[0x41C];   /* off 0x14 */
+    unsigned char unk430; /* off 0x430 */
 };
 
 extern "C" char DAT_00748DE4[];
@@ -184,33 +195,30 @@ extern "C" int __cdecl sub_00491BF0(int, int, int);
 extern "C" int __cdecl sub_004C0CE0(int);
 extern "C" void __cdecl sub_005E1BB0(void);
 
-class Class_0057CAB0
-{
-public:
+class Class_0057CAB0 {
+  public:
     int sub_0057CAB0();
 };
 
-int Class_0057CAB0::sub_0057CAB0()
-{
-    int r_eax, r_esi;
+int Class_0057CAB0::sub_0057CAB0() {
+    Unk_0057CAB0 *self = (Unk_0057CAB0 *)this;
+    int result;
+    int arg;
 
-    r_esi = (int)this;
     sub_005E1BB0();
-    r_eax = *(int*)(r_esi + 12);
-    if (r_eax) {
-        if (!*(unsigned char*)(r_esi + 1072)) goto L_5A;
-        r_eax = ((Object*)DAT_0082A408)->sub_005DEE50(r_eax);
-        if ((unsigned char)r_eax) {
-            r_eax = *(int*)(r_esi + 16);
-            r_eax = sub_004C0CE0(r_eax);
-            sub_00491BF0(2, (int)DAT_00748E04, r_eax);
+    result = self->unkC;
+    if (result && self->unk430) {
+        result = ((Object *)DAT_0082A408)->sub_005DEE50(result);
+        if ((unsigned char)result) {
+            arg = self->unk10;
+            result = sub_004C0CE0(arg);
+            sub_00491BF0(2, (int)DAT_00748E04, result);
         }
-        r_esi = *(int*)(r_esi + 16);
-        r_eax = sub_004C0CE0(r_esi);
-        r_eax = sub_00491BF0(2, (int)DAT_00748DE4, r_eax);
+        arg = self->unk10;
+        result = sub_004C0CE0(arg);
+        result = sub_00491BF0(2, (int)DAT_00748DE4, result);
     }
-L_5A:
-    return r_eax;
+    return result;
 }
 
 // ============================================================================

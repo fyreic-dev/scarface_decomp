@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/SpriteParticleEmitter.cpp (14 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/SpriteParticleEmitter.cpp (15 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 14 of 17 functions matched (82.35%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 15 of 17 functions matched (88.24%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -187,8 +187,14 @@ void Object::sub_00686A90(){
 
 // ============================================================================
 // [VERIFIED] pure3d::SpriteParticleEmitter::vfunc_22 (0x00686BB0, 75 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00686BB0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00686BB0.cpp --va 0x00686BB0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_22@SpriteParticleEmitter@pure3d@@|vfunc_22@SpriteParticleEmitter@pure3d@' --size 75
+
 // Same machine code as pure3d::SpriteParticleEmitter::vfunc_22 (0x0025DD10), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::SpriteParticleEmitter::vfunc_22 (0x00686BB0, 75 bytes)
@@ -197,9 +203,23 @@ void Object::sub_00686A90(){
 
 namespace pure3d {
 
-class SpriteParticleEmitter
-{
-public:
+struct Unk_00686BB0 {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+};
+
+class SpriteParticleEmitter {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -245,11 +265,9 @@ public:
     int m_Field1AC; // +0x1AC
 };
 
-void SpriteParticleEmitter::vfunc_22()
-{
-    int r_eax, t1;
+void SpriteParticleEmitter::vfunc_22() {
+    Unk_00686BB0 *ptr;
 
-    r_eax = 0x3F800000;
     m_Field144 = 0x3F800000;
     m_Field154 = 0x3F800000;
     m_Field164 = 0x3F800000;
@@ -259,63 +277,86 @@ void SpriteParticleEmitter::vfunc_22()
     m_Field19C = 0x3F800000;
     m_Field1A4 = 0x3F800000;
     m_Field1AC = 0x3F800000;
-    t1 = m_Field80;
-    if (m_Field80) {
-        r_eax = *(int*)t1;
-        ((int (__cdecl*)(void))*(int*)(r_eax + 44))();
+    ptr = (Unk_00686BB0 *)m_Field80;
+    if (ptr) {
+        ptr->vfunc_11();
     }
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::SpriteParticleEmitter::vfunc_24 (0x00686C00, 196 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Returns a stored value for known indexes, or asks an inner object for others, defaulting when absent.
 // ============================================================================
 // bin: pc
 // va: 0x00686C00
 // what: Returns a stored value for known indexes, or asks an inner object for others, defaulting when absent.
-// tool: claude-haiku
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00686C00.cpp --va 0x00686C00 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_24@SpriteParticleEmitter@pure3d@@|vfunc_24@SpriteParticleEmitter@pure3d@' --size 196
+
 extern "C" float DAT_0072F994;
 
-class Ext_00686C00 {
-public:
-    virtual void d0();
-    virtual void d1();
-    virtual void d2();
-    virtual void d3();
-    virtual void d4();
-    virtual void d5();
-    virtual void d6();
-    virtual void d7();
-    virtual void d8();
-    virtual void d9();
-    virtual float v10(int idx);
+struct Unk_00686C00_2 {
+    char pad_00[0x28];                                               /* off 0x0 */
+    float(__fastcall *vfunc_10)(void *self, void *unused, int arg0); /* off 0x28 */
 };
 
-class Cls_00686C00 {
-public:
-    char pad0[0x80];
-    Ext_00686C00* f80;
-    float sub_00686C00(int idx);
+struct Unk_00686C00 {
+    Unk_00686C00_2 *vtable; /* off 0x0 */
 };
 
-float Cls_00686C00::sub_00686C00(int idx)
-{
-    switch (idx) {
-    case 15: return *(float*)((char*)this + 0x144);
-    case 0: return *(float*)((char*)this + 0x154);
-    case 7: return *(float*)((char*)this + 0x164);
-    case 8: return *(float*)((char*)this + 0x170);
-    case 9: return *(float*)((char*)this + 0x17c);
-    case 10: return *(float*)((char*)this + 0x190);
-    case 11: return *(float*)((char*)this + 0x19c);
-    case 12: return *(float*)((char*)this + 0x1a4);
-    case 13: return *(float*)((char*)this + 0x1ac);
+class Class_00686C00 {
+  public:
+    char pad_00[0x80];   /* off 0x0 */
+    Unk_00686C00 *unk80; /* off 0x80 */
+    char pad_84[0xc0];   /* off 0x84 */
+    float unk144;        /* off 0x144 */
+    char pad_148[0xc];   /* off 0x148 */
+    float unk154;        /* off 0x154 */
+    char pad_158[0xc];   /* off 0x158 */
+    float unk164;        /* off 0x164 */
+    char pad_168[0x8];   /* off 0x168 */
+    float unk170;        /* off 0x170 */
+    char pad_174[0x8];   /* off 0x174 */
+    float unk17C;        /* off 0x17c */
+    char pad_180[0x10];  /* off 0x180 */
+    float unk190;        /* off 0x190 */
+    char pad_194[0x8];   /* off 0x194 */
+    float unk19C;        /* off 0x19c */
+    char pad_1A0[0x4];   /* off 0x1a0 */
+    float unk1A4;        /* off 0x1a4 */
+    char pad_1A8[0x4];   /* off 0x1a8 */
+    float unk1AC;        /* off 0x1ac */
+
+    float sub_00686C00(int arg0);
+};
+
+float Class_00686C00::sub_00686C00(int arg0) {
+    switch (arg0) {
+    case 15:
+        return unk144;
+    case 0:
+        return unk154;
+    case 7:
+        return unk164;
+    case 8:
+        return unk170;
+    case 9:
+        return unk17C;
+    case 10:
+        return unk190;
+    case 11:
+        return unk19C;
+    case 12:
+        return unk1A4;
+    case 13:
+        return unk1AC;
     default:
-        if (f80 != 0) {
-            return f80->v10(idx);
+        if (unk80 != 0) {
+            return unk80->vtable->vfunc_10(unk80, unk80->vtable, arg0);
         }
         return DAT_0072F994;
     }
@@ -547,26 +588,97 @@ void Class_00688080::sub_00688080() {
 }
 
 // ============================================================================
-// [VERIFIED] pure3d::SpriteParticleEmitter::vfunc_10 (0x006881F0, 51 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// [VERIFIED] pure3d::SpriteParticleEmitter::vfunc_23 (0x006880E0, 260 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores a float in the field selected by a parameter code, clamps code 7 at zero, and forwards unhandled codes to a linked object.
 // ============================================================================
+// bin: pc
+// va: 0x006880E0
+// what: Stores a float in the field selected by a parameter code, clamps code 7 at zero, and forwards unhandled codes to a linked object.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" float DAT_0072F994;
+
+class M {
+public:
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v8();
+    virtual void Virt(unsigned a, int b);
+};
+
+class C {
+public:
+    char pad0[0x80];
+    M* m;
+    char pad1[0x144 - 0x84];
+    int f144;
+    char pad2[0xC];
+    int f154;
+    char pad3[0xC];
+    float f164;
+    char pad4[8];
+    int f170;
+    char pad174[8];
+    int f17c;
+    char pad180[0x10];
+    int f190;
+    char pad194[8];
+    int f19c;
+    char pad1a0[4];
+    int f1a4;
+    char pad1a8[4];
+    int f1ac;
+    void Set(unsigned a, float b);
+};
+
+void C::Set(unsigned a, float b)
+{
+    switch (a) {
+    case 15: f144 = *(int*)&b; break;
+    case 0: f154 = *(int*)&b; break;
+    case 7:
+        f164 = (b < DAT_0072F994) ? DAT_0072F994 : b;
+        break;
+    case 8: f170 = *(int*)&b; break;
+    case 9: f17c = *(int*)&b; break;
+    case 10: f190 = *(int*)&b; break;
+    case 11: f19c = *(int*)&b; break;
+    case 12: f1a4 = *(int*)&b; break;
+    case 13: f1ac = *(int*)&b; break;
+    case 1: case 2: case 3: case 4: case 5: case 6: case 14:
+    default:
+        if (m) m->Virt(a, *(int*)&b);
+        break;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::SpriteParticleEmitter::vfunc_10 (0x006881F0, 51 B)
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006881F0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006881F0.cpp --va 0x006881F0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_10@SpriteParticleEmitter@pure3d@@|vfunc_10@SpriteParticleEmitter@pure3d@' --size 51
+
 // Same machine code as pure3d::SpriteParticleEmitter::vfunc_10 (Proto 0x002598D0), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::SpriteParticleEmitter::vfunc_10 (Proto 0x006881F0, 51 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     virtual void vfunc_00();
     virtual void vfunc_01();
 };
 
 namespace pure3d {
 
-class SpriteParticleEmitter
-{
-public:
+class SpriteParticleEmitter {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -584,47 +696,42 @@ public:
     int m_FieldA0; // +0xA0
 };
 
-void SpriteParticleEmitter::vfunc_10(int a1)
-{
-    int t2;
+void SpriteParticleEmitter::vfunc_10(int a1) {
+    int value;
 
     if (a1) {
-        ((Object*)a1)->vfunc_00();
+        ((Object *)a1)->vfunc_00();
     }
-    t2 = m_FieldA0;
+    value = m_FieldA0;
     if (m_FieldA0) {
-        ((Object*)t2)->vfunc_01();
+        ((Object *)value)->vfunc_01();
     }
     m_FieldA0 = a1;
     m_Field0C = 1;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::SpriteParticleEmitter::vfunc_31 (0x00688230, 53 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x00688230
-// what: 
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00688230.cpp --va 0x00688230 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_31@SpriteParticleEmitter@pure3d@@|vfunc_31@SpriteParticleEmitter@pure3d@' --size 53
 
-// pure3d::SpriteParticleEmitter::vfunc_31 (PC 0x00688230, 53 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// unit: byte twin of xb 0x00265F50 (sub_00265F50): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
-struct Object
-{
+struct Unk_00688230 {
     virtual void vfunc_00();
     virtual void vfunc_01();
 };
 
-namespace pure3d {
-
-class SpriteParticleEmitter
-{
-public:
+class Class_00688230 {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -647,54 +754,43 @@ public:
     virtual void vfunc_19();
     virtual void vfunc_20();
     virtual void vfunc_21();
-    virtual void vfunc_22();
-    virtual void vfunc_23();
-    virtual void vfunc_24();
-    virtual void vfunc_25();
-    virtual void vfunc_26();
-    virtual void vfunc_27();
-    virtual void vfunc_28();
-    virtual void vfunc_29();
-    virtual void vfunc_30();
-    virtual void vfunc_31(int a1);
-    char m_pad04[0x78];
-    int m_Field7C; // +0x7C
+    void sub_00688230(int arg0);
+    char m_pad04[0x78];      /* off 0x04 */
+    Unk_00688230 *m_Field7C; /* off 0x7C */
 };
 
-void SpriteParticleEmitter::vfunc_31(int a1)
-{
-    int t3;
+void Class_00688230::sub_00688230(int arg0) {
+    Unk_00688230 *ptr = (Unk_00688230 *)arg0;
 
-    if (a1 != m_Field7C) {
+    if (ptr != m_Field7C) {
         vfunc_21();
-        if (a1 == m_Field7C) goto L_30;
-        if (a1) {
-            ((Object*)a1)->vfunc_00();
+        if (ptr != m_Field7C) {
+            if (ptr) {
+                ptr->vfunc_00();
+            }
+            if (m_Field7C) {
+                m_Field7C->vfunc_01();
+            }
+            m_Field7C = ptr;
         }
-        t3 = m_Field7C;
-        if (m_Field7C) {
-            ((Object*)t3)->vfunc_01();
-        }
-        m_Field7C = a1;
     }
-L_30:
-    ;
-}
-
 }
 
 // ============================================================================
 // [VERIFIED] pure3d::SpriteParticleEmitter::vfunc_05 (0x00688B70, 34 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00688B70
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00688B70.cpp --va 0x00688B70 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_05@SpriteParticleEmitter@pure3d@@|vfunc_05@SpriteParticleEmitter@pure3d@' --size 34
+
 // Same machine code as pure3d::SpriteParticleEmitter::vfunc_05 (0x0025FCE0), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::SpriteParticleEmitter::vfunc_05 (0x00688B70, 34 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Object {
     int sub_006888B0(int);
 };
 
@@ -702,9 +798,8 @@ extern "C" int __cdecl sub_006E97D0(int);
 
 namespace pure3d {
 
-class SpriteParticleEmitter
-{
-public:
+class SpriteParticleEmitter {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -713,18 +808,17 @@ public:
     virtual int vfunc_05();
 };
 
-int SpriteParticleEmitter::vfunc_05()
-{
-    int t1;
+int SpriteParticleEmitter::vfunc_05() {
+    int value;
 
-    t1 = sub_006E97D0(476);
-    if (t1) {
-        return ((Object*)t1)->sub_006888B0((int)this);
+    value = sub_006E97D0(476);
+    if (value) {
+        return ((Object *)value)->sub_006888B0((int)this);
     }
     return 0;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::SpriteParticleEmitter::vfunc_03 (0x00688BA0, 30 B)

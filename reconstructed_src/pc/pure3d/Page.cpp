@@ -98,13 +98,16 @@ void Self::sub_006A3340() {
 
 // ============================================================================
 // [VERIFIED] pure3d::frontend::Page::vfunc_08 (0x006A3390, 54 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006A3390.cpp --va 0x006A3390 --bin pc --match 'vfunc_08@Page@frontend@pure3d@@|vfunc_08@Page@frontend@pure3d@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x006A3390
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006A3390.cpp --va 0x006A3390 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@Page@frontend@pure3d@@|vfunc_08@Page@frontend@pure3d@' --size 54
+
 // unit: same source as xb 0x0028D830 (pure3d::frontend::Page::vfunc_08): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
 // Same machine code as pure3d::frontend::Page::vfunc_08 (Proto 0x00249400), which was matched first;
 // its addresses and names were swapped for this function's.
@@ -112,8 +115,7 @@ void Self::sub_006A3340() {
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_006A3390 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -123,13 +125,15 @@ struct Object
     virtual void vfunc_06();
     virtual void vfunc_07();
     virtual void vfunc_08();
+    char pad_04[0xD]; /* off 0x4 */
+    bool field_11;    /* off 0x11 */
 };
 
-namespace pure3d { namespace frontend {
+namespace pure3d {
+namespace frontend {
 
-class Page
-{
-public:
+class Page {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -146,41 +150,42 @@ public:
     int m_Field18; // +0x18
 };
 
-void Page::vfunc_08()
-{
-    int r_ebx, r_esi;
+void Page::vfunc_08() {
+    int count, index;
 
-    r_ebx = m_Field18;
-    r_ebx -= m_Field14;
-    r_ebx >>= 2;
-    r_esi = 0;
-    if (r_ebx > 0) {
+    count = m_Field18;
+    count -= m_Field14;
+    count >>= 2;
+    index = 0;
+    if (count > 0) {
         do {
-            *(bool*)(*(int*)(m_Field14 + (r_esi * 4)) + 17) = m_Field11;
-            ((Object*)*(int*)(m_Field14 + (r_esi * 4)))->vfunc_08();
-            r_esi += 1;
-        } while (r_esi < r_ebx);
+            ((Unk_006A3390 **)m_Field14)[index]->field_11 = m_Field11;
+            ((Unk_006A3390 **)m_Field14)[index]->vfunc_08();
+            index += 1;
+        } while (index < count);
     }
 }
 
-} }
+} // namespace frontend
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::frontend::Page::vfunc_07 (0x006A33D0, 58 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006A33D0.cpp --va 0x006A33D0 --bin pc --match 'vfunc_07@Menu@frontend@pure3d@@|vfunc_07@Menu@frontend@pure3d@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x006A33D0
-// unit: same source as proto 0x00249440 (pure3d::frontend::Menu::vfunc_07): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the proto match), carried over by port_twins.py
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006A33D0.cpp --va 0x006A33D0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_07@Menu@frontend@pure3d@@|vfunc_07@Menu@frontend@pure3d@' --size 58
 
-// pure3d::frontend::Menu::vfunc_07 (Proto 0x00249440, 56 bytes)
+// Same machine code as sub_002590F0 (Proto 0x002590F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_006A33D0 (Proto 0x006A33D0, 58 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_006A33D0 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -191,40 +196,25 @@ struct Object
     virtual void vfunc_07(int);
 };
 
-namespace pure3d { namespace frontend {
-
-class Menu
-{
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07(int a1);
-    char m_pad04[0x10];
-    int m_Field14; // +0x14
-    int m_Field18; // +0x18
+class Class_006A33D0 {
+  public:
+    void sub_006A33D0(int arg0);
+    char m_pad00[0x14];       /* off 0x0 */
+    Unk_006A33D0 **m_Field14; // +0x14
+    Unk_006A33D0 **m_Field18; // +0x18
 };
 
-void Menu::vfunc_07(int a1)
-{
-    int r_ebp, r_edi, r_esi;
+void Class_006A33D0::sub_006A33D0(int arg0) {
+    int count, index;
 
-    r_edi = m_Field18;
-    r_edi -= m_Field14;
-    r_edi >>= 2;
-    r_esi = 0;
-    if (r_edi > 0) {
-        r_ebp = a1;
+    count = m_Field18 - m_Field14;
+    index = 0;
+    if (count > 0) {
         do {
-            ((Object*)*(int*)(m_Field14 + (r_esi * 4)))->vfunc_07(r_ebp);
-            r_esi += 1;
-        } while (r_esi < r_edi);
+            Unk_006A33D0 *ptr = m_Field14[index];
+            ptr->vfunc_07(arg0);
+            index += 1;
+        } while (index < count);
     }
 }
-
-} }
 

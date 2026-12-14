@@ -32,8 +32,14 @@ void* MeleeWeaponStateProp::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] MeleeWeaponStateProp::vfunc_72 (0x00606AE0, 49 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00606AE0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00606AE0.cpp --va 0x00606AE0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_72@MeleeWeaponStateProp@@|vfunc_72@MeleeWeaponStateProp@' --size 49
+
 // Same machine code as MeleeWeaponStateProp::vfunc_72 (0x001EC640), which was matched first;
 // its addresses and names were swapped for this function's.
 // MeleeWeaponStateProp::vfunc_72 (0x00606AE0, 49 bytes)
@@ -42,9 +48,13 @@ void* MeleeWeaponStateProp::vfunc_00()
 
 extern "C" int DAT_0080AC04;
 
-class MeleeWeaponStateProp
-{
-public:
+struct Unk_00606AE0 {
+    char pad_00[0x2C]; /* off 0x0 */
+    int unk2C;         /* off 0x2C */
+};
+
+class MeleeWeaponStateProp {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -124,15 +134,11 @@ public:
     int m_Field12C; // +0x12C
 };
 
-bool MeleeWeaponStateProp::vfunc_72(int a1)
-{
-    bool t2;
-
-    t2 = vfunc_74(a1, 0);
-    if (!t2) {
-        return t2;
+bool MeleeWeaponStateProp::vfunc_72(int a1) {
+    if (!vfunc_74(a1, 0)) {
+        return false;
     }
-    m_Field12C = *(int*)(DAT_0080AC04 + 44);
+    m_Field12C = ((Unk_00606AE0 *)DAT_0080AC04)->unk2C;
     return true;
 }
 
@@ -675,17 +681,27 @@ bool MeleeWeaponStateProp::vfunc_68()
 
 // ============================================================================
 // [VERIFIED] MeleeWeaponStateProp::vfunc_39 (0x00609BD0, 20 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00609BD0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00609BD0.cpp --va 0x00609BD0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_39@MeleeWeaponStateProp@@|vfunc_39@MeleeWeaponStateProp@' --size 20
+
 // Same machine code as MeleeWeaponStateProp::vfunc_39 (0x001EF0E0), which was matched first;
 // its addresses and names were swapped for this function's.
 // MeleeWeaponStateProp::vfunc_39 (0x00609BD0, 20 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-class MeleeWeaponStateProp
-{
-public:
+struct Unk_00609BD0 {
+    char pad_00[0xC8]; /* off 0x0 */
+    int unkC8;         /* off 0xC8 */
+};
+
+class MeleeWeaponStateProp {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -730,30 +746,36 @@ public:
     int m_FieldC8; // +0xC8
 };
 
-int MeleeWeaponStateProp::vfunc_39()
-{
-    int t1;
-
-    t1 = m_FieldC8;
+int MeleeWeaponStateProp::vfunc_39() {
     if (m_FieldC8) {
-        return *(int*)(t1 + 200);
+        return ((Unk_00609BD0 *)m_FieldC8)->unkC8;
     }
     return 0;
 }
 
 // ============================================================================
 // [VERIFIED] MeleeWeaponStateProp::vfunc_40 (0x00609BF0, 20 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x00609BF0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00609BF0.cpp --va 0x00609BF0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_40@MeleeWeaponStateProp@@|vfunc_40@MeleeWeaponStateProp@' --size 20
+
 // Same machine code as MeleeWeaponStateProp::vfunc_40 (0x001EF100), which was matched first;
 // its addresses and names were swapped for this function's.
 // MeleeWeaponStateProp::vfunc_40 (0x00609BF0, 20 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-class MeleeWeaponStateProp
-{
-public:
+struct Unk_00609BF0 {
+    char pad_00[0xD0]; /* off 0x0 */
+    int unkD0;         /* off 0xD0 */
+};
+
+class MeleeWeaponStateProp {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -799,13 +821,12 @@ public:
     int m_FieldC8; // +0xC8
 };
 
-int MeleeWeaponStateProp::vfunc_40()
-{
-    int t1;
+int MeleeWeaponStateProp::vfunc_40() {
+    int ptr;
 
-    t1 = m_FieldC8;
-    if (m_FieldC8) {
-        return *(int*)(t1 + 208);
+    ptr = m_FieldC8;
+    if (ptr) {
+        return ((Unk_00609BF0 *)ptr)->unkD0;
     }
     return 0;
 }
@@ -1684,27 +1705,31 @@ void Class_0060B6E0::sub_0060B6E0(Class_StateProp_Engine* engine)
 
 // ============================================================================
 // [VERIFIED] MeleeWeaponStateProp::vfunc_29 (0x0060BE60, 48 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0060BE60
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0060BE60.cpp --va 0x0060BE60 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_29@MeleeWeaponStateProp@@|vfunc_29@MeleeWeaponStateProp@' --size 48
+
 // Same machine code as MeleeWeaponStateProp::vfunc_29 (0x001F13C0), which was matched first;
 // its addresses and names were swapped for this function's.
-// bin: xb
-// va: 0x0060BE60
-// what: 
-// tool: the portal's starter code (no AI)
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
 
-// MeleeWeaponStateProp::vfunc_29 (0x0060BE60, 48 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+struct Unk_0060BE60 {
+    int unk00; /* off 0x00 */
+    int unk04; /* off 0x04 */
+    int unk08; /* off 0x08 */
+};
 
-struct Object
-{
+struct Object {
     void sub_004ADEC0(int);
 };
 
-class MeleeWeaponStateProp
-{
-public:
+class MeleeWeaponStateProp {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -1743,18 +1768,14 @@ public:
     int m_FieldC8; // +0xC8
 };
 
-void MeleeWeaponStateProp::vfunc_29(int a1)
-{
-    int t1;
+void MeleeWeaponStateProp::vfunc_29(int arg0) {
+    Unk_0060BE60 *ptr = (Unk_0060BE60 *)arg0;
 
-    m_Field64 = *(int*)a1;
-    m_Field68 = *(int*)(a1 + 4);
-    m_Field6C = *(int*)(a1 + 8);
-    t1 = m_FieldC8;
+    m_Field64 = ptr->unk00;
+    m_Field68 = ptr->unk04;
+    m_Field6C = ptr->unk08;
     if (m_FieldC8) {
-        a1 = (int)this + 52;
-        ((Object*)t1)->sub_004ADEC0(a1);
-        return;
+        ((Object *)m_FieldC8)->sub_004ADEC0((int)this + 52);
     }
 }
 

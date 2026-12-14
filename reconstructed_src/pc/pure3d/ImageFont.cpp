@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ImageFont.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ImageFont.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -179,6 +179,48 @@ int Class_00699490::sub_00699490(const unsigned short *s)
         s++;
     }
     return r;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::ImageFont::vfunc_12 (0x006994D0, 107 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Scans 16-bit text for a maximum virtual result, stopping at null characters but leaving the scan position unchanged at newlines.
+// ============================================================================
+// bin: pc
+// va: 0x006994D0
+// what: Scans 16-bit text for a maximum virtual result, stopping at null characters but leaving the scan position unchanged at newlines.
+// tool: gpt-6.1-sol
+// how: read
+
+class VX_006994D0 {
+public:
+    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4();
+    virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9();
+    virtual void f10(); virtual void f11(); virtual void f12(); virtual void f13(); virtual void f14();
+    virtual void f15(); virtual void f16(); virtual void f17();
+    virtual unsigned int v18(const short* p);
+};
+
+class sub_006994D0_Obj {
+public:
+    unsigned int sub_006994D0(const short* arg);
+};
+
+unsigned int sub_006994D0_Obj::sub_006994D0(const short* arg)
+{
+    if (!arg) return 0;
+    unsigned int best = 0;
+    int esi = 0;
+    if (arg[0] != 0) {
+        const short* edi = arg;
+        do {
+            unsigned int r = ((VX_006994D0*)this)->v18(edi);
+            if (r > best) best = r;
+            while(*edi!=0 && *edi!=10) {++esi;edi=&arg[esi];}
+            edi = &arg[esi];
+        } while (arg[esi] != 0);
+    }
+    return best;
 }
 
 // ============================================================================

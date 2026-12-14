@@ -9,8 +9,14 @@
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventNestTrack::vfunc_00 (0x006F6920, 52 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006F6920
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F6920.cpp --va 0x006F6920 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_00@SeqEventNestTrack@audio@@|vfunc_00@SeqEventNestTrack@audio@' --size 52
+
 // Same machine code as audio::SeqEventNestTrack::vfunc_01 (0x002D8D00), which was matched first;
 // its addresses and names were swapped for this function's.
 // audio::SeqEventNestTrack::vfunc_00 (0x006F6920, 52 bytes)
@@ -22,24 +28,22 @@ extern "C" bool __stdcall sub_006F5740(int);
 
 namespace audio {
 
-class SeqEventNestTrack
-{
-public:
+class SeqEventNestTrack {
+  public:
     virtual void vfunc_00();
     virtual int vfunc_00(int a1);
 };
 
-int SeqEventNestTrack::vfunc_00(int a1)
-{
+int SeqEventNestTrack::vfunc_00(int a1) {
     if (sub_006F5740(a1)) {
-        if (!sub_006ECC20(a1, (int)this + 8)) goto L_2D;
-        return 1;
+        if (sub_006ECC20(a1, (int)this + 8)) {
+            return 1;
+        }
     }
-L_2D:
     return 0;
 }
 
-}
+} // namespace audio
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventNestTrack::vfunc_03 (0x006F6960, 6 B)
@@ -154,8 +158,14 @@ void Class_006F6A80::sub_006F6A80(Arg56* volatile arg){
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventNestTrack::vfunc_01 (0x006F7EC0, 52 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x006F7EC0
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F7EC0.cpp --va 0x006F7EC0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@SeqEventNestTrack@audio@@|vfunc_01@SeqEventNestTrack@audio@' --size 52
+
 // Same machine code as audio::SeqEventNestTrack::vfunc_01 (0x002D8D00), which was matched first;
 // its addresses and names were swapped for this function's.
 // audio::SeqEventNestTrack::vfunc_01 (0x006F7EC0, 52 bytes)
@@ -167,22 +177,20 @@ extern "C" bool __stdcall sub_006F5760(int);
 
 namespace audio {
 
-class SeqEventNestTrack
-{
-public:
+class SeqEventNestTrack {
+  public:
     virtual void vfunc_00();
     virtual int vfunc_01(int a1);
 };
 
-int SeqEventNestTrack::vfunc_01(int a1)
-{
+int SeqEventNestTrack::vfunc_01(int a1) {
     if (sub_006F5760(a1)) {
-        if (!sub_006ECBD0(a1, (int)this + 8)) goto L_2D;
-        return 1;
+        if (sub_006ECBD0(a1, (int)this + 8)) {
+            return 1;
+        }
     }
-L_2D:
     return 0;
 }
 
-}
+} // namespace audio
 

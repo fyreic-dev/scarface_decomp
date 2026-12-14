@@ -138,14 +138,18 @@ void Class_0068C100::sub_0068C100(int a1, int a2, int a3)
 
 // ============================================================================
 // [VERIFIED] pure3d::Image32::vfunc_13 (0x0068C120, 46 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Clears the colour, depth and/or stencil buffers chosen by the mask, using the stored clear values.
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0068C120.cpp --va 0x0068C120 --bin pc --match '?Clear@'
 // bin: pc
 // va: 0x0068C120
 // what: Clears the colour, depth and/or stencil buffers chosen by the mask, using the stored clear values.
-// tool: the portal's starter code, named by claude-fable-5-2
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0068C120.cpp --va 0x0068C120 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match '?Clear@' --size 46
+
+// origin-what: Clears the colour, depth and/or stencil buffers chosen by the mask, using the stored clear values.
+// origin-tool: the portal's starter code, named by claude-fable-5-2
 
 // pure3d::Image32::Clear (PC 0x0068C120, 46 bytes)
 // The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
@@ -154,9 +158,8 @@ void Class_0068C100::sub_0068C100(int a1, int a2, int a3)
 
 namespace pure3d {
 
-class Image32
-{
-public:
+class Image32 {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -178,25 +181,15 @@ public:
     int m_Field20; // +0x20
 };
 
-int Image32::Clear(int a1)
-{
-    int r_eax, r_edx, r_esi, t1;
+int Image32::Clear(int arg0) {
+    int *ptr = (int *)m_Field20;
+    int i;
 
-    r_eax = m_Field20;
-    r_esi = m_Field10;
-    r_esi *= m_Field0C;
-    r_edx = 0;
-    if (r_esi > 0) {
-        r_esi = a1;
-        do {
-            *(int*)r_eax = r_esi;
-            t1 = m_Field10 * m_Field0C;
-            r_edx += 1;
-            r_eax += 4;
-        } while (r_edx < t1);
+    for (i = 0; i < m_Field10 * m_Field0C; i++) {
+        *ptr++ = arg0;
     }
-    return r_eax;
+    return (int)ptr;
 }
 
-}
+} // namespace pure3d
 

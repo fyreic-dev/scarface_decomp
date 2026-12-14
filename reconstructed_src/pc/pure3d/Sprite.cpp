@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Sprite.cpp (14 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Sprite.cpp (15 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 14 of 17 functions matched (82.35%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 15 of 17 functions matched (88.24%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -260,6 +260,94 @@ void Sprite::vfunc_17(int a1)
 } }
 
 // ============================================================================
+// [VERIFIED] pure3d::frontend::Sprite::vfunc_11 (0x00675CE0, 188 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Lazily refreshes an entry, installs its transform and summed coordinate settings, invokes its draw method, and restores device state.
+// ============================================================================
+// bin: pc
+// va: 0x00675CE0
+// what: Lazily refreshes an entry, installs its transform and summed coordinate settings, invokes its draw method, and restores device state.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Vt {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v5();
+    virtual void v4();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v13();
+    virtual void v12();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17(int);
+    virtual void v18(int);
+    virtual void v19(int, void*);
+};
+
+struct Holder {
+    Vt* obj;
+    void sub_00683E00(float, float, int);
+};
+
+extern "C" void* DAT_00831688;
+
+struct Class_00675CE0 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+    virtual void s10();
+    virtual void s11();
+    virtual void s12();
+    char pad_04[0x40]; /* off 0x4 */
+    int unk44;         /* off 0x44 */
+    char unk48[0x40];  /* off 0x48 */
+    short unk88;       /* off 0x88 */
+    void sub_00675C00(int);
+    float sub_00673700();
+    float sub_006736E0();
+    float sub_00673710();
+    float sub_006736F0();
+    void sub_00675CE0();
+};
+
+void Class_00675CE0::sub_00675CE0() {
+    if (unk44 == 0) {
+        short value = unk88;
+        value = (short)(value + value);
+        value = (short)(value + value);
+        value = (short)(value + value);
+        sub_00675C00(value >> 3);
+    }
+    if (unk44) {
+        float a = sub_00673700();
+        float s1 = sub_006736E0() + a;
+        float b = sub_00673710();
+        float s2 = sub_006736F0() + b;
+        ((Holder*)DAT_00831688)->obj->v17(0);
+        ((Holder*)DAT_00831688)->obj->v19(0, unk48);
+        ((Holder*)DAT_00831688)->sub_00683E00(s1, s2, 0);
+        s12();
+        ((Holder*)DAT_00831688)->obj->v18(0);
+    }
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::frontend::Sprite::vfunc_03 (0x006762C0, 30 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -479,19 +567,19 @@ bool Sprite::vfunc_12()
 
 // ============================================================================
 // [VERIFIED] pure3d::Sprite::vfunc_08 (0x0068D750, 68 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
 // va: 0x0068D750
-// what: 
-// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0068D750.cpp --va 0x0068D750 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_08@Sprite@pure3d@@|vfunc_08@Sprite@pure3d@' --size 68
 
-// pure3d::Sprite::vfunc_08 (PC 0x0068D750, 68 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
+// Same machine code as sub_00217720 (Proto 0x00217720), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0068D750 (Proto 0x0068D750, 68 bytes)
 
-struct Object
-{
+struct Unk_0068D750_2 {
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -500,47 +588,38 @@ struct Object
     virtual void vfunc_05(int, int);
 };
 
-extern "C" char sub_00584554[];
-
-namespace pure3d {
-
-class Sprite
-{
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    void sub_0068D680(int);
-    char m_pad04[0x34];
-    int m_Field38; // +0x38
-    char m_pad3C[0x4];
-    int m_Field40; // +0x40
-    int m_Field44; // +0x44
-    char m_pad48[0x51];
-    bool m_Field99; // +0x99
+struct Unk_0068D750 {
+    char m_pad00[0xC];         /* off 0x00 */
+    Unk_0068D750_2 *m_Field0C; /* off 0x0C */
 };
 
-void Sprite::vfunc_08()
-{
-    int r_edi;
+struct Unk_0068D750_3 {
+    char m_pad00[0xC]; /* off 0x00 */
+    int m_Field0C;     /* off 0x0C */
+};
 
-    r_edi = 0;
-    if (m_Field38 > 0) {
-        do {
-            ((Object*)*(int*)(m_Field44 + 12))->vfunc_05((int)sub_00584554, *(int*)(*(int*)(m_Field40 + (r_edi * 4)) + 12));
-            m_Field99 = true;
-            sub_0068D680(r_edi);
-            r_edi += 1;
-        } while (r_edi < m_Field38);
+extern "C" char DAT_00584554[];
+
+class Class_0068D750 {
+  public:
+    void sub_0068D750();
+    void sub_0068D680(int);
+    char m_pad00[0x38];         /* off 0x00 */
+    int m_Field38;              /* off 0x38 */
+    char m_pad3C[0x4];          /* off 0x3C */
+    Unk_0068D750_3 **m_Field40; /* off 0x40 */
+    Unk_0068D750 *m_Field44;    /* off 0x44 */
+    char m_pad48[0x51];         /* off 0x48 */
+    bool m_Field99;             /* off 0x99 */
+};
+
+void Class_0068D750::sub_0068D750() {
+    for (int i = 0; i < m_Field38; ++i) {
+        Unk_0068D750_2 *ptr = m_Field44->m_Field0C;
+        ptr->vfunc_05((int)DAT_00584554, m_Field40[i]->m_Field0C);
+        m_Field99 = true;
+        sub_0068D680(i);
     }
-}
-
 }
 
 // ============================================================================
@@ -644,16 +723,21 @@ int Sprite::vfunc_18(int a1)
 
 // ============================================================================
 // [VERIFIED] pure3d::Sprite::vfunc_10 (0x0068E050, 61 B)
-// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// bin: pc
+// va: 0x0068E050
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0068E050.cpp --va 0x0068E050 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match 'vfunc_10@Sprite@pure3d@@|vfunc_10@Sprite@pure3d@' --size 61
+
 // Same machine code as pure3d::Sprite::vfunc_10 (Proto 0x0021EB30), which was matched first;
 // its addresses and names were swapped for this function's.
 // pure3d::Sprite::vfunc_10 (Proto 0x0068E050, 61 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
-struct Object
-{
+struct Unk_0068E050 {
     virtual void vfunc_00();
     virtual void vfunc_01();
 };
@@ -662,9 +746,8 @@ extern "C" void __stdcall sub_0068D890(int);
 
 namespace pure3d {
 
-class Sprite
-{
-public:
+class Sprite {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -682,24 +765,23 @@ public:
     int m_Field44; // +0x44
 };
 
-void Sprite::vfunc_10(int a1)
-{
-    int t3;
+void Sprite::vfunc_10(int arg0) {
+    Unk_0068E050 *value;
 
     sub_0068D890(m_Field44);
     m_Field44 = 0;
-    if (a1) {
-        ((Object*)a1)->vfunc_00();
+    if (arg0) {
+        ((Unk_0068E050 *)arg0)->vfunc_00();
     }
-    t3 = m_Field44;
+    value = (Unk_0068E050 *)m_Field44;
     if (m_Field44) {
-        ((Object*)t3)->vfunc_01();
+        value->vfunc_01();
     }
-    m_Field44 = a1;
+    m_Field44 = arg0;
     m_Field0C = 1;
 }
 
-}
+} // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::Sprite::vfunc_03 (0x0068E100, 30 B)

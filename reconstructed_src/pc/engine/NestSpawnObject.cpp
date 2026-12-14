@@ -66,29 +66,26 @@ void NestSpawnObject::vfunc_04(int a1)
 
 // ============================================================================
 // [VERIFIED] NestSpawnObject::vfunc_35 (0x005FC7E0, 45 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005FC7E0.cpp --va 0x005FC7E0 --bin pc --match 'vfunc_35@NestSpawnObject@@|vfunc_35@NestSpawnObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005FC7E0
+// tool: gemini-4 (high effort)
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005FC7E0.cpp --va 0x005FC7E0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_35@NestSpawnObject@@|vfunc_35@NestSpawnObject@' --size 45
+
 // unit: same source as xb 0x001E3480 (NestSpawnObject::vfunc_35): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
 
-// NestSpawnObject::vfunc_35 (0x001E3480, 47 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-struct Object
-{
+struct Unk_005FC7E0 {
     bool sub_004E8870();
 };
 
-extern "C" int DAT_00822AF8;
+extern "C" Unk_005FC7E0 *DAT_00822AF8;
 extern "C" bool __cdecl sub_0063F460(void);
 
-class NestSpawnObject
-{
-public:
+class NestSpawnObject {
+  public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -130,15 +127,10 @@ public:
     bool m_Field49; // +0x49
 };
 
-int NestSpawnObject::vfunc_35()
-{
-    if (m_Field48) {
-        if (!m_Field49) goto L_2C;
-        if (!((Object*)DAT_00822AF8)->sub_004E8870()) goto L_2C;
-        if (!sub_0063F460()) goto L_2C;
+int NestSpawnObject::vfunc_35() {
+    if (m_Field48 && m_Field49 && DAT_00822AF8->sub_004E8870() && sub_0063F460()) {
         return 1;
     }
-L_2C:
     return 0;
 }
 
