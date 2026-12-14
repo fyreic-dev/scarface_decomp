@@ -60,6 +60,11 @@ may come from and how AI tools may be used.
    Before you start on the small ones by hand, press **Match the easy ones** once: with no AI, the portal
    compiles its own draft for every open function and records the ones that already match. What is left
    is what needs a person.
+   A function that differs from a matched one only in numbers (a member a few bytes further on, another
+   size or count) is not a look-alike in that sense, and the portal does not try it. One command does:
+   `python portal/scripts/near_lookalikes.py` lists every such open function and says which ones match
+   with the numbers changed (a dry run); with `--write` it leaves the matches in `reports/to_submit/`
+   for `submit_matches.py`. Worth running after a batch of new matches.
 6. If you stop, **Cancel & Save** keeps your best partial attempt for the next person.
 7. **Submit your work** when you're done for now (the red button in the sidebar; the workbench reminds you
    when you have new matches). Nothing is lost if you close the portal first: every match is saved on your
