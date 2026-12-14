@@ -171,6 +171,29 @@ def _new_matches(base: Path) -> int:
     return sum(1 for k in new if k not in old)
 
 
+_UPSTREAM_MATCHED: Dict[str, object] = {"rev": "", "by": {}}
+
+
+def matched_upstream(base: Path) -> Dict[str, str]:
+    """{registry key: who matched it} for every function GitHub's copy (as last fetched) has matched and this
+    folder's last commit has not. Read once per upstream commit: the registry is large."""
+    base = Path(base)
+    rc, rev = _git(base, "rev-parse", "@{u}")
+    if rc or not rev:
+        return {}
+    key = f"{base}|{rev}|{_git(base, 'rev-parse', 'HEAD')[1]}"
+    if _UPSTREAM_MATCHED["rev"] != key:
+        try:
+            old = json.loads((_blob(base, "HEAD", REGISTRY) or b"{}").decode("utf-8")).get("entries", {})
+            new = json.loads((_blob(base, "@{u}", REGISTRY) or b"{}").decode("utf-8")).get("entries", {})
+        except ValueError:
+            return {}
+        by = {k: str(v.get("verified_by") or "Someone") for k, v in new.items()
+              if k not in old and isinstance(v, dict)}
+        _UPSTREAM_MATCHED.update(rev=key, by=by)
+    return dict(_UPSTREAM_MATCHED["by"])       # type: ignore[arg-type]
+
+
 def _is_portal(path: str) -> bool:
     return path.startswith(PORTAL_PREFIXES) or path in PORTAL_FILES
 

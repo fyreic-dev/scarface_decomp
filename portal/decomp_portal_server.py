@@ -1882,6 +1882,35 @@ def recorded_flags(t: dict) -> str:
     return (REGISTRY["entries"].get(task_key(t)) or {}).get("flags") or (PV.FLAGS if PO.is_ps2(t["bin"]) else t["flags"])
 
 
+def release_own_shared_claim(m: dict, user: str) -> bool:
+    """A function this person claimed on the shared list was matched for them in the background (a look-alike
+    of their match): give the claim back, so it is not held until it runs out. Only their own claim, and only
+    when this computer kept the secret the claim was made with: a background run has no PIN, and must not make
+    up a secret. Returns whether a release was sent."""
+    try:
+        if not CLAIMS.enabled():
+            return False
+        held = CLAIMS.holder(m["id"])
+        if not held or held[0] != user or not CLAIMS.kept_secret(user):
+            return False
+        CLAIMS.release(m["id"], user)
+        return True
+    except Exception:                    # noqa: BLE001 - the match is recorded either way
+        return False
+
+
+def describe_if_missing(t: dict, what, user: str) -> bool:
+    """A description sent with a compile of a function that is already matched and has none: keep it, credited
+    as describe_verified credits it. One that is there already is never replaced this way. Look-alike ports are
+    recorded without a description (the source's is often about another class), so the person who then compiles
+    the function with one is how it gets it."""
+    e = REGISTRY["entries"].get(task_key(t))
+    what = clean_what(what)
+    if not e or not what or e.get("what"):
+        return False
+    return describe_verified(t, what, user) is None and bool(e.get("what"))
+
+
 def port_lookalikes(t: dict, cpp_code: str, user: str, tool: str, catchup: bool = False) -> dict:
     """Rewrite t's matched C++ for each look-alike, compile and verify it. Only exact matches whose
     every address is checked are recorded, credited to the same person. A catch-up run (an earlier match,
@@ -1916,6 +1945,7 @@ def port_lookalikes(t: dict, cpp_code: str, user: str, tool: str, catchup: bool 
             record_verified(m, ported, user, tool, res, ported_from=t["id"], write=False)
             m.update(status="VERIFIED", claimed_by="", claim_expires_at=0)
             save_overlay(m)
+            release_own_shared_claim(m, user)
             st["matched"] += 1
             st["matched_ids"].append(m["id"])
             unsaved += 1
@@ -2694,6 +2724,26 @@ RESTART_FIRST = ("The portal was updated from GitHub while it was running. Close
                  "(START_PORTAL.bat), then press the button again. Everything you saved is kept.")
 UPDATED_RESTART = ("This folder was brought up to date with GitHub first, and that updated the portal itself. Close "
                    "the portal and start it again, then press Submit your work again. Your matches were kept.")
+
+
+CLAIM_CHECK_SECONDS = 600          # a claim asks GitHub again when the last check is older than this
+
+
+def matched_on_github(t: dict) -> str:
+    """Who matched this function on GitHub while this folder was behind, or "". A folder that is behind still
+    lists such a function as free, and work on it is thrown away when it is sent in. Asks GitHub at most once
+    every CLAIM_CHECK_SECONDS; offline, updates off or anything going wrong means "" (the claim goes ahead)."""
+    try:
+        if SU.disabled():
+            return ""
+        st = update_summary()
+        if time.time() - float(st.get("checked") or 0) > CLAIM_CHECK_SECONDS and not st.get("running"):
+            st = check_for_update()
+        if st.get("state") not in ("behind", "diverged") or not st.get("new_matches"):
+            return ""
+        return str(SU.matched_upstream(BASE_DIR).get(task_key(t)) or "")
+    except Exception:                    # noqa: BLE001 - never stop a claim because the check failed
+        return ""
 
 
 def update_summary() -> dict:
@@ -4043,6 +4093,13 @@ class Handler(BaseHTTPRequestHandler):
         t0 = TASK_BY_ID.get(body.get("id"))
         if t0 and archived(t0):
             return self._json({"ok": False, "archived": True, "error": ARCHIVED_HELP}, 403)
+        if t0 and t0["status"] != "VERIFIED":
+            who = matched_on_github(t0)              # outside the lock too: it may ask GitHub
+            if who:
+                return self._json({"ok": False, "behind": True, "task": live_task(t0),
+                                   "error": f"{who} already matched this one, and the match is on GitHub. This "
+                                            "folder is behind: update it (the Update button at the top, or close "
+                                            "the portal and start it again), then pick another function."})
         if t0 and t0["status"] != "VERIFIED" and CLAIMS.enabled():
             got, info = CLAIMS.claim(t0["id"], user, int(t0.get("lease_minutes", 30)), str(body.get("pin") or ""))
             if got == "taken":
@@ -4147,9 +4204,10 @@ class Handler(BaseHTTPRequestHandler):
                 revised = not not_kept
             if revised:
                 append_audit({"time": stamp(), "user": user, "action": "REVISED", "symbol": t["symbol"], "va": t["va"]})
+            described = bool(already and res["verified"] and describe_if_missing(t, body.get("what"), user))
             out = dict(res)
             entry = REGISTRY["entries"].get(task_key(t))
-            out.update(newly_promoted=newly, revised=revised, not_kept=not_kept,
+            out.update(newly_promoted=newly, revised=revised, not_kept=not_kept, described=described,
                        saved_to=RO.entry_path(entry) if entry and t["status"] == "VERIFIED" else "",
                        progress=progress(), leaderboard=leaderboard(), task=live_task(t),
                        target_hex=" ".join(f"{b:02X}" for b in (target_bytes(t) or b"")))
