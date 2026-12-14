@@ -1752,12 +1752,14 @@ def _unchecked(e: dict) -> int:
     return int(m.group(1)) if m else 0
 
 
-def revise_verified(t: dict, cpp_code: str, user: str, res: dict, clearer: bool = False) -> str:
+def revise_verified(t: dict, cpp_code: str, user: str, res: dict, clearer: bool = False, write: bool = True) -> str:
     """A verified function compiled again, exactly, from different code (names cleaned up, comments
     added): keep the new text. Credit stays with whoever matched it first. Only for functions matched
     in the portal (the others are rebuilt from their source files) and never when more addresses
     would go unchecked. clearer: keep it only when it leaves fewer things to name than the stored text
-    (a names pass that didn't name anything isn't worth a revision). Returns "" when kept, otherwise why not."""
+    (a names pass that didn't name anything isn't worth a revision). write=False leaves saving the registry to
+    the caller (an import saves once at the end: saving after each of 3,158 revisions took over a minute each).
+    Returns "" when kept, otherwise why not."""
     e = REGISTRY["entries"].get(task_key(t))
     if not e or e.get("source") != "portal" or e.get("excerpt"):
         return "This function's text comes from a source file, so it is changed there."
@@ -1775,7 +1777,8 @@ def revise_verified(t: dict, cpp_code: str, user: str, res: dict, clearer: bool 
             return f"It leaves {now} thing(s) to name; the stored text leaves {was}."
     e.update(code=new, revised_by=user, revised_at=stamp(),
              compiler=(res.get("compiler") or PV.COMPILER) if PO.is_ps2(t["bin"]) else compiler_build())
-    save_registry()
+    if write:
+        save_registry()
     return ""
 
 
@@ -3075,8 +3078,12 @@ def import_submission(bundle: dict, importer: str) -> dict:
                 continue
             res = run_verify(t, code)
             with STATE_LOCK:
-                if res.get("ok") and not revise_verified(t, code, str(e.get("revised_by") or who_sent)[:64], res):
+                if res.get("ok") and not revise_verified(t, code, str(e.get("revised_by") or who_sent)[:64], res,
+                                                         write=False):
                     revised += 1
+                    st["revised"] = revised
+                    if revised % 250 == 0:          # a crash part way loses at most a few minutes of compiles
+                        save_registry()
         st["revised"] = revised
         named = 0
         new_names = bundle.get("names") if isinstance(bundle.get("names"), dict) else {}
@@ -3093,7 +3100,7 @@ def import_submission(bundle: dict, importer: str) -> dict:
                     named += 1
             st["named"] = named
         with STATE_LOCK:
-            if added or described:
+            if added or described or revised:
                 save_registry()
                 append_audit({"time": stamp(), "user": importer, "action": "VERIFIED",
                               "symbol": f"{added} function(s) submitted by {who_sent}", "va": "",
