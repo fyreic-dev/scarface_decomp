@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Cmd_Flee.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Cmd_Flee.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -104,6 +104,94 @@ void Cmd_Flee::vfunc_08(int a1, Class_00574010* a2, int a3)
 {
     Class_004FB480* target = a2->sub_00574010();
     target->sub_004FB480(1, 0);
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] AICommands::Cmd_Flee::vfunc_05 (0x0053CB40, 168 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Runs the flee command on an AI actor: refreshes the actor, then has it flee from the stored object or, without one, the stored point, with the stored distances.
+// ============================================================================
+// bin: pc
+// va: 0x0053CB40
+// what: Runs the flee command on an AI actor: refreshes the actor, then has it flee from the stored object or, without one, the stored point, with the stored distances.
+// tool: Claude Opus 5.5 (matching swarm)
+// verify: --match ?vfunc_05@Cmd_Flee@AICommands@@
+
+extern "C" void* sub_007027CC(void* p, int a, void* src, void* dst, int b);
+extern "C" char DAT_007c89a0[];
+extern "C" char DAT_007c8e14[];
+
+struct Vector
+{
+    Vector() : x(0), y(0), z(0) {}
+    float x, y, z;
+};
+
+class Class_004016E0
+{
+public:
+    Class_004016E0() : m_Field00(0), m_Field10(0) {}
+    void SetObject(int o)
+    {
+        m_Field00 = o;
+        sub_004015D0();
+    }
+    void SetPosition(const Vector& v)
+    {
+        m_Field00 = 0;
+        m_Field04.x = v.x;
+        m_Field04.y = v.y;
+        m_Field04.z = v.z;
+        m_Field10 = 0;
+    }
+    void sub_004015D0();
+    int m_Field00;
+    Vector m_Field04;
+    int m_Field10;
+};
+
+struct Class_00574010
+{
+    void sub_00574010();
+};
+
+struct Class_0050F910
+{
+    void sub_0050F910(Class_004016E0* where, int a2, int a3);
+};
+
+namespace AICommands {
+
+class Cmd_Flee
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual bool vfunc_05(int a1, Class_00574010* actor, Class_0050F910* ctx);
+    int m_Field04;
+    int m_Field08;
+    Vector m_Field0C;
+    int m_Field18;
+    int m_Field1C;
+};
+
+bool Cmd_Flee::vfunc_05(int a1, Class_00574010* actor, Class_0050F910* ctx)
+{
+    if (sub_007027CC(ctx, 0, DAT_007c89a0, DAT_007c8e14, 0)) {
+        actor->sub_00574010();
+        Class_004016E0 where;
+        if (m_Field08)
+            where.SetObject(m_Field08);
+        else
+            where.SetPosition(m_Field0C);
+        ctx->sub_0050F910(&where, m_Field18, m_Field1C);
+    }
+    return true;
 }
 
 }

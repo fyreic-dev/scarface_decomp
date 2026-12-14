@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_FleeFromPosition.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_FleeFromPosition.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -129,6 +127,112 @@ public:
 void AITask_FleeFromPosition::vfunc_37()
 {
     sub_0050EFB0(1);
+}
+
+// ============================================================================
+// [VERIFIED] AITask_FleeFromPosition::vfunc_40 (0x0050F950, 120 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Gives fleeing top priority while the character is still inside the flee radius around the tracked position, else none.
+// ============================================================================
+// bin: pc
+// va: 0x0050F950
+// what: Gives fleeing top priority while the character is still inside the flee radius around the tracked position, else none.
+// tool: Claude Opus 5.5 (matching swarm)
+// verify: --match ?vfunc_40@AITask_FleeFromPosition@@
+
+extern "C" float DAT_0072F994;
+
+struct Vector
+{
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector operator-(const Vector& o) const { return Vector(x - o.x, y - o.y, z - o.z); }
+    float LengthSquared() const { return x * x + y * y + z * z; }
+    float x, y, z;
+};
+
+// A position that follows an object: refreshed from it on demand.
+class Class_004016E0
+{
+public:
+    const Vector* GetPosition()
+    {
+        if (m_Field10 || m_Field00)
+            sub_004015D0();
+        return &m_Field04;
+    }
+    void sub_004015D0();
+    int m_Field00;
+    Vector m_Field04;
+    int m_Field10;
+};
+
+struct Class_0050F950_Ped
+{
+    char m_Pad00[0x64];
+    Vector m_Field64;
+};
+
+class AITask_FleeFromPosition
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual int vfunc_40();
+    Class_0050F950_Ped* sub_0050D6B0();
+    char m_Pad04[0x48];
+    Class_004016E0 m_Field4C;
+    char m_Pad60[4];
+    float m_Field64;
+};
+
+int AITask_FleeFromPosition::vfunc_40()
+{
+    if (m_Field64 > DAT_0072F994) {
+        Class_0050F950_Ped* ped = sub_0050D6B0();
+        const Vector* from = m_Field4C.GetPosition();
+        if ((ped->m_Field64 - *from).LengthSquared() < m_Field64 * m_Field64)
+            return 0x7FFFFFFF;
+    }
+    return 0;
 }
 
 // ============================================================================

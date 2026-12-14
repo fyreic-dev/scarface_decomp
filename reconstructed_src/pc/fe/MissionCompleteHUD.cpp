@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/MissionCompleteHUD.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/MissionCompleteHUD.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -258,6 +258,294 @@ void Class_005C9560::sub_005C9560() {
         p++;
         i++;
     } while (i < 6);
+}
+
+// ============================================================================
+// [VERIFIED] MissionCompleteHUD::vfunc_44 (0x005C9600, 1428 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: MissionCompleteHUD's ActivateElement: sets the turf title, makes the reputation bar, the six tally numbers
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005C9600.cpp --va 0x005C9600 --bin pc --match '?vfunc_44@MissionCompleteHUD@'
+// bin: pc
+// va: 0x005C9600
+// what: MissionCompleteHUD's ActivateElement: sets the turf title, makes the reputation bar, the six tally numbers
+// what: and the fade animations of each stage, then starts the mission-finish music and action map.
+// tool: Claude Opus 5.5 (matching swarm)
+// Written from SPEC-112 sections 0 and 5.2 (docs/cleanroom) and the game's own code.
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+extern "C" void* __cdecl AllocateInHeap(unsigned int size, int heap);
+inline void* operator new(unsigned int size, int heap) { return AllocateInHeap(size, heap); }
+
+int __cdecl sub_0043CC30(const char* name);                 // the allocator of a named heap
+const char* __cdecl sub_004922D0(const char* text, int a2 = 0, int a3 = 0, int a4 = 0, int a5 = -1);   // console evaluate
+const char* __cdecl sub_004C0D70(const char* format, ...);  // print into a shared buffer
+bool __cdecl IsNonEmptyNonExcludedName(const char* text);
+int __cdecl sub_0049BE20(const char* name);                 // find a mix
+void __cdecl sub_0049BF00(int mix, int a2, int a3, int a4, int a5);    // fade a mix in
+
+class FrontEndObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void SetVisible(bool visible);                     // +0x44
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void SetText(const char* text, int a2 = 0, bool a3 = false);   // +0x9C
+};
+
+FrontEndObject* __cdecl FindObjectByName(const char* name);
+
+class Class_00430580
+{
+public:
+    int sub_00430580(int key, int index);                   // read an int
+};
+Class_00430580* __cdecl sub_00430570();                      // the data broker
+
+class Class_004F0D90
+{
+public:
+    void sub_004F0D90(bool a1);
+};
+Class_004F0D90* __cdecl sub_004F1010();
+
+// The numeric text field, named for its constructor.
+class Class_005A6CE0
+{
+public:
+    Class_005A6CE0();
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void SetValueNow(int value);                       // +0x10
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void Init(const char* name, const char* prefix, const char* suffix);   // +0x1C
+    char m_Pad04[0x5C];
+};
+
+// The bar meter, named for its constructor.
+class Class_005A24A0
+{
+public:
+    Class_005A24A0();
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void Init(const char* top, const char* back);       // +0x30
+    char m_Pad04[0x28];
+};
+
+// An object group, named for its constructor from (count, allocator).
+class Class_005DBED0
+{
+public:
+    Class_005DBED0(int count, int allocator);
+    void sub_005DBE20(FrontEndObject* object, int kind);    // add an object
+    void sub_005DADB0(FrontEndObject* layer, int kind);     // add a layer
+    char m_Pad00[0x18];
+};
+
+// The empty object group, named for its constructor.
+class Class_004ACC00 : public Class_005DBED0
+{
+public:
+    Class_004ACC00();
+};
+
+// A fade animation, named for its constructor.
+class Class_005DB270
+{
+public:
+    Class_005DB270();
+    void sub_004C0380(Class_005DBED0* group);               // give it its object group
+    void sub_005DB310(float alpha);                         // force the starting alpha
+    void sub_005DB220(float from, float to, float duration, int a4 = 0);   // set the properties
+    char m_Pad00[0x24];
+};
+
+class HUDElement2
+{
+public:
+    bool ActivateElement(bool activate);
+    char m_Pad00[0x64];
+};
+
+class MissionCompleteHUD : public HUDElement2
+{
+public:
+    void sub_005C93C0();                // set the reputation letters
+    void sub_005C9300(bool a1);
+    bool vfunc_44(bool activate);
+
+    Class_005A6CE0* m_Fields[6];        // +0x64
+    FrontEndObject* m_TallyTexts[6];    // +0x7C
+    FrontEndObject* m_MissionValue;     // +0x94
+    Class_005DB270* m_StageFades[8];    // +0x98
+    Class_005DB270* m_BarFade;          // +0xB8
+    Class_005DB270* m_TallyFade;        // +0xBC
+    FrontEndObject* m_Letters[8];       // +0xC0
+    FrontEndObject* m_MissionIcon;      // +0xE0
+    Class_005A24A0* m_Bar;              // +0xE4
+};
+
+bool MissionCompleteHUD::vfunc_44(bool activate)
+{
+    if (HUDElement2::ActivateElement(activate))
+        return true;
+    Class_00430580* broker = sub_00430570();
+    FrontEndObject* ok = FindObjectByName("mcOK");
+    if (ok)
+        ok->SetVisible(false);
+    sub_005C93C0();
+    bool mansion = IsNonEmptyNonExcludedName(sub_004922D0("IsInMansionMission();"));
+    FrontEndObject* title = FindObjectByName("mcText3");
+    if (title) {
+        int turf = atoi(sub_004922D0("TOM_GetActiveTurf();"));
+        const char* turfs[4];
+        turfs[0] = "[TURFTITLE_LittleHavana]";
+        turfs[1] = "[TURFTITLE_Downtown]";
+        turfs[2] = "[TURFTITLE_SouthBeach]";
+        turfs[3] = "[TURFTITLE_NorthBeach]";
+        if (mansion)
+            title->SetText("[TURF]");
+        else
+            title->SetText(sub_004C0D70("%s [TURF]", turfs[turf]));
+    }
+    int allocator = sub_0043CC30("Front-end Exotics");
+    m_Bar = new (allocator) Class_005A24A0();
+    m_Bar->Init("mcMeterTop", "mcMeterBack");
+    sub_005C9300(true);
+    for (int i = 0; i < 6; i++)
+        m_Fields[i] = new (allocator) Class_005A6CE0();
+    if (m_MissionValue)
+        m_MissionValue->SetVisible(false);
+    if (m_MissionIcon)
+        m_MissionIcon->SetVisible(false);
+    FrontEndObject* bonus = FindObjectByName("mcBonus");
+    if (bonus)
+        bonus->SetVisible(false);
+    if (m_Fields[0]) {
+        int value = broker->sub_00430580(4, 0);
+        m_Fields[0]->Init("mcValueText1", "", "");
+        m_Fields[0]->SetValueNow(value);
+    }
+    if (m_Fields[1]) {
+        int value = broker->sub_00430580(5, 0);
+        broker->sub_00430580(0x30, 0);
+        m_Fields[1]->Init("mcValueText2", "", "/105");
+        m_Fields[1]->SetValueNow(value);
+    }
+    if (m_Fields[2]) {
+        int value = broker->sub_00430580(6, 0);
+        m_Fields[2]->Init("mcValueText3", "", "");
+        m_Fields[2]->SetValueNow(value);
+    }
+    if (m_Fields[3]) {
+        int value = broker->sub_00430580(7, 0);
+        m_Fields[3]->Init("mcValueText4", "", "");
+        m_Fields[3]->SetValueNow(value);
+    }
+    if (m_Fields[4]) {
+        int value;
+        if (mansion) {
+            value = broker->sub_00430580(8, 0);
+        } else {
+            int bonus = broker->sub_00430580(0x12, 0);
+            int drugs = broker->sub_00430580(8, 0);
+            value = drugs < bonus ? drugs : bonus;
+        }
+        m_Fields[4]->Init("mcValueText5", "", "");
+        m_Fields[4]->SetValueNow(value);
+    }
+    if (m_Fields[5]) {
+        int value;
+        if (mansion) {
+            value = broker->sub_00430580(9, 0);
+        } else {
+            value = broker->sub_00430580(0xE, 0);
+            value += broker->sub_00430580(0xD, 0);
+        }
+        m_Fields[5]->Init("mcValueText6", "$", "");
+        m_Fields[5]->SetValueNow(value);
+    }
+    for (int i = 0; i < 8; i++) {
+        m_StageFades[i] = new (allocator) Class_005DB270();
+        Class_005DBED0* group = new (allocator) Class_005DBED0(3, allocator);
+        int art = i;
+        if (i == 6 || i == 7)
+            art = 5;
+        int n = art + 1;
+        group->sub_005DBE20(FindObjectByName(sub_004C0D70("mcIcon%i", n)), 4);
+        group->sub_005DBE20(FindObjectByName(sub_004C0D70("mcText%i", n)), 3);
+        group->sub_005DBE20(FindObjectByName(sub_004C0D70("mcValueText%i", n)), 3);
+        m_StageFades[i]->sub_004C0380(group);
+        m_StageFades[i]->sub_005DB310(50.0f);
+        m_StageFades[i]->sub_005DB220(50.0f, 255.0f, 200.0f);
+    }
+    m_BarFade = new (allocator) Class_005DB270();
+    Class_005DBED0* barGroup = new (allocator) Class_005DBED0(1, allocator);
+    barGroup->sub_005DBE20(FindObjectByName("mcHighlightPoly"), 5);
+    m_BarFade->sub_004C0380(barGroup);
+    m_BarFade->sub_005DB310(0.0f);
+    m_BarFade->sub_005DB220(0.0f, 200.0f, 200.0f);
+    m_TallyFade = new (allocator) Class_005DB270();
+    Class_004ACC00* tallyGroup = new (allocator) Class_004ACC00();
+    tallyGroup->sub_005DADB0(FindObjectByName("mcTallyLayer"), 7);
+    m_TallyFade->sub_004C0380(tallyGroup);
+    m_TallyFade->sub_005DB310(0.0f);
+    m_TallyFade->sub_005DB220(0.0f, 255.0f, 500.0f);
+    sub_004922D0("MissionFinishMenuMusic( );");
+    sub_0049BF00(sub_0049BE20("duck_fail"), 500, 0, 3, 0);
+    sub_004922D0("SetMissionCompleteActionMap( true );");
+    sub_004F1010()->sub_004F0D90(true);
+    return false;
 }
 
 // ============================================================================

@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/IntUnaryExprNode.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/IntUnaryExprNode.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -42,6 +40,58 @@ void IntUnaryExprNode::vfunc_00(int a1)
     }
     a1 = 0;
     vfunc_03(a1);
+}
+
+// ============================================================================
+// [VERIFIED] IntUnaryExprNode::vfunc_01 (0x0048D470, 84 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When recording is on, writes the node's field at +0x0C and the given position into the next pair of the line table, then compiles the node with mode 0 through i
+// ============================================================================
+// bin: pc
+// va: 0x0048D470
+// what: When recording is on, writes the node's field at +0x0C and the given position into the next pair of the line table, then compiles the node with mode 0 through its own slot 4.
+// tool: Claude Opus 5.5 (matching swarm)
+// verify: python portal/verify.py reports/to_submit/pc_0048D470.cpp --va 0x0048D470 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_01@IntUnaryExprNode@'
+
+// IntUnaryExprNode::vfunc_01 (PC 0x0048D470, 84 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(int, int, int);
+};
+
+static int DAT_00815178;    // file-local: the game's instruction order needs it
+static unsigned char DAT_0081517C;    // file-local: the game's instruction order needs it
+static int DAT_00815188;    // file-local: the game's instruction order needs it
+
+class IntUnaryExprNode
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01(int a1, int a2, int a3, int a4);
+};
+
+void IntUnaryExprNode::vfunc_01(int a1, int a2, int a3, int a4)
+{
+    int r_ecx, t1, t2;
+
+    r_ecx = (int)this;
+    if (DAT_0081517C) {
+        t1 = DAT_00815178 + DAT_00815178;
+        DAT_00815178 = DAT_00815178 + 1;
+        t2 = DAT_00815188;
+        if (!*(int*)(DAT_00815188 + 36)) goto L_43;
+        *(int*)(*(int*)(t2 + 36) + (t1 * 4)) = *(int*)(r_ecx + 12);
+        *(int*)(*(int*)(t2 + 36) + (t1 * 4) + 4) = (unsigned short)((unsigned short)a2);
+    }
+L_43:
+    ((Object*)r_ecx)->vfunc_04(a1, a2, 0);
 }
 
 // ============================================================================

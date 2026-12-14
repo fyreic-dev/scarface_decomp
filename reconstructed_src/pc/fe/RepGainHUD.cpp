@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/RepGainHUD.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/RepGainHUD.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 10 functions matched (90.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 10 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -311,6 +309,287 @@ RepGainHUD* RepGainHUD::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] RepGainHUD::vfunc_54 (0x005CB7F0, 1041 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: RepGainHUD's update: unless a dialog or error is up, runs the fades and the camera, then steps the reputation
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005CB7F0.cpp --va 0x005CB7F0 --bin pc --match '?vfunc_54@RepGainHUD@'
+// bin: pc
+// va: 0x005CB7F0
+// what: RepGainHUD's update: unless a dialog or error is up, runs the fades and the camera, then steps the reputation
+// what: gain sequence (camera in, bar steps, information lines, extra text, the phone call, back to the game).
+// tool: Claude Opus 5.5 (matching swarm)
+// Written from SPEC-092 section 7 and LAYOUT-RepGainHUD (docs/cleanroom) and the game's own code.
+
+struct FlowTime
+{
+    char m_Pad00[0x8];
+    float m_Milliseconds;                   // +0x08
+};
+
+const char* __cdecl sub_004922D0(const char* text, int a2 = 0, int a3 = 0, int a4 = 0, int a5 = -1);   // console evaluate
+const char* __cdecl sub_00491A70(const char* format, ...);  // script call with a format
+const char* __cdecl sub_004C0D70(const char* format, ...);  // print into a shared buffer
+void __cdecl sub_004A4500(const char* name);                 // a HUD sound
+
+class FrontEndObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void SetVisible(bool visible);                     // +0x44
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void SetText(const char* text, int value = 0, bool flag = false);   // +0x9C
+};
+
+class FadeAnimation
+{
+public:
+    virtual void vfunc_00();
+    virtual void Update(const FlowTime* time);                  // +0x04
+    virtual void Start(int a1);                                // +0x08
+};
+
+class CameraObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void Update(const FlowTime* time);                  // +0x24
+};
+CameraObject* __cdecl sub_0055F0D0();                        // the current camera
+
+class CameraManager
+{
+public:
+    bool sub_0055F070();                                    // the cameras are blending
+    bool sub_0055F0B0();
+};
+extern "C" CameraManager* DAT_008251A8;
+
+// A temporary animation name, named for its destructor.
+class Class_005E1BB0
+{
+public:
+    Class_005E1BB0(const char* text) { sub_00668440(text); }
+    void sub_00668440(const char* text);
+    ~Class_005E1BB0();
+    int m_Key;
+};
+extern "C" int DAT_007CF5B0;
+
+class CharacterObject
+{
+public:
+    void PlayAnimation(const Class_005E1BB0& name, int priority, int a3);
+    bool sub_00572880();                    // in a vehicle
+};
+extern "C" CharacterObject* DAT_00825A78;   // the player
+
+class HUDElement2
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void SetActivated(bool activated, bool a2);        // +0x90
+    char m_Pad04[0x60 - 0x04];
+    unsigned char m_Flags;                  // +0x60
+    char m_Pad61[0x71 - 0x61];
+    bool m_Field71;                         // +0x71
+};
+
+class HUDManager2
+{
+public:
+    HUDElement2* sub_005A52B0(int type);    // the element of a type
+};
+extern "C" HUDManager2* DAT_00827508;
+extern "C" HUDElement2* DAT_0082A2A8;       // the system dialog
+
+class RepGainHUD : public HUDElement2
+{
+public:
+    void sub_005CAEB0();                    // colour the letters
+    void sub_005CAF10(const FlowTime* time);
+    void sub_005CB050(const FlowTime* time);
+    void sub_005CB130(const FlowTime* time);
+    void sub_005CB270(const FlowTime* time);
+    void sub_005CB3C0(const FlowTime* time);
+    void vfunc_54(const FlowTime* time);
+
+    char m_Pad74[0xC8 - 0x74];
+    FrontEndObject* m_LettersLayer;         // +0xC8
+    FrontEndObject* m_BackLayer;            // +0xCC
+    FrontEndObject* m_InfoLayer;            // +0xD0
+    FrontEndObject* m_ExtraText;            // +0xD4
+    char m_PadD8[0x114 - 0xD8];
+    FadeAnimation* m_BackFade;              // +0x114
+    FadeAnimation* m_LettersFade;           // +0x118
+    bool m_Confirm;                         // +0x11C
+    int m_InfoStep;                         // +0x120
+    float m_Elapsed;                        // +0x124
+    int m_Level;                            // +0x128
+    char m_Pad12C[0x13C - 0x12C];
+    int m_UpdateState;                      // +0x13C
+};
+
+void RepGainHUD::vfunc_54(const FlowTime* time)
+{
+    if (!(m_Flags & 1))
+        return;
+    HUDElement2* dialog = DAT_0082A2A8;
+    HUDElement2* error = DAT_00827508->sub_005A52B0(0x4F);
+    if (dialog && (dialog->m_Flags & 8))
+        return;
+    if (error && error->m_Field71)
+        return;
+    if (m_BackFade)
+        m_BackFade->Update(time);
+    if (m_LettersFade)
+        m_LettersFade->Update(time);
+    if (DAT_008251A8 && DAT_008251A8->sub_0055F0B0())
+        sub_0055F0D0()->Update(time);
+    if (m_Level == -1)
+        SetActivated(false, true);
+    float elapsed = m_Elapsed + time->m_Milliseconds;
+    m_Elapsed = elapsed;
+    if (m_UpdateState == 0) {
+        if ((DAT_008251A8 && !DAT_008251A8->sub_0055F070()) || m_Elapsed > 5000.0f) {
+            m_Elapsed = 0.0f;
+            m_UpdateState = 1;
+            sub_005CAEB0();
+            m_LettersLayer->SetVisible(true);
+            if (m_LettersFade)
+                m_LettersFade->Start(0);
+            CharacterObject* player = DAT_00825A78;
+            if (player && !player->sub_00572880())
+                player->PlayAnimation(Class_005E1BB0("ReputationGain"), DAT_007CF5B0, 0);
+        }
+    } else if (m_UpdateState == 1) {
+        sub_005CAF10(time);
+    } else if (m_UpdateState == 2) {
+        sub_005CB050(time);
+    } else if (m_UpdateState == 3) {
+        sub_005CB130(time);
+    } else if (m_UpdateState == 4) {
+        sub_005CB270(time);
+    } else if (m_UpdateState == 5) {
+        if (elapsed >= 300.0f) {
+            m_UpdateState = 6;
+            m_Elapsed = 1000.0f;
+        }
+    } else if (m_UpdateState == 6) {
+        sub_005CB3C0(time);
+    } else if (m_UpdateState == 7) {
+        if (m_Confirm) {
+            m_Confirm = false;
+            m_UpdateState = 8;
+            m_InfoLayer->SetVisible(false);
+            m_ExtraText->SetVisible(true);
+            m_ExtraText->SetText(sub_004C0D70("[REPGAIN_EXTRA_%i]", m_Level + 1));
+            sub_004A4500("counter_click");
+        }
+    } else if (m_UpdateState == 8) {
+        if (m_Confirm) {
+            m_Confirm = false;
+            m_UpdateState = 9;
+            m_BackLayer->SetVisible(false);
+            m_InfoLayer->SetVisible(false);
+            sub_004922D0("ClearRepGainActionMap();");
+            if (m_Level > 0) {
+                sub_00491A70("'MainCharacter'.RequestCellPhoneAnswer(0);");
+                sub_00491A70("GlobalSoundPlay( 'sosa_phonecall', 'sosa_phonecall_0%i', 'SosaCallComplete', 'duck_phonecall' );", m_Level + 1);
+            }
+            m_Elapsed = 0.0f;
+        }
+    } else if (m_UpdateState == 9) {
+        if (elapsed >= 2000.0f) {
+            m_Elapsed = 0.0f;
+            m_UpdateState = 10;
+            sub_004922D0("RepGain_SetSosaCall(false);");
+        }
+    } else if (m_UpdateState == 10) {
+        SetActivated(false, true);
+    }
 }
 
 // ============================================================================

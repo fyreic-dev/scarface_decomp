@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_AvoidIncomingCar.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_AvoidIncomingCar.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 11 functions matched (72.73%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -290,6 +290,43 @@ int Class_0052EEE0::sub_0052EEE0(int a1)
     ((Object*)a1)->sub_004015D0();
     r_eax = a1;
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_AvoidIncomingCar::vfunc_45 (0x0052F8A0, 192 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Says whether the avoid-incoming-car task should start: its timer is running with under 1000 left and the car check passes (the alerted ETA setting is read once,
+// ============================================================================
+// bin: pc
+// va: 0x0052F8A0
+// what: Says whether the avoid-incoming-car task should start: its timer is running with under 1000 left and the car check passes (the alerted ETA setting is read once, in milliseconds).
+// tool: Claude Opus 5.5 (matching swarm)
+// verify: --match ?vfunc_45@AITask_AvoidIncomingCar@@ --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+
+int __cdecl sub_00491F50(const char* name);
+float __cdecl sub_004C0880(int value);
+
+struct Class_00401240
+{
+    int sub_00401240();
+    bool sub_00401260();
+};
+
+class AITask_AvoidIncomingCar
+{
+public:
+    virtual bool vfunc_45();
+    bool sub_0052EF30();
+    char m_Pad04[0x54];
+    Class_00401240 m_Field58;
+};
+
+bool AITask_AvoidIncomingCar::vfunc_45()
+{
+    static int s_008249D0 = (int)(sub_004C0880(sub_00491F50("gAvoidVehicle_AlertedETA")) * 1000.0f);
+    if (m_Field58.sub_00401260() && m_Field58.sub_00401240() < 1000 && sub_0052EF30())
+        return true;
+    return false;
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Vector_.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Vector_.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -98,6 +98,56 @@ public:
 template <> void CScript::Function2<math::Vector, math::Vector, math::Vector>::vfunc_00(int a1, int a2)
 {
     sub_004BFEB0(a1, a2, m_Field0C);
+}
+
+// ============================================================================
+// [VERIFIED] CScript::Method1<void, math::Vector>::vfunc_00 (0x00523090, 75 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: A script binding: takes a vector off the argument stack and calls the bound method on the object with it.
+// ============================================================================
+// bin: pc
+// va: 0x00523090
+// what: A script binding: takes a vector off the argument stack and calls the bound method on the object with it.
+// tool: Claude Opus 5.5 (matching swarm)
+// verify: --match vfunc_00@?$Method1@XUVector@math@@@CScript@
+
+namespace math {
+struct Vector
+{
+    float x, y, z;
+    Vector& operator=(const Vector& p) { x = p.x; y = p.y; z = p.z; return *this; }
+};
+}
+
+extern "C" math::Vector* __cdecl sub_005230E0(math::Vector* out);   // takes the next vector off the script's argument stack
+
+namespace CScript {
+
+class Object
+{
+};
+
+template <class R, class A> class Method1;
+
+template <class A> class Method1<void, A>
+{
+public:
+    virtual void vfunc_00(Object* object, void* result);
+    int m_Field04;
+    int m_Field08;
+    void (Object::*m_Method)(A);
+};
+
+template <class A> void Method1<void, A>::vfunc_00(Object* object, void* result)
+{
+    void (Object::*method)(A) = m_Method;
+    math::Vector temp, first;
+    first = *sub_005230E0(&temp);
+    (object->*method)(first);
+}
+
+template class Method1<void, math::Vector>;
+
 }
 
 // ============================================================================
