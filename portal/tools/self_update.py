@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import time
@@ -49,8 +50,11 @@ GENERATED_PREFIXES = ("reconstructed_src/",)
 GENERATED_FILES = ("reports/progress.json", "reports/reverify_report.md", "docs/feed.xml", "docs/functions.json",
                    "docs/sitemap.xml", "docs/map.json", "docs/badge.svg")
 README = "README.md"
-STATUS_START = "<!-- STATUS:START -->"
-STATUS_END = "<!-- STATUS:END -->"
+# The block of README.md the portal writes (portal/tools/registry_outputs.py: STATUS_START, STATUS_END). Matched
+# by pattern, not by the exact text, so a reworded comment there cannot stop every contributor's update again:
+# any case, and anything after "status:start" inside the comment.
+STATUS_START = re.compile(r"<!--\s*status:start\b[^>]*-->", re.I)
+STATUS_END = re.compile(r"<!--\s*status:end\s*-->", re.I)
 # Files whose change means the running portal is out of date (it must be started again to use them).
 PORTAL_PREFIXES = ("portal/",)
 PORTAL_FILES = ("START_PORTAL.bat", "start_portal.sh")
@@ -238,8 +242,9 @@ def _readme_only_status(base_text: bytes, mine: bytes) -> bool:
     """README.md changed here only inside the status block the portal writes."""
     def outside(b: bytes) -> Optional[str]:
         t = b.decode("utf-8", "replace").replace("\r\n", "\n")
-        i, j = t.find(STATUS_START), t.find(STATUS_END)
-        return None if i < 0 or j < 0 else t[:i] + t[j:]
+        start = STATUS_START.search(t)
+        end = STATUS_END.search(t, start.end()) if start else None
+        return None if not end else t[:start.start()] + t[end.start():]
     a, b = outside(base_text), outside(mine)
     return a is not None and a == b
 
