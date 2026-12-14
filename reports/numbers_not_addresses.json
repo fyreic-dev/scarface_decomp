@@ -715,6 +715,18 @@
    "va": "0x006484C0",
    "value": "0x007FFFFF",
    "why": "The 23-bit float mantissa mask, not an address: `and reg, 0x7fffff` keeps the random bits that are then ORed with 0x3F800000 (1.0f) to make a float in 1..2 (the random float helper)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x0042B070",
+   "value": "0x007FFFFF",
+   "why": "The 23-bit float mantissa mask, not an address: `and eax, 0x7fffff` keeps the random bits that are then ORed with 0x3F800000 (1.0f) to make a float in 1..2."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x0063E5B0",
+   "value": "0x00F80000",
+   "why": "A bit-field mask, not an address: `and ecx, 0xf80000` isolates a 5-bit field at bits 19..23 of a member word."
   }
  ]
 }
