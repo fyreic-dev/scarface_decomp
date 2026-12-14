@@ -2041,6 +2041,12 @@
       "by": "Read from the code (Claude Fable 5.2 for RRutherrfordd, 2026-12-09)",
       "why": "It pushes its one argument, calls 0x00702748 (the run-time library's _onexit, which goes to the imported one when the library is the DLL) and turns the result into 0 or -1: the C run-time library's atexit, as on the Xbox (0x002FBBEF). Every function-local static with a destructor hands it the destructor's thunk (0x0052C1E0 and about 180 like it), and so do the start-up initializers (0x0072B290). It was listed as ods::block_destroy, from reading 0x0072B290 as the 2003 ods::destroy_schema; that function registers a destructor thunk here, which only atexit takes."
     },
+    "pc:0x0070284D": {
+      "name": "eh_vector_constructor_iterator",
+      "by": "the callers' code, read by Claude Opus 5.5 (compiler study cs3, eh3)",
+      "why": "Called from 33 places in 28 game functions, always as `push dtor; push ctor; push count; push size; push array; call 0x0070284D` with no stack clean-up after it (__stdcall, five arguments), and the frame of each caller destroys the same array with eh_vector_destructor_iterator (0x0070290D): that is the compiler's own `eh vector constructor iterator`, which cl 13.10.3052 calls ??_L@YGXPAXIHP6EX0@Z1@Z for a member array or new T[n] of a class with a constructor and a destructor. Recompiling 0x00645170 and 0x00432AB0 gives the call at the same place, byte for byte.",
+      "decorated": "??_L@YGXPAXIHP6EX0@Z1@Z"
+    },
     "pc:0x0070290D": {
       "name": "eh_vector_destructor_iterator",
       "by": "the code itself, read by claude-fable-5-2",
