@@ -1,5 +1,21 @@
 [
   {
+    "time": "2026-12-13 19:46:34",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "28 function(s) submitted by xRostro",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
+    "time": "2026-12-13 19:44:42",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "10 function(s) submitted by xRostro",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
     "time": "2026-12-13 19:05:01",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1982,21 +1998,5 @@
     "symbol": "sub_005379E0",
     "va": "PC 0x005379E0",
     "bytes": "108/108 B"
-  },
-  {
-    "time": "2026-12-12 03:11:31",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "1 look-alike(s) of sub_00537970",
-    "va": "PC 0x00537970",
-    "bytes": "same code, own addresses"
-  },
-  {
-    "time": "2026-12-12 03:11:30",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00537970",
-    "va": "PC 0x00537970",
-    "bytes": "100/100 B"
   }
 ]
