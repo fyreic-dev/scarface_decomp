@@ -271,8 +271,11 @@ def test_exact_match_is_recorded(portal):
         assert e["verified_by"] == "Alice" and e["ported_from"] == TID and task["status"] == "VERIFIED"
         assert e["code"].startswith("// Same machine code as") and f"sub_{task['fva_int']:08X}" in e["code"]
         assert "DAT_00439DA4" not in e["code"]           # each one points at its own global
-    assert get(portal, "/api/state")["leaderboard"].get("Alice") == 4
-    assert get(portal, "/api/state")["lookalikes"]["groups"] > 100
+    state = get(portal, "/api/state")
+    assert state["leaderboard"].get("Alice") == 4
+    assert state["leaderboard_bytes"].get("Alice") == sum(
+        int(e.get("size") or 0) for e in reg["entries"].values() if e.get("verified_by") == "Alice") > 0
+    assert state["lookalikes"]["groups"] > 100
 
 
 def test_cleaned_up_version_replaces_the_saved_one(portal):

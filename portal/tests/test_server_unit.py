@@ -1075,3 +1075,14 @@ def test_the_claim_route_refuses_it_with_who_matched_it(S, monkeypatch):
     code, out = h.sent[-1]
     assert out["ok"] is False and out["behind"] is True and "dnb4ever already matched" in out["error"]
     assert not claimed and t["status"] == "UNCLAIMED"                           # nothing claimed, here or shared
+
+
+def test_the_leaderboard_ranks_people_by_bytes(S, monkeypatch):
+    """The dashboard's top contributors are ranked by the bytes of machine code they matched, not by how many
+    functions: one long function is more work than many tiny ones."""
+    reg = {"entries": {"pc:0x1": {"verified_by": "Many", "size": 5}, "pc:0x2": {"verified_by": "Many", "size": 5},
+                       "pc:0x3": {"verified_by": "Many", "size": 5}, "pc:0x4": {"verified_by": "Long", "size": 900},
+                       "pc:0x5": {"size": 50}}}
+    monkeypatch.setattr(S, "REGISTRY", reg)
+    assert list(S.leaderboard())[:2] == ["Many", "Long"]
+    assert S.leaderboard_bytes() == {"Long": 900, "Many": 15}

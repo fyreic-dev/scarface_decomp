@@ -141,6 +141,14 @@ def leaderboard():
     return board
 
 
+def leaderboard_bytes():
+    board = {}
+    for e in AUDIT:
+        if e["action"] == "VERIFIED":
+            board[e["user"]] = board.get(e["user"], 0) + int(str(e["bytes"]).split("/")[0] or 0)
+    return board
+
+
 def tier_counts():
     out = {}
     for t in TASKS.values():
@@ -381,7 +389,7 @@ class Handler(BaseHTTPRequestHandler):
                 with open(os.path.join(FONTS, os.path.basename(u.path)), "rb") as f:
                     return self._bytes(f.read(), "text/css" if u.path.endswith(".css") else "font/woff2")
             if u.path == "/api/state":
-                return self._json({"progress": progress(), "leaderboard": leaderboard(), "audit_log": AUDIT[-50:][::-1],
+                return self._json({"progress": progress(), "leaderboard": leaderboard(), "leaderboard_bytes": leaderboard_bytes(), "audit_log": AUDIT[-50:][::-1],
                                    "sources": SOURCES, "tier_counts": tier_counts(),
                                    "total_remaining_indexed": sum(tier_counts().values()),
                                    "repo_url": "https://github.com/example-org/scarface_decomp",
@@ -709,7 +717,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json({"ok": True, "is_exact": exact, "matched_bytes": matched, "total_bytes": size,
                                    "match_percent": round(matched / size * 100, 1), "diff_details": diff,
                                    "compiled_hex": " ".join(d["compiled"] for d in diff), "progress": progress(),
-                                   "leaderboard": leaderboard(), "sources": SOURCES, "task": public_task(t),
+                                   "leaderboard": leaderboard(), "leaderboard_bytes": leaderboard_bytes(), "sources": SOURCES, "task": public_task(t),
                                    "newly_promoted": promoted})
         if u.path == "/api/describe":
             with LOCK:

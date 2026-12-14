@@ -559,6 +559,14 @@ def leaderboard() -> dict:
     return dict(c.most_common())
 
 
+def leaderboard_bytes() -> dict:
+    """Bytes of machine code matched per person, largest first: the dashboard ranks people by this, since a
+    long function is more work than a short one (the public site does the same)."""
+    import contributors as people
+    c = people.bytes_by(REGISTRY.get("entries", {}).values())
+    return dict(sorted(c.items(), key=lambda kv: (-kv[1], kv[0].lower())))
+
+
 def append_audit(entry: dict) -> None:
     log = read_json(AUDIT_JSON, [])
     log.insert(0, entry)
@@ -3728,7 +3736,7 @@ class Handler(BaseHTTPRequestHandler):
                 remaining = sum(1 for t in listed if t["status"] != "VERIFIED")
                 remaining_pc = sum(1 for t in listed if t["status"] != "VERIFIED" and t["bin"] == "pc")
                 copies = Counter(t["in_retail"] for t in ALL_TASKS if t.get("in_retail") and t["status"] != "VERIFIED")
-                return self._json({"progress": progress(), "leaderboard": leaderboard(),
+                return self._json({"progress": progress(), "leaderboard": leaderboard(), "leaderboard_bytes": leaderboard_bytes(),
                                    "audit_log": read_json(AUDIT_JSON, []), "sources": list_sources(names_only=True),
                                    "tier_counts": dict(tiers), "tier_counts_pc": dict(tiers_pc), "total_remaining_indexed": remaining,
                                    "remaining_by_game": {"pc": remaining_pc, "other": remaining - remaining_pc},
@@ -3866,7 +3874,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json({"ok": True, "total": len(rows), "ids": [r[2] for r in rows[:500]]})
         if u.path == "/api/easy-pass":
             with STATE_LOCK:
-                return self._json(dict(easy_status(), ok=True, progress=progress(), leaderboard=leaderboard()))
+                return self._json(dict(easy_status(), ok=True, progress=progress(), leaderboard=leaderboard(), leaderboard_bytes=leaderboard_bytes()))
         if u.path == "/api/lookalikes":
             with STATE_LOCK:
                 t = TASK_BY_ID.get(q1("id"))
@@ -3877,7 +3885,7 @@ class Handler(BaseHTTPRequestHandler):
                 others = LA.members(GROUPS, t)
                 st.update(ok=True, lookalikes=len(others),
                           done=sum(1 for m in others if m["status"] == "VERIFIED"),
-                          progress=progress(), leaderboard=leaderboard())
+                          progress=progress(), leaderboard=leaderboard(), leaderboard_bytes=leaderboard_bytes())
             return self._json(st)
         if u.path == "/api/game-files":
             return self._json(dict(GAME_FILES.overview(), ok=True))
@@ -4216,7 +4224,7 @@ class Handler(BaseHTTPRequestHandler):
             entry = REGISTRY["entries"].get(task_key(t))
             out.update(newly_promoted=newly, revised=revised, not_kept=not_kept, described=described,
                        saved_to=RO.entry_path(entry) if entry and t["status"] == "VERIFIED" else "",
-                       progress=progress(), leaderboard=leaderboard(), task=live_task(t),
+                       progress=progress(), leaderboard=leaderboard(), leaderboard_bytes=leaderboard_bytes(), task=live_task(t),
                        target_hex=" ".join(f"{b:02X}" for b in (target_bytes(t) or b"")))
         # Same machine code elsewhere: try this code there too (in the background, verified one by one).
         out["lookalikes_queued"] = queue_port(t, code, user, tool) if newly and not res.get("reloc_unverified") else 0

@@ -1807,7 +1807,7 @@
   };
   const DEFAULT_MODEL = 'gemini-3.8-flash';
 
-  let STATE = { progress: {}, leaderboard: {}, audit_log: [], sources: {}, tier_counts: {} };
+  let STATE = { progress: {}, leaderboard: {}, leaderboard_bytes: {}, audit_log: [], sources: {}, tier_counts: {} };
   let PAGE_ITEMS = [];
   let currentPage = 1;
   let totalMatching = 0;
@@ -2383,7 +2383,7 @@
       let st;
       try { st = await apiFetchJson('/api/lookalikes?id=' + encodeURIComponent(id)); } catch (e) { continue; }
       if (st.progress) { STATE.progress = st.progress; updateHeader(st.progress); }
-      if (st.leaderboard) { STATE.leaderboard = st.leaderboard; renderLeaderboard(); }
+      if (st.leaderboard) { STATE.leaderboard = st.leaderboard; if (st.leaderboard_bytes) STATE.leaderboard_bytes = st.leaderboard_bytes; renderLeaderboard(); }
       const line = 'Look-alikes: ' + fmtInt(st.tried) + ' of ' + fmtInt(st.total || total) + ' tried, ' + fmtInt(st.matched) + ' matched with your code.';
       if (currentTask && currentTask.id === id) setStatus((st.running ? 'VERIFIED. ' : 'VERIFIED. Done. ') + line, 'ok');
       if (!st.running) {
@@ -2411,6 +2411,7 @@
       setServerStatus('online');
       if (Array.isArray(s.audit_log)) STATE.audit_log = s.audit_log;
       if (s.leaderboard) STATE.leaderboard = s.leaderboard;
+      if (s.leaderboard_bytes) STATE.leaderboard_bytes = s.leaderboard_bytes;
       if (s.progress) { STATE.progress = s.progress; updateHeader(s.progress); }
       if (s.sources) { STATE.sources = s.sources; markSourcesDirty(); }
       if (s.repo_url) applyRepoUrl(s.repo_url);
@@ -3604,6 +3605,7 @@
 
       if (data.progress) { STATE.progress = data.progress; updateHeader(data.progress); }
       if (data.leaderboard) STATE.leaderboard = data.leaderboard;
+      if (data.leaderboard_bytes) STATE.leaderboard_bytes = data.leaderboard_bytes;
       if (data.sources) { STATE.sources = data.sources; markSourcesDirty(); }
       if (data.task) updateTaskUI(data.task, { keepEditor: true, keepDiff: true });
 
@@ -3938,7 +3940,7 @@
         try { st = await apiFetchJson('/api/easy-pass'); } catch (e) { await sleep(3000); continue; }
         renderEasy(st);
         if (st.progress) { STATE.progress = st.progress; updateHeader(st.progress); }
-        if (st.leaderboard) { STATE.leaderboard = st.leaderboard; renderLeaderboard(); }
+        if (st.leaderboard) { STATE.leaderboard = st.leaderboard; if (st.leaderboard_bytes) STATE.leaderboard_bytes = st.leaderboard_bytes; renderLeaderboard(); }
         if (!st.running) {
           if (announce) {
             setStatus('Easy pass finished: ' + fmtInt(st.matched) + ' of ' + fmtInt(st.tried) + ' functions matched from the portal\'s own starter code, byte for byte.' +
@@ -6958,7 +6960,7 @@
   /* ===================================================================
    * Leaderboard & audit log
    * =================================================================== */
-  function boardRow(rank, name, count) {
+  function boardRow(rank, name, size, count) {
     const div = document.createElement('div');
     div.className = 'board-row';
     const left = document.createElement('span');
@@ -6968,7 +6970,8 @@
     left.appendChild(strong);
     const right = document.createElement('span');
     right.className = 'count';
-    right.textContent = fmtInt(count) + ' Functions';
+    right.textContent = size == null ? fmtInt(count) + ' Functions' : fmtInt(size) + ' Bytes';
+    if (size != null) right.title = fmtInt(count) + (count === 1 ? ' function' : ' functions');
     div.append(left, right);
     return div;
   }
@@ -6992,19 +6995,24 @@
   }
 
   function renderLeaderboard() {
-    const entries = Object.entries(STATE.leaderboard || {})
-      .map(([name, count]) => [name, Number(count) || 0])
-      .sort((a, b) => b[1] - a[1]);
+    // ranked by bytes of machine code matched (a long function is more work than a short one); the number of
+    // functions shows on hover. A portal too old to send bytes falls back to counting functions.
+    const counts = STATE.leaderboard || {};
+    const sizes = STATE.leaderboard_bytes;
+    const entries = (sizes && Object.keys(sizes).length
+      ? Object.entries(sizes).map(([name, size]) => [name, Number(counts[name]) || 0, Number(size) || 0])
+      : Object.entries(counts).map(([name, count]) => [name, Number(count) || 0, null]))
+      .sort((a, b) => (b[2] ?? b[1]) - (a[2] ?? a[1]));
 
     const box = $('leaderboard-list');
     box.innerHTML = '';
     if (!entries.length) box.appendChild(emptyNote('No verified functions yet.'));
-    entries.forEach(([name, count], idx) => box.appendChild(boardRow(idx + 1, name, count)));
+    entries.forEach(([name, count, size], idx) => box.appendChild(boardRow(idx + 1, name, size, count)));
 
     const dashBoard = $('dashboard-leaderboard-preview');
     dashBoard.innerHTML = '';
     if (!entries.length) dashBoard.appendChild(emptyNote('No verified functions yet.'));
-    entries.slice(0, 4).forEach(([name, count], idx) => dashBoard.appendChild(boardRow(idx + 1, name, count)));
+    entries.slice(0, 4).forEach(([name, count, size], idx) => dashBoard.appendChild(boardRow(idx + 1, name, size, count)));
 
     const logs = Array.isArray(STATE.audit_log) ? STATE.audit_log : [];
     const auditBox = $('audit-log-list');
