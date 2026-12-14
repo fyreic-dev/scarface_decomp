@@ -1589,6 +1589,106 @@ _FLOAT_FACTOR = re.compile(r"([*/])(\s*)((?:\d+\.\d*|\.\d+)(?:[eE][-+]?\d+)?([fF
 _CONST_NOTE = "; to be named DAT_<the address the game reads there>"
 
 
+def _ca_close(masked: str, i: int) -> int:
+    """Index of the bracket that closes the one at masked[i] (or -1)."""
+    depth = 0
+    for j in range(i, len(masked)):
+        if masked[j] in "([":
+            depth += 1
+        elif masked[j] in ")]":
+            depth -= 1
+            if depth == 0:
+                return j
+    return -1
+
+
+def _ca_split(text: str, sep: str) -> list:
+    """Split at sep characters that are outside brackets."""
+    out, depth, last = [], 0, 0
+    for j, ch in enumerate(text):
+        if ch in "([":
+            depth += 1
+        elif ch in ")]":
+            depth -= 1
+        elif ch == sep and depth == 0:
+            out.append(text[last:j])
+            last = j + 1
+    out.append(text[last:])
+    return out
+
+
+def _ca_call(stmt: str):
+    """'f(a, b);' -> ('f', ['a', 'b']) for a statement that is one call (on an object or not), else None."""
+    m = re.match(r"\s*([A-Za-z_][\w:]*(?:\s*(?:->|\.)\s*[A-Za-z_]\w*|\s*\(\s*\))*)\s*\(", stmt)
+    if not m:
+        return None
+    o = m.end() - 1
+    c = _ca_close(stmt, o)
+    if c < 0 or stmt[c + 1:].strip() != ";":
+        return None
+    inner = stmt[o + 1:c]
+    return m.group(1), ([a.strip() for a in _ca_split(inner, ",")] if inner.strip() else [])
+
+
+@safe
+def r_call_arms(code, masked, rng):
+    """f(x, c ? a : b);  <->  if (c) f(x, a); else f(x, b);
+    A value picked with ?: and passed to one call is worked out into one register (`mov eax, K; push eax`, or
+    sbb arithmetic for two constants); two calls, one per arm, push in each arm and share the call
+    (`push a; jmp L` ... `push b; L: call f`). ("Two arms that end the same way are given one ending".)"""
+    st = statements(code, masked)
+    fwd = []
+    for a, b in st:
+        parts = _ca_call(masked[a:b])
+        if not parts:
+            continue
+        name, args = parts
+        for k, arg in enumerate(args):
+            q = _ca_split(arg, "?")
+            if len(q) == 2 and len(_ca_split(q[1], ":")) == 2 and not re.match(r"\s*(return|if|while|for)\b", name):
+                fwd.append((a, b, k))
+    back = []
+    for m in re.finditer(r"\bif\s*\(", masked):
+        o = m.end() - 1
+        c = _ca_close(masked, o)
+        if c < 0:
+            continue
+        rest = masked[c + 1:]
+        mm = (re.match(r"\s*(\{\s*)?([^;{}]+;)\s*(\}\s*)?else\s*(\{\s*)([^;{}]+;)(\s*\})", rest)
+              or re.match(r"\s*(\{\s*)?([^;{}]+;)\s*(\}\s*)?else\s*()([^;{}]+;)()", rest))
+        if not mm or bool(mm.group(1)) != bool(mm.group(3)):
+            continue
+        p1, p2 = _ca_call(mm.group(2)), _ca_call(mm.group(5))
+        if not p1 or not p2 or p1[0].replace(" ", "") != p2[0].replace(" ", "") or len(p1[1]) != len(p2[1]):
+            continue
+        diff = [k for k in range(len(p1[1])) if p1[1][k] != p2[1][k]]
+        if len(diff) == 1:
+            back.append((m.start(), c + 1 + mm.end(), o, c, mm, diff[0]))
+    if fwd and (not back or rng.random() < 0.5):
+        a, b, k = rng.choice(fwd)
+        name, args = _ca_call(code[a:b])
+        cond, rest = _ca_split(args[k], "?")
+        x, y = _ca_split(rest, ":")
+        cond = cond.strip()
+        if cond.startswith("(") and _ca_close(cond, 0) == len(cond) - 1:
+            cond = cond[1:-1].strip()
+        one = args[:k] + [x.strip()] + args[k + 1:]
+        two = args[:k] + [y.strip()] + args[k + 1:]
+        return (code[:a] + "if (%s)\n        %s(%s);\n    else\n        %s(%s);" % (
+            cond, name, ", ".join(one), name, ", ".join(two)) + code[b:])
+    if not back:
+        return None
+    s, e, o, c, mm, k = rng.choice(back)
+    rest0 = c + 1
+    stmt1 = code[rest0 + mm.start(2):rest0 + mm.end(2)]
+    stmt2 = code[rest0 + mm.start(5):rest0 + mm.end(5)]
+    name, a1 = _ca_call(stmt1)
+    _n, a2 = _ca_call(stmt2)
+    cond = code[o + 1:c].strip()
+    args = a1[:k] + ["%s ? %s : %s" % (cond if re.fullmatch(r"[\w.\->\[\]]+", cond) else "(%s)" % cond, a1[k], a2[k])] + a1[k + 1:]
+    return code[:s] + "%s(%s);" % (name, ", ".join(args)) + code[e:]
+
+
 @safe
 def r_named_constant(code, masked, rng):
     """desired * 0.125f  ->  desired * PERM_CONST_1   with 'extern const float PERM_CONST_1;' above. The
@@ -1624,7 +1724,7 @@ def tie_constants(body: str, ties: dict) -> str:
 
 NEW_REWRITES = [r_wrap_block, r_unwrap_block, r_extract_helper, r_extract_two_helpers, r_nest_call,
                 r_unnest_call, r_float_compare, r_ternary_tails, r_hoist_arg, r_inline_local,
-                r_local_for_store, r_static_helper, r_data_linkage, r_named_constant]
+                r_local_for_store, r_static_helper, r_data_linkage, r_named_constant, r_call_arms]
 
 
 REWRITES = [r_member_toggle, r_ternary_return, r_chain_assign, r_regroup, r_local_for_condition,

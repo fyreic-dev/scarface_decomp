@@ -118,8 +118,10 @@ def codegen_hints(b: str, tb: bytes) -> list:
     text = [f"{i.mnemonic} {i.op_str}" for i in insns]
     out = []
     if any(t.startswith("and esp, 0xfffffff8") for t in text[:4]):
-        out.append("the frame is aligned to 8 bytes (and esp, -8): it has a local that needs that alignment, "
-                   "a double or an __int64; no flag change is needed.")
+        out.append("the frame is aligned to 8 bytes (and esp, -8): no flag asks for it. The compiler does it for "
+                   "an 8-byte local object used 13 or more times (calls on it), a local array of about 128 bytes "
+                   "or more filled with `= {0}`/memset or copied as a struct (rep stos/movs), or a double used in "
+                   "a loop. Write that local plainly; no __declspec(align(8)) is needed (docs/COMPILER_NOTES.md).")
     if b in ("xb", "proto") and mn & {"fsqrt", "fsin", "fcos", "fpatan"} and \
             any("xmm" in i.op_str or i.mnemonic.startswith(MV_P6) for i in insns):
         out.append("x87 math next to SSE code: write sqrt()/sin()/cos()/atan2() on doubles (the SSE of the "
