@@ -167,6 +167,17 @@ def maintainer_adds_a_match(up, key="pc:0x3", portal_change=False):
 
 
 @needs_git
+def test_matched_upstream_lists_what_github_has_and_this_folder_has_not(pair):
+    hub, up, me = pair
+    assert SU.matched_upstream(me) == {}
+    maintainer_adds_a_match(up, "pc:0x3")
+    assert SU.status(me)["state"] == "behind"                 # the fetch
+    assert SU.matched_upstream(me) == {"pc:0x3": "them"}
+    assert SU.update(me)["ok"]
+    assert SU.matched_upstream(me) == {}                      # brought in: nothing is ahead any more
+
+
+@needs_git
 def test_up_to_date_does_nothing(pair):
     hub, up, me = pair
     assert SU.status(me)["state"] == "current"

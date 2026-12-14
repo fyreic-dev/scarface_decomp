@@ -964,3 +964,88 @@ def test_an_import_picks_the_function_its_files_verify_line_names(S, monkeypatch
     st = S.import_submission({"format": S.SUBMISSION_FORMAT, "submitted_by": "Cy",
                               "entries": {"pc:0x00401000": {"code": code, "verified_by": "Cy"}}}, "Founder")
     assert st["added"] == 1 and seen == ["??1Class_00401000@@UAE@XZ"] and t["match_substr"] == "??1Class_00401000@@UAE@XZ"
+
+
+# --------------------------------------------------------------------------- issue #399: look-alike ports and claims
+
+def test_a_ported_lookalike_gives_back_the_porting_persons_own_shared_claim(S, monkeypatch):
+    sent = []
+    m = {"id": "pc_00541410"}
+    monkeypatch.setattr(S.CLAIMS, "enabled", lambda: True)
+    monkeypatch.setattr(S.CLAIMS, "release", lambda task_id, name, pin="": sent.append((task_id, name, pin)))
+    monkeypatch.setattr(S.CLAIMS, "kept_secret", lambda name: "s" * 32)
+    monkeypatch.setattr(S.CLAIMS, "holder", lambda i: ("Ana", 600))
+    assert S.release_own_shared_claim(m, "Ana") and sent == [("pc_00541410", "Ana", "")]
+    assert not S.release_own_shared_claim(m, "Bob") and len(sent) == 1          # someone else's claim: never
+    monkeypatch.setattr(S.CLAIMS, "holder", lambda i: None)
+    assert not S.release_own_shared_claim(m, "Ana") and len(sent) == 1          # not on the shared list
+    monkeypatch.setattr(S.CLAIMS, "holder", lambda i: ("Ana", 600))
+    monkeypatch.setattr(S.CLAIMS, "kept_secret", lambda name: "")
+    assert not S.release_own_shared_claim(m, "Ana") and len(sent) == 1          # no secret kept: no made-up one
+    monkeypatch.setattr(S.CLAIMS, "enabled", lambda: False)
+    assert not S.release_own_shared_claim(m, "Ana")
+
+
+def test_a_description_sent_with_a_compile_of_a_matched_function_that_has_none_is_kept(S, monkeypatch):
+    t = {"bin": "pc", "fva_int": 0x00529710, "id": "pc_00529710", "symbol": "sub_00529710"}
+    entries = {"pc:0x00529710": {"bin": "pc", "va": "0x00529710", "code": "x", "verified_by": "Ana",
+                                 "ported_from": "pc_00529770"}}
+    monkeypatch.setattr(S, "REGISTRY", {"entries": entries})
+    monkeypatch.setattr(S, "save_registry", lambda *a, **k: None)
+    monkeypatch.setattr(S, "archived", lambda t: False)
+    assert not S.describe_if_missing(t, "", "Ana")
+    assert S.describe_if_missing(t, "Makes a new repeat-until-failure action from the value it is given.", "Ana")
+    e = entries["pc:0x00529710"]
+    assert e["what"].startswith("Makes a new repeat") and e["what_by"] == "Ana" and e["what_how"] == "human"
+    assert not S.describe_if_missing(t, "Does something else entirely with its two arguments.", "Bob")
+    assert e["what"].startswith("Makes a new repeat") and e["what_by"] == "Ana"     # one that is there is kept
+    assert not S.describe_if_missing({"bin": "pc", "fva_int": 0x1, "id": "pc_00000001"}, "A thing it does.", "Ana")
+
+
+def test_lookalikes_are_recorded_without_the_source_functions_description(S, monkeypatch):
+    """They are often different classes: the description is not copied (the port passes none)."""
+    import inspect
+    src = inspect.getsource(S.port_lookalikes)
+    call = src[src.index("record_verified("):]
+    assert "what=" not in call[:call.index(")")]
+
+
+def test_a_function_github_already_has_is_not_claimed_from_a_folder_that_is_behind(S, monkeypatch):
+    t = {"bin": "pc", "fva_int": 0x00401000, "id": "pc_00401000"}
+    asked = []
+    monkeypatch.setattr(S.SU, "disabled", lambda: False)
+    monkeypatch.setattr(S.SU, "matched_upstream", lambda base: {"pc:0x00401000": "dnb4ever"})
+    fresh = {"state": "behind", "new_matches": 3, "checked": S.time.time(), "running": False}
+    monkeypatch.setattr(S, "update_summary", lambda: dict(fresh))
+    monkeypatch.setattr(S, "check_for_update", lambda fetch=True: asked.append(1) or dict(fresh))
+    assert S.matched_on_github(t) == "dnb4ever" and not asked                   # a recent check is reused
+    assert S.matched_on_github({"bin": "pc", "fva_int": 0x00402000, "id": "pc_00402000"}) == ""
+    fresh["checked"] = S.time.time() - S.CLAIM_CHECK_SECONDS - 5
+    assert S.matched_on_github(t) == "dnb4ever" and asked == [1]                # an old one asks GitHub again
+    fresh.update(state="current", new_matches=0, checked=S.time.time())
+    assert S.matched_on_github(t) == ""                                         # up to date: nothing to refuse
+    fresh.update(state="behind", new_matches=3)
+    monkeypatch.setattr(S.SU, "matched_upstream", lambda base: (_ for _ in ()).throw(OSError("no git")))
+    assert S.matched_on_github(t) == ""                                         # a failed check never stops a claim
+    monkeypatch.setattr(S.SU, "disabled", lambda: True)
+    assert S.matched_on_github(t) == ""
+
+
+def test_the_claim_route_refuses_it_with_who_matched_it(S, monkeypatch):
+    t = {"bin": "pc", "fva_int": 0x00401000, "id": "pc_00401000", "status": "UNCLAIMED", "claimed_by": "",
+         "claim_expires_at": 0, "symbol": "sub_00401000", "va": "0x00401000", "size": 5}
+    monkeypatch.setattr(S, "TASK_BY_ID", {"pc_00401000": t})
+    monkeypatch.setattr(S, "archived", lambda t: False)
+    monkeypatch.setattr(S, "live_task", lambda t: {"id": t["id"]})
+    monkeypatch.setattr(S, "matched_on_github", lambda t: "dnb4ever")
+    claimed = []
+    monkeypatch.setattr(S.CLAIMS, "enabled", lambda: True)
+    monkeypatch.setattr(S.CLAIMS, "claim", lambda *a, **k: claimed.append(a) or ("ok", {}))
+
+    class H(_Replies):
+        _auth = lambda self, body: "Ana"                                      # noqa: E731
+    h = H()
+    S.Handler.post_claim(h, {"id": "pc_00401000"})
+    code, out = h.sent[-1]
+    assert out["ok"] is False and out["behind"] is True and "dnb4ever already matched" in out["error"]
+    assert not claimed and t["status"] == "UNCLAIMED"                           # nothing claimed, here or shared
