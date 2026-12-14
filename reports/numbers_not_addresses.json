@@ -703,6 +703,12 @@
    "va": "0x005E93E0",
    "value": "0x01000000",
    "why": "Bit-field mask, not an address: `and edx, 0x1000000` keeps bit 24 when the function stores a bool into one bit of the flags word at +0x30 (its twin 0x005E91F0 does the same with bit 25)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x004C10F0",
+   "value": "0x007FFFFF",
+   "why": "A float's 23 mantissa bits, not an address: `and eax, 0x7fffff` then `or eax, 0x3f800000` at the end of a random-number function builds a float from 1.0 up to 2.0 out of random bits (0x3F800000 is 1.0f). Reported by xRostro in issue #401."
   }
  ]
 }
