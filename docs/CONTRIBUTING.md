@@ -86,6 +86,12 @@ submission** (under it, shown to maintainers only): every function in the file i
 matches are added, credited to whoever made them, and a list shows what did not match. Then press Submit your
 work to push them.
 
+Submissions posted as GitHub issues ("Submission: ..." with the file attached) can be imported all at once:
+`python portal/scripts/import_issues.py` lists them and what is in each (nothing changes), and with the portal
+running `python portal/scripts/import_issues.py --import --comment` imports each file through the same route as
+the button, then says on each issue what was added and what was not. A file it has commented on is skipped
+next time. It does not push: press Submit your work afterwards, as after the button.
+
 **Announcing new matches on Discord** (maintainers): after each push, the portal can post the new matches,
 the progress and three good first functions to a Discord channel. In Discord, open *Server Settings >
 Integrations > Webhooks*, make a webhook for the channel and copy its URL; then either set the environment
