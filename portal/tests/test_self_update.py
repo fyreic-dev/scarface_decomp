@@ -83,6 +83,24 @@ def test_readme_status_block_only():
     assert not SU._readme_only_status(a, a.replace(b"More text", b"My own edit"))
 
 
+def test_readme_status_block_is_found_as_the_portal_really_writes_it():
+    """The updater once looked for <!-- STATUS:START --> while the portal writes a lower-case marker with a
+    note inside it, so a README changed only by recording a match stopped the update (issue #399)."""
+    import registry_outputs as RO
+    a = f"# Title\n{RO.STATUS_START}\n19,146 of 23,819\n{RO.STATUS_END}\nMore text\n".encode()
+    assert SU._readme_only_status(a, a.replace(b"19,146", b"19,152"))
+    assert not SU._readme_only_status(a, a.replace(b"More text", b"My own edit"))
+    assert not SU._readme_only_status(a, a.replace(b"# Title", b"# My title").replace(b"19,146", b"19,152"))
+    assert not SU._readme_only_status(b"# Title\nno block here\n", b"# Title\nno block at all\n")
+
+
+def test_the_repository_readme_has_a_status_block_the_updater_recognises():
+    from conftest import ROOT
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    start = SU.STATUS_START.search(text)
+    assert start and SU.STATUS_END.search(text, start.end())
+
+
 # --------------------------------------------------------------------------- #
 # A folder that updates from another
 # --------------------------------------------------------------------------- #
