@@ -671,7 +671,7 @@ destructor there is only: memory reads (0x00464310), a `delete` (0x00484DF0, 0x0
 into a vector, i.e. placement new (0x005C51E0, 0x005DBE20, 0x005E18A0). In 127 matched sources with no frame
 that mention a destructor, taking out `throw()` and `extern "C"` gave no frame in any.
 
-**Also found.** `eh_frames_pc.json` misses 29 functions that have a frame (0x00540C50, 0x0050A3E0 and others).
+**Also found.** `eh_frames_pc.json` missed 29 functions that have a frame. 26 have the prologue `push -1; mov eax, fs:[0]; push stub` (0x0050A3E0), which `eh_frames.py` did not read until 14 December 2026; the other 3 (0x00540C50, 0x00541300, 0x00541410) were missing from the function list when the file was last made. The file now lists 2,763 (`portal/tests/test_eh_frames_tool.py`).
 
 **Still open.** 0x0046E420's prologue. The exact cost rule behind the array sizes above.
 
@@ -2624,6 +2624,10 @@ or a `new` in the source.
 | a store before the first test that both branches need (`cmp [g],ebx; .. mov [esi+58h],ebx; jne`) | the same store in both branches; the compiler hoists the pair above the jump (0x00533E10) |
 | immediates where the game has a zero register | count the zero stores (the 3 hole), add the `= 0` local, or remove a 0 the game does not have later |
 
+`agent.py packet` names a PC function's zero register with its counts and what they say (the 3 hole, a later
+value, the `mov al, bl` exit, `cmp eax, ZERO` after a call); the starter writes each use as the literal 0
+(`portal/tools/round2_hints.py`, `starter_synth.zero_constants`).
+
 **Not settled:** why exactly 3 stores make no register when 2 and 4 do; why stores at the top of a loop body
 stayed immediates (one test); how a tie in use counts is broken between ESI, EDI and EBX.
 
@@ -2669,6 +2673,11 @@ that do this, each confirmed with `check`:
 | the list node in EBX, the item (`node - 0x1C`) in EDI | swapped | Read every field through the item (`it->m_Subs`, `it->m_Kind`), and use the node only to step. | 0x004A7020 |
 | the sub-object (`this+0x5C`) in ESI, `this` in EDI | swapped | Call the sub-object's methods as `m_Route.X()`. Do not use a `Route&` or `Route*` local: that gives 148/154. | 0x005137F0 |
 | the list head in EDI, the next node in EBX | swapped | Write `while (m_Head) { next = m_Head->m_Next; Delete(m_Head); m_Head = next; }`. The `do`/`while` the starter wrote gives the swap. | 0x004968F0 |
+
+The permuter has a move for the first row (`r_bool_helper`, `portal/tests/test_permute_moves.py`): it moves
+the tail of a bool function into an inline helper (or a flag tested after the join) and the work done on
+success after it. From the plain spelling of 0x00474790 (70/94) it matched in 33 tries. `agent.py packet`
+prints the rule for PC bool functions that keep two or more values in these registers.
 
 **The multiply decides on its own, too.** In the allocate-and-fill family, `n * size` with a size that
 needs `lea [n+n*k]` (12, 20, 24, 48, 80, 96) adds a use of `n`. So the plain spelling swaps `this` and `n`

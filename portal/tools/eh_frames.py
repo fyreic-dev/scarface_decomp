@@ -78,7 +78,7 @@ def funcinfos(img) -> Dict[int, Tuple[int, int, int, int]]:
 
 def stubs_and_owners(img, infos) -> Tuple[Dict[int, int], Dict[int, List[int]]]:
     """{stub: FuncInfo} for `mov eax, FuncInfo; jmp handler` in the game's code, and {stub: [the places
-    that push it after push -1]} (the functions' prologues)."""
+    that push it after push -1, with or without `mov eax, fs:[0]` between]} (the functions' prologues)."""
     lo, hi = GAME
     sec = img.section_of(lo)
     code = img.read(lo, min(hi, sec.va + sec.raw_size) - lo) or b""
@@ -92,11 +92,16 @@ def stubs_and_owners(img, infos) -> Tuple[Dict[int, int], Dict[int, List[int]]]:
         i = code.find(b"\xB8", i + 1)
     owners: Dict[int, List[int]] = defaultdict(list)
     for s in stubs:
-        pat = b"\x6A\xFF\x68" + struct.pack("<I", s)
-        k = code.find(pat)
-        while k >= 0:
-            owners[s].append(lo + k)
-            k = code.find(pat, k + 1)
+        # Two prologue orders: `push -1; push stub`, and `push -1; mov eax, fs:[0]; push stub` (26
+        # functions, 0x0050A3E0; docs/COMPILER_NOTES.md section 12 says which comes when). The place
+        # recorded is the `push -1`.
+        for pat in (b"\x6A\xFF\x68" + struct.pack("<I", s),
+                    b"\x6A\xFF\x64\xA1\x00\x00\x00\x00\x68" + struct.pack("<I", s)):
+            k = code.find(pat)
+            while k >= 0:
+                owners[s].append(lo + k)
+                k = code.find(pat, k + 1)
+        owners[s].sort()
     return stubs, owners
 
 

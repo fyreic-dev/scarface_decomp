@@ -519,7 +519,7 @@ def test_every_new_move_is_listed_and_documented():
     assert names == {"r_wrap_block", "r_unwrap_block", "r_extract_helper", "r_extract_two_helpers", "r_nest_call",
                      "r_unnest_call", "r_float_compare", "r_ternary_tails", "r_hoist_arg", "r_inline_local",
                      "r_local_for_store", "r_static_helper", "r_data_linkage", "r_named_constant",
-                     "r_call_arms"}
+                     "r_call_arms", "r_bool_helper"}
     assert all(f.__doc__ for f in P.NEW_REWRITES)
 
 
@@ -546,3 +546,75 @@ def test_call_arms_leaves_other_shapes_alone():
                 "int f()\n{\n    return a ? b : c;\n}\n",                      # no call
                 "void f()\n{\n    if (a) { g(x); h(); } else { g(y); h(); }\n}\n"):
         assert flats(P.r_call_arms, src) == []
+
+
+# ---------------------------------------------------------------- an inline bool helper (14 December 2026)
+
+BUY = """class C {
+public:
+    bool Make(unsigned int n, int value);
+    E* m_First;
+    E* m_End;
+};
+
+bool C::Make(unsigned int n, int value)
+{
+    if (m_First) {
+        return false;
+    }
+    if (n > 0) {
+        E* p = (E*)OperatorNew(n * sizeof(E));
+        m_First = p;
+        if (p) {
+            m_End = p + n;
+            Fill(p, n, value);
+            return true;
+        }
+    }
+    m_First = 0;
+    m_End = 0;
+    return false;
+}
+"""
+
+
+def test_bool_helper_moves_the_allocation_into_a_helper_and_the_fill_after_it():
+    """0x00474790's spelling before and after (docs/COMPILER_NOTES.md, "Why the game and a rebuild swap two
+    values"): 70 of 94 bytes as written above, 94 of 94 with the helper."""
+    outs = flats(P.r_bool_helper, BUY, focus="Make")
+    want = ("class C { public: inline bool PermBool1(unsigned int n) { if (n > 0) { E* p = (E*)OperatorNew(n * sizeof(E)); "
+            "m_First = p; if (p) { m_End = p + n; return true; } } m_First = 0; m_End = 0; return false; } "
+            "bool Make(unsigned int n, int value); E* m_First; E* m_End; }; "
+            "bool C::Make(unsigned int n, int value) { if (m_First) { return false; } if (!PermBool1(n)) { return false; } "
+            "Fill(m_First, n, value); return true; }")
+    assert want in outs
+    # the helper can also take the first test, or be __forceinline; `value` is never handed to it
+    assert any("if (m_First) { return false; } if (n > 0)" in o.split("bool Make")[0] for o in outs)
+    assert all("PermBool1(n, value)" not in o for o in outs)
+
+
+def test_bool_helper_also_writes_the_flag_tested_after_the_join():
+    outs = flats(P.r_bool_helper, BUY, focus="Make")
+    flag = [o for o in outs if "permOk1" in o]
+    assert flag
+    f = flag[0]
+    assert "bool permOk1 = false;" in f and "{ permOk1 = true; goto PermDone1; }" in f
+    assert f.endswith("PermDone1: if (!permOk1) { return false; } Fill(m_First, n, value); return true; }")
+    assert "return true; } }" not in f.split("PermDone1:")[0]
+
+
+def test_bool_helper_in_a_free_function_takes_the_parameters_it_reads():
+    src = ("bool Ready(Obj* o, int k)\n{\n    int t = Look(k);\n    if (t > 3) {\n        g_Count = t;\n"
+           "        Note(o, k);\n        return true;\n    }\n    return false;\n}\n")
+    outs = flats(P.r_bool_helper, src)
+    assert ("__forceinline bool PermBool1(int k) { int t = Look(k); if (t > 3) { g_Count = t; return true; } "
+            "return false; } bool Ready(Obj* o, int k) { if (!PermBool1(k)) { return false; } Note(o, k); return true; }") in outs
+
+
+def test_bool_helper_leaves_other_shapes_alone():
+    for src in (BUY.replace("bool C::Make", "int C::Make").replace("bool Make", "int Make"),   # not bool
+                BUY.replace("m_End = p + n;\n            Fill(p, n, value);\n", ""),       # nothing to move out
+                BUY.replace("return false;\n}\n", "return m_End != 0;\n}\n"),               # another return
+                BUY.replace("        return false;\n    }\n    if (n", "        return true;\n    }\n    if (n"),
+                BUY.replace("Fill(p, n, value);", "Fill(q, n, value);").replace("m_First = p;", "E* q = p;")):
+        assert flats(P.r_bool_helper, src, focus="Make") == [], src

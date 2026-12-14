@@ -3980,7 +3980,28 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
     text = render(lf, symbol, va_label, len(target))
     if any(o.get("kind") == "static" for o in (lf.eh or {}).get("objects") or []):
         text = static_locals(text, lf.game)
-    return frame_pointer(target, string_calls(new_expressions(erase_loops(text))))
+    return frame_pointer(target, string_calls(new_expressions(zero_constants(erase_loops(text)))))
+
+
+def zero_constants(cpp: str) -> str:
+    """A register that holds 0 for the whole function (`xor ebx, ebx`, then only stores and compares through
+    it) is written as the literal 0 at each use: `m_Field10 = 0;`, `if (t != 0)`, `f(0, 0)`. That is how the
+    game's source wrote it; the compiler makes the register from the count of stores and the `= 0` locals
+    (docs/COMPILER_NOTES.md, "The register that holds 0"). A register variable assigned anything else stays."""
+    for r in ("r_ebx", "r_esi", "r_edi", "r_ebp"):
+        if len(re.findall(r"\b%s\s*(?:[-+|&^*/%%]?=(?!=)|<<=|>>=|\+\+|--)|(?:\+\+|--|&)\s*%s\b" % (r, r), cpp)) != 1:
+            continue
+        one = re.search(r"^[ \t]*%s = 0;\n" % r, cpp, re.M)
+        if not one:
+            continue
+        cpp = cpp[:one.start()] + cpp[one.end():]
+        cpp = re.sub(r"^([ \t]*int [^;\n]*)\b%s\b(, )?" % r, lambda m: m.group(1) if m.group(2) else
+                     m.group(1).rstrip(", "), cpp, count=1, flags=re.M)
+        cpp = re.sub(r"\(+\s*(?:unsigned\s+)?(?:char|short|int)\s*\)\s*%s\b\)?" % r,
+                     lambda m: "0" if m.group(0).count("(") == m.group(0).count(")") else "0)", cpp)
+        cpp = re.sub(r"\b%s\b" % r, "0", cpp)
+        cpp = re.sub(r"^[ \t]*int\s*;\n\n?", "", cpp, flags=re.M)
+    return cpp
 
 
 _ERASE = re.compile(
