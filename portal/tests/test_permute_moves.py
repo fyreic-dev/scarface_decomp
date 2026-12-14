@@ -518,5 +518,31 @@ def test_every_new_move_is_listed_and_documented():
     names = {f.__name__ for f in P.NEW_REWRITES}
     assert names == {"r_wrap_block", "r_unwrap_block", "r_extract_helper", "r_extract_two_helpers", "r_nest_call",
                      "r_unnest_call", "r_float_compare", "r_ternary_tails", "r_hoist_arg", "r_inline_local",
-                     "r_local_for_store", "r_static_helper", "r_data_linkage", "r_named_constant"}
+                     "r_local_for_store", "r_static_helper", "r_data_linkage", "r_named_constant",
+                     "r_call_arms"}
     assert all(f.__doc__ for f in P.NEW_REWRITES)
+
+
+# ---------------------------------------------------------------- one call per arm (14 December 2026)
+
+def test_call_arms_splits_a_picked_argument_into_two_calls():
+    src = "void f(int argc, const char** argv)\n{\n    sub_006785B0(argc == 2 ? argv[1] : DAT_0072FC64);\n}\n"
+    outs = flats(P.r_call_arms, src)
+    assert "void f(int argc, const char** argv) { if (argc == 2) sub_006785B0(argv[1]); " \
+           "else sub_006785B0(DAT_0072FC64); }" in outs
+
+
+def test_call_arms_joins_two_calls_that_differ_in_one_argument():
+    src = "void C::f()\n{\n    if (m_A == m_B)\n        g_Hud->Show(2, x);\n    else\n        g_Hud->Show(1, x);\n}\n"
+    outs = flats(P.r_call_arms, src)
+    assert "void C::f() { g_Hud->Show((m_A == m_B) ? 2 : 1, x); }" in outs
+    src = "void f()\n{\n    if (a) { g(1, x); } else { g(1, y); }\n}\n"
+    assert "void f() { g(1, a ? x : y); }" in flats(P.r_call_arms, src)
+
+
+def test_call_arms_leaves_other_shapes_alone():
+    for src in ("void f()\n{\n    if (a) g(1, x); else h(1, y);\n}\n",        # two callees
+                "void f()\n{\n    if (a) g(1, x); else g(2, y);\n}\n",        # two arguments differ
+                "int f()\n{\n    return a ? b : c;\n}\n",                      # no call
+                "void f()\n{\n    if (a) { g(x); h(); } else { g(y); h(); }\n}\n"):
+        assert flats(P.r_call_arms, src) == []

@@ -190,8 +190,8 @@ They cannot match until something else is fixed. Skip them and say why in one wo
 
 ## Open puzzles (solving one unlocks a group)
 
-1. The two-vtable stores above: about a dozen functions, all with known class names.
-2. Twelve `om::MetaAttrib<T>` readers and writers that load a member over `this`
+1. Solved (14 December 2026, see "Open puzzles 1, 2 and 4" below): the two-vtable stores above: about a dozen functions, all with known class names.
+2. Solved (14 December 2026, below): twelve `om::MetaAttrib<T>` readers and writers that load a member over `this`
    (`mov ecx,[ecx+14h]; mov eax,[esp+8]; add ecx,eax`).
 3. Solved (December 2026): functions that keep a pointer chain in ECX
    (`mov ecx,[ecx+A]; mov edx,arg; mov ecx,[ecx+B]; mov eax,[ecx]; call [eax+N]`) have the call inside an
@@ -618,6 +618,63 @@ function-local static wants `/G7`. 5 sources, both flags.
 * 937 open functions were read only up to their first `ret` (their sizes are not on record). There the walk
   and width rules hold for 814 of 825 pairs of stores; the 11 others were not looked at one by one.
 
+### 12. The unsettled points of this study, settled (round 2, 14 December 2026)
+
+About 120 more test compiles (`/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4`, some `/G6`), the game's bytes, and the
+registry. Tests: `portal/tests/test_eh_frames_round2.py` (5 tests, in `tool.diff`).
+
+**Frames over a page (`mov eax, N; call __chkstk`).** The game has 3. Section 2 counted one of them,
+0x0046E420, under "no locals at all" by mistake. Its first block does write to the frame (`mov [esp+0x20], esi`),
+so the "neither" row is 146 of 146.
+
+| The frame | Starts with | Tests | Game |
+| :--- | :--- | ---: | ---: |
+| aligned (`push ebp; mov ebp, esp; and esp, -8`), any size | `push -1` after the `and`, whatever the first block holds | 7 of 7 | 13 of 13 |
+| over a page, not aligned | `mov eax, fs:[0]`, whatever the first block holds (`/G6` too, and `/Gs0` on a small frame) | about 30 of 30 | 0 of 1 |
+
+So the first-block rule of section 2 is for `sub esp` and `push ecx` frames only. 0x0046E420 (`push -1` first,
+over a page) was not reproduced; with `/Gs8192` the same source gives `sub esp` and `push -1`. Why the
+scheduler moves the `fs:[0]` load is still not explained.
+
+**What asks for the aligned frame.** No flag. The compiler aligns by itself:
+
+| The source | Aligned from |
+| :--- | :--- |
+| an **8-byte** local object, member calls on it | 13 calls (12 no). 4, 12, 16 to 120 bytes: never, even at 40 |
+| `char buf[N] = {0};` / `= "";` | N = 124 with a frame, 132 without |
+| a loop that zeroes a char array (becomes `rep stosd`) | N = 120 |
+| `memset(buf, 0, n)` with n not constant | N = 2000 (1999 no) |
+| a struct copied local to local (`rep movsd`) | 128 bytes without a frame (100 no); with a frame 2000 (1000 no) |
+| a `double` added up in a loop | yes. One `double` used straight through: no. `__int64`: no |
+
+In the game: 59 aligned functions, 13 with a frame, all below 0x00650000. Of those 13, 5 fill a local array
+(`rep stosd`), 3 copy one (`rep movsd`) and 5 hold 8-byte objects used many times (0x00409380: 60-odd calls,
+now matched). `__declspec(align(8))` is never needed: taken out of the three matched sources that have it
+(0x00643870, 0x006434A0, 0x004860F0), the bytes stay the same.
+
+**`new A[n]`, `delete[] p`.** The game has no separate array operators. 4 heap `new A[n]` call OperatorNew
+(0x0043CE00), 6 call AllocateInHeap (0x0043CE20, `new (heap) A[n]`), and all 12 `delete[]` call OperatorDelete
+(0x0043CE70).
+
+| Source | Calls |
+| :--- | :--- |
+| no header, no `operator new[]` declared | `??2` / `??3`: the checker ties them. **Write it this way.** |
+| `#include <new>` or `operator new[]` / `delete[]` declared | `??_U` / `??_V`: the checker does not tie them |
+| `new (3) A[n]` with only `operator new(unsigned, int)` declared | that operator. With no matching delete: no state (0x00494160) |
+
+`??_L` (the `eh vector constructor iterator`, 0x0070284D) has no registry entry, so constructors that build
+arrays fail on that one tie (0x00494160: 154 of 154 bytes).
+
+**Section 6 on the whole game.** 540 functions below 0x00650000 destroy a local whose destructor a funclet
+names. 532 have a frame. The other 8 (7 matched) all fit section 6. Between the constructor and the
+destructor there is only: memory reads (0x00464310), a `delete` (0x00484DF0, 0x00493D50), or an inline push
+into a vector, i.e. placement new (0x005C51E0, 0x005DBE20, 0x005E18A0). In 127 matched sources with no frame
+that mention a destructor, taking out `throw()` and `extern "C"` gave no frame in any.
+
+**Also found.** `eh_frames_pc.json` misses 29 functions that have a frame (0x00540C50, 0x0050A3E0 and others).
+
+**Still open.** 0x0046E420's prologue. The exact cost rule behind the array sizes above.
+
 ## PC build: idioms from the Direct3D context class (rounds 1235, 1236)
 
 All "pc:" (measured on PC functions that VERIFIED; not re-measured on Xbox).
@@ -984,7 +1041,7 @@ locals, no inline helper taking the text.
 
 Inside one stretch of code with no jump in it, the compiler sorts the instructions again from what each
 needs and from how slow it thinks each one is. **The order of two independent statements in the source
-does not show**: about 40 pairs were swapped and every pair gave the same bytes. The one exception is a
+does not show, except for stores** (stores keep the source's order: see "The order of stores, pushes and loads in a straight run" below): about 40 pairs were swapped and every pair gave the same bytes. The one exception is a
 store followed by a read that might touch the same memory; those keep the source's order (see the section
 above).
 
@@ -2501,3 +2558,406 @@ the four near misses they were written for, the permuter finds each match by its
 in 5 tries, 0x0056A580 from 52 of 78 in 36, 0x0040B2C0 from 50 of 68 in 1, 0x0054CD70 from 212 of 218 in 39
 (seed 7, one check at a time).
 
+## Compiler study round 2 (14 December 2026)
+
+Six studies, each resting on its own test compiles and counts over the matched PC functions below
+0x00650000. The exception-frame part is section 12 of "Reading an exception frame" above.
+
+### The register that holds 0 (`xor ebx,ebx; cmp al,bl; mov [esi+10h],bl; cmp edi,ebx`)
+
+Compiler study, 14 December 2026. About 5,600 test functions (5,040 of them in one sweep of store orders), plus
+the 13,502 matched PC functions below 0x00650000 read for the corpus counts. Flags: the game's own rows; `/G6`
+and `/G7` gave the same answer every time it was checked.
+
+**What makes a zero register.** Two things, and nothing else:
+
+| The source has | The bytes show |
+| :--- | :--- |
+| several **stores of 0** into memory (`m_a = 0; m_b = 0; m_flag = false;`, the frame's state number 0 counts too) | `xor r,r` and every store is `mov [x],r` / `mov [x],rl` |
+| a **local that is 0 on some path and is read there**: `T* p = 0; if (..) p = ..; use(p);`, `bool result = false; .. return result;`, a `new` (its null path) | `xor r,r` early, r used for every 0 while the local is still 0, then `mov r,eax` (the local takes its real value). No `xor` on the null path |
+
+Compares with 0, `if (x)`, pushes of 0 and `return 0` never make one on their own (40 test functions: 1 to 5
+compares, pushes or `== 0` tests and no stores never gave one). A local that is set to 0 but never read as 0
+is dropped and makes nothing.
+
+**How many stores.** Test functions where a call comes after the stores (so the register has to survive a call):
+
+| Stores of 0 | 1 | 2 | 3 | 4 | 5+ |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| between two calls (`h(); m0=0;..; h(); if (q) ..`) | no | no | no | yes | yes |
+| after `if (a) f(a);`, at the end | no | yes | **no** | yes | yes |
+| before 2 to 4 `if (c) f();` tests | no | no | no | yes | yes |
+| with no call after them | no | `eax` | `eax` | `eax` | `eax` |
+
+The hole at exactly 3 showed up in all five families tried (int, byte, global, `== 0`, loop before). Corpus,
+for functions that make a call: of those with 0/1/2/3/4/5/6+ zero stores, 1%/4%/9%/32%/78%/86%/99% have a
+callee-saved zero register. 253 of the 266 constant zero registers found are stored at least once. Two stores
+inside a loop body are enough (a loop counts extra). One test with the stores at the top of the loop body
+instead of the bottom gave immediates.
+
+**Once there is one, every 0 uses it:** `cmp [m],r` for `if (m)`, `m == 0` and `m > 0`, `push r` for an
+argument 0, `cmp reg,r` for a variable. The one exception is a value that **dies at the test**: a call's result
+used only by the `if` is `test eax,eax` / `test al,al`. If it is used again (stored, a `this`, an argument,
+a later read, `b ? f() : false`), it is `cmp eax,r` / `cmp al,bl`. Test functions: 9 of 9 followed this rule.
+Corpus: all 13 `cmp eax/al,zero` right after a call have the result used again.
+
+**Which register.** No call in the way: a scratch one (`eax`, `ecx`). Otherwise it ranks with the other values
+that have to survive calls, by how often each one is used: the most used gets ESI, then EDI, then EBX, then
+EBP (12 of 12 test functions). A byte use (`mov [x],bl`, `cmp al,bl`) needs EBX whatever its rank. If two
+values need EBX, the zero register gets a second `xor` in another register. Corpus: zero registers with a byte use
+are all EBX (124); without one: EDI 65, ESI 37, EBX 30, EBP 10. With no call but EAX/ECX/EDX all busy, it is
+still EBX (0x004E7120).
+
+**One register, one life.** The zero register is a single value: any 0 used later in the function keeps it
+alive to that point (a store, a compare, `f(0)`, `if (m)`; only `return 0` and a test on the local itself do not). This
+is what the parked near misses with "zero in EBX, later EBX is something else" against "my zero in EBP for the
+whole body" show. Test functions: `T* p = 0; void* m = alloc(8); if (m) p = new (m) T(a);` puts the zero and `p` in
+one register (`cmp eax,edi; je; .. mov edi,eax`); the same with one `m_x = 0;` after it gives two registers
+(zero in EBX for the whole body, `p` in EDI with its own `xor`), 13 of the 15 later uses tried did that.
+Corpus: 37 functions where the zero register becomes another value; 34 of them have a local `= 0/NULL/false`
+or a `new` in the source.
+
+| You see this | Write that |
+| :--- | :--- |
+| `xor r,r`, 0 stored or compared through r, later `mov r,eax`, r read on a path that skipped it | `T* x = 0;` before, `x = ...` in the branch |
+| one shared false exit `mov al,bl` / `mov eax,ebx`, other exits compute | `bool result = false; .. result = ..; return result;` (early `return false;` gives `xor al,al` and immediates: 0x00533E10) |
+| a store before the first test that both branches need (`cmp [g],ebx; .. mov [esi+58h],ebx; jne`) | the same store in both branches; the compiler hoists the pair above the jump (0x00533E10) |
+| immediates where the game has a zero register | count the zero stores (the 3 hole), add the `= 0` local, or remove a 0 the game does not have later |
+
+**Not settled:** why exactly 3 stores make no register when 2 and 4 do; why stores at the top of a loop body
+stayed immediates (one test); how a tie in use counts is broken between ESI, EDI and EBX.
+
+Matched with it: 0x004E7120, 0x00436250, 0x005ADD50 (constructors and resets: the store count), 0x00533E10
+(the `result` local).
+
+### Which value gets ESI, EDI, EBX or EBP (compiler study, 14 December 2026)
+
+A value that has to survive a call goes into one of the four registers a call keeps. Which value goes where
+follows one plain rule. It explains most "two registers swapped" near misses, and five of them closed
+once the source was written the way the rule needs.
+
+#### The rule
+
+* **Each value is given a weight.** The weight is about how many times the value appears as an operand in
+  the finished code. `lea esi, [edi+edi*2]` counts `edi` twice. `a + a` counts once (it is folded first).
+  A use inside a loop counts about eight times.
+* **The heaviest value gets ESI, then EDI, then EBX, then EBP.** On a tie, the value **defined first** wins.
+  `this` counts as defined at entry. A parameter counts as defined where it is first loaded.
+* **None of these change the order:** the order of declarations (only the order of definitions counts),
+  the order of first use after the definition, the `register` keyword, pointer or `int`, or a plain
+  pass-through inline helper (`inline void U(int x) { h(x); }`).
+* **A parameter weighs about one use less than a local.** A parameter beats `this` only with at least two
+  more uses.
+* **A `bool` kept in a register takes EBX** (it needs BL). The next value then goes to EBP even when ESI,
+  EDI and EBX would otherwise do.
+
+Rests on about 190 compiles of synthetic functions: 2 to 4 call results with use counts 1 to 8, `this`
+against locals and against parameters (about 80 of them), loops, `if` arms, declaration and definition
+order. Every one fits the rule. Two cases fit only roughly: one use in each arm of an `if`/`else` weighed
+like 3 plain uses, not 2, and one use inside a loop weighed between 7 and 8.
+
+#### Why the game and a rebuild swap two values
+
+The weights are taken **before** some late clean-ups run. So source that the game's compiler cleaned up
+afterwards still carries its old weight, even though nothing of it is left in the bytes. Five spellings
+that do this, each confirmed with `check`:
+
+| The game shows | The rebuild shows | Write this | Closed |
+|---|---|---|---|
+| `this` EDI, count EBX, size ESI, `lea esi,[ebx+ebx*2]` / `shl esi,4` | `this` EBX, count EDI | Put the allocation in an **inline member `bool Buy(n)`** and write `if (!Buy(n)) return false; Fill(m_First, n, v); return true;`. A plain bool flag tested after the join (`ok = true; goto done; ... done: if (!ok) return false;`) gives the same bytes. | 0x00474790 (66 to 94/94), 0x00468D60 |
+| `this` ESI, the looked-up object EDI | swapped | The AddRef / Release / store as **`template<class T> inline void Assign(T*& slot, T* v)`** called with the member (`Assign(m_Allocator, a)`). The same code inline as a member function (`SetAlloc(a)`) does not swap them. | 0x0052BFE0, 0x00553DF0 |
+| the list node in EBX, the item (`node - 0x1C`) in EDI | swapped | Read every field through the item (`it->m_Subs`, `it->m_Kind`), and use the node only to step. | 0x004A7020 |
+| the sub-object (`this+0x5C`) in ESI, `this` in EDI | swapped | Call the sub-object's methods as `m_Route.X()`. Do not use a `Route&` or `Route*` local: that gives 148/154. | 0x005137F0 |
+| the list head in EDI, the next node in EBX | swapped | Write `while (m_Head) { next = m_Head->m_Next; Delete(m_Head); m_Head = next; }`. The `do`/`while` the starter wrote gives the swap. | 0x004968F0 |
+
+**The multiply decides on its own, too.** In the allocate-and-fill family, `n * size` with a size that
+needs `lea [n+n*k]` (12, 20, 24, 48, 80, 96) adds a use of `n`. So the plain spelling swaps `this` and `n`
+for those sizes and not for 4, 8, 16, 32 or 64 (11 sizes, 33 compiles). The `Buy` spelling gives the
+game's registers for all 11 sizes. It also still matches the recorded 16-byte member 0x00479DA0 (93/93).
+`sizeof`, a size local, `48 * n`, `(n * 3) << 4`, `int` or `unsigned` count, `this->`, early-return or
+`&&` shapes: about 30 spellings, none of them moves the registers.
+
+**How much it takes.** In the 48-byte family, one extra use of `this` in the bytes flips the order back,
+and one extra use of the count does not. The `Buy` form is worth more than one use and less than two.
+
+#### Sweep
+
+The 252 open PC functions under 0x00650000 whose starter scores at least 50% were compiled again. Each
+was checked for whether renaming the four registers lifts the instruction match by 0.1 or more, to at
+least 0.85. 11 qualify. Closed: the five above (0x0052BFE0, 0x00553DF0, 0x004968F0, 0x004A7020,
+0x005137F0), plus 0x00474790 and 0x00468D60 from the same family. Left alone:
+
+* 0x004E1560: a collision class.
+* 0x004AEDB0: StatePropEngine, a secondary-base method.
+* 0x004930F0 (`Script::strpos`): the difference there is /G6 against /G7, not registers.
+
+Still open:
+
+* **0x004872E0, 149/156.** The game has a parameter in EBP with EBX unused. That is the sign of a
+  `bool` that sat in BL and was removed later. A `bool ok` gets EBP, but it keeps BL as well (91/156).
+  None of the 9 flag or inline-`Begin()` spellings tried gives EBP without BL.
+* **0x004ABAD0, 108/144.** An array resize: `this`, n, count and the new block are rotated through all
+  four registers. 8 spellings tried (Size/Capacity inlines, a Copy or Set helper, `if`/`else` order).
+
+#### Not settled
+
+* What exactly the late clean-up is. Jump threading of the flag and folding `&m` into `[this+off]` are
+  both consistent with the results, but neither was shown.
+* The exact weight of a loop use, or of a use in each arm of an `if`/`else`. Only "about 8" and "a little
+  over 1" were measured.
+
+### The order of stores, pushes and loads in a straight run (compiler study, 14 December 2026)
+
+Extends "The order of two instructions that do not depend on each other". That section is right about
+**computations**: swapping two independent statements leaves the bytes alone. **Stores are different**:
+they keep the order the source writes them in. About 800 compiles: synthetic files, registry functions
+compiled with one change, and scans of the game's own bytes for the registry's functions below 0x00650000.
+
+#### 1. Stores keep the source's order; everything else rises above them
+
+| What | Where it lands |
+| :--- | :--- |
+| stores whose values are ready (literals, a register already loaded) | **in source order**. Swapping two adjacent store statements in 120 registry functions changed the bytes 113 times |
+| loads of arguments and members, `xor r,r`, `mov r, imm`, `lea` | above the stores, at the top of the run |
+| the pushes for the call that ends the run | after those set-ups and **before** the stores: `push 3; push 2; push 1; mov [ecx],0; mov [ecx+4],1; call`. 1,218 of 1,552 call sites in the game have every push above every store |
+| constructor init list | always runs in **member order**, whatever order you write it in. Body assignments run in the order written. Stores out of offset order mean body assignments |
+
+`/G6` and `/G7` order things the same way: 37 synthetic cases identical; of 48 registry functions compiled
+both ways, 25 differ in their instructions (the known tells), none only in order.
+
+#### 2. What holds a store or a push back
+
+| The bytes show | Why, and the spelling |
+| :--- | :--- |
+| a store above a push, then a load (`mov eax,[global]`, `mov ecx,[ebx]`), then the rest | the load may read what the store wrote, so it stays below it, and the pushes that need the load stay below too. 243 of the 334 game call sites with a store above a push have such a load. Make the load provably separate (next table) and it rises |
+| `push 0x4e2; mov [ecx+0x18],6; push 0x2ee; add ecx,0x14; call` | a member call on a sub-object: the **last push waits for `ecx` to be set**, after the stores that still use `ecx` as the base. 31 of 36 such call sites in the game; the two misses read were struct arguments copied to the stack, not member stores |
+| a group of stores of one register value pulled ahead, then that register reloaded | the register is needed again: all its stores go first, the rest stay in source order. 0x004E4FC0, 0x004C4BB0, 0x00547040: three of the seven "swap changes nothing" cases above (of the rest: one float-slot case, one compare blind to relocations, 0x00528CB0 not explained) |
+| the constant (`mov eax,4`) loaded at the top of the run, far from its first use | plain statements: constants rise to the top of the straight run, across stores and even across a fully unrolled loop. See 0x005A7C00 below |
+
+**Loads that may pass a store** (synthetic, `/G7`, 17 cases):
+
+| The store | The later load | Passes? |
+| :--- | :--- | :--- |
+| `this->a = ...` | `this->b` | yes |
+| `this->a = ...` | `this->ptr->x`, or through any pointer | no |
+| `p->x = ...` (any pointer) | `this->b` | no |
+| an `extern` global | `this->b` | no; a file-local `static` global: yes (see "A store to a global holds later reads back") |
+| `char` or `int` or `float` store | any of the above | **type makes no difference**: no type-based aliasing. A `char` store blocks exactly as an `int` store does |
+
+Found on 0x0062E510 (parked): written with `*(int*)(r_esi + 72) = ...` and `*(int*)r_ebx` the handle's load
+stays below the store to +0x48; declared as members (`m_Field48 = ...; ... m_Field98`) it rises, as in the
+game: 904 -> 910 of 1011.
+
+#### 3. Integer stores in a float calculation
+
+Integer stores fill the waits of the first float chain, in their own source order, wherever they are
+written relative to the float statements. Measured for 0 to 8 stores, identical for `fadd`/`fmul`, `/G6`/`/G7`:
+
+`fld` [1] `fop` [3] `fstp` [1] `fld` [1] `fop` [up to 2] `fstp`
+
+In the game, 72 of 77 `fld`/`fop`/`fstp` chains with integer work inside fit "at most one after `fld`, at
+most three after the operation". So to move an integer store (a NUL, a flag) relative to a float store,
+change the number or order of **integer stores ahead of it**, or which float statement comes first; moving
+it among the float statements does nothing.
+
+#### 4. Which of two added members is loaded first
+
+`int r = m_D4 + m_E0;` (shorts, the sum kept in a register): one is loaded into a scratch register, the other
+is the accumulator. Operand order, `+=`, locals, casts, inline helpers: 15 spellings, no change. What decides:
+the member **touched first earlier in the function** (a store or read that makes code) is loaded first;
+with neither touched, the lower offset is. 0x005A7330 (parked) needs `m_E0` first, but nothing in its bytes
+touches `m_E0` earlier: a folded-away test (`if (m_E0 > 40000) k = 1;`) also counts in a small test, which
+is not a plausible spelling. Unsettled.
+
+#### Matched with this: 0x005A7C00 (HUD element constructor, 1797 bytes)
+
+Game: `... mov [ebp+0x94],ebx; mov eax,4; push 0x30; four stores of eax; lea eax,[ebp+0x428]; push; push eax;
+four stores of ebx; call`. The +0xEC (4s) and +0xAC (zeros) runs written as **one loop**,
+`for (i < 4) { m_FieldEC[i] = 4; m_FieldAC[i] = 0; }`: the 4s go before `eax` is reused and the zeros
+sink below the pushes. Two separate loops, plain statements, or the eight mixes of the two put the push
+or `mov eax,4` elsewhere (1775/1797).
+
+#### Unsettled
+* Why the first push sometimes splits from the rest around a held-back load (`push 3; stores; load; push 2; push 1`).
+* Which constants get a register: `a=0;b=1;c=0;d=1` puts 1 in a register and 0 not; `a=1;b=0;c=1;d=0` the reverse.
+* 0x005A7330's operand order; 0x0062E510's `ebx`/`edi` swap (typed handle members did not change it).
+
+### Which arms share an ending, how many exits, and where a jump lands (14 December 2026)
+
+Extends "Two arms that end the same way are given one ending". About 450 test compiles (`/G7` and `/G6`
+give the same here) and three scans of the matched PC functions.
+
+#### Which arm is merged with which
+
+Two arms share code only from the point where their last instructions are **byte for byte the same**,
+registers and stack clean-up included. What decides the registers: every short-lived value (a reload,
+an argument worked out into a register) takes the **next of `eax`, `ecx`, `edx` in turn**, counting through
+the function in the order the code is laid out. An arm that ends `mov R,[esi+4]; push R; call f` therefore
+only shares that reload with the arm whose count lands on the same register.
+
+| Arms, each `other(k); keep(o->p);` | Registers of the reload, in layout order | What is shared |
+| :--- | :--- | :--- |
+| 2 or 3 | eax, ecx (, edx) | only `call keep` |
+| 4 | eax, ecx, edx, eax | arm 1 jumps into the last arm at its `call other` |
+| 5 | eax, ecx, edx, eax, ecx | arm 2 jumps into the last arm; arms 1 and 4 (both eax) stay apart |
+| 3, one more value in arm 2 (`other(o->q)`) | eax, ecx+edx, eax | arm 1 jumps into the else |
+
+The rule predicted the shared part in **78 of 78** random 3- and 4-arm chains and switches (arms using 0, 1
+or 2 extra values, same bytes pushed). Arms that push a different number of bytes never share the call (the
+`add esp` differs). Two arms whose **source** is the same are joined before any of this (`je` straight into
+the other's body).
+
+So when the game merges a different arm with the `else` than your build does (as parked `xb_00294D90`
+says), the count of short-lived values between the two arms is off by one or two: add or drop one in an arm
+(a member read into a local, an argument computed in place, `o->next->p` for `p`).
+
+**Layout order:** `if` chains, `else if`, `else { if }` and early `return`s: the order of the source.
+A switch tested by a chain: default first, then highest case down, whatever the source order (10 compiles).
+A switch with a table: the cases in source order, default last (4 compiles).
+
+#### The spellings of a chain
+
+`if / else if / else`, `if / else { if / else }`, separate `if`s on the same value, and early `return`s
+that each repeat the tail all give the same arms and the same merges. One difference: with the tail
+written in each arm (early returns) the stack clean-up of the arm's calls and the tail's is one
+`add esp, 0x14` at the end; written once after the join it is `add esp, 8` at the join, then `add esp, 0xC`.
+
+#### How many copies of the exit
+
+| The source | The bytes |
+| :--- | :--- |
+| `return 0; ... return 1; ... return 2;` | one full exit (pops, destructors, `fs:0`, `ret`) per **different** value: 8 returns gave 8 `ret`s |
+| the same value returned twice | one exit, the earlier `jne` goes to the later copy |
+| `int r; ... r = 1; ... return r;` | the same as one `return` per value |
+| `if (c) return;` in a `void` function | a conditional jump to the one shared exit |
+| a short tail after the last join (up to about 20 bytes: two calls, or one call and a value) | copied into each arm; 26 bytes or more: one copy and `jmp`s |
+| `mov eax, K` | sits just before the **last** `pop`; `mov eax, reg` just before `pop reg` |
+
+Matched PC functions with two or more `return`s and no loop or switch: the number of exits (`ret` plus
+jumps out) equals the number of different returned expressions in **1,026 of 1,234**. The rest are mostly
+`return true/false` folded into `setcc`, the same value after different stack clean-ups, and final calls
+turned into jumps.
+
+#### A jump before or after a reload
+
+When a branch skips a loop and both paths meet at a test (`if (images)` after the loop), the path out of
+the loop reloads the value it spilled (`mov esi,[esp+..]`). The skipping branch enters **after** that
+reload when the value is already in the same register at the branch, and **at** it when it is not.
+
+| `images` at the branch is | The skipping `jle` goes to |
+| :--- | :--- |
+| a call's result kept in a local, a member or global read into a local, an `inline` helper's result | `test esi,esi` (after) |
+| a parameter used before the branch | `test esi,esi` (after) |
+| a parameter not used before it, a copy of one, a local whose address was taken | `mov eax,[esp+..]` (at) |
+
+So the game entering after the reload means the source had the value in a register before the branch:
+read it into a local, or use it, above the test. In the matched functions the "at" shape is common (85
+places; both samples read were parameters); the "after" shape is rare.
+
+#### `f(c ? a : b)` or one call per arm
+
+| The source | The bytes |
+| :--- | :--- |
+| `f(c ? p[1] : str)`, also `T s = c ? ..; f(s);` | the value in `eax` in each arm (`mov eax, offset str`), one `push eax` |
+| `f(c ? 2 : 1)` | no branch: `neg / sbb / add` |
+| `if (c) f(p[1]); else f(str);` | each arm pushes (`push offset str`), `jmp` into the other's `call` |
+| `if (c) obj->f(2); else obj->f(1);` | `mov ecx, obj` above the branch, `push 2 / jmp / push 1 / call` |
+
+`push ..; jmp L` with `L: call` in matched PC functions: 14 of 17 have two calls in the source. This closed
+0x00439D10 (92 to 102 of 102) and 0x005B0E10, and 0x00484D60 (a switch whose cases 2 and 4 share their last call) matched at the first build.
+
+The permuter has a move for it (`r_call_arms`, `tool.diff`): it splits `f(x, c ? a : b);` into two calls
+and joins two calls that differ in one argument. From the `?:` version of 0x00439D10 it matches in 3 tries;
+without it, nothing in 60.
+
+#### Not settled
+
+* Partial merges were only ever seen into the arm laid out **last**, except once (3 arms, the first with
+  the longest code): there the last arm jumped back into the first, which kept the tail.
+* The exact size limit for copying a tail into the arms (20 bytes copied, 26 not; 5 shapes).
+* The round-robin was checked on synthetic chains only, not counted in the matched functions.
+
+### Open puzzles 1, 2 and 4: what the compiler does (round cs2, December 2026)
+
+All numbers below are real compiles (cl 13.10.3052, game flags) and `agent.py check` runs.
+
+#### Puzzle 2: `mov ecx,[ecx+14h]; mov eax,[esp+8]; add ecx,eax` (om::MetaAttrib readers and writers)
+
+| The game has | The source is |
+| :--- | :--- |
+| `mov ecx,[ecx+14h]; mov eax,[esp+8]; add ecx,eax; push ecx; mov ecx,[esp+8]; push ecx; call` | The offset read through an **inline getter**, the address made by pointer arithmetic: `return Read(stream, (T*)((char*)object + GetOffset()));` with `int GetOffset() const { return m_Offset; }`. A named local (`int offset = m_Offset;`) gives the same bytes. |
+| `mov ecx,[ecx+14h]; mov eax,[esp+8]; mov ecx,[ecx+eax]` / `mov cl,[ecx+eax]` | The same, the value passed (`*(const T*)((const char*)object + GetOffset())`). The bool one needs /G7 (/G6 gives `movzx`). |
+| `mov eax,[ecx+14h]; add eax,[esp+8]` | `m_Offset` read directly in the expression. |
+
+Held 12 of 12 (the ten 26-byte readers/writers, 0x4A7C40, 0x4A7D40) with the getter; 0 of 12 with `m_Offset`
+direct (6/26 and 20/27 bytes). `int base = m_Offset; f(a, base + b)` with **int** arithmetic does not give it:
+the add has to be `char* + int`. The registry's copies use `volatile`; clearer texts are in `revisions/`.
+Exception in the same class: 0x4A8330 (MetaAttrib<ArrayFixed<float,32>>::vfunc_01, open, now matched) reads
+`m_Offset` directly and hands the array to an inlined reader; cl 7.1 will not expand an inline function with a
+loop and an early `return false` on its own (9 spellings stayed calls), so that reader is `__forceinline`.
+Unsettled: one template text that gives both shapes (6 spellings tried).
+
+#### Puzzle 1: two vtables stored to one slot
+
+| Where the slot is | cl drops the first store when | cl keeps it when |
+| :--- | :--- | :--- |
+| `[reg]` (offset 0) | only stores lie between (member or global): 5 of 5 probes | a **read** from memory lies between (a global, `*arg`, a `++global`): 7 of 7 probes |
+| `[reg+N]` (a second base) | never seen | in every compile (5 probe classes, the 10 game functions below), also with nothing at all between (0x609830's `[ecx+20h]` pair) |
+
+So a kept slot-0 store means the base's inline constructor/destructor reads memory there
+(core::Object reads the current-object global; DynAttr reads `*id`; ~CharacterFightTreeTemplate's `--count`).
+Write the base's real inline body; no `volatile`. A scan of all known PC functions below 0x650000 found 61
+pairs; every one has a read or a nonzero offset, so none needs a trick. Closed with it: 0x43C520, 0x49BDC0,
+0x629430, 0x60B2C0, 0x5369F0, 0x52FB80, 0x512060, 0x52FA40, 0x5308F0 (and 0x609830 rewritten).
+Two side rules: an `extern "C"` callee is taken as not throwing, so the state store after the last
+member vanishes (use C++ linkage); a word and a member object stored after the vtables in the game are one
+member struct with its own inline constructor (0x60B2C0).
+
+#### Puzzle 4: `push eax; call [edx+N]; ret 4` where a jump would do
+
+Both are engine functions (xb 0x260660 and its twin); no PC function outside the engine has the pattern.
+About 40 spellings under /O2 (return types, parameter types, throw(), inline wrappers, locals, /G6, no /EHsc) all tail-jump (`mov [esp+4],eax; jmp [edx+N]`) unless they add code (float result:
+`fstp st(0)`; bool to int: `movzx`; destructible by-value parameter: a frame). Only `/O1` or `/Os` call and
+return, but they push from memory (`push dword ptr [ecx+10h]`). Unsettled.
+
+#### Two vtable stores in one slot, applied to 12 open constructors (round cs2, vt2, December 2026)
+
+The rule from puzzle 1 (cl drops the first vtable store at offset 0 only when nothing but stores lies
+between; it keeps it when a memory read lies between or the slot is at a nonzero offset) was applied to 12
+open PC functions. All numbers are real compiles (cl 13.10.3052) and `agent.py check` runs.
+
+| Function | Slot(s) stored twice | Rule held | Result |
+| :--- | :--- | :--- | :--- |
+| 0x5D02C0 InvSelectionHUD | +0x64 | kept by itself | MATCH, first compile |
+| 0x5C4330 HUDImageDisplay | +0x64 | kept by itself | MATCH |
+| 0x5D0160 VehicleSelectionHUD | +0x64, +0x68 | kept by itself | MATCH (see 1 below) |
+| 0x4858C0 SaveGameObject | +0x30 (base with inline ctor: vtable, -1, 0) | kept | MATCH (see 2) |
+| 0x535580 AITask_WatchDangerSource | +0x54, +0x58 | kept | MATCH (see 1) |
+| 0x4F8640 AIActionTreeCreatingTask | +0x4C, +0x50, +0x54 | kept | MATCH |
+| 0x59CA60 BlackjackHUD | +0x28 | kept | MATCH, first compile |
+| 0x4AE3C0 StatePropEngine | +0x04..+0x14 kept; +0x00 dropped | both halves of the rule | MATCH, first compile |
+| 0x5D4B00 TargetHUD | +0x64 | kept | MATCH (/G7; see 3) |
+| 0x5A0160 FightBettingHUD | +0x28 | kept | near miss, 1178/1186 (see 4) |
+| 0x5F4D70 (spawns a cop/SWAT) | none: string fields of a local | n/a | MATCH |
+| 0x508FC0 (AIBehavior, 2156 bytes) | +0x20 | n/a | not attempted (size) |
+
+The rule held in 10 of 10 functions with a pair; it never needed a trick. The work was elsewhere:
+
+1. **A constant store that cl moves.** Plain int members set to -1 among zeroed ones: cl schedules the
+   `or eax,-1` stores to the front (0x5D0160: 5 of 5 flat spellings) or to the very end (0x535580: 3 of 3).
+   When the zeroed words before them are a member object with its own inline constructor, the -1 stores
+   stay after that object, as in the game (0x5D0160: 4 of 4 struct spellings; 0x535580: 3 of 3).
+   Rule of thumb: a run of zero stores that the -1 stores do not cross is one member struct.
+2. **A file-local static counter.** `++count` and `if (count == 0)` around calls: with `extern int` (also
+   extern "C", unsigned, or a plain non-static definition), 31 spellings kept the read and the `add [g],1` where written; `static int` (address never taken, so cl
+   knows no call can change it) gave the game's order at once (found by the permuter in 2 tries). A heap
+   chosen by `cond ? 1 : 7` gives `neg/sbb`; if/else with a ScopedHeap in each branch gives the branches.
+3. **An array of objects with an inline constructor** is built with an unrolled pointer walk
+   (`add eax,8`); the game's `mov [esi+0xC8],edi ...` comes from zeroing the field in a body loop.
+4. **Unsettled:** `fsqrt; fld 1.0; fdiv st,st(1); fstp k; fstp st(0)` (a length kept live then dropped).
+   16 spellings (1.0f/sqrtf, double, named locals, /= , inline InvSqrt/Recip/Div/Length, extern const 1.0f,
+   a Normalize member, forced inline) all give `fdivr [1.0]`. No matched PC function below 0x650000 has
+   the pattern. Everything else in 0x5A0160 matches (pow(x,2.0f) float overload: x+y+z order).
+
+Other small facts met on the way: a struct with `bool` then a one-byte member packs at +1 (pad by hand);
+`x == 3` forcing the top level is its own `if (...) level = 2;` (an `||` in the test gives three stores).
