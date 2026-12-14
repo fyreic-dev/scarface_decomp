@@ -5,8 +5,50 @@
   <link href="https://scarface-decomp.pages.dev/feed.xml" rel="self"/>
   <link href="https://scarface-decomp.pages.dev/"/>
   <id>tag:scarface-decomp.pages.dev,2026:matches</id>
-  <updated>2026-12-13T01:13:41Z</updated>
+  <updated>2026-12-13T03:21:11Z</updated>
   <author><name>Scarface decomp contributors</name></author>
+  <entry>
+    <title>sub_00642490 (PC, 72 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00642490"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00642490</id>
+    <updated>2026-12-13T03:21:11Z</updated>
+    <summary>Script command MGM_GetGangNestSaveGameString: prints the six numbers 0x0063F380 points at into the text at 0x007FCDC8, eight characters each, passes it to 0x006 0x00642490 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_004F1E20 (PC, 57 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004F1E20"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004F1E20</id>
+    <updated>2026-12-13T03:21:10Z</updated>
+    <summary>Script command ShowLoadingScreen: reads its argument as yes or no and, unless it is yes while 0x00822BFC is clear, sends event 0xD8 with that value to the objec 0x004F1E20 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_004939C0 (PC, 35 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004939C0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004939C0</id>
+    <updated>2026-12-13T03:21:09Z</updated>
+    <summary>Script command getRecord: returns the piece of its first argument numbered by its second, pieces being split at a new line. The file-local helper 0x00493510 doe 0x004939C0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_004938E0 (PC, 35 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004938E0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004938E0</id>
+    <updated>2026-12-13T03:21:08Z</updated>
+    <summary>Script command getField: returns the piece of its first argument numbered by its second, pieces being split at a tab or new line. The file-local helper 0x004935 0x004938E0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_00493800 (PC, 35 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00493800"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00493800</id>
+    <updated>2026-12-13T03:21:07Z</updated>
+    <summary>Script command getWord: returns the piece of its first argument numbered by its second, pieces being split at a space, tab or new line. The file-local helper 0x 0x00493800 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_00493510 (PC, 95 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00493510"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00493510</id>
+    <updated>2026-12-13T03:19:44Z</updated>
+    <summary>Returns a new copy of the piece of a text numbered by index, pieces being split at the separators given, or the empty text when there is none: 0x004C0DB0 finds 0x00493510 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
   <entry>
     <title>VehicleWaterSprayProperties::vfunc_04 (PC, 240 bytes) by RRutherrfordd (Founder)</title>
     <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0062F280"/>
@@ -314,47 +356,5 @@
     <id>tag:scarface-decomp.pages.dev,2026:pc:0x004F8590</id>
     <updated>2026-12-12T23:24:58Z</updated>
     <summary>Destroys a list that gets its memory from an allocator: empties it, frees its storage and lets go of the allocator. 0x004F8590 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_004BDF80 (PC, 87 bytes) by xRostro</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004BDF80"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004BDF80</id>
-    <updated>2026-12-12T23:24:58Z</updated>
-    <summary>Destroys a list that gets its memory from an allocator: empties it, frees its storage and lets go of the allocator. 0x004BDF80 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005E93E0 (PC, 36 bytes) by xRostro</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005E93E0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005E93E0</id>
-    <updated>2026-12-12T22:25:56Z</updated>
-    <summary>Sets flag bit 24 of the word at +0x30 when the name is not empty and not excluded. 0x005E93E0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005E93B0 (PC, 36 bytes) by xRostro</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005E93B0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005E93B0</id>
-    <updated>2026-12-12T22:25:56Z</updated>
-    <summary>Sets flag bit 23 of the word at +0x30 when the name is not empty and not excluded. 0x005E93B0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_0068AF00 (PC, 63 bytes) by xRostro</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0068AF00"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0068AF00</id>
-    <updated>2026-12-12T21:48:18Z</updated>
-    <summary>Looks through the image handlers for the first one whose eighth check accepts the argument; none gives 0. 0x0068AF00 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00604340 (PC, 86 bytes) by xRostro</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00604340"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00604340</id>
-    <updated>2026-12-12T21:48:18Z</updated>
-    <summary>The destructor of a spawn object: unregisters it from the global manager, then runs its base game object's destructor. 0x00604340 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005FAB70 (PC, 84 bytes) by xRostro</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005FAB70"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005FAB70</id>
-    <updated>2026-12-12T21:48:17Z</updated>
-    <summary>Records a new value on the object and advances a timer field when it is in its active range. 0x005FAB70 in the PC version, matched byte for byte with its original.</summary>
   </entry>
 </feed>

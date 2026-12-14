@@ -69,7 +69,7 @@ text stamped out many times: get one right, then copy it and change the addresse
 | `mov edi,OFFSET text; mov ecx,N; xor edx,edx; repe cmpsb; jne` (N = the text's length + 1) | `strcmp(name, "Text") == 0` against a **string literal**, with `#pragma intrinsic(strcmp)`. `memcmp` of the same length compares words (`repe cmpsd`); a call to the library `strncmp` stays a call. |
 | the same compare followed by `je Z; sbb eax,eax; sbb eax,-1; Z: test eax,eax; jne` | The `strcmp` result is kept in an **int variable** before the test: `int r = strcmp(text, "stereo"); if (r == 0) ..`. A later `push eax` where a 0 is passed is that variable handed on (`SetMode(r)`). |
 | `xor edi,edi` early and one exit `mov eax,edi`, the other exits computing their own value | One result variable set in an `if / else if` chain and a single `return count;` (also when the value is a pointer: `mov eax,[ebx+4]` with EBX still 0 is `return entry->name;` after the chain). |
-| float terms summed in the order z, y, x | The source says `x + y + z`: a sum of float products is evaluated right to left, so the order in the bytes is the source order reversed. This is also why vector lengths and camera distances read "backwards": the game's z, x, y is the source's `y*y + x*x + z*z`. Write the terms in the reverse of the order you read them. |
+| float terms summed in the order z, y, x | For operands at **fixed places** (globals, fields of one local object, struct parameters passed by value) the source says `x + y + z`: the sum is worked out right to left, so write the terms in the reverse of the order you read them (0x004BF8A0). **Through pointers and references the order in the source does not show**: all six orders of a dot product's terms give the same bytes, so do not spend builds on it (measured 13 December 2026, see "Float math: reading the expression off the bytes"). |
 
 ## Objects, constructors and destructors
 
@@ -79,7 +79,7 @@ text stamped out many times: get one right, then copy it and change the addresse
 | the vtable store **before** the member work, in a constructor or destructor written with plain stores | Put the member work in an inline member or inline template: `m_Block.Clear();` or `Release(m_Object);` with `template <class T> inline void Release(T*& p) { if (p) { p->vfunc_01(); p = 0; } }`. Plain stores get moved around the vtable store. |
 | `je` skipping only the call, the clear always done | `if (p) p->vfunc_01(); p = 0;` |
 | `mov ecx,[g]; test ecx,ecx; je; push esi; mov esi,ecx; call dtor; push esi; call free` | An inline `void Delete() { Destroy(); Free(this); }` member, used as `if (g) { g->Delete(); g = 0; }` |
-| three `mov reg,[a+k]; mov [b+k],reg` pairs in a row | A vector struct with a **hand-written** `operator=` copying one member at a time. |
+| three `mov reg,[a+k]; mov [b+k],reg` pairs in a row | A 12-byte vector struct copied whole. Between two pointers the compiler's own copy and a hand-written `operator=` give the same three pairs, so try the plain struct first; they differ only where "The compiler's own copy against a hand-written one" says (a member copied out, two copies in a row, passing by value). More than six pairs in a row is never the compiler's block copy. |
 | `mov eax,[ebp+10h]; mov edx,[ebp+0Ch]; ..` three pushes of the three argument slots, no jump | One **12-byte struct passed by value**, its three members passed on. |
 | `rep movsd` of 16 words into `this` | `*this = other;` on a 64-byte class. |
 | a deleting destructor (`test byte ptr [esp+8],1; je; push esi; call free`) | A real `virtual ~Class()` with a class `operator delete` works when the class has run-time type information; match on the `??_G..` name. |
@@ -160,8 +160,9 @@ They cannot match until something else is fixed. Skip them and say why in one wo
   (0x005542D0, 0x0054BC40). A table entry that goes where the default goes is a case in the source too: write it
   as `case 4: case 5: goto done;` with `done:` after the switch, or the compiler drops it and the table shrinks
   (0x00555190). A result set to 0 before the `cmp` is `int r = 0; switch ... return r;` (0x00537F40).
-  Case bodies come out in the order they are written, so write them in the order of the game's code
-  (0x006FE310); `movzx eax, byte ptr [eax+bytes]; jmp [eax*4+table]` is a sparse switch, written the same way
+  With a jump table the case bodies come out in the order they are written, so write them in the order of
+  the game's code (0x006FE310); the default goes last wherever it is written, and with a chain of tests
+  instead of a table the order written does not matter at all (see "The order of the bodies"); `movzx eax, byte ptr [eax+bytes]; jmp [eax*4+table]` is a sparse switch, written the same way
   (0x004092D0, 0x004BC080). An explicit case that does what the default does still keeps its own entry
   when the table gives it one: write the case as well as the default (0x00586460). Two cases with the same
   code that stay separate in the game (`jmp sub_X` twice) called two functions the linker later folded into
@@ -343,6 +344,280 @@ another way.
 What the starter does not write yet: objects whose constructor is inline (plain stores, then the state),
 arrays of objects, `try` blocks.
 
+## PC build: reading an exception frame (compiler study, 13 December 2026)
+
+A function with a frame starts `push -1; push handler; mov eax, fs:[0]; push eax; mov fs:[0], esp`. The `push -1`
+makes a dword on the stack, the **state slot**. The compiler writes a small number into it whenever an object
+with a destructor comes to life or dies. If something throws, the run-time reads the number and runs the
+clean-up code ("funclets") listed for it in the function's table. So the stores to that slot, read in order,
+say which objects the source has, in what order, and which is inside which.
+
+How this was measured. About 260 small sources were compiled with cl 13.10.3052 and the game's flags
+(`/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4`), 158 of them a second time with `/G6`. Every rule was then checked
+against the game: its 2,737 functions with a frame (`reports/eh_frames_pc.json`), of which 1,784 are matched
+byte for byte (`reports/verified_registry.json`). Each rule below gives both counts and every exception found.
+Each rule is checked by `portal/tests/test_eh_frames.py` (30 tests, 38 with the `/G6` and `/G7` variants), which
+compiles the cases again wherever the compiler can run.
+
+The words used below: **S=k** is a store of k to the state slot. A **dword** store is
+`mov dword ptr [esp+N], k` (8 bytes); a **byte** store is `mov byte ptr [esp+N], k` (5 bytes). The value can
+also come from a register that holds 0 or -1 (`mov [esp+N], ebx` after `xor ebx, ebx`).
+
+### 1. Finding the state slot
+
+* Right after the set-up the slot is at `[esp + locals + 8]`, plus 4 for every register pushed since.
+* At an exit, `mov ecx, [esp+N]` reads the saved `fs:[0]`. The slot is 8 bytes above it: `[esp+N+8]`.
+* `eh_frames.py` counts from the frame: the slot is `[ebp-4]`, the saved `this` of a constructor is
+  `[ebp-0x10]`, a local is `[ebp-0x10]` or lower, an argument is `[ebp+4]` or higher.
+
+### 2. The set-up
+
+| After `mov fs:[0], esp` comes | The function starts with | In the game |
+| :--- | :--- | ---: |
+| `push ecx` (the function has exactly four bytes of locals) | `push -1` | 1,956 of 1,956 |
+| `sub esp, N`, and the first block writes to the frame | `push -1` | 341 of 341 |
+| `sub esp, N`, and the first block does not write to the frame | `mov eax, fs:[0]` | 259 of 259 |
+| neither: no locals at all | `mov eax, fs:[0]` | 146 of 147 |
+
+* "The first block" is the code up to the first jump or jump target. "Writes to the frame" means a store
+  `mov [esp+N], ..` there: a state store, a local, the saved `this`. Pushes do not count.
+* Use it backwards. **`mov eax, fs:[0]` first and then `sub esp`: nothing with a destructor is built before the
+  first branch.** The first object is inside an `if`, a loop or behind an early return. **`push -1` first and
+  `sub esp`: something is stored before the first branch**, usually the first object's state.
+* With `mov eax, fs:[0]` first, the next load may slip in before the link:
+  `push eax; mov eax, [esp+0x10]; mov fs:[0], esp`. 97 game functions show this, and in 18 more one
+  instruction (`test byte ptr [guard], 1`, `cmp [esp+N], 0`) stands even before the `mov eax, fs:[0]`.
+* The four-byte local of `push ecx` is very often the saved `this` of a constructor or destructor:
+  `push ecx; push esi; mov esi, ecx; mov [esp+4], esi`. The funclets read it back (`mov ecx, [ebp-0x10]`).
+* Registers are saved after the locals, always in the order `ebx, ebp, esi, edi` (1,784 of 1,784 matched).
+* Free functions, members, constructors and destructors have the same set-up (19 kinds compiled).
+* `/G6` and `/G7` give the same set-up, the same state stores and the same table in 158 of 158 sources.
+  The one difference found is a function-local static (section 9).
+* Rests on 69 sources compiled both ways, and on the 600 game functions with `sub esp` (154 matched, 446
+  open): no exception. The one exception in the last row is 0x0046E420, whose locals are over a page
+  (`mov eax, 0x1A8C; call __chkstk`); a test with such a frame came out the other way. Not settled for frames
+  over a page.
+* 13 game functions start `push ebp; mov ebp, esp; and esp, 0xfffffff8` before the `push -1`. A test with an
+  eight-byte object inside a loop did the same. What exactly asks for it was not studied.
+
+### 3. The way out
+
+Every exit is `mov ecx, [esp+N]` .. `mov fs:[0], ecx` .. `add esp, locals + 12; ret`, with the register pops and
+the result in between. `push ecx` counts as four bytes of locals, so `add esp, 0x10` means four bytes, `add
+esp, 0xC` means none. 1,783 of 1,783 matched functions; 1,915 exits read.
+
+### 4. The state number: what the source has and what the bytes show
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `A a; g();` | `call A::A; S=0; call g; S=-1; call A::~A` |
+| `A a; B b(1); C c; g();` | `S=0` after a, `S=1` after b, `S=2` after c; then `S=1; ~C; S=0; ~B; S=-1; ~A` |
+| `A a; { B b; g(); } g();` | b is state 1 and goes back to 0: `S=0 .. S=1 .. S=0; ~B .. S=-1; ~A` |
+| `{ A a; g(); } { B b; g(); }` | two states that both go back to -1: `S=0; S=-1; S=1; S=-1`. A number is never used twice. |
+| `if (x) { A a; .. } else { B b; .. }` | the same: state 0 and state 1, both back to -1 |
+| a loop body with a local | one state for it, set and set back on every pass |
+| `use(T(1));` (a temporary) | like a local that dies at the end of the statement: `T::T; S=k; use; S=back; T::~T` |
+| `use(mk(1));` (a call that returns an object) | the same, the state store comes after `call mk` |
+| two temporaries in one statement | the second goes back to the first |
+| `const T& t = mk(1);` | a state that lasts to the end of the block |
+| `new A(1)` | a state for the fresh memory (section 7) |
+| a function-local `static` with a run-time start value | a state for it (section 9) |
+| a `try` block | two states with no funclet (section 8) |
+
+* **Numbers follow the source text, top to bottom.** The table (`back_to` in `eh_frames_pc.json`) gives the
+  nesting: a state goes back to the state of the object it lives inside, or to -1.
+* **The numbers follow the source even when the compiler moves the code.** In a `switch` whose last case was
+  laid out first, the first store in the bytes is `S=2`. So the state numbers give back the source order of
+  blocks that the bytes show in another order.
+* A store sits after the constructor's call. It can slide down past the next instructions (pushes for the next
+  call), but it is always before the next call.
+* Rests on 38 sources. On the game: in 780 pairs of stores that follow each other in straight-line code of
+  matched functions, 771 move one step (into a child, or back to the parent), 7 go to a sibling at once, and 2
+  skip states whose stores were removed (0x0045D9A0, 0x005FB9E0). For 73 matched functions that mix locals,
+  `new` and statics, the source was compiled again and the first mention of each in the text compared with
+  its state number: 73 of 73 in order.
+
+### 5. Dword or byte, and stores that are missing
+
+| You see | It means |
+| :--- | :--- |
+| a dword store of 0 or more | the slot held -1 just before (in the source's order): an object at the outermost level, not inside another |
+| a byte store | the slot held another number from 0 to 255: the object is inside another, or a destructor of an inner object follows |
+| a dword store of -1 | the last object alive dies |
+| `S=0` then, later, a **dword** `S=1` with no `S=-1` between | two blocks side by side at the top level. The `S=-1` between them was removed as a dead store. |
+| no `S=-1` before the last destructor | that destructor cannot throw (declared `throw()`, or inline without a call that can throw) |
+| the function returns with the slot not at -1 | normal for a constructor, for `return new T;` and for a function that returns an object |
+| fewer stores than states in the table | a store that nothing could observe was removed: `I a; I b; I c;` with inline constructors gives `S=0; S=2`, and still three states |
+
+* The width follows from the path the value takes through the tree of states: a dword when that path
+  touches -1 (or passes 255), else a byte. 780 of 780 pairs in the matched functions; 14 sources.
+* The first store of a function is always a dword (1,781 of 1,781).
+
+### 6. When there is NO frame, and when an object gets no state
+
+An object gets a state only if something that can throw runs **while it is alive**: after its constructor has
+returned and before its destructor starts. A function gets a frame only if at least one object has a state.
+
+| The source | Frame? |
+| :--- | :--- |
+| `A a;` and nothing else; `A a; G = 1;`; `g(); A a;` | no |
+| `A a; g();` with `g` an ordinary C++ function | yes |
+| the same with `g` declared `throw()`, `__declspec(nothrow)` or `extern "C"` | no |
+| arithmetic, division, float code, pointer writes, `memcpy`, an inline function without calls | no |
+| a call through a pointer or a virtual call, even one declared `throw()` or `extern "C"` | yes |
+| `new`, `delete` of a plain pointer, `dynamic_cast` while the object is alive | yes |
+| `A a; A b;` and nothing else | yes, but **one** state: a's. b's constructor can throw while a is alive; nothing can while b is. |
+| a class with an empty inline destructor (`~T() {}`) or none | no state, whatever happens |
+| a class whose inline destructor does something (`~T() { G = v; }`) | a state; its funclet calls the compiler's own copy of the destructor, the function has the code in place |
+| the whole function declared `throw()` | no frame at all, even with `A a; g();` |
+| `delete p;` | no frame |
+
+So when your build has a frame and the game has none, look for: an `extern "C"` or `throw()` missing on a
+callee, a destructor that should be empty and inline, or a call that belongs before the object's constructor
+or after its destructor. When the game has a frame and yours has none, the reverse.
+
+Rests on 50 sources. On the game it agrees with the rows already in these notes (0x006F05B0, 0x0042DBE0, the
+`om::EntityType<T>` constructors); no new count was made, because the registry does not say which calls of a
+matched source can throw.
+
+### 7. Constructors and destructors
+
+**A constructor.**
+
+| The source has | The bytes show |
+| :--- | :--- |
+| a base class with a destructor | `call Base::Base; S=0`. Its funclet is `mov ecx, [ebp-0x10]; jmp Base::~Base` (no `add`). |
+| members with destructors | one state each **in the order they are declared in the class**, after the bases. Funclet: `mov ecx, [ebp-0x10]; add ecx, offset; jmp ~Member`. The first member of a class without a base has no `add` either. |
+| an initialiser list in another order (`: b(2), a(1)`) | no difference: declaration order |
+| virtual functions | the vtable store comes after the base's constructor and its state store, and before the first member's constructor. Without a base it is the first thing. |
+| plain fields in the initialiser list | their stores sit **between** the member constructors' calls, in declaration order |
+| plain fields assigned in the body | their stores come **after** the last member's constructor and its state store |
+| an empty body, or one that cannot throw | the last base or member gets **no** state. One part only: no frame at all. |
+| a local, a temporary or a `new` in the body | more states after the members', going back to the last member's |
+
+* The states only go up: 0, 1, .., n-1, the first a dword, the rest bytes. A constructor never stores -1.
+  632 of 633 matched constructors have exactly these stores (the other one, 0x005FB9E0, has an array of
+  members and stores left out). Every state goes back to the one before (633 of 633) and the offsets in
+  `this` rise with the state (633 of 633). 22 sources.
+
+**A destructor.**
+
+| The source has | The bytes show |
+| :--- | :--- |
+| bases and members, a body that can throw | (vtable store,) `S=n-1` as a dword, the body, then for each member, last declared first: a byte store one lower and its destructor; `S=-1` and the base's destructor last |
+| an empty body | one state fewer: the member destroyed first needs none. One part only: no frame. |
+| a base or member whose destructor the compiler wrote itself (its class declares none) | that destructor is expanded in place and brings its own states. For a base: after the members a **dword** store of a new number that goes back to -1 (0x00514E00, 0x0052FB20, 0x0052FC40). For a member: a state more, with a second saved pointer at `[ebp-0x10]` and the outer `this` at `[ebp-0x14]` (0x0045D9A0, 0x0042C420). |
+| a base or member whose destructor is inline and cannot throw | the store before it is left out (0x00441130: one store, no `S=-1`) |
+
+* 274 of 300 matched destructors have exactly n-1, .., 0, -1. Of the other 26, 21 start at n-1 and fall with
+  stores left out, and 5 have an expanded destructor of a base or member as in the row above. 15 sources.
+
+**An array of members or a local array** goes through `eh vector constructor iterator` and one state for the
+whole array. Its funclet is `push ~A; push count; push size; (lea or mov) eax, ..; push eax; call eh vector
+destructor iterator; ret`.
+
+### 8. `new`, temporaries, objects by value, `try`
+
+**`new T(args)`.**
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `new A(1)` | `call operator new; add esp, 4; mov [slot], eax; test eax, eax; S=k; je null; .. call A::A`. The state store is the last thing before the jump. Funclet: `mov eax, [ebp-N]; push eax; call operator delete; pop ecx; ret`. |
+| code after it | `S=back` at the join of the two paths |
+| `return new A(1);` | no store after it: the function leaves with the state still set |
+| a class with its own `operator new` and `operator delete` | the same shape; the funclet calls the class's delete |
+| a constructor declared `throw()`, or inline without a call that can throw | **no state**, no frame from this `new` |
+| `new (heap) A(1)` with no matching `operator delete(void*, Heap*)` | no state, no frame |
+| `new (7) A(1)` with a matching delete | a state; funclet `push 7; mov eax, [ebp-N]; push eax; call operator delete; add esp, 8; ret` |
+| `new A[n]` | one state around the `eh vector constructor iterator` call; the funclet frees the memory |
+| `delete p;` | nothing |
+
+In the game, 469 `new` states in matched functions are all stored at the null test (432 ordinary, 37
+placement). 25 sources.
+
+**Temporaries and objects by value.**
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `byval(T(1));` or `byval(mk(1));` | no state: the object is built in the argument's place and the callee destroys it |
+| `T t(1); byval(t);` | a copy constructor call into the argument's place; only `t` has a state |
+| a function that **takes** an object by value | `S=0` as its very first store, before any call; `S=-1; call ~T` at the end; funclet `lea ecx, [ebp+4]` or higher |
+| `return T(1);` or `return mk(1);` | no state: built straight into the caller's place |
+| `T t(1); ..; return t;` | the returned object is **state 0** and the local state 1, so the first store is `S=1`. After the copy: `S=0` (a byte) and `~T` of the local; the function leaves in state 0. Funclet 0 tests a flag: `mov eax, [ebp-N]; and eax, 1; je skip; and [ebp-N], 0xfffffffe; mov ecx, [ebp+4]; jmp ~T`. |
+| a temporary that may not be built (`x ? val(T(1)) : 0`, the right side of `&&`) | the same flag test in its funclet, with `lea ecx, [local]`; the function sets the flag bit when it builds the object |
+
+* A funclet `lea ecx, [ebp+N]` with N positive is not always a parameter. The compiler also puts a local or
+  temporary of a nested block into the place of an argument that is no longer needed (130 of the game's 974
+  local funclets are at a positive offset). A parameter by value has its state set at the very start.
+* 110 funclets in the game test a flag first. 24 sources.
+
+**`try` / `catch`.** The game has none (0 of its 2,737 frames have a try block). For completeness: the function
+gets `push ebp; mov ebp, esp` before the `push -1`, always saves `ebx, esi, edi`, stores `esp` at
+`[ebp-0x10]`, and uses `[ebp-4]` as the state slot. Each `try` takes two states without a funclet (one for
+the block, one for its handlers). The catch block's code is placed right behind the function's `ret` and ends
+`mov eax, <where to go on>; ret`. 12 sources.
+
+### 9. Function-local statics, and one more `/G6` or `/G7` tell
+
+`static A s;` or `static int s = f();` gives `test [guard], 1; jne done; or [guard], 1; S=k; <start it>; S=back`
+with a funclet that clears the guard's bit again. That funclet differs by flag:
+
+| Flag | Funclet | Guard test |
+| :--- | :--- | :--- |
+| `/G7` | `mov eax, [guard]; and al, 0xfe; mov [guard], eax; ret` | `mov eax, 1; test byte ptr [guard], al` |
+| `/G6` | `mov eax, [guard]; and eax, 0xfffffffe; mov [guard], eax; ret` | `mov cl, [guard]; mov eax, 1; test al, cl` |
+
+All 377 static funclets in the game that clear one of the low 16 bits have the `/G7` form (`and al` 359,
+`and ah` 18). The 72 matched functions among them were all matched with `/G7`. So a function with a
+function-local static wants `/G7`. 5 sources, both flags.
+
+### 10. The funclets and the tables behind the function
+
+* In the object file each function has a `.text$x` section: its funclets, then its handler stub
+  `mov eax, <record>; jmp ___CxxFrameHandler`. A `.xdata$x` section holds the unwind map (8 bytes a state:
+  the state to go back to, the funclet) and then the 28-byte record (magic 0x19930520, number of states, the
+  map, the try blocks).
+* In the game all funclets and stubs lie at the end of the code, 0x00709FF8 to 0x007197EB; the records are in
+  `.rdata`. For 1,177 of 1,188 functions with a frame of their own, the funclets are packed one after
+  another in state order and the stub follows the last one.
+* **Funclets come in the order the code was laid out, not in state order.** Nearly always that is the same.
+  It differs for 18 game functions; for 16 of them the funclet order equals the order of the first state
+  stores in the code (the other two could not be read). So when the funclets are out of state order, the
+  compiler moved blocks, and the state numbers still give the source's order (section 4).
+* 1,546 of the 2,737 functions push a handler stub that another function pushes too. The linker folded
+  frames that are identical. Two functions with the same handler address therefore hold the same objects:
+  same destructors, same places in the frame, same nesting.
+
+### 11. Reading a frame off the bytes: a short recipe
+
+1. `reports/eh_frames_pc.json` gives the number of states, what each funclet destroys and `back_to`.
+2. Read the stores to the state slot in order (section 1). The first positive number says which object is
+   built first **in the code**; the numbers themselves say the order **in the source**.
+3. Funclet kinds: `lea ecx, [ebp-N]` a local or temporary; `mov ecx, [ebp-0x10]` (`add ecx, off`) a base or
+   member of `this`; `mov eax, [ebp-N]; push eax; call delete` a `new`; a flag test first, a temporary that
+   may not exist or the returned object; a guard bit cleared, a static.
+4. A state whose `back_to` is another state is inside that one: a nested block, a later declaration in the
+   same block, or a temporary in an expression that uses the outer object's life.
+5. States that go back to the same parent and follow each other are side by side: two statements with a
+   temporary each, two blocks, the arms of an `if`.
+6. Count the stores against the states (section 5) before deciding an object is missing: a store can be gone
+   while the state is still in the table.
+7. If the sizes differ by a whole frame (`A a; g();` is 74 bytes with it and 24 without), go to section 6.
+
+### What stayed unsettled
+
+* Why the first block decides between `push -1` first and `mov eax, fs:[0]` first. The rule is measured
+  (600 of 600 game functions with `sub esp`), not explained. For frames over a page it does not hold as
+  stated: one game function and one test disagree.
+* What asks for the aligned frame (`and esp, 0xfffffff8`) seen in 13 game functions.
+* How many copies of the exit a function with several `return`s gets. Tests gave one or several.
+* `new A[n]` called the plain `operator new` and `operator delete` in these tests (no headers). Whether the
+  game uses the array forms was not looked at.
+* The "no frame" rules of section 6 rest on test compiles and on single game functions named in older rows
+  of these notes, not on a count over the registry.
+* 937 open functions were read only up to their first `ret` (their sizes are not on record). There the walk
+  and width rules hold for 814 of 825 pairs of stores; the 11 others were not looked at one by one.
+
 ## PC build: idioms from the Direct3D context class (rounds 1235, 1236)
 
 All "pc:" (measured on PC functions that VERIFIED; not re-measured on Xbox).
@@ -354,7 +629,7 @@ All "pc:" (measured on PC functions that VERIFIED; not re-measured on Xbox).
 | `lea eax,[edx+1]; mov esi,eax; shl esi,5; sub esi,eax; .. [eax+esi*4]` for element n of an array of 0x7C-byte elements | Plain `block->lights[n].enabled`: the compiler folds the member's offset into the index when offset + array start equals the element size. |
 | `mov [esp+8],0; mov [esp+4],eax; jmp [edx+20Ch]` at the end of a member | An ordinary last statement `vfunc(n, 0);` whose arguments take the same bytes as the member's own: a tail call. With different argument bytes it is `push; push; call [..]; ret N`. |
 | `push args; push obj; call [vtbl+off]` on an interface pointer | COM: the interface is a struct of pure virtual `__stdcall` methods in SDK order (`m_device->SetRenderState(state, value);`). |
-| `fld [esp+8] .. fstp [mem]` for a float argument stored inside an `if`; integer `mov` when the store is unconditional | Both are `member = value;`; nothing to spell. |
+| `fld [esp+8] .. fstp [mem]` for a float copy where an integer `mov` pair is usual | Both are `member = value;`; nothing to spell. In test compiles the copy goes through the FPU when the destination has an index register (`arr[i] = v`) or when two paths join before one store; an `if` around the store alone does not do it. |
 | `mov ecx,[esp+8]; lea eax,[state+idx+4]; mov edx,[eax]; mov [ecx],edx; mov edx,[eax+4]; ..` (address formed first, three loads through it) | A plain three-float struct copied through a **pointer to the source**: `const Vector* from = &block->lights[n].position; *out = *from;`. `*out = block->lights[n].position;` loads the first word with the full address before forming the pointer. |
 | `xor ecx,ecx; mov [eax+8],ecx; mov [eax+4],ecx; mov [eax],ecx` | `out->x = out->y = out->z = 0.0f;` (the chain stores right to left). |
 | `mov [g],eax` after `test eax,eax; je Z; mov ecx,eax; call init` with the rest of the function emitted twice | The made-on-first-use shape also appears for a plain create: `g = memory ? ((T*)memory)->Init() : 0; Use(this); return g;`. |
@@ -452,10 +727,10 @@ the same registers for the same source. When a near miss differs only in registe
 | `fcom; ...; mov [x], ...` that stores the value it already had (0x004E6AD0, 0x004CD230) | A conditional that assigns the member to itself: `m_v = (1.0f < m_v) ? m_v : 1.0f;`. `if (m_v <= 1.0f) m_v = 1.0f;` drops the self-store. |
 | `new (heap) T(this)` with no exception frame (0x0057DCE0) | The placement `operator new(size, heap)` has **no matching `operator delete`** declared. Declaring one, even empty, adds the frame. |
 | `dynamic_cast` of a looked-up handle with the look-up called first and one `add esp, 0x1c` (0x0050C2D0, 0x0050C2A0) | The looked-up pointer goes into a local (or an inline template helper) before the cast. Written inside the cast, the cast's own arguments are pushed first. |
-| `and edx, 0xf; cmp dl, 1` on a 4-bit field where yours shifts or masks differently (0x0049ACB0) | A **signed** bit-field (`int m_Kind : 4`), compared as `1 == x->m_Kind`. The order of the two sides changed the bytes too; the permuter found both. |
+| `and edx, 0xf; cmp dl, 1` on a 4-bit field where yours shifts or masks differently (0x0049ACB0) | A bit-field compared as `1 == x->m_Kind`, the constant on the left. It is the order that does it: `field == 1` gives `and dl, 0xf`, one byte shorter. `int` and `unsigned` fields give the same bytes here (measured 13 December, see "Bit-fields wider than one bit"). |
 | A constant kept in a register (`or ebp, -1` for two `-1` stores) loaded **just before its first use**, where yours loads it many stores earlier (0x00573870, the last 64 bytes of a 1,059-byte constructor) | The members from that first use on are **one sub-object with its own inline constructor** (`struct Field40C { ...; Field40C() : a(0), b(0), c(0xFFFFFFFF), d(-1.0f), e(-1) {} };`). As plain members of the class, the compiler hoists the load to the top of the straight run of stores. Try the groupings around the first use: here +0x40C..+0x418 gave 1059/1059, +0x410..+0x418 gave 1044 and +0x408..+0x418 gave 1050. |
 | Every byte matches but check says an address in the exception frame `could not be tied` (0x00573870) | A destructor called from an unwind step belongs to a class with a plain name. Name that class for the destructor's address (`Class_00571570` for the base whose destructor the first unwind step jumps to) and say in a comment what the type information calls it. |
-| A bitset loop that clears words with `mov [p], 0` in a counted loop (0x004A17C0) | A plain `for` over the words; MSVC 7.1 does not turn it into `rep stosd`. |
+| A bitset cleared with `rep stosd` after `add ecx, 0x1f` / `shr ecx, 5` / `je` (0x004A17C0) | A plain `for` over the words with the count in a local: the compiler turns that fill into `rep stosd`. It stays a counted loop of `mov [p], 0` only when the count or the pointer is read from a member each time round (see "Loops that are not there any more"). |
 
 ### What stops a final call from becoming a jump (probed, December 2026)
 
@@ -547,6 +822,8 @@ What to know when writing one:
   the callee's code. `__declspec(noinline)` keeps it a call. Never write `__fastcall`.
 * **The callee** needs a caller below it in the same file: a `static` function nobody calls is not
   compiled at all. One real caller was enough here; when a register differs, add the game's other callers.
+* How many arguments travel in registers is the compiler's choice: 0x00493510 gets one of its three in
+  `edx`; a small test helper gets all three (`ecx`, `edx`, `eax`) and is reached with a jump.
 * So a callee and its callers are one piece of work. Match the callee first, then every caller reuses
   its body.
 * Others had found the caller half already: 22 matched functions call such a callee, each with a
@@ -565,6 +842,1551 @@ What to know when writing one:
 * Neither changes anything else about a function: a near miss that is about the order of instructions,
   or a register inside one function, is not helped.
 
+### Reading a float comparison off the bytes
+
+Measured on 13 December 2026 by compiling every operator in four uses (an `if` with a store, `if`/`else`,
+an early return, a value picked with `?:`) and five pairs of operands: 120 compiles, no exceptions. After
+`fnstsw ax` the mask and the jump say which operator the source had:
+
+| The source has | Jump over the body when it is false | Jump away when it is true (`if (x) return;`, the left side of `\|\|`) |
+| :--- | :--- | :--- |
+| `a < b` | `test ah, 5` / `jp` | `test ah, 5` / `jnp` |
+| `a <= b` | `test ah, 0x41` / `jp` | `test ah, 0x41` / `jnp` |
+| `a > b` | `test ah, 0x41` / `jne` | `test ah, 0x41` / `je` |
+| `a >= b` | `test ah, 1` / `jne` | `test ah, 1` / `je` |
+| `a == b` | `fucompp`, `test ah, 0x44` / `jp` | `test ah, 0x44` / `jnp` |
+| `a != b` | `fucompp`, `test ah, 0x44` / `jnp` | `test ah, 0x44` / `jp` |
+
+* **The left side is the one loaded.** `fld a` then `fcomp b`: the compiler does not swap the two to suit
+  itself, so `a < b` and `b > a` are different bytes, and so are `a < b` and `!(a >= b)`. (`==` and `!=` load
+  both, the right side first, then `fucompp`.)
+* **Except when one side is an `int`.** The int is the one loaded, whichever side it is on: `if (x < p->n)` is
+  `fild n; fcomp x` with the mask and jump of `>`. Read such a compare the other way round.
+* The exception is a value picked between two things already on the float stack (an inline minimum or
+  maximum): there the one that stays loaded can come first. Read the mask and the jump, then see which value
+  is kept on each path.
+* `==` or `!=` against a constant other than zero is not a float compare at all: `cmp dword ptr [mem],
+  0x41200000` with `jne` or `je`.
+* This is how 0x0054C6E0 went from 207 to 538 of 538 bytes. Its inline maximum is "first less than second,
+  then the second, else the first" (`test ah, 5` / `jp` on the first), and its inline clamp tests "at or
+  above the low end and at or below the high end" (`test ah, 1` / `jne`, then `test ah, 0x41` / `jnp`) before
+  it picks "above the high end, then the high end, else the low end". Written with `>` and `<` the other way
+  round, the same clamp is 331 bytes away.
+
+### When two locals share stack space
+
+A function's frame can be smaller than its locals add up to: the compiler puts two of them in the same
+slot. Measured the same day with two address-taken vectors (12 bytes each):
+
+| Where the two are | Frame |
+| :--- | ---: |
+| the same block, one after the other | 24 |
+| two sibling blocks, `{ a } { b }` | **12** |
+| each in its own inline function | **12** |
+| two temporaries | **12** |
+| one in a nested block, the other in the block around it (either order) | 24 |
+| one in an inline function, the other in the caller | 24 |
+| a temporary and a named local | 24 |
+
+So a slot is shared only between two things that are both out of the function's own scope: two sibling
+blocks, the locals of two different expanded functions, or two temporaries. A local of the function itself
+never shares, however short its life.
+
+Use it backwards. When the game's frame is one local smaller than yours, two of your locals belong in
+sibling blocks or in two helpers that are expanded in place. 0x0054EAD0 was 406 of 417 bytes with a frame
+of 0x28 against the game's 0x1C: the closest point and the test vector share +0x14 in the game. With the
+part that finds the closest point in one `__forceinline` member and the part that tells which side the
+heading is on in another, it matches. (A member defined in the class is not always expanded; when the
+bytes show no call, write `__forceinline`.)
+
+### When the stack is cleaned up after a call
+
+The caller of a `__cdecl` function takes the arguments off the stack (`add esp, N`), and the compiler
+often waits and does several calls' worth at once. Where it waits says how the source was written.
+Measured on 13 December 2026:
+
+| The source | What comes out |
+| :--- | :--- |
+| `v2(x, 1); v2(x, 2); v2(x, 3);` | three calls, then one `add esp, 0x18` |
+| `int r = a2(x, 1); v2(r, 2);` (the result in a local, used in the next statement) | two calls, then one `add esp, 0x10` |
+| `v2(a2(x, 1), 2);` (the call inside the other call's arguments) | `call; add esp, 8; call; add esp, 8` |
+| a `__cdecl` call, then a member call | cleaned up before the member call |
+| a `__cdecl` call, then an `if` or a loop | cleaned up before the branch |
+
+So one `add esp` after two calls where the first feeds the second means two statements with a local
+between them, and an `add esp` between them means one nested expression.
+
+### Two arms that end the same way are given one ending
+
+When both arms of an `if` or a `?:` end in the same instructions, the compiler keeps one copy after the
+join, and lifts an instruction both arms start with above the branch. The sign in the bytes: something
+pushed before the conditional jump that neither arm seems to own yet, two short arms, and one long shared
+tail. The source has the whole tail in each arm, usually because each arm calls an inline helper that ends
+the same way.
+
+0x0056A580 (the script command `CameraManager::Request_ObjectControl`) finds an object by number or by
+name and casts it. Written as one lookup picked with `?:` and one cast after it, it stayed at 59 of 78
+bytes whatever was tried: the cleanup came out as `add esp, 8` and `add esp, 0x14` where the game has one
+`add esp, 0x1C`. Written as two inline helpers, one that looks up by number and casts and one that looks
+up by name and casts, with `?:` choosing between them, it matches: each arm then holds a lookup and a
+cast in one statement, the two casts are identical, and the compiler folds them into one.
+
+### /G6 or /G7: one more way to tell
+
+Comparing two values that are both on the float stack, `/G7` pops both in the compare (`fcompp`) and `/G6`
+compares, reads the flags and pops afterwards (`fcomp st(1)`, `fnstsw ax`, `fstp st(0)`), two bytes longer.
+Seen in all eleven variants of 0x0054CD70 that were compiled both ways. A helper that compiles your file
+for a side-by-side view must use the flag the checker settled on, or it shows differences that are not
+there.
+
+### A store to a global holds later reads back, unless the global is file-local
+
+Between two calls the compiler moves an integer instruction that is ready up into the wait behind a slow
+float instruction (`fmul`, `fcos`). One thing stops it: a read through a pointer never moves above a store
+it might overlap. A store to an ordinary global might overlap anything. A store to a `static` global whose
+address is taken nowhere in the file cannot, and the read moves past it.
+
+Found on 13 December 2026 from 0x0040B2C0 and its twin 0x0040B270, which store two angles and their
+cosines. The game reads the second text and pushes it before the first angle is stored. About 200
+compiles, `/G6` and `/G7` always agreeing:
+
+| The four floats are declared | Where `mov ecx,[esi+8]; push ecx` lands |
+| :--- | :--- |
+| `extern`, `extern "C"`, defined without `static`, in an unnamed namespace, static members of a class | after the stores (50 of 68 bytes) |
+| `static` at file level, or members of one `static` struct object | right after `fmul`, above the stores: **the game** |
+| `static`, but `&` taken of one anywhere in the file, or one passed by reference | below the store of that one |
+| elements of a `static` array | after the stores (an array counts as address-taken) |
+
+It holds for integer stores as well as float ones. So when your instructions are the game's but a read
+or a push sits on the wrong side of a store to a global, declare that global `static` in the file
+(`static float DAT_007B8FE8;`). The checker still ties a static `DAT_` variable to its address: swapping
+two of the names makes the check fail.
+
+The same holds for a plain read of a global. 0x004223F0 calls a function and then reads a global: declared
+`extern`, the compiler copies the call's result out of `eax` first; file-local, it reads the global first, as
+the game does. **The portal's starter code now offers every reading a second time with its globals
+file-local** (`disasm_synth.file_local_data`), so `agent.py packet` and the easy pass try it by themselves.
+Tried on the 1,169 open PC functions of up to 160 bytes below 0x00650000, that alone matched functions the
+plain starter does not (0x0048D470, 0x00636A90, 0x0047BFB0, 0x005776B0 among them).
+
+**Which register a value that is read and pushed at once goes in** says where it was written:
+
+| The source | Register |
+| :--- | :--- |
+| the read written inside the call, `f(argv[2])` | a scratch register: `eax` for the first call, `ecx` for the second |
+| a named local of any type, or the parameter of an inline helper | the callee-saved register the pointer was in (`mov esi,[esi+8]`), when the pointer is not needed again |
+| a named local while the pointer is still needed | scratch, but `eax` |
+
+`eax` and then `ecx` means both reads are written inside their calls in the function's own body: no
+locals, no inline helper taking the text.
+
+### The order of two instructions that do not depend on each other
+
+Inside one stretch of code with no jump in it, the compiler sorts the instructions again from what each
+needs and from how slow it thinks each one is. **The order of two independent statements in the source
+does not show**: about 40 pairs were swapped and every pair gave the same bytes. The one exception is a
+store followed by a read that might touch the same memory; those keep the source's order (see the section
+above).
+
+What does change the order is how slow the compiler takes a float instruction to be. After a slow one it
+moves ready integer instructions in front of whatever waits for the result. And **the same
+`fmul dword ptr [address]` counts as slower or quicker by what the address is**:
+
+| The float instruction before the compare reads | Order |
+| :--- | :--- |
+| a float literal (`* 0.125f`, `/ 8.0f`) | the integer `and` first, then `fcomp` |
+| a `const` whose value this file gives (`static const`, a const table) | `and`, then `fcomp` |
+| a member, or an argument on the stack | `and`, then `fcomp` |
+| a global whose value the compiler cannot see (`extern float`, `extern const float`, a non-const `static`) | `fcomp`, then `and` |
+| nothing (no arithmetic before the compare), or `fchs` | `fcomp`, then `and` |
+
+Found on 13 December 2026 from 0x0054CD70 (the car AI's check for being stuck), which was 6 bytes short
+for exactly this: the game compares first and masks the sign bit after. About 900 compiles. Changing the
+helpers, the scopes, the keywords, the statement order and every switch left the order alone; reading the
+0.125 as a variable (`extern const float DAT_00746134;`) gave the game's.
+
+So when two neighbouring instructions are swapped and everything else is the game's, do not reorder
+statements. Look at the float instruction just before: if it reads a constant from an address, declare that
+address as an `extern const float` and use it by name instead of writing the number. The effect is relative:
+one more or one fewer integer instruction in the same stretch can flip it as well, so check by compiling.
+
+Every table in the sections above is checked by `portal/tests/test_compiler_facts.py`, which compiles
+each case again wherever the compiler can run.
+
+### Bit fields, flags and integer arithmetic
+
+Measured on 13 December 2026 with cl 13.10.3052 under both flag rows (`/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4` and
+the same with `/G6`): 292 compiles, about 5,500 small functions. Every rule was then looked for in the
+9,956 matched PC functions that have their own source (6,027 matched on the `/G6` row, 3,929 on `/G7`).
+"Compiles" below counts test functions; "corpus" counts matched game functions or instructions in them.
+Each rule is checked by `portal/tests/test_bits_and_ints.py` (45 tests), which compiles the cases again
+wherever the compiler can run.
+
+The first thing to take from this section: **most of what looks like a different way of writing a flag or
+an increment is the flag row, not the source.** Settle `/G6` or `/G7` first, then read the source off the
+bytes.
+
+#### 1. /G6 or /G7, told from integer code
+
+Same source, two rows. Seen in every test compile of the form; the corpus columns count instructions.
+
+| The source | `/G7` | `/G6` | Corpus `/G7` | Corpus `/G6` |
+| :--- | :--- | :--- | ---: | ---: |
+| `x++`, `x += 1` on a register | `add eax, 1` | `inc eax` | 1,646 `add/sub r,1`; real `inc/dec r`: 4, all inside signed `% 2^n` | 796 `inc/dec`; 0 `add/sub r,1` |
+| the same on a member or global | `add dword ptr [m], 1` | `inc dword ptr [m]` | 310; 0 `inc [m]` | 20 `inc/dec [m]`; 0 real `add [m],1` |
+| `x--` on a register or through a pointer | `add ecx, -1`, `add dword ptr [ecx+4], -1` | `dec` | 92 + 86; 0 `sub [reg+N],1` | 0 |
+| `x--` on a global or a stack local | `sub dword ptr [G], 1`, `sub dword ptr [esp+N], 1` | `dec` | 22 + 20 | 0 |
+| `x * 2`, `x << 1` after another step | `add eax, eax` | `shl eax, 1` | 467 `add r,r`; 0 `shl r,1` | 10 `shl r,1`; 6 `add r,r` |
+| `x * 7`, `x * 100`, `x * 1000` | `lea`/`sub`/`add`/`shl` chain | `imul eax, eax, 7` | 13 real `imul r,r,N`, every N is 6000 or more | 23 |
+| `if (m == 0)`, `if (m < 0)`, member with an offset | `cmp dword ptr [ecx+4], 0` | `mov eax, [ecx+4]` / `test eax, eax` | 1,833 `cmp [reg+N],0` (stack slots not counted) | 0 byte or dword `cmp [reg+N],0`; 1,443 load + `test` |
+| `if (flags & 0x80)` (bit 7 of a byte) | `test byte ptr [m], 0x80` | `mov al, [m]` / `test al, al` / `js` | 17 | 0 |
+| `if (flags & 0x200)` on a dword | `test byte ptr [m+1], 2` | `mov eax, [m]` / `test ah, 2` | 1 `test ah` (a local copy, see 2) | 34 |
+| `if (flags & 0x20000)` on a dword | `test byte ptr [m+2], 2` | `test dword ptr [m], 0x20000` | 0 dword tests in 326 | 14, all in libpng 0x006B8290..0x006BC960 |
+| `flags \|= 0x200` on a dword | `or byte ptr [m+1], 2` | `or dword ptr [m], 0x200` | 0 dword `or`/`and` of one bit above bit 6 | 8 |
+| two bits changed at once in a dword | `and al, 0xFD` / `or al, 1` | `and eax, 0xFFFFFFFD` / `or eax, 1` | | |
+| `return a == b;` (two ints) | `xor edx,edx; cmp; sete dl; mov al,dl` | `sub eax,[b]; neg eax; sbb eax,eax; inc eax` | | |
+| a bit-field or `unsigned char` read into an `int` | `mov al, [m]` / `and eax, 1` | `xor eax, eax` / `mov al, [m]` / `and eax, 1` | | 10 |
+| a run-time value stored in a bit-field | `xor dl, [m]` / `and dl, 2` / `xor [m], dl` | `mov al, [m]` / `xor dl, al` / `and dl, 2` / `xor al, dl` / `mov [m], al` | | |
+
+Exceptions found, all checked:
+
+* `/G6` does compare in memory when the address is a bare register (`cmp dword ptr [ecx], 0`; corpus 72)
+  and for every 16-bit compare (`cmp word ptr [m], 0`; corpus 24). Two more corpus cases use an index.
+* `/G7` does use `imul r, r, N` when the chain would be too long: 6000, 7777, 10000, 18000, 100000 in test
+  compiles (1000 is still a chain of 8). 59 constants up to 3600 compiled, none with `imul`.
+* Bytes that are really a jump table (or the filler after a function) decode as `inc`/`dec`/`imul`/`add`:
+  37 of the 41 `/G7` "inc/dec" hits, two `/G7` `imul` hits (0x004A6AF0, 0x0069E270) and the one `/G6`
+  `add [m], 1` hit (0x006B8290) are that. The other 4 `/G7` hits are the signed `% 2^n` form.
+* When the function already has the constant 1 in a register, the increment is `add [m], edi` (corpus
+  0x00413B10, 0x00414120, 0x00596AA0, 0x006DE310), and a one-bit set is `or byte ptr [m], bl`
+  (0x005503E0, 0x005CCD30).
+
+`x++`, `++x`, `x += 1` and `x = x + 1` give the same bytes (4 spellings x 2 rows, and 4 spellings of the
+decrement). The source cannot be told apart; do not spend tries on it.
+
+#### 2. One-bit flags
+
+A one-bit bit-field and a plain flag word tested with `&` give **the same bytes** for a test, a set and a
+clear. What shows is the size of the declared type, not "bit-field or mask". Compiles: 55 declarations
+(`bool`, `unsigned`, `int`, `unsigned char`, `char`, `unsigned short`, `short` bit-fields and `unsigned`,
+`int`, `unsigned short`, `unsigned char` flag words, bit 0 to 31) x 13 operations x 2 rows = 1,430
+functions.
+
+| The source has | `/G7` bytes | Notes |
+| :--- | :--- | :--- |
+| `if (p->flag)`, `if (p->f & 4)`, any type | `test byte ptr [m + bit/8], 1 << bit%8` / `je` | 7 bit positions x 3 kinds, no exception. `/G6`: see table 1. |
+| `if (!p->flag)` | the same with `jne` | |
+| `p->flag = true`, `f \|= 4`; `bool`, `char`, `short` typed | `or byte ptr [m], 4` | |
+| the same; `int` or `unsigned` typed, bit 0..6 | `or dword ptr [m], 4` (`83 49 xx 04`) | bit 7 and up: `or byte ptr [m+k], ..` |
+| `p->flag = false`, `f &= ~4` | `and byte ptr [m], 0xFB` / `and dword ptr [m], 0xFFFFFFFB` | same split |
+| `p->flag = b` (run-time `bool` or `int`) | `[shift b]` / `xor b, [m]` / `and b, mask` / `xor [m], b` | the xor-and-xor merge. The unit's top bit: `mov old,[m]` / `and old,0x7F..` / `shl b,N` / `or` / `mov [m]` |
+| `if (b) f \|= 4; else f &= ~4;` | `test dl,dl` / `je` / `or ..` / `ret` / `and ..` | a branch, two endings |
+| `f = (f & ~4) \| (b ? 4 : 0)` | `neg edx` / `sbb edx,edx` / `and edx,4` / `or` / `mov [m]` | |
+| `p->flag = !p->flag` (bit-field) | `mov eax,[m]` / `mov edx,eax` / `not edx` / `xor edx,eax` / `and edx,mask` / `xor edx,eax` / `mov [m],edx` | 7 instructions |
+| `f ^= 0x200` (flag word) | `xor dword ptr [m], 0x200` | not narrowed to a byte, on either row |
+| `p->flag = q->flag`, unsigned or `bool` | `mov eax,[q]` / `xor eax,[p]` / `and eax,mask` / `xor [p],eax` | |
+| the same, `int flag : 1` (signed) | `mov eax,[q]` / `shl eax,k` / `sar eax,k` / then the same | the shift pair is the sign |
+| `return p->flag;` from a `bool` function, `bool` field | `mov al,[m]` / `shr al,k` / `and al,1` | bit 0: no `shr`; bit 7: no `and` |
+| `if (p->flag) return false; return true;` | `mov al,[m]` / `shr al,k` / `not al` / `and al,1` | |
+| `return p->flag;` as `int`, `unsigned` field | `mov eax,[m]` / `shr eax,k` / `and eax,1` | |
+| `return p->flag;` as `int`, `int flag : 1` | `mov eax,[m]` / `shl eax,31-k` / `sar eax,31` | the value is 0 or -1 |
+| `if (!p->b) { p->b = true; .. }`, `if (p->a) p->b = true;` | `mov al,[m]` / `test al,2` / `jne` / `or al,2` / `mov [m],al` | test and set of one unit with nothing between: the set is done in the register |
+
+You see this, write that:
+
+| The game has | Write |
+| :--- | :--- |
+| `or dword ptr [m], 4` (bit 0..6) | An `unsigned`/`int` bit-field or flag word. A `bool x : 1` cannot give it. |
+| `or byte ptr [m], 4` where `[m]` is the first byte of the flags | A `bool`/`unsigned char` bit-field or a byte flag member (or a `short` one). On `/G7` an `unsigned` one would have been a dword `or`. |
+| `or byte ptr [m+1], 2` on `/G7` | Either type; look at how bit 0..6 of the same flags are set elsewhere. |
+| `or dword ptr [m], 0x200` (four-byte constant) | The `/G6` row and a dword flags member. |
+| `test dword ptr [m], imm32` on a `/G7` function | The mask has bits in two different bytes (`f & 0x101`). One bit never gives it. |
+| `xor/and/xor` against the member | A bit-field assigned a run-time value. A flag word needs `if/else` or `neg/sbb` to do the same. |
+| `shl r,k` / `sar r,k` before a bit-field is used | The field is signed (`int x : n`). |
+| `mov al,[m]` / `test al,al` / `js` on a `/G7` function | The flags were copied to a local first (`unsigned char v = m_Flags; if (v & 0x80)`), corpus 0x0049E4D0. Same for `mov eax,[m]` / `test ah, 9` (0x004B6920). |
+| `or al, 2` / `mov [m], al` after a `test al, ..` | The set sits right after a test of the same flags, in one `if`. |
+| `or byte ptr [m], bl` | A plain set; `bl` already holds the same constant for another use. |
+
+Corpus, source by source (`corpus_bits.py` reads the bit-field declarations out of each matched source):
+69 statements `field = true/false` on one-bit fields in matched functions. 34 are the single instruction
+the table gives. 35 are merged with a neighbour or done in a register after a test; the 8 functions behind
+them were read and all follow the rules of this section and the next. None has the other operand size.
+48 conditions on one-bit fields: 32 are the byte test, 16 read the bit as a value (`shr`/`and`).
+
+#### 3. Bit-fields wider than one bit
+
+Compiles: 44 declarations x 14 operations x 2 rows = 1,120 functions (3 and 6 bits, at the bottom, the
+middle and the top of `unsigned`, `int`, `unsigned char`, `signed char`, `unsigned short`, `short`).
+
+| The source has | Bytes (`/G7`) |
+| :--- | :--- |
+| `return p->f;` unsigned | `mov eax,[m]` / `shr eax,pos` / `and eax,mask` (bottom field: no `shr`; top field: no `and`) |
+| `return p->f;` signed | `mov eax,[m]` / `shl eax,32-pos-width` / `sar eax,32-width` |
+| `if (p->f == 2)` | `mov eax,[m]` / `and al,mask<<pos` / `cmp al,2<<pos` : compared in place, never shifted. Signed and unsigned alike. |
+| `if (2 == p->f)` | `and eax,mask` / `cmp al,..` : the `and` is on the whole register, one byte longer |
+| `if (p->f == 0)`, `if (p->f)` | `test byte ptr [m+k], mask` |
+| `if (p->f > 2)` unsigned | `and al,mask` / `cmp al,2<<pos` / `jbe` |
+| `if (p->f > 2)` signed | `and al,0xFC` / `shl eax,k` / `cmp eax,0x40000000` / `jle` |
+| `if (p->f == v)`, two compares of one field, `switch (p->f)` | the field is taken out first (`shr`/`and`, or `shl`/`sar`), then `cmp` |
+| `p->f = 0` | `and dword ptr [m], ~mask` |
+| `p->f = 7` (all ones, unsigned) | `or dword ptr [m], mask` |
+| `p->f = 3` (anything else) | `mov eax,[m]` / `and al,0xEF` / `or al,0x0C` / `mov [m],eax`: only the bits that must change (`/G6`: `and eax,0xFFFFFFEF` / `or eax,0x0C`) |
+| `p->f = v` | `lea eax,[edx*4]` / `xor eax,[m]` / `and eax,mask` / `xor [m],eax` (top field: `and`/`shl`/`or`/`mov`) |
+| `p->f++` | `lea edx,[eax+1]` / `xor edx,eax` / `and edx,7` / `xor edx,eax` / `mov [m],edx` |
+
+Reading it backwards: `and al, 0x3F` / `cmp al, 2` is a field compared with a constant written
+`field == 2`; `and eax, 0xF` / `cmp al, 1` is `1 == field`. The existing row on 0x0049ACB0 credits the
+signed type and the order; in test compiles the order alone does it, and `int` and `unsigned` fields give
+the same bytes for one equality test (2 declarations x 4 forms). The sign shows only where the value is
+needed: a `<`/`>` test, two compares, a `switch`, a copy.
+
+#### 4. Several fields stored in a row
+
+Compiles: 4 base types x 24 cases x 2 rows, and 4 flag-word types x 32 cases x 2 rows = 414 functions.
+
+* Constant stores to bit-fields of **one storage unit** are merged into one operation, in whatever order
+  they are written: `a = 1; b = 1;` and `b = 1; a = 1;` and `a = b = 1;` are all `or dword ptr [m], 3`.
+* All true: one `or`. All false: one `and`. Mixed: `mov r,[m]` / `and` / `or` / `mov [m],r`.
+* The merge goes across an unrelated store between them. `/G7`: `or [m], 3` then the other store. `/G6`:
+  `mov eax,[m]` / `or eax,3` / the other store / `mov [m],eax`. So a load and a store of the flags with a
+  foreign store between them is the `/G6` row, not a local variable.
+* A call between them stops the merge: two separate `or`s.
+* `bool` and `char` bit-fields live in **one byte each unit**; fields in two bytes are two byte
+  instructions (`mov al,1` / `or [m],al` / `or [m+1],al`). `unsigned` fields in two bytes of one dword
+  are one `or dword ptr [m], 0x101`.
+* A constant and a run-time value in one unit: the xor-and-xor merge, then `or al, 1`, one store.
+* Flag words do the same: `f |= A; f |= B;` is `f |= A | B`; `f &= ~A; f |= B;` is `f = (f & ~A) | B`.
+* `if (a || b)` on two one-bit fields is one `test byte ptr [m], 3`. `if (a && b)` is `mov al,[m]` /
+  `test al,1` / `je` / `test al,2` / `je`.
+* `(f & (A|B)) == A` is `mov eax,[m]` / `and al,3` / `cmp al,1`; `== (A|B)` is `and eax,3` / `cmp al,3`.
+
+Corpus: 0x005A3A80 (`m_Flag2 = 0; m_Flag3 = 0; m_Flag4 = 0;` is one `and byte ptr [esi+0x60], 0xE3`),
+0x0060B330 (a constructor's 27 fields become a handful of `and`/`or`), 0x0060A250 (test then clear in
+`al`).
+
+#### 5. Byte or dword access to the same flags: what decides
+
+1. **The flag row first.** On `/G7` one bit is always touched through its own byte, whatever the
+   declaration. `test dword ptr [ecx+0x170], 0x8000` and `or dword ptr [m], 0x200` are `/G6` forms.
+2. **Then the type's size**, and only for bits 0..6 of a set or clear: `or dword ptr [m], 4` says a 4-byte
+   type; `or byte ptr [m], 4` says a 1- or 2-byte type.
+3. **A mask across two bytes** (`0x101`, `0x18000`) is the one thing that gives a dword (or word) test or
+   `or`/`and` on `/G7`. Two bits in one upper byte (`0x8100`) stay a byte: `test byte ptr [m+1], 0x81`.
+4. `^=` is never narrowed: `xor dword ptr [m], 0x200`, `xor word ptr [m], 0x200` say the member's size.
+5. A `short`-typed field: `or word ptr [m], 0x101` when the mask spans both bytes, bytes otherwise.
+
+#### 6. A comparison as a 0-or-1 value; bool returns
+
+Compiles: 52 expressions x 7 uses x 2 rows = 728 functions, plus 32 probes. `x` is an `int` member.
+
+| The source has | Bytes (`/G7`) |
+| :--- | :--- |
+| `return x != 0;`, `return !!x;`, `return x ? 1 : 0;` (bool or int function) | `xor eax,eax` / `cmp [m],eax` / `setne al` |
+| `if (x != 0) return true; return false;`, `return x ? true : false;` | `cmp [m],0` / `setne al` : no `xor` |
+| `return x == 5;` | `xor eax,eax` / `cmp [m],5` / `sete al` |
+| `return a == b;` two members, signed | `mov eax,[a]` / `xor edx,edx` / `cmp eax,[b]` / `sete dl` / `mov al,dl` (`int` function: `mov eax,edx`) |
+| `return ua < ub;` unsigned | `mov eax,[a]` / `cmp eax,[b]` / `sbb eax,eax` / `neg eax` |
+| `return ua >= ub;` | `cmp` / `sbb eax,eax` / `add eax,1` (`/G6`: `inc eax`) |
+| `if (ua < ub) return true; return false;` | `cmp` / `setb al` (`seta`, `setae`, `setbe` likewise) |
+| `return f() != 0;` (the value is already in `eax`) | `neg eax` / `sbb eax,eax` / `neg eax` |
+| `return f() == 0;`, `return !f();` | `neg eax` / `sbb eax,eax` / `add eax,1` (`/G6`: `inc eax`) |
+| `if (f()) return true; return false;`, `g(f() != 0)`, `m_Bool = f() != 0;` | `test eax,eax` / `setne al` |
+| `return true;` / `return false;` in a `bool` function | `mov al,1` / `xor al,al` |
+| `return 1;` / `return 0;` in an `int` function | `mov eax,1` / `xor eax,eax` |
+| `return a && b;` in a `bool` function | branches, then `mov eax,1` / `xor eax,eax` : the full register |
+| `if (a && b) return true; return false;` | branches, then `mov al,1` / `xor al,al` |
+| `return m_Bool;` | `mov al,[m]` (`int` function: `movzx eax, byte ptr [m]`) |
+| `return !m_Bool;` | `xor eax,eax` / `cmp byte ptr [m],al` / `sete al` |
+| `return (f & C) != 0;`, `return !!(f & C);`, `(f & C) ? 1 : 0` | `mov eax,[m]` / `shr eax,8` / `and eax,1` |
+| `if (f & C) return true; return false;` | `mov eax,[m]` / `shr eax,8` / `and al,1` |
+| `if (f & C) return false; return true;` | `shr eax,8` / `not al` / `and al,1` |
+| `return (f & C) == C;` | `and eax,C` / `xor ecx,ecx` / `cmp eax,C` / `sete cl` / `mov al,cl` (`/G6`: `sub`/`neg`/`sbb`/`inc`) |
+
+So: `mov al,1` and `xor al,al` mean a `bool` (or `char`) result; `mov eax,1` in a `bool` function means a
+`&&`/`||` expression was returned directly. `and al,1` at the end means `if (..) return true; return
+false;`, `and eax,1` means the expression was returned. Corpus: 585 matched functions contain
+`mov al, 1`; the source of all 585 has a `bool` or `char` in it. `xor r,r` / `cmp` / `setcc`: 160 on
+`/G7`, 29 on `/G6`. `neg r` / `sbb r,r`: 54 and 19.
+
+#### 7. Multiply, divide, remainder
+
+Compiles: 884 functions. `int` and `unsigned` give the same bytes for every multiplication (232 pairs).
+
+| The source has | Bytes |
+| :--- | :--- |
+| `x * 3`, `* 5`, `* 9` | `lea eax,[ecx+ecx*2]` (`*4`, `*8`) |
+| `x * 7` | `/G7`: `lea eax,[ecx*8]` / `sub eax,ecx`. `/G6`: `imul eax,eax,7` |
+| `x * 10` | `lea eax,[ecx+ecx*4]` / `add eax,eax` (`/G6`: `shl eax,1`) |
+| `x * 100` | `/G7`: `lea eax,[ecx+ecx*2]` / `lea eax,[ecx+eax*8]` / `add eax,eax` / `add eax,eax`. `/G6`: `imul eax,eax,0x64` |
+| `x * 16`, `x << 4` | `shl eax,4`. `/G7` writes a shift by 1, 2 or 3 as `add r,r` repeated, or `lea` |
+| `x / 2` signed | `cdq` / `sub eax,edx` / `sar eax,1` |
+| `x / 8` signed | `cdq` / `and edx,7` / `add eax,edx` / `sar eax,3` |
+| `x / 8` unsigned, `x >> 3` unsigned | `shr eax,3` (`x >> 3` signed: `sar eax,3`) |
+| `x / 10` signed | `mov eax,0x66666667` / `imul ecx` / `sar edx,2` / `mov eax,edx` / `shr eax,31` / `add eax,edx` |
+| `x / 10` unsigned | `mov eax,0xCCCCCCCD` / `mul ecx` / `mov eax,edx` / `shr eax,3` |
+| `x % 10` signed | `cdq` / `mov ecx,10` / `idiv ecx` / `mov eax,edx` : a real divide, no reciprocal |
+| `x % 10` unsigned | `xor edx,edx` / `mov ecx,10` / `div ecx` |
+| `x / 10` and `x % 10` both used | one `idiv` (or `div`) for both, corpus 0x0052BB80 |
+| `x % 8` signed | `and eax,0x80000007` / `jns +5` / `dec eax` / `or eax,0xFFFFFFF8` / `inc eax` (also on `/G7`) |
+| `x % 8` unsigned | `and eax,7` |
+| `x / y`, `x % y` | signed: `cdq` / `idiv`. unsigned: `xor edx,edx` / `div` |
+| a `short` or `char` divided | widened first (`movsx`, `movzx`); `unsigned short / 2` is `shr`, `unsigned short / 10` uses the signed constant (it is an `int` by then) |
+
+Reciprocal constants seen (signed: constant, then `sar edx,n`; `+` means an `add edx,ecx` first):
+3: `55555556`, none. 5: `66666667`, 1. 7: `92492493` +, 2. 10: `66666667`, 2. 60: `88888889` +, 5.
+100: `51EB851F`, 5. 1000: `10624DD3`, 6. Unsigned (`mul`, then `shr eax,n`): 3: `AAAAAAAB`, 1.
+5: `CCCCCCCD`, 2. 10: `CCCCCCCD`, 3. 60: `88888889`, 5. 100: `51EB851F`, 5. 1000: `10624DD3`, 6.
+
+The sign of the operand shows as: `cdq` or `sar` or one-operand `imul` or `idiv` (signed) against `shr` or
+`mul` or `xor edx,edx` / `div` (unsigned). Division forms are the same on both rows.
+
+Corpus: 12 of 12 matched functions with `% N` (N not a power of two) in the source have `idiv`/`div`.
+12 of 13 with an integer `/ N` have the one-operand multiply; the 13th is 0x0052BB80 above. Instruction
+counts: constant + `imul r` 54, constant + `mul r` 4, `cdq`/`sub`/`sar 1` 24, `cdq`/`idiv` 33,
+`xor edx,edx`/`div` 31.
+
+#### 8. Comparisons
+
+Compiles: 141 conditions x 2 rows = 282 functions, plus 14 probes.
+
+* The jump over the body is the **opposite** of the operator, and its family is the sign: `<` gives `jge`
+  signed and `jae` unsigned; `<=` `jg`/`ja`; `>` `jle`/`jbe`; `>=` `jl`/`jb`.
+* Two members: the **left** one is loaded. `a < b` is `mov eax,[a]` / `cmp eax,[b]` / `jge`; `b > a` is
+  `mov eax,[b]` / `cmp eax,[a]` / `jle`. Different bytes, like the float rule.
+* A constant always ends up on the right: `5 < a` and `a > 5` are the same bytes.
+* **The constant in the bytes is the constant in the source.** `x >= 1` is `cmp edx,1` / `jl`; `x > 0` is
+  `test edx,edx` / `jle`. `x > -1` is `cmp edx,-1` / `jle`; `x >= 0` is `test edx,edx` / `jl`. The compiler
+  does not turn one into the other.
+* An unsigned `u > 0` is `cmp [m],0` / `jbe`, not `je`. A `jbe` or `ja` after a compare with zero says
+  the source had `> 0` on an unsigned value; `u != 0` gives `je`.
+* A range written as two compares stays two compares: `x >= 3 && x <= 7` is `cmp edx,3` / `jl` /
+  `cmp edx,7` / `jg`. The single compare `add edx,-3` (or `sub eax,3` after a load) / `cmp edx,4` / `ja`
+  comes only from `(unsigned)(x - 3) <= 4` in the source (or from a `switch`).
+* `short` and `char`: two operands of the same narrow type are compared narrow (`mov ax,[m]` /
+  `cmp ax,[m2]`; `cmp word ptr [m],5`; `cmp byte ptr [m],5`), the jump showing the sign. Against an `int`
+  the narrow one is widened: `movsx` for `short`/`char`, `movzx` for the unsigned ones, and the jump is
+  then **signed** even for `unsigned short` (it became an `int`). Against an `unsigned`: `movzx` and an
+  unsigned jump.
+* `s == -1` on a `short` is `cmp word ptr [m], -1` with a one-byte constant (`66 83 79 xx FF`);
+  `us == 0xFFFF` on an `unsigned short` is `cmp word ptr [m], 0xFFFF` with a two-byte constant
+  (`66 81 79 xx FF FF`). `c == -1` on a `char` is `cmp byte ptr [m], 0xFF`.
+* `(short)x == -1` is `cmp dx,-1`; `(char)x == 0` is `test dl,dl`; `(x & 0xFF) == 5` is `cmp dl,5`;
+  `(x & 0xFFFF) == 0xFFFF` is `and edx,0xFFFF` / `cmp edx,0xFFFF`.
+* The sign bit: `c & 0x80` is a mask test (`test byte ptr [m],0x80` / `je` on `/G7`, `test al,al` / `jns`
+  on `/G6`); `c < 0` on a signed `char` is a compare (`cmp byte ptr [m],0` / `jge` on `/G7`,
+  `test al,al` / `jge` on `/G6`). `js`/`jns` means the source masked; `jl`/`jge` means it compared.
+
+Corpus: 13 of 13 matched functions with `== 0xFFFF` or `!= 0xFFFF` in the source have a
+`cmp .., 0xffff`. The other rules here were not tied to sources one by one; the zero-compare split of
+table 1 was counted over the whole corpus.
+
+#### 9. Small statements
+
+Compiles: 298 functions x 2 rows, plus 30 probes.
+
+| The source has | Bytes (`/G7`) |
+| :--- | :--- |
+| `return x + 1;` | `lea eax,[edx+1]` |
+| `return p->b++;` | `mov eax,[m]` / `lea edx,[eax+1]` / `mov [m],edx` |
+| `return ++p->b;` | `add [m],1` / `mov eax,[m]` (`/G6`: `mov eax,[m]` / `inc eax` / `mov [m],eax`) |
+| `if (--p->b == 0)` | `add [m],-1` / `jne` : the flags of the `add` are used |
+| `x = -x;` | `mov eax,[m]` / `neg eax` / `mov [m],eax` |
+| `x = !x;` (`int`) | `xor eax,eax` / `cmp [m],eax` / `sete al` / `mov [m],eax` |
+| `b = !b;`, `b = b ? false : true;`, `if (b) b = false; else b = true;` (`bool`) | `cmp byte ptr [m],0` / `sete al` / `mov [m],al` (`/G6`: `mov al,[m]` / `test al,al` / `sete al` / `mov [m],al`) |
+| `b ^= 1;` | `xor byte ptr [m],1` |
+| `abs(x)`, `labs(x)` | `cdq` / `xor eax,edx` / `sub eax,edx` : no branch |
+| `x < 0 ? -x : x`, `if (x < 0) x = -x;` | `test eax,eax` / `jge` / `neg eax` |
+| `x < y ? x : y`, `Min(x, y)` by value, `__min(x, y)`, `if (x < y) return x; return y;` | `mov eax,[y]` / `cmp edx,eax` / `jge` / `mov eax,edx` |
+| `x > y ? x : y`, `Max(x, y)` | the same with `jle` |
+| `if (a > 10) a = 10;` on a member | `cmp [m],10` / `jle` / `mov [m],10` : stores on one path |
+| `a = Min(a, 10);` | `mov eax,[m]` / `cmp eax,10` / `jl` / `mov eax,10` / `mov [m],eax` : always stores |
+| `a = Min(a, b);`, `a = a < b ? a : b;` | a store on each path (the compiler copies the store into both) |
+| `x < 0 ? 0 : x`, `Max(x, 0)` | `xor eax,eax` / `test edx,edx` / `setl al` / `sub eax,1` / `and eax,edx` (`/G6`: `dec eax`) |
+
+**`cmov` is never used:** 0 in 5,500 test functions and 0 in the 9,956 matched functions. A minimum or
+maximum is a compare, a conditional jump and a `mov`; the jump says which operator and which operand order
+the source had.
+
+`abs()` was not found in any matched source and its `cdq`/`xor`/`sub` form in no matched function: that
+row rests on 10 compiles only.
+
+#### 10. `c ? a : b` with integers
+
+Compiles: 62 forms x 2 rows, plus 16 probes.
+
+| The two arms | Bytes (`/G7`), condition `x != 0` in `edx` |
+| :--- | :--- |
+| `1 : 0` | `xor eax,eax` / `test edx,edx` / `setne al` |
+| constants 1, 2, 4 or 8 apart (`5 : 7`, `4 : 8`, `1 : -1`) | `xor eax,eax` / `test edx,edx` / `sete al` / `lea eax,[eax+eax+5]` |
+| `2 : 1` | `setne al` / `add eax,1` (`/G6`: `inc eax`) |
+| `A : 0` | `neg eax` / `sbb eax,eax` / `and eax,A` |
+| `-1 : 0` | `neg eax` / `sbb eax,eax` |
+| any other two constants (`12 : 30`) | `neg eax` / `sbb eax,eax` / `and al,0xEE` / `add eax,0x1E` (`/G6`: `and eax,0xFFFFFFEE`) |
+| `y : 0` | `neg eax` / `sbb eax,eax` / `and eax,[y]` |
+| `0 : x` on a signed compare | `xor eax,eax` / `test` / `setl al` / `sub eax,1` / `and eax,edx` |
+| a variable and something else (`y : 5`, `y : p->a`) | a branch: `test edx,edx` / `mov eax,[y]` / `jne` / `mov eax,5` |
+| two addresses (`flag ? "a" : "b"`) | a branch: `cmp` / `mov eax,offset A` / `jne` / `mov eax,offset B` (the existing row) |
+| two floats | a branch and two `fld` |
+
+* The condition changes the first half only: a signed compare gives `xor eax,eax` / `cmp` / `setge al`
+  and the same tail; an unsigned compare gives `cmp` / `sbb eax,eax` / `and` / `add`; a `bool` member gives
+  `mov al,[m]` / `neg al` / `sbb eax,eax`; a call returning `bool` gives `call` / `neg al` / `sbb eax,eax`.
+* `if (x) return 5; return 7;`, `if (x) r = 5; else r = 7;` and `return x ? 5 : 7;` are the same bytes.
+* `int r = 7; if (x) r = 5; return r;` is **not**: `test edx,edx` / `mov eax,7` / `je` / `mov eax,5`.
+  So an integer picked with `mov` / `jcc` / `mov` was written as a default and a conditional overwrite.
+* `(f & 4) ? 4 : 0` is just `and eax,4`; `(f & 4) ? 1 : 0` is `shr eax,2` / `and eax,1`.
+
+Corpus: instruction counts only. `neg`/`sbb` 73, `setcc`/`sub 1 or dec`/`and` 13, `setcc`/`lea` 2.
+
+#### 11. `__int64`
+
+Compiles: 110 forms x 2 rows.
+
+| The source has | Bytes or helper |
+| :--- | :--- |
+| `a + b`, `a - b` | `add eax,[lo]` / `adc edx,[hi]`; `sub` / `sbb` |
+| `a + 1`, `-a` | `add eax,1` / `adc edx,0`; `neg eax` / `adc edx,0` / `neg edx` |
+| `a++` on a member | `add [m],1` / `adc [m+4],0`; `a--`: `add [m],-1` / `adc [m+4],-1` |
+| `a * b`, `a * 10`, `a * 2`, `(i64)x * 1000` | `__allmul` (four pushes) |
+| `(i64)x * y`, both 32-bit | one-operand `imul [y]`, no call (unsigned: `mul`) |
+| `a / b`, `a / 10`, `a / 2` signed | `__alldiv` |
+| the same unsigned | `__aulldiv`; but unsigned `/ 2`, `/ 4096` are `shrd eax,edx,n` / `shr edx,n` |
+| `a % b` | `__allrem`, unsigned `__aullrem`; unsigned `% 4096` is `and eax,0xFFF` / `xor edx,edx` |
+| `a << n`, n constant 1..31 | `shld edx,eax,n` / `shl eax,n` in line |
+| `a << 32` or more, `a << x`, `(i64)1 << x` | `__allshl`, the count in `cl` (`mov cl,0x20`) |
+| `a >> n` signed, **any** n, even 1 | `__allshr` |
+| `a >> n` unsigned, n constant 1..31 | `shrd eax,edx,n` / `shr edx,n` in line |
+| `a >> 32` or more or `>> x`, unsigned | `__aullshr` |
+| `(i64)someFloat`, `(u64)someFloat` | `fld` / `__ftol2` |
+| `(float)a` | `fild qword ptr [m]`; from unsigned: `fild` and a sign fix-up |
+| `i64 = int` | `cdq`; `i64 = unsigned`: `xor edx,edx` |
+| `a == b` | low halves first: `mov eax,[lo]` / `cmp eax,[lo2]` / `jne` / `mov edx,[hi]` / `cmp edx,[hi2]` / `jne` |
+| `a == 0`, `if (a)` | `mov eax,[lo]` / `or eax,[hi]` / `jne` |
+| `a == -1` | `mov eax,[lo]` / `and eax,[hi]` / `cmp eax,-1` |
+| `a < b` signed | high halves first with a signed pair, then low halves **unsigned**: `cmp hi` / `jg` / `jl` / `cmp lo` / `jae` |
+| `a < b` unsigned | `cmp hi` / `ja` / `jb` / `cmp lo` / `jae` |
+| `a < 0` | `cmp [hi],0` / `jg` / `jl` / `cmp [lo],0` / `jae` : the full compare, not just a sign test |
+
+Corpus: `adc`/`sbb` with a carry appear in 26 matched functions; `shld`/`shrd` in none. The helper names
+could not be counted in the corpus (the registry does not name the helpers), so this table rests on the
+compiles, and on the existing rows for `__allshl` and for `mov eax,[x]` / `or eax,[x+4]`.
+
+#### 12. What stayed unsettled
+
+* Exactly when `/G6` compares a byte or dword with zero in memory: a bare register address and all 16-bit
+  compares do; two corpus cases with an index do too. No rule beyond that.
+* Where `/G7` goes back to `imul`: 1000 is still a chain, 6000 is `imul`. The boundary was not mapped.
+* Signed `short` bit-fields at the top bit give odd code (`and eax,0xFFFF8000` / `test ax,ax`). The
+  corpus has only 8 `unsigned short` bit-fields and no signed ones, so this was left alone.
+* `abs()`, inline 64-bit shifts, and the `setcc`/`lea` choice have little or no corpus behind them (0, 0
+  and 2 instructions).
+* Register choices around these forms (`sete dl` / `mov al,dl` against `sete al`) depend on what else the
+  function holds in registers. The tables show a small function with `this` in `ecx`.
+* The comparison rules of section 8 were checked by compiling only, apart from `0xFFFF` and the zero
+  compare.
+
+### Reading a loop off the bytes
+
+Measured on 13 December 2026 with cl 13.10.3052 and the project's flags, under both `/G7` and `/G6`:
+about 1,750 small compiles, then every rule checked against the matched PC functions in
+`reports/verified_registry.json` (1,886 loops in 1,367 functions; 845 functions have exactly one loop in
+the C++ and one in the bytes, and most counts below come from those). Each rule says how many compiles and
+how many matched functions it rests on. "Top" is the address the backward jump goes to. A backward jump to
+a shared ending is not a loop: only jumps whose target leads back to the jump were counted.
+
+Every table here is checked by `portal/tests/test_loops.py` (57 tests).
+
+#### `for`, `while`, `do ... while`: two shapes, not three
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `for (i = 0; i < n; i++) body` | the test **twice**: once above the loop (`test n, n` / `jle past`), once at the bottom (`cmp i, n` / `jl top`) |
+| `while (i < n) { body; i++; }` | the same bytes as the `for` |
+| `for (;;) { if (i >= n) break; ... }`, `if (i < n) do { ... } while (i < n);`, a `goto` loop | the same bytes again |
+| `do { body } while (i < n);` | the test **once**, at the bottom. Nothing above the loop jumps past it. |
+| `for (i = 0; i < 16; i++)` (start and end both constants) | the test once, at the bottom: the compiler knows the first test passes |
+| `while (f()) body` | `f` is called in two places: above the loop and at the bottom |
+| a condition with a branch of its own: `a \|\| b`, `c ? x : y`, an inline function that holds an `if` | the test **once, at the top**, and the loop ends in `jmp top` |
+| `for (;;)` with no way out | `jmp top` |
+
+* So `for` and `while` cannot be told apart, and neither can `while (c)` and `if (c) do ... while (c)`. What
+  can be told apart is "test above and below" (`for`/`while`) against "test below only" (`do`).
+* The copy above the loop tests the start value, so it is often simpler than the one below: `test n, n`
+  where the bottom has `cmp i, n`; `cmp [mem], 0` where the bottom has `cmp i, [mem]`.
+* The copy above often sits **before the pushes** of the registers the loop needs (`test ecx, ecx` / `jle` /
+  `push esi` / ...), and then jumps past the matching `pop`s. That is still the loop's own test.
+* `a && b` is split, not kept at the top: `a` is tested above the loop and at the bottom, `b` at the top of
+  the loop, and the loop still ends in a conditional jump. Only `||`, `?:` and an inline `if` give `jmp top`.
+  A `volatile` operand does not.
+* Rests on: 28 loops compiled both ways, 18 more for the `jmp top` shape. Corpus: of 268 `for`/`while` loops
+  with a bound that is not a plain constant, 256 have the jump above the loop (213 land right after the loop,
+  43 on a shared ending further down), 9 turned out to have constant bounds after all (casts, pointers into
+  a global array) and 3 are the `jmp top` shape, each with a branch in the condition (0x00676300 `||`,
+  0x006DEFE0 an inline `if`, 0x006ED6A0 an inline `?:`). All 94 `for` loops with constant start
+  and end have no test above (in 10 a jump is there, and it is an `if` the source has). Of 282 `do` loops not
+  written straight after an `if`, 157 have nothing above that jumps past the loop; the other 125 all have an
+  `if` in the source just above. All 195 `do` loops written as `if (c) { do ... while }` have the jump.
+* In the whole corpus 1,861 loops end in a conditional jump to the top and 25 end in `jmp`. Ten of the 25
+  are in single-loop functions and were read: `||` or an inline `if`/`?:` in the condition (3), `for (;;)` or
+  `while (true)` whose body starts with an `if` before the `break` (5), and
+  `do { x = f(); if (x) {...} } while (x);` where the two tests of `x` became one (2).
+
+#### Spellings that leave no trace
+
+These ten give identical bytes (10 compiles, body `g(a[i])`): `i++`, `++i`, `i += 1`, `i = i + 1` in the
+header; the increment as the last statement of the body; `g(a[i++])`; `while (i < n) g(a[i++])`;
+`i = -1; while (++i < n)`; `n > i` for `i < n`; `!(i >= n)` for `i < n`.
+
+`continue` is the same bytes as an `if` around the rest of the body, and `if (x) { A; continue; } B;` the
+same as `if (x) { A; } else { B; }` (3 pairs compiled, all identical). Not checked on the corpus.
+
+#### The jump at the bottom says the comparison and the type
+
+| The source has | Above the loop | At the bottom |
+| :--- | :--- | :--- |
+| `int i`, `i < n` | `jle` | `cmp i, n` / `jl` |
+| `int i`, `i <= n` | `jl` | `jle` |
+| `int i`, `i != n` | `je` | `jne` |
+| `unsigned i`, `i < n` | `jbe` | `jb` |
+| `i <= n - 1` | `lea r, [n - 1]` first, then `jl` | `jle` (it is **not** turned into `i < n`) |
+| `i <= 15` | none | `cmp i, 0xf` / `jle` (not `cmp i, 0x10` / `jl`) |
+| a pointer: `p < end` | `jae` | `cmp p, end` / `jb` |
+| a pointer: `p != end` | `je` | `jne` |
+
+* Rests on 12 compiles. Corpus: 161 `for (int i ...; i < ...; i++)` loops end in `jl` (121) or in a
+  count-down (see below, 39) or `jmp` (1, the `||` case); none in `jb`. 56 with an unsigned index end in `jb`
+  (52) or a count-down (4); none in `jl`.
+* The type that counts is the type of the comparison. `int i` against an `unsigned short` member is
+  `movzx r, word [mem]` / `cmp i, r` / `jl`, with `jbe` above the loop.
+
+#### Counting down
+
+| The source has | The bytes show |
+| :--- | :--- |
+| an up-count whose index the body does **not** use: `for (i = 0; i < n; i++) h();` | a down-count: `mov r, n` ... `sub r, 1` / `jne top` (`dec r` under `/G6`). Above the loop `jle` for `<`, `je` for `!=`. |
+| `for (i = n; i > 0; i--) h();`, `while (n-- > 0) h();` | the same bytes as the line above |
+| `while (n--) h();`, `for (i = n; i != 0; i--)` | the same with `je` above |
+| a constant count, index unused: `i < 8`, `i = 8; i > 0`, `i = 7; i >= 0`, `do ... while (--i)` | `mov r, 8` ... `sub r, 1` / `jne`: all four identical |
+| the same up-count, but the bound is a member or a global and the body calls | it stays an up-count: `add i, 1` / `cmp i, [mem]` / `jl`. A bound that can change cannot be counted down. |
+| a down-count that uses the index: `for (i = n - 1; i >= 0; i--) g(a[i]);` | `sub i, 1` / `jns top`, and `jl` (or `js`) above |
+| `for (i = n; i > 0; i--) g(a[i]);` (signed) | `sub i, 1` / `test i, i` / `jg` |
+| the same with `unsigned i`, or `i != 0` | `sub i, 1` / `jne` |
+
+* So `sub r, 1` / `jne` at the bottom does not say the source counted down. Look at whether the register is
+  used as an index in the body. `sub` / `jns` and `sub` / `test` / `jg` do say it.
+* Rests on 32 compiles (16 loops, both flags). Corpus: all 5 loops with `i != n` and an unused index count
+  down; of 4 with `i < n` and an unused index, 2 count down and 2 keep `jl`, and those 2 read the bound from a
+  member each time round (0x005B5850, 0x006A99E0), as the rule says.
+
+#### Where the bound lives
+
+| The source has | The bytes show |
+| :--- | :--- |
+| the bound is a member or a global, and the body calls something or stores through a pointer | read again every time round: `/G7` `cmp i, [mem]`; `/G6` `mov r, [mem]` inside the loop, then `cmp i, r` |
+| the same bound copied to a local first (`int n = m_Count;`) | one load above the loop, `cmp i, r` |
+| a member or global bound, and the body stores nothing and calls nothing | loaded once above the loop, as if it were a local |
+| a parameter or a local | `cmp i, r`, or `cmp i, [esp+N]` when the function has run out of registers |
+| a call: `i < Count()` | called above the loop and again at the bottom |
+
+* Use it backwards: `cmp esi, [edi+0xC]` at the bottom of a loop that calls means the source compared with
+  the member itself; a register there means a local copy.
+* Rests on 11 compiles. Corpus: all 35 loops with a member bound and a call read it from memory each time
+  (22 as `cmp reg, [mem]`, 13 loaded inside the loop), and all 6 with a global bound and a call. Of 45 with
+  a local or parameter bound and a call, none reads it from anything but a register or its own stack slot
+  (29 `cmp reg, reg`, 7 a stack slot, 9 counted down). With a member bound and no call, 12 re-read it and 4
+  load it once.
+
+#### Index or walking pointer
+
+`x[i]` keeps the index when the element is 1, 2, 4 or 8 bytes and the address mode can scale it
+(`[base + i*4]`). Otherwise the multiplication is replaced by a pointer that is bumped by the element size.
+
+| The source has | In the loop | The loop ends |
+| :--- | :--- | :--- |
+| `g(a[i])`, `int* a`, `i < n` | `[ebx + esi*4]` | `add esi, 1` / `cmp esi, edi` / `jl` |
+| `g(a[i].b)`, 12-byte elements, `i < n` or `i < 16` | `add esi, 0xc` (the pointer starts at `&a[0].b`) | `sub edi, 1` / `jne`: the index is gone |
+| `g2(a[i].b, i)`: the index is used for something else too | `add edi, 0xc` and `add esi, 1` | `cmp esi, ebx` / `jl` |
+| `g(s->e[i].b)`, `i < s->n` (the bound must be re-read) | `add edi, 0xc` and `add esi, 1` | `cmp esi, [ebx]` / `jl` |
+| `g(s->w[i])`, an `int` array inside the object, `i < 16` | `add esi, 4` | `sub edi, 1` / `jne` |
+| `g(T[i])`, a global `int` array, `i < 16` | `mov esi, offset T` above; `add esi, 4` | `cmp esi, offset T + 0x40` / **`jl`** |
+| `for (p = T; p < T + 16; p++) g(*p)` | the same | the same `cmp`, but **`jb`** |
+| `g(T[i])`, global array, `i < n` | `[T + esi*4]` | `cmp esi, edi` / `jl` |
+| `s += *a++` inside `for (i = 0; i < n; i++)`, or `while (n--) s += *a++` | `add ecx, 4` | `sub edx, 1` / `jne` |
+| `for (p = a; p < a + n; p++)` | `lea end, [a + n*4]` above; `add p, 4` | `cmp p, end` / `jb` |
+
+* A pointer compared with an end **address** comes from a pointer loop, or from an index loop over a global
+  array with a constant count. The jump tells which: `jb`/`jne` for the pointer, `jl` for the index.
+* A pointer bumped by the element size with `sub r, 1` / `jne` under it is an index loop over structs, not a
+  hand-written pointer walk.
+* Rests on 30 compiles. Corpus: of 35 loops whose C++ has `x[i].field`, 27 bump a pointer by a constant, 4
+  scale the index in the address (elements of 2, 4 or 8 bytes), 2 multiply the index each time round (both
+  have a `short` index, see below) and 2 are other shapes. Of 36 `i < n` loops that use the index and still
+  count down, 35 bump a pointer.
+
+#### `short` and `char` loop variables
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `short i`, bound a `short` member | 16-bit compares: `cmp word [mem], si` / `jle` above, `cmp si, word [mem]` / `jl` below; `movsx eax, si` before every use as an index |
+| `int i`, bound a `short` member | `movsx edx, word [mem]` every time round, then `cmp esi, edx` / `jl`; no `movsx` of the index |
+| `short i`, bound an `int` | `add esi, 1` / `movsx eax, si` / `cmp eax, edi` / `jl` |
+| `unsigned short i` | `movzx eax, si`, `cmp si, word [mem]` / `jb` |
+| `unsigned char i` / `char i` | the counter in a byte register: `add bl, 1`, `movzx eax, bl` (`movsx` for `char`), `cmp bl, byte [mem]` / `jb` (`jl`) |
+| `short i` indexing structs `e[i].b`, the bound a `short` member or an `int` | **no walking pointer**: `movsx eax, si` / `lea eax, [eax + eax*2]` / ... every time round |
+| the same with the bound a `short` parameter or local | a walking pointer and a count-down, as for `int` (the counter cannot pass a bound that does not change) |
+| `short i` in a loop with no call and nothing stored (a plain sum) | only the test above the loop is 16-bit (`test dx, dx` / `jle`, then `movzx edx, dx`); the loop is a walking pointer and a count-down, as for `int` |
+
+* A loop that sign-extends its own counter (`movsx r32, r16` of a register the loop steps) has `short` in
+  its C++ in all 102 corpus loops that do it. This is the form the notes already describe for the small
+  pointer lists (`At(short i)`).
+* A `short` index against a member bound or an `int` bound is the usual reason an index over structs is
+  multiplied every time round instead of a pointer walking (2 of 2 in the corpus: 0x0054E4C0, 0x0044D270).
+* Rests on 18 compiles.
+
+#### `break`, `continue`, `return`
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `return i;` inside a search loop, `return -1;` after it | the counter **is** `eax`; `or eax, -1` sits right after the loop; the hit jumps over it to the pops |
+| `int r = -1; ... { r = i; break; } ... return r;` | `or eax, -1` **above** the loop; the counter in another register; after the loop a second ending with `mov eax, esi` and its own `ret` |
+| `break` | a jump to the first instruction after the loop |
+| `return` in a `void` function, or `goto out` to the end | a jump past the code after the loop, to the pops. `return` and `goto out` are the same bytes. |
+| `for (;;) { A; if (c) break; B; }` (the way out is in the middle) | `A` and the test are there **twice**: once above the loop, once at its bottom. The loop itself starts at `B`. |
+| `for (;;) { v = f(); if (!v) break; g(v); }` | the same bytes as `while ((v = f()) != 0) g(v);` |
+| `while (1) { A; if (c) continue; B; if (d) break; }` | two backward jumps to one top |
+
+* Rests on 27 compiles. The `return` against `break` rows agree with the rows the notes already have for
+  0x0042C690 and 0x006DE7A0; the others were not checked on the corpus.
+
+#### Nested loops, and a loop around a call
+
+* A loop around a call keeps its values in the registers a call does not destroy. In a plain function the
+  counter is `esi`, the bound `edi`, the array `ebx`, a fourth value `ebp` (4 compiles). In a member
+  function `this` takes one of the first two, and which one depends on the body (`mov esi, ecx` when the body
+  calls another member, `mov edi, ecx` when it calls a free function: 2 compiles). Do not read more into the
+  choice than that.
+* Under `/G7` the step comes before the stack clean-up (`call` / `add esi, 1` / `add esp, 4` / `cmp`); under
+  `/G6` after it (`call` / `add esp, 4` / `inc esi` / `cmp`). A count-down is always after the clean-up,
+  because the `jne` needs its flags.
+* Nested: the inner loop's "test above" is inside the outer loop and runs every time round. Inner counter
+  and bound `esi`/`ebx`, outer `edi`/`ebp` in the plain case.
+* An inner loop with a small constant count is written out (see below), so a 4 x 4 loop over `a[i][j]`
+  shows one loop with four copies of the body, and a 4 x 4 zero fill shows sixteen stores and no loop.
+* `break` in the inner loop jumps to the outer loop's step; `return` and `goto done` out of both jump past
+  the outer loop.
+* Rests on 17 compiles. Not checked on the corpus beyond the padding rule below.
+
+#### Loops that are not there any more
+
+| The source has | The bytes show |
+| :--- | :--- |
+| a constant count of 10 or less, body with no call and no branch (a sum, a store, a copy, a float multiply) | the body written out that many times, no loop |
+| the same with a count of 11 or more that has a small factor: 12, 16, 33 | a loop with the body 6, 4, 3 times and a counter of 2, 4, 11 |
+| the same with a count that has none: 11, 13, 17 | a plain loop |
+| a constant store `a[i] = 0` (or `= 7`) with a constant count | written out up to 40 stores; `rep stosd` from 48 (41 to 47 not tried) |
+| **any** call or `if` in the body, even with a count of 2 | a loop |
+| a store to a byte array next to a store to another array, count 3 | a loop |
+| `for (i = 0; i < n; i++) a[i] = v;` with the pointer and the count both in registers (parameters, locals, a global array) | `test n, n` / `jle` / `rep stosd`. For bytes: `shr ecx, 2` / `rep stosd` / `and ecx, 3` / `rep stosb`. |
+| the same fill with a member or global bound, or the pointer read through a member each time | a loop |
+| a fill written `do *p++ = 0; while (--n);`, `for (; p != e; ++p) *p = 0;`, backwards, or to one field of a struct | a loop |
+| a copy loop `a[i] = b[i]`, `*a++ = *b++`, any count | a loop (written out when the count is a constant of 10 or less). Never `rep movs`. |
+
+* Rests on about 200 compiles. Corpus: all 80 `for` loops with a constant count and a call or a branch in
+  the body are still loops. Of 15 constant-count fills, 10 with counts of 2 to 32 are stores written out, 3
+  with counts of 64, 153 and 256 are `rep stos`, and 2 sit in functions with other loops and were not
+  untangled. Of 8 constant-count loops of 10 or less with no call or branch in the body, 5 are written out
+  and 3 are loops; those 3 store to a byte array and to another array in one body (0x00457800, 0x005B22E0,
+  0x006E8530).
+* 0x004A17C0 (the bitset clear) is such a fill: a plain `for` over a local count, and its bytes are
+  `rep stosd`. An older row of these notes said the opposite and is corrected.
+
+#### `/G6` or `/G7`: loops tell
+
+| | `/G7` | `/G6` |
+| :--- | :--- | :--- |
+| stepping a register by one | `add r, 1`, `sub r, 1` | `inc r`, `dec r` |
+| a memory operand in the loop | used as it is: `cmp esi, [edi]`, `add eax, [ecx+4]` | loaded first: `mov eax, [edi]` / `cmp esi, eax`; `mov edx, [ecx+4]` / `add eax, edx` |
+| the step and `add esp, N` after a call | step first | clean-up first |
+
+Of 170 loops compiled both ways only 16 are the same bytes: 71 differ only in `inc`/`dec`, 46 have the
+same instructions in another order, 37 differ in the memory-operand way. Corpus: 270 loops in functions
+matched with `/G6` step with `inc`/`dec` and none with `add`/`sub 1`; 1,095 loops in `/G7` functions do the
+opposite; no loop has both. One `inc` or one `add r, 1` in a loop settles the flag for the function.
+
+#### Padding before a loop
+
+The compiler moves a loop's top to an address that is a multiple of 16, with instructions that do nothing.
+`/G6` and `/G7` do it the same way. `need` is the number of bytes from where the loop would start to the
+next multiple of 16.
+
+| `need` | What is put in | When |
+| ---: | :--- | :--- |
+| 0 | nothing | |
+| 1 | `90` `nop` | always |
+| 2 | `8B FF` `mov edi, edi` | always |
+| 3 | `8D 49 00` `lea ecx, [ecx+0]` | always |
+| 4 | `8D 64 24 00` `lea esp, [esp+0]` | always |
+| 5 | `EB 03` `jmp top`, then the 3-byte one | always |
+| 6 | `8D 9B 00 00 00 00` `lea ebx, [ebx+0]` | always |
+| 7 | `8D A4 24 00 00 00 00` `lea esp, [esp+0]` | always |
+| 8 | `EB 06` `jmp top`, then the 6-byte one | only when it helps (below) |
+| 9 | `EB 07`, then the 7-byte one | only when it helps |
+| 10 to 13 | `EB nn`, the 7-byte one, then the 1-, 2-, 3- or 4-byte one | only when it helps |
+| 15 | `EB 0D`, the 7-byte one, then the 6-byte one | only when it helps |
+
+"When it helps": count the loop's first instructions that fit **whole** before the 16-byte line. Stop at
+three; a jump or a call counts as enough by itself. If the loop would get a higher count starting on the
+line than where it is, it is moved. So a loop 8 or more bytes short of a line is left alone when its first
+three instructions, or its first instructions up to a jump or call, already fit in front of the line, and
+also when they would not fit in 16 bytes anyway (`push esi` / an 11-byte `mov [mem], imm` / a `call`).
+
+* So `jmp` over a few do-nothing instructions straight into a loop is padding, not a `goto`.
+* An outer loop's top can sit a few bytes above the inner loop's padding; each top is judged by itself.
+* The top of a function is already on a line, so a loop that starts at the first instruction has nothing.
+* This is not something the source controls directly, but it explains bytes that shift: one instruction
+  more or less above a loop can add or remove up to 15 bytes of padding, and so can a change in the loop's
+  first three instructions.
+* Rests on 1,836 loops in test compiles (918 sources, both flags), all as the rule says. Corpus: 1,868 loop
+  tops reached by falling in from above; 1,864 agree. The 4 that do not: three instances of
+  `std::sort_heap` (0x00425150, 0x004E0A60, 0x00603530), whose loop is 5 bytes short of a line and is left
+  alone, and one address that is a jump target inside a loop rather than a loop top (0x004FEF6B). Compiling
+  `std::sort_heap` here gives the same unpadded loop, so it is the compiler's doing; a hand-written loop of
+  the same shape is padded.
+* A loop top that cannot be reached by falling in (the instruction above it is a `jmp` to somewhere else)
+  has no padding at all: 18 of 18 in the corpus, at every distance from 1 to 15. No test compile produced
+  one, so this is a corpus observation only.
+* `need` 14 was never seen moved (66 test loops and the corpus, all left alone).
+
+#### You see this: write that
+
+| The bytes show | Write |
+| :--- | :--- |
+| a test above the loop and the same test at the bottom | `for` or `while`. Not `do`. |
+| a test at the bottom only, and the count is not a constant | `do { } while ();` |
+| a test at the top only and `jmp top` at the bottom | the condition has `\|\|`, `?:` or an inline function with an `if` in it |
+| a call (or a block) once above the loop and again at its bottom, the loop starting half-way | `for (;;) { A; if (c) break; B; }` |
+| `jb` / `jbe` on the counter | an unsigned counter or bound (or a pointer) |
+| `jle` at the bottom, `jl` above | `<=`. With `lea r, [n - 1]` above it: `i <= n - 1`. |
+| `jne` at the bottom, `je` above, counting up | `i != n` |
+| `sub r, 1` / `jne`, the register never used as an index | any loop that runs `n` times: write the natural `for (i = 0; i < n; i++)` (`jle` above) or `i != n` / `while (n--)` (`je` above) |
+| `sub r, 1` / `jns` | `for (i = n - 1; i >= 0; i--)` using `i` |
+| `sub r, 1` / `test r, r` / `jg` | `for (i = n; i > 0; i--)` using `i`, signed |
+| `cmp i, [mem]` at the bottom (or `/G6`: the member loaded inside the loop) | compare with the member or global itself |
+| `cmp i, reg` and one load of the member above the loop, body calls | a local copy of the bound |
+| `add p, K` with K an element size, `sub r, 1` / `jne` | `x[i].field` in an index loop |
+| `cmp p, offset` / `jl` | `i < CONST` over a global array, by index |
+| `cmp p, end` / `jb` or `jne` | a pointer loop, `p < end` or `p != end` |
+| `movsx r, si` (or `di`, `bx`) of the counter | a `short` counter, or an inline accessor that takes a `short` |
+| `movsx r, word [mem]` each time round, 32-bit compare | an `int` counter against a `short` member |
+| the index multiplied every time round (`lea r, [r + r*2]`, `shl`) | a `short` index over structs, compared with a member or with an `int` |
+| `add bl, 1` / `cmp bl, [mem]` | a `char` or `unsigned char` counter |
+| `or eax, -1` right after a search loop | `return i;` inside the loop |
+| `or eax, -1` above the loop, `mov eax, esi` in a second ending | `r = i; break;` and `return r;` |
+| the body repeated 2 to 10 times, no loop | a constant-count loop with no call or `if` in it |
+| the body 3, 4 or 6 times in a loop with a small counter | a constant count of 11 or more with that factor |
+| `rep stosd` after `test n, n` / `jle` | a fill loop over a local pointer and count |
+| a fill that stayed a loop | the bound or the pointer is a member or a global, or it is a `do` / `!=` pointer loop |
+| `inc`/`dec` in a loop | `/G6`; `add r, 1`/`sub r, 1`: `/G7` |
+| `jmp` over `lea esp, [esp+0]` and the like, into a loop | padding; nothing to write |
+
+#### Not settled
+
+* Why `std::sort_heap`'s loop is not padded (3 corpus functions, reproduced; cause unknown).
+* The exact count at which a constant fill changes from stores written out to `rep stosd` (between 41 and
+  47), and whether the "10 or less" limit for other bodies is a count or a size (it held for bodies of 3 to
+  10 bytes per round; larger bodies were not tried).
+* What exactly stops a small constant-count loop from being written out besides a call and a branch: a byte
+  array stored next to another array does (1 compile, 3 corpus functions), an `int` array next to a struct
+  array does not (1 compile). No general rule.
+* Which register gets the counter in a member function (two compiles, two answers).
+* `break`/`continue`/`return` shapes and the nested-loop rows rest on test compiles only.
+* Loop tops reached only by jumps are unpadded in all 18 corpus cases, but no test compile made one, so
+  what in the source gives that layout is not known.
+
+### Float math: reading the expression off the bytes (x87)
+
+Measured on 13 December 2026 with cl 13.10.3052, `/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4` (and `/G6` where it says so):
+about 1,550 small test compiles, then every rule checked against the 1,312 matched PC functions that contain
+x87 code (`reports/verified_registry.json`), with about 860 more compiles of their sources. The rules are checked again by
+`portal/tests/test_float_math.py` (57 tests), wherever the compiler can run. "Plain" below means a value that is simply read from memory: a member, an
+argument, a global, a literal. "Computed" means anything that has to be worked out first: a sub-expression, a call
+result, an int or a float that must be converted.
+
+The short version:
+
+* **`-` and `/` keep the order of the source.** The left side is loaded. Read them straight off the bytes.
+* **`+` and `*` mostly do not.** The compiler picks which side to load by its own rule, so `a * b` and `b * a` are
+  the same bytes in 97% of the cases tried on matched functions. Do not spend builds on swapping them, except where
+  the table in section 2 says it matters.
+* **A literal is the memory operand, a variable is loaded.** `fld [x]; fmul [K]` is `x * 0.5f`; `fld [K]; fmul [x]` is
+  `x * someGlobal`. 36 matched functions that name such a constant as a variable (most of them forcing the order
+  with `volatile`) compile to the same instructions with a plain literal.
+
+#### 1. Minus and divide: the left side is the one loaded
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `a - b`, `a / b`, both plain (any mix of member, argument, global, literal) | `fld a; fsub b` / `fld a; fdiv b`. Never swapped. A literal on the left is loaded too: `1.0f - x` is `fld [1.0]; fsub [x]`. |
+| `a - (b * c)`: plain on the left, computed on the right | the right side first, then `fsubr a` (`fdivr a` for `/`) |
+| `(b * c) - a`: computed on the left, plain on the right | the left side first, then `fsub a` |
+| `(a - b) - (c - d)`: both computed | the left side, then the right side, then `fsubp st(1)` / `fdivp st(1)` |
+| `a - n`, `a / n` with `n` an `int` member | `fild n; fsubr a` / `fild n; fdivr a`: the int is loaded whichever side it is on |
+| `1.0 / x`, `1.0 - x` (a **double** literal against a float) | `fld x; fdivr qword ptr [1.0]`: the float is loaded, the literal is the 8-byte operand. With `1.0f` it is `fld [1.0]; fdiv x`. |
+| `a -= b`, `a /= b` | the same as `a = a - b`: `fld a; fsub b; fstp a`. `a -= b * c` is `...; fsubr a; fstp a`. |
+
+| You see | Write |
+| :--- | :--- |
+| `fld A; fsub B` | `A - B` |
+| a value worked out, then `fsubr M` / `fdivr M` | `M - (that value)` / `M / (that value)`. `fsqrt; fdivr [1.0]` is `1.0f / sqrtf(x)`. |
+| `fild N; fdivr M` | `M / N` with N an int; `fild N; fdiv M` is `N / M` |
+| `fld x; fdivr qword ptr [K]` | `K / x` where K is a double literal (`1.0`, not `1.0f`) |
+
+Rests on: 254 test compiles (every pair of member, argument, global and literal, returned and stored, under `/G6`
+and `/G7`: no exception). Matched functions: 87 `fsubr`/`fdivr` with a memory operand; in 78 the value on the stack
+was computed just before, 6 are a float against a double literal (libpng), 3 follow the join of two paths. None
+is `plain - plain` turned round. Where member names carry their offset, `fld [r+A]; fsub [r+B]` was `A - B` in the
+source in 7 of 7 cases that could be read mechanically (the other 182 could not be paired with names).
+`fsubrp` / `fdivrp` appear in no matched function; in tests they appear when a local is used twice
+(`float d = a - b; return c * d - d;`).
+
+**This bends the comparison rule.** "The value loaded is the left side" does not hold when one side is an `int`:
+`if (x < p->n)` is `fild n; fcomp x` with the mask and jump of `>` (`test ah, 0x41` / `jne`). Read such a compare
+the other way round.
+
+#### 2. Plus and times: which side is loaded
+
+For one `+` or `*` between two plain values, measured on 120 compiles:
+
+| The two sides | Loaded (`fld`) | Memory operand |
+| :--- | :--- | :--- |
+| anything and a **literal** | the other one | the literal, always |
+| a **global variable** and a member or argument | the global | the member or argument |
+| an **argument** (or scalar local) and a member through a pointer | the argument | the member |
+| two members of one object (`p->a`, `p->b`, also `this->`) | the one at the **higher offset** | the lower one |
+| two members through two pointers | the higher offset; the same offset: the first pointer | |
+| two float arguments | the **first** one | the second |
+| a computed value and anything plain | the computed value stays on the stack | the plain one |
+
+In every row above, **swapping the two sides in the source gives the same bytes.** So does the order of the terms
+of a sum: all six orders of `a->x*b->x + a->y*b->y + a->z*b->z` through pointers give one code (z, y, x). The
+compiler also regroups: `a + b + c + d`, `d + c + b + a` and `a + (b + (c + d))` are one code. Parentheses that
+make two groups do show: `(a + b) + (c + d)` is different.
+
+Where swapping **does** change the bytes: both sides are at fixed places. Then the **right** side is loaded and
+a sum is worked out **right to left**:
+
+| Both sides are | Swap changes the bytes? |
+| :--- | :--- |
+| two globals (`G1 * G2`), fields of global objects, elements of a global array | yes: `fld G2; fmul G1` |
+| two fields of **one** local object or local array (`v.x * v.y`), also of a local copy (`V v = *p;`) | yes |
+| fields of struct **parameters passed by value** (`Dot(Vector a, Vector b)`) | yes |
+| fields of two **different** local objects | no |
+| a local object's field and a member, argument, global or literal | no |
+
+So the existing rule "a sum of float products is evaluated right to left; z, x, y in the bytes is `y*y + x*x + z*z`
+in the source" is true for these fixed-place operands (0x004BF8A0, the by-value dot product: `a.x*b.x + a.y*b.y +
+a.z*b.z` gives z first with `b` loaded). Through pointers and references it does not apply: there the order in the
+source cannot be read from the bytes, and need not be guessed.
+
+Three statements (`d = X; d += Y; d += Z;`) keep their order exactly for fixed-place operands. Through pointers
+only the last statement's term is certain to come last.
+
+Rests on: about 610 test compiles. Matched functions: **585 swaps of a float `+` or `*` in 220 functions: 567
+left every byte the same.** Of the 18 that changed, 10 are operands the matcher had forced with a `volatile` cast,
+7 are fields of struct objects (by-value parameters, locals), 1 is two members through two pointers
+(0x005011B0). By kind: literal with anything 71 of 71 the same; plain name with plain name 145 of 146; through
+a pointer on both sides 37 of 40.
+
+**Unsettled: the key the compiler sorts by.** The table above is the plain case. The choice changes when a member
+was already used earlier in the function (`c = b * x; return a + b;` loads `a`, not `b`), when it is the target of
+the assignment (`b += a` is `fld a; fadd b`), and when the same members are used again further down (a dot
+product followed by `a->x += t * b->x; ...` comes out x, y, z instead of z, y, x). Among matched functions, two
+members of one object have the higher offset loaded in 32 of 45 places; through two pointers in 210 of 349. An
+inline getter changes nothing in a plain statement, but inside the argument of a call that is itself made on a
+call result (`Get()->Set(offset + GetHeight())`, 0x005F1D00) the getter's member is loaded first. When the bytes
+have the other order than your build, the things that move it are: another use of the operand earlier or later,
+the grouping, splitting into statements, a getter. Swapping the two sides is not one of them.
+
+#### 3. Literal or variable
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `x * 2.5f`, `2.5f * x`, `x + 2.5f` | `fld x; fmul dword ptr [const]`: the literal is never loaded for `+` or `*` |
+| `x * G` with `extern float G` or `extern const float G` | `fld [G]; fmul x`: the variable is loaded |
+| `x * K` with `static const float K = 2.5f;` or `const float K = 2.5f;` in the same file | `fld x; fmul [K]`: ordered like a literal, but it reads K's own address, not the shared constant |
+| `const float k = 2.5f;` or `float k = 2.5f;` as a local | the same as the literal |
+| `x * 0.5` (double literal) | `fmul qword ptr [const]`; a compare with `0.1` is `fcomp qword ptr` |
+| `K - x`, `K / x` | the literal is loaded: these follow section 1 |
+
+| You see | Write |
+| :--- | :--- |
+| `fld [member or argument]; fmul/fadd [address in .rdata]` | a float literal with the value at that address. Not `x * DAT_...`, and no `volatile`. |
+| `fld [address in .data]; fmul/fadd [member or argument]` | `extern float DAT_...` multiplied in |
+| `fmul qword ptr` / `fadd qword ptr` / `fcomp qword ptr` | the constant is written without `f` |
+
+Rests on: 206 test compiles. Matched functions, counting `fld; fmul/fadd` pairs by where the fixed address lies
+(`.rdata` 0x72F000-0x7B7000, `.data` above): member or argument loaded with a `.rdata` constant as operand 145
+times in 89 functions; `.data` variable loaded first 29 times in 11 functions; the other way round 7 times in 2
+functions (0x00564A60, 0x00564B40) and a `.rdata` value loaded first 13 times in 8 functions (one read, 0x004C29D0:
+the literal had been assigned to a local, `step = 3.1415927f; m += step;`). 48 matched functions name such a
+constant as a variable although the bytes have the literal order, 38 of them with `volatile` or
+`_ReadWriteBarrier` to get it. With the variable rewritten as a float literal, 36 of the 39 that could be compiled
+give the same instructions, 26 of them with every `volatile` and barrier removed.
+
+#### 4. Doubling, squares, folded constants, minus signs
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `x * 2.0f`, `2.0f * x`, `x + x` | all three: `fadd st(0), st(0)`. They cannot be told apart. |
+| `x * x`, `x` an argument, a global or a local object's field | `fld x; fmul x` (read twice) |
+| `v.x*v.x + v.y*v.y + v.z*v.z` on a local object | `fld z; fmul z; fld y; fmul y; faddp; fld x; fmul x; faddp`: right to left, each read twice |
+| `a*a + b*b (+ c*c)` through a pointer, or of locals holding computed values | every value loaded first, then `fld st(0); fmul st(1); fld st(2); fmul st(3); faddp ...`, and one `fstp st(n)` / `fstp st(0)` per value left over at the end |
+| `p->a * p->a` alone | `fld a; fld st(0); fmulp st(1)` |
+| `x * 0.5f`, `x / 2.0f`, `x / 2` | all `fmul [0.5]`. A division by a literal is always a multiplication by its reciprocal (`x / 3.0f` is `fmul [0.33333334]`). |
+| `x * 2.5f * 4.0f`, `2.5f * x * 4.0f` | one `fmul [10.0]`: literals are multiplied together wherever they stand. `x * 3.14159265f / 180.0f` is one `fmul [0.017453292]`. |
+| `x + -1.0f` | `fsub [1.0]` |
+| `x * 1.0f`, `x + 0.0f` | nothing |
+| `x * -1.0f` | `fmul [-1.0]`, not `fchs` |
+| `-x`, `0.0f - x` | `fchs` |
+| `-(a * x)`, `-a * x`, `a * -x` | all: the product, then `fchs` |
+| `-a - b` | `fld a; fchs; fsub b` |
+| `a * b / c`, `a / c * b` | both `fld b; fdiv c; fmul a` |
+| `a / b / c` | `fld [1.0]; fdiv b; fdiv c; fmul a` |
+| `a /= s; b /= s; c /= s;` | `fld [1.0]; fdiv s` once, then three multiplications: the same bytes as `float inv = 1.0f / s; a *= inv; ...` |
+
+Rests on: about 130 test compiles (both flag rows). Matched functions, by a loose text search of the source:
+`fadd st(0), st(0)` 16 times, the source has a `* 2` or an `x + x` in 16; `fchs` 127 times, a minus sign that could
+be it in 127. Counted in the bytes: `fld m; fmul m` 34 times;
+`fld st(0); fmul st(1)` 79 times in 66 functions. `fld st(0); fmulp st(1)` is in no matched function. **There is no
+`fldz` and no `fld1` for a constant:** `return 0.0f;` is `fld dword ptr [zero]`. In 1,312 matched functions `fldz`
+never appears and `fld1` appears twice, both inside an inline `atan` or `exp`.
+
+#### 5. Three-component vectors
+
+`V` is `struct { float x, y, z; }` with an inline constructor `V(a, b, c)`.
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `o->x = a->x - b->x; o->y = ...; o->z = ...;` (member by member) | `fld; fsub; fstp` three times, in statement order. Written z, y, x it comes out z, y, x. |
+| `return V(a->x - b->x, a->y - b->y, a->z - b->z);` or `return a - b;` through an inline `operator-` (the result built in the caller's place) | the three values computed **z, y, x** and left on the stack, then `fstp [eax]; fstp [eax+4]; fstp [eax+8]` |
+| `*o = V(...)`, `*o = a - b`, `m_v = a - b` (a temporary, then assigned) | `sub esp, 0xC`; each value `fstp` into the temporary, x, y, z; then copied with integer moves (`mov eax,[esp]; mov [ecx],eax` ...) |
+| `V d = a - b;` or `V d; d.x = ...;` then `use(&d)` (a named local) | `fld; fsub; fstp [esp+n]` three times, x, y, z, no copy |
+| `V r; r.x = ...; r.y = ...; r.z = ...; return r;` | built in a local, then copied to the result with integer moves |
+| a cross product member by member | per component: `fld; fmul; fld; fmul; fsubp st(1); fstp` |
+| a cross product returned through the constructor | the three components computed z, y, x, then three `fstp` x, y, z |
+| three float locals `x`, `y`, `z` computed, then three stores | all three computed first (not in declaration order), then `fstp; fxch st(1); fstp; fstp` |
+| `o->x = a->x * s; ...` with `s` an argument | `fld s; fmul [a]; fstp` three times: `s` is loaded again each time |
+| `a->x *= k; ...` with `k` a member | `fld [x]; fmul [k]; fstp [x]` three times |
+| `sqrtf(x*x + y*y + z*z)` or `(float)sqrt(...)` | the sum of squares of section 4, then `fsqrt` |
+| normalise: `inv = 1.0f / len; x *= inv; ...` or `x /= len; ...` | `fdivr [1.0]; fld st(0); fmul [x]; fstp [x]; fld st(0); fmul [y]; fstp [y]; fmul [z]; fstp [z]` |
+| a dot product of two by-value or local vectors | section 2: right to left, the right side of each product loaded |
+
+| You see | Write |
+| :--- | :--- |
+| three values computed z, y, x, then three `fstp` in a row to `[r]`, `[r+4]`, `[r+8]` | one constructor call (or an inline setter with three arguments) with the three expressions as arguments, building the object in place |
+| `fstp [esp+n]` three times, then three integer `mov` pairs to the destination | a temporary vector assigned afterwards: `dst = Vector(...)` or `dst = a - b` |
+| `fstp [dst]` after each component | member-by-member assignment, in the order of the stores |
+
+Rests on: 68 test compiles (the same under `/G6`). Matched functions: three `fstp` in a row to consecutive
+places occur in 15 functions; 12 have a three-argument constructor in the source and 1 an inline `set(a, b, c)`;
+the other 2 were not explained (0x004BEC30 copies eight locals, 0x006C7D40).
+
+#### 6. Stores and copies
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `c = d = expr;` | `fst [d]; fstp [c]`: the rightmost target first. Also seen as `fld st(0); fstp [d]; fstp [c]` (the value multiplied by a literal, or the destination pointer loaded after the arithmetic): the same order. |
+| `c = expr; d = expr;` (the same expression twice) or `v = expr; c = v; d = v;` | `fst [c]; fstp [d]`: computed once, stored in statement order |
+| `c = expr; return c;` or `c = expr; d = c + y;` | `fst [c]` and the value stays on the stack: no reload |
+| `c = a;` (a plain float copy: member, argument, global) | `mov eax,[a]; mov [c],eax`. Not the FPU. `c = 2.5f` is `mov [c], 0x40200000`. |
+| `h(a)` with a plain float | `mov eax,[a]; push eax` |
+| `h(a * x)` | `push ecx; ...; fstp [esp]` |
+| `arr[i] = v;`, `m[i] = v;` (the destination has an index register) | `fld v; fstp [base + index*4]`: this copy does go through the FPU |
+| `c = cond ? a : b;` on an int condition | two integer copies |
+| `c = (a < b) ? a : b;` as the last thing in the function | an integer copy in each arm, each with its own `ret` |
+| the same with more code after it (0x00427080, six in a row) | `fld a; jmp; fld b; fstp c`: both arms load, one store after the join |
+| `v = a; c = v; d = v;` (one local, two targets) | `fld a; fst c; fstp d` |
+| a value needed after a call (`v = a * b; h(0); c = v * x;`) | `fstp [esp+n]` before the call, `fld [esp+n]` after it. If it is only stored afterwards: `mov eax,[esp+n]; mov [c],eax`. |
+| `m += x; if (m > 1.0f) m = 1.0f;` | `fst [m]` then the compare on the stack value; the member is not read again |
+| `float r = 0.0f; if (c) r = expr; return r;` | `fld [zero]` above the branch, `fstp st(0)` at the top of the arm that replaces it |
+| `if (c) return expr; return 0.0f;` | two separate loads, no `fstp st(0)` |
+| a float result nobody uses | `call f; fstp st(0)` |
+
+Rests on: about 120 test compiles. Matched functions: a float copied through the FPU with nothing in between
+(`fld m; fstp m2`) occurs 53 times: 33 are the join of two paths, 12 have an index register in the destination,
+8 were not explained. A store followed at once by a load of the same place (`fstp m; fld m`) occurs 9 times in
+1,312 functions (the four that were read: an `__asm` helper twice, libpng, a member updated and then handed to
+an inline helper): it is not something ordinary float code does. `fxch` (93 functions) appears when two or more values are alive on the stack and are used in another
+order than they were computed (`u + v` then `u - v`; three locals stored out of order).
+
+#### 7. float and double
+
+| The source has | The bytes show |
+| :--- | :--- |
+| a `float` local, a `double` local, a `(float)` or `(double)` cast in the middle of an expression | no difference at all, as long as the value stays on the stack: there is no store-and-reload to round it |
+| a `double` local kept across a call | an 8-byte slot: `fstp qword ptr [esp+n]` ... `fmul qword ptr [esp+n]` (a float local: `dword`) |
+| a function returning `double` and one returning `float` | the same bytes: the value is left in `st(0)` |
+| `(float)gd()` stored, `h((float)gd())` | `call; fstp dword ptr [dst]`; straight into the pushed slot |
+| `float v = (float)gd(); h(v);` (a named local) | `fstp [esp]; mov eax,[esp]; push eax` |
+| a float passed to a `double` parameter | `sub esp, 8; fstp qword ptr [esp]` |
+| `gd() * 2.5f` and `gd() * 2.5` (the call returns double) | both `fmul qword ptr`; `g() * 2.5f` with a float call is `fmul dword ptr` |
+| a `double` member with a float | the float is loaded, the double is the `qword ptr` operand; on the left of `-` or `/` that gives `fsubr` / `fdivr` |
+
+Rests on: 88 test compiles (both flag rows).
+
+#### 8. Conversions
+
+| The source has | `/G7` | `/G6` |
+| :--- | :--- | :--- |
+| `(int)x`, `(unsigned)x` | inline: `fnstcw; movzx eax,..; or ah,0Ch; fldcw; fistp; fldcw` | `call __ftol2` |
+| `n = (int)x;` into an int member | `fistp dword ptr [member]` directly | call, then `mov [member], eax` |
+| `(short)x`, `(unsigned char)x`, `(__int64)x` | `call __ftol2` | `call __ftol2` |
+| `(int)floorf(x)` | `call _floor`, then as above | |
+
+| The source has | The bytes show (both flag rows) |
+| :--- | :--- |
+| `(float)n`, `n` an int member, global or stack argument | `fild dword ptr [n]` in place |
+| an int in a register (a register argument, a call result, `n + 1`) | `mov [esp], eax; fild dword ptr [esp]` |
+| a `short`, `char`, `unsigned short`, `unsigned char` | `movsx` / `movzx` into a register, then through the stack. Never `fild word ptr`. |
+| an `unsigned int` | `fild`, then `test eax,eax; jge; fadd dword ptr [4294967296.0]` |
+| an `__int64` | `fild qword ptr` |
+| `n * x`, `x * n`, `n + a`, `a - n`, `a / n` with a **plain** float | `fild n` first, then `fmul` / `fadd` / `fsubr` / `fdivr` with the float |
+| `(a * x) + n`, `(a * x) - n`, `(a * x) / n`, `n * (a * x)` with a **computed** float | the int is a memory operand: `fiadd`, `fisub`, `fidiv`, `fimul dword ptr [n]` |
+| `(a * x) * n` | regrouped: `fild n; fmul a; fmul x` |
+| `x / 3`, `3 * x` (int literal) | a float constant: `fmul [0.33333334]`, `fmul [3.0]` |
+
+Rests on: 122 test compiles. Matched functions: the inline conversion is in 62 functions and all 62 were matched
+with `/G7`; the unsigned fix-up is in 14 and the source has an unsigned type somewhere in all 14 (a text search).
+
+#### 9. Library functions (`/O2` turns intrinsics on)
+
+| The source calls | The bytes show |
+| :--- | :--- |
+| `fabs`, `fabsf` | `fabs` |
+| `sqrt`, `sqrtf` | `fsqrt` |
+| `sin`, `sinf` / `cos`, `cosf` | `fsin` / `fcos`. The sine and cosine of one angle, tried once, gave two separate loads and no `fsincos`. |
+| `tan`, `tanf` | `fptan; fstp st(0)` |
+| `atan`, `atanf` | `fld1; fpatan` |
+| `atan2(a, b)`, `atan2f(a, b)` | `fld a; fld b; fpatan`: the first argument is loaded first |
+| `exp` | a long inline run: `fldl2e; fmulp; fld st(0); frndint; ...; f2xm1; fld1; faddp; fscale; fstp st(1)` |
+| `log` | `fldln2; fxch st(1); fyl2x` |
+| `floor`, `floorf`, `ceil` | a call (`_floor`), the argument stored as a double first |
+| `acos`, `asin`, `pow`, `fmod` | a call to `__CIacos`, `__CIasin`, `__CIpow`, `__CIfmod` with the arguments on the float stack |
+| `x < 0.0f ? -x : x` | a compare and `fchs`, not `fabs` |
+
+`(float)sqrt(x)` and `sqrtf(x)` are the same bytes. A bare `extern "C" double __cdecl sin(double);` without
+`<math.h>` or a pragma is inlined too.
+
+Rests on: 68 test compiles (the same under `/G6`). Matched functions: `fsqrt` 48 times, `fcos` 21, `fsin` 2,
+`fpatan` 6, `fptan` 2; the source calls the function every time.
+
+#### 10. `/G6` or `/G7` in float code
+
+Every test above was compiled both ways unless it says otherwise. The x87 instructions differ in two places only:
+the float-to-int conversion of section 8, and the `fcompp` already in these notes. The arithmetic, the order of
+loads, `fxch`, the vector shapes, the int-to-float conversions and the library functions are the same. (26 larger
+test functions with loops, inline minimum, maximum and clamp, compares and conversions: only the float-to-int loop
+differed; one other differed in which register holds a pointer. Around the float code the usual integer differences remain: `add x, 1` against `inc`, `cmp [m], 0`
+against a load and `test`.)
+
+#### What stayed unsettled
+
+1. The key by which the compiler orders the two sides of `+` and `*` (section 2). The plain case is in the table;
+   earlier and later uses of the same operand change it, and no rule was found that predicts those cases.
+   0x004D2120 has a dot product in the order x, z, y with the loaded pointer changing from term to term; fourteen
+   natural spellings were tried and none gives it without `volatile`.
+2. In what order several float locals are computed when all are stored later (the cross product through three
+   locals came out y, z, x).
+3. The 13 places where a `.rdata` constant is loaded first, the 8 unexplained FPU copies and the 2 unexplained
+   triple stores above were not read one by one.
+4. Two members through two different pointers: "the higher offset is loaded" holds in tests but only in 210 of
+   349 places in matched functions. Treat it as a tendency.
+
+### Block copies and fills
+
+Measured on 13 December 2026 with cl 13.10.3052 and the project's flags (`/G7`, and the same with `/G6`):
+about 2,700 small test compiles, 93 matched functions compiled again with their case blocks moved, and the
+19,146 matched PC functions as a check. "Corpus" means those matched functions, read against the game's own
+bytes. Every table in this section and the next is checked by `portal/tests/test_copies_and_switches.py`
+(64 tests), wherever the compiler can run.
+
+#### A copy of a whole struct: moves up to 24 bytes, `rep movsd` above
+
+The compiler cuts a block into pieces: dwords, then one word, then one byte. **Six pieces or fewer are plain
+moves. Seven or more are `rep movsd`.** So 24 bytes is the last size done with moves (22 is too: five dwords
+and a word), and 28 is the first with `rep movsd` (so are 23, 25, 26 and 27). `/G6` and `/G7` give the same
+bytes. The type of the members does not matter: ints, floats, shorts and chars of one size copy the same way.
+336 compiles (every size from 1 to 44, four places, both flags), no exception. Corpus: 171 `rep movsd` with
+a constant count, none under 7 dwords.
+
+| Size | `*p = *q` (p in `ecx`, q in `edx`) |
+| ---: | :--- |
+| 4 | `mov eax,[edx]` / `mov [ecx],eax` |
+| 8 | first dword through `eax`, last through `edx` |
+| 12, 16, 20, 24 | one pair `mov eax,[edx+k]` / `mov [ecx+k],eax` for each dword, low address first; the last pair uses `edx` |
+| 28 and up | `push esi` / `push edi` / `mov edi,ecx` / `mov ecx,N/4` / `mov esi,edx` / `rep movsd` / `pop edi` / `pop esi` |
+| not a multiple of 4 | after `rep movsd`: `movsw` for 2 left over, `movsb` for 1, `movsw` then `movsb` for 3 |
+
+Where the copy is changes the registers, not the cut-off:
+
+| Place | 12 to 24 bytes | 28 bytes and up |
+| :--- | :--- | :--- |
+| between two globals | three loads first, through `eax`, `ecx`, `edx`, then the stores; then the next three | `mov ecx,N/4` / `mov esi,offset B` / `mov edi,offset A` / `rep movsd` |
+| into a local that is passed on | loads and stores mixed, through `eax`, `edx`, and `ecx` last | `mov esi,ecx` / `mov ecx,N/4` / `lea edi,[esp+..]` / `rep movsd` |
+| into a member of `this` | an `add ecx,off`, then offsets from 0; pairs through `edx`, the last through `eax` | `lea edi,[ecx+off]` / `mov ecx,N/4` / `rep movsd` |
+
+**These spellings give the same bytes** (7 sizes, both flags, 56 compiles): `*p = *q`,
+`memcpy(p, q, sizeof(S))`, `S t = *q`, `S t(*q)`, `S t; t = *q`, `S t; memcpy(&t, q, sizeof t)`. You cannot
+tell a struct assignment from a `memcpy` of a constant size.
+
+#### What stops the block copy
+
+| The source has | The bytes show |
+| :--- | :--- |
+| a struct with a member whose class has its own `operator=` | pairs of moves for every dword, however big (48 bytes: 12 pairs, no `rep movsd`) |
+| a class **with a vtable** | never one block. The compiler's `operator=` copies **member by member**, from +4 (the vtable pointer is not copied) |
+| .. its `int` and `float` members | one pair of moves each |
+| .. a member that is a plain struct of 28 bytes or more | that member's own `rep movsd` (`lea esi,[edx+off]` / `lea edi,[eax+off]` / `mov ecx,N/4`), with the moves for the other members before and after it |
+| .. a member that is a raw array (`int m[16]`) | **a loop, one element a turn** (`mov ecx,[esi+edx]` / `mov [edx],ecx` / `add edx,4` / `sub edi,1` / `jne`); up to ten elements are pairs of moves |
+| a class without a vtable (a constructor, a destructor or a base class change nothing) | one block: 64 bytes are `mov ecx,0x10` / `rep movsd` |
+
+So **more than six `mov reg,[a+k]` / `mov [b+k],reg` pairs in a row are not a compiler-made block copy**.
+They are a member with a hand-written `operator=`, a class with a vtable copied member by member, or a
+loop the compiler unrolled (ten turns or fewer). And a `rep movsd` that covers only part of an object, with
+single moves round it, is `*this = other` on a class with a vtable. (When the compiler's `operator=` is big
+it is also made as a function of its own and called.) 12 compiles.
+
+#### The compiler's own copy against a hand-written one (12-byte vector)
+
+A hand-written `operator=` or copy constructor that copies member by member gives the **same bytes** as the
+compiler's own copy in the plain cases: pointer to pointer, global to global, a local copy that is passed on
+(4 of 9 places tried). It differs here:
+
+| Place | Compiler's own copy | Hand-written, member by member |
+| :--- | :--- | :--- |
+| a member copied out (`A = p->v`) | `add ecx,4` first, then offsets 0, 4, 8 | offsets 4, 8, 0xC from the object, no `add` |
+| two copies in a row (`p[0] = q[0]; p[1] = q[1];`) | each copy steps the pointers (`add edx,0xC` / `add ecx,0xC`), offsets 0, 4, 8 twice | offsets run on: 0 to 0x14 |
+| passed by value | the last two pieces are loaded, then stored: `mov edx,[ecx+4]` / `mov ecx,[ecx+8]` / `mov [eax+4],edx` / `mov [eax+8],ecx` | strictly load, store, load, store |
+| three vectors in one struct (36 bytes) | `rep movsd` of 9 | nine pairs of moves |
+| returned by value | the place to build it comes on the stack (`mov eax,[esp+4]` .. `ret 4`) | the place comes first, in `ecx` (the class is no longer plain) |
+
+#### Floats: through an integer register, or through the FPU
+
+The kind of copy does not decide this. A compiler-made copy, a member-by-member copy and a hand-written
+`operator=` all move floats through integer registers. **A float goes through the FPU only when its value
+has to wait**: it is read, and something else is stored before it is written. 44 compiles; not counted on
+the corpus.
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `*p = *q`, or `p->x = q->x; p->y = q->y; p->z = q->z;` | `mov eax,[edx]` / `mov [ecx],eax` .. no FPU |
+| a float argument stored, or passed on (`p->x = a;`, `g(a)`) | `mov eax,[esp+4]` / `mov [ecx],eax`, or `push eax` |
+| an inline setter or constructor fed from another object: `p->Set(q->x, q->y, q->z)` | `fld [edx+8]` / `mov eax,[edx]` / `fld [edx+4]` / `mov [ecx],eax` / `fstp [ecx+4]` / `fstp [ecx+8]`: the first value through `eax`, the two that wait through the FPU |
+| float locals read first, stored after | the same mix of `fld` and `mov` |
+| one value stored in two places (`p->x = p->y = q->z;`) | `fld` / `fst` / `fstp` |
+| `*p = V(a, b, c)` | a temporary built on the stack with integer moves, then copied with integer moves |
+| a `double` member assigned | always `fld qword` / `fstp qword` |
+| a struct of doubles assigned whole | integer moves, dword by dword |
+| a float passed where a double is wanted | `fld dword` / `sub esp,8` / `fstp qword [esp]` |
+
+#### Passing and returning a struct by value
+
+| Size | Passed (`use(*q)`) | Returned (`return *q;`) |
+| ---: | :--- | :--- |
+| 4, 8 | pushed, high dword first: `mov eax,[ecx+4]` / `mov ecx,[ecx]` / `push eax` / `push ecx` | in `eax`, or `eax` and `edx`; no hidden argument. Only for a plain struct: with a constructor it is built through a pointer |
+| 12 to 24 | `sub esp,N` / `mov eax,esp` / moves through `edx`, the last through `ecx` | through the pointer the caller passes; that pointer comes back in `eax` |
+| 28 and up | `sub esp,N` / `mov ecx,N/4` / `mov edi,esp` / `rep movsd` (`esi` set before) | `mov edi,eax` / `mov ecx,N/4` / `rep movsd` |
+
+`*p = g();` with a big struct: the callee builds it in a temporary on the caller's stack, and the caller
+then copies it with `rep movsd` from `eax` into `p`. `M t = g();` copies it the same way.
+
+#### `memcpy` and `memset` (intrinsics are on: `/O2` implies `/Oi`)
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `memcpy(p, q, K)`, K a constant | exactly what a struct copy of K bytes gives (above). Corpus: K of 28 and more, 27 of 27 are `rep movsd` with `ecx` = K/4; K of 24 and less, 3 of 3 are not |
+| `memcpy(p, q, n)` | `mov ecx,n` / `mov eax,ecx` / `shr ecx,2` / `rep movsd` / `mov ecx,eax` / `and ecx,3` / `rep movsb`. The copy of n is in `edx` when `eax` is wanted for the result |
+| `memcpy(p, q, n * 4)` | `mov ecx,n` / `rep movsd` only: no `shr`, no byte tail |
+| `memmove` (constant or not) | a call |
+| `memset(p, 0, K)`, up to ten pieces (40 bytes, or 38) | `xor eax,eax`, then one store for each piece through `eax` / `ax` / `al`, low address first. A lone dword is `mov [p],0` |
+| `memset(p, 0, K)`, eleven pieces and more (39, 41, 44 ..) | `mov edi,p` / `mov ecx,K/4` / `xor eax,eax` / `rep stosd`, then `stosw` and `stosb` for what is left. Only `edi` is saved |
+| `memset(p, 0, n)` | `mov ecx,n` / `shr ecx,2` / `xor eax,eax` / `rep stosd` / `mov ecx,n` / `and ecx,3` / `rep stosb` |
+| `memset(p, 0xFF, K)` | the same with `or eax,0xFFFFFFFF` |
+| `memset(p, c, K)`, c not a constant | the byte is spread first: `mov dl,al` / `mov dh,dl` / `mov eax,edx` / `shl eax,16` / `mov ax,dx`, then `rep stosd` |
+
+The cut-off for a fill is ten stores, not six. 110 compiles, both flags the same. Corpus: 36 `rep stosd`
+with a constant count, none under 12 dwords; `memset(x, 0, K)` with K of 44 and more, 13 of 13 have
+`rep stosd` with `ecx` = K/4; with K of 40 and less, 5 of 5 have none.
+
+#### Zeroing and initialisers
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `S x; memset(&x, 0, sizeof x);` (64 bytes) | `xor eax,eax` / `mov ecx,0x10` / `lea edi,[x]` / `rep stosd`: the **whole** size |
+| `S x = {0};` or `int a[16] = {0};` | `mov dword ptr [x],0` (an immediate), then a fill of the rest: `mov ecx,0xF` / `lea edi,[x+4]` / `rep stosd`. **One dword less than the size, starting 4 bytes in** |
+| `S x = {0};`, 12 to 44 bytes | `xor eax,eax`, register stores for all but the first member, and the first member as `mov [x],0` in among them (8 bytes: two register stores; 4 bytes: one immediate) |
+| `char buf[64] = "";` or `= {0}` | `mov byte ptr [buf],0` / `mov ecx,0xF` / `lea edi,[buf+1]` / `rep stosd` / `stosw` / `stosb`: 63 bytes from buf+1. Corpus: 6 of 6 |
+| `char buf[64] = "hello";` | the text copied from the string (`mov eax,[str]` / `mov cx,[str+4]` and their stores), then the rest zeroed: `mov ecx,0xE` / `lea edi,[buf+6]` / `rep stosd` / `stosw` |
+| `char buf[] = "hello world";` | dword moves from the string, nothing zeroed |
+| `char buf[64]; buf[0] = 0;` | `mov byte ptr [buf],0` and nothing else |
+| `int a[16] = {1, 2, 3};` | `mov [a],1` / `mov [a+4],2` / `mov [a+8],3`, then a fill of the other 13 |
+| `int a[8] = {1,2,3,4,5,6,7,8};`, `float a[4] = {1,2,3,4};` | one immediate store for each value, low address first; floats as their bit patterns (`0x3F800000`) |
+| a `static const` table | no stores at all: the address of the data is used |
+
+So `rep stosd` right after one immediate store to the address just below it is an `= {0}` or `= ""`
+initialiser. The same count with no immediate store is a `memset`.
+
+**Member-by-member stores of one constant.** One or two stores are immediates
+(`mov [ecx],0` / `mov [ecx+4],0`). Three or more through a pointer usually load the constant into a register
+first: `xor eax,eax` (or `mov eax,5`, or `or eax,-1`) and then `mov [ecx+k],eax` for each. The stores keep
+the order of the source; `a = b = c = d = 0` stores right to left. Corpus: 920 places with `xor reg,reg` and
+three or more stores of it.
+
+This one has exceptions, and they are not settled. The same three stores stayed immediates when the
+function's result was alive in `eax` across them (and four did; six took `edi`). Float constants written
+into a **local** stay immediates (`mov [esp+k],0` three or twelve times in a row), while int zeros into a
+local go through a register. Two stores to globals already use a register. Corpus: 24 runs of three
+immediate zeros through a pointer, none of four or more; 27 runs of three to six into stack slots. Read
+three or more immediates in a row as "a constructor or initialiser list filling a local, or no register was
+free", and try both.
+
+#### Loops that fill, loops that copy
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `for (i = 0; i < N; i++) p[i] = 0;` with N up to 40 | straight stores, one for each element (chars are joined into dwords: five chars are a dword and a byte) |
+| the same with N of 41 and more | `mov ecx,N` / `xor eax,eax` / `rep stosd` (for chars, `ecx` = N/4 and a tail) |
+| the same with a count only known at run time | `test n,n` / `jle` / `mov ecx,n` / `xor eax,eax` / `rep stosd` |
+| filling with another value (`p[i] = v`, `p[i] = 1.0f`) | the same, with `mov eax,v` |
+| `while (p < e) *p++ = 0;` | `rep stosd` too, the count worked out from the two pointers |
+| a loop with three stores in the body (a vector), run-time count | stays a loop: `xor esi,esi`, three stores, `add`, `sub ecx,1` / `jne`. With a constant count of 4: twelve straight stores |
+| a loop counting down (`for (i = n - 1; i >= 0; i--)`), run-time count | stays a loop |
+| `for (i = 0; i < N; i++) p[i] = q[i];` | **never `rep movsd`**. Ten turns or fewer: pairs of moves. More, or a run-time count: a loop |
+
+395 compiles. Corpus: loops in the source of 0x004A17C0, 0x006F7190, 0x006DE750 and 0x004CFE80 are
+`rep stosd` in the game. So `rep stosd` is a `memset`, an initialiser, **or a plain loop**; `rep movsd` is a
+struct copy or a `memcpy`, never a loop.
+
+An array of vectors with a constructor that zeroes: 2 or 8 elements give immediate stores for every float;
+16 give a loop of three stores. An initialiser list (`float m[16] = {1,0,0,0, ..}`) gives 16 immediate
+stores in order. The same matrix as "loop of zeros, then the diagonal" gives `xor eax,eax`, 16 register
+stores, then the four `0x3F800000`. As `memset` then the diagonal: `rep stosd`, then the four.
+
+#### String functions
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `strlen(s)` | `lea edx,[ecx+1]` / `mov al,[ecx]` / `add ecx,1` / `test al,al` / `jne` / `sub ecx,edx`. **`/G6` has `inc ecx`** where `/G7` has `add ecx,1` |
+| `strlen("hello")` | the number |
+| `strcpy(d, s)` | `sub esi,eax` (d minus s) then `mov cl,[eax]` / `mov [esi+eax],cl` / `add eax,1` / `test cl,cl` / `jne` |
+| `strcpy(d, "abc")` | `mov dword ptr [d],0x636261`; a longer text is dword moves from the string |
+| `strcat(d, s)` | a `strlen` loop on s, a second byte loop to the end of d (`add ecx,-1` first; `dec ecx` under `/G6`), then `shr ecx,2` / `rep movsd` / `and ecx,3` / `rep movsb` |
+| `strcmp(a, b)` | a loop that compares two bytes a turn (`add eax,2` / `add esi,2`), ending `xor eax,eax` on one side and `sbb eax,eax` / `sbb eax,-1` on the other |
+| `strcmp(a, "hello") == 0` | `mov edi,offset text` / `mov ecx,6` / `xor eax,eax` / `repe cmpsb`: the length plus one. Corpus: 7 of 7 |
+| `memcmp(a, b, 16) == 0` | `mov ecx,4` / `repe cmpsd`; with a run-time size `repe cmpsb` then `sbb eax,eax` / `sbb eax,-1` |
+| `strncpy`, `strncmp`, `_stricmp`, `strchr`, `memmove` | calls |
+
+* `inc` against `add reg,1` in the `strlen` loop tells `/G6` from `/G7`: corpus 79 of 79.
+* In `strcmp`, `/G7` compares with memory (`cmp dl,[esi]`) and `/G6` loads first (`mov bl,[esi]` /
+  `cmp dl,bl`, with `ebx` saved). Corpus 16 of 18: two `/G6` functions (0x006F5860, 0x005ABF90) have the
+  memory form. The two-register form is a safe sign of `/G6`; the memory form is not a safe sign of `/G7`.
+* `repne scasb` never came out of this compiler at `/O2` (0 of about 2,700 compiles), and the game's whole
+  code has the byte pair once. Do not look for a source form that gives it.
+* Built for size (`/O1`) nothing is expanded: `strlen`, `strcpy`, `memset` and `memcpy` are calls, and a
+  12-byte struct copy is `movsd` / `movsd` / `movsd` with no `rep`. No matched function has a bare `movsd`.
+
+#### You see this, write that
+
+| The bytes show | Write |
+| :--- | :--- |
+| `mov ecx,N` / `rep movsd`, N of 7 and more, maybe `movsw` / `movsb` after | a struct assignment or `memcpy` of 4N (+2, +1) bytes. Either spelling works |
+| `shr ecx,2` / `rep movsd` / `and ecx,3` / `rep movsb` | `memcpy` with a run-time size; after two byte loops it is `strcat` |
+| up to six load/store pairs through `eax`, the last through another register | a struct of up to 24 bytes copied whole |
+| seven or more pairs in a row | a member with its own `operator=`, or a short copy loop |
+| `add reg,off` before the pairs, offsets from 0 | the compiler's own copy of a member; without the `add`, a hand-written one |
+| `fld` / `fld` / .. / `fstp` / `fstp` with no arithmetic | values read before any is stored: an inline `Set(a.x, a.y, a.z)` or constructor |
+| `xor eax,eax` / `mov ecx,N` / `rep stosd` | `memset(p, 0, 4N)`, or a loop of N zero stores (N of 41 and more) |
+| `mov [x],0` then `rep stosd` at x+4 with one dword less | `T x = {0};` |
+| `mov byte [x],0` then `rep stosd` at x+1, `stosw`, `stosb` | `char x[N] = "";` |
+| `xor eax,eax` and up to ten stores of `eax` | `memset` of up to 40 bytes, or the members set to 0 one by one (the order of the stores is the order of the source), or a loop of up to 40 turns |
+| `mov al,[r]` / `inc r` or `add r,1` / `test al,al` / `jne` | `strlen` (and it names the flag) |
+
+
+### Switch statements
+
+#### Which form a switch takes
+
+Count the **compares the switch would need**: 1 for a case value on its own, 2 for a run of neighbouring
+values that share one body (`case 1: case 2: case 3:`), however long the run.
+
+| The switch has | The bytes show |
+| :--- | :--- |
+| fewer than 4 compares | a chain of tests, no table |
+| 4 or more, and highest minus lowest is 254 or less | one jump table: `cmp reg,high-low` / `ja default` / `jmp [reg*4+table]` |
+| the same, with many holes | a byte table as well: `movzx eax,byte ptr [reg+bytes]` / `jmp [eax*4+table]` |
+| highest minus lowest is 255 or more | compares that split the values (`cmp reg,K` / `jg` / `je`), with a table or a chain for each part |
+
+Whether there is a `default` makes no difference. `/G6` and `/G7` choose the same form. Corpus: the form
+(none, plain table, two tables) worked out from the case values of the source is right for 124 of 124
+matched functions with one switch (50 chains, 60 plain tables, 14 with a byte table), and the constant of
+the bounds check is "highest minus lowest" for 74 of 74.
+
+**Plain table or byte table.** With r = highest minus lowest plus one, and b = the number of different
+case bodies (the default not counted): the byte table is used when **3r > 4(b + 3)**. That is the smaller
+of the two in bytes (4r against r + 4(b + 1) + 8). 141 of 141 compiles with one body for each case, 31 more
+with shared bodies; it is the rule the corpus check above uses.
+
+| Cases | Form |
+| :--- | :--- |
+| 0, 1, 2, 3 | table of 4 |
+| 0, 1, 2, 8 (4 bodies, r = 9) | plain table of 9: the holes point at the default |
+| 0, 1, 2, 9 (r = 10) | byte table of 10, jump table of 5 |
+| 8 bodies over 14 values / over 15 | plain / byte table |
+| 12 bodies over 20 / over 21 | plain / byte table |
+| `case 1: case 2: case 3:` one body, `case 4: case 5: case 6:` another (r = 6) | plain table of 6 |
+| the same over 7 values | byte table of 7, jump table of 2 |
+| 0, 1, 2, 3 and 254 | byte table of 255: the widest there is |
+| 0, 1, 2, 3 and 255 | no table: compares |
+
+#### The bounds check and the rebase
+
+The value is moved so the lowest case is 0, then checked without sign: `cmp reg,N` / `ja default`, N being
+highest minus lowest. With the lowest case 0 there is no rebase.
+
+| Where the value is | Lowest case 5 | Lowest case 1 |
+| :--- | :--- | :--- |
+| just loaded (`mov eax,[esp+4]`, a global, a call's result) | `add eax,-5` | `/G7`: `add eax,-1`. `/G6`: `dec eax` |
+| in a register that is kept (`this` in `ecx`, an argument in `ecx`) | `lea eax,[ecx-5]` | `lea eax,[ecx-1]` |
+| lowest case negative (-2) | `add eax,2` | |
+| lowest case 200 | `add eax,0xFFFFFF38` | |
+
+No `sub` comes before a table: 0 in the compiles, and in the corpus 79 tables have `add reg,-N` (35),
+`dec` (2, both `/G6`), `lea` (3) or nothing (39). `add reg,-1` is `/G7` only (15 of 15).
+
+The type of the value shows in the load: `movsx eax,byte ptr` for `char`, `movzx eax,byte ptr` for
+`unsigned char`, `movsx` / `movzx eax,word ptr` for the shorts, a plain `mov` for an `int` or an `enum`. A
+bit-field is `shr` and `and` first (`shl` / `sar` when signed). The bounds check stays even when every
+value has a case (`and eax,7` / `cmp eax,7` / `ja`). An `__int64` is checked in halves (`test eax,eax` /
+`jl` / `jg`, then the low half).
+
+#### Where the tables are, and the function's size
+
+The jump table comes straight after the function's last instruction, on a 4-byte boundary. The gap is
+filled with `nop` (1 byte), `mov edi,edi` (2) or `lea ecx,[ecx]` (3). With two tables the jump table is
+first and the byte table follows it at once, with nothing after it.
+
+**The tables are part of the function.** The registry's size runs to the end of the last table: corpus 87
+of 87 functions with a jump table have it inside `[va, va+size)`, at an address that divides by 4, and the
+size ends exactly where the last table ends (16 of 16 with a byte table end at "byte table + N + 1"). The
+gap was 0 bytes 29 times, `nop` 13, `mov edi,edi` 25, `lea ecx,[ecx]` 20.
+
+In the byte table the bodies are numbered by rising case value, and the default has the highest number, so
+the default is the last entry of the jump table. The `ja` goes to the same place.
+
+#### The order of the bodies
+
+| Form | Order in the bytes |
+| :--- | :--- |
+| jump table (plain or with a byte table) | the case bodies **in the order of the source**; the **default body last**, wherever it is written |
+| chain of tests | the default body first (it is what the last test falls into), then the cases **from the highest value down**. The order of the source does not matter |
+| split by compares | part by part in rising order; inside a table part the source order, inside a chain part highest first |
+
+* The default stays where it is written only when the case above falls into it. A default that falls into
+  a case is moved to the end together with that case.
+* Without a default the last test of a chain is `jne end`, and the highest case follows it.
+* Corpus, by recompiling matched functions with their case blocks moved: with a table, moving the default
+  left the bytes the same in 22 of 22, and reversing the cases changed them in 60 of 63 (the other three
+  have one body besides the default's). With a chain, reversing the cases left the bytes the same in 30 of
+  30, and moving the default in 11 of 11.
+* In chains of the corpus the `je` targets fall as the tests go on in 27 of 34. The other seven have two
+  cases with one body, a fall-through, or an empty case.
+
+#### What each way of writing a case does
+
+| The source has | The bytes show |
+| :--- | :--- |
+| `return x;` in each case | the same bytes as `r = x; break;` in each case and `return r;` after: each body ends in its own `ret` |
+| `int r = 99;` before, no default | `mov eax,99` between the `cmp` and the `ja` |
+| `case 0: case 1:` with one body | two entries with one target |
+| the same code written twice in two cases | folded: also two entries with one target. You cannot tell which was written |
+| a case that falls through | its entry points a little above the next body |
+| `case 4: break;` at the top end, no default (or `default: break;`) | no entry: the table is one shorter |
+| `case 4: default:` together | no entry for 4 |
+| `case 4: f(); break; default: f(); break;` | an entry for 4 that goes where the default goes |
+| `case 4: goto done;` with `done:` after the switch | an entry for 4 |
+| `case 1: break;` in the middle | an entry that points at the end of the switch |
+
+So a table one longer than the cases you can see has a last case with code of its own that matches the
+default's, or a `goto`. (0x005DE3F0 and 0x005BD950 are like this in the corpus.)
+
+#### A chain of tests: `sub` or `cmp`
+
+The tests are in rising order of the case values, whatever the source order. The compiler takes the form
+with fewer bytes and `cmp` on a tie: 680 of 680 pairs and triples.
+
+| Cases | Tests |
+| :--- | :--- |
+| 0, 1, 2 | `sub eax,0` / `je` / `sub eax,1` / `je` / `sub eax,1` / `je`. `/G6`: `dec eax` for each `sub eax,1` |
+| 5, 6, 7 | `sub eax,5` / `sub eax,1` / `sub eax,1` |
+| 1, 5, 9 | `sub eax,1` / `sub eax,4` / `sub eax,4`: each test subtracts the gap |
+| 10, 20, 30 | `cmp eax,10` / `cmp eax,20` / `cmp eax,30` |
+| 0, 10, 20 | `test eax,eax` / `cmp eax,10` / `cmp eax,20` |
+| 100, 200, 300 | `sub eax,100` three times (a `cmp` with 200 needs four more bytes) |
+| -1, 0, 1 | `cmp eax,-1` / `test eax,eax` / `cmp eax,1` |
+| `case 1: case 2: case 3: case 4:` one body | a range test: `test eax,eax` / `jle default` / `cmp eax,4` / `jg default` |
+
+In short: neighbours (a gap of 1 or 2), or a first value of 1 or 2, give `sub`. Values further apart that
+fit a byte give `cmp`.
+
+* `sub reg,0` before a `je` is always a switch whose lowest case is 0: corpus 26 of 26 functions.
+* `dec reg` in a chain is `/G6` and `sub reg,1` is `/G7`: corpus 47 of 47.
+* Of 61 `sub` chains in the corpus, 53 are in functions with a `switch` in their text, 7 include a libpng
+  file that has the switch, and one (0x005858C0) was matched with `r -= 1; if (r) ..` written out by hand.
+
+#### A switch or an `if` chain
+
+| | `switch` (no table) | `if (x == a) .. else if (x == b) .. else ..` |
+| :--- | :--- | :--- |
+| the tests | all first, each `je body` | each test is followed by its own body: `cmp` / `jne next` / body / `jmp end` |
+| their order | rising value | the order of the source |
+| the bodies | default first, then highest value down | the order of the source, the `else` last |
+| the form of a test | `sub` chains where that is shorter; `sub reg,0` for 0 | always `cmp reg,K` (`test reg,reg` for 0) on the unchanged value |
+| two values, one body | neighbours become a range test (`test` / `jle` / `cmp reg,2` / `jle body`) | `x == 1 \|\| x == 2` is `cmp reg,1` / `je` / `cmp reg,2` / `je` |
+| a range | `test eax,eax` / `jle` / `cmp eax,4` / `jg` for cases 1 to 4 | `x >= 1 && x <= 4` is `cmp eax,1` / `jl` / `cmp eax,4` / `jg` |
+
+A `cmp` chain alone does not say "switch": of 114 chains of two or more `cmp reg,K` / `je` on one register
+in the corpus, 13 are in functions with a switch. Look at where the bodies are. The switch's range test for
+cases 1 to 4 is the same bytes as `if (x > 0 && x <= 4)` (compiled both ways: identical).
+
+#### You see this, write that
+
+| The bytes show | Write |
+| :--- | :--- |
+| `cmp reg,N` / `ja D` / `jmp [reg*4+T]`, N+1 entries | a switch on values 0 to N; a hole is an entry equal to D |
+| `add reg,-K` or `lea r2,[reg-K]` before it | the lowest case is K |
+| `movzx r,byte ptr [reg+B]` / `jmp [r*4+T]` | the same switch with holes: read the byte table to get each value's body; the highest number is the default |
+| bodies after the `jmp [..]` | your case blocks in that order; put the default anywhere |
+| `sub reg,a` / `je` / `sub reg,b` / `je` .. | a switch of at most three compares; the cases are a, a+b, ..; the body after the last test is the default (or the highest case when the last jump is `jne`); the order you write them in does not matter |
+| `cmp reg,K` / `jg` / `je` then more tests | a switch whose values are far apart; K is one of the cases |
+| a table entry that goes where `ja` goes, at the top of the range | a case with its own copy of the default's code, or `goto` |
+| `mov eax,K` between the `cmp` and the `ja` | `int r = K;` before the switch, no default |
+| `cmp` / `jne next` / body / `jmp end`, again and again | an `if` / `else if` chain, not a switch |
+
+#### Not settled (copies, fills and switches)
+
+* When three or more stores of one constant stay immediates instead of going through a register (see
+  "Zeroing"). It follows which registers are free; no rule that holds everywhere was found.
+* Which case value becomes the `cmp reg,K` / `jg` / `je` of a split switch. It is the middle value when the
+  parts are alike (10 cases in two groups: the first of the upper group), but with 0 to 5 and 500 it is 500.
+  The five matched functions with values over 255 apart were left out of the corpus check.
+* Chains with negative case values gave `cmp` in the two sets tried; the byte rule would say `sub`.
+* The FPU rule for float copies comes from small test functions only (44 compiles).
+* How many elements of an array of objects are constructed with straight stores before it becomes a loop
+  (8 are, 16 are not).
+* The 40-turn limit for a fill loop was measured with one store in the body.
+* The register orders in the copy tables are for the simple functions shown; a busy function uses other
+  registers, but the cut-offs and the order of the addresses stay.
+
 ### Tools
 
 `python portal/scripts/listing.py work/pc_XXXXXXXX.cpp` prints the compiler's own listing for the target
@@ -582,3 +2404,100 @@ together with the functions it calls (the `this` pass-through above). It found 0
 tries. It writes the best version to `work/<name>.perm.cpp` and never records anything: read the result,
 tidy it, then `check` and `keep` it as usual. `-n` sets the number of tries, `--seed` makes a run
 repeatable, `--match` and `--flags` work as for `agent.py check`.
+
+**Moves added on 13 December 2026.** Each comes from one of the experiments above. They work on the
+function under test (the one `--match` names, else `sub_<the address>`, else the last function in the
+file); one time in seven they pick another function of the file instead. A move that cannot read the
+source changes nothing, so odd C++ never stops a run.
+
+* **Braces round a run of statements, and off again** (`r_wrap_block`, `r_unwrap_block`). `a; b; c;`
+  becomes `a; { b; c; }`. It is for a frame that is one local too big: two locals share a stack slot only
+  when they sit in sibling blocks ("When two locals share stack space"). A run is only wrapped when nothing
+  it declares is used after it, and four times in ten a second run of the same block is wrapped in the same
+  try, which gives the two siblings at once. Braces come off only when no name inside would clash with, or
+  be seen by, the rest of the block.
+* **A run of statements into a `__forceinline` helper** (`r_extract_helper`), **or two runs into two
+  helpers** (`r_extract_two_helpers`). The helper is a member, written into the class just before the
+  function's own declaration, when the function is a member; otherwise it goes above the function. It is
+  given the locals the run reads (plain values for numbers and pointers, `const T&` for anything else, `T&`
+  when the run assigns to it) and returns the one local of the run that is used afterwards. Only runs that
+  declare a local of their own and hand on at most one, or that end by assigning one local of the function,
+  are taken, and never one with a `return`, `break` or `continue` in it. Runs that end in the declaration
+  of what they hand on (`T x = ...;` becomes `return ...;`) and need little passed in are chosen most often.
+  It is for the same near miss as the braces, where the braces cannot say it: the locals of a helper that
+  is expanded in place are laid out apart from the function's own. 0x0054EAD0 goes from 406 to 417 of 417
+  this way. One helper is enough there, the one that finds the closest point and returns
+  `closestPoint - position` directly; the same helper written as `Vector steerAt = ...; return steerAt;`
+  scores 152.
+* **A call inside another call's arguments, or in a local before it** (`r_nest_call`, `r_unnest_call`).
+  `T* o = f(a); g(o);` becomes `g(f(a));` when `o` is read once, and back, with the local's type taken from
+  the declaration of `f` in the file (or from the cast, for `dynamic_cast<T*>(x)` and its kin). It is for
+  a stack clean-up in the wrong place: one `add esp` after both calls means a local between them, an
+  `add esp` after each means one nested expression ("When the stack is cleaned up after a call").
+* **The four spellings of a float comparison** (`r_float_compare`). `a < b`, `b > a`, `!(a >= b)` and
+  `!(b <= a)`, and the same for `<=`, `>` and `>=`, with the whole of each operand moved (`p->x * 2.0f`,
+  not just `x`). It is for a `test ah` mask or a jump that differs, or the wrong side loaded first
+  ("Reading a float comparison off the bytes"). Comparisons that look like floats (a float literal, a name
+  the file declares `float` or `double`) are picked most of the time, any other comparison otherwise. The
+  older `flip a comparison` move only knew `a < b -> b > a` on single names.
+* **Two arms given one ending** (`r_ternary_tails`). `T x = c ? f(a) : g(b); U y = h(x);` becomes
+  `U y = c ? PermTail1(a) : PermTail2(b);` with two inline helpers that each make their call and then do
+  `h`. It is for the sign described under "Two arms that end the same way are given one ending": something
+  pushed before the conditional jump, two short arms, one long shared tail, and one `add esp` for the lot.
+  0x0056A580 goes from 52 to 78 of 78 with it. It is only tried when both arms are single calls to
+  functions the file declares (the helpers' parameter types come from those declarations), the next
+  statement uses the result and no other local, and the result is not used again. When the next statement
+  does use other locals, the tail is the widest call or cast round the result that uses none of them
+  (`obj->Use(dynamic_cast<T*>(x), 0)` gives helpers that end in the cast), and the rest of the statement
+  stays where it is.
+* **An argument read into a local before an earlier statement, and back** (`r_hoist_arg`,
+  `r_inline_local`). `a(); b(argv[2]);` becomes `const char* t1 = argv[2]; a(); b(t1);`, with the local
+  put up to four statements earlier, never above the declaration of anything it reads. It is for a read or
+  a push that the game does before the code of an earlier statement. The way back puts a local that is read
+  once into the place where it is read (not into a loop, and not into the body of an `if`).
+* **A stored value kept in a local too** (`r_local_for_store`). `G = e; f(G);` becomes
+  `T v1 = e; G = v1; f(v1);` for a global or a member whose type the file declares. It is for a value the
+  game keeps in hand (on the float stack, in a register) where yours is loaded again from memory. With the
+  move above it gives the 66 of 68 form of 0x0040B2C0.
+* **`static` on a `__declspec(noinline)` helper, on and off** (`r_static_helper`). A function nothing
+  outside the file can call has no calling convention to keep, so the compiler hands it arguments in
+  registers ("Functions that take an argument in a register"). It is for a call site that loads `edx` or
+  `eax` where yours pushes, or the other way round. An `extern "C"` on the helper and on its earlier
+  declaration is taken off when `static` goes on.
+* **`extern` or `static` for address-named data** (`r_data_linkage`). `extern "C" float DAT_007B8FE8,
+  DAT_007FD314;` becomes `static float DAT_007B8FE8, DAT_007FD314;` and back, one declaration or all of
+  them at once. A store to an extern global holds back later reads through pointers, so the compiler will
+  not move such a read above the store; a file-static global whose address is never taken does not hold
+  anything back. It is for a read (`mov eax, [argv+8]`, a push) that the game does before a store and you
+  do after. 0x0040B2C0 goes from 50 to 68 of 68 on this alone. Arrays, initialised data and anything the
+  file takes the address of (`&DAT_...`) are left as they are: the move has no effect there.
+* **A float literal given a name** (`r_named_constant`). `desired * 0.125f` becomes
+  `desired * PERM_CONST_1` with `extern const float PERM_CONST_1;` near the top of the file, and
+  `x / 8.0f` becomes either `x / PERM_CONST_1` or a multiply by the reciprocal. The compiler orders
+  independent instructions by how slow it takes the float instruction before them to be, and a constant
+  whose value it cannot see is costed differently from a literal. It is for one float instruction and one
+  integer instruction in the other order, as in 0x0054CD70 (212 to 218 of 218, `fcomp` before an `and`).
+  The check counts the constant's four address bytes as alike and says which address the game reads at
+  that place, so the permuter renames `PERM_CONST_1` to `DAT_<that address>` by itself and checks once
+  more; the literal's value stays in a comment on the declaration. When the check cannot give the address,
+  the name stays, the permuter says so, and the result is not a match until a person renames it. Read a
+  result that has such a constant: where the bytes are the same either way, the literal is the better C++.
+
+**The walk changed with them.** One try in three now starts from the best version so far, or (half of
+those) from the file as it was given, instead of from where the walk stands. The walk takes every equal
+score, and the new moves give many of those (a block, a helper, a local that changes no byte), so within a
+few tries it stood on a version where the one move that was needed no longer applied: on 0x0056A580 a
+first run walked off after its first try and was stopped after ten minutes without a match. Starting
+again from the best so far was not enough either: with seed 3 the second try scored 59 of 78, a shape the
+two-arms move does not fit, and 300 tries from there found nothing. The file as given is the one place
+every reshaping move was written for.
+
+**What a result looks like.** Helpers are named `PermHelper1`, `PermTail1`, locals `t1`, `v1`: rename
+them. A match can also carry a change that did nothing (a pair of braces, a returned value pulled into a
+local in some other function): take those out and check again before `keep`.
+
+The moves are unit-tested without the compiler in `portal/tests/test_permute_moves.py` (48 tests). Run on
+the four near misses they were written for, the permuter finds each match by itself: 0x0054EAD0 from 406 of 417
+in 5 tries, 0x0056A580 from 52 of 78 in 36, 0x0040B2C0 from 50 of 68 in 1, 0x0054CD70 from 212 of 218 in 39
+(seed 7, one check at a time).
+

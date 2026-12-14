@@ -182,7 +182,29 @@ def synthesize_all(symbol: str, va: str, target: bytes, disasm: List[str], reloc
         out += [c for c in synthesize_variants(symbol, va, target, disasm, relocs) if c != first]
     except Exception:
         pass
+    for code in list(out):                       # last: each reading again with its globals file-local
+        local = file_local_data(code)
+        if local and local not in out:
+            out.append(local)
     return out
+
+
+_DATA_DECL = re.compile(r'^extern "C" ([A-Za-z_][\w \*]*?)\s*\b(DAT_[0-9A-Fa-f]{8})\s*;[ \t]*$', re.M)
+
+
+def file_local_data(code: str) -> str:
+    """The same code with its address-named globals declared `static` instead of `extern "C"`, or "" when
+    there is nothing to change. The compiler orders the instructions round a global differently when the
+    global belongs to this file alone (docs/COMPILER_NOTES.md, "A store to a global holds later reads back,
+    unless the global is file-local"), and some functions only match that way. Arrays, and a global whose
+    address the code takes, are left alone: the change has no effect there. The checker ties a static
+    DAT_ name to its address exactly as it ties an extern one."""
+    def one(m):
+        if "&" + m.group(2) in code:
+            return m.group(0)
+        return f"static {m.group(1)} {m.group(2)};    // file-local: the game's instruction order needs it"
+    changed = _DATA_DECL.sub(one, code)
+    return changed if changed != code else ""
 
 
 def synthesize_cpp(symbol: str, va: str, target: bytes, disasm: List[str], relocs=None) -> str:
