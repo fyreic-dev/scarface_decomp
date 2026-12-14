@@ -180,6 +180,10 @@ def test_exact_match_promotes(page):
     page.wait_for_function("document.getElementById('verify-status').textContent.includes('VERIFIED')")
     page.wait_for_function("document.getElementById('top-verified-value').textContent.startsWith('1 / 200')")
     assert "VERIFIED" in page.text_content(".queue-item.selected .status-pill")
+    # top contributors are ranked by bytes matched; the number of functions shows on hover
+    row = "#dashboard-leaderboard-preview .board-row .count"
+    page.wait_for_function(f"(document.querySelector('{row}') || {{}}).textContent?.endsWith(' Bytes')")
+    assert page.get_attribute(row, "title") == "1 function"
 
 
 def test_what_it_does(page):
