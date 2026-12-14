@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/NISCharacterAnimationAction.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/NISCharacterAnimationAction.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -107,6 +107,40 @@ NISCharacterAnimationAction* NISCharacterAnimationAction::vfunc_03(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] NISCharacterAnimationAction::vfunc_00 (0x00591CF0, 122 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When a sink and source value exist, performs linked queries and forwards a computed scalar using global and stored parameters.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00591CF0.cpp --va 0x00591CF0 --bin pc --match sub_00591CF0@Self
+// bin: pc
+// what: When a sink and source value exist, performs linked queries and forwards a computed scalar using global and stored parameters.
+// va: 0x00591CF0
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void _ReadWriteBarrier();
+extern "C" void* DAT_0080ECF4;
+extern "C" float __cdecl sub_00591A50(float,int,int);
+struct V {virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual V* v12();virtual void v13();virtual void v14();virtual float v15();};
+struct D {char pad[12];V* v;};
+struct C {char pad[12];D* d;};
+struct B {char pad[0x178];C* c;V* get(){C*tmp=c;_ReadWriteBarrier();D*d=tmp->d;V*r=0;if(d)r=d->v;return r;}};
+struct A {char pad[0x1ac];B* b;};
+struct Gl {float sub_00440FA0();};
+struct Sink {void sub_0066C1B0(float);};
+struct Self {char pad[8];A*a;int c,b;void sub_00591CF0(Sink*);};
+void Self::sub_00591CF0(Sink* arg) {
+ if(!arg)return;
+ if(!b)return;
+ V*e=a->b->get();
+ V*f=e->v12();
+ f->v15();
+ float g=((Gl*)((char*)DAT_0080ECF4+0xa8))->sub_00440FA0();
+ float h=sub_00591A50(g,b,c);
+ arg->sub_0066C1B0(h);
 }
 
 // ============================================================================

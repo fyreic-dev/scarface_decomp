@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDNPCHealthMeter.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDNPCHealthMeter.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -438,5 +438,32 @@ void Class_005C8680::sub_005C8680(int a1)
     m_FieldC0 = (unsigned char)(((unsigned char)(*(unsigned char*)(t1 + 24) >> 1)) & 1);
     m_FieldC1 = (unsigned char)(((unsigned char)(*(unsigned char*)(t1 + 24) >> 2)) & 1);
     sub_005A3A80(a1);
+}
+
+// ============================================================================
+// [VERIFIED] HUDNPCHealthMeter::vfunc_31 (0x005C8730, 199 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Allocates a result object, copies parameters and flags, resolves two optional identifiers and invokes the follow-up operation.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005C8730.cpp --va 0x005C8730 --bin pc --match sub_005C8730@Self
+// bin: pc
+// what: Allocates a result object, copies parameters and flags, resolves two optional identifiers and invokes the follow-up operation.
+// va: 0x005C8730
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void* __cdecl sub_0043CE20(unsigned,int);
+inline void*operator new(unsigned n,int h){return sub_0043CE20(n,h);}
+struct Class_005C7240 {char pad[8];int a,b,c,d;unsigned char flagA:1,flagB:1,flagC:1,unused:5;char tail[3];Class_005C7240();};
+struct Obj {char pad[0x10];int field;};
+extern "C" Obj* __cdecl sub_00443A00(int);
+struct Self {char pad0[0x4c];Class_005C7240*result;char pad50[0x50];int a,b;bool flagA;char padA9[0x17];bool flagB,flagC;char padC2[2];int c,d;void sub_005A40D0();void sub_005C8730();};
+void Self::sub_005C8730(){
+ Class_005C7240*out=new(7)Class_005C7240;
+ out->a=a;out->b=b;
+ out->flagA=flagA;out->flagB=flagB;out->flagC=flagC;
+ if(sub_00443A00(c))out->c=sub_00443A00(c)->field;
+ if(sub_00443A00(d))out->d=sub_00443A00(d)->field;
+ result=out;sub_005A40D0();
 }
 

@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GameSimObject.cpp (17 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GameSimObject.cpp (19 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 17 of 19 functions matched (89.47%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 19 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -224,6 +222,48 @@ bool GameSimObject::vfunc_43()
         return sub_004207F0(vfunc_40());
     }
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] GameSimObject::vfunc_17 (0x00442D80, 63 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores an enable bit from the input and forwards the input to the object returned by a virtual query when present.
+// ============================================================================
+// bin: pc
+// va: 0x00442D80
+// what: Stores an enable bit from the input and forwards the input to the object returned by a virtual query when present.
+// tool: gpt-6.1-sol
+// how: read
+
+// sub_00442D80 (0x00442D80, 63 bytes)
+
+extern "C" int __cdecl sub_00462170(int a1,int a2);
+
+class Class_00442D80
+{
+public:
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
+    virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06(); virtual void vfunc_07();
+    virtual void vfunc_08(); virtual void vfunc_09(); virtual void vfunc_10(); virtual void vfunc_11();
+    virtual void vfunc_12(); virtual void vfunc_13(); virtual void vfunc_14(); virtual void vfunc_15();
+    virtual void vfunc_16(); virtual void vfunc_17(); virtual void vfunc_18(); virtual void vfunc_19();
+    virtual void vfunc_20(); virtual void vfunc_21(); virtual void vfunc_22(); virtual void vfunc_23();
+    virtual void vfunc_24(); virtual void vfunc_25(); virtual void vfunc_26(); virtual void vfunc_27();
+    virtual void vfunc_28(); virtual void vfunc_29(); virtual void vfunc_30(); virtual void vfunc_31();
+    virtual void vfunc_32(); virtual void vfunc_33(); virtual void vfunc_34(); virtual void vfunc_35();
+    virtual void vfunc_36(); virtual void vfunc_37(); virtual void vfunc_38();
+    virtual int vfunc_39();
+    void sub_00442D80(int a1);
+    char m_pad04[0xA1];
+    struct {unsigned char spare:1, enabled:1, rest:6;} m_FieldA5; // +0xA5
+};
+
+void Class_00442D80::sub_00442D80(int a1)
+{
+    m_FieldA5.enabled = a1;
+    if (vfunc_39()) {
+        sub_00462170(vfunc_39(),a1);
+    }
 }
 
 // ============================================================================
@@ -912,6 +952,45 @@ public:
 int GameSimObject::vfunc_63()
 {
     return m_FieldA4 != 0;
+}
+
+// ============================================================================
+// [VERIFIED] GameSimObject::vfunc_04 (0x004430D0, 275 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets a mode, selects default or nonzero override vectors and a scalar, then forwards them through three virtual updates.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004430D0.cpp --va 0x004430D0 --bin pc --match sub_004430D0@Obj
+// bin: pc
+// what: Sets a mode, selects default or nonzero override vectors and a scalar, then forwards them through three virtual updates.
+// va: 0x004430D0
+// tool: gpt-6.1-sol
+// how: read
+
+struct Vec3 {
+ float x,y,z;
+ Vec3() {}
+ Vec3(float a,float b,float c):x(a),y(b),z(c) {}
+ bool sub_00660770(const Vec3&,float);
+};
+struct Obj {
+ virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(const Vec3&); virtual void v30(const Vec3&); virtual void v31(float);
+ char pad4[44];float f30; char pad34[32];Vec3 a54; char pad60[4];Vec3 a64; char pad70[4];Vec3 a74,a80;float f8c;
+ void sub_004444D0(bool);
+ void sub_004430D0(bool);
+};
+void Obj::sub_004430D0(bool flag) {
+ sub_004444D0(flag);
+ Vec3 a=a64;
+ Vec3 b=a54;
+ float f=f30;
+ if(flag) {
+  if(!a74.sub_00660770(Vec3(0,0,0),0.00001f)) a=a74;
+  if(!a80.sub_00660770(Vec3(0,0,0),0.00001f)) b=a80;
+  f=-f8c;
+ }
+ v29(a);
+ v30(b);
+ v31(f);
 }
 
 // ============================================================================

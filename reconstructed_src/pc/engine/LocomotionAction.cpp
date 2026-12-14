@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/LocomotionAction.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/LocomotionAction.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 6 functions matched (50.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -43,6 +43,94 @@ extern "C" void __fastcall sub_004195B0(char* value, int unused)
     ((C_0040aa40*)*(int*)((char*)(int)value + 0x10))->sub_0040AA40();
     ((C_0040aae0*)*(int*)((char*)(int)value + 0x10))->sub_0040AAE0((unsigned int)0);
     return;
+}
+
+// ============================================================================
+// [VERIFIED] LocomotionAction::vfunc_04 (0x00419600, 70 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Checks a flag and, when set, tests whether a value obtained through the linked object is below a threshold.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00419600.cpp --va 0x00419600 --bin pc --match sub_00419600@Class_00419600
+// bin: pc
+// what: Checks a flag and, when set, tests whether a value obtained through the linked object is below a threshold.
+// va: 0x00419600
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" float DAT_007BA798;
+
+class Object_0041E9C0
+{
+public:
+    bool sub_0041E9C0();
+};
+
+class Object_Float;
+class Object_Virtual
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual Object_Float* vfunc_12();
+};
+
+class Object_Float
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual float vfunc_23();
+};
+
+struct Q{char pad[0xc];Object_Virtual*obj;Object_Virtual*get(){return obj;}};
+struct Owner{char pad[0xc];Q*q;Object_Virtual*get(){Object_Virtual*r=0;if(q)r=q->get();return r;}};
+class Class_00419600
+{
+public:
+    bool sub_00419600();
+    char m_pad00[0xC];
+    void* m_Field0C;
+    Owner* m_Field10;
+};
+
+bool Class_00419600::sub_00419600()
+{
+    if (((Object_0041E9C0*)m_Field0C)->sub_0041E9C0()) {
+        Object_Float* f=m_Field10->get()->vfunc_12();
+        return f->vfunc_23()<DAT_007BA798;
+    }
+    return 0;
 }
 
 // ============================================================================

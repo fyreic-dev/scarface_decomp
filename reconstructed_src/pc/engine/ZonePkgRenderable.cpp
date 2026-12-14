@@ -1,13 +1,29 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ZonePkgRenderable.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ZonePkgRenderable.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 2 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] renderer::ZonePkgRenderable::vfunc_08 (0x00471BC0, 75 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Passes the argument to the ninth virtual method of every object in the list.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00471BC0.cpp --va 0x00471BC0 --bin pc --match sub_00471BC0@C
+// bin: pc
+// what: Passes the argument to the ninth virtual method of every object in the list.
+// va: 0x00471BC0
+// tool: gpt-6.1-sol
+// how: read
+
+struct Object { virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(int); };
+
+struct Vec {Object**begin,**end;unsigned size()const{return end-begin;}Object*operator[](unsigned i){return begin[i];}};
+struct C{char pad[0x84];Vec arr;void sub_00471BC0(int a1);};
+void C::sub_00471BC0(int a1){for(unsigned i=0;i<arr.size();++i)arr[i]->v08(a1);}
 
 // ============================================================================
 // [VERIFIED] renderer::ZonePkgRenderable::vfunc_03 (0x00471E70, 30 B)

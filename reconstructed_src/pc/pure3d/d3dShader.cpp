@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dShader.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dShader.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 10 functions matched (90.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 10 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -249,6 +247,37 @@ struct Rec{int key,pad;void(Obj::*fn)(int);int offset;int pad2[2];};
 extern "C" unsigned DAT_00830A58;
 bool Obj::sub_00652940(int key,int arg){
  Rec*r=v19();
+ if(!r)return false;
+ for(;r->key;++r){
+  if(r->key==key)goto found;
+ }
+ return false;
+found:
+ (((Obj*)((char*)this+r->offset))->*r->fn)(arg);
+ unsigned n=++DAT_00830A58;
+ if(n==~0u){n=0;DAT_00830A58=0;}
+ stamp=n;
+ ++DAT_00830A58;
+ return true;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dShader::vfunc_09 (0x006529A0, 96 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006529A0.cpp --va 0x006529A0 --bin pc --match sub_006529A0 --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x006529A0
+// tool: Claude Opus 5.5
+// pure3d::pddiBaseShader::SetVector: the same code as sub_00652940, with the table from the
+// next virtual function (+0x50).
+struct Rec;
+#define P(n) virtual void d##n();
+struct Obj {P(0)P(1)P(2)P(3)P(4)P(5)P(6)P(7)P(8)P(9)P(10)P(11)P(12)P(13)P(14)P(15) P(16)P(17)P(18)P(19)virtual Rec*v20();int pad[2];unsigned stamp;bool sub_006529A0(int,int);};
+struct Rec{int key,pad;void(Obj::*fn)(int);int offset;int pad2[2];};
+extern "C" unsigned DAT_00830A58;
+bool Obj::sub_006529A0(int key,int arg){
+ Rec*r=v20();
  if(!r)return false;
  for(;r->key;++r){
   if(r->key==key)goto found;

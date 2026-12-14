@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GenericMeter.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GenericMeter.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -116,4 +114,21 @@ GenericMeter* GenericMeter::vfunc_00(int a1)
     }
     return this;
 }
+
+// ============================================================================
+// [VERIFIED] GenericMeter::vfunc_01 (0x005A27E0, 149 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Clamps the input to the configured range and stores it as a float when the maximum is one, otherwise truncates it to an integer.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005A27E0.cpp --va 0x005A27E0 --bin pc --match sub_005A27E0@Class_005A27E0
+// bin: pc
+// what: Clamps the input to the configured range and stores it as a float when the maximum is one, otherwise truncates it to an integer.
+// va: 0x005A27E0
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" const float DAT_0072F994;
+class Class_005A27E0{public:int pad;float val,max;void sub_005A27E0(float);};
+__forceinline float clamp(float v,const float&hi){return (v>=DAT_0072F994&&v<=hi)?v:(v>hi?hi:DAT_0072F994);}
+void Class_005A27E0::sub_005A27E0(float v){if(*(int*)&max==0x3f800000)val=clamp(v,max);else val=(float)(int)clamp(v,max);}
 

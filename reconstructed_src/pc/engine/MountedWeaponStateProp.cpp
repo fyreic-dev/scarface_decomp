@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MountedWeaponStateProp.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MountedWeaponStateProp.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -213,6 +213,44 @@ MountedWeaponStateProp* MountedWeaponStateProp::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] MountedWeaponStateProp::vfunc_08 (0x0060F4F0, 161 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Extracts and clamps an angle from a transform matrix, scales it to a parameter range and stores it on the resolved target.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0060F4F0.cpp --va 0x0060F4F0 --bin pc --match sub_0060F4F0@Class_0060F4F0
+// bin: pc
+// what: Extracts and clamps an angle from a transform matrix, scales it to a parameter range and stores it on the resolved target.
+// va: 0x0060F4F0
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" double __cdecl asin(double);
+extern "C" float DAT_007DDC20;
+extern "C" volatile float DAT_007644EC;
+__forceinline float clamp(float v,const float&low,const float&high){if(v>=low && v<=high)return v;return v>high?high:low;}
+struct Unk_00443A00{void sub_00572F60(float);};
+extern "C" Unk_00443A00* sub_00443A00(int);
+struct Mat{float m[16];};
+struct Class_0060F4F0{
+ char pad_00[0x154]; /* off 0x0 */
+ int unk154; /* off 0x154 */
+ void sub_0060E560(Mat*);
+ void sub_0060F4F0(float);
+};
+void Class_0060F4F0::sub_0060F4F0(float arg0){
+ Mat mat;
+ sub_0060E560(&mat);
+ float angle=asin(mat.m[9]);
+ float low=-DAT_007DDC20;
+ angle=clamp(angle,low,DAT_007DDC20);
+ float value=(angle/DAT_007DDC20)*DAT_007644EC+DAT_007644EC;
+ if(sub_00443A00(unk154)){
+  Unk_00443A00*obj=sub_00443A00(unk154);
+  obj->sub_00572F60(value);
+ }
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AnimationAction.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AnimationAction.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 7 functions matched (28.57%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 7 functions matched (42.86%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -41,6 +41,95 @@ public:
 bool AnimationAction::vfunc_11()
 {
     return m_Field28;
+}
+
+// ============================================================================
+// [VERIFIED] AnimationAction::vfunc_07 (0x004161E0, 548 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Resolves a resource and owner handle, validates linked state and prepares transforms and flags, returning false when a prerequisite fails.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004161E0.cpp --va 0x004161E0 --bin pc --match sub_004161E0@Obj
+// bin: pc
+// what: Resolves a resource and owner handle, validates linked state and prepares transforms and flags, returning false when a prerequisite fails.
+// va: 0x004161E0
+// tool: gpt-6.1-sol
+// how: read
+
+struct Quat {float x,y,z,w;Quat():x(0),y(0),z(0),w(1){} __forceinline bool isIdentity(){return x==0&&y==0&&z==0&&w==1;}};
+namespace math {struct Matrix {float m[16];void Identity();void FillRotation(const Quat&);void sub_006618C0();};}
+struct Source {virtual void dummy0();
+virtual void dummy1();
+virtual void dummy2();
+virtual void dummy3();
+virtual void dummy4();
+virtual void dummy5();
+virtual void dummy6();
+virtual void dummy7();
+virtual void dummy8();
+virtual void dummy9();
+virtual void dummy10();
+virtual void dummy11();
+virtual void dummy12();
+virtual void dummy13();
+virtual void dummy14();
+virtual void dummy15();
+virtual void dummy16();
+virtual void dummy17();
+virtual void dummy18();
+virtual void dummy19();
+virtual void dummy20();
+virtual void dummy21();
+virtual void dummy22();
+virtual void dummy23();
+virtual void dummy24();
+virtual void dummy25();
+virtual void dummy26();
+virtual int get6c();
+int sub_004E6DA0();int sub_0041BCD0();float sub_00692850();};
+struct Child {char pad[12];int c;int d;};
+struct Model {char p0[12];Child*child;char p10[541];unsigned char flags22d,flags22e;
+ void*sub_0040D400(int);
+ int sub_0040B1D0();bool sub_0040B810();void sub_0040B1C0();void sub_0040AA50();void sub_0040B030(int);void sub_0040AA80();
+ __forceinline int getD(){int r=0;if(child)r=child->d;return r;}
+ __forceinline int getC(){int r=0;if(child)r=child->c;return r;}
+};
+struct Manager {char pad[80];void*ptr;};
+extern "C" void*sub_00443A00(int);
+extern "C" int DAT_007CF5B8;
+extern "C" void sub_004147A0(void**,void*);
+extern "C" float DAT_0072F994;
+struct Obj {char p0[8];Source*source;int id;int p10;Manager*manager;Model*model;void*resource;int d,c;char p28[2];unsigned char flag;char p2b[33];math::Matrix matrix,copy;int state;
+ bool sub_00415480();void sub_00415BB0(int);void sub_00415310(int,float,Quat&);bool sub_004161E0(int);
+};
+bool Obj::sub_004161E0(int) {
+ if(!model || !sub_00443A00(id))return false;
+ void*r=model->sub_0040D400(source->sub_004E6DA0());
+ if(!r)return false;
+ if(model->sub_0040B1D0()>=DAT_007CF5B8 && !model->sub_0040B810())model->sub_0040B1C0();
+ if(state==3) {
+ void*p=manager->ptr;
+ if(sub_00443A00(id)==p)return false;
+ if(model)model->sub_0040AA50();
+ }
+ if(state==2){flag=1;model->flags22d|=128;state=0;}
+ sub_004147A0(&resource,r);
+ d=model->getD();c=model->getC();
+ if(!d && !c)return false;
+ if(!sub_00415480())return false;
+ sub_00415BB0(source->get6c());
+ model->sub_0040B030(source->sub_0041BCD0());
+ model->sub_0040AA50();
+ if(!state)model->sub_0040AA80();
+ if(source->sub_00692850()>DAT_0072F994) {
+ matrix.Identity();
+ Quat q;
+ sub_00415310(0,source->sub_00692850(),q);
+ if(!q.isIdentity())matrix.FillRotation(q);
+ matrix.sub_006618C0();
+ copy=matrix;
+ }
+ model->flags22e &=~4;
+ return true;
 }
 
 // ============================================================================

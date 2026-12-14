@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CarAITask_Enemy.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CarAITask_Enemy.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -42,6 +40,40 @@ void Class_00554AE0::sub_00554AE0()
     int b = ((C*)a)->sub_00636650();
     int t = ((C*)b)->sub_00637370(0);
     m_Field20 = (t != 0) ? DAT_007CE0C0 : 0;
+}
+
+// ============================================================================
+// [VERIFIED] CarAITask_Enemy::vfunc_30 (0x00554B10, 116 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Copies resolved references and stored parameters into a target object, clamps one scalar to a minimum and clears a pending flag.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00554B10.cpp --va 0x00554B10 --bin pc --match sub_00554B10@Class_00554B10
+// bin: pc
+// what: Copies resolved references and stored parameters into a target object, clamps one scalar to a minimum and clears a pending flag.
+// va: 0x00554B10
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" float DAT_00763FFC;
+struct Target {
+char p[0x10];int v10;char p14[0x10];int v24,v28;char p2c[0xf4];float v120,v124;
+void sub_0054C020(int);
+void set(float a,float b){if(a<DAT_00763FFC)a=DAT_00763FFC;v120=a;v124=b;}
+};
+extern "C" Target* __cdecl sub_00443A00(int);
+struct Class_00554B10 {
+char p[0x28];int v28;char p2c[0x14];int v40,v44;float v48,v4c;int v50;char p54[0x2b];bool v7f;
+void sub_00554B10();
+};
+void Class_00554B10::sub_00554B10(){
+Target* p=sub_00443A00(v28);
+int t;
+if(sub_00443A00(v50))t=sub_00443A00(v50)->v10;else t=0;
+p->v24=t;
+p->sub_0054C020(v44);
+p->v28=v40;
+p->set(v48,v4c);
+v7f=false;
 }
 
 // ============================================================================

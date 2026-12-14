@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BehaviourAnimPulse.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BehaviourAnimPulse.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -140,6 +138,59 @@ int BehaviourAnimPulse::vfunc_03()
     t1 = m_Field18;
     m_Field30 = m_Field18;
     return t1;
+}
+
+// ============================================================================
+// [VERIFIED] BehaviourAnimPulse::vfunc_04 (0x005DB080, 123 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances an integer value by a scaled signed event delta, clamps it to its bounds and reverses direction at either boundary.
+// ============================================================================
+// bin: pc
+// va: 0x005DB080
+// what: Advances an integer value by a scaled signed event delta, clamps it to its bounds and reverses direction at either boundary.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Ev_005DB080
+{
+    int a;
+    int m4;
+};
+
+class Obj_005DB080
+{
+public:
+    char m_pad00[0x0C];
+    float m_0c;
+    int m_10;
+    int m_14;
+    int m_18;
+    char m_pad1c[0x2C - 0x1C];
+    unsigned char m_2c;
+    char m_pad2d[0x30 - 0x2D];
+    int m_30;
+    signed char m_34;
+    void sub_005DB080(Ev_005DB080* p);
+};
+
+void Obj_005DB080::sub_005DB080(Ev_005DB080* p)
+{
+    if (m_2c != 0 && m_30 == m_18)
+        return;
+    int v = p->m4;
+    signed char dl = m_34;
+    int delta = (int)((unsigned int)v * m_0c * dl);
+    m_30 += delta;
+    if (m_30 > m_14)
+    {
+        m_30 = m_14;
+        m_34 = (signed char)-dl;
+    }
+    else if (m_30 < m_10)
+    {
+        m_30 = m_10;
+        m_34 = (signed char)-dl;
+    }
 }
 
 // ============================================================================

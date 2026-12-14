@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GenericP3DMeter.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GenericP3DMeter.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 8 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -338,5 +336,48 @@ L_34:
         return;
     }
     this->sub_005A2420(this->f_1c / DAT_007D3F4C * this->f_18 + this->f_4);
+}
+
+// ============================================================================
+// [VERIFIED] GenericP3DMeter::vfunc_02 (0x005A2980, 142 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Resets a status field, stores a clamped and optionally truncated value and sends a scaled fraction of the maximum to an attached object.
+// ============================================================================
+// bin: pc
+// va: 0x005A2980
+// what: Resets a status field, stores a clamped and optionally truncated value and sends a scaled fraction of the maximum to an attached object.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005A2980.cpp --va 0x005A2980 --bin pc --match '?sub_005A2980@Class_005A2980@@QAEXM@Z'
+
+extern "C" float DAT_0072F994;
+
+struct Obj {
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v06();
+    virtual void v05();
+    virtual void v07();
+    virtual void v08();
+    virtual void v10();
+    virtual void v09();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14(float f);
+};
+
+
+class Class_005A2980{public:int m0;float m4,m8;Obj*p;int m10;float m14;int m18;void sub_005A2980(float);__declspec(noinline)void sub_005A27E0(float);};
+__forceinline float clamp(float v,const float&hi){return(v>=0.0f&&v<=hi)?v:(v>hi?hi:0.0f);}
+void Class_005A2980::sub_005A27E0(float v){if(*(int*)&m8==0x3f800000)m4=clamp(v,m8);else m4=(float)(int)clamp(v,m8);}
+void Class_005A2980::sub_005A2980(float v){
+m18=0;
+float c=(v>=0.0f&&v<=m8)?v:(v>m8?m8:0.0f);
+sub_005A27E0(c);
+if(m8>DAT_0072F994){if(p)p->v14((m4/m8)*m14);}else{if(p)p->v14(0);}
 }
 

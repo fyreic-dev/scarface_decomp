@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ConditionalExprNode.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ConditionalExprNode.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -52,6 +50,49 @@ int Obj_E::sub_0048D940(int arg)
     Iface_E* q = this->p_14;
     register Iface_E* s = this->p_18;
     return (s->vt3(arg)) + ((q->vt3(arg)) + b) + 4;
+}
+
+// ============================================================================
+// [VERIFIED] ConditionalExprNode::vfunc_04 (0x0048D9A0, 132 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Emits three child instructions with a mode-dependent code and backfills two branch offsets, returning the final buffer index.
+// ============================================================================
+// bin: pc
+// va: 0x0048D9A0
+// what: Emits three child instructions with a mode-dependent code and backfills two branch offsets, returning the final buffer index.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Obj {
+    virtual void v00() = 0;
+    virtual void v01() = 0;
+    virtual void v03() = 0;
+    virtual void v02() = 0;
+    virtual int v04(unsigned short* o, int a, int b) = 0;
+};
+
+class Class_0048D9A0
+{
+public:
+    int sub_0048D9A0(unsigned short* out, int a2, int a3);
+    char m_pad00[0x10];
+    Obj* m_10;
+    Obj* m_14;
+    Obj* m_18;
+    char m_1c;
+};
+
+int Class_0048D9A0::sub_0048D9A0(unsigned short*out,int a2,int a3){
+ int n=m_10->v04(out,a2,m_1c?1:2);
+ out[(unsigned short)n++]=(m_1c!=0)+6;
+ int p=(unsigned short)n++;
+ n=m_14->v04(out,n,a3);
+ out[(unsigned short)n++]=12;
+ int q=(unsigned short)n++;
+ out[p]=(unsigned short)n;
+ n=m_18->v04(out,n,a3);
+ out[q]=(unsigned short)n;
+ return (unsigned short)n;
 }
 
 // ============================================================================

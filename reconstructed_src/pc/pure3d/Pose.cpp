@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Pose.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Pose.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 9 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -116,6 +114,36 @@ extern "C" void __fastcall sub_00669560(char* value, int unused, int value2)
     }
     *(unsigned char*)((char*)(int)value + 0x1d) &= (unsigned char)254;
     return;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::Pose::vfunc_11 (0x00669680, 144 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies each source record's sixteen-byte value, position and matrix into the corresponding output arrays and returns this object.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00669680.cpp --va 0x00669680 --bin pc --match sub_00669680@Class_00669680
+// bin: pc
+// what: Copies each source record's sixteen-byte value, position and matrix into the corresponding output arrays and returns this object.
+// va: 0x00669680
+// tool: gpt-6.1-sol
+// how: read
+
+struct R16 {int a,b,c,d;};
+struct Vec3 {float x,y,z; __forceinline Vec3& operator=(const Vec3&v){*(int*)&x=*(const int*)&v.x;*(int*)&y=*(const int*)&v.y;*(int*)&z=*(const int*)&v.z;return *this;}};
+struct Matrix {int m[16];};
+struct Mat {int pad[12];Vec3 pos;int w;};
+struct Source {char pad[0x10];R16* values;Mat* pos;Matrix* matrices;};
+struct Class_00669680 {
+    char pad[8];Source*src;int padc;Matrix*matrices;R16*values;Vec3*pos;unsigned char count;
+    Class_00669680* sub_00669680();
+};
+Class_00669680* Class_00669680::sub_00669680() {
+    for(unsigned i=0;i<count;++i) {
+        values[i]=src->values[i];
+        pos[i]=src->pos[i].pos;
+        matrices[i]=src->matrices[i];
+    }
+    return this;
 }
 
 // ============================================================================

@@ -1,13 +1,66 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/HalRsdFileStream.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/HalRsdFileStream.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 12 functions matched (83.33%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 12 functions matched (91.67%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] audio::HalRsdFileStream::vfunc_00 (0x006F3460, 67 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Lazily creates a stored resource from the object's text and parameters after activating it, then sets the status field to one.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006F3460.cpp --va 0x006F3460 --bin pc --match sub_006F3460@Obj
+// bin: pc
+// what: Lazily creates a stored resource from the object's text and parameters after activating it, then sets the status field to one.
+// va: 0x006F3460
+// tool: model not recorded
+// how: read
+
+struct Mid {const char*sub_006EB6D0();};
+struct Arg {const char*p;Arg(Mid&s):p(s.sub_006EB6D0()){} Arg(const Arg&a):p(a.p){}};
+extern "C" void __cdecl sub_006DCAE0(int*,Arg,int,int,int,int,int,int);
+
+struct Base {
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v09();
+    virtual void v08();
+    virtual void v10();
+    virtual void v11();
+    virtual void v13();
+    virtual void v12();
+    virtual void v14();
+    virtual void v15(int a);
+};
+
+struct Obj : public Base {
+    char pad04[0x18];
+    int m1c;
+    int m20;
+    char pad24[0x20];
+    unsigned short m44;
+    void sub_006F3460();
+};
+
+void Obj::sub_006F3460() {
+    int*slot=&m20;
+    if (*slot == 0) {
+        v15(1);
+        sub_006DCAE0(slot,Arg(*(Mid*)((char*)this+4)),0,0,m1c,0,1,1);
+    }
+    m44 = 1;
+}
 
 // ============================================================================
 // [VERIFIED] audio::HalRsdFileStream::vfunc_05 (0x006F34B0, 61 B)

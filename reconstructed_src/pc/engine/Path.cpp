@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Path.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Path.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -42,6 +40,54 @@ bool Path::vfunc_04(bool a1)
     m_Field14 = 2;
     m_Field18 = a1;
     return a1;
+}
+
+// ============================================================================
+// [VERIFIED] Path::vfunc_02 (0x0044CC20, 38 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Frees and clears the data pointer, resets three range fields and marks the object dirty.
+// ============================================================================
+// bin: pc
+// va: 0x0044CC20
+// what: Frees and clears the data pointer, resets three range fields and marks the object dirty.
+// tool: claude-haiku
+// how: read
+
+extern "C" void __cdecl OperatorDelete(void*);
+
+struct Range
+{
+    unsigned short a;  // +0x0C
+    unsigned short b;  // +0x0E
+    unsigned short c;  // +0x10
+    unsigned short d;  // +0x12
+};
+
+struct Data
+{
+    void* ptr;       // +0x04
+    int pad08;
+    Range range;     // +0x0C
+};
+
+class Class_0044CC20
+{
+public:
+    void sub_0044CC20();
+    char m_pad00[0x4];
+    Data m_Data;     // +0x04
+    bool m_Dirty;    // +0x14
+};
+
+void Class_0044CC20::sub_0044CC20()
+{
+    Data* d = &m_Data;
+    OperatorDelete(d->ptr);
+    d->ptr = 0;
+    d->range.a = 0;
+    d->range.b = 0;
+    d->range.d = 0;
+    m_Dirty = true;
 }
 
 // ============================================================================

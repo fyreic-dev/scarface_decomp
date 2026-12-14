@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GangSpawnObject.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GangSpawnObject.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -321,6 +321,49 @@ extern "C" bool __fastcall sub_005F9460(char* value, int unused)
         } while (index2 < 1);
     }
     return result;
+}
+
+// ============================================================================
+// [VERIFIED] GangSpawnObject::vfunc_39 (0x005F9860, 66 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Selects one of two scalar constants according to whether the selected object's state is at least four.
+// ============================================================================
+// bin: pc
+// va: 0x005F9860
+// what: Selects one of two scalar constants according to whether the selected object's state is at least four.
+// tool: claude-haiku
+// how: read
+
+extern "C" float DAT_00746128;
+extern "C" float DAT_0072FA40;
+
+struct Obj_005F9860;
+
+struct Inner_005F9860
+{
+    Obj_005F9860* sub_00637370();
+};
+
+struct Obj_005F9860
+{
+    char m_pad00[0xAC];
+    int m_FieldAC;
+    Inner_005F9860* sub_00636650(int a);
+};
+
+extern "C" float __stdcall sub_005F9860(Obj_005F9860* a1, int a2)
+{
+    if (a2 == 0) {
+        if (a1->m_FieldAC >= 4) {
+            return DAT_00746128;
+        }
+    } else if (a2 == 1) {
+        Obj_005F9860* o = a1->sub_00636650(0)->sub_00637370();
+        if (o && o->m_FieldAC >= 4) {
+            return DAT_00746128;
+        }
+    }
+    return DAT_0072FA40;
 }
 
 // ============================================================================

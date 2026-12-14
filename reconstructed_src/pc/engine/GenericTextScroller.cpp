@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GenericTextScroller.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GenericTextScroller.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 4 functions matched (50.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -80,5 +78,87 @@ void Foo::fn(const float* p)
     *(float*)(self + 0x54) = v;
     if (v < DAT_00763ffc)
         *(float*)(self + 0x54) = 1.0f;
+}
+
+// ============================================================================
+// [VERIFIED] GenericTextScroller::vfunc_02 (0x005A3300, 66 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Clears a flag, sets a scalar to one, advances a counter with a reset to twelve at its limit and forwards its negated integer value.
+// ============================================================================
+// bin: pc
+// va: 0x005A3300
+// what: Clears a flag, sets a scalar to one, advances a counter with a reset to twelve at its limit and forwards its negated integer value.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" float DAT_007495EC;
+extern "C" float DAT_0074DB10;
+
+class Class_005A3300 {
+  public:
+    void sub_005A3300();
+    void sub_005A2F60(short a);
+    char m_pad00[0x4C]; /* off 0x0 */
+    float m_Field4C;    /* off 0x4C */
+    char m_pad50[0x3];  /* off 0x50 */
+    bool m_Field53;     /* off 0x53 */
+    float m_Field54;    /* off 0x54 */
+};
+
+class Class_005A3300_view {
+  public:
+    char m_pad00[0x54];       /* off 0x0 */
+    volatile float m_Field54; /* off 0x54 */
+};
+
+void Class_005A3300::sub_005A3300() {
+    Class_005A3300_view *view = (Class_005A3300_view *)this;
+    float v = view->m_Field54;
+    m_Field53 = false;
+    v = v + DAT_007495EC;
+    m_Field4C = 1.0f;
+    m_Field54 = v;
+    if (m_Field54 >= DAT_0074DB10) {
+        m_Field54 = 12.0f;
+    }
+    sub_005A2F60(-(int)m_Field54);
+}
+
+// ============================================================================
+// [VERIFIED] GenericTextScroller::vfunc_03 (0x005A3350, 64 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Clears a flag, sets a scalar to one, advances a counter with a reset to twelve at its limit and forwards the counter as a byte.
+// ============================================================================
+// bin: pc
+// va: 0x005A3350
+// what: Clears a flag, sets a scalar to one, advances a counter with a reset to twelve at its limit and forwards the counter as a byte.
+// tool: claude-haiku
+// how: read
+
+extern "C" float DAT_007495EC;
+extern "C" float DAT_0074DB10;
+
+class Class_005A3350 {
+  public:
+    void sub_005A3350();
+    void sub_005A2F60(unsigned char arg0);
+    char pad_00[0x4c];      /* off 0x0 */
+    int field_4C;           /* off 0x4C */
+    char pad_50[3];         /* off 0x50 */
+    unsigned char field_53; /* off 0x53 */
+    float field_54;         /* off 0x54 */
+};
+
+void Class_005A3350::sub_005A3350() {
+    volatile Class_005A3350 *self = this;
+    float value = self->field_54;
+    field_53 = 0;
+    value = value + DAT_007495EC;
+    field_4C = (int)0x3f800000;
+    field_54 = value;
+    if (value >= DAT_0074DB10) {
+        field_54 = 12.0f;
+    }
+    sub_005A2F60((unsigned char)field_54);
 }
 

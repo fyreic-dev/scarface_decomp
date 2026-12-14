@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/LayeredAnimationAction.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/LayeredAnimationAction.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -33,6 +31,70 @@ public:
 bool Class_004193C0::sub_004193C0()
 {
     return m_Flag0;
+}
+
+// ============================================================================
+// [VERIFIED] LayeredAnimationAction::vfunc_07 (0x004193D0, 141 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Queries values from the source object, passes the resulting pair to the destination, sets a completion bit and returns true.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004193D0.cpp --va 0x004193D0 --bin pc --match sub_004193D0@Cls_004193D0
+// bin: pc
+// what: Queries values from the source object, passes the resulting pair to the destination, sets a completion bit and returns true.
+// va: 0x004193D0
+// tool: gpt-6.1-sol
+// how: read
+
+struct Obj8;
+
+struct Class_005E1BB0 {
+    char pad[4];
+    Class_005E1BB0(Obj8* o, int* out);
+    ~Class_005E1BB0();
+};
+
+struct Obj8 {
+    char pad[4];
+    void* sub_0041E4D0(Class_005E1BB0* g);
+    int sub_0041E500();
+    float sub_006736F0(int a);
+    float sub_006736E0(float f);
+    int sub_004E6DA0(float f);
+};
+
+struct Obj0c {
+    char pad[4];
+    void sub_0040C510(int a, int b);
+};
+
+
+
+Class_005E1BB0::Class_005E1BB0(Obj8* o, int* out) {
+    *out = (int)o->sub_0041E4D0(this);
+}
+
+
+
+class Cls_004193D0 {
+public:
+    char m_pad00[8];
+    Obj8* m_08;
+    Obj0c* m_0c;
+    unsigned char m_10;
+
+    bool sub_004193D0(int unused);
+};
+
+bool Cls_004193D0::sub_004193D0(int unused) {
+    {
+        int edi;
+        Class_005E1BB0 g(m_08, &edi);
+        int v = m_08->sub_0041E500();
+        int c = m_08->sub_004E6DA0(m_08->sub_006736E0(m_08->sub_006736F0(v)));
+        m_0c->sub_0040C510(edi, c);
+    }
+    m_10 |= 1;
+    return true;
 }
 
 // ============================================================================

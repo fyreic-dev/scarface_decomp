@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/NISHoldCameraPositionTrack.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/NISHoldCameraPositionTrack.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -69,5 +67,64 @@ NISHoldCameraPositionTrack* NISHoldCameraPositionTrack::vfunc_03(int a1)
         sub_006E9810((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] NISHoldCameraPositionTrack::vfunc_20 (0x00599840, 135 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Passes two stored vectors to the manager, adding a global position offset to the first when the local flag is clear, and returns zero.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00599840.cpp --va 0x00599840 --bin pc --match sub_00599840@Class_00599840
+// bin: pc
+// what: Passes two stored vectors to the manager, adding a global position offset to the first when the local flag is clear, and returns zero.
+// va: 0x00599840
+// tool: gpt-6.1-sol
+// how: read
+
+struct Vec3f
+{
+    float x;
+    float y;
+    float z;
+    __forceinline Vec3f& operator+=(const Vec3f& b) { x+=b.x; y+=b.y; z+=b.z; return *this; }
+};
+
+struct Pt
+{
+    char m_pad00[0x34];
+    Vec3f m_34;
+};
+
+struct Gl
+{
+    char m_pad00[0xAC];
+    Pt* m_AC;
+};
+
+extern "C" Gl* DAT_0080ECF4;
+class Manager { public: void sub_0055F490(bool, Vec3f*, Vec3f*); };
+extern "C" Manager* DAT_008251A8;
+
+class Class_00599840
+{
+public:
+    int sub_00599840(int a1);
+    char m_pad00[0x14];
+    Vec3f m_14;
+    Vec3f m_20;
+    unsigned char m_2C;
+};
+
+int Class_00599840::sub_00599840(int a1)
+{
+    Manager* mgr=DAT_008251A8;
+    Vec3f A = m_14;
+    Vec3f B = m_20;
+    if (!m_2C) {
+        Pt* P = DAT_0080ECF4->m_AC;
+        A += P->m_34;
+    }
+    mgr->sub_0055F490(true, &A, &B);
+    return 0;
 }
 

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GenericWeaponHUD.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GenericWeaponHUD.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 14 functions matched (42.86%). NOT COMPLETE YET.
-// The 8 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 14 functions matched (50.00%). NOT COMPLETE YET.
+// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -358,6 +358,69 @@ void GenericWeaponHUD::vfunc_60()
         vfunc_62();
         sub_005B96A0();
         return;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] GenericWeaponHUD::vfunc_62 (0x005BB420, 199 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates two objects with selected and unselected values and stored component triples, then updates an optional third object.
+// ============================================================================
+// bin: pc
+// va: 0x005BB420
+// what: Updates two objects with selected and unselected values and stored component triples, then updates an optional third object.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" char DAT_0074c928;
+extern "C" char DAT_0072fc64;
+extern "C" int __cdecl sub_00437A40(int, void*, void*);
+
+struct VO {
+    virtual void v0() = 0; virtual void v1() = 0; virtual void v2() = 0; virtual void v3() = 0; virtual void v4() = 0;
+    virtual void v5() = 0; virtual void v6() = 0; virtual void v7() = 0; virtual void v8() = 0; virtual void v9() = 0;
+    virtual void v10() = 0; virtual void v11() = 0; virtual void v12() = 0; virtual void v13() = 0; virtual void v14() = 0;
+    virtual void v15() = 0; virtual void v16() = 0; virtual void v17() = 0; virtual void v18() = 0; virtual void v19() = 0;
+    virtual void v20() = 0; virtual void v21() = 0; virtual void v22() = 0; virtual void v23() = 0; virtual void v24() = 0;
+    virtual void v25() = 0; virtual void v26() = 0; virtual void v27() = 0; virtual void v28() = 0; virtual void v29() = 0;
+    virtual void v30() = 0;
+    virtual void v31(char, char, char) = 0;
+    virtual void v32(int) = 0;
+    virtual void v33() = 0; virtual void v34() = 0; virtual void v35() = 0; virtual void v36() = 0;
+    virtual void v37() = 0; virtual void v38() = 0;
+    virtual void v39(int,int,int) = 0;
+};
+
+struct S {
+    char p0[0x6c];
+    VO* o1;
+    VO* o2;
+    char p1[0x7c - 0x74];
+    VO* o4;
+    char p2[0xb4 - 0x80];
+    VO* arr[2];
+    char p3[0xe4 - 0xbc];
+    int e4;
+    char p4[0xf8 - 0xe8];
+    int f8;
+    char p5[0x108 - 0xfc];
+    char bb[7];
+
+    void sub_005BB420();
+};
+
+void S::sub_005BB420() {
+    if (f8 == 0) {
+        o1->v32(0xff);
+        o2->v32(0xe1);
+    } else {
+        o1->v32(0xe1);
+        o2->v32(0xff);
+    }
+    arr[f8]->v31(bb[2], bb[1], bb[0]);
+    arr[f8 == 0]->v31(bb[6], bb[5], bb[4]);
+    if (o4 != 0) {
+        o4->v39(sub_00437A40(e4, &DAT_0074c928, &DAT_0072fc64), 0, 1);
     }
 }
 

@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_BumpApology.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_BumpApology.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -162,6 +160,53 @@ public:
 void AITask_BumpApology::vfunc_53()
 {
     ((Object*)sub_0050D6B0())->sub_00576E10();
+}
+
+// ============================================================================
+// [VERIFIED] AITask_BumpApology::vfunc_58 (0x00536250, 62 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Checks whether the object's identifier matches the global identifier and a nested query returns at least two.
+// ============================================================================
+// bin: pc
+// va: 0x00536250
+// what: Checks whether the object's identifier matches the global identifier and a nested query returns at least two.
+// tool: x86-msvc71-q27-auto-r002
+// how: read
+
+extern "C" int DAT_00825A78;
+
+struct Obj_00536250
+{
+    int sub_0050C1F0();
+};
+
+struct Sub_00536250
+{
+    int sub_00517A10();
+};
+
+struct Self_00536250
+{
+    char* sub_0050D6C0();
+};
+
+struct Unk_00536250
+{
+    char pad_00[0x10]; /* off 0x0 */
+    int unk10;         /* off 0x10 */
+};
+
+extern "C" bool __fastcall sub_00536250(void* self, int unused, Obj_00536250* a1)
+{
+    Unk_00536250* obj = (Unk_00536250*)DAT_00825A78;
+    int value = obj->unk10;
+    if (a1->sub_0050C1F0() == value) {
+        char* s = ((Self_00536250*)self)->sub_0050D6C0();
+        if (((Sub_00536250*)(s + 0x51c))->sub_00517A10() >= 2) {
+            return true;
+        }
+    }
+    return false;
 }
 
 // ============================================================================

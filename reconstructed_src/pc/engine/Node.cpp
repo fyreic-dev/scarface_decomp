@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Node.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Node.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -237,6 +237,73 @@ bool Node::vfunc_09()
     return true;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] fight::Node::vfunc_11 (0x00643FC0, 84 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns this object when the local check and every nonnull child's virtual check pass, otherwise returns zero.
+// ============================================================================
+// bin: pc
+// va: 0x00643FC0
+// what: Returns this object when the local check and every nonnull child's virtual check pass, otherwise returns zero.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Obj_00643FC0 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual bool v22(int);
+};
+
+class Class_00643FC0 {
+public:
+    char m_pad00[0x2C];
+    int m_Field2C;
+    int m_Field30;
+    int sub_00643FC0(int a1);
+    bool sub_006454D0(int);
+};
+
+int Class_00643FC0::sub_00643FC0(int a1)
+{
+    bool bl = true;
+    if (sub_006454D0(a1)) {
+        int edi = 0;
+        if (m_Field2C > 0) {
+            do {
+                int p = ((int*)m_Field30)[edi];
+                if (p && !((Obj_00643FC0*)p)->v22(a1)) {
+                    bl = false;
+                }
+                edi++;
+            } while (edi < m_Field2C);
+        }
+        if (bl) {
+            return (int)this;
+        }
+    }
+    return 0;
 }
 
 // ============================================================================

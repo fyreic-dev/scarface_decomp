@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MortarWeaponStateProp.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MortarWeaponStateProp.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -138,6 +136,113 @@ bool Class_00607740::sub_00607740(bool a1)
     }
 L_7A:
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] MortarWeaponStateProp::vfunc_73 (0x006077C0, 176 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks eligibility, updates state and timing, tries a request with selected stored parameters and increments a counter on success.
+// ============================================================================
+// bin: pc
+// va: 0x006077C0
+// what: Checks eligibility, updates state and timing, tries a request with selected stored parameters and increments a counter on success.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" char* DAT_0080AC04;
+extern "C" bool __cdecl sub_0060FD30(int,void*,int);
+struct Self {
+virtual void v00()=0;
+virtual void v01()=0;
+virtual void v02()=0;
+virtual void v03()=0;
+virtual void v04()=0;
+virtual void v05()=0;
+virtual void v06()=0;
+virtual void v07()=0;
+virtual void v08()=0;
+virtual void v09()=0;
+virtual void v10()=0;
+virtual void v11()=0;
+virtual void v12()=0;
+virtual void v13()=0;
+virtual void v14()=0;
+virtual void v15()=0;
+virtual void v16()=0;
+virtual void v17()=0;
+virtual void v18()=0;
+virtual void v19()=0;
+virtual void v20()=0;
+virtual void v21()=0;
+virtual void v22()=0;
+virtual void v23()=0;
+virtual void v24()=0;
+virtual void v25()=0;
+virtual void v26()=0;
+virtual void v27()=0;
+virtual void v28()=0;
+virtual void v29()=0;
+virtual void v30()=0;
+virtual void v31()=0;
+virtual void v32()=0;
+virtual void v33()=0;
+virtual void v34()=0;
+virtual void v35()=0;
+virtual void v36()=0;
+virtual void v37()=0;
+virtual void v38()=0;
+virtual void v39()=0;
+virtual void v40()=0;
+virtual void v41()=0;
+virtual void v42()=0;
+virtual void v43()=0;
+virtual void v44()=0;
+virtual void v45()=0;
+virtual void v46()=0;
+virtual void v47()=0;
+virtual void v48()=0;
+virtual void v49()=0;
+virtual void v50()=0;
+virtual void v51()=0;
+virtual void v52()=0;
+virtual void v53()=0;
+virtual void v54()=0;
+virtual void v55()=0;
+virtual void v56()=0;
+virtual void v57()=0;
+virtual void v58()=0;
+virtual void v59()=0;
+virtual void v60()=0;
+virtual void v61()=0;
+virtual void v62()=0;
+virtual void v63()=0;
+virtual void v64()=0;
+virtual void v65()=0;
+virtual void v66()=0;
+virtual void v67()=0;
+virtual void v68()=0;
+virtual void v69()=0;
+virtual void v70()=0;
+virtual void v71()=0;
+virtual void v72()=0;
+virtual void v73()=0;
+virtual bool v74(int,int)=0;
+virtual bool v75()=0;
+virtual void v76()=0;virtual void v77()=0;virtual void v78()=0;virtual void v79()=0;virtual void v80()=0;virtual void v81()=0;
+char p0[0x12c-4];int f12c,f130;char p134[4];int f138;char p13c[4];int f140;char p144[0x1c];int f160;int f164;
+void sub_0060E8D0(int,int);void sub_0060E090(int);int sub_00575460();bool sub_006077C0(int);
+};
+bool Self::sub_006077C0(int arg) {
+if(f138>0&&v74(arg,1)) {
+sub_0060E8D0(3,0);v81();
+if(v75())f130=*(int*)(DAT_0080AC04+0x2c);else f12c=*(int*)(DAT_0080AC04+0x2c);
+sub_0060E090(0);
+bool ok;
+if(f164)ok=sub_0060FD30(sub_00575460(),this,f164);
+else ok=sub_0060FD30(sub_00575460(),this,f160);
+if(ok){f140+=1;return true;}
+}
+return false;
 }
 
 // ============================================================================

@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CameraState.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CameraState.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -76,5 +74,45 @@ CameraState* CameraState::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] CameraState::vfunc_08 (0x0056F290, 284 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Queries the new state under a scoped guard, reports the transition and dispatches state-specific operations or manager mode changes.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0056F290.cpp --va 0x0056F290 --bin pc --match sub_0056F290@Self
+// bin: pc
+// what: Queries the new state under a scoped guard, reports the transition and dispatches state-specific operations or manager mode changes.
+// va: 0x0056F290
+// tool: gpt-6.1-sol
+// how: read
+
+void sub_005E1BB0(...);
+struct Scope { Scope(){sub_005E1BB0(5);} ~Scope(){sub_005E1BB0();} };
+struct Manager { void sub_00563360();void sub_00564F30(int); };
+Manager* sub_00564F80();
+struct Self {
+ char pad[0x30];unsigned state;
+ unsigned sub_0056F020();void sub_0056F180(unsigned,unsigned);void sub_0056F1E0();void sub_0056F230();void sub_0056F250();
+ void sub_0056F290(int);
+};
+void Self::sub_0056F290(int) {
+ Scope scope;
+ Manager* p=sub_00564F80();
+ if(!p)return;
+ unsigned old=state;
+ state=sub_0056F020();sub_0056F180(state,old);
+ switch(state) {
+ case 0:sub_0056F1E0();break;
+ case 1:{Manager* p1=sub_00564F80();p1->sub_00564F30(1);break;}
+ case 2:sub_0056F230();break;
+ case 3:{Manager* p2=sub_00564F80();if(p2)p2->sub_00564F30(2);break;}
+ case 4:sub_0056F250();break;
+ case 5:if(old!=5)p->sub_00563360();p->sub_00564F30(5);break;
+ case 6:p->sub_00564F30(4);break;
+ case 8:p->sub_00564F30(6);break;
+ case 9:p->sub_00564F30(3);break;
+ }
 }
 

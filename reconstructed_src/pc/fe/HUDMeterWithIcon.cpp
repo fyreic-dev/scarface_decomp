@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDMeterWithIcon.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDMeterWithIcon.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 12 functions matched (83.33%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 12 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -420,6 +418,56 @@ bool HUDMeterWithIcon::vfunc_35(int a1, int a2, int a3)
 }
 
 // ============================================================================
+// [VERIFIED] HUDMeterWithIcon::vfunc_44 (0x005C6330, 139 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Tries to activate the HUD element and, on failure, queries two fallback values and registers both stored identifiers before returning false.
+// ============================================================================
+// bin: pc
+// va: 0x005C6330
+// what: Tries to activate the HUD element and, on failure, queries two fallback values and registers both stored identifiers before returning false.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void* __cdecl sub_00430570(void);
+
+struct P2 { float sub_00430590(int a, int b); };
+struct P3 { float sub_00430590(int a, int b, int c); };
+struct P0 { void sub_00430920(int a, void* b, int c); };
+
+struct HV {
+  virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03() = 0; virtual void v04() = 0;
+  virtual void v05() = 0; virtual void v06() = 0; virtual void v07() = 0; virtual void v08() = 0; virtual void v09() = 0;
+  virtual void v10() = 0; virtual void v11() = 0; virtual void v12() = 0; virtual void v13() = 0; virtual void v14() = 0;
+  virtual void v15() = 0; virtual void v16() = 0; virtual void v17() = 0; virtual void v18() = 0; virtual void v19() = 0;
+  virtual void v20() = 0; virtual void v21() = 0; virtual void v22() = 0; virtual void v23() = 0; virtual void v24() = 0;
+  virtual void v25() = 0; virtual void v26() = 0; virtual void v27() = 0; virtual void v28() = 0; virtual void v29() = 0;
+  virtual void v30() = 0; virtual void v31() = 0; virtual void v32() = 0; virtual void v33() = 0; virtual void v34() = 0;
+  virtual void v35() = 0; virtual void v36() = 0; virtual void v37() = 0; virtual void v38() = 0; virtual void v39() = 0;
+  virtual void v40() = 0; virtual void v41() = 0; virtual void v42() = 0; virtual void v43() = 0; virtual void v44() = 0;
+  virtual void v45() = 0; virtual void v46() = 0; virtual void v47() = 0; virtual void v48() = 0; virtual void v49() = 0;
+  virtual void v50() = 0; virtual void v51() = 0; virtual void v52() = 0; virtual void v53() = 0; virtual void v54() = 0;
+  virtual void v55() = 0; virtual void v56() = 0; virtual void v57() = 0; virtual void v58() = 0; virtual void v59() = 0;
+  virtual void v60(float f) = 0;
+  virtual void v61(float f) = 0;
+};
+
+struct HUDElement2 : HV {
+  bool ActivateElement(void* a);
+  bool sub_005C6330(void* a);
+};
+
+bool HUDElement2::sub_005C6330(void* a) {
+  if (ActivateElement(a)) return true;
+  char* s = (char*)this;
+  void* e = sub_00430570();
+  ((HV*)this)->v61(((P2*)e)->sub_00430590(*(int*)(s + 0x84), 0));
+  ((HV*)this)->v60(((P3*)e)->sub_00430590(*(int*)(s + 0x80), 0, 1));
+  ((P0*)e)->sub_00430920(*(int*)(s + 0x80), s + 0x64, 0);
+  ((P0*)e)->sub_00430920(*(int*)(s + 0x84), s + 0x64, 0);
+  return false;
+}
+
+// ============================================================================
 // [VERIFIED] HUDMeterWithIcon::vfunc_45 (0x005C63C0, 83 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: HUDMeterWithIcon: unless the base step (0x193D50) says yes, registers its second base (+0x64) under DataValue and DataValueMax (0xEBA00); false.
@@ -766,6 +814,57 @@ void Class_005C64C0::sub_005C64C0(int a1, bool a2)
     }
     m_Field68->vfunc_01(a1);
     m_Field60 |= 1;
+}
+
+// ============================================================================
+// [VERIFIED] HUDMeterWithIcon::vfunc_61 (0x005C64F0, 74 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Passes zero for an input below the threshold or passes the input otherwise, then sets the local update bit.
+// ============================================================================
+// bin: pc
+// va: 0x005C64F0
+// what: Passes zero for an input below the threshold or passes the input otherwise, then sets the local update bit.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void _ReadWriteBarrier();
+extern "C" float DAT_0072F994;
+
+class Obj68
+{
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04(float f);
+};
+
+class Class_005C64F0
+{
+public:
+    void sub_005C64F0(volatile float a1);
+ void set(volatile float v){int bits=*(volatile int*)&v;m_Field68->v04(*(float*)&bits);m_Field60|=1;}
+    char m_pad00[0x60];
+    unsigned char m_Field60;
+    char m_pad61[0x7];
+    Obj68* m_Field68;
+};
+
+
+void Class_005C64F0::sub_005C64F0(float a1) {
+    if (a1 < DAT_0072F994) {
+        _ReadWriteBarrier();
+        *(int*)&a1 = 0;
+        int bits = *(volatile int*)&a1;
+        m_Field68->v04(*(float*)&bits);
+        m_Field60 |= 1;
+    } else {
+        int bits = *(int*)&a1;
+        *(volatile int*)&a1 = bits;
+        m_Field68->v04(*(float*)&bits);
+        m_Field60 |= 1;
+    }
 }
 
 // ============================================================================

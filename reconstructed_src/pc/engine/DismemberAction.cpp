@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DismemberAction.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DismemberAction.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 4 functions matched (50.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -105,6 +105,69 @@ void DismemberAction::vfunc_08()
     }
 L_3B:
     ;
+}
+
+// ============================================================================
+// [VERIFIED] DismemberAction::vfunc_12 (0x004189C0, 538 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Applies a requested vector to a resolved object once and passes selected linked indices to a handler, returning false for node type six.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004189C0.cpp --va 0x004189C0 --bin pc --match sub_004189C0@Task
+// bin: pc
+// what: Applies a requested vector to a resolved object once and passes selected linked indices to a handler, returning false for node type six.
+// va: 0x004189C0
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" {extern float DAT_007495E8;void __cdecl sub_00463050(void*,unsigned,int);}
+struct Vec {float x,y,z;Vec& operator=(const Vec&r){x=r.x;y=r.y;z=r.z;return *this;}void sub_00660720(const Vec&);void sub_00660640();};
+struct Node {int sub_0041F5A0();void sub_0041D070(Vec*);};
+struct Sink {void sub_006C81F0(const Vec&);};
+struct Component {char pad[0x150];unsigned char flags;Sink* sub_004ACDE0();};
+struct Links {char p[0x24];unsigned short* next;};
+struct Owner {char pad[8];Links* links;};
+struct Graph {char pad[12];unsigned count;unsigned sub_006684A0(unsigned);};
+struct Extra {char pad[12];Owner** owner;char pad10[0x12c];Graph* graph;};
+struct Actor {char pad[0x60];Vec pos;char pad6c[0x10c];Extra* extra;};
+struct Object {
+virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void* v9c();char pad4[0x50];Vec pos;char pad60[0x68];Component* comp;
+void sub_0060A4F0();void sub_0060A450();
+
+};
+extern "C" {Object* __cdecl sub_00443A00(unsigned);extern Object* DAT_00825A78;}
+struct Task {int a,b;Node* node;Actor* actor;unsigned id,id2;bool done;char pad19[3];unsigned key1,key2;bool sub_004189C0(int);};
+bool Task::sub_004189C0(int unused){
+struct {unsigned end;Owner* owner;Vec v,params;} scratch;
+if(done||!actor)return true;
+if(node->sub_0041F5A0()==6)return false;
+if(sub_00443A00(id)){
+Component* comp=sub_00443A00(id)->comp;
+if(comp){
+Sink* sink=comp->sub_004ACDE0();
+node->sub_0041D070(&scratch.v);scratch.v.sub_00660720(actor->pos);
+node->sub_0041D070(&scratch.params);
+if(scratch.params.x==DAT_007495E8){
+scratch.v=DAT_00825A78->pos;scratch.v.y+=scratch.params.y;scratch.v.sub_00660640();scratch.v.x*=scratch.params.z;scratch.v.y*=scratch.params.z;scratch.v.z*=scratch.params.z;
+}
+if(sink){sink->sub_006C81F0(scratch.v);sub_00443A00(id)->sub_0060A4F0();sub_00443A00(id)->sub_0060A450();comp->flags&=0xfe;done=true;}
+}
+}
+Extra* extra=actor->extra;
+if(extra){
+Graph* graph=extra->graph;
+scratch.owner=*extra->owner;
+if(graph&&scratch.owner){
+void* target=sub_00443A00(id2)->v9c();
+unsigned begin=graph->sub_006684A0(key1);
+scratch.end=graph->sub_006684A0(key2);
+if(node->sub_0041F5A0()==5){
+for(unsigned i=begin;i<graph->count;i++)sub_00463050(target,i,0);
+}else if(begin!=0xffff&&scratch.end!=0xffff&&target){
+unsigned end=scratch.end;while(end!=begin){sub_00463050(target,end,0);end=scratch.owner->links->next[end];}
+}
+}
+}
+return true;
 }
 
 // ============================================================================

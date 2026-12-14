@@ -9,52 +9,95 @@
 
 // ============================================================================
 // [VERIFIED] om::MetaAttribScalar<float>::vfunc_02 (0x004A7C40, 27 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Passes the value read from an object's buffer at a given offset, along with a first argument, to a routine.
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_004A7C40.cpp --va 0x004A7C40 --bin pc --size 27 --match 'vfunc_02@?$MetaAttribScalar@M@om@@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x004A7C40
-// what: Passes the value read from an object's buffer at a given offset, along with a first argument, to a routine.
-// tool: claude-haiku
-extern "C" void __cdecl sub_006F33F0(int a, int b);
+// what: Writes the attribute's value (float) at its offset in an object to the stream.
+// tool: Claude Opus 5.5
 
-class Class_004A7C40
+// om::MetaAttribScalar<float>::vfunc_02 (PC 0x004A7C40, 27 bytes)
+// The offset is read through an inline getter (a named local `int offset = m_Offset;` gives the same
+// bytes): cl then loads it over `this` (mov ecx,[ecx+14h]) and adds the object from EAX. Read directly
+// in the expression it is `mov eax,[ecx+14h]; add eax,[esp+8]`.
+
+namespace container {
+struct AllocatorNew {};
+template <class T, class A> class ArrayDynamic;
+}
+namespace om {
+class String;
+}
+extern "C" bool __cdecl sub_006F33F0(int stream, float value);
+
+namespace om {
+
+template <class T> class MetaAttribScalar
 {
 public:
-    void sub_004A7C40(int a1, int a2);
-    char m_pad00[0x14];
-    char* m_Field14;
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual bool vfunc_02(int stream, const void* object);
+    int GetOffset() const { return m_Offset; }
+    char m_pad04[0x10];
+    int m_Offset;   // +0x14: where the attribute sits in the object
 };
 
-void Class_004A7C40::sub_004A7C40(int a1, int a2)
+template <class T> bool MetaAttribScalar<T>::vfunc_02(int stream, const void* object)
 {
-    char* p = *(char* volatile*)&m_Field14;
-    sub_006F33F0(a1, *(int*)(p + a2));
+    return sub_006F33F0(stream, *(const T*)((const char*)object + GetOffset()));
+}
+
+template class MetaAttribScalar<float >;
+
 }
 
 // ============================================================================
 // [VERIFIED] om::MetaAttribScalar<float>::vfunc_01 (0x004A7C60, 26 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Forwards a value to a routine with an offset added to the object's stored base value.
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_004A7C60.cpp --va 0x004A7C60 --bin pc --size 26 --match 'vfunc_01@?$MetaAttribScalar@M@om@@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x004A7C60
-// what: Forwards a value to a routine with an offset added to the object's stored base value.
-// tool: model not recorded
-extern "C" void __cdecl sub_006F33D0(int a, int b);
+// what: Reads the attribute's value (float) at its offset in an object through the stream.
+// tool: Claude Opus 5.5
 
-class Class_004A7C60
+// om::MetaAttribScalar<float>::vfunc_01 (PC 0x004A7C60, 26 bytes)
+// The offset is read through an inline getter (a named local `int offset = m_Offset;` gives the same
+// bytes): cl then loads it over `this` (mov ecx,[ecx+14h]) and adds the object from EAX. Read directly
+// in the expression it is `mov eax,[ecx+14h]; add eax,[esp+8]`.
+
+namespace container {
+struct AllocatorNew {};
+template <class T, class A> class ArrayDynamic;
+}
+namespace om {
+class String;
+}
+extern "C" bool __cdecl sub_006F33D0(int stream, float* value);
+
+namespace om {
+
+template <class T> class MetaAttribScalar
 {
 public:
-    void sub_004A7C60(int a1, int a2);
-    char m_pad00[0x14];
-    volatile int m_14;
+    virtual void vfunc_00();
+    virtual bool vfunc_01(int stream, void* object);
+    int GetOffset() const { return m_Offset; }
+    char m_pad04[0x10];
+    int m_Offset;   // +0x14: where the attribute sits in the object
 };
 
-void Class_004A7C60::sub_004A7C60(int a1, int a2)
+template <class T> bool MetaAttribScalar<T>::vfunc_01(int stream, void* object)
 {
-    int base = m_14;
-    sub_006F33D0(a1, base + a2);
+    return sub_006F33D0(stream, (T*)((char*)object + GetOffset()));
+}
+
+template class MetaAttribScalar<float >;
+
 }
 
 // ============================================================================

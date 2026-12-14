@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, om/ArrayFixed_float__32__.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, om/ArrayFixed_float__32__.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -55,6 +53,63 @@ Class_004A7C80* Class_004A7C80::sub_004A7C80(unsigned int a1)
         sub_006EE890(&request, this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] om::MetaAttrib<container::ArrayFixed<float, 32>>::vfunc_01 (0x004A8330, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Reads a fixed array of 32 floats into an object's attribute, one float at a time, stopping with false at the first one that fails.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004A8330.cpp --va 0x004A8330 --bin pc --size 59 --match 'vfunc_01@?$MetaAttrib@V?$ArrayFixed@M$0CA@@container@@@om@@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004A8330
+// what: Reads a fixed array of 32 floats into an object's attribute, one float at a time, stopping with false at the first one that fails.
+// tool: Claude Opus 5.5
+
+// om::MetaAttrib<container::ArrayFixed<float, 32>>::vfunc_01 (PC 0x004A8330, 59 bytes)
+// The attribute's place is computed in the member and handed to an inline reader of the whole array
+// (the address lands in EAX first and is copied to EDI inside the loop's set-up). cl 7.1 does not
+// expand an inline function with a loop and an early return by itself; the game's copy is expanded,
+// so the reader is __forceinline. Written in the member (no helper) the address goes straight to EDI.
+
+extern "C" bool __cdecl sub_006F33D0(int stream, float* value);   // reads one float
+
+namespace container {
+template <class T, int N> class ArrayFixed
+{
+public:
+    T& operator[](unsigned int i) { return m_Data[i]; }
+    T m_Data[N];
+};
+}
+
+namespace om {
+
+template <class T, int N> __forceinline bool ReadArray(int stream, container::ArrayFixed<T, N>& a)
+{
+    for (unsigned int i = 0; i < N; ++i) {
+        if (!sub_006F33D0(stream, &a[i]))
+            return false;
+    }
+    return true;
+}
+
+template <class T> class MetaAttrib
+{
+public:
+    virtual void vfunc_00();
+    virtual bool vfunc_01(int stream, void* object);
+    char m_pad04[0x10];
+    int m_Offset;   // +0x14: where the attribute sits in the object
+};
+
+template <class T> bool MetaAttrib<T>::vfunc_01(int stream, void* object)
+{
+    return ReadArray(stream, *(T*)((char*)object + m_Offset));
+}
+
+template class MetaAttrib<container::ArrayFixed<float, 32> >;
+
 }
 
 // ============================================================================

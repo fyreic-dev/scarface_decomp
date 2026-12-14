@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDMissionReadout.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDMissionReadout.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 9 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -494,5 +492,57 @@ bool Class_005CFEA0::sub_005CFEA0(int a1, int a2, int a3)
     }
     sub_005CF960(-1);
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] HUDMissionReadout::vfunc_44 (0x005CFF60, 101 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Resets the mission readout when the selected source reports a negative value, otherwise activates the requested element.
+// ============================================================================
+// bin: pc
+// va: 0x005CFF60
+// what: Resets the mission readout when the selected source reports a negative value, otherwise activates the requested element.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" int __stdcall sub_00430570(int a, int b);
+
+class Obj_005CFF60
+{
+public:
+    int sub_00430580();
+};
+
+class HUDTrackable
+{
+public:
+    unsigned char ActivateElement(int a);
+};
+
+class HUDMissionReadout : public HUDTrackable
+{
+public:
+    bool sub_005CFF60(int a1);
+    void sub_005CF960(int a);
+    char m_pad00[0x80];
+    int m_Field80; // +0x80
+};
+
+bool HUDMissionReadout::sub_005CFF60(int a1)
+{
+    if (m_Field80 == 1) {
+        Obj_005CFF60* o = (Obj_005CFF60*)sub_00430570(0x18, 0);
+        if (o->sub_00430580() < 0) {
+            sub_005CF960(-1);
+            return true;
+        }
+    } else {
+        Obj_005CFF60* o = (Obj_005CFF60*)sub_00430570(0x1b, 0);
+        if (o->sub_00430580() < 0) {
+            sub_005CF960(-1);
+            return true;
+        }
+    }
+    return ActivateElement(a1);
 }
 

@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Geometry.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Geometry.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 11 functions matched (90.91%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 11 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -80,6 +78,48 @@ public:
 void Class_0069C5D0::sub_0069C5D0(int value)
 {
     m_Field58 = value;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::Geometry::vfunc_08 (0x0069C5E0, 44 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Passes two values to the attached object's virtual callback when present, then always forwards them to a local operation.
+// ============================================================================
+// bin: pc
+// va: 0x0069C5E0
+// what: Passes two values to the attached object's virtual callback when present, then always forwards them to a local operation.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Field64
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08(int, int);
+};
+
+struct Pair {int a1,a2;};
+class Class_0069C5E0
+{
+public:
+    void sub_0069C5E0(Pair args);
+    void sub_006833C0(int, int);
+    char m_pad00[0x64];
+    Field64* m_Field64; // +0x64
+};
+
+void Class_0069C5E0::sub_0069C5E0(Pair args)
+{
+    if (m_Field64) {
+        m_Field64->vfunc_08(args.a1, args.a2);
+    }
+    sub_006833C0(args.a1, args.a2);
 }
 
 // ============================================================================

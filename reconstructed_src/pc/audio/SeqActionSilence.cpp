@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqActionSilence.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqActionSilence.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -81,6 +79,36 @@ void SeqActionSilence::vfunc_01(int a1)
     sub_006F57A0(3, a1);
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] audio::SeqActionSilence::vfunc_05 (0x006FA6C0, 113 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: While in state three, accumulates elapsed milliseconds and invokes the completion operation when the configured limit is reached.
+// ============================================================================
+// bin: pc
+// va: 0x006FA6C0
+// what: While in state three, accumulates elapsed milliseconds and invokes the completion operation when the configured limit is reached.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" unsigned __cdecl sub_006DC040();
+struct Self {
+ char pad[12];int state;int pad10;unsigned elapsed;float limit;unsigned last;
+ void sub_006F57A0(int,int);
+ void sub_006FA6C0(int);
+};
+void Self::sub_006FA6C0(int arg) {
+ if(state==3){
+ unsigned t=sub_006DC040();
+ unsigned d=t-last;
+ elapsed+=d;
+ last=t;
+ if((float)elapsed>=limit) {
+ elapsed=(unsigned)limit;
+ sub_006F57A0(0,arg);
+ }
+ }
 }
 
 // ============================================================================

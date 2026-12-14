@@ -1,13 +1,33 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/IntNode.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/IntNode.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 2 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] IntNode::vfunc_04 (0x0048E470, 162 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Appends a type-dependent three-word instruction using stored fields and returns the updated buffer index.
+// ============================================================================
+// bin: pc
+// va: 0x0048E470
+// what: Appends a type-dependent three-word instruction using stored fields and returns the updated buffer index.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Self{char pad[0x10];unsigned short m10,m12,m14;unsigned sub_0048E470(unsigned short*,unsigned short,int);};
+unsigned Self::sub_0048E470(unsigned short*buf,unsigned short i,int kind){
+ switch(kind){
+ case 1:buf[i++]=0x45;buf[i++]=m12;buf[i++]=m10;break;
+ case 2:buf[i++]=0x46;goto tail;
+ case 3:buf[i++]=0x48;
+ tail:buf[i++]=0;buf[i++]=m14;break;
+ }
+ return i;
+}
 
 // ============================================================================
 // [VERIFIED] IntNode::vfunc_03 (0x0048FA30, 116 B)

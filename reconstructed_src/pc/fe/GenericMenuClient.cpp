@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GenericMenuClient.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GenericMenuClient.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 11 functions matched (90.91%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 11 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -177,6 +175,56 @@ extern "C" bool __fastcall sub_005C5140(char* value, int unused, int value2)
         *(int*)((char*)(int)value + 8) += -4;
     }
     return (bool)true;
+}
+
+// ============================================================================
+// [VERIFIED] GenericMenuClient::vfunc_10 (0x005C5190, 69 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Destroys the selected nonnull list object, shifts later pointers down and reduces the end pointer, then returns true.
+// ============================================================================
+// bin: pc
+// va: 0x005C5190
+// what: Destroys the selected nonnull list object, shifts later pointers down and reduces the end pointer, then returns true.
+// tool: gpt-6-luna
+// how: read
+
+extern "C" void _ReadWriteBarrier();
+struct Object {
+    virtual void vfunc_00(int);
+};
+
+class Class_005C5190 {
+  public:
+    bool sub_005C5190();
+    char m_pad00[0x4];
+    long m_Field04;
+    int m_Field08;
+    char m_pad0C[0x1C];
+    int m_Field28;
+};
+
+bool Class_005C5190::sub_005C5190() {
+    int index = m_Field28;
+    _ReadWriteBarrier();
+    int off = index * 4;
+    int elem = m_Field04;
+    elem = *(int *)(off + elem);
+    if (elem) {
+        ((Object *)elem)->vfunc_00(1);
+        int base = m_Field04 + off;
+        int p = base + 4;
+        int end = m_Field08;
+        if (p != end) {
+            int d = base - p;
+            do {
+                unsigned int t = *(int *)p;
+                *(int *)(d + p) = t;
+                p += 4;
+            } while (p != end);
+        }
+        m_Field08 += -4;
+    }
+    return true;
 }
 
 // ============================================================================

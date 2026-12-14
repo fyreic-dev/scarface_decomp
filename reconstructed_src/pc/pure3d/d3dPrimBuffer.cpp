@@ -1,13 +1,59 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dPrimBuffer.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dPrimBuffer.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 10 functions matched (80.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 10 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimBuffer::vfunc_04 (0x00703A00, 138 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Locks cached vertex data, claims a free descriptor, derives attribute pointers from format flags and records the loaded data pointer.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00703A00.cpp --va 0x00703A00 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_00703A00@Root
+// bin: pc
+// what: Locks cached vertex data, claims a free descriptor, derives attribute pointers from format flags and records the loaded data pointer.
+// va: 0x00703A00
+// tool: model not recorded
+// how: read
+
+extern "C" char DAT_0085D5C8[],DAT_0085D5CC[],DAT_0085D74C[];
+extern "C" void sub_005E1BB0(int);
+struct Cache {virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual int __stdcall v11(int,int,int*,int);};
+struct Slot {void sub_00703690(int,int,int,int,void*);char data[96];};
+__forceinline Slot*find(){int i=0;char*p=DAT_0085D5CC;do{if(!*p)return (Slot*)(DAT_0085D5C8+i*96);p+=96;++i;}while((int)p<(int)DAT_0085D74C);return 0;}
+struct Desc { int a,b; unsigned flags; int c,value; };
+struct Self { int a,b; Desc* desc; char* base; int count,param,value,n,tex; char* pos; char* normal; int pad; char* data; char* color; char* uv; char* tangent; char* binormal; char* weights; char* other; char* other2; char* misc; char* extra; int end; };
+__declspec(noinline) void Slot::sub_00703690(int ibase,int idesc,int param,int unused,void*iend) {
+Self*s=(Self*)this;char*base=(char*)ibase;Desc*desc=(Desc*)idesc;int end=(int)iend;
+s->base=base; s->count=0; s->param=param; s->normal=0; s->data=0; s->weights=0; s->color=0; s->uv=0; s->tangent=0; s->binormal=0; s->other=0; s->other2=0; s->extra=0; s->misc=0;
+s->end=end; s->desc=desc;
+unsigned flags=desc->flags;
+unsigned mask=flags&0x20;
+int n;
+if(mask) n=1;
+else if(flags&0x4000) n=(flags>>15)&7;
+else n=0;
+int tex=(unsigned short)flags&15;
+s->pos=base; s->n=n; s->tex=tex; s->value=desc->value;
+base+=12;
+if(flags&0x100) { s->extra=base; base+=12; }
+if(flags&0x80) { s->misc=base; base+=4; }
+if(flags&0x10) { s->normal=base; base+=12; }
+if(mask) { s->data=base; base+=4; }
+else if((flags&0x4000) && n>0) { s->data=base; base+=8; }
+if(flags&0x40) { s->color=base; base+=4; }
+if(tex) { s->uv=base; base+=tex*8; }
+if((flags&0x4000) && (unsigned short)n>2) { s->weights=base; base+=((unsigned)n-2)*4; }
+if(flags&0x800) { s->tangent=base; base+=12; }
+if(flags&0x1000) { s->binormal=base; base+=12; }
+if(flags&(unsigned short)0x100000) { s->other=base; base+=12; s->other2=base; }
+}
+
+struct Root {char pad[0x1c];int f1c;char pad20[16];Cache*cache;char loaded;char pad35[7];int f3c;char flag;char pad41[7];int f48;Slot*sub_00703A00();};
+Slot*Root::sub_00703A00(){int value=0;Cache*c=cache;int r;if(flag)r=c->v11(0,0,&value,0);else r=c->v11(0,0,&value,8192);sub_005E1BB0(r);loaded=1;Slot*s=find();s->data[4]=1;s->sub_00703690(value,f3c,f1c,0,this);f48=value;return s;}
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimBuffer::vfunc_05 (0x00703A90, 70 B)
@@ -349,6 +395,153 @@ void d3dPrimBuffer::SetIndices(unsigned short* indices, int count)
     memcpy(data, indices, count * 2);
     indexBuffer->Unlock();
     indexCount = count;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimBuffer::vfunc_15 (0x00703C60, 322 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets vertex format and stream state, draws indexed or unindexed primitives and restores any temporarily overridden count.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00703C60.cpp --va 0x00703C60 --bin pc --match sub_00703C60@Self
+// bin: pc
+// what: Sets vertex format and stream state, draws indexed or unindexed primitives and restores any temporarily overridden count.
+// va: 0x00703C60
+// tool: gpt-6.1-sol
+// how: read
+
+struct Device{
+virtual int __stdcall v0();
+virtual int __stdcall v1();
+virtual int __stdcall v2();
+virtual int __stdcall v3();
+virtual int __stdcall v4();
+virtual int __stdcall v5();
+virtual int __stdcall v6();
+virtual int __stdcall v7();
+virtual int __stdcall v8();
+virtual int __stdcall v9();
+virtual int __stdcall v10();
+virtual int __stdcall v11();
+virtual int __stdcall v12();
+virtual int __stdcall v13();
+virtual int __stdcall v14();
+virtual int __stdcall v15();
+virtual int __stdcall v16();
+virtual int __stdcall v17();
+virtual int __stdcall v18();
+virtual int __stdcall v19();
+virtual int __stdcall v20();
+virtual int __stdcall v21();
+virtual int __stdcall v22();
+virtual int __stdcall v23();
+virtual int __stdcall v24();
+virtual int __stdcall v25();
+virtual int __stdcall v26();
+virtual int __stdcall v27();
+virtual int __stdcall v28();
+virtual int __stdcall v29();
+virtual int __stdcall v30();
+virtual int __stdcall v31();
+virtual int __stdcall v32();
+virtual int __stdcall v33();
+virtual int __stdcall v34();
+virtual int __stdcall v35();
+virtual int __stdcall v36();
+virtual int __stdcall v37();
+virtual int __stdcall v38();
+virtual int __stdcall v39();
+virtual int __stdcall v40();
+virtual int __stdcall v41();
+virtual int __stdcall v42();
+virtual int __stdcall v43();
+virtual int __stdcall v44();
+virtual int __stdcall v45();
+virtual int __stdcall v46();
+virtual int __stdcall v47();
+virtual int __stdcall v48();
+virtual int __stdcall v49();
+virtual int __stdcall v50();
+virtual int __stdcall v51();
+virtual int __stdcall v52();
+virtual int __stdcall v53();
+virtual int __stdcall v54();
+virtual int __stdcall v55();
+virtual int __stdcall v56();
+virtual int __stdcall v57();
+virtual int __stdcall v58();
+virtual int __stdcall v59();
+virtual int __stdcall v60();
+virtual int __stdcall v61();
+virtual int __stdcall v62();
+virtual int __stdcall v63();
+virtual int __stdcall v64();
+virtual int __stdcall v65();
+virtual int __stdcall v66();
+virtual int __stdcall v67();
+virtual int __stdcall v68();
+virtual int __stdcall v69();
+virtual int __stdcall v70();
+virtual int __stdcall v71();
+virtual int __stdcall v72();
+virtual int __stdcall v73();
+virtual int __stdcall v74();
+virtual int __stdcall v75();
+virtual int __stdcall v76();
+virtual int __stdcall v77();
+virtual int __stdcall v78();
+virtual int __stdcall v79();
+virtual int __stdcall v80();
+virtual int __stdcall draw(int,int,int);
+virtual int __stdcall drawIndexed(int,int,int,int,int,int);
+virtual int __stdcall v83();
+virtual int __stdcall v84();
+virtual int __stdcall v85();
+virtual int __stdcall v86();
+virtual int __stdcall setFVF(int);
+virtual int __stdcall v88();
+virtual int __stdcall v89();
+virtual int __stdcall v90();
+virtual int __stdcall v91();
+virtual int __stdcall setDecl(int);
+virtual int __stdcall v93();
+virtual int __stdcall v94();
+virtual int __stdcall v95();
+virtual int __stdcall v96();
+virtual int __stdcall v97();
+virtual int __stdcall v98();
+virtual int __stdcall v99();
+virtual int __stdcall setStream(int,int,int,int);
+virtual int __stdcall v101();
+virtual int __stdcall v102();
+virtual int __stdcall v103();
+virtual int __stdcall setIndices(int);
+};
+struct Material{char p[16];int f10;char p14[12];int f20;int sub_00657930();};
+extern "C" unsigned char DAT_00830A28;
+static __declspec(noinline) int VertsToPrims(int type,int count){switch(type){case 1:return count;case 2:return count/2;case 3:return count-1;case 4:return count/3;default:return count-2;}}
+struct Self{
+ char p[12];Device*device;int primitive,convert,p18,count,p20,indexCount,overrideCount,indices,stream,p34,p38;Material*material;
+ void sub_00703C60();
+ __forceinline void setup(){
+  if(!DAT_00830A28){
+   device->setFVF(material->f20);
+   device->setDecl(material->sub_00657930());
+  }
+  device->setStream(0,stream,0,material->f10);
+ }
+};
+void Self::sub_00703C60(){
+ int old;
+ if(overrideCount){if(indexCount>0){old=indexCount;indexCount=overrideCount;}else{old=count;count=overrideCount;}}
+ if(indexCount>0){
+  device->setIndices(indices);
+  setup();
+  device->drawIndexed(primitive,0,0,count,0,VertsToPrims(convert,indexCount));
+ }else{
+  setup();
+  device->draw(primitive,0,VertsToPrims(convert,count));
+ }
+ if(overrideCount){if(indexCount>0)indexCount=old;else count=old;}
 }
 
 // ============================================================================

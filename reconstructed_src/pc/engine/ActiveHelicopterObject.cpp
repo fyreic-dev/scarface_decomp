@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveHelicopterObject.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveHelicopterObject.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 12 functions matched (83.33%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 12 functions matched (91.67%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -290,6 +290,60 @@ extern "C" void __fastcall sub_00634920(char* value, int unused)
         }
     }
     return;
+}
+
+// ============================================================================
+// [VERIFIED] ActiveHelicopterObject::vfunc_05 (0x00634960, 105 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns a delegated check result and, after success with the required flags, clears a pending flag and runs linked update operations.
+// ============================================================================
+// bin: pc
+// va: 0x00634960
+// what: Returns a delegated check result and, after success with the required flags, clears a pending flag and runs linked update operations.
+// tool: gpt-6.1-sol
+// how: read
+
+class Ptr
+{
+public:
+    void sub_00443E60();
+};
+
+struct Blk48
+{
+    char m_pad00[0x100];
+    unsigned char m_100;
+};
+
+class Class_00634960
+{
+public:
+    bool sub_00634960(int a1, int a2, int a3, int a4);
+    bool sub_00637060(int a1, int a2, int a3, int a4);
+    Ptr* sub_004D1690();
+    void sub_006392F0();
+    char m_pad00[0x48];
+    Blk48 m_48;
+    char m_pad149[0x6E8 - 0x149];
+    unsigned char m_6E8;
+};
+
+bool Class_00634960::sub_00634960(int a1, int a2, int a3, int a4)
+{
+    bool result = sub_00637060(a1, a2, a3, a4);
+    if (!result || !m_6E8) return result;
+    {
+        Ptr* ptr = sub_004D1690();
+        if (!ptr) goto done;
+        Blk48* value = this ? &m_48 : 0;
+        if (value && (value->m_100 & 3)) {
+            m_6E8 = 0;
+            sub_006392F0();
+            ptr->sub_00443E60();
+        }
+    }
+done:
+    return result;
 }
 
 // ============================================================================

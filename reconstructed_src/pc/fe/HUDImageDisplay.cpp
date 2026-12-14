@@ -1,13 +1,107 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDImageDisplay.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDImageDisplay.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 9 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] HUDImageDisplay::vfunc_35 (0x005C4030, 138 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Attempts a state change and returns true on success, otherwise registers or removes a fixed notification according to the input byte.
+// ============================================================================
+// bin: pc
+// va: 0x005C4030
+// what: Attempts a state change and returns true on success, otherwise registers or removes a fixed notification according to the input byte.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void* __cdecl sub_00430570();
+
+struct V { void sub_004309D0(int,int); };
+struct W { void sub_00430920(int, int, int); void* sub_00430580(int, int, int); };
+
+struct Unk_005C4030 {
+virtual void v0()=0;
+virtual void v1()=0;
+virtual void v2()=0;
+virtual void v3()=0;
+virtual void v4()=0;
+virtual void v5()=0;
+virtual void v6()=0;
+virtual void v7()=0;
+virtual void v8()=0;
+virtual void v9()=0;
+virtual void v10()=0;
+virtual void v11()=0;
+virtual void v12()=0;
+virtual void v13()=0;
+virtual void v14()=0;
+virtual void v15()=0;
+virtual void v16()=0;
+virtual void v17()=0;
+virtual void v18()=0;
+virtual void v19()=0;
+virtual void v20()=0;
+virtual void v21()=0;
+virtual void v22()=0;
+virtual void v23()=0;
+virtual void v24()=0;
+virtual void v25()=0;
+virtual void v26()=0;
+virtual void v27()=0;
+virtual void v28()=0;
+virtual void v29()=0;
+virtual void v30()=0;
+virtual void v31()=0;
+virtual void v32()=0;
+virtual void v33()=0;
+virtual void v34()=0;
+virtual void v35()=0;
+virtual void v36()=0;
+virtual void v37()=0;
+virtual void v38()=0;
+virtual void v39()=0;
+virtual void v40()=0;
+virtual void v41()=0;
+virtual void v42()=0;
+virtual void v43()=0;
+virtual void v44()=0;
+virtual void v45()=0;
+virtual void v46()=0;
+virtual void v47()=0;
+virtual void v48()=0;
+virtual void v49()=0;
+virtual void v50()=0;
+virtual void v51()=0;
+virtual void v52()=0;
+virtual void v53()=0;
+virtual void v54()=0;
+virtual void v55()=0;
+virtual void v56()=0;
+virtual void v57()=0;
+virtual void v58()=0;
+virtual void v59(void*)=0;
+char pad_04[0x60]; /* off 0x4 */
+char unk64; /* off 0x64 */
+bool sub_005A3AF0(int,int,int);
+bool sub_005C4030(int b,int c,int d);
+};
+bool Unk_005C4030::sub_005C4030(int b,int c,int d) {
+if(sub_005A3AF0(b,1,1))return true;
+if((unsigned char)b) {
+W*w=(W*)sub_00430570();
+char*p=this?&this->unk64:0;
+w->sub_00430920(0xd6,(int)p,0);
+this->v59(w->sub_00430580(0x94,0,0));
+return false;
+}
+char*p=this?&this->unk64:0;
+((V*)sub_00430570())->sub_004309D0(0xd6,(int)p);
+return false;
+}
 
 // ============================================================================
 // [VERIFIED] HUDImageDisplay::vfunc_00 (0x005C40C0, 59 B)
@@ -459,6 +553,53 @@ L_56:
     return;
 L_63:
     ;
+}
+
+// ============================================================================
+// [VERIFIED] HUDImageDisplay::vfunc_61 (0x005C41E0, 196 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Selects one of six global values from the input identifier and returns the result of processing it, using zero for other identifiers.
+// ============================================================================
+// bin: pc
+// va: 0x005C41E0
+// what: Selects one of six global values from the input identifier and returns the result of processing it, using zero for other identifiers.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" char DAT_00753a14;
+extern "C" char DAT_007539fc;
+extern "C" char DAT_007539e8;
+extern "C" char DAT_007539d4;
+extern "C" char DAT_007539c0;
+extern "C" char DAT_007539b0;
+extern "C" int __cdecl sub_004C0D70(char*);
+extern "C" int __cdecl sub_00438F20(int);
+
+extern "C" int __stdcall sub_005C41E0(int id) {
+    int s = 0;
+    switch (id) {
+    case 0:
+        s = sub_004C0D70(&DAT_00753a14);
+        break;
+    case 1:
+        s = sub_004C0D70(&DAT_007539fc);
+        break;
+    case 2:
+        s = sub_004C0D70(&DAT_007539e8);
+        break;
+    case 4:
+        s = sub_004C0D70(&DAT_007539d4);
+        break;
+    case 3:
+        s = sub_004C0D70(&DAT_007539c0);
+        break;
+    case 5:
+        s = sub_004C0D70(&DAT_007539b0);
+        break;
+    default:
+        break;
+    }
+    return sub_00438F20(s);
 }
 
 // ============================================================================

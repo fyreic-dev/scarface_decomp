@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, world/JointCollisionTrack.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, world/JointCollisionTrack.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -162,6 +160,53 @@ public:
 bool JointCollisionTrack::vfunc_24(float time)
 {
     sub_0040F330(time * (1.0f / 30.0f));
+    return true;
+}
+
+// ============================================================================
+// [VERIFIED] JointCollisionTrack::vfunc_26 (0x0041CDF0, 76 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Applies a scaled input minus the current value for inputs at or above a threshold, otherwise applies minus one.
+// ============================================================================
+// bin: pc
+// va: 0x0041CDF0
+// what: Applies a scaled input minus the current value for inputs at or above a threshold, otherwise applies minus one.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" float DAT_0072F994;
+extern "C" float DAT_0072FAB8;
+
+class Class_0041CDF0 {
+  public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual float vfunc_16();
+    void sub_00435DC0(float v);
+    bool sub_0041CDF0(volatile float a1);
+};
+
+bool Class_0041CDF0::sub_0041CDF0(volatile float a1) {
+    if (a1 >= DAT_0072F994) {
+
+        sub_00435DC0(a1 * DAT_0072FAB8 - vfunc_16());
+        return true;
+    }
+    sub_00435DC0(-1.0f);
     return true;
 }
 

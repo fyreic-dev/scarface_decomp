@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MiniGamePresentationState.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MiniGamePresentationState.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -524,5 +524,55 @@ L_75:
     return ((Object*)r_eax)->vfunc_30(a1);
 L_8D:
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] MiniGamePresentationState::vfunc_13 (0x004F3390, 138 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004F3390.cpp --va 0x004F3390 --bin pc --match 'sub_004F3390' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x004F3390
+// tool: Claude Opus 5.5
+// Same shape as sub_004F2F20 (ExoticsPresentationState), with one name looked up instead of two.
+extern "C" int DAT_0080ac04;
+extern "C" int DAT_00827514;
+extern "C" int DAT_00822c18;
+extern "C" int DAT_00827508;
+extern "C" int DAT_007c7d80;
+extern "C" char DAT_0073ddfc[];
+
+extern "C" int sub_0043CC30(int a);
+extern "C" void sub_0043CEC0(int a);
+extern "C" void sub_005E1BB0(int a);
+
+struct Dummy_E { void sub_005A51C0(); };
+
+struct MiniGamePresentationState {
+    char m_pad00[4];
+    int m_Field04;
+    int m_Field08;
+    void sub_004F3390();
+};
+
+void MiniGamePresentationState::sub_004F3390()
+{
+    int* g = (int*)DAT_0080ac04;
+    bool body;
+    if (*(int*)((char*)g + 0x50) == 1 && !(DAT_00827514 != 0 && *(int*)(DAT_00827514 + 0x9c) == 1)) {
+        body = (*(int*)(DAT_00822c18 + 0x24) == *(int*)(DAT_00822c18 + 0x28));
+    } else {
+        body = (*(int*)(DAT_00822c18 + 0x24) == *(int*)(DAT_00822c18 + 0x28)) &&
+               (*(int*)(DAT_00822c18 + 0x34) == *(int*)(DAT_00822c18 + 0x38));
+    }
+    if (!body) return;
+    if (DAT_00827508 != 0) {
+        ((Dummy_E*)DAT_00827508)->sub_005A51C0();
+    }
+    int b = sub_0043CC30((int)DAT_0073ddfc);
+    sub_0043CEC0(b);
+    sub_005E1BB0(DAT_007c7d80);
+    m_Field08 = 0;
+    m_Field04 = 0;
 }
 

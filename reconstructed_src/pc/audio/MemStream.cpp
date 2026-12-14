@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/MemStream.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/MemStream.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 7 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -87,6 +85,51 @@ bool Class_004979E0::sub_004979E0(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] MemStream::vfunc_01 (0x00497A20, 118 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Reads bytes from the memory stream into a buffer, stopping at the end of its data, and returns whether all of them were read.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00497A20.cpp --va 0x00497A20 --bin pc --match 'sub_00497A20' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x00497A20
+// tool: Claude Opus 5.5
+// The read side of sub_00497AA0 (which writes into the buffer).
+extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int n);
+
+struct Stream
+{
+    virtual void v00() = 0;
+    virtual void v01() = 0;
+    virtual void v02() = 0;
+    virtual bool v03(int a) = 0;
+    bool sub_00497A20(unsigned int n, char* dst);
+    int m_Field04;          // state: 0, 2 at the end of the data, 3 on failure
+    int m_Field08;          // size of the data
+    char* m_Field0C;        // the buffer
+    int m_Field10;
+    int m_Field14;          // read/write position
+};
+
+bool Stream::sub_00497A20(unsigned int n, char* dst)
+{
+    if (n == 0) return true;
+    if (!v03(2)) {
+        m_Field04 = 3;
+        return false;
+    }
+    bool ok = true;
+    unsigned int cnt = n;
+    if (n + m_Field14 > (unsigned int)m_Field08) {
+        ok = false;
+        cnt = (unsigned int)m_Field08 - m_Field14;
+    }
+    memcpy(dst, m_Field0C + m_Field14, cnt);
+    m_Field14 += cnt;
+    m_Field04 = ok ? 0 : 2;
+    return ok;
+}
+
+// ============================================================================
 // [VERIFIED] MemStream::vfunc_02 (0x00497AA0, 124 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Copies bytes into the stream buffer, truncating at capacity and updating the state, and returns whether all bytes fit.
@@ -157,6 +200,38 @@ MemStream* MemStream::vfunc_00(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] MemStream::vfunc_08 (0x00498940, 82 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Writes a one-byte string length capped by the input limit, followed by that many characters when the length is nonzero.
+// ============================================================================
+// bin: pc
+// va: 0x00498940
+// what: Writes a one-byte string length capped by the input limit, followed by that many characters when the length is nonzero.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" unsigned __cdecl strlen(const char*);
+class Obj_00498940 {
+public:
+    virtual void vt0();
+    virtual void vt1();
+    virtual void vt2(int a, void* b);
+    void sub_00498940(char* volatile s, int n);
+};
+
+void Obj_00498940::sub_00498940(char* volatile s, int n) {
+    char* orig = s;
+    int len;
+    if (orig) {
+        len=strlen(orig);
+    }else len=0;
+    if (len > n) len = n;
+    *(unsigned char*)&s = (unsigned char)len;
+    this->vt2(1, (void*)&s);
+    if (len) this->vt2(len, orig);
 }
 
 // ============================================================================

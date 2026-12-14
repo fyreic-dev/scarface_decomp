@@ -1,13 +1,37 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/SlotAccessNode.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/SlotAccessNode.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 2 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] SlotAccessNode::vfunc_04 (0x0048ECE0, 258 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Emits child instructions and a callback-derived value with type-dependent suffixes, returning the final buffer index.
+// ============================================================================
+// bin: pc
+// va: 0x0048ECE0
+// what: Emits child instructions and a callback-derived value with type-dependent suffixes, returning the final buffer index.
+// tool: gpt-6.1-sol
+// how: read
+
+typedef unsigned short U;
+struct F {virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual int v4(U*,U,int);};
+extern "C" unsigned (__cdecl *DAT_007C1ECC)(int,U);
+struct S {char pad[16];F* f10;F* f14;int f18;int sub_0048ECE0(U*,U,int);};
+int S::sub_0048ECE0(U* buf,U p,int n) {
+if(n==0)return p;
+if(f14){p=f14->v4(buf,p,3);buf[p++]=0x4d;}
+p=f10->v4(buf,p,3);
+buf[p++]=0x32;buf[p++]=0x34;
+unsigned v=DAT_007C1ECC(f18,p);buf[p++]=v>>16;buf[p++]=v;
+if(f14){buf[p++]=0x52;buf[p++]=0x35;}
+switch(n){case 1:buf[p++]=0x36;break;case 2:buf[p++]=0x37;break;case 3:buf[p++]=0x38;break;}
+return p;
+}
 
 // ============================================================================
 // [VERIFIED] SlotAccessNode::vfunc_03 (0x0048FDC0, 89 B)

@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FEBoxObject.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FEBoxObject.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -302,5 +300,54 @@ void FEBoxObject::vfunc_35(short a1, short a2)
         m_height = a2;
         sub_00437E30();
     }
+}
+
+// ============================================================================
+// [VERIFIED] FEBoxObject::vfunc_04 (0x00438680, 57 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Resets the current value and conditionally refreshes the menu shape and invokes the linked object's callback.
+// ============================================================================
+// bin: pc
+// va: 0x00438680
+// what: Resets the current value and conditionally refreshes the menu shape and invokes the linked object's callback.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Iface {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8() throw(...);
+};
+
+struct Host {
+    void sub_004444D0(int);
+    char p0[0x20];
+    Iface* f20;
+    unsigned char f24;
+    char p1[3];
+    int f28;
+    void sub_00437E30() throw(...);
+    void sub_00438680(unsigned char flag) throw(...);
+};
+
+void Host::sub_00438680(unsigned char flag) throw(...)
+{
+    if (f28 != 0) {
+        sub_004444D0(0);
+        if (flag != 1) {
+            sub_00437E30();
+            if (f24 != 0) {
+                f20->v8();
+            }
+        }
+        return;
+    }
+    sub_004444D0(0);
 }
 

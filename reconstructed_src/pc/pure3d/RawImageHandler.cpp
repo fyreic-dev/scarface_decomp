@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/RawImageHandler.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/RawImageHandler.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -82,5 +80,56 @@ extern "C" bool __stdcall sub_006A8A80(int value)
         result = false;
         return result;
     }
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::RawImageHandler::vfunc_10 (0x006A8AC0, 149 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Reads a header, checks its identifier, initializes the destination, loads two optional data blocks and finalizes the object.
+// ============================================================================
+// bin: pc
+// va: 0x006A8AC0
+// what: Reads a header, checks its identifier, initializes the destination, loads two optional data blocks and finalizes the object.
+// tool: gpt-6.1-sol
+// how: read
+
+struct P3DHeader { int tag; char ver[3]; int a, b, c, n, m; };
+
+struct Stream
+{
+    bool sub_006EB050(int* p, int a, int b, int c);
+};
+
+struct ChunkObj
+{
+    virtual void v0(int, int, int, int, int, int);
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual int v4();
+    virtual int v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+};
+
+void __stdcall sub_006A8AC0(Stream* s, ChunkObj* o)
+{
+    P3DHeader hdr;
+    s->sub_006EB050((int*)&hdr, 7, 4, 1);
+    if (hdr.tag != 0x49443350)
+        return;
+    o->v0(hdr.a, hdr.b, hdr.c, 0, 0, hdr.n);
+    if ((unsigned)hdr.n > 0) {
+        int r = o->v5();
+        if (r)
+            s->sub_006EB050((int*)r, hdr.n, 1, 1);
+    }
+    int r2 = o->v4();
+    if (r2)
+        s->sub_006EB050((int*)r2, hdr.m, 1, 1);
+    o->v10();
 }
 

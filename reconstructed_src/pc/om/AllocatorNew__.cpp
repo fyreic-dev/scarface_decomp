@@ -91,78 +91,142 @@ Class_004A7DB0* Class_004A7DB0::sub_004A7DB0(unsigned char a1)
 
 // ============================================================================
 // [VERIFIED] om::MetaAttrib<container::ArrayDynamic<om::String, container::AllocatorNew>>::vfunc_02 (0x004A8200, 26 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Forwards a value to a routine with an offset added to the object's stored base value.
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_004A8200.cpp --va 0x004A8200 --bin pc --size 26 --match 'vfunc_02@?$MetaAttrib@V?$ArrayDynamic@VString@om@@UAllocatorNew@container@@@container@@@om@@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x004A8200
-// what: Forwards a value to a routine with an offset added to the object's stored base value.
-// tool: claude-haiku
-extern "C" void __cdecl sub_004A8220(int a, int);
+// what: Writes the attribute's value (container::ArrayDynamic<om::String, container::AllocatorNew>) at its offset in an object through the stream.
+// tool: Claude Opus 5.5
 
-class Class_sub_004A8200
+// om::MetaAttrib<container::ArrayDynamic<om::String, container::AllocatorNew>>::vfunc_02 (PC 0x004A8200, 26 bytes)
+// The offset is read through an inline getter (a named local `int offset = m_Offset;` gives the same
+// bytes): cl then loads it over `this` (mov ecx,[ecx+14h]) and adds the object from EAX. Read directly
+// in the expression it is `mov eax,[ecx+14h]; add eax,[esp+8]`.
+
+namespace container {
+struct AllocatorNew {};
+template <class T, class A> class ArrayDynamic;
+}
+namespace om {
+class String;
+}
+extern "C" bool __cdecl sub_004A8220(int stream, container::ArrayDynamic<om::String, container::AllocatorNew>* value);
+
+namespace om {
+
+template <class T> class MetaAttrib
 {
 public:
-    void sub_004A8200(int a1, int a2);
-    char m_pad00[0x14];
-    volatile int m_14;
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual bool vfunc_02(int stream, void* object);
+    int GetOffset() const { return m_Offset; }
+    char m_pad04[0x10];
+    int m_Offset;   // +0x14: where the attribute sits in the object
 };
 
-void Class_sub_004A8200::sub_004A8200(int a1, int a2)
+template <class T> bool MetaAttrib<T>::vfunc_02(int stream, void* object)
 {
-    int base = m_14;
-    sub_004A8220(a1, base + a2);
+    return sub_004A8220(stream, (T*)((char*)object + GetOffset()));
+}
+
+template class MetaAttrib<container::ArrayDynamic<om::String, container::AllocatorNew> >;
+
 }
 
 // ============================================================================
 // [VERIFIED] om::MetaAttribScalar<container::ArrayDynamic<unsigned short, container::AllocatorNew>>::vfunc_02 (0x004A8290, 26 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// Same machine code as om::MetaAttribScalar<container::ArrayDynamic<unsigned short, container::AllocatorNew>>::vfunc_01 (PC 0x004A89D0), which was matched first;
-// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_revise/pc_004A8290.cpp --va 0x004A8290 --bin pc --size 26 --match 'vfunc_02@?$MetaAttribScalar@V?$ArrayDynamic@GUAllocatorNew@container@@@container@@@om@@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x004A8290
-// what: Forwards a value to a routine with an offset added to the object's stored base value.
-// tool: claude-haiku
-extern "C" void __cdecl sub_004A82B0(int a, int);
+// what: Writes the attribute's value (container::ArrayDynamic<unsigned short, container::AllocatorNew>) at its offset in an object through the stream.
+// tool: Claude Opus 5.5
 
-class Class_sub_004A8290
+// om::MetaAttribScalar<container::ArrayDynamic<unsigned short, container::AllocatorNew>>::vfunc_02 (PC 0x004A8290, 26 bytes)
+// The offset is read through an inline getter (a named local `int offset = m_Offset;` gives the same
+// bytes): cl then loads it over `this` (mov ecx,[ecx+14h]) and adds the object from EAX. Read directly
+// in the expression it is `mov eax,[ecx+14h]; add eax,[esp+8]`.
+
+namespace container {
+struct AllocatorNew {};
+template <class T, class A> class ArrayDynamic;
+}
+namespace om {
+class String;
+}
+extern "C" bool __cdecl sub_004A82B0(int stream, container::ArrayDynamic<unsigned short, container::AllocatorNew>* value);
+
+namespace om {
+
+template <class T> class MetaAttribScalar
 {
 public:
-    void sub_004A8290(int a1, int a2);
-    char m_pad00[0x14];
-    volatile int m_Field14;
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual bool vfunc_02(int stream, void* object);
+    int GetOffset() const { return m_Offset; }
+    char m_pad04[0x10];
+    int m_Offset;   // +0x14: where the attribute sits in the object
 };
 
-void Class_sub_004A8290::sub_004A8290(int a1, int a2)
+template <class T> bool MetaAttribScalar<T>::vfunc_02(int stream, void* object)
 {
-    int base = m_Field14;
-    sub_004A82B0(a1, base + a2);
+    return sub_004A82B0(stream, (T*)((char*)object + GetOffset()));
+}
+
+template class MetaAttribScalar<container::ArrayDynamic<unsigned short, container::AllocatorNew> >;
+
 }
 
 // ============================================================================
 // [VERIFIED] om::MetaAttrib<container::ArrayDynamic<container::ArrayDynamic<om::String, container::AllocatorNew>, container::AllocatorNew>>::vfunc_02 (0x004A83B0, 26 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Forwards a value to a routine with an offset added to the object's stored base value.
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_004A83B0.cpp --va 0x004A83B0 --bin pc --size 26 --match 'vfunc_02@?$MetaAttrib@V?$ArrayDynamic@V?$ArrayDynamic@VString@om@@UAllocatorNew@container@@@container@@UAllocatorNew@2@@container@@@om@@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x004A83B0
-// what: Forwards a value to a routine with an offset added to the object's stored base value.
-// tool: claude-haiku
-extern "C" void __cdecl sub_004A83D0(int a, int);
+// what: Writes the attribute's value (container::ArrayDynamic<container::ArrayDynamic<om::String, container::AllocatorNew>, container::AllocatorNew>) at its offset in an object through the stream.
+// tool: Claude Opus 5.5
 
-class Class_sub_004A83B0
+// om::MetaAttrib<container::ArrayDynamic<container::ArrayDynamic<om::String, container::AllocatorNew>, container::AllocatorNew>>::vfunc_02 (PC 0x004A83B0, 26 bytes)
+// The offset is read through an inline getter (a named local `int offset = m_Offset;` gives the same
+// bytes): cl then loads it over `this` (mov ecx,[ecx+14h]) and adds the object from EAX. Read directly
+// in the expression it is `mov eax,[ecx+14h]; add eax,[esp+8]`.
+
+namespace container {
+struct AllocatorNew {};
+template <class T, class A> class ArrayDynamic;
+}
+namespace om {
+class String;
+}
+extern "C" bool __cdecl sub_004A83D0(int stream, container::ArrayDynamic<container::ArrayDynamic<om::String, container::AllocatorNew>, container::AllocatorNew>* value);
+
+namespace om {
+
+template <class T> class MetaAttrib
 {
 public:
-    void sub_004A83B0(int a1, int a2);
-    char m_pad00[0x14];
-    volatile int m_14;
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual bool vfunc_02(int stream, void* object);
+    int GetOffset() const { return m_Offset; }
+    char m_pad04[0x10];
+    int m_Offset;   // +0x14: where the attribute sits in the object
 };
 
-void Class_sub_004A83B0::sub_004A83B0(int a1, int a2)
+template <class T> bool MetaAttrib<T>::vfunc_02(int stream, void* object)
 {
-    int base = m_14;
-    sub_004A83D0(a1, base + a2);
+    return sub_004A83D0(stream, (T*)((char*)object + GetOffset()));
+}
+
+template class MetaAttrib<container::ArrayDynamic<container::ArrayDynamic<om::String, container::AllocatorNew>, container::AllocatorNew> >;
+
 }
 
 // ============================================================================
@@ -301,78 +365,137 @@ Class_004A88B0* Class_004A88B0::sub_004A88B0(int a1) throw(...)
 
 // ============================================================================
 // [VERIFIED] om::MetaAttribScalar<container::ArrayDynamic<unsigned short, container::AllocatorNew>>::vfunc_01 (0x004A89D0, 26 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Forwards a value to a routine with an offset added to the object's stored base value.
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_004A89D0.cpp --va 0x004A89D0 --bin pc --size 26 --match 'vfunc_01@?$MetaAttribScalar@V?$ArrayDynamic@GUAllocatorNew@container@@@container@@@om@@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x004A89D0
-// what: Forwards a value to a routine with an offset added to the object's stored base value.
-// tool: claude-haiku
-extern "C" void __cdecl sub_004A89F0(int a, int);
+// what: Reads the attribute's value (container::ArrayDynamic<unsigned short, container::AllocatorNew>) at its offset in an object through the stream.
+// tool: Claude Opus 5.5
 
-class Class_sub_004A89D0
+// om::MetaAttribScalar<container::ArrayDynamic<unsigned short, container::AllocatorNew>>::vfunc_01 (PC 0x004A89D0, 26 bytes)
+// The offset is read through an inline getter (a named local `int offset = m_Offset;` gives the same
+// bytes): cl then loads it over `this` (mov ecx,[ecx+14h]) and adds the object from EAX. Read directly
+// in the expression it is `mov eax,[ecx+14h]; add eax,[esp+8]`.
+
+namespace container {
+struct AllocatorNew {};
+template <class T, class A> class ArrayDynamic;
+}
+namespace om {
+class String;
+}
+extern "C" bool __cdecl sub_004A89F0(int stream, container::ArrayDynamic<unsigned short, container::AllocatorNew>* value);
+
+namespace om {
+
+template <class T> class MetaAttribScalar
 {
 public:
-    void sub_004A89D0(int a1, int a2);
-    char m_pad00[0x14];
-    volatile int m_Field14;
+    virtual void vfunc_00();
+    virtual bool vfunc_01(int stream, void* object);
+    int GetOffset() const { return m_Offset; }
+    char m_pad04[0x10];
+    int m_Offset;   // +0x14: where the attribute sits in the object
 };
 
-void Class_sub_004A89D0::sub_004A89D0(int a1, int a2)
+template <class T> bool MetaAttribScalar<T>::vfunc_01(int stream, void* object)
 {
-    int base = m_Field14;
-    sub_004A89F0(a1, base + a2);
+    return sub_004A89F0(stream, (T*)((char*)object + GetOffset()));
+}
+
+template class MetaAttribScalar<container::ArrayDynamic<unsigned short, container::AllocatorNew> >;
+
 }
 
 // ============================================================================
 // [VERIFIED] om::MetaAttrib<container::ArrayDynamic<om::String, container::AllocatorNew>>::vfunc_01 (0x004AB690, 26 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// Same machine code as om::MetaAttrib<container::ArrayDynamic<om::String, container::AllocatorNew>>::vfunc_02 (PC 0x004A8200), which was matched first;
-// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_revise/pc_004AB690.cpp --va 0x004AB690 --bin pc --size 26 --match 'vfunc_01@?$MetaAttrib@V?$ArrayDynamic@VString@om@@UAllocatorNew@container@@@container@@@om@@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x004AB690
-// what: Forwards a value to a routine with an offset added to the object's stored base value.
-// tool: claude-haiku
-extern "C" void __cdecl sub_004AB6B0(int a, int);
+// what: Reads the attribute's value (container::ArrayDynamic<om::String, container::AllocatorNew>) at its offset in an object through the stream.
+// tool: Claude Opus 5.5
 
-class Class_sub_004AB690
+// om::MetaAttrib<container::ArrayDynamic<om::String, container::AllocatorNew>>::vfunc_01 (PC 0x004AB690, 26 bytes)
+// The offset is read through an inline getter (a named local `int offset = m_Offset;` gives the same
+// bytes): cl then loads it over `this` (mov ecx,[ecx+14h]) and adds the object from EAX. Read directly
+// in the expression it is `mov eax,[ecx+14h]; add eax,[esp+8]`.
+
+namespace container {
+struct AllocatorNew {};
+template <class T, class A> class ArrayDynamic;
+}
+namespace om {
+class String;
+}
+extern "C" bool __cdecl sub_004AB6B0(int stream, container::ArrayDynamic<om::String, container::AllocatorNew>* value);
+
+namespace om {
+
+template <class T> class MetaAttrib
 {
 public:
-    void sub_004AB690(int a1, int a2);
-    char m_pad00[0x14];
-    volatile int m_14;
+    virtual void vfunc_00();
+    virtual bool vfunc_01(int stream, void* object);
+    int GetOffset() const { return m_Offset; }
+    char m_pad04[0x10];
+    int m_Offset;   // +0x14: where the attribute sits in the object
 };
 
-void Class_sub_004AB690::sub_004AB690(int a1, int a2)
+template <class T> bool MetaAttrib<T>::vfunc_01(int stream, void* object)
 {
-    int base = m_14;
-    sub_004AB6B0(a1, base + a2);
+    return sub_004AB6B0(stream, (T*)((char*)object + GetOffset()));
+}
+
+template class MetaAttrib<container::ArrayDynamic<om::String, container::AllocatorNew> >;
+
 }
 
 // ============================================================================
 // [VERIFIED] om::MetaAttrib<container::ArrayDynamic<container::ArrayDynamic<om::String, container::AllocatorNew>, container::AllocatorNew>>::vfunc_01 (0x004AB8D0, 26 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
-// Same machine code as om::MetaAttrib<container::ArrayDynamic<container::ArrayDynamic<om::String, container::AllocatorNew>, container::AllocatorNew>>::vfunc_02 (PC 0x004A83B0), which was matched first;
-// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_revise/pc_004AB8D0.cpp --va 0x004AB8D0 --bin pc --size 26 --match 'vfunc_01@?$MetaAttrib@V?$ArrayDynamic@V?$ArrayDynamic@VString@om@@UAllocatorNew@container@@@container@@UAllocatorNew@2@@container@@@om@@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x004AB8D0
-// what: Forwards a value to a routine with an offset added to the object's stored base value.
-// tool: claude-haiku
-extern "C" void __cdecl sub_004AB8F0(int a, int);
+// what: Reads the attribute's value (container::ArrayDynamic<container::ArrayDynamic<om::String, container::AllocatorNew>, container::AllocatorNew>) at its offset in an object through the stream.
+// tool: Claude Opus 5.5
 
-class Class_sub_004AB8D0
+// om::MetaAttrib<container::ArrayDynamic<container::ArrayDynamic<om::String, container::AllocatorNew>, container::AllocatorNew>>::vfunc_01 (PC 0x004AB8D0, 26 bytes)
+// The offset is read through an inline getter (a named local `int offset = m_Offset;` gives the same
+// bytes): cl then loads it over `this` (mov ecx,[ecx+14h]) and adds the object from EAX. Read directly
+// in the expression it is `mov eax,[ecx+14h]; add eax,[esp+8]`.
+
+namespace container {
+struct AllocatorNew {};
+template <class T, class A> class ArrayDynamic;
+}
+namespace om {
+class String;
+}
+extern "C" bool __cdecl sub_004AB8F0(int stream, container::ArrayDynamic<container::ArrayDynamic<om::String, container::AllocatorNew>, container::AllocatorNew>* value);
+
+namespace om {
+
+template <class T> class MetaAttrib
 {
 public:
-    void sub_004AB8D0(int a1, int a2);
-    char m_pad00[0x14];
-    volatile int m_14;
+    virtual void vfunc_00();
+    virtual bool vfunc_01(int stream, void* object);
+    int GetOffset() const { return m_Offset; }
+    char m_pad04[0x10];
+    int m_Offset;   // +0x14: where the attribute sits in the object
 };
 
-void Class_sub_004AB8D0::sub_004AB8D0(int a1, int a2)
+template <class T> bool MetaAttrib<T>::vfunc_01(int stream, void* object)
 {
-    int base = m_14;
-    sub_004AB8F0(a1, base + a2);
+    return sub_004AB8F0(stream, (T*)((char*)object + GetOffset()));
+}
+
+template class MetaAttrib<container::ArrayDynamic<container::ArrayDynamic<om::String, container::AllocatorNew>, container::AllocatorNew> >;
+
 }
 

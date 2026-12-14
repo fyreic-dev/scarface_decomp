@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DecalContainer.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DecalContainer.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 13 functions matched (76.92%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 13 functions matched (84.62%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -265,6 +265,31 @@ extern "C" int __fastcall sub_006832D0(char* value, int unused, int obj)
     }
     return (int)value;
 }
+
+// ============================================================================
+// [VERIFIED] renderer::DecalContainer::vfunc_09 (0x00683430, 134 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns whether every nonnull object across the nested lists passes its virtual check.
+// ============================================================================
+// bin: pc
+// va: 0x00683430
+// what: Returns whether every nonnull object across the nested lists passes its virtual check.
+// tool: gpt-6.1-sol
+// how: read
+
+class Obj {
+public:
+    virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9();
+    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4();
+    virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19();
+    virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14();
+    virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23();
+    virtual bool d24();
+};
+
+struct Entry{int pad0;Obj**begin,**end;int padC;};
+struct Self{char pad[0x44];Entry*begin,*end;bool sub_00683430();};
+bool Self::sub_00683430(){unsigned n=end-begin;for(unsigned i=0;i<n;++i){Entry&e=begin[i];unsigned count=e.end-e.begin;for(unsigned j=0;j<count;++j){Obj*p=e.begin[j];if(p&&!p->d24())return false;}}return true;}
 
 // ============================================================================
 // [VERIFIED] renderer::DecalContainer::vfunc_11 (0x00683590, 99 B)

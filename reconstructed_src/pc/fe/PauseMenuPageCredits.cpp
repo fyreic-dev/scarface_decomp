@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageCredits.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageCredits.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -164,5 +164,57 @@ PauseMenuPageCredits* PauseMenuPageCredits::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageCredits::vfunc_54 (0x005E2E70, 92 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When enabled, forwards the update to two operations and sends a named request if the linked object's low state bits differ from one.
+// ============================================================================
+// bin: pc
+// va: 0x005E2E70
+// what: When enabled, forwards the update to two operations and sends a named request if the linked object's low state bits differ from one.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005E2E70.cpp --va 0x005E2E70 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_005E2E70
+
+// unit: same source as xb 0x001CC480 (sub_001CC480): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+struct FieldA8 {
+    virtual void vfunc_00();
+    virtual void vfunc_01(int);
+};
+
+struct Object {
+    int sub_004182B0(int);
+};
+
+extern "C" char DAT_00758290[];
+extern "C" void __cdecl sub_0049AF50(int, int, int);
+extern "C" bool __cdecl sub_0049AF90(int);
+extern "C" void __stdcall sub_005E1C10(int);
+
+class Class_005E2E70 {
+  public:
+    void sub_005E2E70(int arg0);
+    char m_pad00[0x60];      /* off 0x0 */
+    unsigned char m_Field60; /* off 0x60 */
+    char m_pad61[0x47];      /* off 0x61 */
+    FieldA8 m_FieldA8;       /* off 0xA8 */
+    char m_padAC[0x54];      /* off 0xAC */
+    int m_Field100;          /* off 0x100 */
+};
+
+void Class_005E2E70::sub_005E2E70(int arg0) {
+    int scratch;
+
+    if (m_Field60 & 1) {
+        sub_005E1C10(arg0);
+        m_FieldA8.vfunc_01(arg0);
+        if (!sub_0049AF90(m_Field100)) {
+            sub_0049AF50(m_Field100, ((Object *)(int)(&scratch))->sub_004182B0((int)DAT_00758290), 1);
+        }
+    }
 }
 

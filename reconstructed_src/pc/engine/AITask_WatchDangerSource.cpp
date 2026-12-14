@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_WatchDangerSource.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_WatchDangerSource.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 11 functions matched (90.91%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -348,6 +348,49 @@ extern "C" int __fastcall sub_00535110(char* value, int unused)
     int result = *(int*)((char*)ptr3 + 0x10);
     *(int*)((char*)(int)value + 0xe0) = result;
     return result;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_WatchDangerSource::vfunc_00 (0x005352F0, 89 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Refreshes related state and forwards one of two queried scalar values, selected by the local mode, with the stored context.
+// ============================================================================
+// bin: pc
+// va: 0x005352F0
+// what: Refreshes related state and forwards one of two queried scalar values, selected by the local mode, with the stored context.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Field58 {
+    void sub_00535050();
+    int sub_0050D6B0();
+};
+struct Field78 {
+    void sub_00401790(int);
+};
+extern "C" int __cdecl sub_0052D9A0(int, int, int);
+extern "C" float __cdecl sub_005709D0(void);
+extern "C" float __cdecl sub_005709E0(void);
+class Class_005352F0 {
+  public:
+    void sub_005352F0(int a1);
+    char pad_00[0x78]; /* off 0x0 */
+    Field78 unk78;     /* off 0x78 */
+    char pad_79[0x13]; /* off 0x79 */
+    int unk8C;         /* off 0x8C */
+};
+void Class_005352F0::sub_005352F0(int a1) {
+    int local[3];
+    Field78 *obj78 = &unk78;
+    ((Field58 *)((char *)this - 0x58))->sub_00535050();
+    obj78->sub_00401790((int)local);
+    float value;
+    if (unk8C != 2)
+        value = sub_005709E0();
+    else
+        value = sub_005709D0();
+    int bits = *(int *)&value;
+    sub_0052D9A0(((Field58 *)((char *)this - 0x58))->sub_0050D6B0(), (int)&unk78, bits);
 }
 
 // ============================================================================

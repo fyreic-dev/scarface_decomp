@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDFrontMeter.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDFrontMeter.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -94,6 +94,93 @@ void Class_005C6EF0::sub_005C6EF0()
     ((Object*)r_esi)->vfunc_10(m_Field88);
     ((Object*)r_esi)->vfunc_11(m_Field8C, m_Field90, m_Field94);
     m_Field68 = r_esi;
+}
+
+// ============================================================================
+// [VERIFIED] HUDFrontMeter::vfunc_35 (0x005C6F90, 198 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Attempts a state change and, on failure, registers or removes two fixed notifications and conditionally updates a virtual flag.
+// ============================================================================
+// bin: pc
+// va: 0x005C6F90
+// what: Attempts a state change and, on failure, registers or removes two fixed notifications and conditionally updates a virtual flag.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void* __cdecl sub_00430570();
+
+class Obj_005C6F90
+{
+public:
+    void sub_00430920(int, void*, int);
+    int sub_00430580(int, int);
+    void sub_004309D0(int, void*);
+};
+
+class Class_005C6F90
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36(int, int);
+    bool sub_005A3AF0(int, int, int);
+    bool sub_005C6F90(int a1, int a2, int a3);
+    char m_pad04[0x60];
+    int m_Field64; // +0x64
+};
+
+bool Class_005C6F90::sub_005C6F90(int a1, int a2, int a3)
+{
+    if (sub_005A3AF0(a1, 0, 0)) {
+        return true;
+    }
+    if ((unsigned char)a1) {
+        Obj_005C6F90* o = (Obj_005C6F90*)sub_00430570();
+        o->sub_00430920(0x89, this ? (void*)&m_Field64 : 0, 0);
+        o->sub_00430920(0xe0, this ? (void*)&m_Field64 : 0, 0);
+        if (o->sub_00430580(0x89, 0) > 0) {
+            vfunc_36(1, 1);
+            return false;
+        }
+    } else {
+        ((Obj_005C6F90*)sub_00430570())->sub_004309D0(0x89, this ? (void*)&m_Field64 : 0);
+        ((Obj_005C6F90*)sub_00430570())->sub_004309D0(0xe0, this ? (void*)&m_Field64 : 0);
+    }
+    return false;
 }
 
 // ============================================================================

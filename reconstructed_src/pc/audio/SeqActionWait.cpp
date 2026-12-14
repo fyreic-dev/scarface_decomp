@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqActionWait.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqActionWait.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -158,6 +156,71 @@ SeqActionWait* SeqActionWait::vfunc_00(int a1)
         sub_006EE890((int)DAT_007F73D4, (int)this);
     }
     return this;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] audio::SeqActionWait::vfunc_05 (0x006F79A0, 232 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Handles a play-track event by selecting a mode from its event code, with one case conditional on a text comparison.
+// ============================================================================
+// bin: pc
+// va: 0x006F79A0
+// what: Handles a play-track event by selecting a mode from its event code, with one case conditional on a text comparison.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" char DAT_00773184[];
+extern "C" void __cdecl sub_006FFB20(int, int, int);
+
+namespace audio {
+
+struct Obj {
+    int pad0;
+    int pad1;
+    int pad2;
+    void sub_006EB6A0();
+    void sub_006EB7A0(int, int);
+    bool sub_006EBA00(void*);
+    void sub_006EBBD0();
+};
+
+class SeqEventPlayTrack {
+public:
+    virtual void vfunc_00(int a1);
+    void sub_006F57A0(int, int);
+    int m_04;
+    int pad08;
+    int m_0c;
+};
+
+void SeqEventPlayTrack::vfunc_00(int a1) {
+    switch ((unsigned)(m_0c - 1)) {
+    case 0:
+        sub_006F57A0(2, a1);
+        return;
+    case 1:
+        return;
+    case 2: {
+        Obj o1;
+        o1.sub_006EB6A0();
+        sub_006FFB20(*(int*)(*(int*)(*(int*)(a1 + 0x14) + 0x24) + 0x34) + 0x50, (int)&o1, m_04 + 8);
+        Obj o2;
+        o2.sub_006EB7A0((int)DAT_00773184, 0);
+        bool b = o2.sub_006EBA00(&o1);
+        o2.sub_006EBBD0();
+        if (b) sub_006F57A0(0, a1);
+        o1.sub_006EBBD0();
+        return;
+    }
+    case 3:
+        sub_006F57A0(2, a1);
+        return;
+    case 4:
+        sub_006F57A0(0, a1);
+        return;
+    }
 }
 
 }

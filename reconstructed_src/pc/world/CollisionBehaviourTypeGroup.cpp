@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, world/CollisionBehaviourTypeGroup.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, world/CollisionBehaviourTypeGroup.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -208,5 +208,61 @@ public:
 void CollisionBehaviourTypeGroup::vfunc_04(int a1)
 {
     sub_00444200();
+}
+
+// ============================================================================
+// [VERIFIED] CollisionBehaviourTypeGroup::vfunc_06 (0x00445510, 58 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sends a named request when the linked object's low flag bit is set, otherwise invokes the base virtual operation.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00445510.cpp --va 0x00445510 --bin pc --match sub_00445510@Class_00445510
+// bin: pc
+// what: Sends a named request when the linked object's low flag bit is set, otherwise invokes the base virtual operation.
+// va: 0x00445510
+// tool: gpt-6-luna
+// how: read
+
+extern "C" char DAT_00736F10[];
+extern "C" void __cdecl sub_00492520(int a, int b, int c);
+
+union Mask{unsigned __int64 bits;struct{volatile unsigned lo;unsigned hi;};Mask(unsigned x){bits=x;} operator bool() const{return lo||hi;}};
+class Base_00445510
+{
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+};
+
+class Class_00445510 : public Base_00445510
+{
+public:
+    void sub_00445510();
+    char m_pad04[0x10];
+    int m_Field14;
+};
+
+void Class_00445510::sub_00445510()
+{
+
+    if (m_Field14 != 0) {
+        Mask local(*(int*)(m_Field14 + 0x10) & 1);
+        if (local) {
+            sub_00492520((int)this, 1, (int)DAT_00736F10);
+            return;
+        }
+    }
+    ((Base_00445510*)this)->v13();
 }
 

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/GameMemorySegmentCollection.cpp (12 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/GameMemorySegmentCollection.cpp (13 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12 of 15 functions matched (80.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 13 of 15 functions matched (86.67%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -220,6 +220,34 @@ void GameMemorySegmentCollection::vfunc_05(void* address)
             }
         }
     }
+}
+
+// ============================================================================
+// [VERIFIED] GameMemorySegmentCollection::vfunc_06 (0x0043C350, 107 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks whether an address lies within the element storage following the aligned metadata area of an allocated block.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0043C350.cpp --va 0x0043C350 --bin pc --match sub_0043C350@C
+// bin: pc
+// what: Checks whether an address lies within the element storage following the aligned metadata area of an allocated block.
+// va: 0x0043C350
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" unsigned __cdecl radMemoryRoundUp(unsigned,unsigned);
+struct C{
+char pad[16];unsigned base,count,stride,align;
+__forceinline unsigned begin(){unsigned b=base; return b+radMemoryRoundUp(count*8,align);}
+bool sub_0043C350(unsigned a);
+};
+bool C::sub_0043C350(unsigned a){
+if(!base)return false;
+if(a>=begin()){
+unsigned b=base;
+unsigned r=radMemoryRoundUp(count*8,align);
+if(a<b+r+stride*count)return true;
+}
+return false;
 }
 
 // ============================================================================

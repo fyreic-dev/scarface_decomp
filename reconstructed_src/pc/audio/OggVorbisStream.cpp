@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/OggVorbisStream.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/OggVorbisStream.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 12 functions matched (83.33%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 12 functions matched (91.67%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -433,5 +433,59 @@ OggVorbisStream* OggVorbisStream::vfunc_17(int a1)
     return this;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] audio::OggVorbisStream::vfunc_11 (0x006F5030, 414 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances asynchronous input loading, initializes decoded format data when ready and sets the decoded byte count and state.
+// ============================================================================
+// bin: pc
+// va: 0x006F5030
+// what: Advances asynchronous input loading, initializes decoded format data when ready and sets the decoded byte count and state.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void* OperatorNew(unsigned);
+struct Device{virtual void v0();virtual int status();virtual void v2();virtual void v3();virtual unsigned size();virtual void v5();virtual void read(void*,int,unsigned);virtual void v7();virtual bool ready(unsigned*);virtual void v9();virtual void v10();virtual void update();};
+struct Four{unsigned a,b,c,d;};
+struct Block{Four header;char tail[12];Block* sub_006F4FC0(void*,unsigned);};
+struct Decoder{char pad[0x34];int count;char rest[0x298];};
+struct Info{int x,channels,rate;};
+extern "C" void sub_00702742(Block*,Decoder*,int,int,Four);
+extern "C" Info* sub_0070273C(Decoder*,int);
+extern "C" int sub_00702736(Decoder*,int);
+struct Format{unsigned unused:4,channels:5,rate:17,compression:4,one:1,reserved:1;};
+struct Self{int f0;Device*device;Decoder decoder;Block*block;Format format;unsigned bytes;unsigned pos;int f2e8;int state;void*buffer;void sub_006F5030();};
+void Self::sub_006F5030(){
+ if(state==0)return;
+ if(state==3)return;
+ if(state==1){
+ device->update();
+ int s=device->status();if(s==3){state=s;return;}
+ if(device->status()==1)return;
+ if(device->status()!=2)return;
+ if(!buffer){
+  bytes=device->size();
+  buffer=OperatorNew(bytes);
+  device->read(buffer,1,bytes);
+  return;
+ }
+ unsigned length;
+ if(!device->ready(&length))return;
+ Block*p=(Block*)OperatorNew(28);
+ if(p)p=p->sub_006F4FC0(buffer,length);
+ else p=0;
+ block=p;
+ sub_00702742(p,&decoder,0,0,p->header);
+ if(decoder.count>0){
+  Info*i=sub_0070273C(&decoder,0);
+  format.compression=0;format.one=1;
+  format.channels=i->channels;format.unused=0;
+  format.rate=i->rate;
+ }
+ bytes=2*sub_00702736(&decoder,-1)*format.channels;
+ pos=0;state=2;
+ }
 }
 

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/VectorCamera.cpp (19 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/VectorCamera.cpp (20 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 19 of 21 functions matched (90.48%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 20 of 21 functions matched (95.24%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -755,6 +755,51 @@ extern "C" void __fastcall sub_0069E6D0(Self* s, int unused) {
     }
     Obj2* h = DAT_00831684;
     h->d30(s->f1c, s->f20, s->f0c, s->f18);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::VectorCamera::vfunc_29 (0x0069E760, 109 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Computes two output triples by dividing the input pair by stored scale combinations and preserving a distinct scalar in each output.
+// ============================================================================
+// bin: pc
+// va: 0x0069E760
+// what: Computes two output triples by dividing the input pair by stored scale combinations and preserving a distinct scalar in each output.
+// tool: claude-haiku
+// how: read
+
+extern "C" float DAT_00763ffc;
+extern "C" float DAT_007644ec;
+
+struct Q_0069E760 {
+    float x;
+    float y;
+    int z;
+};
+
+class Self_0069E760 {
+public:
+    void sub_0069E760(float* a, Q_0069E760* o1, Q_0069E760* o2);
+    char pad0[0x1c];
+    float m1c;
+    float m20;
+    float m24;
+    float m28;
+};
+
+void Self_0069E760::sub_0069E760(float* a, Q_0069E760* o1, Q_0069E760* o2) {
+    float x = DAT_00763ffc / m1c;
+    float y = DAT_00763ffc / m20;
+    float p1 = x * m24;
+    o1->x = a[0] / (p1 * DAT_007644ec);
+    float p2 = x * m28;
+    o1->y = a[1] / (p2 * DAT_007644ec);
+    o1->z = *(int*)&m1c;
+    float p3 = y * m24;
+    o2->x = a[0] / (p3 * DAT_007644ec);
+    float p4 = y * m28;
+    o2->y = a[1] / (p4 * DAT_007644ec);
+    o2->z = *(int*)&m20;
 }
 
 // ============================================================================

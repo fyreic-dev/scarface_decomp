@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dContext.cpp (105 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dContext.cpp (108 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 105 of 122 functions matched (86.07%). NOT COMPLETE YET.
-// The 17 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 108 of 122 functions matched (88.52%). NOT COMPLETE YET.
+// The 14 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -4929,6 +4929,48 @@ void Class_00658D20::sub_00658D20()
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_126 (0x00658D90, 124 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Formats a stored scalar and its reciprocal-derived value and draws the text twice at adjacent positions in two colors.
+// ============================================================================
+// bin: pc
+// va: 0x00658D90
+// what: Formats a stored scalar and its reciprocal-derived value and draws the text twice at adjacent positions in two colors.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" float DAT_0072F9B4;
+extern "C" char DAT_007683DC[];
+extern "C" __declspec(dllimport) int __cdecl sprintf(char*, const char*, ...);
+
+struct Colour{unsigned value;};
+class Class_00658D90
+{
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+    virtual void v35(); virtual void v36(); virtual void v37();
+    virtual void v39(char* p, int a, int b, Colour c, float d);
+    void sub_00658D90();
+    char m_pad04[0x160];
+    float m_Field164;
+};
+
+void Class_00658D90::sub_00658D90()
+{
+    char buf[0x80];
+    float f = DAT_0072F9B4 / m_Field164;
+    sprintf(buf, DAT_007683DC, (double)m_Field164, (double)f);
+    Colour c1={0xff141414};v39(buf,10,25,c1,1.0f);
+    Colour c2={0xff969696};v39(buf,9,24,c2,1.0f);
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_06 (0x00658E90, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: pure3d::d3dContext slot 6: stores the clear colour at +4 of the block +0x14C (label: set context clear colour).
@@ -9822,6 +9864,49 @@ void pure3d::d3dContext::sub_006597F0(int light, d3dContext_Vector* out)
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_54 (0x00659840, 119 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659840.cpp --va 0x00659840 --bin pc --match sub_00659840 --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x00659840
+// tool: Claude Opus 5.5
+// The same code as sub_00659770, writing at +0x24 of the slot with a last component of zero.
+struct Vec {int x,y,z;};
+struct Unk_00659840 {
+ char pad_00[0x24];  /* off 0x0 */
+ int unk24;          /* off 0x24 */
+ char pad_28[0x54];  /* off 0x28 */
+};
+class Class_00659840 {
+public:
+#define V(n) virtual void v##n();
+ V(0)V(1)V(2)V(3)V(4)V(5)V(6)V(7)V(8)V(9)V(10)V(11)V(12)V(13)V(14)V(15)V(16)V(17)V(18)V(19)V(20)V(21)V(22)V(23)V(24)V(25)V(26)V(27)V(28)V(29)V(30)V(31)V(32)V(33)V(34)V(35)V(36)V(37)V(38)V(39)V(40)V(41)V(42)V(43)V(44)V(45)V(46)V(47)V(48)V(49)V(50)V(51)V(52)V(53)V(54)V(55)V(56)V(57)V(58)V(59)V(60)V(61)V(62)V(63)V(64)V(65)V(66)V(67)V(68)V(69)V(70)V(71)V(72)V(73)V(74)V(75)V(76)V(77)V(78)V(79)V(80)V(81)V(82)V(83)V(84)V(85)V(86)V(87)V(88)V(89)V(90)V(91)V(92)V(93)V(94)V(95)V(96)V(97)V(98)V(99)V(100)V(101)V(102)V(103)V(104)V(105)V(106)V(107)V(108)V(109)V(110)V(111)V(112)V(113)V(114)V(115)V(116)V(117)V(118)V(119)V(120)V(121)V(122)V(123)V(124)V(125)V(126)V(127)V(128)V(129)V(130)
+#undef V
+ virtual int set(int,int);
+
+ char pad_04[0x150]; /* off 0x4 */
+ Unk_00659840* unk154; /* off 0x154 */
+ int sub_00659840(int,const Vec*);
+};
+int Class_00659840::sub_00659840(int i,const Vec*v) {
+ struct Unk_00659840_2 { int unk00; /* off 0x0 */ int unk04; /* off 0x4 */ int unk08; /* off 0x8 */ int unk0C; /* off 0xC */ };
+ union {
+  Unk_00659840_2 field_00;          /* off 0x0 */
+  volatile Unk_00659840_2 field_01; /* off 0x0 */
+ } t;
+ if(i>=8)return i;
+ t.field_00.unk00=v->x;t.field_00.unk04=v->y;t.field_00.unk08=v->z;
+ int* dest=&unk154[i].unk24;
+ dest[0]=t.field_01.unk00;
+ dest[1]=t.field_01.unk04;
+ dest[2]=t.field_01.unk08;
+ t.field_00.unk0C=0;
+ dest[3]=t.field_01.unk0C;
+ return set(i,1);
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_55 (0x006598C0, 66 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: pure3d::d3dContext slot 55: copies a vector of light n (0 to 7) to the place given, else zeroes it (label: get context light direction).
@@ -14314,6 +14399,164 @@ void pure3d::d3dContext::sub_0065A050(int which)
     d3dContext_MatrixStack* top = m_Field124[which];
     top->m_Field0C[top->m_Field08].sub_006608C0();
     vfunc_129(which);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_25 (0x0065A110, 118 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Pushes a copy of the current matrix, combines it with the supplied matrix and notifies the indexed target.
+// ============================================================================
+// bin: pc
+// va: 0x0065A110
+// what: Pushes a copy of the current matrix, combines it with the supplied matrix and notifies the indexed target.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Blk { int d[16];void sub_006614D0(const Blk&,const Blk&);};
+struct Rec {char pad[8];int count;Blk*data;};
+struct Self{
+virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17();
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual void v24();
+virtual void v25();
+virtual void v26();
+virtual void v27();
+virtual void v28();
+virtual void v29();
+virtual void v30();
+virtual void v31();
+virtual void v32();
+virtual void v33();
+virtual void v34();
+virtual void v35();
+virtual void v36();
+virtual void v37();
+virtual void v38();
+virtual void v39();
+virtual void v40();
+virtual void v41();
+virtual void v42();
+virtual void v43();
+virtual void v44();
+virtual void v45();
+virtual void v46();
+virtual void v47();
+virtual void v48();
+virtual void v49();
+virtual void v50();
+virtual void v51();
+virtual void v52();
+virtual void v53();
+virtual void v54();
+virtual void v55();
+virtual void v56();
+virtual void v57();
+virtual void v58();
+virtual void v59();
+virtual void v60();
+virtual void v61();
+virtual void v62();
+virtual void v63();
+virtual void v64();
+virtual void v65();
+virtual void v66();
+virtual void v67();
+virtual void v68();
+virtual void v69();
+virtual void v70();
+virtual void v71();
+virtual void v72();
+virtual void v73();
+virtual void v74();
+virtual void v75();
+virtual void v76();
+virtual void v77();
+virtual void v78();
+virtual void v79();
+virtual void v80();
+virtual void v81();
+virtual void v82();
+virtual void v83();
+virtual void v84();
+virtual void v85();
+virtual void v86();
+virtual void v87();
+virtual void v88();
+virtual void v89();
+virtual void v90();
+virtual void v91();
+virtual void v92();
+virtual void v93();
+virtual void v94();
+virtual void v95();
+virtual void v96();
+virtual void v97();
+virtual void v98();
+virtual void v99();
+virtual void v100();
+virtual void v101();
+virtual void v102();
+virtual void v103();
+virtual void v104();
+virtual void v105();
+virtual void v106();
+virtual void v107();
+virtual void v108();
+virtual void v109();
+virtual void v110();
+virtual void v111();
+virtual void v112();
+virtual void v113();
+virtual void v114();
+virtual void v115();
+virtual void v116();
+virtual void v117();
+virtual void v118();
+virtual void v119();
+virtual void v120();
+virtual void v121();
+virtual void v122();
+virtual void v123();
+virtual void v124();
+virtual void v125();
+virtual void v126();
+virtual void v127();
+virtual void v128();
+virtual void v129(int);
+char pad04[0x120];Rec*records[1];
+void sub_0065A110(int,const Blk&);
+};
+void Self::sub_0065A110(int idx,const Blk& a2){
+ Rec*r=records[idx];
+ ++r->count;
+ r->data[r->count]=r->data[r->count-1];
+ r=records[idx];
+ Blk tmp;
+ tmp.sub_006614D0(a2,r->data[r->count]);
+ r->data[r->count]=tmp;
+ v129(idx);
 }
 
 // ============================================================================

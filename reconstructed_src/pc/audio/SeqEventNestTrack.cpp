@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqEventNestTrack.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqEventNestTrack.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -116,6 +114,42 @@ SeqEventNestTrack* SeqEventNestTrack::vfunc_04(int a1)
     return this;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] audio::SeqEventNestTrack::vfunc_02 (0x006F6A80, 130 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Derives a key from linked context and local data, looks up an entry and passes the original argument to its callback when found.
+// ============================================================================
+// bin: pc
+// va: 0x006F6A80
+// what: Derives a key from linked context and local data, looks up an entry and passes the original argument to its callback when found.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Local56{int data[3];void sub_006EB6A0();int sub_006EB6D0();void sub_006EBBD0();};
+struct Arg56;
+struct Virtual56{virtual void v0();virtual void v1();virtual void v2(Arg56*);};
+struct Item56{char pad[0x18];Virtual56 obj;};
+struct Table56{Item56* sub_004A2250(Arg56* volatile*);};
+struct Manager56{char pad[0x28];Table56 table;};
+struct P3456{char pad[0x78];Manager56* manager;};
+struct P2456{char pad[0x34];P3456* p;};
+struct P1456{char pad[0x24];P2456* p;};
+struct Arg56{char pad[0x14];P1456* p;};
+extern "C" void __cdecl sub_006FFB20(void*,Local56*,void*);
+extern "C" int __cdecl sub_006DC190(int,int);
+class Class_006F6A80{public:void sub_006F6A80(Arg56*);};
+void Class_006F6A80::sub_006F6A80(Arg56* volatile arg){
+ Local56 local;local.sub_006EB6A0();
+ Arg56* original=arg;
+ sub_006FFB20((char*)original->p->p->p+0x50,&local,(char*)this+8);
+ Manager56* m=original->p->p->p->manager;
+ int value=local.sub_006EB6D0();
+ arg=(Arg56*)sub_006DC190(value,0);
+ Item56* p=m->table.sub_004A2250(&arg);
+ if(p)p->obj.v2(original);
+ local.sub_006EBBD0();
 }
 
 // ============================================================================

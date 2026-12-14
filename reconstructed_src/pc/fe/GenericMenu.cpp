@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GenericMenu.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GenericMenu.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 5 functions matched (40.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -90,5 +90,133 @@ public:
 int GenericMenu::vfunc_05()
 {
     return *(int*)(m_Field04 + (m_Field14 * 4));
+}
+
+// ============================================================================
+// [VERIFIED] GenericMenu::vfunc_06 (0x005C5020, 140 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets an enable flag, activates the selected item or deactivates all items and updates a linked object's color and optional callback.
+// ============================================================================
+// bin: pc
+// va: 0x005C5020
+// what: Sets an enable flag, activates the selected item or deactivates all items and updates a linked object's color and optional callback.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void _ReadWriteBarrier();
+extern "C" int DAT_007D5988;
+extern "C" int DAT_007D5990;
+struct Elem {virtual void v0()=0;virtual void v1()=0;virtual void v2()=0;};
+struct Obj2 {
+virtual void v0()=0;
+virtual void v1()=0;
+virtual void v2()=0;
+virtual void v3()=0;
+virtual void v4()=0;
+virtual void v5()=0;
+virtual void v6()=0;
+virtual void v7()=0;
+virtual void v8()=0;
+virtual void v9()=0;
+virtual void v10()=0;
+virtual void v11()=0;
+virtual void v12()=0;
+virtual void v13()=0;
+virtual void v14()=0;
+virtual void v15()=0;
+virtual void v16()=0;
+virtual void v17()=0;
+virtual void v18()=0;
+virtual void v19()=0;
+virtual void v20()=0;
+virtual void v21()=0;
+virtual void v22()=0;
+virtual void v23()=0;
+virtual void v24()=0;
+virtual void v25()=0;
+virtual void v26()=0;
+virtual void v27()=0;
+virtual void v28()=0;
+virtual void v29()=0;
+virtual void v30()=0;
+virtual void v31(unsigned,unsigned,unsigned)=0;
+};
+struct Sub18 {virtual void v0()=0;virtual void v1()=0;virtual void v2()=0;virtual void v3()=0;};
+struct Ctl {
+char p0[4];Elem**begin;Elem**end;char p1[0x14-0xc];int idx;Sub18*p18;Obj2* volatile p1c;bool flag;
+void sub_005C5020(bool);
+};
+void Ctl::sub_005C5020(bool b) {
+flag=b;
+if(b)begin[idx]->v1();
+else for(int i=0;i<end-begin;++i)begin[i]->v2();
+if(p1c!=0) {
+int* color=b?&DAT_007D5988:&DAT_007D5990;
+unsigned x=*color;
+if(p1c) {
+p1c->v31(x>>16,x>>8,x);
+if(p18)p18->v3();
+}
+}
+}
+
+// ============================================================================
+// [VERIFIED] GenericMenu::vfunc_02 (0x005C5E60, 98 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Deactivates the current item, cycles to the next flagged item or back to the current one and activates the selected item.
+// ============================================================================
+// bin: pc
+// va: 0x005C5E60
+// what: Deactivates the current item, cycles to the next flagged item or back to the current one and activates the selected item.
+// tool: gpt-6.1-sol
+// how: read
+
+class Item_005C5E60 {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    char b4;
+    char b5;
+};
+
+class Ring_005C5E60 {
+public:
+    char pad00[4];
+    Item_005C5E60** m_4;
+    Item_005C5E60** m_8;
+    char pad0C[8];
+    volatile int m_14;
+    void sub_005C5E60();
+};
+
+void Ring_005C5E60::sub_005C5E60()
+{
+    m_4[m_14]->v2();
+    int count = (int)(m_8 - m_4);
+    int index = m_14 + 1;
+    if (index < 0) {
+        index = count - 1;
+    }
+    index = index % count;
+    if (index != m_14) {
+        Item_005C5E60** ptr = *(Item_005C5E60** volatile*)&m_4;
+        do {
+            Item_005C5E60* value = ptr[index];
+            if (value->b5 != 0) {
+                break;
+            }
+            if (value->b4 != 0) {
+                break;
+            }
+            index = index + 1;
+            if (index < 0) {
+                index = count - 1;
+            }
+            index = index % count;
+        } while (index != m_14);
+    }
+    const_cast<int&>(m_14) = index;
+    (*(Item_005C5E60** volatile*)&m_4)[index]->v1();
 }
 

@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/NISCharacterPositionTrack.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/NISCharacterPositionTrack.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -38,6 +36,44 @@ public:
 int NISCharacterPositionTrack::vfunc_08(int a1)
 {
     return *(int*)(DAT_00827430 + (a1 * 4));
+}
+
+// ============================================================================
+// [VERIFIED] NISCharacterPositionTrack::vfunc_20 (0x00599030, 111 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Rotates a negative-Z direction by the stored angle in radians, applies an orientation transform using the saved position and returns zero.
+// ============================================================================
+// bin: pc
+// va: 0x00599030
+// what: Rotates a negative-Z direction by the stored angle in radians, applies an orientation transform using the saved position and returns zero.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Vec { float x, y, z; };
+
+namespace choreo {
+    void __cdecl RotateYVector(float angle, Vec* v);
+}
+
+extern "C" void __cdecl sub_00590270(void* a, void* b, void* c, int d);
+extern "C" float DAT_0072F3C8;
+
+struct Self {
+    char pad00[0x18];
+    Vec m18;
+    float m24;
+    int m28;
+    int sub_00599030(int unused);
+};
+
+int Self::sub_00599030(int unused)
+{
+    Vec tmp = m18;
+    float angle = m24 * 0.017453292f;
+    Vec dir = { 0.0f, 0.0f, -1.0f };
+    choreo::RotateYVector(angle, &dir);
+    sub_00590270((char*)this + 0x14, &tmp, &dir, m28);
+    return 0;
 }
 
 // ============================================================================

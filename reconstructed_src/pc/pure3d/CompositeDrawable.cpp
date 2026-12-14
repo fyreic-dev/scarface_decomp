@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/CompositeDrawable.cpp (12 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/CompositeDrawable.cpp (13 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12 of 16 functions matched (75.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 13 of 16 functions matched (81.25%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -524,6 +524,75 @@ void CompositeDrawable::vfunc_11()
         m_VisibilityController->vfunc_25();
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::CompositeDrawable::vfunc_15 (0x00693D80, 94 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Replaces a retained object reference and notifies each listed entry of the new pointer.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00693D80.cpp --va 0x00693D80 --bin pc --match sub_00693D80@Obj_00693D80
+// bin: pc
+// what: Replaces a retained object reference and notifies each listed entry of the new pointer.
+// va: 0x00693D80
+// tool: gpt-6.1-sol
+// how: read
+
+class IElem_00693D80
+{
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15(void* p);
+};
+
+struct Entry { IElem_00693D80* ptr; int data; };
+struct Vec {
+ Entry *begin,*end;
+ unsigned short size() { return (unsigned short)(end-begin); }
+};
+struct List_00693D80 {
+ char pad[0x24];
+ Vec vec;
+};
+
+class Obj_00693D80
+{
+public:
+    char m_pad00[0x0C];
+    IElem_00693D80* m_0c;
+    char m_pad10[0x44 - 0x10];
+    List_00693D80* m_44;
+    void sub_00693D80(void* p);
+};
+
+void Obj_00693D80::sub_00693D80(void* p)
+{
+    if (p != 0)
+        ((IElem_00693D80*)p)->v00();
+    if (m_0c != 0)
+        m_0c->v01();
+    m_0c = (IElem_00693D80*)p;
+    List_00693D80** pl = &m_44;
+    unsigned short count = (*pl)->vec.size();
+    for (unsigned short i = 0; i < count; i++)
+    {
+        IElem_00693D80* e = (*pl)->vec.begin[i].ptr;
+        e->v15(p);
+    }
 }
 
 // ============================================================================

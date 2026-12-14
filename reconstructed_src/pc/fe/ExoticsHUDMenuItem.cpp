@@ -1,13 +1,81 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ExoticsHUDMenuItem.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ExoticsHUDMenuItem.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] ExoticsHUD2::ExoticsHUDMenuItem::vfunc_05 (0x0059E9E0, 162 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Formats and assigns text and selected coordinates to an available target, then passes the normalized input flag to a second target.
+// ============================================================================
+// bin: pc
+// va: 0x0059E9E0
+// what: Formats and assigns text and selected coordinates to an available target, then passes the normalized input flag to a second target.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" char DAT_0074CF4C[];
+extern "C" int __cdecl sub_00491A70(int, int, int);
+extern "C" void __cdecl sub_00438190(int, int);
+
+struct Obj34 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(int,int);
+    virtual void v34(int, int);
+    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(int,int,int);
+};
+
+struct Obj3C {
+    void sub_00438190(int);
+};
+
+struct Req {
+    char pad0[8];
+    int a;
+    int b;
+    unsigned char flag;
+};
+
+struct Self {
+    char pad0[0x34];
+    Obj34* p34;
+    char pad38[4];
+    Obj3C* p3c;
+    void sub_0059E9E0(Req* r);
+};
+
+void Self::sub_0059E9E0(Req* r) {
+    int a = r->a;
+    int b = r->b;
+    unsigned char flag = r->flag;
+    int local2;
+    int local1;
+    if (p34 != 0) {
+        int t = sub_00491A70((int)DAT_0074CF4C, a, b);
+        p34->v39(t, 0, 0);
+        local1 = 0;
+        local2 = 0;
+        p34->v34((int)&local1, (int)&local2);
+        int d = (b <= -1) ? 1 : 0;
+        d = d - 1;
+        d = d & 0xf;
+        d = d + 0x55;
+        p34->v33(d, local2);
+    }
+    if (p3c) {
+        long z = 0;
+        p3c->sub_00438190(flag != 0);
+    }
+}
 
 // ============================================================================
 // [VERIFIED] ExoticsHUD2::ExoticsHUDMenuItem::vfunc_01 (0x0059EA90, 67 B)

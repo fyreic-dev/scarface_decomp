@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/RepGainHUD.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/RepGainHUD.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 10 functions matched (80.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 10 functions matched (90.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -399,6 +399,60 @@ extern "C" bool __fastcall sub_005CBC10(char* value, int unused, int value2, int
         *(int*)((char*)(int)value + 0x118) = 0;
     }
     return (bool)false;
+}
+
+// ============================================================================
+// [VERIFIED] RepGainHUD::vfunc_50 (0x005CBDB0, 141 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Initializes and submits a temporary request with fixed defaults, then issues a second request using a resolved key.
+// ============================================================================
+// bin: pc
+// va: 0x005CBDB0
+// what: Initializes and submits a temporary request with fixed defaults, then issues a second request using a resolved key.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" char DAT_00731198[];
+extern "C" char DAT_00754C68[];
+extern "C" char DAT_0074D9D4[];
+extern "C" void* __cdecl sub_006DC190(int, int);
+extern "C" void __cdecl sub_004A4C00(int);
+extern "C" int __cdecl sub_0049BE20(int);
+extern "C" void __cdecl sub_0049BF00(int, int, int, int, int);
+
+struct Local
+{
+    void sub_0043FEE0(int);
+    int f0;
+    int f1;
+    int f2;
+    int f3;
+    int f4;
+    int f5;
+    int f6;
+    int f7;
+    bool flag;
+    int pad;
+};
+
+void __cdecl sub_005CBDB0(void)
+{
+    Local L;
+    int z = 0;
+    L.f2 = z;
+    L.f3 = z;
+    L.f4 = z;
+    L.flag = false;
+    L.sub_0043FEE0((int)DAT_00731198);
+    L.f2 = L.f0;
+    L.f3 = L.f1;
+    L.f4 = (int)sub_006DC190((int)DAT_00754C68, z);
+    L.f5 = z;
+    L.f6 = 1;
+    L.f7 = 10;
+    L.flag = true;
+    sub_004A4C00((int)&L.f2);
+    sub_0049BF00(sub_0049BE20((int)DAT_0074D9D4), 500, z, 3, z);
 }
 
 // ============================================================================

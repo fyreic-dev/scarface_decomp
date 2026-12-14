@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ParticleController.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ParticleController.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 10 functions matched (90.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 10 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -480,6 +478,73 @@ bool ParticleController::vfunc_24()
     return false;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::ParticleController::vfunc_25 (0x006A1310, 98 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Resets counters, mode and cached value, marks the object active, notifies every listed child and clears a stored pointer.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006A1310.cpp --va 0x006A1310 --bin pc --match sub_006A1310@Class_006A1310
+// bin: pc
+// what: Resets counters, mode and cached value, marks the object active, notifies every listed child and clears a stored pointer.
+// va: 0x006A1310
+// tool: gpt-6.1-sol
+// how: read
+
+struct Elem {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21();
+};
+
+struct VBase {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21();
+    virtual float v22();
+};
+
+class Class_006A1310 : public VBase {
+public:
+    void sub_006A1310();
+    char m_pad04[0x10];
+    int m_14;
+    int m_18;
+    float m_1C;
+    int m_20;
+    int m_24;
+    int m_28;
+    char m_2C;
+    char m_2D[7];
+    char m_34;
+    char m_pad35[3];
+    int m_38;
+    char m_pad3C[4];
+    Elem** m_40;
+    struct Arr { Elem** first; Elem** last; Elem** cap;
+        unsigned size() const { return last-first; }
+        Elem* operator[](unsigned i) const { return first[i]; }
+    } arr;
+};
+
+void Class_006A1310::sub_006A1310()
+{
+    m_14=0;
+    m_18=(m_34 != 1);
+    m_20=0;
+    m_24=m_38;
+    m_28=0;
+    m_1C = this->v22();
+    m_2C = 1;
+    for (unsigned i=0;i<arr.size();++i) arr[i]->v21();
+    m_40 = 0;
 }
 
 // ============================================================================

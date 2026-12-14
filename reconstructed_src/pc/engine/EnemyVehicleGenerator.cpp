@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/EnemyVehicleGenerator.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/EnemyVehicleGenerator.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -193,6 +191,72 @@ unsigned char EnemyVehicleGenerator::sub_005F86F0(int a1, int a2, int a3, int a4
     if (k == 2)
         return sub_005FA690(a1, a2, a3, a4, a5);
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] EnemyVehicleGenerator::vfunc_53 (0x005F8D20, 120 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores linked data and sets a flag when the selector, list size, scalar threshold and target checks permit.
+// ============================================================================
+// bin: pc
+// va: 0x005F8D20
+// what: Stores linked data and sets a flag when the selector, list size, scalar threshold and target checks permit.
+// tool: gpt-6-luna
+// how: read
+
+extern "C" float DAT_0072F994;
+
+
+struct BaseD { void sub_004DD9D0(void*); };
+
+struct VBase {
+    void* sub_00636740();
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
+    virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51();
+    virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
+    virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+    virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63();
+    virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67();
+    virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71();
+    virtual int v72(int);
+};
+
+class Class_005F8D20 {
+public:
+    void sub_005F8D20(VBase* a2, int a1);
+    char m_pad00[0xac];
+    int* m_AC;
+    int* m_B0;
+    char m_pad_b4[0x1f4 - 0xb4];
+    float m_1F4;
+    char m_pad_1f8[0x27c - 0x1f8];
+    unsigned char m_27C;
+};
+
+void Class_005F8D20::sub_005F8D20(VBase* a2, int a1)
+{
+    if (a1 < 1) return;
+    if (4 < a1) return;
+    if (m_B0 - m_AC != 1) return;
+    if (!(m_1F4 < DAT_0072F994)) return;
+    if (a2 == 0) return;
+    void* b = a2->sub_00636740();
+    if (b == 0) return;
+    int v = a2->v72(3);
+    if (v >= 1) return;
+    ((BaseD*)((char*)this + 0x200))->sub_004DD9D0(b);
+    m_27C = 1;
 }
 
 // ============================================================================

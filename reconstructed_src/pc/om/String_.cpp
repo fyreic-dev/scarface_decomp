@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, om/String_.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, om/String_.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 8 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -46,16 +44,49 @@ sub_0049C620_Obj* sub_0049C620_Obj::sub_0049C620(int a1)
 
 // ============================================================================
 // [VERIFIED] om::MetaAttrib<om::String>::vfunc_01 (0x004A7C00, 26 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Forwards a value to a routine with an offset added to the object's stored base value.
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_004A7C00.cpp --va 0x004A7C00 --bin pc --size 26 --match 'vfunc_01@?$MetaAttrib@VString@om@@@om@@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x004A7C00
-// what: Forwards a value to a routine with an offset added to the object's stored base value.
-// tool: claude-haiku
-extern "C" void __cdecl sub_006ECC20(int a, int b);
-class Class_004A7C00 { public: void sub_004A7C00(int a1, int a2); char m_pad00[0x14]; volatile int m_14; };
-void Class_004A7C00::sub_004A7C00(int a1, int a2) { int base = m_14; sub_006ECC20(a1, base + a2); }
+// what: Reads the attribute's value (om::String) at its offset in an object through the stream.
+// tool: Claude Opus 5.5
+
+// om::MetaAttrib<om::String>::vfunc_01 (PC 0x004A7C00, 26 bytes)
+// The offset is read through an inline getter (a named local `int offset = m_Offset;` gives the same
+// bytes): cl then loads it over `this` (mov ecx,[ecx+14h]) and adds the object from EAX. Read directly
+// in the expression it is `mov eax,[ecx+14h]; add eax,[esp+8]`.
+
+namespace container {
+struct AllocatorNew {};
+template <class T, class A> class ArrayDynamic;
+}
+namespace om {
+class String;
+}
+extern "C" bool __cdecl sub_006ECC20(int stream, om::String* value);
+
+namespace om {
+
+template <class T> class MetaAttrib
+{
+public:
+    virtual void vfunc_00();
+    virtual bool vfunc_01(int stream, void* object);
+    int GetOffset() const { return m_Offset; }
+    char m_pad04[0x10];
+    int m_Offset;   // +0x14: where the attribute sits in the object
+};
+
+template <class T> bool MetaAttrib<T>::vfunc_01(int stream, void* object)
+{
+    return sub_006ECC20(stream, (T*)((char*)object + GetOffset()));
+}
+
+template class MetaAttrib<om::String >;
+
+}
 
 // ============================================================================
 // [VERIFIED] om::MetaAttrib<om::String>::vfunc_02 (0x004A7C20, 26 B)
@@ -219,5 +250,52 @@ void Class_006EC860::sub_006EC860(int a1)
         second = 0;
     }
     sub_006EC7D0(m_Field08, second);
+}
+
+// ============================================================================
+// [VERIFIED] om::TRbTree<audio::SeqEventTypeBase, 4>::Comp<audio::SeqEventTypeBase, 4, om::String>::vfunc_00 (0x006F5950, 86 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Compares the name at the argument with the one at +0x08 and returns 0 when equal, otherwise -1 or 1 by their order.
+// ============================================================================
+// bin: pc
+// va: 0x006F5950
+// what: Compares the name at the argument with the one at +0x08 and returns 0 when equal, otherwise -1 or 1 by their order.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" int __cdecl strcmp(const char*,const char*);
+// origin-what: Compares the name at the argument with the one at +0x08 and returns 0 when equal, otherwise -1 or 1 by their order.
+// origin-how: twin
+// unit: same source as xb 0x002D76A0 (sub_002D76A0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// sub_006F5950 (0x002D76A0, 86 bytes)
+
+struct Unk_006F5950 {
+    int sub_006EB6D0();
+};
+
+class Class_006F5950 {
+  public:
+    int sub_006F5950(int arg0);
+    char m_pad00[0x8]; /* off 0x0 */
+    int m_Field08;     /* off 0x8 */
+};
+
+int Class_006F5950::sub_006F5950(int arg0) {
+    int value;
+    int ptr;
+    int ptr2;
+    char ch;
+
+    if (arg0) {
+        value = arg0 + -4;
+    } else {
+        value = 0;
+    }
+    ptr = m_Field08;
+    ptr2 = ((Unk_006F5950 *)(value + 32))->sub_006EB6D0();
+    value = ((Unk_006F5950 *)ptr)->sub_006EB6D0();
+    return strcmp((const char*)value,(const char*)ptr2);
 }
 
