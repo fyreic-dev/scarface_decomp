@@ -2970,3 +2970,31 @@ The rule held in 10 of 10 functions with a pair; it never needed a trick. The wo
 
 Other small facts met on the way: a struct with `bool` then a one-byte member packs at +1 (pad by hand);
 `x == 3` forcing the top level is its own `if (...) level = 2;` (an `||` in the test gives three stores).
+
+### Rules found by the matching swarm (14 December 2026)
+
+Each closed at least one PC function (`agent.py check` printed MATCH); the address is the one that showed it.
+
+| The bytes show | The source has |
+| :--- | :--- |
+| `fld 1.0; fdiv st,st(1); fstp; fstp st(0)`, then three `fmul` | three divisions by one value (`x/len, y/len, z/len`); writing `1.0f/len` by hand gives `fdivr` (0x005A0160) |
+| a run of zero, -1 or call-result stores that a hoisted constant does not cross | one member struct with its own inline constructor (0x00573870, 0x0051EBB0) |
+| a struct loop whose walking pointer points at the second field the body stores | the plain loop; an inline setter (`Vector::Set`) moves the pointer to the first field (0x0047AE10) |
+| one copy of a return laid out first, later identical returns jumping back to it | `if (!o) { return 0; } else { ... }` with the explicit `else` (0x00580470) |
+| one set of stores from `al` after an if/else | both arms store to the same targets (0x00461DC0) |
+| `memset` with -1 copying the fill into its own register (`mov ecx,eax`) | `memset(p, -1, n)` (0x0051EBB0) |
+| one field's store sinking below a call's pushes | a struct passed by value to an inline helper (0x0051B880) |
+| a global read rising above member stores | a file-local `static` global (the checker ties it) |
+| a temporary in dead argument slots, no frame slot | `f(Name(text), ..)` written as a temporary; a named local takes a frame slot (0x005B81B0) |
+| `mov reg,[import]; call reg` hoisted | the C-library import declared `extern "C" __declspec(dllimport)` (atoi, strncpy; 0x00445E20 family). A function-pointer `DAT_` is not hoisted |
+| a float constant loaded from data after the other operand | a literal (`10.0f`), not an `extern DAT_` (0x004B8B70) |
+| `mov edx,[esp+8]; push edx; mov edx,[esp+8]; push edx` (one register reloaded per argument) | a member argument read through an inline getter (0x006459A0, 0x005DCD30) |
+| after a call, `mov ecx,esi` before `push eax` | a `bool` or `unsigned char` argument, e.g. a colour channel from `(unsigned char)f` (0x005C6B50, 0x005DBCF0) |
+| loads staying below a bitfield store | an inline `Size()` on the member array; the same reads written flat rise above it (0x005A5540) |
+| the count reloaded after each array store | arrays and their count in one global struct; separate extern arrays give no reload (0x0063F810) |
+| an exception frame with no state store | a member's inline constructor holding a call that folds away (0x005DEFD0) |
+| one exit per returned value | an inline helper with early returns; a `result` local merges them (0x005FEE80) |
+
+Names: the checker does not tie nested-class names (`A::B::B`) from `names.json`; name such a class
+`Class_<constructor address>`. A class whose destructor sits elsewhere can be named
+`Class_<ctor>_and_<dtor>` to tie its exception frame (0x005A0160, 0x00573870).

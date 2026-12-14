@@ -709,6 +709,12 @@
    "va": "0x004C10F0",
    "value": "0x007FFFFF",
    "why": "A float's 23 mantissa bits, not an address: `and eax, 0x7fffff` then `or eax, 0x3f800000` at the end of a random-number function builds a float from 1.0 up to 2.0 out of random bits (0x3F800000 is 1.0f). Reported by xRostro in issue #401."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x006484C0",
+   "value": "0x007FFFFF",
+   "why": "The 23-bit float mantissa mask, not an address: `and reg, 0x7fffff` keeps the random bits that are then ORed with 0x3F800000 (1.0f) to make a float in 1..2 (the random float helper)."
   }
  ]
 }
