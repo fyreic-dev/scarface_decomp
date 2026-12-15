@@ -1,3 +1,5 @@
+// MATCHED 15 December 2026, waiting to be recorded: the research swarm (T6) closed it with `IntimidationHUD* self = this;`
+// and every member access and member call through `self->`. This file can go once the registry has it.
 // PARKED at 1163/1165 bytes (/G7), Claude Opus 5.5, writer run 10 (2026-12-11). IntimidationHUD::vfunc_29: looks up the
 // HUD's text and sprite parts by name, reads the meter's position and size, and lays out the three bar segments.
 // From the starter's 579: byte members passed as unsigned char, positions/sizes as short (getters take short*,
