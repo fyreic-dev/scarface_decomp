@@ -2270,13 +2270,61 @@ class Lifter:
                 return True
         return False
 
+    def _eh_addr_key(self, e: E) -> str:
+        """The eh_local key for `&local` / `&arg` ("" when e is not the address of one)."""
+        if isinstance(e, AddrOf) and isinstance(e.e, Local) and e.e.name in self.eh_local:
+            return e.e.name
+        if isinstance(e, AddrOf) and isinstance(e.e, Arg) and f"a{e.e.i}" in self.eh_local:
+            return f"a{e.e.i}"
+        return ""
+
+    def _eh_var_local(self, var_name: str) -> Tuple[str, Optional[int]]:
+        """(eh_local key, stmt index) when `var_name` was last set to `&eh_local` with nothing that
+        could clobber it since (issue #435 3.1 prototype): `r_ecx = (int)&local_10; call Ctor`.
+        The scan stops at labels/blocks/branches and at any earlier call, and at a reassignment of
+        the same variable to anything else."""
+        for k in range(len(self.stmts) - 1, -1, -1):
+            st = self.stmts[k]
+            if isinstance(st, SAssign) and isinstance(st.lhs, Var) and st.lhs.name == var_name:
+                if st.op == "=":
+                    return self._eh_addr_key(st.rhs), k
+                return "", None
+            if isinstance(st, (SLabel, SCase, SBlock, SIf, SGoto, SRet, SCtor, SScopeEnd, SInit)):
+                return "", None
+            if isinstance(st, SDef) and isinstance(st.value, Call):
+                return "", None
+        return "", None
+
     def eh_local_name(self, obj: E) -> str:
         """The key in eh_local of the object whose address obj is ("" when it is none of them)."""
-        if isinstance(obj, AddrOf) and isinstance(obj.e, Local) and obj.e.name in self.eh_local:
-            return obj.e.name
-        if isinstance(obj, AddrOf) and isinstance(obj.e, Arg) and f"a{obj.e.i}" in self.eh_local:
-            return f"a{obj.e.i}"
+        key = self._eh_addr_key(obj)
+        if key:
+            return key
+        if isinstance(obj, Var):
+            return self._eh_var_local(obj.name)[0]
         return ""
+
+    def _eh_var_foldable(self, obj: E) -> bool:
+        """Whether a call on Var obj may fold: its `&local` assignment is the last thing that set it
+        and nothing since has read the variable (so dropping the assignment cannot strand a use, and
+        leaving it would read the object before its declaration)."""
+        if not isinstance(obj, Var):
+            return True
+        _key, k = self._eh_var_local(obj.name)
+        if k is None:
+            return False
+        for st in self.stmts[k + 1:]:
+            for e0 in st.exprs():
+                if any(isinstance(e, Var) and e.name == obj.name for e in walk(e0)):
+                    return False
+        return True
+
+    def _eh_drop_var_addr(self, obj: E) -> None:
+        """Drop the `r_ecx = (int)&local_10;` behind a folded constructor/destructor call on r_ecx."""
+        if isinstance(obj, Var):
+            _key, k = self._eh_var_local(obj.name)
+            if k is not None:
+                del self.stmts[k]
 
     def eh_by_value(self, o: dict, n: int) -> None:
         if o.get("built"):
@@ -2302,12 +2350,16 @@ class Lifter:
         dtor = int(o["calls"], 16)
         if o["built"] and to != dtor:
             return None
+        if not self._eh_var_foldable(obj):
+            return None
         self.flush()
-        if not o["built"] and isinstance(obj.e, Arg) and (to == dtor or self.eh_state >= o["state"]):
+        is_arg = (isinstance(obj, AddrOf) and isinstance(obj.e, Arg)) or not name.startswith("local_")
+        if not o["built"] and is_arg and (to == dtor or self.eh_state >= o["state"]):
             # alive before any constructor ran here: the caller built it. A class passed by value.
-            self.eh_by_value(o, obj.e.i)
+            self.eh_by_value(o, int(name[1:]))
             if to != dtor:
                 return None
+            self._eh_drop_var_addr(obj)
             self.stmts.append(SScopeEnd(o, name))
             self._after_hidden_call()
             return True
@@ -2321,8 +2373,10 @@ class Lifter:
             t["ctors"].setdefault(len(args), (to, ["double" if a.t(self) in ("float", "double") else "int" for a in args]))
             o["type"] = cls
             o["var"] = name if name.startswith("local_") else f"local_{name}"
+            self._eh_drop_var_addr(obj)
             self.stmts.append(SCtor(o, o["var"], args))
         else:
+            self._eh_drop_var_addr(obj)
             self.stmts.append(SScopeEnd(o, name))
         self.calls_made += 1
         self.last_call = None
