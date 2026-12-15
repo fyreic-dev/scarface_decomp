@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GenericWeaponHUD.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GenericWeaponHUD.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 14 functions matched (78.57%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 12 of 14 functions matched (85.71%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -309,6 +309,135 @@ if(item){item->sub_005E1BB0();OperatorDelete(item);*p=0;}
 ++p;
 }while(--n);
 return false;
+}
+
+// ============================================================================
+// [VERIFIED] GenericWeaponHUD::vfunc_61 (0x005BADF0, 1124 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: GenericWeaponHUD: rebuilds one panel's weapon list from the weapon-menu script (image, prices, ammo, clip,
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005BADF0.cpp --va 0x005BADF0 --bin pc --match '?vfunc_61@GenericWeaponHUD@'
+// bin: pc
+// va: 0x005BADF0
+// what: GenericWeaponHUD: rebuilds one panel's weapon list from the weapon-menu script (image, prices, ammo, clip,
+// what: count, upgrade level per row), adding the next upgrade as an extra entry on the top panel.
+// tool: Claude Opus 5.5 (matching swarm)
+// Written from SPEC-094 section 5 (docs/cleanroom) and the game's own code.
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+extern "C" void* __cdecl AllocateInHeap(unsigned int size, int heap);
+inline void* operator new(unsigned int size, int heap) { return AllocateInHeap(size, heap); }
+
+int __cdecl sub_0043CC30(const char* name);             // the allocator for a name
+const char* __cdecl sub_00491A70(const char* format, ...);  // script call with a format
+bool __cdecl IsNonEmptyNonExcludedName(const char* text);
+
+class Class_005C4DB0
+{
+public:
+    void sub_005C4DB0(int count);
+};
+
+class GenericMenuClient;
+
+class Class_005C51E0
+{
+public:
+    void sub_005C51E0(void* entry);     // add an entry
+    void sub_005C54F0();                // destroy all entries
+    void sub_005C5320();                // refresh
+    int sub_005DBF70();                 // number of entries
+};
+
+// GenericWeaponHUD::TonyPanelMenuItemData (the player's entry), named for its constructor.
+class Class_005B9D70
+{
+public:
+    Class_005B9D70(int weapon, int price, int ammo, int ammoKind, int ammoPrice, int clip, int count, int upgrade, bool next);
+    char m_Pad00[0x30];
+};
+// GenericWeaponHUD::StreetPanelMenuItemData, named for its constructor.
+class Class_005B9DD0
+{
+public:
+    Class_005B9DD0(int weapon, int price, int ammo, int ammoKind, int ammoPrice, int clip, int count, int upgrade, bool next);
+    char m_Pad00[0x30];
+};
+// GenericWeaponHUD::SatPhonePanelMenuItemData, named for its constructor.
+class Class_005B9E30
+{
+public:
+    Class_005B9E30(int weapon, int price, int ammo, int ammoKind, int ammoPrice, int clip, int count, int upgrade, bool next);
+    char m_Pad00[0x30];
+};
+// GenericWeaponHUD::LockerPanelMenuItemData, named for its constructor.
+class Class_005B9E90
+{
+public:
+    Class_005B9E90(int weapon, int price, int ammo, int ammoKind, int ammoPrice, int clip, int count, int upgrade, bool next);
+    char m_Pad00[0x30];
+};
+
+class GenericWeaponHUD
+{
+public:
+    void vfunc_61(int panel);
+
+    char m_Pad00[0x68];
+    int m_ScreenKind;                       // +0x68
+    char m_Pad6C[0xBC - 0x6C];
+    Class_005C51E0* m_Lists[2];             // +0xBC
+    Class_005C4DB0* m_ScrollBars[2];        // +0xC4
+    char m_PadCC[0xF0 - 0xCC];
+    int m_EntryCount[2];                    // +0xF0
+};
+
+void GenericWeaponHUD::vfunc_61(int panel)
+{
+    int allocator = sub_0043CC30("Front-end Modal");
+    if (m_Lists[panel] == 0)
+        return;
+    m_Lists[panel]->sub_005C54F0();
+    m_EntryCount[panel] = atoi(sub_00491A70("WM_GetWeaponCount(%i);", panel));
+    for (int row = 0; row < m_EntryCount[panel]; row++) {
+        int weapon = atoi(sub_00491A70("WM_GetInventoryData( %i, %i, %s );", panel, row, "\"image\""));
+        int price = atoi(sub_00491A70("WM_GetInventoryData( %i, %i, %s );", panel, row, "\"price\""));
+        int ammo = atoi(sub_00491A70("WM_GetInventoryData( %i, %i, %s );", panel, row, "\"ammo\""));
+        int ammoKind = atoi(sub_00491A70("WM_GetAmmoType(%i);", weapon));
+        int ammoRow = atoi(sub_00491A70("WM_GetAmmoIndexofWeapon(%i, %i);", panel, weapon));
+        int ammoPrice = atoi(sub_00491A70("WM_GetWeaponData( %i, %i, %s );", panel, ammoRow, "\"price\""));
+        int clip = atoi(sub_00491A70("WM_GetInventoryData( %i, %i, %s );", panel, row, "\"clipsize\""));
+        int count = atoi(sub_00491A70("WM_GetInventoryData( %i, %i, %s );", panel, row, "\"count\""));
+        int upgrade = atoi(sub_00491A70("WM_GetInventoryData( %i, %i, %s );", panel, row, "\"upgLevel\""));
+        if (m_ScreenKind == 0) {
+            if (panel == 0)
+                m_Lists[panel]->sub_005C51E0(new (allocator) Class_005B9DD0(weapon, price, ammo, ammoKind, ammoPrice, clip, count, upgrade, false));
+            else
+                m_Lists[panel]->sub_005C51E0(new (allocator) Class_005B9D70(weapon, price, ammo, ammoKind, ammoPrice, clip, count, upgrade, false));
+        } else if (m_ScreenKind == 1) {
+            if (panel == 0)
+                m_Lists[panel]->sub_005C51E0(new (allocator) Class_005B9E30(weapon, price, ammo, ammoKind, ammoPrice, clip, count, upgrade, false));
+            else
+                m_Lists[panel]->sub_005C51E0(new (allocator) Class_005B9E90(weapon, price, ammo, ammoKind, ammoPrice, clip, count, upgrade, false));
+        } else if (m_ScreenKind == 2) {
+            if (panel == 0)
+                m_Lists[panel]->sub_005C51E0(new (allocator) Class_005B9E90(weapon, price, ammo, ammoKind, ammoPrice, clip, count, upgrade, false));
+            else
+                m_Lists[panel]->sub_005C51E0(new (allocator) Class_005B9D70(weapon, price, ammo, ammoKind, ammoPrice, clip, count, upgrade, false));
+        }
+        if ((m_ScreenKind == 0 || m_ScreenKind == 1) && panel == 0) {
+            if (IsNonEmptyNonExcludedName(sub_00491A70("WM_IsNextUpgradeAvailable(%i, %i);", panel, weapon))) {
+                price = atoi(sub_00491A70("WM_GetNextUpgradePrice(%i, %i);", panel, weapon));
+                if (m_ScreenKind == 0)
+                    m_Lists[0]->sub_005C51E0(new (allocator) Class_005B9DD0(weapon, price, ammo, ammoKind, ammoPrice, clip, count, upgrade + 1, true));
+                else if (m_ScreenKind == 1)
+                    m_Lists[0]->sub_005C51E0(new (allocator) Class_005B9E30(weapon, price, ammo, ammoKind, ammoPrice, clip, count, upgrade + 1, true));
+            }
+        }
+    }
+    if (m_ScrollBars[panel])
+        m_ScrollBars[panel]->sub_005C4DB0(m_Lists[panel]->sub_005DBF70());
+    m_Lists[panel]->sub_005C5320();
 }
 
 // ============================================================================

@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDBalls.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDBalls.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -445,6 +443,148 @@ HUDBalls* HUDBalls::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] HUDBalls::vfunc_59 (0x005C8080, 176 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: HUDBalls virtual 59: makes a new 0x24-byte display object, gives it three settings from the HUD, keeps it, reads a value from a global table entry and calls its
+// ============================================================================
+// bin: pc
+// va: 0x005C8080
+// what: HUDBalls virtual 59: makes a new 0x24-byte display object, gives it three settings from the HUD, keeps it, reads a value from a global table entry and calls its own virtual 62.
+// tool: Claude Opus 5.5 (matching swarm)
+// verify: python portal/verify.py reports/to_submit/pc_005C8080.cpp --va 0x005C8080 --bin pc --match '?vfunc_59@HUDBalls'
+
+// HUDBalls::vfunc_59 (PC 0x005C8080, 176 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+extern "C" void __cdecl OperatorDelete(void* p);
+
+class Class_005A2390
+{
+public:
+    Class_005A2390();
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09(int);
+    virtual void vfunc_10(int);
+    virtual void vfunc_11(int, int, int);
+    char m_pad04[0x20];
+};
+
+struct Entry
+{
+    char m_pad00[0x4C];
+    int m_Field4C;
+};
+
+struct Table
+{
+    Entry* sub_004BF5D0(int);
+};
+
+extern "C" Table DAT_008288F0;
+extern "C" int DAT_008288F4;
+
+class HUDBalls
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    char m_pad04[0x64];
+    Class_005A2390* m_Field68; // +0x68
+    int m_Field6C; // +0x6C
+    char m_pad70[0x18];
+    int m_Field88; // +0x88
+    int m_Field8C; // +0x8C
+    int m_Field90; // +0x90
+    int m_Field94; // +0x94
+    char m_pad98[0x10];
+    int m_FieldA8; // +0xA8
+};
+
+void HUDBalls::vfunc_59()
+{
+    Class_005A2390* obj = new Class_005A2390;
+    obj->vfunc_09(m_Field6C);
+    obj->vfunc_10(m_Field88);
+    obj->vfunc_11(m_Field8C, m_Field90, m_Field94);
+    m_Field68 = obj;
+    m_FieldA8 = DAT_008288F0.sub_004BF5D0(DAT_008288F4)->m_Field4C;
+    vfunc_62();
 }
 
 // ============================================================================

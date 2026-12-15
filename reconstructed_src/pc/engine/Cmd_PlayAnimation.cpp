@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Cmd_PlayAnimation.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Cmd_PlayAnimation.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -125,6 +123,70 @@ void Class_0053C660::sub_0053C660(int a1, CharacterObject* a2, int a3)
 {
     Class_006ECD80 slot(m_Field08);
     m_Field10 = a2->PlayAnimation((int)&slot, m_Field0C, 0);
+}
+
+// ============================================================================
+// [VERIFIED] AICommands::Cmd_PlayAnimation::vfunc_07 (0x0053C6D0, 171 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates the play-animation command: once the actor's animation time passes the stored mark, counts down the repeats and, while some remain, starts the animation
+// ============================================================================
+// bin: pc
+// va: 0x0053C6D0
+// what: Updates the play-animation command: once the actor's animation time passes the stored mark, counts down the repeats and, while some remain, starts the animation again.
+// tool: Claude Opus 5.5 (matching swarm)
+// verify: --match ?vfunc_07@Cmd_PlayAnimation@AICommands@@
+
+// An animation id, written under the names that carry its constructor's and destructor's addresses.
+class Class_006ECD80_and_005E1BB0
+{
+public:
+    Class_006ECD80_and_005E1BB0(int id);
+    ~Class_006ECD80_and_005E1BB0();
+    int m_Field00;
+};
+
+struct Class_00572250
+{
+    unsigned int sub_00572250();
+    int sub_00576FC0(const Class_006ECD80_and_005E1BB0& id, int a2, int a3);
+};
+
+namespace AICommands {
+
+class Cmd_PlayAnimation
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual bool vfunc_07(int a1, Class_00572250* actor, int a3);
+    int m_Field04;
+    int m_Field08;
+    unsigned int m_Field0C;
+    int m_Field10;
+    short m_Field14;
+    short m_Field16;
+};
+
+bool Cmd_PlayAnimation::vfunc_07(int a1, Class_00572250* actor, int a3)
+{
+    if (!m_Field10)
+        return false;
+    if (actor->sub_00572250() > m_Field0C) {
+        if (m_Field16 > 0)
+            m_Field16--;
+        if (m_Field16 != 0) {
+            Class_006ECD80_and_005E1BB0 id(m_Field08);
+            m_Field10 = actor->sub_00576FC0(id, m_Field0C, 0);
+        }
+    }
+    return true;
+}
+
 }
 
 // ============================================================================

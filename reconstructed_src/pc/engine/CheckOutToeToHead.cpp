@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CheckOutToeToHead.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CheckOutToeToHead.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -107,6 +107,74 @@ public:
 float CheckOutToeToHead::vfunc_05()
 {
     return DAT_0073E950;
+}
+
+// ============================================================================
+// [VERIFIED] CheckOutToeToHead::vfunc_07 (0x004F8BE0, 186 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: AI check: false while in state 13 with its flag set; otherwise true when a query built from the owner succeeds against the target's data at +0x64 and a threshol
+// ============================================================================
+// bin: pc
+// va: 0x004F8BE0
+// what: AI check: false while in state 13 with its flag set; otherwise true when a query built from the owner succeeds against the target's data at +0x64 and a threshold made once from 1.2217 (70 degrees).
+// tool: Claude Opus 5.5 (matching swarm)
+// verify: python portal/verify.py reports/to_submit/pc_004F8BE0.cpp --va 0x004F8BE0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match vfunc_07@CheckOutToeToHead
+
+struct Owner_004F8BE0;
+
+struct Query_004F8BE0
+{
+    char m_Data[24];
+    void sub_004014A0(Owner_004F8BE0*);
+};
+
+struct Flag_004F8BE0
+{
+    bool sub_00401220();
+};
+
+struct Threshold_004F8BE0;
+void __cdecl sub_0050F090(Threshold_004F8BE0*, float);
+
+struct Threshold_004F8BE0
+{
+    int m_Value;
+    Threshold_004F8BE0(float f) { sub_0050F090(this, f); }
+};
+
+char* __cdecl sub_00443A00(int);
+bool __cdecl sub_0050EE50(Query_004F8BE0*, char*, int, int);
+
+class CheckOutToeToHead
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual int vfunc_07();
+    Owner_004F8BE0* m_Field04; // +0x04
+    char m_pad08[0x8];
+    int m_Field10;             // +0x10
+    Flag_004F8BE0 m_Field14;   // +0x14
+    char m_pad15[0x3];
+    int m_Field18;             // +0x18
+};
+
+int CheckOutToeToHead::vfunc_07()
+{
+    static Threshold_004F8BE0 s_00823688(1.22173047f);
+    if (m_Field18 != 13 || !m_Field14.sub_00401220()) {
+        Query_004F8BE0 query;
+        query.sub_004014A0(m_Field04);
+        char* p = sub_00443A00(m_Field10);
+        if (sub_0050EE50(&query, p + 100, s_00823688.m_Value, 0))
+            return 1;
+    }
+    return 0;
 }
 
 // ============================================================================

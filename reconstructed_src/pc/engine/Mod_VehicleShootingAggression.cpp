@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Mod_VehicleShootingAggression.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Mod_VehicleShootingAggression.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -52,6 +50,69 @@ int Mod_VehicleShootingAggression::vfunc_01(int a1, int a2) {
 }
 
 } // namespace AICommandMods
+
+// ============================================================================
+// [VERIFIED] AICommandMods::Mod_VehicleShootingAggression::vfunc_02 (0x005435A0, 111 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the driver's shooting aggression: worked out from the vehicle and its target vehicle when there is one, else this modifier's default.
+// ============================================================================
+// bin: pc
+// va: 0x005435A0
+// what: Sets the driver's shooting aggression: worked out from the vehicle and its target vehicle when there is one, else this modifier's default.
+// tool: Claude Opus 5.5 (matching swarm)
+
+float __cdecl sub_005504A0(void* from, void* to, float a3, float a4);
+
+struct Class_005435A0_Vehicle;
+
+struct Class_005435A0_Driver
+{
+    Class_005435A0_Vehicle* sub_005755D0();
+};
+
+struct Class_005435A0_Brain
+{
+    bool sub_004FE480();
+    Class_005435A0_Driver* sub_004FE4A0();
+    char m_Pad00[0x4C];
+    float m_Field4C;
+};
+
+struct Class_005435A0_Agent
+{
+    Class_005435A0_Brain* sub_00574010();
+    Class_005435A0_Vehicle* sub_005755D0();
+};
+
+namespace AICommandMods {
+
+class Mod_VehicleShootingAggression
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual bool vfunc_02(int a1, Class_005435A0_Agent* agent);
+    int m_Field04;
+    float m_Field08;
+    float m_Field0C;
+    float m_Field10;
+};
+
+bool Mod_VehicleShootingAggression::vfunc_02(int a1, Class_005435A0_Agent* agent)
+{
+    Class_005435A0_Brain* brain = agent->sub_00574010();
+    float aggression = m_Field10;
+    Class_005435A0_Vehicle* vehicle = agent->sub_005755D0();
+    if (vehicle && brain->sub_004FE480()) {
+        Class_005435A0_Vehicle* target = brain->sub_004FE4A0()->sub_005755D0();
+        if (target)
+            aggression = sub_005504A0(vehicle, target, m_Field08, m_Field0C);
+    }
+    brain->m_Field4C = aggression;
+    return true;
+}
+
+}
 
 // ============================================================================
 // [VERIFIED] AICommandMods::Mod_VehicleShootingAggression::vfunc_03 (0x00543610, 22 B)
