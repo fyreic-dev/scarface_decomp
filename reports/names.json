@@ -64621,9 +64621,9 @@
       "why": "renderer::SkidmarkRenderable's scalar deleting destructor (0x00476B80) calls it before freeing the object, and it stores the class's virtual table at offset 0 of `this` without returning it: the class's destructor."
     },
     "pc:0x00476A30": {
-      "name": "renderer::SkidmarkPrimitive::SkidmarkPrimitive",
-      "by": "the game's run-time type information and virtual tables (portal/tools/class_map.py), Claude for RRutherrfordd, 2026-12-08",
-      "why": "It stores the virtual table whose type information names renderer::SkidmarkPrimitive at offset 0 of `this` and returns `this`: the class's constructor."
+      "name": "renderer::SkidmarkContainer::SkidmarkContainer",
+      "by": "the game's run-time type information and virtual tables, checked by hand (Claude for RRutherrfordd, 2026-12-15)",
+      "why": "It stores the virtual table at 0x00738514, whose type information names renderer::SkidmarkContainer, at offset 0 of `this` and returns `this`: the class's constructor. The renderer::SkidmarkPrimitive table (0x007384CC) it also stores is the table of the 0x3C-byte object it makes with new and keeps; that is where the earlier name came from (corrected 2026-12-15)."
     },
     "pc:0x00476AD0": {
       "name": "renderer::SkidmarkRenderable::SkidmarkRenderable",
