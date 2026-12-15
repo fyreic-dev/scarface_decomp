@@ -1285,6 +1285,8 @@ class Lifter:
         self.eh_alias: Dict[int, E] = {}
         self.eh_base: Optional[dict] = None     # the frame's object for the base class
         self.eh_members: Dict[int, dict] = {}   # member offset -> the frame's object for it
+        self.eh_declared: Set[int] = set()      # members declared from the frame's record alone (eh_member_decl reading)
+        self.eh_member_decl = False             # reading: declare unbuilt pointer members from the record
         self.base: Optional[dict] = None        # the base class, once its constructor or destructor is seen
         self.own_vt = False                     # it stored its own class's vtable
         self.base_vt_inline = False             # a destructor that ends by storing the base's vtable
@@ -2287,6 +2289,16 @@ class Lifter:
                 self.stmts[k].args = list(self.stmts[k].args) + [rhs for _l, rhs in self.base["stores"]]
             else:
                 self.base["stores"] = []
+        if getattr(self, "eh_member_decl", False) and self.cdtor == "ctor":
+            # a pointer member coming to life at this state without a construction call on it reaching
+            # cdtor_call (its constructor is inline, or the call was through a register): the record
+            # declares it, so the layout holds it as an object with a destructor and the compiler
+            # writes the state. Body stores to its first word stay stores (see cdtor_inits).
+            for off, o in self.eh_members.items():
+                if not o.get("built") and o.get("state") == new and "calls" in o:
+                    o["built"] = True
+                    self.eh_declared.add(off)
+                    self._member_class(off, int(o["calls"], 16), None, [])
         for name, o in self.eh_local.items():
             if o["built"] or o.get("state") != new or o["slot"] >= 0 or name in self.local_addr:
                 continue
@@ -2474,6 +2486,18 @@ class Lifter:
             t["ctors"].setdefault(len(args), (ctor, ["double" if a.t(self) in ("float", "double") else "int" for a in args]))
         self.fields[off] = {"size": 1, "kind": "obj:" + cls}
         return cls
+
+    def declare_eh_members(self) -> None:
+        """The eh_member_decl reading, record-driven part: members the frame lists that no construction
+        call reached and no state store announced (0x0051F010: the state is never stored to) are declared
+        anyway, as objects with a destructor at their offset."""
+        if not getattr(self, "eh_member_decl", False) or self.cdtor != "ctor":
+            return
+        for off, o in list(self.eh_members.items()):
+            if not o.get("built") and "calls" in o:
+                o["built"] = True
+                self.eh_declared.add(off)
+                self._member_class(off, int(o["calls"], 16), None, [])
 
     def cdtor_call(self, x: Insn, obj: E, args: List[E]) -> bool:
         """In a constructor or destructor with an exception frame: the calls that build or destroy the base
@@ -4099,11 +4123,13 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
     if out and re.search(r"^Class_\w+::Class_\w+\(|^\w+::\w+\(.*\)\n(?:    : .*\n)?\{", out[0], re.M) \
             and "exception frame" in out[0]:
         k = 1
-        for inits, stores in ((True, False), (False, True), (True, True)):
+        for inits, stores, decl in ((True, False, False), (False, True, False), (True, True, False),
+                                    (False, False, True), (True, True, True)):
             try:                            # a constructor: the first calls on members as their constructors;
-                code = synthesize(symbol, va_label, target, disasm, relocs, ctor_inits=inits, base_stores=stores)
-                if code not in out:         # stores right after the base's constructor as that constructor's
-                    out.insert(k, code)
+                code = synthesize(symbol, va_label, target, disasm, relocs, ctor_inits=inits, base_stores=stores,
+                                  eh_member_decl=decl)
+                if code not in out:         # stores right after the base's constructor as that constructor's;
+                    out.insert(k, code)     # decl: pointer members the record lists but no call constructs
                     k += 1
             except Exception:
                 pass
@@ -4111,7 +4137,8 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
         # an object with a destructor, built by a real call to its constructor instead of an inline
         # constructor that forwards: the arguments are pushed before the object's address is worked out
         for kw in ({}, {"flip_value": True}, {"ctor_inits": True}, {"base_stores": True},
-                   {"ctor_inits": True, "base_stores": True}):
+                   {"ctor_inits": True, "base_stores": True}, {"eh_member_decl": True},
+                   {"ctor_inits": True, "base_stores": True, "eh_member_decl": True}):
             try:
                 code = synthesize(symbol, va_label, target, disasm, relocs, real_ctors=True, **kw)
                 if code not in out:
@@ -4389,7 +4416,7 @@ def member_order(cpp: str) -> str:
 def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str], relocs=None,
                flip_value: bool = False, pass_this: bool = False, switch_goto: bool = False,
                ctor_inits: bool = False, base_stores: bool = False, real_ctors: bool = False,
-               use_shapes: bool = False) -> str:
+               use_shapes: bool = False, eh_member_decl: bool = False) -> str:
     m = re.search(r"0x([0-9A-Fa-f]+)", va_label or "")
     va = int(m.group(1), 16) if m else None
     thunk = adjustor_thunk(target, va)
@@ -4414,6 +4441,7 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
         lf.base_stores = base_stores
         lf.real_ctors = real_ctors
         lf.use_shapes = use_shapes
+        lf.eh_member_decl = eh_member_decl
         lf.game = game
         lf.eh = eh_frame_for(lf.game, va)
         lf.has_vptr = lf.own_slot is not None
@@ -4734,7 +4762,8 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
         scope_locals(lf, stmts)
     inits: List[S] = []
     if lf.cdtor == "ctor":
-        stmts, inits = cdtor_inits(stmts)
+        lf.declare_eh_members()
+        stmts, inits = cdtor_inits(stmts, getattr(lf, "eh_declared", ()) or ())
         # A call interleaved with body statements cannot always move to an
         # initializer list. Keep the calls instead of inventing a default ctor.
         if not inits and any(isinstance(st, SInit) and st.args for st in stmts):
@@ -5130,14 +5159,18 @@ def eh_new_decl(cls: str, n: dict, done: Set[int]) -> List[str]:
     return lines
 
 
-def cdtor_inits(stmts: List[S]) -> Tuple[List[S], List[S]]:
+def cdtor_inits(stmts: List[S], declared=()) -> Tuple[List[S], List[S]]:
     """(the body, the initializers) of a constructor: everything up to the last base or member constructed
-    belongs to the initializer list, when it is all constructions and plain member stores (`m_x(0)`)."""
+    belongs to the initializer list, when it is all constructions and plain member stores (`m_x(0)`).
+    Stores to a member declared from the record alone (eh_declared) stay in the body: written as
+    `m_FieldXX(0)` they would call a constructor that member does not have."""
     last = max((k for k, st in enumerate(stmts) if isinstance(st, SInit)), default=-1)
     inits: List[S] = []
     keep: List[S] = []
     for st in stmts[:last + 1]:
-        if isinstance(st, SInit) or (isinstance(st, SAssign) and st.op == "=" and type(st.lhs) is Field):
+        if isinstance(st, SAssign) and st.op == "=" and type(st.lhs) is Field and st.lhs.off in declared:
+            keep.append(st)
+        elif isinstance(st, SInit) or (isinstance(st, SAssign) and st.op == "=" and type(st.lhs) is Field):
             inits.append(st)
         elif isinstance(st, SDef) and (st.inline or (not st.uses and not isinstance(st.value, Call))):
             keep.append(st)
