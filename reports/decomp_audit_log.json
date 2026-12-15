@@ -1,5 +1,37 @@
 [
   {
+    "time": "2026-12-15 17:12:29",
+    "user": "fyreic",
+    "action": "VERIFIED",
+    "symbol": "1 look-alike(s) of pure3d::ShadowSkin::vfunc_35",
+    "va": "PC 0x006A44A0",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-15 17:12:28",
+    "user": "fyreic",
+    "action": "VERIFIED",
+    "symbol": "pure3d::ShadowSkin::vfunc_35",
+    "va": "PC 0x006A44A0",
+    "bytes": "10/10 B"
+  },
+  {
+    "time": "2026-12-15 17:12:27",
+    "user": "fyreic",
+    "action": "VERIFIED",
+    "symbol": "ExoticsHUD2::vfunc_42",
+    "va": "PC 0x005A41E0",
+    "bytes": "263/263 B"
+  },
+  {
+    "time": "2026-12-15 17:12:25",
+    "user": "fyreic",
+    "action": "VERIFIED",
+    "symbol": "sub_00415240",
+    "va": "PC 0x00415240",
+    "bytes": "76/76 B"
+  },
+  {
     "time": "2026-12-15 12:10:32",
     "user": "fyreic",
     "action": "VERIFIED",
@@ -1966,37 +1998,5 @@
     "symbol": "sub_005DDDD0",
     "va": "PC 0x005DDDD0",
     "bytes": "159/159 B"
-  },
-  {
-    "time": "2026-12-14 17:29:25",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_005DDD30",
-    "va": "PC 0x005DDD30",
-    "bytes": "155/155 B"
-  },
-  {
-    "time": "2026-12-14 17:29:23",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_005DCD30",
-    "va": "PC 0x005DCD30",
-    "bytes": "56/56 B"
-  },
-  {
-    "time": "2026-12-14 17:29:22",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_005DC550",
-    "va": "PC 0x005DC550",
-    "bytes": "150/150 B"
-  },
-  {
-    "time": "2026-12-14 17:29:20",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_005DC460",
-    "va": "PC 0x005DC460",
-    "bytes": "155/155 B"
   }
 ]

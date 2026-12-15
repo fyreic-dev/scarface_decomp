@@ -5,8 +5,15 @@
   <link href="https://scarface-decomp.pages.dev/feed.xml" rel="self"/>
   <link href="https://scarface-decomp.pages.dev/"/>
   <id>tag:scarface-decomp.pages.dev,2026:matches</id>
-  <updated>2026-12-15T12:10:32Z</updated>
+  <updated>2026-12-15T17:10:07Z</updated>
   <author><name>Scarface decomp contributors</name></author>
+  <entry>
+    <title>sub_00415240 (PC, 76 bytes) by fyreic</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00415240"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00415240</id>
+    <updated>2026-12-15T17:10:07Z</updated>
+    <summary>Returns the first value limited to the range between the second and third values. 0x00415240 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
   <entry>
     <title>sub_00726010 (PC, 103 bytes) by fyreic</title>
     <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00726010"/>
@@ -349,12 +356,5 @@
     <id>tag:scarface-decomp.pages.dev,2026:pc:0x0066CA80</id>
     <updated>2026-12-15T12:09:27Z</updated>
     <summary>Initializes a CharacterController, clearing its fields, setting four of them to 1.0, and initializing the sub-object at +0x84. 0x0066CA80 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00668090 (PC, 55 bytes) by fyreic</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00668090"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00668090</id>
-    <updated>2026-12-15T12:09:26Z</updated>
-    <summary>Fills a four-int local buffer via sub_00661150, copies it into this object's first four fields, and returns the third value. 0x00668090 in the PC version, matched byte for byte with its original.</summary>
   </entry>
 </feed>
