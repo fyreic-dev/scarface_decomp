@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/OggVorbisStream.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/OggVorbisStream.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 12 functions matched (91.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 12 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -306,6 +304,62 @@ int OggVorbisStream::vfunc_04()
     return m_Field2E0 - m_Field2E4;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] audio::OggVorbisStream::vfunc_06 (0x006F4DE0, 117 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Processes the requested buffer through a stream transform until complete or no progress is made, recording the processed byte count.
+// ============================================================================
+// bin: pc
+// va: 0x006F4DE0
+// what: Processes the requested buffer through a stream transform until complete or no progress is made, recording the processed byte count.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F4DE0.cpp --va 0x006F4DE0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_006F4DE0
+
+// origin-what: Writes a chunk of the compressed stream out, through a transform, until it is empty; records how many bytes went out.
+// origin-how: twin
+// unit: same source as xb 0x002D73F0 (sub_002D73F0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// sub_006F4DE0 (0x002D73F0, 117 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void *__cdecl memset(void *, int, unsigned);
+extern "C" int __cdecl sub_00702730(int, int, int, int, int, int, int);
+
+class Class_006F4DE0 {
+  public:
+    void sub_006F4DE0(int a1, int a2, int a3);
+    char m_pad00[0x8];
+    int m_Field08; // +0x08
+    char m_pad0C[0x2DC];
+    int m_Field2E8; // +0x2E8
+};
+
+void Class_006F4DE0::sub_006F4DE0(int a1, int a2, int a3) {
+    int remaining = a3;
+    int written;
+    memset(&written, 0,
+           sizeof(written)); /* opaque zero: a visible = 0 makes MSVC emit cmp esi,edi instead of test esi,esi */
+    if (remaining) {
+        int n;
+        do {
+            n = sub_00702730((int)(&m_Field08), written + a1, remaining, 0, 2, 1, (int)(&a3));
+            if (n) {
+                remaining -= n;
+                written += n;
+            } else {
+                m_Field2E8 = written;
+                return;
+            }
+        } while (remaining);
+        m_Field2E8 = written;
+        return;
+    }
+    m_Field2E8 = written;
 }
 
 // ============================================================================

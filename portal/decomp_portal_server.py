@@ -1647,11 +1647,13 @@ def run_verify(t: dict, cpp_code: str, object_b64: str = "", slug: str = "") -> 
         return {"ok": False, "compiler_unavailable": True,
                 "compiler_error": f"binaries/{BINARIES[t['bin']].name} is missing, so there is nothing to compare against."}
     best: Optional[dict] = None
+    tried: List[str] = []
     for flags in flag_options(t):
         res = MV.verify_submission(cpp_code, tb, flags, t.get("match_substr", ""), fn_va=t["fva_int"],
                                    image=image_for(t["bin"]), include_dirs=[INCLUDE_DIR, RECON_DIR],
                                    known_names=known_names(t["bin"]))
         res["flags"] = flags
+        tried.append(flags)
         if not res.get("ok"):
             # A compile error or policy rejection does not depend on the flag set.
             return best or res
@@ -1662,6 +1664,7 @@ def run_verify(t: dict, cpp_code: str, object_b64: str = "", slug: str = "") -> 
             best = res
         if res["verified"]:
             break
+    best["flags_tried"] = tried                 # every flag set compiled, so a reply can say which one won
     return best
 
 
@@ -2820,6 +2823,7 @@ def apply_update(base: Path = BASE_DIR) -> dict:
             res = SU.update(BASE_DIR, PRIVATE_DIR / "update_backups")
             if res.get("updated"):
                 load_registry()
+                use_pending_registry(res)
                 load_tasks()
                 if res.get("portal_changed"):
                     # this process still runs the old code: the generated files are written by the new one
@@ -2842,6 +2846,43 @@ def apply_update(base: Path = BASE_DIR) -> dict:
             check_for_update(fetch=False)
         except Exception:  # noqa: BLE001
             pass
+
+
+def use_pending_registry(res: dict) -> bool:
+    """The update moved the folder forward but couldn't write the merged registry (another program had it open,
+    #422): the file on disk is GitHub's, without the matches saved here. Work from the merged copy instead, so
+    nothing goes missing in the portal, and write it as soon as the file can be written."""
+    global REGISTRY
+    copy = (res.get("pending") or {}).get(SU.REGISTRY)
+    if not copy:
+        return False
+    try:
+        live = json.loads(Path(copy).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        print(f"[!] The merged registry {copy} couldn't be read: {e}")
+        return False
+    reg = dict(live)
+    entries = dict(RS.read_archive(REGISTRY_JSON) or {})
+    entries.update(live.get("entries") or {})
+    reg["entries"] = entries
+    REGISTRY = reg
+    try:
+        save_registry()
+        SU.finish_pending(BASE_DIR, PRIVATE_DIR / "update_backups")
+    except Exception as e:  # noqa: BLE001 - written with the next match, or by the next start
+        print(f"[!] The merged registry couldn't be written yet ({e}); it is kept in memory and in {copy}.")
+    return True
+
+
+def finish_pending_restore() -> None:
+    """Before the registry is read: put in place what an earlier update couldn't (portal/tools/self_update.py)."""
+    try:
+        res = SU.finish_pending(BASE_DIR, PRIVATE_DIR / "update_backups")
+    except Exception as e:  # noqa: BLE001
+        print(f"[!] Couldn't finish an earlier update's restore: {e}")
+        return
+    if res.get("message"):
+        print(("[!] " if res.get("failed") else "[*] ") + res["message"])
 
 
 def regenerate_after_update() -> None:
@@ -4994,6 +5035,7 @@ def main() -> None:
     except ImportError:
         sys.exit("Capstone is required (function sizes, disassembly, address checks): pip install -r portal/requirements.txt")
     _migrate_legacy_auth()
+    finish_pending_restore()
     load_registry()
     GA.move_made(BASE_DIR / "binaries")
     if not GF.startup(BASE_DIR / "binaries"):

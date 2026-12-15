@@ -69,6 +69,24 @@ def test_compile_reports_a_match_or_only_the_bytes_that_differ(fake):
     assert out["result"] == "not yet" and len(out["differences"]) == 2       # the linked address isn't a difference
 
 
+def test_compile_says_which_flag_set_gave_the_result(fake):
+    """Issue #423: the portal tries /G6 and /G7; the reply names the winner so an agent stops adding /G7 by hand."""
+    _, answers = fake
+    g6 = "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+    g7 = g6.replace("/G6", "/G7")
+    answers["/api/verify"] = {"ok": True, "matched_bytes": 5, "total_bytes": 6, "flags": g7, "flags_tried": [g6, g7],
+                              "diff_details": [{"idx": 2, "status": "diff", "target": "8B", "compiled": "89"}]}
+    out = M.t_compile({"id": "pc_00000030", "cpp": "void f(){}"})
+    assert out["flags"] == g7 and out["flags_tried"] == [g6, g7]
+    assert "/G6 and /G7" in out["flags_note"] and "--flags" in out["flags_note"] and "// verify:" in out["flags_note"]
+    answers["/api/verify"] = {"ok": True, "verified": True, "is_exact": True, "matched_bytes": 6, "total_bytes": 6,
+                              "flags": g6, "flags_tried": [g6]}
+    out = M.t_compile({"id": "pc_00000030", "cpp": "void f(){}"})
+    assert out["result"] == "MATCH" and out["flags"] == g6 and "flags_tried" not in out and out["flags_note"]
+    answers["/api/verify"] = {"ok": True, "matched_bytes": 6, "total_bytes": 6, "is_exact": True}   # an older portal
+    assert "flags" not in M.t_compile({"id": "pc_00000030", "cpp": "void f(){}"})
+
+
 def test_working_needs_the_persons_name_and_pin(monkeypatch):
     monkeypatch.delenv("SCARFACE_USER", raising=False)
     monkeypatch.delenv("SCARFACE_PIN", raising=False)
