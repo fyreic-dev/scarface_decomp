@@ -9,6 +9,7 @@
 
 **Website and live progress: [scarface-decomp.pages.dev](https://scarface-decomp.pages.dev)** ·
 **Map of the code: [Explore](https://scarface-decomp.pages.dev/explore.html)** ·
+**[Issue or pull request?](#issue-or-pull-request)** ·
 **Playing and modding the game: [The game](https://scarface-decomp.pages.dev/game.html)** ·
 **Questions and help: [Discord](https://discord.gg/azvrtGBvau)** ·
 **Fan community: [r/ScarfaceTheGame](https://www.reddit.com/r/ScarfaceTheGame/)**
@@ -49,6 +50,17 @@ unencrypted: [docs/GAME_VERSIONS.md](docs/GAME_VERSIONS.md));
 claimed function and why it does or does not count.
 
 **Project lead:** RRutherrfordd (Founder) / RogiPogee
+
+## Issue or pull request?
+
+| What you have | Where to send it |
+| --- | --- |
+| Matches verified in the portal | Press **Submit your work** and [attach the downloaded JSON to an issue](https://github.com/scarface-decomp/scarface_decomp/issues/new?template=01-submit-matches.yml). Keep `Submission:` at the start of the title. |
+| A 100% decomp.me scratch | [Send the scratch link](https://github.com/scarface-decomp/scarface_decomp/issues/new?template=02-decomp-me.yml) for portal verification. |
+| A bug, suggestion or research lead | [Open an issue](https://github.com/scarface-decomp/scarface_decomp/issues/new/choose). Discuss major changes to tools, verification or rules here first. |
+| A focused code change, test, documentation update or research write-up | [Open a pull request](https://github.com/scarface-decomp/scarface_decomp/compare) with your evidence or test results. |
+
+See the [contribution guide](docs/CONTRIBUTING.md#issue-or-pull-request) for examples and review steps.
 
 ## Help wanted
 
@@ -129,13 +141,13 @@ starts the portal; it replaces steps 1, 2 and 5 below.
    Change it until it does.
 6. **Press Compile & Verify** to record it under your name. That needs the compiler ([below](#the-compiler));
    set it up once, before you start.
-7. **Press Submit your work** when you're done for now. Your matches are saved on your computer as you go, so
-   nothing is lost if you close the portal; submitting packs the new ones into one file to post in the Discord
-   or a GitHub issue, and a maintainer adds them under your name (every function is compiled again first).
+7. **Press Submit your work** when you're done for now. The portal saves your matches locally and
+   downloads a JSON file. [Attach it to a submission issue](https://github.com/scarface-decomp/scarface_decomp/issues/new?template=01-submit-matches.yml)
+   or post it in #help on [Discord](https://discord.gg/azvrtGBvau). A maintainer recompiles each function and credits you.
 
 **Backup: decomp.me.** No compiler yet, or it's acting up? The portal's **decomp.me** button opens the
 function on [decomp.me](https://decomp.me), which runs the same compiler in your browser. Get it to 100%
-there and post the link in a [GitHub issue](../../issues/new) or in #help on [Discord](https://discord.gg/azvrtGBvau); a
+there and post the link in a [decomp.me verification issue](https://github.com/scarface-decomp/scarface_decomp/issues/new?template=02-decomp-me.yml) or in #help on [Discord](https://discord.gg/azvrtGBvau); a
 maintainer will verify it and credit you. Only that one function's bytes leave your computer, the same as any decomp.me scratch, and the
 portal's check is still the one that counts. Every scratch is filed under the [Scarface preset](https://decomp.me/preset/266),
 where everyone's can be found.

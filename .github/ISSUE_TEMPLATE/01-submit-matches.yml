@@ -1,0 +1,28 @@
+name: Submit verified matches
+description: Attach the JSON file you downloaded from the portal using Submit your work.
+title: "Submission: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Add your portal handle after **Submission:** in the title, for example `Submission: Rivera`.
+        Keep that prefix so the maintainer dashboard can find your file.
+
+        In the portal, press **Submit your work** and use the `.json` file in Downloads.
+        A maintainer will recompile the functions and credit each accepted match to you.
+        Keep your PIN, game files and compiler files private.
+
+        Only have a decomp.me link? [Send a scratch for verification](https://github.com/scarface-decomp/scarface_decomp/issues/new?template=02-decomp-me.yml).
+  - type: upload
+    id: submission
+    attributes:
+      label: Portal submission
+      description: Upload the original .json file here. Leave its filename and contents unchanged.
+    validations:
+      required: true
+      accept: ".json"
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes for the maintainer
+      description: Optional. Link any related issue or mention anything that needs a closer look.

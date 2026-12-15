@@ -1,0 +1,27 @@
+name: Report a bug
+description: Tell us how to reproduce a problem with the portal, verifier, tools or website.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [Check existing issues](https://github.com/scarface-decomp/scarface_decomp/issues?q=is%3Aissue) first. If the portal offers a **Report** link for this error, you can use its prefilled report.
+        Remove PINs, tokens and private paths. Keep game files, byte dumps and compiler files off GitHub.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Which page, command or function triggered the problem? Include a PC address if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual results
+      description: What did you expect? What happened instead? Include the exact error text if available.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Setup
+      description: Include your OS and project version if known. For setup issues, review the output of `python portal/doctor.py --share` before pasting it here.

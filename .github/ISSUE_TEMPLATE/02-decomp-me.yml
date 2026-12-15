@@ -1,0 +1,30 @@
+name: Send a decomp.me match for verification
+description: Share a 100% scratch so a maintainer can check it in the portal and credit you.
+title: "decomp.me: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Give the function name or PC address in the title. A maintainer will run the portal verifier.
+        If you already have a portal JSON file, [submit that file instead](https://github.com/scarface-decomp/scarface_decomp/issues/new?template=01-submit-matches.yml).
+  - type: input
+    id: scratch
+    attributes:
+      label: Link to your 100% scratch
+      placeholder: https://decomp.me/scratch/…
+    validations:
+      required: true
+  - type: input
+    id: address
+    attributes:
+      label: PC function address
+      placeholder: "0x004012A0"
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Contributor handle
+      description: Give the public name you want credited. Keep your PIN private.
+    validations:
+      required: true

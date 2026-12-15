@@ -1,11 +1,30 @@
+<!--
+Use this PR for one focused code change, test, documentation update or research write-up.
+If you have a portal JSON file, attach it to a submission issue instead.
+https://github.com/scarface-decomp/scarface_decomp/issues/new?template=01-submit-matches.yml
+
+For a decomp.me link, bug report, research lead or proposal, choose an issue form.
+https://github.com/scarface-decomp/scarface_decomp/issues/new/choose
+Discuss major changes to tools, verification or rules in an issue first.
+-->
+
 ## What this changes
 
-<!-- e.g. "Matches EmpireHUD::OnPageInit (xb 0x00194050, 23 B)" or "Names the Stats class fields" -->
+<!-- Explain the change and why it helps. Link the related issue if there is one. -->
 
-## Checklist
+## How I checked it
 
-- [ ] `python portal/scripts/reverify_all.py` ran, and `reports/reverify_report.md` shows the functions I claim as `VERIFIED`
-- [ ] `python -m pytest -q tests` passes (if I changed tools, the server or the page)
-- [ ] Plain C++ only: no inline assembly, `_emit`, `naked` functions, section pragmas, or numbers standing in for 2006 addresses
-- [ ] Everything follows docs/PROVENANCE.md: no leaked source or leaked symbol files; anything from another build is from my own copy, checked against Scarface, and recorded in docs/CLEAN_ROOM.md; no disc or kit files uploaded
-- [ ] If an AI tool wrote code or comments, I say which one here and I have read and checked what it wrote
+<!-- Give commands, results and skipped tests, or cite evidence for documentation and research.
+For starter changes, include before/after results on the same sample and note regressions. -->
+
+## Review checklist
+
+<!-- Keep the items that apply. Run commands from the repository root. -->
+- [ ] For tools, server or website changes, I ran `python -m pytest -q portal/tests` and reported the results above.
+- [ ] For claimed matches, I ran `python portal/scripts/reverify_all.py` and checked for `VERIFIED` in `reports/reverify_report.md`.
+- [ ] My reconstructed C++ uses no inline assembly, `_emit`, naked functions, section pragmas or numeric game addresses.
+- [ ] I followed the [source rules](https://github.com/scarface-decomp/scarface_decomp/blob/main/docs/PROVENANCE.md). I excluded game and compiler files, raw byte dumps, leaked material and credentials.
+- [ ] For information from another build, I used my own copy, checked it against Scarface and recorded it in `docs/CLEAN_ROOM.md`.
+- [ ] If AI generated code or comments, I named the tool below and reviewed the output.
+
+<!-- Name any AI tools used and briefly describe what they helped with. -->
