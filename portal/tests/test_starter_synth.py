@@ -593,6 +593,33 @@ def test_a_local_with_a_destructor_is_declared_where_its_constructor_runs(tmp_pa
     assert "~Class_00011140();" in cpp and "void __cdecl sub_00011100(void);" in cpp and 'extern "C" void' not in cpp, cpp
 
 
+def test_a_local_whose_address_rides_a_register_variable_is_still_declared(tmp_path, monkeypatch):
+    """A method (ecx is the tracked `this` variable on entry); lea ecx, [local]; push 6; call Ctor ...
+    lea ecx, [local]; call Dtor: the calls' object is Var(r_ecx), not AddrOf, but the assignment
+    `r_ecx = (int)&local_10` immediately before each call folds the same way (0x0049AA10)."""
+    code = (EH_HEAD + bytes.fromhex("51 6A 06 8D 4C 24 04") + call(0x1C, OTHER + 0x20)
+            + bytes.fromhex("C7 44 24 0C 00 00 00 00") + call(0x29, OTHER)
+            + bytes.fromhex("8D 0C 24 C7 44 24 0C FF FF FF FF") + call(0x39, OTHER + 0x40)
+            + bytes.fromhex("8B 4C 24 04") + EH_TAIL)
+    cpp = eh_starter(tmp_path, monkeypatch, code, [{"kind": "local", "at": "-0x10", "state": 0, "back_to": -1,
+                                                    "calls": f"0x{OTHER + 0x40:08X}"}], symbol="Foo::vfunc_00")
+    assert "TODO" not in cpp and "fs:" not in cpp, cpp
+    assert "Class_00011140 local_10(6);" in cpp and "~Class_00011140();" in cpp, cpp
+    assert "r_ecx = (int)&local_10" not in cpp, cpp
+
+
+def test_a_local_whose_register_is_reassigned_before_the_call_is_not_folded(tmp_path, monkeypatch):
+    """lea ecx, [local]; xor ecx, ecx; call Ctor: the address no longer reaches the call, so the
+    local keeps its explicit constructor call and no declaration is invented."""
+    code = (EH_HEAD + bytes.fromhex("51 6A 06 8D 4C 24 04 33 C9") + call(0x1E, OTHER + 0x20)
+            + bytes.fromhex("C7 44 24 0C 00 00 00 00") + call(0x2B, OTHER)
+            + bytes.fromhex("8D 0C 24 C7 44 24 0C FF FF FF FF") + call(0x3B, OTHER + 0x40)
+            + bytes.fromhex("8B 4C 24 04") + EH_TAIL)
+    cpp = eh_starter(tmp_path, monkeypatch, code, [{"kind": "local", "at": "-0x10", "state": 0, "back_to": -1,
+                                                    "calls": f"0x{OTHER + 0x40:08X}"}], symbol="Foo::vfunc_00")
+    assert "Class_00011140 local_10(6);" not in cpp and "sub_00011120" in cpp, cpp
+
+
 def test_the_other_reading_calls_the_constructor_as_the_real_function(tmp_path, monkeypatch):
     """The same local, read with its constructor as a real function of the class: the class is named for
     both addresses (constructor first) and nothing forwards. A member built this way has its arguments
