@@ -36,6 +36,13 @@ the documented fix. The shapes (each with the section of the notes that measured
   10 setcc         `setcc` / `sbb; neg` against jumps: `?:` against `if`/`else`, `return a < b` against
                    `if (a < b) return true; return false;`, two arms storing against one value
                    ("Values and tests", "f(c ? a : b) or one call per arm")
+  11 operand-order the same address with its two registers the other way round (`[esi + eax + 0xc]` against
+                   `[eax + esi + 0xc]`), or two member loads exchanged between the same two registers: the
+                   compiler's hidden count of temporaries, moved by `T* self = this;` with every member reached
+                   through self ("The research swarm": instruction order and registers)
+  12 store-order   the same member stores in another order, most of all in a constructor (the rebuild groups
+                   the stores of one register value first): one store through a named reference or pointer
+                   local (`int& r = m_Field48; r = 7;`), which nothing is moved across ("The store barrier")
 
 Nothing is recorded: the best try goes to work/<name>.doctor.cpp, and only a MATCH from agent.py check counts.
 """
@@ -211,6 +218,7 @@ class Finding:
     fix: str                    # the documented spelling
     moves: list = field(default_factory=list)   # names of permute.py moves that write it
     weight: float = 1.0         # how sure (more = surer)
+    hint: tuple = ()            # member offsets the moves should try first (store-order: where it first differs)
 
     def __str__(self):
         return f"[{self.shape}] {self.name} ({self.weight:.1f}): {self.evidence}\n    fix: {self.fix}\n    moves: {', '.join(self.moves)}"
@@ -623,8 +631,135 @@ def d_setcc(d: Diff, src: str):
                    ["r_ternary_return", "r_call_arms", "r_bool_return", "r_invert_ternary"], 1.5)
 
 
+_SIB = re.compile(r"\[(e[a-z]{2}) \+ (e[a-z]{2})((?: [+-] (?:0x[0-9a-f]+|\d+))?)\]")
+
+
+def _loads_exchanged(t: list, m: list) -> int:
+    """Pairs of loads in one window where the game and this build fill the same two registers from the same
+    two places, the other way round (`mov ecx, [esi + 0xe0]; mov edi, [esi + 0xd4]` against the reverse)."""
+    def dst(i):
+        return i.ops.split(",")[0].strip() if i.mn in ("mov", "movzx", "movsx") and "," in i.ops else ""
+    n = 0
+    for k in range(len(t)):
+        for l in range(k + 1, len(t)):
+            a, b, x, y = t[k], t[l], m[k], m[l]
+            if not (dst(a) and dst(b) and mem_of(a) and mem_of(b)) or mem_of(a) == mem_of(b):
+                continue
+            if (dst(a), dst(b)) == (dst(x), dst(y)) and (mem_of(a), mem_of(b)) == (mem_of(y), mem_of(x)):
+                n += 1
+    return n
+
+
+def d_operand_order(d: Diff, src: str):
+    """Same instructions, the operands taken in the other order: an `[r1 + r2]` address written `[r2 + r1]`,
+    or two loads exchanged. Both follow the function's count of temporaries, not the expression."""
+    sib, swapped, example = 0, 0, ""
+    for tag, i1, i2, j1, j2 in d.ops:
+        if tag != "replace" or i2 - i1 != j2 - j1:
+            continue
+        t, m = d.target[i1:i2], d.mine[j1:j2]
+        for a, b in zip(t, m):
+            ma, mb = _SIB.search(a.ops), _SIB.search(b.ops)
+            if a.mn == b.mn and ma and mb and ma.group(1) != ma.group(2) and \
+                    (ma.group(1), ma.group(2), ma.group(3)) == (mb.group(2), mb.group(1), mb.group(3)) and \
+                    a.ops.replace(ma.group(0), "[]") == b.ops.replace(mb.group(0), "[]"):
+                sib += 1
+                example = example or f"game `{a}`, this build `{b}`"
+        swapped += _loads_exchanged(t, m)
+    if sib:
+        return Finding(11, "operand-order", f"{sib} address(es) with base and index the other way round ({example})",
+                       "`T* self = this;` first and every member reached as `self->` (steps the hidden temporary "
+                       "count by 2 or 3), else the tested field in a local (`int a = e[i].a; if (a == 4)`) or a "
+                       "non-const local for a constant (each steps it by 1), alone or in pairs",
+                       ["r_self_this", "r_local_for_condition", "r_pull_local"], 3.5)
+    if swapped:
+        return Finding(11, "operand-order", f"{swapped} pair(s) of loads exchanged between the same two registers",
+                       "`T* self = this;` with **every** member access through it (it re-ranks which member goes into "
+                       "the accumulator; 0x005A7330), or the sum's operands the other way round",
+                       ["r_self_this", "r_swap_operands", "r_regroup"], 2.5)
+    return None
+
+
+def _member_stores(insns) -> list:
+    """(index, offset) of each store into an object (not the stack, not a global, not a vtable), in order."""
+    return [(k, _mem_key(i)) for k, i in enumerate(insns)
+            if is_store(i) and _mem_key(i) is not None and "[ADDR]" not in norm(i) and not norm(i).endswith(", ADDR")]
+
+
+def _moved_across_stores(d: Diff):
+    """A call's set-up (a block with a push, lea or call) that is in both, but with another number of member
+    stores before it (`push ebx; lea ecx, [esi + 0x14c]` above stores the game makes first; a load moved
+    across a store is shape 6): [(target index, mine index)]."""
+    gone, came = [], []
+    for tag, i1, i2, j1, j2 in d.ops:
+        if tag in ("delete", "replace") and i2 > i1:
+            gone.append((i1, sorted(norm(x) for x in d.target[i1:i2])))
+        if tag in ("insert", "replace") and j2 > j1:
+            came.append((j1, sorted(norm(x) for x in d.mine[j1:j2])))
+    ts, ms = _member_stores(d.target), _member_stores(d.mine)
+    out = []
+    for i, a in gone:
+        for j, b in came:
+            if a == b and any(x.split(" ")[0] in ("push", "lea", "call") for x in a) and \
+                    sum(1 for k, _o in ts if k < i) != sum(1 for k, _o in ms if k < j):
+                out.append((i, j))
+    return out
+
+
+def _is_constructor(d: Diff, src: str) -> bool:
+    """The function under test is Class::Class, or the game's code stores a vtable at [this]."""
+    try:
+        masked = P.mask_strings(src)
+        fn = P.focus_function(src, masked)
+        if fn is not None and fn.cls and fn.short == fn.cls.split("::")[-1]:
+            return True
+    except Exception:
+        pass
+    return any(i.mn == "mov" and re.fullmatch(r"dword ptr \[e(?:[sd]i|bx|bp|ax|cx|dx)\], ADDR", _addr(i.ops))
+               for i in d.target)
+
+
+def d_store_order(d: Diff, src: str):
+    """The same member stores in another order, or a call's set-up moved across them. In a constructor the
+    rebuild groups the stores of one register value (zeros in EDI, a value in ECX that is needed for the next
+    call's `this`) ahead of the odd one, and sets up the next call above stores the game makes first."""
+    ts, ms = _member_stores(d.target), _member_stores(d.mine)
+    t, m = [o for _k, o in ts], [o for _k, o in ms]
+    common = set(t) & set(m)
+    tf, mf = [o for o in t if o in common], [o for o in m if o in common]
+    hint = []
+
+    def add(*offs):
+        for o in offs:
+            if o is not None and o not in hint:
+                hint.append(o)
+    ctor = _is_constructor(d, src)
+    where = " in a constructor" if ctor else ""
+    k = next((i for i, (a, b) in enumerate(zip(tf, mf)) if a != b), None)
+    if len(common) >= 2 and k is not None:
+        add(tf[k - 1] if k else None, tf[k], mf[k], tf[k + 1] if k + 1 < len(tf) else None, tf[k - 2] if k > 1 else None)
+        ev = (f"the member stores in another order{where}: game +" + ",+".join("%X" % o for o in tf[max(0, k - 1):k + 4])
+              + "; this build +" + ",+".join("%X" % o for o in mf[max(0, k - 1):k + 4]) + f" (from store {k + 1} of {len(tf)})")
+    else:
+        moved = _moved_across_stores(d)
+        if not moved:
+            return None
+        i, j = moved[0]
+        before_t = [o for k, o in ts if k < i]
+        after_t = [o for k, o in ts if k >= i]
+        before_m = [o for k, o in ms if k < j]
+        add(before_t[-1] if before_t else None, after_t[0] if after_t else None,
+            before_m[-1] if before_m else None, before_t[-2] if len(before_t) > 1 else None)
+        ev = (f"`{d.target[i]}` .. set up after {len(before_t)} member stores in the game, after {len(before_m)} "
+              f"here{where} (game: after +" + ("%X" % before_t[-1] if before_t else "none") + ")")
+    return Finding(12, "store-order", ev, "one store through a named reference or pointer local "
+                   "(`int& r = m_Field48; r = 7;`), at the first store out of place or the one before it; or "
+                   "neighbouring members as one struct set through its own inline `Set()`",
+                   ["r_store_via_ref", "r_store_struct", "r_swap_statements"], 3.0 if ctor else 1.5, tuple(hint))
+
+
 DETECTORS = [d_bool_result, d_exit_order, d_store_run, d_ftol, d_global, d_hoisted_load, d_list_search, d_reg_swap,
-             d_const_fold, d_setcc]
+             d_const_fold, d_setcc, d_operand_order, d_store_order]
 
 
 def diagnose(target, mine, src: str = "") -> list:
@@ -743,24 +878,32 @@ def treat(sc, head: str, body: str, target: bytes, first_result: dict, extra=(),
                 named.append(f.name)
                 if log:
                     log(str(f))
+        hints = {}
+        for f in findings:
+            for name in f.moves:
+                hints.setdefault(name, []).extend(o for o in f.hint if o not in hints.get(name, []))
         tried = []
         for move, _w in moves:
-            seen = set()
-            for seed in range(seeds):
-                if used >= budget or (deadline is not None and time.time() > deadline):
-                    break
-                try:
-                    cand = move(cur, P.mask_strings(cur), random.Random(seed))
-                except Exception:
-                    cand = None
-                if not cand or cand == cur or cand in seen or cand in results:
-                    continue
-                seen.add(cand)
-                s, good = sc.score(head + cand, 1)
+            if used >= budget or (deadline is not None and time.time() > deadline):
+                break
+            cands = []
+            for label, cand in candidates(move, cur, seeds, hints.get(move.__name__, ())):
+                if cand and cand != cur and cand not in results and cand not in [c for _l, c in cands]:
+                    cands.append((label, cand))
+            cands = cands[:budget - used]
+            if len(cands) > 1 and hasattr(sc, "score_many"):     # the variants of one move compile together
+                got = [(s, good, sc.result_for(head + c)) for (s, good, _t), (_l, c)
+                       in zip(sc.score_many([head + c for _l, c in cands]), cands)]
+            else:
+                got = []
+                for _l, c in cands:
+                    s, good = sc.score(head + c, 1)
+                    got.append((s, good, sc.last.get(1)))
+            for (label, cand), (s, good, r) in zip(cands, got):
                 used += 1
-                results[cand] = sc.last.get(1)
+                results[cand] = r
                 if log:
-                    log(f"  {move.__name__} (seed {seed}): {s[0]} bytes in place, {s[1]:.0%} alike" + ("  MATCH" if good else ""))
+                    log(f"  {move.__name__} ({label}): {s[0]} bytes in place, {s[1]:.0%} alike" + ("  MATCH" if good else ""))
                 if good:
                     return s, cand, True, named, used, results[cand]
                 if s[0] < 0:
@@ -772,6 +915,23 @@ def treat(sc, head: str, body: str, target: bytes, first_result: dict, extra=(),
         tried.sort(key=lambda x: (x[0][1], x[0][0]), reverse=True)
         frontier = [c for _s, c in tried[:2]] + frontier
     return best, best_body, False, named, used, results.get(best_body)
+
+
+def candidates(move, body: str, seeds: int = 4, prefer=(), most: int = 24) -> list:
+    """[(label, text)]: every variant of a deterministic move (the steering moves: `self = this`, one per
+    member store, those at the 'prefer' offsets first), else what 'seeds' random seeds of the move give."""
+    if getattr(move, "variants", None):
+        try:
+            return [("variant %d" % (k + 1), v) for k, v in enumerate(move.variants(body, prefer)[:most])]
+        except Exception:
+            return []
+    out = []
+    for seed in range(seeds):
+        try:
+            out.append(("seed %d" % seed, move(body, P.mask_strings(body), random.Random(seed))))
+        except Exception:
+            pass
+    return out
 
 
 def favoured_for(target: bytes, body: str, result: dict, extra=()) -> list:

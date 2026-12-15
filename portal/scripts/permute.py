@@ -47,6 +47,16 @@ local, a member reference, a vector member, an inline getter, a split product, t
 one step further from the closest results, then walks with half its picks among those moves. --seconds stops
 a run after that long.
 
+Two steering moves (15 December 2026, from the research swarm; in the plain pool too, and the doctor's shapes 11
+and 12). Neither changes an instruction, only the order the compiler picks:
+
+  * T* self = this; first and every member reached as self->..., or such a self taken out again (r_self_this):
+    the hidden count of temporaries sets which register of an [index + base] address comes first and which of
+    two added members goes into the accumulator
+  * one member store through a named reference or pointer local, int& ref1 = m_Field48; ref1 = 7;
+    (r_store_via_ref): nothing is moved across it, so a constructor's stores keep their source order
+portal/scripts/autosteer.py writes every variant of the two for one file and checks them in one batch.
+
 A try is kept when it scores at least as well: first the bytes that match in place, then how alike the two
 byte strings are overall (so an instruction added or removed still counts as progress), then the size.
 Nothing checks that a rewrite means the same thing: only a byte-for-byte MATCH counts, and that is the
@@ -2439,7 +2449,8 @@ def r_store_loop(code, masked, rng):
 
 def class_body(code: str, masked: str, cls: str):
     """(open, close) of 'class/struct cls { ... }' in the file, or None."""
-    for m in re.finditer(r"\b(?:class|struct)\s+%s\b[^;{}()]*\{" % re.escape(cls.split("::")[-1]), masked):
+    for m in re.finditer(r"\b(?:class|struct)\s+(?:__declspec\s*\([^()]*\)\s*)?%s\b[^;{}()]*\{"
+                         % re.escape(cls.split("::")[-1]), masked):
         o = m.end() - 1
         return o, match_close(masked, o)
     return None
@@ -2998,6 +3009,325 @@ def r_ternary_value(code, masked, rng):
     return code[:st.s] + f"{lhs} = ({_cond_of(code, masked, st)}) ? {va} : {vb};" + code[st.e:]
 
 
+# ---- steering moves (15 December 2026): code-neutral spellings that move the order the compiler picks
+
+def _strip_access(text: str) -> str:
+    return re.sub(r"^\s*(?:(?:public|private|protected)\s*:\s*)+", "", text)
+
+
+def _base_names(masked: str, cls: str) -> list:
+    """The base classes a class names in its header ('class D : public A, B {' -> ['A', 'B'])."""
+    m = re.search(r"\b(?:class|struct)\s+(?:__declspec\s*\([^()]*\)\s*)?%s\b([^;{}()]*)\{"
+                  % re.escape(cls.split("::")[-1]), masked)
+    if not m or ":" not in m.group(1).replace("::", ""):
+        return []
+    head = re.sub(r"<[^<>]*>", "", m.group(1))
+    head = head[re.search(r"(?<!:):(?!:)", head).end():]
+    out = []
+    for part in head.split(","):
+        words = [w for w in re.findall(r"[A-Za-z_][\w:]*", part) if w not in ("public", "private", "protected", "virtual")]
+        if words:
+            out.append(words[-1])
+    return out
+
+
+class Members:
+    """What a class declares (and inherits from the bases the file defines): data members with their types,
+    member functions, static ones, and the names of nested types."""
+    def __init__(self):
+        self.data, self.methods, self.statics, self.types = {}, set(), set(), set()
+
+    @property
+    def names(self) -> set:
+        return set(self.data) | self.methods
+
+
+def class_members(code: str, masked: str, cls: str, _depth: int = 0) -> Members:
+    out = Members()
+    span = class_body(code, masked, cls)
+    if not span:
+        return out
+    o, c = span
+    short = cls.split("::")[-1]
+
+    def statement(s: int, e: int, body: bool):
+        text = _strip_access(masked[s:e])
+        lead = len(masked[s:e]) - len(text)
+        if not text.strip() or re.match(r"\s*(?:typedef|using|friend|template|enum)\b", text):
+            m = re.search(r"\btypedef\b.*?\b([A-Za-z_]\w*)\s*;?\s*$", text, re.S)
+            if m:
+                out.types.add(m.group(1))
+            return
+        static = re.match(r"\s*(?:inline\s+|virtual\s+)*static\b", text) is not None
+        fp = re.search(r"\(\s*(?:__\w+\s+)?\*\s*([A-Za-z_]\w*)\s*\)\s*\(", text)
+        if fp and not body:
+            if static:
+                out.statics.add(fp.group(1))
+            else:
+                out.data.setdefault(fp.group(1), None)
+            return
+        if "(" in text:
+            m = re.search(r"(~\s*)?\b([A-Za-z_]\w*)\s*\(", text)
+            if m and not m.group(1) and m.group(2) not in ("operator", short):
+                (out.statics if static else out.methods).add(m.group(2))
+            return
+        if body:
+            return
+        if static:
+            for w in re.findall(r"([A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)*(?:=[^,]*)?(?=,|$)", text.strip()):
+                out.statics.add(w)
+            return
+        ds = parse_decl(masked, s + lead, e + 1) if masked[e:e + 1] == ";" else []
+        if ds:
+            for d in ds:
+                out.data[d.name] = None if "&" in d.type else (d.type, d.array)
+            return
+        for piece in text.split(","):                  # bit-fields and what parse_decl cannot read: name only
+            words = re.findall(r"[A-Za-z_]\w*", re.split(r"[\[:=]", piece.replace("::", "\0"))[0].replace("\0", "::"))
+            if words:
+                out.data.setdefault(words[-1], None)
+
+    k, start = o + 1, o + 1
+    while k < c:
+        ch = masked[k]
+        if ch == "{":
+            close = match_close(masked, k)
+            head = _strip_access(masked[start:k])
+            if "(" in head:                             # an inline member function
+                statement(start, k, True)
+                k = close + 1
+                nx = _ws(masked, k, c)
+                if masked[nx:nx + 1] == ";":
+                    k = nx + 1
+                start = k
+                continue
+            end = masked.find(";", close)
+            m = re.search(r"\b(?:struct|class|union|enum)\s+([A-Za-z_]\w*)", head)
+            if m:
+                out.types.add(m.group(1))
+            after = re.findall(r"[A-Za-z_]\w*", masked[close + 1:end])
+            for w in after:                             # struct { .. } m_Pos;
+                out.data.setdefault(w, None)
+            if not after and re.match(r"\s*(?:struct|union)\s*$", head):    # an anonymous union: its members
+                inner = re.findall(r"([A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)?;", masked[k + 1:close])
+                for w in inner:
+                    out.data.setdefault(w, None)
+            k = end + 1
+            start = k
+            continue
+        if ch == ";":
+            statement(start, k, False)
+            start = k + 1
+        elif ch == ":" and masked[k + 1:k + 2] != ":" and masked[k - 1:k] != ":" and \
+                re.search(r"\b(public|private|protected)\s*$", masked[start:k]):
+            start = k + 1
+        k += 1
+    if _depth < 6:
+        for base in _base_names(masked, cls):
+            b = class_members(code, masked, base, _depth + 1)
+            for n, t in b.data.items():
+                out.data.setdefault(n, t)
+            out.methods |= b.methods - set(out.data)
+            out.statics |= b.statics
+            out.types |= b.types
+    out.methods -= out.types
+    for n in list(out.data):
+        if n in out.types:
+            del out.data[n]
+    return out
+
+
+_SELF_DECL = re.compile(r"\s*(?:const\s+)?[A-Za-z_][\w:]*\s*\*\s*(?:const\s+)?([A-Za-z_]\w*)\s*=\s*this\s*;")
+
+
+def _member_fn(code: str, masked: str, fn: Func):
+    """A member function defined outside its class, with what its class declares; None for anything else
+    (a free function, a static member, one defined inside the class)."""
+    if fn is None or not fn.cls:
+        return None
+    mem = class_members(code, masked, fn.cls)
+    if fn.short in mem.statics:
+        return None
+    return mem
+
+
+def selfify(code: str, masked: str, fn: Func):
+    """The member function with 'T* self = this;' first and every member reached through self->, or with
+    such a self taken out again (its uses back to plain members). None when it has no member to reach."""
+    mem = _member_fn(code, masked, fn)
+    if mem is None:
+        return None
+    root = body_of(masked, fn)
+    for st in root.subs:                                # already there: take it out
+        m = _SELF_DECL.fullmatch(masked[st.s:st.e])
+        if st.kind == "simple" and m:
+            name = m.group(1)
+            local = {d.name for d in function_decls(code, masked, fn, root)} - {name}
+            new_body, pos = [], fn.body_open
+            use = re.compile(r"(?<![\w.>])%s\b(\s*->\s*([A-Za-z_]\w*))?" % re.escape(name))
+            for u in use.finditer(masked, st.e, fn.body_close):
+                new_body.append(code[pos:u.start()])
+                if u.group(1) and u.group(2) not in local:
+                    new_body.append(u.group(2))
+                elif u.group(1):
+                    new_body.append("this->" + u.group(2))
+                else:
+                    new_body.append("this")
+                pos = u.end()
+            new_body.append(code[pos:fn.body_close])
+            text = "".join(new_body)
+            cut_s, cut_e = st.s - fn.body_open, st.e - fn.body_open
+            ls = text.rfind("\n", 0, cut_s) + 1
+            if text[ls:cut_s].strip() == "":
+                cut_s = ls
+                if text[cut_e:cut_e + 1] == "\n":
+                    cut_e += 1
+            text = text[:cut_s] + text[cut_e:]
+            return code[:fn.body_open] + text + code[fn.body_close:]
+    if not root.subs:
+        return None
+    local = {d.name for d in function_decls(code, masked, fn, root)}
+    names = mem.names | {n for n in free_idents(masked, fn.body_open, fn.body_close) if n.startswith("m_")}
+    names -= local | mem.types | {"this"}
+    name = "self" if not re.search(r"\bself\b", masked) else fresh_name(code, "self")
+    alts = "|".join(["this"] + [re.escape(n) for n in sorted(names, key=len, reverse=True)])
+    pat = re.compile(r"(?<![\w.~])(?<!->)(?<!::)\b(%s)\b(?!\s*::)" % alts)
+    out, pos, hits = [], fn.body_open + 1, 0
+    for m in pat.finditer(masked, fn.body_open + 1, fn.body_close):
+        before = masked[:m.start()].rstrip()
+        if before.endswith(("->", ".", "::", "goto")) or re.search(r"\b(?:struct|class|enum|union|new)$", before):
+            continue
+        out.append(code[pos:m.start()])
+        if m.group(1) == "this":
+            nx = _ws(masked, m.end())
+            if masked[nx:nx + 2] == "->":
+                hits += 1
+            out.append(name)
+        else:
+            hits += 1
+            out.append(f"{name}->{m.group(1)}")
+        pos = m.end()
+    if not hits:
+        return None
+    out.append(code[pos:fn.body_close])
+    first = root.subs[0]
+    ls, ind = line_start(code, first.s)
+    const = "const " if fn.is_const else ""
+    decl = f"{const}{fn.cls}* {name} = this;"
+    body = "".join(out)
+    if ls != first.s or ind:                            # the first statement is on a line of its own
+        k = ls - (fn.body_open + 1)
+        body = body[:k] + f"{ind}{decl}\n" + body[k:]
+    else:
+        body = f" {decl}" + body
+    return code[:fn.body_open + 1] + body + code[fn.body_close:]
+
+
+@safe
+def r_self_this(code, masked, rng):
+    """Every member of a member function reached through 'T* self = this;' (or that self taken out again).
+    Code-neutral, but it changes how many temporaries the compiler makes before each access: it steers which
+    register of an '[index + base]' address is written first (period 4) and which of two added members goes
+    into the accumulator, and nothing else ("The research swarm": 0x0044CE50, 0x00472680, 0x005A7330)."""
+    fn = pick_function(code, masked, rng)
+    return selfify(code, masked, fn) or selfify(code, masked, focus_function(code, masked))
+
+
+_STORE_STMT = re.compile(r"\s*(this\s*->\s*)?([A-Za-z_]\w*)((?:\s*\[[^\[\]=;]+\])?)\s*=(?!=)\s*(.+?)\s*;\s*", re.S)
+
+
+def member_stores(code: str, masked: str, fn: Func) -> list:
+    """Every plain store to a member of the function's own object: [(stmt, name, index text, element type,
+    in_switch)], in source order. Bit-fields, references and members of unknown type are left out."""
+    mem = _member_fn(code, masked, fn)
+    if mem is None:
+        return []
+    root = body_of(masked, fn)
+    local = {d.name for d in function_decls(code, masked, fn, root)}
+    out = []
+    for blk in blocks_of(root):
+        j = _ws_back(masked, blk.s - 1)
+        in_switch = j > 0 and masked[j] == ")" and _word_at(masked, _ws_back(masked, match_open(masked, j) - 1) - 5) == "switch"
+        for st in blk.subs:
+            if st.kind != "simple":
+                continue
+            m = _STORE_STMT.fullmatch(masked[st.s:st.e])
+            if not m or m.group(2) in local or not mem.data.get(m.group(2)) or parse_decl(masked, st.s, st.e):
+                continue
+            t, is_array = mem.data[m.group(2)]
+            if bool(is_array) != bool(m.group(3)) or re.search(r"\bconst\b", t):
+                continue
+            idx = code[st.s + m.start(3):st.s + m.end(3)].strip()
+            out.append((st, m.group(2), idx, t, in_switch))
+    return out
+
+
+def _offset_of(name: str):
+    m = re.match(r"m_Field([0-9A-Fa-f]{1,4})$", name) or re.match(r"m_[A-Za-z]*([0-9A-Fa-f]{2,4})$", name)
+    return int(m.group(1), 16) if m else None
+
+
+def store_variants(code: str, masked: str = None, fn: Func = None, form: str = "ref", prefer=()) -> list:
+    """One variant per member store of the function under test, that store written through a named
+    reference ('int& ref1 = m_Field48; ref1 = 7;') or, with form='ptr', a named pointer
+    ('int* ptr1 = &m_Field48; *ptr1 = 7;'): [(label, code)]. Stores whose member offset (m_FieldXX) is in
+    'prefer' come first, in that order; the rest follow in source order."""
+    masked = mask_strings(code) if masked is None else masked
+    fn = focus_function(code, masked) if fn is None else fn
+    stores = member_stores(code, masked, fn)
+    if not stores:
+        return []
+    jumps = re.search(r"\bgoto\b", masked[fn.body_open:fn.body_close]) is not None
+    name = fresh_name(code, "ref" if form == "ref" else "ptr")
+    out = []
+    for st, member, idx, t, in_switch in stores:
+        mm = _STORE_STMT.fullmatch(masked[st.s:st.e])
+        this = "this->" if mm.group(1) else ""
+        value = code[st.s + mm.start(4):st.s + mm.end(4)].strip()
+        if form == "ref":
+            text = f"{t}& {name} = {this}{member}{idx}; {name} = {value};"
+        else:
+            text = f"{t}* {name} = &{this}{member}{idx}; *{name} = {value};"
+        if in_switch or jumps:
+            text = "{ " + text + " }"
+        else:
+            ls, ind = line_start(code, st.s)
+            if ind or ls != st.s:
+                text = text.replace("; ", f";\n{ind}", 1)
+        out.append((f"{form}_{member}{re.sub(r'[^0-9A-Za-z]+', '_', idx).strip('_')}", code[:st.s] + text + code[st.e:],
+                    _offset_of(member)))
+    order = {o: k for k, o in enumerate(prefer)}
+    out.sort(key=lambda x: order.get(x[2], len(order)))     # stable: source order after the preferred ones
+    return [(label, text) for label, text, _o in out]
+
+
+@safe
+def r_store_via_ref(code, masked, rng):
+    """One member store written through a named reference or pointer local:  m_Field48 = 7;  ->
+    int& ref1 = m_Field48; ref1 = 7;  (or  int* ptr1 = &m_Field48; *ptr1 = 7;). A store through a pointer made
+    from a member's address may alias every member, so the compiler moves no other store across it: the
+    run of register stores (zeros in EDI, a value in ECX needed for the next 'this') stays in source order
+    around it ("The store barrier": 0x0054BB40, 0x004BEA90, 0x006397D0, 0x00630D00, 0x00470D70)."""
+    form = "ptr" if rng.random() < 0.3 else "ref"
+    vs = store_variants(code, masked, pick_function(code, masked, rng), form) or store_variants(code, masked, None, form)
+    return rng.choice(vs)[1] if vs else None
+
+
+def _self_variants(code: str, prefer=()) -> list:
+    masked = mask_strings(code)
+    new = selfify(code, masked, focus_function(code, masked))
+    return [new] if new else []
+
+
+def _ref_variants(code: str, prefer=()) -> list:
+    return [t for _l, t in store_variants(code, prefer=prefer)]
+
+
+# the doctor tries every variant of these (not a few random ones): the steering moves are deterministic
+r_self_this.variants = _self_variants
+r_store_via_ref.variants = _ref_variants
+
+
 DOCTOR_REWRITES = [r_result_local, r_result_and_chain, r_early_return, r_bool_return, r_split_or_return,
                    r_join_or_return, r_guard_exit, r_explicit_else, r_store_memset, r_store_loop, r_store_struct,
                    r_cast_local, r_cast_twice, r_global_local, r_member_ref, r_ref_helper, r_vector_member,
@@ -3021,6 +3351,8 @@ REWRITES = [r_member_toggle, r_ternary_return, r_chain_assign, r_regroup, r_loca
             r_swap_statements, r_swap_operands, r_flip_compare, r_change_type, r_increment,
             r_invert_ternary, r_invert_if_return, r_pull_local, r_toggle_qualifier]
 REWRITES += NEW_REWRITES
+STEER_REWRITES = [r_self_this, r_store_via_ref]       # 15 December 2026: in the plain pool too
+REWRITES += STEER_REWRITES
 
 
 def mutate(body: str, rng: random.Random, favoured: list = None) -> str:

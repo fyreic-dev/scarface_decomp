@@ -2587,6 +2587,8 @@ of the walk's picks to the moves the doctor named. Nothing is recorded.
 | 8 two callee-saved registers exchanged | `r_bool_helper`, `r_unnest_call`, `r_hoist_arg`, `r_getter`, ... | 0x0055D9D0 (seen; still open) |
 | 9 two constant multiplies against one folded | `r_split_fold`, the doctor's own `r_literal_constant` (the value read from the game) | 0x0058AE70 (8 checks: `float f1 = clamped * 0.017453292f;`, the registry's text) |
 | 10 setcc / two-register compare against jumps / one test | `r_arms_store`, `r_bool_return`, `r_ternary_value` | 0x00461DC0 (1 check) |
+| 11 the same address with base and index the other way round (`[esi+eax+0Ch]` against `[eax+esi+0Ch]`), or two member loads exchanged between the same two registers | `r_self_this` (`T* self = this;`, every member through `self->`; run again it takes the self out), `r_local_for_condition`, `r_pull_local` | 0x0044CE50, 0x00472680, 0x005A7330 (each 1 check with the self taken out) |
+| 12 the same member stores in another order, or the next call's `push`/`lea` set up above them (surest in a constructor) | `r_store_via_ref` (one variant per member store, `int& ref1 = m_Field48; ref1 = 7;`, or a pointer; the stores where the order first differs first), `r_store_struct` | 0x00630D00 (1 check), 0x0054BB40 (5), 0x004BEA90 (10), 0x006397D0 (15), with the barrier taken out |
 
 **Measured** on 37 near misses from the swarm's `near/` folders (every 4th or so of those up to 400 bytes;
 three more do not compile as given), 3 minutes each, the plain permuter and `--doctor` side by side, seed 1:
@@ -2597,7 +2599,15 @@ new, both a file-local `static` global; 0x0051B880 again), 18 improved against 1
 (one `result` local), 0x00442500 30 to 95 of 128, 0x00485180 16 to 67 of 306 (plain 32), 0x005FA460 108 to 125
 of 129. On the five near misses whose fix is known (rows 1, 5, 6), the plain permuter in 3 minutes matched only 0x0040B2C0 (and left 0x0056C900 at 96 of 106, 0x00534A50 at 92 of 113, 0x00534FD0 at 18 of 118, 0x00438320 at 57 of 63); `--doctor` matched all five in 1 to 4 checks. Where it loses, it saw no shape or the wrong one and spent its first 40 checks on it. The global-register
 row was added after the measurement (0x00528870 then matches in 1 check); tests in
-`portal/tests/test_diff_doctor.py`.
+`portal/tests/test_diff_doctor.py`. Rows 11 and 12 (the two steering moves of the research swarm, 15 December 2026) were added
+later; tests in `portal/tests/test_steering_moves.py`. The two moves are deterministic, so the doctor tries every
+variant (up to 24, the stores it points at first) rather than a few seeds, and compiles them together.
+`python portal/scripts/autosteer.py work/pc_XXXXXXXX.cpp` does only these two: it writes the `self` variant and one
+variant per member store to `work/<name>.steer/`, checks them in one batch, and steps once more from the best.
+On the eight swarm matches with the spelling taken out it found all eight (3 to 30 checks each). On ten open
+constructors from their starters (0x00447F40 .. 0x0056FDF0) it matched none: those starters are held back by
+the frame or the class, not the store order (bytes in place 420 to 432 of 1,182 with autosteer, 444 with
+`doctor.py --apply`).
 
 ## Compiler study round 2 (14 December 2026)
 
