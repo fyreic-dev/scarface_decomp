@@ -15,6 +15,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import socket
 import sys
 from pathlib import Path
 
@@ -26,6 +28,24 @@ import self_update as SU  # noqa: E402
 LAUNCHER_CHANGED = 3
 # portal/private/update_regenerate.json: the portal reads it when it starts and writes the generated files
 # again from the merged registry (decomp_portal_server.regenerate_after_update).
+
+
+PORTAL_RUNNING = ("Not updated: the portal is running (something answers at port {port}). While it runs it holds "
+                  "the files an update replaces open, and an update could stop halfway. Press Update in the portal, "
+                  "or close it and run this again.")
+
+
+def portal_running() -> int:
+    """The port the portal answers at on this computer, or 0 when nothing does (SCARFACE_PORT, as the portal)."""
+    try:
+        port = int(os.environ.get("SCARFACE_PORT", "8085"))
+    except ValueError:
+        return 0
+    try:
+        with socket.create_connection(("127.0.0.1", port), timeout=0.5):
+            return port
+    except OSError:
+        return 0
 
 
 def main(argv=None) -> int:
@@ -59,9 +79,13 @@ def run(args) -> int:
         if SU.disabled():
             return 0
         print("  Checking GitHub for updates...")
+    port = portal_running()
+    if port:
+        print("  [!] " + PORTAL_RUNNING.format(port=port))
+        return 0 if args.startup else 1
     res = SU.update(root)
     if res["updated"]:
-        print("  " + res["message"])
+        print(("  " if res["ok"] else "  [!] ") + res["message"])
         if res.get("backup"):
             print(f"  Your copies of the files it replaced: {res['backup']}")
         if res["regenerate"]:
@@ -70,7 +94,7 @@ def run(args) -> int:
         if args.startup and res.get("launcher_changed"):
             print("  The launcher itself was updated: starting it again.")
             return LAUNCHER_CHANGED
-        return 0
+        return 0 if res["ok"] or args.startup else 1
     if res["ok"]:
         if not args.startup:
             print(res["message"])
