@@ -105,6 +105,43 @@ def test_a_frame_pointer_and_a_jump_means_the_arguments_are_handed_on(tmp_path):
     assert "vfunc_01(int a1)" in cpp and "sub_00011100(a1);" in cpp
 
 
+def test_an_untouched_middle_slot_is_part_of_the_group(tmp_path):
+    """sub esp,0xC; mov eax, a1; mov [esp+8], eax; lea ecx, [esp]; push ecx; call; ...; mov eax, [esp+8]:
+    slot 1 of the 3-slot local is never touched, but the group spans it (issue #435 3.2, the 0x00513340
+    shape): declared as one array, the frame stays 0xC instead of folding the dead store away."""
+    code = (bytes.fromhex("83 EC 0C 8B 44 24 10 89 44 24 08 8D 4C 24 00 51") + call(0x10, OTHER)
+            + bytes.fromhex("83 C4 04 8B 44 24 08 83 C4 0C C3"))
+    img = image_with(tmp_path, code)
+    cpp = starter(img, code, "sub_00011000")
+    assert "int local_C[3];" in cpp and "local_C[2]" in cpp, cpp
+    assert "int local_4;" not in cpp and "int local_8;" not in cpp, cpp
+    res = {}
+    for flags in MV.flag_options("xb", FLAGS, code):
+        res = MV.verify_submission(cpp, code, flags, "", fn_va=FN, image=img)
+        assert res.get("ok"), res.get("compiler_error")
+        if res["is_exact"]:
+            break
+    assert res.get("ok"), res.get("compiler_error") or res.get("error")
+
+
+def test_a_group_spans_gaps_between_its_touched_slots(tmp_path):
+    """sub esp,0x18; mov [esp+4], a1; lea ecx, [esp+4]; push ecx; call; mov [esp+0x14], eax; mov eax, [esp+0x14]:
+    only the first and last slots of the group are touched; the three between them are part of it."""
+    code = (bytes.fromhex("83 EC 18 8B 44 24 1C 89 44 24 04 8D 4C 24 04 51") + call(0x10, OTHER)
+            + bytes.fromhex("83 C4 04 89 44 24 14 8B 44 24 14 83 C4 18 C3"))
+    img = image_with(tmp_path, code)
+    cpp = starter(img, code, "sub_00011000")
+    assert "int local_14[5];" in cpp and "local_14[4]" in cpp, cpp
+    assert "int local_4;" not in cpp, cpp
+    res = {}
+    for flags in MV.flag_options("xb", FLAGS, code):
+        res = MV.verify_submission(cpp, code, flags, "", fn_va=FN, image=img)
+        assert res.get("ok"), res.get("compiler_error")
+        if res["is_exact"]:
+            break
+    assert res.get("ok"), res.get("compiler_error") or res.get("error")
+
+
 def test_a_com_call_is_a_stdcall_virtual_without_this_as_an_argument(tmp_path):
     code = CASES["Com::vfunc_01"]
     cpp = starter(image_with(tmp_path, code), code, "Com::vfunc_01")

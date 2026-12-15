@@ -3396,7 +3396,10 @@ def local_groups(lf) -> Dict[str, Tuple[str, int]]:
     """{local: (array element text, count)}: a local whose address is taken, with the locals right above it
     (whose addresses are not) read or written one by one, is one object in the source: a vector the callee
     fills (`Vec3 v; Get(&v); Use(v.x, v.y, v.z)`). Kept as separate ints, the compiler puts the ones it can in
-    registers and the frame comes out smaller. Written as `int local_C[3]` and `local_C[1]`, it stays whole."""
+    registers and the frame comes out smaller. Written as `int local_C[3]` and `local_C[1]`, it stays whole.
+    Untouched slots between touched members are part of the same object too (issue #435 3.2: cl reserves
+    every element of an array/struct local, written or not), so the span includes them; trailing
+    untouched slots above the last touched member are not claimed."""
     slots = {int(n[6:], 16): n for n in lf.locals if re.fullmatch(r"local_[0-9A-F]+", n)}
     out: Dict[str, Tuple[str, int]] = {}
     for n in sorted(lf.local_addr):
@@ -3404,17 +3407,26 @@ def local_groups(lf) -> Dict[str, Tuple[str, int]]:
             continue
         off = int(n[6:], 16)
         members = [n]
+        span: List[Optional[str]] = [n]
         o = off - 4
-        while o > 0 and o in slots and slots[o] not in lf.local_addr and slots[o] not in out:
-            members.append(slots[o])
+        while o > 0:
+            m = slots.get(o)
+            if m is not None and (m in lf.local_addr or m in out):
+                break
+            span.append(m)
+            if m is not None:
+                members.append(m)
             o -= 4
+        while len(span) > 1 and span[-1] is None:
+            span.pop()
         if len(members) < 2:
             continue
         kinds = {lf.locals[m] for m in members}
         if len(kinds) != 1 or next(iter(kinds)) not in ("int", "float"):
             continue
-        for i, m in enumerate(members):
-            out[m] = (f"{n}[{i}]", len(members))
+        for i, m in enumerate(span):
+            if m is not None:
+                out[m] = (f"{n}[{i}]", len(span))
     return out
 
 
