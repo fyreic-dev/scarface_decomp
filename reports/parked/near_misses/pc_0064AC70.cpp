@@ -1,3 +1,6 @@
+// MATCHED 15 December 2026, waiting to be recorded: the research swarm (T9) closed it: the unit is built without /EHsc
+// (`--flags '/O2 /Ot /Oy /G7 /Gd /GR /Zp4'`) and the frame needs a 24-byte struct local of which two fields are used.
+// This file can go once the registry has it.
 // PARKED at 1332/1340 bytes (/G7), Claude Opus 5.5, writer run 10 (2026-12-11).
 // Everything matches but the order of two instructions before the first CheckDeviceFormat-style call
 // (vfunc_10, slot +0x28): the game loads the interface's vtable before storing the width copy

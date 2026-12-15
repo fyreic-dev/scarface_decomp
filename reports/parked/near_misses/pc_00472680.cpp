@@ -1,3 +1,6 @@
+// MATCHED 15 December 2026, waiting to be recorded: the research swarm (T6) closed it with `ZonePkgLoader* self = this;`
+// and the member call through `self->` (plus renderer::Renderable as `Class_00474BA0` and the class's operator
+// new/delete on an empty base `Class_006E9810`). This file can go once the registry has it.
 // PARKED near miss: 659 of 660 bytes (/G7). Writer session, 2026-12-11.
 // One byte differs: in the call `sub_00471C10(file, <the piece just stored>)` the game loads the element as
 // `mov edx, [ecx+eax]` (offset as base, data as index), ours `mov edx, [eax+ecx]`. Everything else matches,
