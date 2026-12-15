@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/String.cpp (19 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/String.cpp (21 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 19 of 23 functions matched (82.61%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 21 of 23 functions matched (91.30%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -315,6 +315,60 @@ void String::vfunc_06(int arg0) {
 } // namespace core
 
 // ============================================================================
+// [VERIFIED] core::String::vfunc_09 (0x006E0210, 54 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: If the destination is non-null and the length is positive, calls an imported function with the destination, the field at +0x10 and the length, or writes a zero
+// ============================================================================
+// bin: pc
+// va: 0x006E0210
+// what: If the destination is non-null and the length is positive, calls an imported function with the destination, the field at +0x10 and the length, or writes a zero byte to the destination when the sign bit of the field at +0x14 is set.
+// tool: GPT-6 Astra for fyreic
+
+// core::String::vfunc_09 (PC 0x006E0210, 54 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_0072F204;
+
+namespace core {
+
+class String
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09(int a1, int a2);
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+    int m_Field14; // +0x14
+};
+
+void String::vfunc_09(int a1, int a2)
+{
+    int r_eax;
+
+    r_eax = a1;
+    if (a1) {
+        if ((unsigned int)a2 > (unsigned int)0) {
+            if (!(((unsigned char)(((unsigned int)m_Field14) >> 31)) & 1)) {
+                ((void (__cdecl*)(int, int, int))DAT_0072F204)(a1, m_Field10, a2);
+                return;
+            }
+            *(bool*)r_eax = false;
+        }
+    }
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] core::String::vfunc_08 (0x006E0250, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -352,6 +406,60 @@ int String::vfunc_08()
         return 0;
     }
     return m_Field10;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] core::String::vfunc_10 (0x006E0270, 31 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns 0 when the top bit of the field at +0x14 is set, otherwise the length of the string pointed to by the field at +0x10.
+// ============================================================================
+// bin: pc
+// va: 0x006E0270
+// what: Returns 0 when the top bit of the field at +0x14 is set, otherwise the length of the string pointed to by the field at +0x10.
+// tool: GPT-6 Astra for fyreic
+
+// core::String::vfunc_10 (PC 0x006E0270, 31 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+#include <string.h>
+
+namespace core {
+
+class String
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual int vfunc_10();
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+    int m_Field14; // +0x14
+};
+
+int String::vfunc_10()
+{
+    unsigned int r_eax, r_edx;
+    bool t3;
+
+    r_eax = m_Field14;
+    r_eax >>= 31;
+    if (!(((unsigned char)r_eax) & 1)) {
+        r_eax = strlen((const char*)(m_Field10));
+        return r_eax;
+    }
+    r_eax = 0;
+    return r_eax;
 }
 
 }

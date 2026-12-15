@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/d3dPrimStream.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/d3dPrimStream.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 12 functions matched (66.67%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 12 functions matched (91.67%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -38,6 +38,41 @@ int Class_00657970::sub_00657970(int a1, int a2, int a3, int a4, int a5)
 {
     Iface_00657970* o = (Iface_00657970*)this;
     return o->v5(a1, a2, 0);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimStream::vfunc_00 (0x006579D0, 37 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores three integers at the pointer held in its field at +8 and then calls sub_00657A00.
+// ============================================================================
+// bin: pc
+// va: 0x006579D0
+// what: Stores three integers at the pointer held in its field at +8 and then calls sub_00657A00.
+// tool: GPT-6 Astra for fyreic
+
+// pure3d::d3dPrimStream::vfunc_00 (PC 0x006579D0, 37 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+namespace pure3d {
+
+class d3dPrimStream
+{
+public:
+    virtual void vfunc_00(int a1, int a2, int a3);
+    void sub_00657A00();
+    char m_pad04[0x4];
+    int m_Field08; // +0x08
+};
+
+void d3dPrimStream::vfunc_00(int a1, int a2, int a3)
+{
+    *(int*)m_Field08 = a1;
+    *(int*)(m_Field08 + 4) = a2;
+    *(int*)(m_Field08 + 8) = a3;
+    sub_00657A00();
+}
+
 }
 
 // ============================================================================
@@ -82,6 +117,83 @@ int d3dPrimStream::Normal(int arg0, int arg1, int arg2) {
 }
 
 } // namespace pure3d
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimStream::vfunc_04 (0x00657AA0, 17 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores a value into an array held by this object and returns the array.
+// ============================================================================
+// bin: pc
+// va: 0x00657AA0
+// what: Stores a value into an array held by this object and returns the array.
+// tool: GPT-6 Astra for fyreic
+
+// pure3d::d3dPrimStream::vfunc_04 (PC 0x00657AA0, 17 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+namespace pure3d {
+
+class d3dPrimStream
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual int vfunc_04(int a1, int a2);
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+};
+
+int d3dPrimStream::vfunc_04(int a1, int a2)
+{
+    int t1;
+
+    t1 = m_Field10;
+    *(int*)(m_Field10 + (a2 * 4)) = a1;
+    return t1;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimStream::vfunc_05 (0x00657AC0, 28 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Writes its two float arguments as a pair at the given index and returns that index.
+// ============================================================================
+// bin: pc
+// va: 0x00657AC0
+// what: Writes its two float arguments as a pair at the given index and returns that index.
+// tool: GPT-6 Astra for fyreic
+
+// pure3d::d3dPrimStream::vfunc_05 (PC 0x00657AC0, 28 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+namespace pure3d {
+
+class d3dPrimStream
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual int vfunc_05(float a1, float a2, int a3);
+    char m_pad04[0x10];
+    int m_Field14; // +0x14
+};
+
+int d3dPrimStream::vfunc_05(float a1, float a2, int a3)
+{
+    *(float*)(m_Field14 + (a3 * 8)) = a1;
+    *(float*)(m_Field14 + (a3 * 8) + 4) = a2;
+    return a3;
+}
+
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimStream::vfunc_14 (0x00657AE0, 42 B)
