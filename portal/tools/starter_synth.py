@@ -1084,6 +1084,57 @@ def name_at(game: str, va: Optional[int]) -> str:
     return e.get("name", "") if isinstance(e, dict) else ""
 
 
+_CLASS_MAP_PC: Optional[Dict[int, Tuple[str, str]]] = None
+_CLASS_MAP_TRUSTED = {"constructor", "destructor", "vtable store"}
+
+
+def _class_map_pc() -> Dict[int, Tuple[str, str]]:
+    """{va: (class, how)} from reports/class_map_pc.json (issue #435 section 3.3), read once."""
+    global _CLASS_MAP_PC
+    if _CLASS_MAP_PC is None:
+        _CLASS_MAP_PC = {}
+        for r in (_report("class_map_pc.json").get("functions") or []):
+            try:
+                _CLASS_MAP_PC[int(r[0], 16)] = (r[1], r[2])
+            except (TypeError, ValueError, IndexError):
+                continue
+    return _CLASS_MAP_PC
+
+
+def _apply_class_map(symbol: str, game: str, va: Optional[int],
+                     table: Optional[Dict[int, Tuple[str, str]]] = None) -> str:
+    """`symbol` with the class from reports/class_map_pc.json substituted, when the queue symbol
+    carries no real class (a bare `sub_XXXXXXXX`, or the `Class_XXXXXXXX` the queue invents) and
+    the map's evidence is direct: a constructor, a destructor, or a vtable store. Weaker rows
+    (`callers`, `virtual`) and symbols that already name a class are left alone. The real name is
+    what lets the checker tie the function's vtable store to the game's (msvc_verify compares the
+    compiled `??_7<Class>@@6B@` symbol against the game's RTTI name); `Class_<address>` never ties.
+    A mapped template class the renderer cannot write safely also leaves the symbol unchanged."""
+    if game != "pc" or va is None:
+        return symbol
+    scopes = split_scopes(symbol or "")
+    if len(scopes) >= 2:
+        cls = scopes[-2]
+        if not (re.fullmatch(r"Class_[0-9A-Fa-f]{8}", cls or "") or cls == f"sub_{va:08X}"):
+            return symbol
+        meth = scopes[-1]
+    elif len(scopes) == 1:
+        meth = scopes[0]
+    else:
+        return symbol
+    hit = (_class_map_pc() if table is None else table).get(va)
+    if not hit:
+        return symbol
+    mapped, how = hit
+    if how not in _CLASS_MAP_TRUSTED or not mapped:
+        return symbol
+    candidate = f"{mapped}::{meth}"
+    plan = plan_names(candidate)
+    if not plan["cls"] or ("<" in mapped and plan["template"] is None):
+        return symbol
+    return candidate
+
+
 def eh_class(game: str, ctor: Optional[int], dtor: int, real: bool = False) -> Tuple[List[str], str, bool, str]:
     """(namespaces, class, named, known as) for a class known by its destructor's address. It is written
     Class_<destructor's address>: the one name from which the checker can read where the destructor is (a
@@ -4272,6 +4323,10 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
     thunk = adjustor_thunk(target, va)
     if thunk:
         return render_thunk(symbol, va_label, va, len(target), *thunk)
+    game = (va_label or "").split(" 0x")[0].strip().lower() if " 0x" in (va_label or "") else ""
+    mapped_symbol = _apply_class_map(symbol, game, va)
+    class_mapped = mapped_symbol != symbol
+    symbol = mapped_symbol
     plain_locals = set()
     no_cdtor = False
     while True:
@@ -4287,7 +4342,7 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
         lf.base_stores = base_stores
         lf.real_ctors = real_ctors
         lf.use_shapes = use_shapes
-        lf.game = (va_label or "").split(" 0x")[0].strip().lower() if " 0x" in (va_label or "") else ""
+        lf.game = game
         lf.eh = eh_frame_for(lf.game, va)
         lf.has_vptr = lf.own_slot is not None
         lf.byte_ret = any(x.mn == "mov" and x.ops and isinstance(x.ops[0], Reg) and x.ops[0].name == "al" for x in insns)
@@ -4309,6 +4364,20 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
             break
         plain_locals.update(retry)
         no_cdtor |= getattr(lf, "retry_cdtor", False)
+    if class_mapped and "// verify:" not in text:
+        # The function's own symbol no longer contains sub_<VA>: member/base constructors in the same
+        # object file can hide it from the checker's pick, so name it (the dtor path in render() does
+        # the same for the compiler-written destructor).
+        plan = plan_names(symbol)
+        core = f"?${plan['cls']}@" if plan["template"] \
+            else "@".join([plan["cls"]] + list(reversed(plan["ns"]))) + "@@"
+        if getattr(lf, "cdtor", None) == "ctor":
+            frag = "??0" + core
+        elif getattr(lf, "cdtor", None) == "dtor":
+            frag = "??1" + core
+        else:
+            frag = f"?{plan['meth']}@" + core
+        text = f"// verify: python portal/verify.py x --match '{frag}'\n" + text
     if getattr(lf, "uses_string_h", False) and "#include <string.h>" not in text:
         text = with_include(text, "#include <string.h>")
     if any(o.get("kind") == "static" for o in (lf.eh or {}).get("objects") or []):
