@@ -1849,15 +1849,18 @@ def allowed_flags(own: str, asked: str) -> str:
     return ""
 
 
-def flag_options(bin_name: str, flags: str, target: Optional[bytes] = None) -> List[str]:
+def flag_options(bin_name: str, flags: str, target: Optional[bytes] = None,
+                 va: Optional[int] = None) -> List[str]:
     """The flag sets to try for one function, the recorded ones first.
 
     PC also tries /G7, because a few PC functions only match with it. The Xbox builds (retail and
     prototype) also try /arch:SSE when the function's own instructions show it (uses_sse): parts of
     the game were built for the console's Pentium III that way, and the compiler never writes those
     instructions without it. They also try without /EHsc when the function has no exception frame
-    (has_eh_frame): the Xbox code was built without it. The portal, the command-line checks and the
-    re-verifier all use this."""
+    (has_eh_frame): the Xbox code was built without it. PC functions in 0x00649570..0x00702E14 were
+    built without /EHsc too (issue #435 section 4's flag map) and try the set without it when their
+    own bytes show no exception frame. The portal, the command-line checks and the re-verifier all
+    use this."""
     opts = [flags]
     if bin_name == "pc" and "/G6" in flags:
         opts.append(flags.replace("/G6", "/G7"))
@@ -1865,6 +1868,9 @@ def flag_options(bin_name: str, flags: str, target: Optional[bytes] = None) -> L
         opts.append(flags + " " + SSE_FLAG)
     if bin_name in ("xb", "proto") and " /EHsc" in flags and target and not has_eh_frame(target):
         opts += [o.replace(" /EHsc", "") for o in list(opts)]       # queues built before /EHsc was dropped
+    if bin_name == "pc" and va is not None and 0x00649570 <= va <= 0x00702E14 \
+            and " /EHsc" in flags and target and not has_eh_frame(target):
+        opts += [o.replace(" /EHsc", "") for o in list(opts)]
     return opts
 
 
