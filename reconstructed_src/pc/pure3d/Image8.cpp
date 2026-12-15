@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Image8.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Image8.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 13 functions matched (69.23%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 12 of 13 functions matched (92.31%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -157,6 +157,44 @@ int Class_0068BD20::sub_0068BD20(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::Image8::vfunc_08 (0x0068BD40, 52 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Resizes the image to the given width and height and copies the given pixels into its buffer.
+// ============================================================================
+// bin: pc
+// va: 0x0068BD40
+// what: Resizes the image to the given width and height and copies the given pixels into its buffer.
+// tool: GPT-6 Astra for fyreic
+
+extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int size);
+
+namespace pure3d {
+
+class Image8
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07(int width, int height);
+    virtual void vfunc_08(int width, int height, const void* pixels);
+    char m_pad04[0x1C];
+    int* m_Field20; // +0x20
+};
+
+void Image8::vfunc_08(int width, int height, const void* pixels)
+{
+    vfunc_07(width, height);
+    memcpy(m_Field20, pixels, width * height);
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::Image8::vfunc_07 (0x0068BD80, 49 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -268,6 +306,62 @@ int Image8::vfunc_11(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::Image8::vfunc_18 (0x0068BEB0, 44 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Zeroes its 1024-byte buffer at +40 when its second argument is not 256, then copies that many dwords from its first argument into the buffer.
+// ============================================================================
+// bin: pc
+// va: 0x0068BEB0
+// what: Zeroes its 1024-byte buffer at +40 when its second argument is not 256, then copies that many dwords from its first argument into the buffer.
+// tool: GPT-6 Astra for fyreic
+
+// pure3d::Image8::vfunc_18 (PC 0x0068BEB0, 44 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: esi is not known here (left as 0).
+
+#define _DLL
+#include <string.h>
+
+namespace pure3d {
+
+class Image8
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18(int a1, int a2);
+    char m_pad04[0x24];
+    int m_Field28; // +0x28
+};
+
+void Image8::vfunc_18(int a1, int a2)
+{
+    if (a2 != 256) {
+        memset(&m_Field28, 0, 1024);
+    }
+    memcpy(&m_Field28, (void*)a1, a2 * 4);
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::Image8::vfunc_17 (0x0068BEE0, 15 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -350,6 +444,55 @@ public:
 int Image8::vfunc_19(int a1)
 {
     return *(int*)((int)this + (a1 * 4) + 40);
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::Image8::vfunc_13 (0x0068BF00, 49 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Fills every pixel of this 8-bit image with the given value.
+// ============================================================================
+// bin: pc
+// va: 0x0068BF00
+// what: Fills every pixel of this 8-bit image with the given value.
+// tool: GPT-6 Astra for fyreic
+
+// pure3d::Image8::vfunc_13 (PC 0x0068BF00, 49 bytes)
+
+#include <string.h>
+
+struct BParam { unsigned char val; char pad[3]; };
+
+namespace pure3d {
+
+class Image8
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13(int a1);
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    char m_pad14[0xC];
+    int* m_Field20; // +0x20
+};
+
+void Image8::vfunc_13(int a1)
+{
+    memset(m_Field20, a1, m_Field10 * m_Field0C);
 }
 
 }

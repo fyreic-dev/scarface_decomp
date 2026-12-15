@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Vector_.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Vector_.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -67,6 +65,55 @@ public:
 template <> void CScript::Function1<math::Vector, math::Vector>::vfunc_00(int a1, int a2)
 {
     sub_004BFCD0(a1, a2, m_Field0C);
+}
+
+// ============================================================================
+// [VERIFIED] CScript::Function1<float, math::Vector>::vfunc_00 (0x004BFDC0, 81 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Takes a vector off the argument stack, calls the bound function with it, and stores the float result.
+// ============================================================================
+// bin: pc
+// va: 0x004BFDC0
+// what: Takes a vector off the argument stack, calls the bound function with it, and stores the float result.
+// tool: GPT-6 Astra for fyreic
+
+namespace math {
+struct Vector
+{
+    float x, y, z;
+    Vector& operator=(const Vector& p) { x = p.x; y = p.y; z = p.z; return *this; }
+};
+}
+
+extern "C" math::Vector* __cdecl sub_004BFB60(math::Vector* out);
+
+namespace CScript {
+
+class Object
+{
+};
+
+template <class R, class A> class Function1;
+
+template <class A> class Function1<float, A>
+{
+public:
+    virtual void vfunc_00(Object* object, float* result);
+    int m_Field04;
+    int m_Field08;
+    float (__cdecl *m_Function)(A);
+};
+
+template <class A> void Function1<float, A>::vfunc_00(Object* object, float* result)
+{
+    float (__cdecl *fn)(A) = m_Function;
+    math::Vector temp, first;
+    first = *sub_004BFB60(&temp);
+    *result = fn(first);
+}
+
+template class Function1<float, math::Vector>;
+
 }
 
 // ============================================================================
