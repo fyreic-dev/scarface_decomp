@@ -9,7 +9,7 @@
 
 // ============================================================================
 // [VERIFIED] fight::ParamBool<AnimationTrack>::vfunc_04 (0x00643D10, 116 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Reads a scalar parameter and, when no read error is flagged, forwards whether its magnitude exceeds the tolerance, then handles errors.
 // ============================================================================
 // bin: pc
@@ -36,7 +36,7 @@ namespace choreo {
         virtual void vfunc_10(int a, float* b, int c);
         char pad[0x0c];
         char b10;
-        void HandleError();
+        void sub_00646620();
     };
 }
 
@@ -61,6 +61,6 @@ void T::sub_00643D10(int a1, choreo::ScriptReader* a2) {
         int le = (v <= DAT_0076615C) ? 1 : 0;
         vfunc_05(a1, (unsigned char)le == 0);
     }
-    a2->HandleError();
+    a2->sub_00646620();
 }
 

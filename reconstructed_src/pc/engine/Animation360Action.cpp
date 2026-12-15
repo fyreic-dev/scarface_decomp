@@ -1,49 +1,13 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Animation360Action.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Animation360Action.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
-
-// ============================================================================
-// [VERIFIED] Animation360Action::vfunc_01 (0x00414E10, 20 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: Drops one reference; when none are left the object deletes itself through its virtual destructor.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00414E10.cpp --va 0x00414E10 --bin pc
-// bin: pc
-// va: 0x00414E10
-// what: Drops one reference; when none are left the object deletes itself through its virtual destructor.
-// unit: the 2003 engine's pure3d library
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `virtual void __thiscall pddiObject::Release(void)`.
-
-namespace pure3d {
-class pddiObject
-{
-public:
-    virtual void vfunc_00();
-    virtual void Release();
-    virtual void vfunc_02();
-    virtual ~pddiObject();
-    int m_RefCount; // +0x04
-};
-
-void pddiObject::Release()
-{
-    m_RefCount--;
-    if (m_RefCount < 1)
-    {
-        delete this;
-    }
-}
-}
 
 // ============================================================================
 // [VERIFIED] Animation360Action::vfunc_08 (0x00415020, 81 B)

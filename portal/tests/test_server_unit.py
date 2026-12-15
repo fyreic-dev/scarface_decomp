@@ -1107,3 +1107,27 @@ def test_run_verify_says_which_flag_set_won_and_which_were_tried(S, monkeypatch)
     assert not r["verified"] and r["flags"] == g6 and r["flags_tried"] == [g6, g7]
     score.update({g6: 6})                              # /G6 matches: /G7 isn't needed
     assert S.run_verify(t, "void f() {}")["flags_tried"] == [g6]
+
+
+def test_a_cleanroom_withdrawal_lets_the_function_be_matched_again():
+    """Matches withdrawn for names from the 2003 Hit & Run reference pack (kind "cleanroom") are real functions:
+    the old record goes, a fresh match recorded after the withdrawal stays, and the queue keeps them."""
+    import importlib.util
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    spec = importlib.util.spec_from_file_location("reopen_matches", root / "portal" / "scripts" / "reopen_matches.py")
+    RM = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(RM)
+    row = {"key": "pc:0x00656BB0", "kind": "cleanroom", "why": "w", "withdrawn_at": "2026-12-15 05:00:00"}
+    registry = {"entries": {"pc:0x00656BB0": {"size": 10, "symbol": "x", "verified_by": "A", "verified_at": "2026-12-02 21:42:37"}}}
+    assert RM.apply(registry, {"matches": [row]}) == ["pc:0x00656BB0"] and registry["entries"] == {}
+    registry["entries"]["pc:0x00656BB0"] = {"size": 10, "symbol": "sub_00656BB0", "verified_by": "B", "verified_at": "2026-12-16 10:00:00"}
+    assert RM.apply(registry, {"matches": [row]}) == [] and "pc:0x00656BB0" in registry["entries"]
+
+    spec = importlib.util.spec_from_file_location("check_repo", root / "portal" / "scripts" / "check_repo.py")
+    CR = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(CR)
+    reopened = json.loads((root / "reports" / "reopened_matches.json").read_text(encoding="utf-8"))["matches"]
+    clean = {r["key"] for r in reopened if r.get("kind") == "cleanroom"}
+    assert clean and "cleanroom" not in CR.withdrawn_matches().values()   # one (0x006DF6E0) is also a protection start
+    assert "hnr-src-2003" not in (root / "reports" / "names.json").read_text(encoding="utf-8")

@@ -47,6 +47,8 @@ def withdrawn_matches() -> dict:
     out = {}
     try:
         for row in json.loads((ROOT / "reports" / "reopened_matches.json").read_text(encoding="utf-8")).get("matches", []):
+            if row.get("kind") == "cleanroom":       # code with withdrawn names: the function may be matched again
+                continue
             out[row["key"]] = row.get("kind", "withdrawn")
     except (OSError, ValueError, KeyError):
         pass
@@ -103,6 +105,8 @@ def check_registry(problems: list) -> dict:
             flags = flags[4:]
         if not flags.startswith(want):
             problems.append(f"{where}: unexpected flags {e.get('flags')!r}")
+        if "hnr-src-2003" in json.dumps(e):
+            problems.append(f"{where}: holds a name from the withdrawn 2003 Hit & Run reference pack (hnr-src-2003)")
         if key in withdrawn and not (withdrawn[key] == "protection" and e.get("ref") == "unprotected"):
             problems.append(f"{where}: this match was withdrawn (reports/reopened_matches.json: {withdrawn[key]})")
         if "ref" in e and (e.get("bin") != "pc" or e["ref"] != "unprotected"):
@@ -187,6 +191,8 @@ def check_names(problems: list) -> None:
     for b, rows in (ex.get("starts") or {}).items():
         known.setdefault(b, set()).update(int(r["va"], 16) for r in rows if r.get("kind") in ("library", "bink"))
     problems.extend(NAMES.problems(NAMES.load(path), known))
+    if "hnr-src-2003" in path.read_text(encoding="utf-8"):     # withdrawn on 2026-12-15 (docs/CLEAN_ROOM.md)
+        problems.append("reports/names.json: holds a name from the withdrawn 2003 Hit & Run reference pack (hnr-src-2003)")
 
 
 def check_pending(reg: dict, problems: list) -> None:

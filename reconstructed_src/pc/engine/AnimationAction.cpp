@@ -117,7 +117,7 @@ void Foo::fn(float x)
 
 // ============================================================================
 // [VERIFIED] AnimationAction::vfunc_07 (0x004161E0, 548 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Resolves a resource and owner handle, validates linked state and prepares transforms and flags, returning false when a prerequisite fails.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_004161E0.cpp --va 0x004161E0 --bin pc --match sub_004161E0@Obj
@@ -128,7 +128,7 @@ void Foo::fn(float x)
 // how: read
 
 struct Quat {float x,y,z,w;Quat():x(0),y(0),z(0),w(1){} __forceinline bool isIdentity(){return x==0&&y==0&&z==0&&w==1;}};
-namespace math {struct Matrix {float m[16];void Identity();void FillRotation(const Quat&);void sub_006618C0();};}
+namespace math {struct Matrix {float m[16];void sub_006608C0();void sub_00660960(const Quat&);void sub_006618C0();};}
 struct Source {virtual void dummy0();
 virtual void dummy1();
 virtual void dummy2();
@@ -193,10 +193,10 @@ bool Obj::sub_004161E0(int) {
  model->sub_0040AA50();
  if(!state)model->sub_0040AA80();
  if(source->sub_00692850()>DAT_0072F994) {
- matrix.Identity();
+ matrix.sub_006608C0();
  Quat q;
  sub_00415310(0,source->sub_00692850(),q);
- if(!q.isIdentity())matrix.FillRotation(q);
+ if(!q.isIdentity())matrix.sub_00660960(q);
  matrix.sub_006618C0();
  copy=matrix;
  }

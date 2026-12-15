@@ -583,7 +583,7 @@ void BoatAIBehaviour::vfunc_37()
 
 // ============================================================================
 // [VERIFIED] BoatAIBehaviour::vfunc_30 (0x0054AE90, 532 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Updates boat AI timers and state, applies temporary oscillating steering when active, or dispatches the current behaviour update.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0054AE90.cpp --va 0x0054AE90 --bin pc --match sub_0054AE90@Unk_0054AE90
@@ -593,7 +593,7 @@ void BoatAIBehaviour::vfunc_37()
 // tool: gpt-6.1-sol
 // how: read
 
-namespace math { struct Vector2 { void Clear(); }; }
+namespace math { struct Vector2 { void sub_004C8F10(); }; }
 struct Vec {
  float sub_006605D0();
  float x,y,z;
@@ -633,7 +633,7 @@ extern Timer* DAT_0080AC04;
 double __cdecl sin(double);
 }
 bool Unk_0054AE90::sub_0054AE90(Arg* a) { Unk_0054AE90* s=this;
- ((math::Vector2*)(s->unk3C+0x18))->Clear();
+ ((math::Vector2*)(s->unk3C+0x18))->sub_004C8F10();
  double dt=a->dt; dt+=s->unk48; s->unk48=(float)dt; s->unk54+=a->dt;
  if(s->unk38->sub_006365F0()<=DAT_0072F994) {
   if(s->field_44!=7) {

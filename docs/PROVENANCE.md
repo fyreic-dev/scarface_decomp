@@ -35,6 +35,8 @@ Since 10 December 2026 the reader and the writer may be separate sessions of one
 
 The 2003 Hit & Run reference pack
 
+Withdrawn on 15 December 2026. By the founder's decision the project no longer uses anything from the pack: its 211 names (188 function names, 23 data names) are out of `reports/names.json`, the 97 PC matches and 20 archived Xbox and prototype matches whose code carried a name or declaration from it are taken out of the registries to be written again from the disassembly alone (`reports/reopened_matches.json`, kind `cleanroom`), and code that called those functions by a pack name calls them by address. Do not use a name or class shape from the pack, or a name from the specs SPEC-099 to SPEC-106 that came from the 2003 tree. What follows is the record of how it was used.
+
 On 2 December 2026 the founder widened the clean room for one body of material: the leaked 2003 development files of The Simpsons: Hit & Run. That game is on the same engine and three years older, and the files include source, linker maps, symbol files, tool schemas and design documents. One reader read them and wrote a reference pack: a letter and lookup tables holding method names, class layouts, chunk field lists and descriptions, all in the reader's own words. The pack holds no source code. The widening is in one stated way. Method names and class shapes cross the wall, and each is marked. Specs from other leaked material carry no name from it.
 
 What may be used: a method name, a class layout, a chunk's field list or a description from the pack.

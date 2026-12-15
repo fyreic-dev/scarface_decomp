@@ -778,7 +778,7 @@ void Class_00688230::sub_00688230(int arg0) {
 
 // ============================================================================
 // [VERIFIED] pure3d::SpriteParticleEmitter::vfunc_18 (0x006885E0, 637 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Advances the transform and blends its rotation and translation changes into the target matrix before updating elapsed state.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_006885E0.cpp --va 0x006885E0 --bin pc --match sub_006885E0@Self
@@ -790,8 +790,8 @@ void Class_00688230::sub_00688230(int arg0) {
 
 struct Vec {float x,y,z; Vec operator-(const Vec&b)const{Vec r;r.x=x-b.x;r.y=y-b.y;r.z=z-b.z;return r;} Vec operator*(float f)const {Vec r;r.x=x*f;r.y=y*f;r.z=z*f;return r;} };
 namespace math {
-struct Matrix {float f[16];void Identity();void sub_006618C0();void sub_006614D0(const Matrix&,const Matrix&);Vec pos()const{return *(const Vec*)&f[12];} };
-struct Quaternion {float q[4];void sub_006624B0(const Matrix&);void sub_00662AA0(const Quaternion&,const Quaternion&,float);void ConvertToMatrix(Matrix&);};
+struct Matrix {float f[16];void sub_006608C0();void sub_006618C0();void sub_006614D0(const Matrix&,const Matrix&);Vec pos()const{return *(const Vec*)&f[12];} };
+struct Quaternion {float q[4];void sub_006624B0(const Matrix&);void sub_00662AA0(const Quaternion&,const Quaternion&,float);void sub_006626E0(Matrix&);};
 }
 extern "C" float DAT_007F3088;
 extern "C" float sub_00402990(const float&,const float&,const float&);
@@ -813,15 +813,15 @@ void Self::sub_006885E0(float a,int b,float c) {
  sub_00688270(a,b);
  if(a-c==0.0f)old=matrix;
  if(count>0 && target) {
- target->Identity();
+ target->sub_006608C0();
  if(rotationWeight>0.0f) {
- math::Matrix&rotation=tmp.rotation;rotation.Identity();
+ math::Matrix&rotation=tmp.rotation;rotation.sub_006608C0();
  math::Quaternion&qOld=tmp.qOld;math::Quaternion&qNew=tmp.qNew;math::Quaternion&qResult=tmp.qResult;
  qOld.sub_006624B0(old);
  qNew.sub_006624B0(matrix);
  tmp.b=weight*rotationWeight;tmp.a=1.0f;tmp.zero=0.0f;
  qResult.sub_00662AA0(qOld,qNew,sub_00402990(tmp.b,tmp.zero,tmp.a));
- qResult.ConvertToMatrix(rotation);
+ qResult.sub_006626E0(rotation);
  math::Matrix*t=target;
  *t=old;
  t->sub_006618C0();

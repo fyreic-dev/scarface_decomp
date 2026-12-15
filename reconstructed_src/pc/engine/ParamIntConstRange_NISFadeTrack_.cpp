@@ -9,7 +9,7 @@
 
 // ============================================================================
 // [VERIFIED] fight::ParamIntConstRange<NISFadeTrack>::vfunc_04 (0x00643790, 79 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Reads a float and applies its integer value at the supplied index if no error occurred.
 // ============================================================================
 // bin: pc
@@ -20,10 +20,10 @@
 // verify: python portal/verify.py x --match sub_00643790
 namespace choreo{struct ScriptReader{
 virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10(int,float*,int);
-char pad[12];bool error;void HandleError();
+char pad[12];bool error;void sub_00646620();
 };}
 struct O{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5(int,int);int f4;void sub_00643790(int,choreo::ScriptReader*);};
 void O::sub_00643790(int index,choreo::ScriptReader* reader){
-float f=0;reader->v10(f4,&f,0);if(!reader->error)v5(index,(int)f);reader->HandleError();
+float f=0;reader->v10(f4,&f,0);if(!reader->error)v5(index,(int)f);reader->sub_00646620();
 }
 

@@ -97,7 +97,7 @@ TraceFireRenderable* TraceFireRenderable::vfunc_03(int a1)
 
 // ============================================================================
 // [VERIFIED] renderer::TraceFireRenderable::vfunc_11 (0x00478560, 442 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Draws entries below a float threshold, applying entry and part transforms and setting each material's value before rendering.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00478560.cpp --va 0x00478560 --bin pc --match sub_00478560@Self
@@ -107,7 +107,7 @@ TraceFireRenderable* TraceFireRenderable::vfunc_03(int a1)
 // tool: gpt-6.1-sol
 // how: read
 
-namespace math{struct Matrix{float m[16];void Identity();Matrix(){Identity();}};}
+namespace math{struct Matrix{float m[16];void sub_006608C0();Matrix(){sub_006608C0();}};}
 struct Vec3{float x,y,z;};
 struct Render{virtual void p0();virtual void p1();virtual void p2();virtual void p3();virtual void p4();virtual void p5();virtual void p6();virtual void p7();virtual void p8();virtual void p9();virtual void p10();virtual void p11();virtual void p12();virtual void p13();virtual void p14();virtual void p15();virtual void p16();virtual void begin(int);virtual void end(int);virtual void matrix(int,const math::Matrix*);};
 struct Material{virtual void p0();virtual void p1();virtual void p2();virtual void p3();virtual void p4();virtual void p5();virtual void p6();virtual void p7();virtual void render();virtual void q0();virtual void q1();virtual void q2();virtual void q3();virtual void q4();virtual void set(float);};
@@ -115,8 +115,8 @@ struct Item{Material*mat;int a,b,c;};
 struct Group{char pad[0x44];Item*begin,*end;};
 struct Record{Group*group;unsigned short index,unused;};
 struct Data{char pad[8];unsigned char count;char p9[15];unsigned char*indices;char p1c[8];Record*records;};
-struct Transform{char pad[0x10];math::Matrix*matrices;};
-struct Model{virtual void p0();virtual void p1();virtual void p2();virtual void p3();virtual void p4();virtual void p5();virtual void p6();virtual void p7();virtual void p8();virtual void p9();virtual void draw(int,int);virtual void p11();virtual void p12();virtual Transform*get();virtual void q0();virtual void q1();virtual void q2();virtual void q3();virtual void set(float);char pad[0x40];Data*data;};
+struct sub_00661150{char pad[0x10];math::Matrix*matrices;};
+struct Model{virtual void p0();virtual void p1();virtual void p2();virtual void p3();virtual void p4();virtual void p5();virtual void p6();virtual void p7();virtual void p8();virtual void p9();virtual void draw(int,int);virtual void p11();virtual void p12();virtual sub_00661150*get();virtual void q0();virtual void q1();virtual void q2();virtual void q3();virtual void set(float);char pad[0x40];Data*data;};
 struct Camera{virtual void p0();virtual void p1();virtual void p2();virtual void p3();virtual void p4();virtual void p5();virtual void p6();virtual void p7();virtual void p8();virtual void p9();virtual void p10();virtual void p11();virtual void p12();virtual void p13();virtual void p14();virtual void p15();virtual void p16();virtual void p17();virtual void p18();virtual void p19();virtual void p20();virtual void p21();virtual void p22();virtual void p23();virtual void get(Vec3*);};
 struct Entry{float value;math::Matrix matrix;int unused;Model*model;Data*getData(){return model->data;}};
 extern "C" Render**DAT_00831688;extern "C" float DAT_00763FFC;
@@ -130,7 +130,7 @@ void Self::sub_00478560(){
   if(entries[i].value<DAT_00763FFC){
    (*DAT_00831688)->begin(0);math::Matrix m;m=entries[i].matrix;(*DAT_00831688)->matrix(0,&m);
    float value=entries[i].value;
-   Data*d=entries[i].getData();Transform*t=entries[i].model->get();
+   Data*d=entries[i].getData();sub_00661150*t=entries[i].model->get();
    unsigned short n=d->count;
    if(n>0){unsigned j=0;Unk_00478560_2 *jv=(Unk_00478560_2*)&j;unsigned remaining=n;do{
     Record*r=&d->records[d->indices[jv->unk00]];Group*g=r->group;

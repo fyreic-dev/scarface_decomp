@@ -3084,7 +3084,7 @@ void pure3d::d3dContext::sub_0064BAB0(unsigned int value)
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_82 (0x0064BAE0, 108 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Sets the stencil operation, then sends three stencil render states taken from a lookup table to the graphics device.
 // ============================================================================
 // bin: pc
@@ -3096,7 +3096,7 @@ extern "C" unsigned long DAT_007EBEE8[];
 namespace pure3d {
 class pddiBaseContext {
 public:
-    void SetStencilOp(int a, int b, int c);
+    void sub_00659CB0(int a, int b, int c);
 };
 }
 
@@ -3120,7 +3120,7 @@ public:
 
 void Class_0064BAE0::sub_0064BAE0(int a1, int a2, int a3)
 {
-    ((pure3d::pddiBaseContext*)this)->SetStencilOp(a1, a2, a3);
+    ((pure3d::pddiBaseContext*)this)->sub_00659CB0(a1, a2, a3);
     m_Dev230->SetRenderState(0x35, DAT_007EBEE8[a1]);
     m_Dev230->SetRenderState(0x36, DAT_007EBEE8[a2]);
     m_Dev230->SetRenderState(0x37, DAT_007EBEE8[a3]);
@@ -3739,7 +3739,7 @@ void* pure3d::d3dContext::sub_0064BD30()
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_101 (0x0064BF50, 72 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // ============================================================================
 // bin: pc
 // va: 0x0064BF50
@@ -3747,7 +3747,7 @@ void* pure3d::d3dContext::sub_0064BD30()
 // what: (0x101..0x103, 0x106, 0x200200, 0x200400, 0x500001, 0x500004); the base context answers the rest.
 // tool: Claude Fable 5.2
 
-// pure3d::d3dContext::VerifyExtension (PC 0x0064BF50, 72 bytes)
+// sub_0064BF50 (PC 0x0064BF50, 72 bytes)
 namespace pure3d {
 
 class pddiBaseContext
@@ -6247,7 +6247,7 @@ extern "C" int __fastcall sub_00658F70(unsigned char* self, int unused, int idx,
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_112 (0x00658FD0, 136 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Builds a scaled identity matrix, multiplies it into a table slot, then calls a virtual notification hook.
 // ============================================================================
 // bin: pc
@@ -6262,7 +6262,7 @@ namespace math {
     class Matrix {
     public:
         float m[16];
-        void Identity();
+        void sub_006608C0();
     };
 }
 
@@ -6302,7 +6302,7 @@ public:
 
 void T::sub_00658FD0(int a1, float a2, float a3, float a4) {
     math::Matrix A;
-    A.Identity();
+    A.sub_006608C0();
     A.m[0] = a2;
     A.m[5] = a3;
     A.m[10] = a4;
@@ -15224,7 +15224,7 @@ void Class_0065A1C0::sub_0065A1C0(bool a1) {
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_121 (0x0065A430, 515 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Allocates five matrix arrays containing 32, 2, 2, 2, and 2 elements and initializes every matrix to identity.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0065A430.cpp --va 0x0065A430 --bin pc --match sub_0065A430@Self
@@ -15240,7 +15240,7 @@ extern "C" char DAT_00768638;
 
 namespace math {
 struct Matrix {
-  void Identity();
+  void sub_006608C0();
 };
 }
 
@@ -15261,7 +15261,7 @@ __forceinline Arr* MakeArr(int count, unsigned size) {
     p->count = count;
     p->vt = (void*)&DAT_00768638;
     for (int i = 0, off = 0; i < p->count; ++i, off += 0x40)
-      ((math::Matrix*)((char*)p->data + off))->Identity();
+      ((math::Matrix*)((char*)p->data + off))->sub_006608C0();
     r = p;
   } else {
     r = 0;

@@ -9,7 +9,7 @@
 
 // ============================================================================
 // [VERIFIED] content::P3DFileHandler::vfunc_04 (0x006E9B40, 809 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Opens or reuses a request stream, loads chunks with registered handlers, collects loaded objects, and notifies the listener.
 // ============================================================================
 // bin: pc
@@ -27,7 +27,7 @@ struct Buf:Base{
  Buf* sub_006E9970(int);void sub_006E9830(int);void sub_0067BFD0(void*);void sub_006E9A10(int,Base*);
 };
 struct radLoadUpdatableRequest{
- Stream* sub_0041EF40();void SetStream(Stream*);void sub_006EB5D0(int);int sub_004979D0();void sub_006EB4B0(Buf*);
+ Stream* sub_0041EF40();void sub_006EB4E0(Stream*);void sub_006EB5D0(int);int sub_004979D0();void sub_006EB4B0(Buf*);
 };
 struct Context{char p[256];Stream* stream;void* param104;void* param108;};
 struct Parser{
@@ -53,10 +53,10 @@ void Self::sub_006E9B40(Context* ctx,radLoadUpdatableRequest* req){
   own=true;
   Stream* mem=(Stream*)sub_006E97E0(0x44,1);
   if(mem)stream=mem->sub_006EAEE0(ctx,req,1);else stream=0;
-  req->SetStream(stream);
+  req->sub_006EB4E0(stream);
  }
  if(!stream->sub_006EAF50()){
-  if(own)req->SetStream(0);
+  if(own)req->sub_006EB4E0(0);
   req->sub_006EB5D0(5);
   return;
  }

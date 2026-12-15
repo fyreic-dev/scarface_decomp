@@ -72,10 +72,10 @@ the address-order files in [`reconstructed_src/`](../reconstructed_src).)
   their tables of virtual functions line up, a slot takes its name from the map
   (`python portal/scripts/names_from_shar_map.py`, 45 names so far; the script's own text has the exact
   rules). Only the map and that build's program are read, from the founder's own copy of the disc; neither
-  is in this repository. **Until 2 December 2026 nothing from Hit & Run's source code was used. Since then,
-  method names and class shapes from the leaked 2003 Hit & Run development files are used through the
-  clean-room reference pack described in [PROVENANCE.md](PROVENANCE.md#the-2003-hit--run-reference-pack); each such
-  name is marked `hnr-src-2003` and says what in Scarface's code supports it.** A name from the map is evidence, not proof: each one records the class
+  is in this repository. **Nothing from Hit & Run's source code is used.** From 2 to 15 December 2026 method names and class
+  shapes from its leaked development files came in through a clean-room reference pack, marked `hnr-src-2003`;
+  on 15 December 2026 the founder withdrew it and its names were removed
+  ([PROVENANCE.md](PROVENANCE.md#the-2003-hit--run-reference-pack)). A name from the map is evidence, not proof: each one records the class
   and slot it came from.
 
 * **Microsoft's library code, from another Xbox game's linker map.** The Xbox programs have Microsoft's
@@ -121,7 +121,7 @@ Run either script again whenever you pull: it only adds and renames.
 
 Names follow [PROVENANCE.md](PROVENANCE.md#names): they come from the game's class information, the
 strings a function uses, or what its code does, and never from leaked symbols or debug data (the one
-exception, marked `hnr-src-2003`, is the 2003 Hit & Run reference pack). A careful
+exception, marked `hnr-src-2003`, was the 2003 Hit & Run reference pack, withdrawn on 15 December 2026). A careful
 guess is fine; say it is one.
 
 Worked out what a function does? In the portal, under the function's name, **Suggest a name** opens a

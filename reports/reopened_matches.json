@@ -1327,6 +1327,1644 @@
         "tool_used": "Claude Opus 5.5",
         "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
       }
+    },
+    {
+      "key": "pc:0x00656BB0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 10,
+        "symbol": "pure3d::d3dVertexProgram::vfunc_00",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-02 21:42:37",
+        "tool_used": "the portal's starter code, named by claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x006579D0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 37,
+        "symbol": "pure3d::d3dPrimStream::vfunc_00",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-02 21:43:16",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00657AA0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 17,
+        "symbol": "pure3d::d3dPrimStream::vfunc_04",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-02 21:43:20",
+        "tool_used": "the portal's starter code, named by claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00657AC0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 28,
+        "symbol": "pure3d::d3dPrimStream::vfunc_05",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-02 21:43:21",
+        "tool_used": "the portal's starter code, named by claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00659CB0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 42,
+        "symbol": "pure3d::pddiBaseContext::vfunc_82",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-02 21:43:23",
+        "tool_used": "the portal's starter code, named by claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00688BF0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 41,
+        "symbol": "pure3d::Light::vfunc_08",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-02 21:43:25",
+        "tool_used": "the portal's starter code, named by claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x0068BD40",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 52,
+        "symbol": "pure3d::Image8::vfunc_08",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-02 21:43:27",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x0068BEB0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 44,
+        "symbol": "pure3d::Image8::vfunc_18",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-02 21:43:29",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x0068BF00",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 49,
+        "symbol": "pure3d::Image8::vfunc_13",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-02 21:43:32",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x0068BF80",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 56,
+        "symbol": "pure3d::Image32::vfunc_08",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-02 21:43:34",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x0068C120",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 46,
+        "symbol": "pure3d::Image32::vfunc_13",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-02 21:43:36",
+        "tool_used": "the portal's starter code, named by claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00699450",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 18,
+        "symbol": "pure3d::ImageFont::vfunc_15",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-02 21:43:38",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x0069CF70",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 23,
+        "symbol": "pure3d::prop::StateProp::vfunc_12",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-02 21:43:40",
+        "tool_used": "the portal's starter code, named by claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x006A44D0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 10,
+        "symbol": "pure3d::ShadowSkin::vfunc_12",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-02 21:43:41",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x006A44A0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 10,
+        "symbol": "pure3d::ShadowSkin::vfunc_35",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-02 21:43:42",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x006DD1E0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 29,
+        "symbol": "core::ControllerInputPointDirectInput::vfunc_12",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-02 21:43:43",
+        "tool_used": "the portal's starter code, named by claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00703B10",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 27,
+        "symbol": "pure3d::d3dPrimBuffer::vfunc_08",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-02 21:43:46",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x004012A0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 35,
+        "symbol": "sub_004012A0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:43:40",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x004015A0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 37,
+        "symbol": "sub_004015A0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:44:27",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x004018E0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 35,
+        "symbol": "sub_004018E0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:44:28",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00401910",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 33,
+        "symbol": "sub_00401910",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:44:30",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00401940",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 33,
+        "symbol": "sub_00401940",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:44:33",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00401970",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 33,
+        "symbol": "sub_00401970",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:44:35",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00402A70",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 37,
+        "symbol": "sub_00402A70",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:44:37",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00414E10",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 20,
+        "symbol": "Animation360Action::vfunc_01",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:44:40",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00415240",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 76,
+        "symbol": "sub_00415240",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:44:42",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00418F80",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 85,
+        "symbol": "sub_00418F80",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:44:43",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x0041B340",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 12,
+        "symbol": "sub_0041B340",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:44:46",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x0041FF60",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 90,
+        "symbol": "sub_0041FF60",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:44:48",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00420C60",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 73,
+        "symbol": "sub_00420C60",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:44:50",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00437550",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 35,
+        "symbol": "sub_00437550",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:44:52",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x004496F0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 47,
+        "symbol": "sub_004496F0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:44:54",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x0046D3A0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 30,
+        "symbol": "sub_0046D3A0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:44:56",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00488410",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 20,
+        "symbol": "sub_00488410",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:44:59",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x004AC0A0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 16,
+        "symbol": "sub_004AC0A0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:45:00",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x004BEE00",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 31,
+        "symbol": "sub_004BEE00",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:45:02",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x004C8F10",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 14,
+        "symbol": "sub_004C8F10",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:45:04",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x004E7CA0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 19,
+        "symbol": "sub_004E7CA0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:45:06",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x005CE9F0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 25,
+        "symbol": "sub_005CE9F0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:45:37",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x005DAF60",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 41,
+        "symbol": "sub_005DAF60",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:45:41",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x0060D800",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 103,
+        "symbol": "sub_0060D800",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:45:53",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x006451F0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 39,
+        "symbol": "sub_006451F0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:45:57",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00649490",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 43,
+        "symbol": "sub_00649490",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:45:58",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x006494C0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 43,
+        "symbol": "sub_006494C0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:00",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00649520",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 75,
+        "symbol": "sub_00649520",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:02",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00652A60",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 76,
+        "symbol": "sub_00652A60",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:05",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00652BF0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 33,
+        "symbol": "sub_00652BF0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:06",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00655850",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 29,
+        "symbol": "sub_00655850",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:08",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00655B20",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 39,
+        "symbol": "sub_00655B20",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:10",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00656BE0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 54,
+        "symbol": "sub_00656BE0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:12",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00659EA0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 24,
+        "symbol": "pure3d::pddiBaseContext::vfunc_100",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:14",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00659EC0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 14,
+        "symbol": "pure3d::pddiBaseContext::vfunc_101",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:15",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x0065A7A0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 84,
+        "symbol": "sub_0065A7A0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:18",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00662400",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 78,
+        "symbol": "sub_00662400",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:20",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00668090",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 55,
+        "symbol": "sub_00668090",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:21",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00668380",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 18,
+        "symbol": "sub_00668380",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:24",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x006683A0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 15,
+        "symbol": "sub_006683A0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:26",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x006762E0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 27,
+        "symbol": "sub_006762E0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:28",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00676300",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 65,
+        "symbol": "sub_00676300",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:29",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x006763A0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 72,
+        "symbol": "sub_006763A0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:31",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00688CC0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 21,
+        "symbol": "sub_00688CC0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:33",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x0068A4D0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 88,
+        "symbol": "sub_0068A4D0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:34",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x0068ADE0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 40,
+        "symbol": "pure3d::TextureBuilder::vfunc_03",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:36",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x0068AF40",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 63,
+        "symbol": "sub_0068AF40",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:38",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x006AE5E0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 39,
+        "symbol": "sub_006AE5E0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:39",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x006DBED0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 54,
+        "symbol": "sub_006DBED0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:41",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x006DBF10",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 46,
+        "symbol": "sub_006DBF10",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:43",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x006DBF40",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 68,
+        "symbol": "sub_006DBF40",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:44",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x006DC240",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 171,
+        "symbol": "sub_006DC240",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:46",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x006DD1C0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 17,
+        "symbol": "core::ControllerInputPointDirectInput::vfunc_11",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:48",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x006DD200",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 64,
+        "symbol": "core::ControllerInputPointDirectInput::vfunc_06",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:49",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x006DD5E0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 31,
+        "symbol": "core::ControllerInputPointDirectInput::vfunc_14",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:51",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x006DDFE0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 22,
+        "symbol": "core::ControllerDirectInput::vfunc_04",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:52",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x006DEC10",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 26,
+        "symbol": "sub_006DEC10",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:54",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x006DF6E0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 36,
+        "symbol": "sub_006DF6E0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:56",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x006E0020",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 110,
+        "symbol": "core::String::vfunc_05",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:57",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x006E0210",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 54,
+        "symbol": "core::String::vfunc_09",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:59",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x006E0270",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 31,
+        "symbol": "core::String::vfunc_10",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:47:01",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x006E05D0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 47,
+        "symbol": "sub_006E05D0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:47:02",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x006E5F60",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 66,
+        "symbol": "sub_006E5F60",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:47:04",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00703BC0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 85,
+        "symbol": "pure3d::d3dPrimBuffer::vfunc_09",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:47:05",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x007044D0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 33,
+        "symbol": "sub_007044D0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:47:07",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00704500",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 33,
+        "symbol": "sub_00704500",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:47:09",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00704530",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 33,
+        "symbol": "sub_00704530",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:47:11",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00704560",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 33,
+        "symbol": "sub_00704560",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:47:13",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00704590",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 33,
+        "symbol": "sub_00704590",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:47:15",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x007045C0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 33,
+        "symbol": "sub_007045C0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:47:18",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x007045F0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 33,
+        "symbol": "sub_007045F0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:47:20",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00704620",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 33,
+        "symbol": "sub_00704620",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:47:21",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00704650",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 33,
+        "symbol": "sub_00704650",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:47:25",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00704680",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 33,
+        "symbol": "sub_00704680",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:47:27",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x007046B0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 33,
+        "symbol": "sub_007046B0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:47:29",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x007046E0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 33,
+        "symbol": "sub_007046E0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:47:30",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00704710",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 33,
+        "symbol": "sub_00704710",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:47:34",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x00704740",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 33,
+        "symbol": "sub_00704740",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:47:36",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x005E9150",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 135,
+        "symbol": "sub_005E9150",
+        "verified_by": "dnb4ever",
+        "verified_at": "2026-12-14 04:17:00",
+        "tool_used": "x86-msvc71-q27-auto-r002",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "pc:0x006EDE10",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the PC 1.00.2 disassembly alone (docs/CLEAN_ROOM.md).",
+      "was": {
+        "size": 91,
+        "symbol": "sub_006EDE10",
+        "verified_by": "dnb4ever",
+        "verified_at": "2026-12-14 04:18:52",
+        "tool_used": "x86-msvc71-q27-auto-r002",
+        "flags": "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "proto:0x001FCED0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the disassembly alone (docs/CLEAN_ROOM.md). Archived registry.",
+      "was": {
+        "size": 75,
+        "symbol": "sub_001FCED0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:03",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "proto:0x00200270",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the disassembly alone (docs/CLEAN_ROOM.md). Archived registry.",
+      "was": {
+        "size": 15,
+        "symbol": "sub_00200270",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-05 18:53:37",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "proto:0x0021C740",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the disassembly alone (docs/CLEAN_ROOM.md). Archived registry.",
+      "was": {
+        "size": 52,
+        "symbol": "pure3d::Image8::vfunc_08",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-02 21:43:28",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "proto:0x0021C8C0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the disassembly alone (docs/CLEAN_ROOM.md). Archived registry.",
+      "was": {
+        "size": 44,
+        "symbol": "pure3d::Image8::vfunc_18",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-02 21:43:30",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "proto:0x0021C910",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the disassembly alone (docs/CLEAN_ROOM.md). Archived registry.",
+      "was": {
+        "size": 49,
+        "symbol": "pure3d::Image8::vfunc_13",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-02 21:43:33",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "proto:0x0022ED10",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the disassembly alone (docs/CLEAN_ROOM.md). Archived registry.",
+      "was": {
+        "size": 18,
+        "symbol": "pure3d::ImageFont::vfunc_15",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-02 21:43:39",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "proto:0x00248E90",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the disassembly alone (docs/CLEAN_ROOM.md). Archived registry.",
+      "was": {
+        "size": 36,
+        "symbol": "sub_00248E90",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:57",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "proto:0x0024E610",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the disassembly alone (docs/CLEAN_ROOM.md). Archived registry.",
+      "was": {
+        "size": 55,
+        "symbol": "sub_0024E610",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:23",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "proto:0x0024F060",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the disassembly alone (docs/CLEAN_ROOM.md). Archived registry.",
+      "was": {
+        "size": 10,
+        "symbol": "pure3d::ShadowSkin::vfunc_33",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-02 21:43:43",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "proto:0x0024F080",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the disassembly alone (docs/CLEAN_ROOM.md). Archived registry.",
+      "was": {
+        "size": 10,
+        "symbol": "pure3d::ShadowSkin::vfunc_12",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-02 21:43:44",
+        "tool_used": "claude-fable-5-2",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "proto:0x00262570",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the disassembly alone (docs/CLEAN_ROOM.md). Archived registry.",
+      "was": {
+        "size": 14,
+        "symbol": "pure3d::pddiBaseContext::vfunc_102",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:16",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "proto:0x002704E0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the disassembly alone (docs/CLEAN_ROOM.md). Archived registry.",
+      "was": {
+        "size": 33,
+        "symbol": "sub_002704E0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:47:14",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "proto:0x00270540",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the disassembly alone (docs/CLEAN_ROOM.md). Archived registry.",
+      "was": {
+        "size": 33,
+        "symbol": "sub_00270540",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:47:10",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "proto:0x00270570",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the disassembly alone (docs/CLEAN_ROOM.md). Archived registry.",
+      "was": {
+        "size": 33,
+        "symbol": "sub_00270570",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:47:15",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "proto:0x00270600",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the disassembly alone (docs/CLEAN_ROOM.md). Archived registry.",
+      "was": {
+        "size": 33,
+        "symbol": "sub_00270600",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:47:31",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "proto:0x00270630",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the disassembly alone (docs/CLEAN_ROOM.md). Archived registry.",
+      "was": {
+        "size": 33,
+        "symbol": "sub_00270630",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:47:16",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "proto:0x00270660",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the disassembly alone (docs/CLEAN_ROOM.md). Archived registry.",
+      "was": {
+        "size": 33,
+        "symbol": "sub_00270660",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:47:23",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "proto:0x00270690",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the disassembly alone (docs/CLEAN_ROOM.md). Archived registry.",
+      "was": {
+        "size": 33,
+        "symbol": "sub_00270690",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:47:32",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "xb:0x0028CFF0",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the disassembly alone (docs/CLEAN_ROOM.md). Archived registry.",
+      "was": {
+        "size": 36,
+        "symbol": "sub_0028CFF0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:57",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
+    },
+    {
+      "key": "xb:0x00291C90",
+      "kind": "cleanroom",
+      "why": "Its code was written with the 2003 Hit & Run reference pack: its name and declaration came from the pack (hnr-src-2003). The founder decided on 2026-12-15 that the project uses no names from that material, so the match is taken out to be written again from the disassembly alone (docs/CLEAN_ROOM.md). Archived registry.",
+      "was": {
+        "size": 55,
+        "symbol": "sub_00291C90",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-12-04 16:46:23",
+        "tool_used": "claude-opus-5-5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"
+      },
+      "withdrawn_at": "2026-12-15 05:00:00"
     }
   ]
 }

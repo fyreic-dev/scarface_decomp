@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/pddiBaseContext.cpp (19 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/pddiBaseContext.cpp (16 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 19 of 20 functions matched (95.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 16 of 20 functions matched (80.00%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -529,136 +529,6 @@ void Class_00659C90::sub_00659C90(int value)
 }
 
 // ============================================================================
-// [VERIFIED] pure3d::pddiBaseContext::vfunc_82 (0x00659CB0, 42 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Stores the three stencil operations in the context's state block (+0x15C: +0x18, +0x1C, +0x20).
-// ============================================================================
-// bin: pc
-// va: 0x00659CB0
-// what: Stores the three stencil operations in the context's state block (+0x15C: +0x18, +0x1C, +0x20).
-// tool: claude-haiku
-// how: read
-// verify: python portal/verify.py reports/to_submit/pc_00659CB0.cpp --va 0x00659CB0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match '?SetStencilOp@' --size 42
-
-// origin-what: Stores the three stencil operations in the context's state block (+0x15C: +0x18, +0x1C, +0x20).
-// origin-tool: the portal's starter code, named by claude-fable-5-2
-
-// pure3d::pddiBaseContext::SetStencilOp (PC 0x00659CB0, 42 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void SetStencilOp(pddiStencilOp, pddiStencilOp, pddiStencilOp)`). The argument and member types below are stand-ins read from
-// this function's own instructions, not that declaration's.
-
-namespace pure3d {
-
-struct Unk_00659CB0 {
-    char pad_00[0x18]; /* off 0x0 */
-    int unk18;         /* off 0x18 */
-    int unk1C;         /* off 0x1C */
-    int unk20;         /* off 0x20 */
-};
-
-class pddiBaseContext {
-  public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17();
-    virtual void vfunc_18();
-    virtual void vfunc_19();
-    virtual void vfunc_20();
-    virtual void vfunc_21();
-    virtual void vfunc_22();
-    virtual void vfunc_23();
-    virtual void vfunc_24();
-    virtual void vfunc_25();
-    virtual void vfunc_26();
-    virtual void vfunc_27();
-    virtual void vfunc_28();
-    virtual void vfunc_29();
-    virtual void vfunc_30();
-    virtual void vfunc_31();
-    virtual void vfunc_32();
-    virtual void vfunc_33();
-    virtual void vfunc_34();
-    virtual void vfunc_35();
-    virtual void vfunc_36();
-    virtual void vfunc_37();
-    virtual void vfunc_38();
-    virtual void vfunc_39();
-    virtual void vfunc_40();
-    virtual void vfunc_41();
-    virtual void vfunc_42();
-    virtual void vfunc_43();
-    virtual void vfunc_44();
-    virtual void vfunc_45();
-    virtual void vfunc_46();
-    virtual void vfunc_47();
-    virtual void vfunc_48();
-    virtual void vfunc_49();
-    virtual void vfunc_50();
-    virtual void vfunc_51();
-    virtual void vfunc_52();
-    virtual void vfunc_53();
-    virtual void vfunc_54();
-    virtual void vfunc_55();
-    virtual void vfunc_56();
-    virtual void vfunc_57();
-    virtual void vfunc_58();
-    virtual void vfunc_59();
-    virtual void vfunc_60();
-    virtual void vfunc_61();
-    virtual void vfunc_62();
-    virtual void vfunc_63();
-    virtual void vfunc_64();
-    virtual void vfunc_65();
-    virtual void vfunc_66();
-    virtual void vfunc_67();
-    virtual void vfunc_68();
-    virtual void vfunc_69();
-    virtual void vfunc_70();
-    virtual void vfunc_71();
-    virtual void vfunc_72();
-    virtual void vfunc_73();
-    virtual void vfunc_74();
-    virtual void vfunc_75();
-    virtual void vfunc_76();
-    virtual void vfunc_77();
-    virtual void vfunc_78();
-    virtual void vfunc_79();
-    virtual void vfunc_80();
-    virtual void vfunc_81();
-    virtual int SetStencilOp(int a1, int a2, int a3);
-    char m_pad04[0x158];
-    int m_Field15C; // +0x15C
-};
-
-int pddiBaseContext::SetStencilOp(int arg0, int arg1, int arg2) {
-    int result;
-
-    ((Unk_00659CB0 *)m_Field15C)->unk18 = arg0;
-    ((Unk_00659CB0 *)m_Field15C)->unk1C = arg1;
-    result = m_Field15C;
-    ((Unk_00659CB0 *)m_Field15C)->unk20 = arg2;
-    return result;
-}
-
-} // namespace pure3d
-
-// ============================================================================
 // [VERIFIED] pure3d::pddiBaseContext::vfunc_84 (0x00659D10, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores its argument at +0x14 of the object the member at +0x150 points to.
@@ -755,75 +625,6 @@ int Class_00659D50::sub_00659D50(int arg0, int arg1, int arg2) {
     result = unk158;
     ((Unk_00659D50 *)unk158)->unk08 = arg0;
     return result;
-}
-
-// ============================================================================
-// [VERIFIED] pure3d::pddiBaseContext::vfunc_100 (0x00659EA0, 24 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: Base context: returns the one extension object it has (the global at 0x007F04FC) for extension 0x100, else null.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00659EA0.cpp --va 0x00659EA0 --bin pc
-// bin: pc
-// va: 0x00659EA0
-// what: Base context: returns the one extension object it has (the global at 0x007F04FC) for extension 0x100, else null.
-// unit: the 2003 engine's pure3d library
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `virtual pddiExtension * __thiscall pddiBaseContext::GetExtension(unsigned int)`.
-
-extern "C" char DAT_007F04FC[];
-
-namespace pure3d {
-class pddiExtension;
-class pddiBaseContext
-{
-public:
-    virtual pddiExtension* GetExtension(unsigned int extension);
-};
-
-pddiExtension* pddiBaseContext::GetExtension(unsigned int extension)
-{
-    switch (extension)
-    {
-    case 0x100:
-        return (pddiExtension*)DAT_007F04FC;
-    }
-    return 0;
-}
-}
-
-// ============================================================================
-// [VERIFIED] pure3d::pddiBaseContext::vfunc_101 (0x00659EC0, 14 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Base context: says whether an extension is supported; only extension 0x100 is.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00659EC0.cpp --va 0x00659EC0 --bin pc
-// bin: pc
-// va: 0x00659EC0
-// what: Base context: says whether an extension is supported; only extension 0x100 is.
-// unit: the 2003 engine's pure3d library; /G6 per the pack
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `virtual bool __thiscall pddiBaseContext::VerifyExtension(unsigned int)`.
-
-namespace pure3d {
-class pddiBaseContext
-{
-public:
-    virtual bool VerifyExtension(unsigned int extension);
-};
-
-bool pddiBaseContext::VerifyExtension(unsigned int extension)
-{
-    switch (extension)
-    {
-    case 0x100:
-        return true;
-    }
-    return false;
-}
 }
 
 // ============================================================================

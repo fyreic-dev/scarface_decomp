@@ -386,7 +386,7 @@ extern "C" bool __fastcall sub_00644020(char* self, int edx_unused, int a4, int 
 
 // ============================================================================
 // [VERIFIED] fight::Node::vfunc_13 (0x00644470, 544 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Parses one of four declaration types, stores its name and capacities, clears prior entries, reads nested declarations, and handles errors.
 // ============================================================================
 // bin: pc
@@ -403,7 +403,7 @@ struct ScriptReader {
     virtual void f8(); virtual void f9(); virtual void f10();
     virtual void f11(unsigned, void*, unsigned, unsigned);
     virtual void f12(int, float*, unsigned);
-    void HandleError();
+    void sub_00646620();
     bool sub_00647E00(int v);
 };
 }
@@ -487,7 +487,7 @@ bool Outer::sub_00644470(choreo::ScriptReader* esi) {
     this->sub_006442D0(esi, -1);
     this->sub_00645A20(esi, -1);
     esi->f8();
-    esi->HandleError();
+    esi->sub_00646620();
 }
 
 // ============================================================================

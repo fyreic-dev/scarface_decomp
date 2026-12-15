@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/d3dPrimStream.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/d3dPrimStream.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 12 functions matched (91.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 12 functions matched (66.67%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -38,43 +38,6 @@ int Class_00657970::sub_00657970(int a1, int a2, int a3, int a4, int a5)
 {
     Iface_00657970* o = (Iface_00657970*)this;
     return o->v5(a1, a2, 0);
-}
-
-// ============================================================================
-// [VERIFIED] pure3d::d3dPrimStream::vfunc_00 (0x006579D0, 37 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Writes a position's three numbers where the stream's position pointer (+0x08) points, then calls the stream's own function 0x00657A00.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006579D0.cpp --va 0x006579D0 --bin pc --match '?Coord@'
-// bin: pc
-// va: 0x006579D0
-// what: Writes a position's three numbers where the stream's position pointer (+0x08) points, then calls the stream's own function 0x00657A00.
-// tool: claude-fable-5-2
-
-// pure3d::d3dPrimStream::Coord (PC 0x006579D0, 37 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void Coord(float, float, float)`). The argument and member types below are stand-ins read from
-// this function's own instructions, not that declaration's.
-
-namespace pure3d {
-
-class d3dPrimStream
-{
-public:
-    virtual void Coord(int a1, int a2, int a3);
-    void sub_00657A00();
-    char m_pad04[0x4];
-    int m_Field08; // +0x08
-};
-
-void d3dPrimStream::Coord(int a1, int a2, int a3)
-{
-    *(int*)m_Field08 = a1;
-    *(int*)(m_Field08 + 4) = a2;
-    *(int*)(m_Field08 + 8) = a3;
-    sub_00657A00();
-}
-
 }
 
 // ============================================================================
@@ -121,91 +84,8 @@ int d3dPrimStream::Normal(int arg0, int arg1, int arg2) {
 } // namespace pure3d
 
 // ============================================================================
-// [VERIFIED] pure3d::d3dPrimStream::vfunc_04 (0x00657AA0, 17 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Writes a colour into the numbered slot of the stream's colour array (+0x10).
-// ============================================================================
-// bin: pc
-// va: 0x00657AA0
-// what: Writes a colour into the numbered slot of the stream's colour array (+0x10).
-// tool: claude-haiku
-// how: read
-// verify: python portal/verify.py reports/to_submit/pc_00657AA0.cpp --va 0x00657AA0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match '?Colour@' --size 17
-
-// origin-what: Writes a colour into the numbered slot of the stream's colour array (+0x10).
-// origin-tool: the portal's starter code, named by claude-fable-5-2
-
-// pure3d::d3dPrimStream::Colour (PC 0x00657AA0, 17 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void Colour(pddiColour, int)`). The argument and member types below are stand-ins read from
-// this function's own instructions, not that declaration's.
-
-namespace pure3d {
-
-class d3dPrimStream {
-  public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual int Colour(int a1, int a2);
-    char m_pad04[0xC];
-    int m_Field10; // +0x10
-};
-
-int d3dPrimStream::Colour(int arg0, int arg1) {
-    int result;
-
-    result = m_Field10;
-    *(int *)(m_Field10 + (arg1 * 4)) = arg0;
-    return result;
-}
-
-} // namespace pure3d
-
-// ============================================================================
-// [VERIFIED] pure3d::d3dPrimStream::vfunc_05 (0x00657AC0, 28 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Writes a pair of texture coordinates into the numbered slot of the stream's UV array (+0x14).
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00657AC0.cpp --va 0x00657AC0 --bin pc --match '?UV@'
-// bin: pc
-// va: 0x00657AC0
-// what: Writes a pair of texture coordinates into the numbered slot of the stream's UV array (+0x14).
-// tool: the portal's starter code, named by claude-fable-5-2
-
-// pure3d::d3dPrimStream::UV (PC 0x00657AC0, 28 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void UV(float, float, int)`). The argument and member types below are stand-ins read from
-// this function's own instructions, not that declaration's.
-
-namespace pure3d {
-
-class d3dPrimStream
-{
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual int UV(float a1, float a2, int a3);
-    char m_pad04[0x10];
-    int m_Field14; // +0x14
-};
-
-int d3dPrimStream::UV(float a1, float a2, int a3)
-{
-    *(float*)(m_Field14 + (a3 * 8)) = a1;
-    *(float*)(m_Field14 + (a3 * 8) + 4) = a2;
-    return a3;
-}
-
-}
-
-// ============================================================================
 // [VERIFIED] pure3d::d3dPrimStream::vfunc_14 (0x00657AE0, 42 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Copies a three-value vertex into a buffer, writes a second value, and advances the primitive stream to the next vertex.
 // ============================================================================
 // bin: pc
@@ -217,7 +97,7 @@ namespace pure3d {
 class d3dBasePrimStream
 {
 public:
-    void NextVertex();
+    void sub_00657A00();
 };
 
 }
@@ -240,12 +120,12 @@ void Class_00657AE0::sub_00657AE0(int a1, int a2)
     dst[1] = src[1];
     dst[2] = src[2];
     *m_Field10 = a2;
-    ((pure3d::d3dBasePrimStream*)this)->NextVertex();
+    ((pure3d::d3dBasePrimStream*)this)->sub_00657A00();
 }
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimStream::vfunc_13 (0x00657B10, 56 B)
-// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Copies two three-value vertices into two buffers and advances the primitive stream to the next vertex.
 // ============================================================================
 // bin: pc
@@ -265,7 +145,7 @@ struct Unk_00657B10 {
 
 class d3dBasePrimStream {
   public:
-    void NextVertex();
+    void sub_00657A00();
 };
 
 class Class_00657B10 {
@@ -290,14 +170,14 @@ void Class_00657B10::sub_00657B10(int arg0, int arg1) {
     dst1->unk04 = src1->unk04;
     dst1->unk08 = src1->unk08;
 
-    ((d3dBasePrimStream *)this)->NextVertex();
+    ((d3dBasePrimStream *)this)->sub_00657A00();
 }
 
 } // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimStream::vfunc_12 (0x00657B50, 50 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // ============================================================================
 // bin: pc
 // va: 0x00657B50
@@ -323,7 +203,7 @@ class d3dPrimStream
 public:
     void vfunc_12(const Vector* position, const Vector2* uv);
     void vfunc_11(const Vector* position, unsigned int colour, const Vector2* uv);
-    void sub_00657A00();     // d3dBasePrimStream::NextVertex
+    void sub_00657A00();     // d3dBasePrimStream::sub_00657A00
     char m_pad00[0x8];
     Vector* m_Position;      // +0x08: where the vertex being written keeps each part
     int m_Field0C;
@@ -342,7 +222,7 @@ void d3dPrimStream::vfunc_12(const Vector* position, const Vector2* uv)
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimStream::vfunc_11 (0x00657B90, 59 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // ============================================================================
 // bin: pc
 // va: 0x00657B90
@@ -368,7 +248,7 @@ class d3dPrimStream
 public:
     void vfunc_12(const Vector* position, const Vector2* uv);
     void vfunc_11(const Vector* position, unsigned int colour, const Vector2* uv);
-    void sub_00657A00();     // d3dBasePrimStream::NextVertex
+    void sub_00657A00();     // d3dBasePrimStream::sub_00657A00
     char m_pad00[0x8];
     Vector* m_Position;      // +0x08: where the vertex being written keeps each part
     int m_Field0C;
@@ -388,7 +268,7 @@ void d3dPrimStream::vfunc_11(const Vector* position, unsigned int colour, const 
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimStream::vfunc_10 (0x00657BD0, 73 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Writes two vertex positions and a texture coordinate into the primitive stream, then advances to the next vertex.
 // ============================================================================
 // bin: pc
@@ -402,7 +282,7 @@ struct Vec2 { int u, v; };
 namespace pure3d {
     class d3dBasePrimStream {
     public:
-        void NextVertex();
+        void sub_00657A00();
         void sub_00657BD0(Vec3* v1, Vec3* v2, Vec2* v3);
         char m_pad00[0x8];
         Vec3* m_Field08; // +0x08
@@ -423,7 +303,7 @@ void pure3d::d3dBasePrimStream::sub_00657BD0(Vec3* v1, Vec3* v2, Vec2* v3)
     ptr2->y = v2->y;
     ptr2->z = v2->z;
     *m_Field14 = *v3;
-    NextVertex();
+    sub_00657A00();
 }
 
 // ============================================================================

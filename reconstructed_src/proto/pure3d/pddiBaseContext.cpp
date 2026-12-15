@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, pure3d/pddiBaseContext.cpp (19 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, pure3d/pddiBaseContext.cpp (18 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 19 of 20 functions matched (95.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 18 of 20 functions matched (90.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -1842,40 +1842,6 @@ int pddiBaseContext::vfunc_101(int a1)
     return ((a1 != 256) - 1) & (int)DAT_0042FC90;
 }
 
-}
-
-// ============================================================================
-// [VERIFIED] pure3d::pddiBaseContext::vfunc_102 (0x00262570, 14 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
-// ============================================================================
-// Same machine code as pure3d::pddiBaseContext::vfunc_101 (PC 0x00659EC0), which was matched first;
-// its addresses and names were swapped for this function's.
-// verify: python portal/verify.py reports/to_submit/pc_00262570.cpp --va 0x00262570 --bin pc
-// bin: pc
-// va: 0x00262570
-// what: Base context: says whether an extension is supported; only extension 0x100 is.
-// unit: the 2003 engine's pure3d library; /G6 per the pack
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `virtual bool __thiscall pddiBaseContext::VerifyExtension(unsigned int)`.
-
-namespace pure3d {
-class pddiBaseContext
-{
-public:
-    virtual bool VerifyExtension(unsigned int extension);
-};
-
-bool pddiBaseContext::VerifyExtension(unsigned int extension)
-{
-    switch (extension)
-    {
-    case 0x100:
-        return true;
-    }
-    return false;
-}
 }
 
 // ============================================================================

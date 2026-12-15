@@ -341,7 +341,7 @@ Vector_004420C0 Class_004420C0::sub_004420C0()
 
 // ============================================================================
 // [VERIFIED] GameObject::vfunc_30 (0x00442160, 239 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Builds an orientation from a direction with a forward fallback and an optional extra rotation.
 // ============================================================================
 // bin: pc
@@ -360,7 +360,7 @@ struct Vec3 {
 namespace math {
 struct Matrix {
     float m[16];
-    void Identity();
+    void sub_006608C0();
 };
 }
 
@@ -404,7 +404,7 @@ void Class_00442160::sub_00442160(float* a1)
         return;
     }
     math::Matrix m;
-    m.Identity();
+    m.sub_006608C0();
     ((Opaque*)((char*)&m))->sub_00660A30(m_Field30);
     m_Field34.sub_006614D0((Vec3*)((char*)&m), &m_Field34);
 }

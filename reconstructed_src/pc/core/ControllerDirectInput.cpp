@@ -1,7 +1,9 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerDirectInput.cpp (20 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerDirectInput.cpp (19 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: COMPLETE. All 20 functions are matched.
+// PROGRESS: 19 of 20 functions matched (95.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -794,51 +796,6 @@ public:
 };
 
 ControllerDirectInput::ControllerDirectInput() {}                  // building one is what makes the compiler write its tables and the thunk
-}
-
-// ============================================================================
-// [VERIFIED] core::ControllerDirectInput::vfunc_04 (0x006DDFE0, 22 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: DirectInput controller: asks its device (slot 5 of the COM interface at +0x25C) about the buffer at +0x1C; connected when it returns 0.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006DDFE0.cpp --va 0x006DDFE0 --bin pc
-// bin: pc
-// va: 0x006DDFE0
-// what: DirectInput controller: asks its device (slot 5 of the COM interface at +0x25C) about the buffer at +0x1C; connected when it returns 0.
-// unit: the 2003 engine's radcore library; /G7 (the /G6 row gives other bytes)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `virtual bool __thiscall radControllerDirectInput::IsConnected(void)`.
-
-namespace core {
-struct Class_006DDFE0_Device
-{
-    virtual long __stdcall vfunc_00() = 0;
-    virtual long __stdcall vfunc_01() = 0;
-    virtual long __stdcall vfunc_02() = 0;
-    virtual long __stdcall vfunc_03() = 0;
-    virtual long __stdcall vfunc_04() = 0;
-    virtual long __stdcall vfunc_05(void* state) = 0;
-};
-
-class ControllerDirectInput
-{
-public:
-    virtual bool IsConnected();
-    char m_pad04[0x18];
-    char m_Field1C[0x240];          // +0x1C
-    Class_006DDFE0_Device* m_Device; // +0x25C
-};
-
-bool ControllerDirectInput::IsConnected()
-{
-    if (m_Device->vfunc_05(m_Field1C) == 0)
-    {
-        return true;
-    }
-    return false;
-}
 }
 
 // ============================================================================

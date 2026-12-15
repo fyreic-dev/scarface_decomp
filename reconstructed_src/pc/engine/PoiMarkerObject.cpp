@@ -11,7 +11,7 @@
 
 // ============================================================================
 // [VERIFIED] PoiMarkerObject::vfunc_09 (0x005E7420, 263 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Deletes itself if a required handle expires, otherwise updates linked visibility and applies an offset position and translation matrix.
 // ============================================================================
 // bin: pc
@@ -22,7 +22,7 @@
 
 extern "C" void __fastcall sub_00444DE0(void*);
 struct Vec { float x,y,z; };
-namespace math { struct Matrix { float f[16]; void sub_006608C0(); void FillTranslate(const Vec&); }; }
+namespace math { struct Matrix { float f[16]; void sub_006608C0(); void sub_00660C90(const Vec&); }; }
 
 struct Unk_005E7420 {
 virtual void v0();
@@ -87,7 +87,7 @@ extern "C" void __fastcall sub_005E7420(Unk_005E7420* self, void*, int unused) {
  ((Helper*)self)->sub_005E7100(&v);
  m.sub_006608C0();
  v.x += self->unkb8; v.y += self->unkbc; v.z += self->unkc0;
- m.FillTranslate(v);
+ m.sub_00660C90(v);
  if (sub_00443A00(self->unkac)) sub_00443A00(self->unkac)->v32(m);
  self->v29(v);
 }

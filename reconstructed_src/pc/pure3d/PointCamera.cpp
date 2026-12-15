@@ -46,7 +46,7 @@ PointCamera* PointCamera::vfunc_03(int a1)
 
 // ============================================================================
 // [VERIFIED] pure3d::PointCamera::vfunc_30 (0x0068BA30, 415 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Rebuilds view and inverse matrices from position, target, up vector, and roll, choosing a fallback up axis and incrementing a version.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0068BA30.cpp --va 0x0068BA30 --bin pc --match sub_0068BA30@Self
@@ -61,7 +61,7 @@ Vec3&operator=(const Vec3&v){x=v.x;y=v.y;z=v.z;return*this;}void sub_00660640();
  float dot(const Vec3&b)const{return z*b.z+y*b.y+x*b.x;}};
 namespace math {struct Matrix{
  float m[16];
- void Identity();
+ void sub_006608C0();
  void sub_00660D10(const Vec3&,const Vec3&);
  void sub_00660A30(float);
  void sub_006614D0(const Matrix*,const Matrix*);
@@ -75,7 +75,7 @@ struct Self{
 };
 void Self::sub_0068BA30(){
  if(!dirty){
-  math::Matrix a;a.Identity();
+  math::Matrix a;a.sub_006608C0();
   Vec3 v;
   v.x=target.x-pos.x;v.y=target.y-pos.y;v.z=target.z-pos.z;
   v.sub_00660640();
@@ -91,7 +91,7 @@ void Self::sub_0068BA30(){
     a.sub_00660D10(v,Vec3(1,DAT_0072F994,DAT_0072F994));
    }
   }else a.sub_00660D10(v,up);
-  math::Matrix b;b.Identity();
+  math::Matrix b;b.sub_006608C0();
   b.sub_00660A30(roll);
   world.sub_006614D0(&b,&a);
   *(Vec3*)&world.m[12]=pos;

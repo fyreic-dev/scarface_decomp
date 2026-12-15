@@ -1,156 +1,17 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerInputPointDirectInput.cpp (14 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerInputPointDirectInput.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: COMPLETE. All 14 functions are matched.
+// PROGRESS: 10 of 14 functions matched (71.43%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
 
 // ============================================================================
-// [VERIFIED] core::ControllerInputPointDirectInput::vfunc_11 (0x006DD1C0, 17 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: DirectInput input point: stores the range (minimum at +0x24, maximum at +0x28).
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006DD1C0.cpp --va 0x006DD1C0 --bin pc
-// bin: pc
-// va: 0x006DD1C0
-// what: DirectInput input point: stores the range (minimum at +0x24, maximum at +0x28).
-// unit: the 2003 engine's radcore library; same text under both PC rows
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `virtual void __thiscall radControllerInputPointDirectInput::SetRange(float, float)`.
-
-namespace core {
-class ControllerInputPointDirectInput
-{
-public:
-    virtual void SetRange(float minimum, float maximum);
-    virtual void iInitialize(unsigned int index, unsigned int type);
-    float sub_006DD2D0(int a1, unsigned int a2);
-    char m_pad04[0xC];
-    unsigned int m_Field10; // +0x10
-    float m_Field14;        // +0x14
-    char m_pad18[0xC];
-    float m_Field24;        // +0x24
-    float m_Field28;        // +0x28
-};
-
-void ControllerInputPointDirectInput::SetRange(float minimum, float maximum)
-{
-    m_Field24 = minimum;
-    m_Field28 = maximum;
-}
-}
-
-// ============================================================================
-// [VERIFIED] core::ControllerInputPointDirectInput::vfunc_12 (0x006DD1E0, 29 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Writes the input point's range (+0x24 and +0x28) to the two pointers given, each only when it is not null.
-// ============================================================================
-// bin: pc
-// va: 0x006DD1E0
-// what: Writes the input point's range (+0x24 and +0x28) to the two pointers given, each only when it is not null.
-// tool: claude-haiku
-// how: read
-// verify: python portal/verify.py reports/to_submit/pc_006DD1E0.cpp --va 0x006DD1E0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match '?GetRange@' --size 29
-
-// origin-what: Writes the input point's range (+0x24 and +0x28) to the two pointers given, each only when it is not null.
-// origin-tool: the portal's starter code, named by claude-fable-5-2
-
-// core::ControllerInputPointDirectInput::GetRange (PC 0x006DD1E0, 29 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void GetRange(float*, float*)`). The argument and member types below are stand-ins read from
-// this function's own instructions, not that declaration's.
-
-namespace core {
-
-class ControllerInputPointDirectInput {
-  public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual int GetRange(int a1, int a2);
-};
-
-struct Unk_006DD1E0 {
-    char pad_00[0x24]; /* off 0x0 */
-    int unk24;         /* off 0x24 */
-    int unk28;         /* off 0x28 */
-};
-
-struct Unk_006DD1E0_2 {
-    int unk00; /* off 0x0 */
-};
-
-int ControllerInputPointDirectInput::GetRange(int a1, int a2) {
-    Unk_006DD1E0 *self = (Unk_006DD1E0 *)this;
-
-    if (a1) {
-        ((Unk_006DD1E0_2 *)a1)->unk00 = self->unk24;
-    }
-    if (a2) {
-        ((Unk_006DD1E0_2 *)a2)->unk00 = self->unk28;
-    }
-    return a2;
-}
-
-} // namespace core
-
-// ============================================================================
-// [VERIFIED] core::ControllerInputPointDirectInput::vfunc_06 (0x006DD200, 64 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: DirectInput input point: stores the tolerance at +0x20, clamped to 0..1.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006DD200.cpp --va 0x006DD200 --bin pc
-// bin: pc
-// va: 0x006DD200
-// what: DirectInput input point: stores the tolerance at +0x20, clamped to 0..1.
-// unit: the 2003 engine's radcore library; same text under both PC rows
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `virtual void __thiscall radControllerInputPointDirectInput::SetTolerance(float)`.
-
-namespace core {
-class ControllerInputPointDirectInput
-{
-public:
-    virtual void SetTolerance(float tolerance);
-    char m_pad04[0x1C];
-    float m_Field20; // +0x20
-};
-
-void ControllerInputPointDirectInput::SetTolerance(float tolerance)
-{
-    if (tolerance < 0.0f)
-    {
-        m_Field20 = 0.0f;
-    }
-    else if (tolerance > 1.0f)
-    {
-        m_Field20 = 1.0f;
-    }
-    else
-    {
-        m_Field20 = tolerance;
-    }
-}
-}
-
-// ============================================================================
 // [VERIFIED] core::ControllerInputPointDirectInput::vfunc_15 (0x006DD240, 140 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // ============================================================================
 // bin: pc
 // va: 0x006DD240
@@ -174,7 +35,7 @@ public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     bool ApplyInput(int id, int raw, int time);
-    float CalculateNewValue(float old, int raw);
+    float sub_006DD2D0(float old, int raw);
     char m_pad04[0xC];
     int m_Id;          // +0x10
     float m_Value;     // +0x14
@@ -193,7 +54,7 @@ public:
 bool ControllerInputPointDirectInput::ApplyInput(int id, int raw, int time)
 {
     if (id == m_Id) {
-        float value = CalculateNewValue(m_Value, raw);
+        float value = sub_006DD2D0(m_Value, raw);
         if (m_Kind == 1 || value != m_Value) {
             m_Value = value;
             m_Field18 = 0;
@@ -415,7 +276,7 @@ float ControllerInputPointDirectInput::vfunc_10(int a1)
 
 // ============================================================================
 // [VERIFIED] core::ControllerInputPointDirectInput::vfunc_05 (0x006DD470, 366 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // ============================================================================
 // bin: pc
 // va: 0x006DD470
@@ -423,7 +284,7 @@ float ControllerInputPointDirectInput::vfunc_10(int a1)
 // what: letter (with another name when the axis is relative, kind 1), a slider, a button or key, a hat.
 // tool: Claude Fable 5.2
 
-// core::ControllerInputPointDirectInput::GetType (PC 0x006DD470, 366 bytes)
+// sub_006DD470 (PC 0x006DD470, 366 bytes)
 #include <string.h>
 
 // DirectInput's object GUIDs ({A36D02E0..F2-C9F3-11CF-BFC7-444553540000} and the ones beside them).
@@ -488,43 +349,6 @@ const char* ControllerInputPointDirectInput::GetType()
     return "Unknown";
 }
 
-}
-
-// ============================================================================
-// [VERIFIED] core::ControllerInputPointDirectInput::vfunc_14 (0x006DD5E0, 31 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: DirectInput input point set-up: keeps the first value at +0x10 and stores what helper 0x006DD2D0 returns for (0, second value) at +0x14.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006DD5E0.cpp --va 0x006DD5E0 --bin pc
-// bin: pc
-// va: 0x006DD5E0
-// what: DirectInput input point set-up: keeps the first value at +0x10 and stores what helper 0x006DD2D0 returns for (0, second value) at +0x14.
-// unit: the 2003 engine's radcore library
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `virtual void __thiscall radControllerInputPointDirectInput::iInitialize(unsigned int, unsigned int)`.
-
-namespace core {
-class ControllerInputPointDirectInput
-{
-public:
-    virtual void SetRange(float minimum, float maximum);
-    virtual void iInitialize(unsigned int index, unsigned int type);
-    float sub_006DD2D0(int a1, unsigned int a2);
-    char m_pad04[0xC];
-    unsigned int m_Field10; // +0x10
-    float m_Field14;        // +0x14
-    char m_pad18[0xC];
-    float m_Field24;        // +0x24
-    float m_Field28;        // +0x28
-};
-
-void ControllerInputPointDirectInput::iInitialize(unsigned int index, unsigned int type)
-{
-    m_Field10 = index;
-    m_Field14 = sub_006DD2D0(0, type);
-}
 }
 
 // ============================================================================

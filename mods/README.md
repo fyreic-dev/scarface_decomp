@@ -46,4 +46,4 @@ Read from the PC game's code (1.00.2). The functions named here are not matched 
   model (`0x004B0250`) never checks its free list (103 entries, set up by `0x004B1220`).
 
 Function names used in the removed plug-in's notes followed the 2003 Hit & Run reference pack
-(`hnr-src-2003`, [PROVENANCE.md](../docs/PROVENANCE.md)).
+(`hnr-src-2003`), which the project withdrew on 15 December 2026 ([PROVENANCE.md](../docs/PROVENANCE.md)).

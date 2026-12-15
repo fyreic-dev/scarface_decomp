@@ -143,7 +143,7 @@ int ScriptReader::vfunc_06() {
 
 // ============================================================================
 // [VERIFIED] fight::ScriptReader::vfunc_07 (0x00646FE0, 358 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Enters the named script structure, updates its nesting path, and checks for an existing record, or reports a mismatch and advances the token.
 // ============================================================================
 // bin: pc
@@ -164,13 +164,13 @@ struct ScriptReader {
     int m21c;
     char m220[0x100];
     unsigned char m320;
-    void LoadUntilStruct();
+    void sub_00646E20();
 void sub_00646FE0(const char*);
 int sub_00646760(char*);
 int sub_006466F0(char*);
-    static int LoadToken(void* a, void* b, char* c, int d);
+    static int sub_00645DF0(void* a, void* b, char* c, int d);
 };
-void StrCat(char* dst, int n, const char* src);
+void sub_00649520(char* dst, int n, const char* src);
 }
 extern "C" char DAT_00733980[];
 extern "C" char DAT_00766B54[];
@@ -185,17 +185,17 @@ extern "C" unsigned __cdecl strlen(const char*);
 void choreo::ScriptReader::sub_00646FE0(const char*arg){
 ScriptReader*self=this;
     using namespace choreo;
-    self->LoadUntilStruct();
+    self->sub_00646E20();
     if (self->m10) return;
     if(self->m118!=2 || strcmp(self->m11c,arg)!=0)goto L110;
     self->m21c++;
     {
         register char* d = self->m220;
         unsigned len=strlen(d);
-        if (len) StrCat(d, 0x100, DAT_00733980);
-        StrCat(d,0x100,arg);
+        if (len) sub_00649520(d, 0x100, DAT_00733980);
+        sub_00649520(d,0x100,arg);
         self->m320 = 0;
-        self->m118 = ScriptReader::LoadToken(self->m8, &self->mC, self->m11c, 0x100);
+        self->m118 = ScriptReader::sub_00645DF0(self->m8, &self->mC, self->m11c, 0x100);
         void* u;
         int idx = self->sub_00646760(d);
         if (idx >= 0) {
@@ -211,7 +211,7 @@ ScriptReader*self=this;
     }
 L110:
     sub_006465A0(self, DAT_007662A4, self->m11c, arg);
-    self->m118 = ScriptReader::LoadToken(self->m8, &self->mC, self->m11c, 0x100);
+    self->m118 = ScriptReader::sub_00645DF0(self->m8, &self->mC, self->m11c, 0x100);
 }
 
 // ============================================================================
@@ -256,7 +256,7 @@ void ScriptReader::vfunc_09()
 
 // ============================================================================
 // [VERIFIED] fight::ScriptReader::vfunc_11 (0x006476E0, 737 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Registers a named string destination, copies a matching script value into it, and records its line or reports a parse error.
 // ============================================================================
 // bin: pc
@@ -271,13 +271,13 @@ int __cdecl strcmp(const char*,const char*);
 extern char DAT_00733980[],DAT_00766CE0[],DAT_00766CB8[],DAT_00766C7C[],DAT_00766AC8[],DAT_00766A50[],DAT_007662A4[];
 }
 namespace choreo {
-void __cdecl StrSet(char*,int,const char*);
-void __cdecl StrCat(char*,int,const char*);
+void __cdecl sub_006494F0(char*,int,const char*);
+void __cdecl sub_00649520(char*,int,const char*);
 struct Record{int scope;char name[256];char*dest;int capacity;int*line;bool found;char pad[3];};
 struct ScriptReader{
  char pad0[0xc];int line;bool done;char pad11[0x107];int token;char text[256];int scope;char prefix[256];bool context;char pad321[0x4a50-0x321];int count,max;Record records[64];
  int sub_00646760(const char*);int sub_006466F0(const char*);
- void SetErrorString(const char*);void NextToken();
+ void sub_00646560(const char*);void sub_00646530();
  void sub_006476E0(const char*,char*,int,int*);
 };
 }
@@ -286,45 +286,45 @@ extern "C" void __cdecl sub_006465A0(choreo::ScriptReader*,const char*,...);
 void choreo::ScriptReader::sub_006476E0(const char*name,char*dest,int capacity,int*lineOut){
  struct Work{unsigned length;char path[256];}w;
  if(done)return;
- StrSet(w.path,256,prefix);
+ sub_006494F0(w.path,256,prefix);
  w.length=strlen(w.path);
- if(w.length)StrCat(w.path,256,DAT_00733980);
- StrCat(w.path,256,name);
+ if(w.length)sub_00649520(w.path,256,DAT_00733980);
+ sub_00649520(w.path,256,name);
  int index=sub_00646760(w.path);
  if(index>=0){unsigned id=*(unsigned*)((char*)this+0x644+index*0x208);sub_006465E0(this,id,DAT_00766CE0,w.path);return;}
  index=sub_006466F0(w.path);
  if(index>=0){unsigned id=*(unsigned*)((char*)this+0x434+index*0x10c);sub_006465E0(this,id,DAT_00766CE0,w.path);return;}
- if(count>=64){SetErrorString(DAT_00766CB8);return;}
+ if(count>=64){sub_00646560(DAT_00766CB8);return;}
  Record*r=&records[count];
  r->scope=scope;
- StrSet(r->name,256,name);
+ sub_006494F0(r->name,256,name);
  r->dest=dest;r->capacity=capacity;r->line=lineOut;r->found=false;
  int oldMax=max;
  ++count;if(oldMax<count)max=count;
  if(!context){
  if(token==4){
- StrSet(dest,capacity,text);
+ sub_006494F0(dest,capacity,text);
  if(r->line)*r->line=line;
- r->found=true;NextToken();return;
+ r->found=true;sub_00646530();return;
  }
- if(token!=5){sub_006465A0(this,DAT_00766C7C,text);NextToken();return;}
- NextToken();context=true;
+ if(token!=5){sub_006465A0(this,DAT_00766C7C,text);sub_00646530();return;}
+ sub_00646530();context=true;
  }
  if(token==2&&strcmp(text,name)==0){
- NextToken();
- if(token!=4){sub_006465A0(this,DAT_00766AC8,text);NextToken();return;}
- StrSet(dest,capacity,text);
+ sub_00646530();
+ if(token!=4){sub_006465A0(this,DAT_00766AC8,text);sub_00646530();return;}
+ sub_006494F0(dest,capacity,text);
  if(r->line)*r->line=line;
- r->found=true;NextToken();
+ r->found=true;sub_00646530();
  if(token!=9)sub_006465A0(this,DAT_00766A50,text);
- NextToken();return;
+ sub_00646530();return;
  }
  sub_006465A0(this,DAT_007662A4,text,name);
 }
 
 // ============================================================================
 // [VERIFIED] fight::ScriptReader::vfunc_12 (0x006479D0, 487 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Queues a scoped float reference, resolves existing or numeric values when possible, and records an error beyond 64 pending requests.
 // ============================================================================
 // bin: pc
@@ -337,27 +337,27 @@ extern "C" char DAT_00766D4C[],DAT_00733980[],DAT_00766D24[];
 extern "C" unsigned __cdecl strlen(const char*);
 extern "C" __declspec(dllimport) double __cdecl atof(const char*);
 namespace choreo{
- void StrSet(char*,unsigned,const char*);void StrCat(char*,unsigned,const char*);
+ void sub_006494F0(char*,unsigned,const char*);void sub_00649520(char*,unsigned,const char*);
  struct Request{int scope;char name[256];float*out;int*line;bool ready;char pad[3];};
  struct ScriptReader{
   char p0[12];int line;bool failed;char error[256];char p111[3];int errorLine,type;char token[256];int scope;char prefix[256];bool quoted;char p321[0x327];int count,max;Request requests[64];
   void sub_006479D0(const char*,float*,int*);
-  int sub_00646760(const char*);int sub_006466F0(const char*);void NextToken();
+  int sub_00646760(const char*);int sub_006466F0(const char*);void sub_00646530();
  };
 }
 extern "C" void sub_006465E0(choreo::ScriptReader*,int,const char*,...);
 void choreo::ScriptReader::sub_006479D0(const char*name,float*out,int*outLine){
  struct Loc{unsigned len;char text[256];}q;
  if(failed)return;
- if(count>=64){StrSet(error,256,DAT_00766D4C);failed=true;errorLine=line;return;}
+ if(count>=64){sub_006494F0(error,256,DAT_00766D4C);failed=true;errorLine=line;return;}
  Request*r=&requests[count];
- r->scope=scope;StrSet(r->name,256,name);
+ r->scope=scope;sub_006494F0(r->name,256,name);
  r->out=out;r->line=outLine;r->ready=false;
  ++count;if(max<count)max=count;
- StrSet(q.text,256,prefix);
+ sub_006494F0(q.text,256,prefix);
  q.len=strlen(q.text);
- if(q.len)StrCat(q.text,256,DAT_00733980);
- StrCat(q.text,256,name);
+ if(q.len)sub_00649520(q.text,256,DAT_00733980);
+ sub_00649520(q.text,256,name);
  int i=sub_00646760(q.text);
  if(i>=0){sub_006465E0(this,*(int*)((char*)this+i*0x208+0x644),DAT_00766D24,q.text);return;}
  i=sub_006466F0(q.text);
@@ -368,7 +368,7 @@ void choreo::ScriptReader::sub_006479D0(const char*name,float*out,int*outLine){
  if(!quoted&&type==3){
   *r->out=(float)atof(token);
   if(r->line)*r->line=line;
-  r->ready=true;NextToken();
+  r->ready=true;sub_00646530();
  }
 }
 

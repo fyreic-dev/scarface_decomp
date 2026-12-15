@@ -490,7 +490,7 @@ extern "C" void __fastcall sub_00643550(char* self, int edx_unused, int a4)
 
 // ============================================================================
 // [VERIFIED] UpperBodyAnimStateCondition::vfunc_11 (0x006435E0, 117 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Validates a record ID, opens the appropriate section and reads its contents.
 // ============================================================================
 // bin: pc
@@ -518,7 +518,7 @@ public:
   virtual void v0c() = 0;
   virtual void v0d() = 0;
   virtual bool v0e() = 0;
-  void HandleError();
+  void sub_00646620();
 };
 }
 
@@ -551,7 +551,7 @@ bool Self::sub_006435E0(choreo::ScriptReader* r) {
   }
   this->s0c(r);
   r->v08();
-  r->HandleError();
+  r->sub_00646620();
 }
 
 // ============================================================================

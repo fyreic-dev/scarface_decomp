@@ -144,7 +144,7 @@ bool Class_00648340::sub_00648340(int a1, int a2)
 
 // ============================================================================
 // [VERIFIED] fight::Bank::vfunc_13 (0x006483A0, 260 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Parses a named declaration, grows its buffer, clears and reads an optional nested list, and returns the reader's error result.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_006483A0.cpp --va 0x006483A0 --bin pc --match sub_006483A0@Obj
@@ -156,7 +156,7 @@ bool Class_00648340::sub_00648340(int a1, int a2)
 
 namespace choreo{struct ScriptReader{
 virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual bool valid();virtual void v5();virtual void v6();virtual void begin(int);virtual void end();virtual void v9();virtual void v10();virtual void readString(int,char*,int,int);virtual void readFloat(int,float*,int);
-bool sub_00647E00(int);bool HandleError();
+bool sub_00647E00(int);bool sub_00646620();
 };}
 extern "C" int DAT_00830868,DAT_0083086c,DAT_007eba78,DAT_007eba7c,DAT_007eba80,DAT_007eba84;
 struct List{char pad[12];void sub_00643EC0();void sub_006448F0(int,choreo::ScriptReader*);};
@@ -180,6 +180,6 @@ list.sub_00643EC0();
 if(r->valid()&&r->sub_00647E00(DAT_0083086c))list.sub_006448F0(DAT_007eba80,r);
 sub_00645A20(r,-1);
 r->end();
-return r->HandleError();
+return r->sub_00646620();
 }
 

@@ -224,7 +224,7 @@ void GameMemorySegmentCollection::vfunc_05(void* address)
 
 // ============================================================================
 // [VERIFIED] GameMemorySegmentCollection::vfunc_06 (0x0043C350, 107 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Checks whether an address lies within the element storage following the aligned metadata area of an allocated block.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0043C350.cpp --va 0x0043C350 --bin pc --match sub_0043C350@C
@@ -234,17 +234,17 @@ void GameMemorySegmentCollection::vfunc_05(void* address)
 // tool: gpt-6.1-sol
 // how: read
 
-extern "C" unsigned __cdecl radMemoryRoundUp(unsigned,unsigned);
+extern "C" unsigned __cdecl sub_006DEBB0(unsigned,unsigned);
 struct C{
 char pad[16];unsigned base,count,stride,align;
-__forceinline unsigned begin(){unsigned b=base; return b+radMemoryRoundUp(count*8,align);}
+__forceinline unsigned begin(){unsigned b=base; return b+sub_006DEBB0(count*8,align);}
 bool sub_0043C350(unsigned a);
 };
 bool C::sub_0043C350(unsigned a){
 if(!base)return false;
 if(a>=begin()){
 unsigned b=base;
-unsigned r=radMemoryRoundUp(count*8,align);
+unsigned r=sub_006DEBB0(count*8,align);
 if(a<b+r+stride*count)return true;
 }
 return false;
@@ -343,7 +343,7 @@ int GameMemorySegmentCollection::vfunc_14() {
 
 // ============================================================================
 // [VERIFIED] GameMemorySegmentCollection::vfunc_15 (0x0043C4E0, 45 B)
-// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Computes the total byte size for this object's entries, rounding each entry to alignment.
 // ============================================================================
 // bin: pc
@@ -353,7 +353,7 @@ int GameMemorySegmentCollection::vfunc_14() {
 // how: read
 // verify: python portal/verify.py reports/to_submit/pc_0043C4E0.cpp --va 0x0043C4E0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_15@GameMemorySegmentCollection@@|vfunc_15@GameMemorySegmentCollection@' --size 45
 
-extern "C" int __cdecl radMemoryRoundUp(int, int);
+extern "C" int __cdecl sub_006DEBB0(int, int);
 
 class Class_0043C4E0 {
   public:
@@ -367,7 +367,7 @@ class Class_0043C4E0 {
 
 int Class_0043C4E0::sub_0043C4E0() {
     int value = m_Field10;
-    int rounded = radMemoryRoundUp(m_Field14 << 3, m_Field1C);
+    int rounded = sub_006DEBB0(m_Field14 << 3, m_Field1C);
     return rounded + (m_Field18 * m_Field14) + value;
 }
 

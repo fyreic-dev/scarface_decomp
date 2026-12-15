@@ -240,7 +240,7 @@ bool Class_0068AE30::sub_0068AE30(const char* s)
 
 // ============================================================================
 // [VERIFIED] pure3d::TargaHandler::vfunc_04 (0x0068AF80, 553 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Creates or reuses a stream, loads an asset by type, assigns its name, inserts it into a container, and completes the request.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0068AF80.cpp --va 0x0068AF80 --bin pc --match sub_0068AF80@Obj
@@ -294,7 +294,7 @@ virtual void attach(void*);
 struct Filename {char name[256];Asset*stream;int pad;int allocation;};
 struct Container{Container* sub_006E9970(int);void sub_006E9A10(int,Asset*);};
 struct radLoadUpdatableRequest{
- Asset* sub_0041EF40();void SetStream(Asset*);void sub_006EB4B0(Container*);
+ Asset* sub_0041EF40();void sub_006EB4E0(Asset*);void sub_006EB4B0(Container*);
 };
 struct Stream:Asset{Stream* sub_006EAEE0(Filename*,radLoadUpdatableRequest*,int);};
 struct Desc{void* vtable;Asset* result;int a[5];Desc(){vtable=DAT_0076A4B0;result=0;for(int i=0;i<5;i++)a[i]=0;}};
@@ -311,7 +311,7 @@ void Obj::sub_0068AF80(Filename* filename,radLoadUpdatableRequest* request){
  if(!stream){
  stream=(Asset*)sub_006E97E0(68,1);
  if(stream)stream=((Stream*)stream)->sub_006EAEE0(filename,request,1);else stream=0;
- request->SetStream(stream);
+ request->sub_006EB4E0(stream);
  }
  filename->stream=stream;stream->add();
  char name[256];

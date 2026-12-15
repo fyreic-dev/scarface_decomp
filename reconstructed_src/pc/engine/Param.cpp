@@ -44,7 +44,7 @@ Param* Param::vfunc_03(int a1)
 
 // ============================================================================
 // [VERIFIED] fight::Param::vfunc_11 (0x006434A0, 175 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Checks the reader's name against the expected ID before loading the named record.
 // ============================================================================
 // bin: pc
@@ -59,7 +59,7 @@ namespace choreo {struct ScriptReader{
  virtual bool ready();virtual const char* name();virtual void v6();
  virtual void start(const char*);virtual void end();virtual void v9();virtual void v10();
  virtual void read(int,char*,int,int);
- bool HandleError();
+ bool sub_00646620();
 };}
 struct Obj{
  virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();
@@ -74,6 +74,6 @@ bool Obj::sub_006434A0(choreo::ScriptReader* r){
  r->start(n);
  __declspec(align(8)) char buffer[256]="";
  r->read(DAT_007EB870,buffer,256,0);
- setName(buffer);read(r);r->end();return r->HandleError();
+ setName(buffer);read(r);r->end();return r->sub_00646620();
 }
 

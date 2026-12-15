@@ -619,7 +619,7 @@ void Class_00438590::sub_00438590(void)
 
 // ============================================================================
 // [VERIFIED] FETextObject::vfunc_39 (0x00438800, 155 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Converts text into a 512-unit Unicode buffer with an optional fallback, then passes it to the text setter when allowed.
 // ============================================================================
 // bin: pc
@@ -633,7 +633,7 @@ extern "C" bool __cdecl sub_00438DB0(const char *, unsigned short *, int);
 extern "C" char DAT_0072FC64[];
 
 namespace p3d {
-int __cdecl AsciiToUnicode(const char *, unsigned short *, int);
+int __cdecl sub_006763A0(const char *, unsigned short *, int);
 }
 
 class Class_004384D0 {
@@ -671,10 +671,10 @@ void Class_00438800::sub_00438800(const char *text, int unused, bool flag) {
     f.len = strlen(text);
     if (f.len) {
         if (!sub_00438DB0(text, f.buf, 0x200) && !flag) {
-            p3d::AsciiToUnicode((const char *)DAT_0072FC64, f.buf, 0x200);
+            p3d::sub_006763A0((const char *)DAT_0072FC64, f.buf, 0x200);
         }
     } else {
-        p3d::AsciiToUnicode(text, f.buf, 0x200);
+        p3d::sub_006763A0(text, f.buf, 0x200);
     }
     ((Class_004384D0 *)this)->sub_004384D0(f.buf, flag);
 }

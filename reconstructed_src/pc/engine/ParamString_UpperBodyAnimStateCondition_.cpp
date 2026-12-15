@@ -109,7 +109,7 @@ template <> bool fight::ParamString<UpperBodyAnimStateCondition>::vfunc_02(int a
 
 // ============================================================================
 // [VERIFIED] fight::ParamString<UpperBodyAnimStateCondition>::vfunc_04 (0x00643870, 103 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Fills a zeroed 1024-byte buffer from a script reader, passes it to a virtual handler if no error, then reports it.
 // ============================================================================
 // bin: pc
@@ -117,7 +117,7 @@ template <> bool fight::ParamString<UpperBodyAnimStateCondition>::vfunc_02(int a
 // what: Fills a zeroed 1024-byte buffer from a script reader, passes it to a virtual handler if no error, then reports it.
 // how: read
 // tool: glm
-// sub_00643870 v1.00 - thiscall method: 0x400 aligned zeroed buffer, two vcalls, HandleError
+// sub_00643870 v1.00 - thiscall method: 0x400 aligned zeroed buffer, two vcalls, sub_00646620
 namespace choreo {
     class ScriptReader {
     public:
@@ -135,7 +135,7 @@ namespace choreo {
         virtual void vfunc_11(int a, char* b, int c, int d);
         char pad[0x0c];
         char b10;          // 0x10
-        void HandleError();
+        void sub_00646620();
     };
 }
 
@@ -157,7 +157,7 @@ void T::sub_00643870(int a1, choreo::ScriptReader* a2) {
     if (!a2->b10) {
         vfunc_05(a1, buf);
     }
-    a2->HandleError();
+    a2->sub_00646620();
 }
 
 // ============================================================================

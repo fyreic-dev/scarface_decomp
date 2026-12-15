@@ -40,7 +40,7 @@ int NISCharacterPositionTrack::vfunc_08(int a1)
 
 // ============================================================================
 // [VERIFIED] NISCharacterPositionTrack::vfunc_20 (0x00599030, 111 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Rotates a negative-Z direction by the stored angle in radians, applies an orientation transform using the saved position and returns zero.
 // ============================================================================
 // bin: pc
@@ -52,7 +52,7 @@ int NISCharacterPositionTrack::vfunc_08(int a1)
 struct Vec { float x, y, z; };
 
 namespace choreo {
-    void __cdecl RotateYVector(float angle, Vec* v);
+    void __cdecl sub_004BEC90(float angle, Vec* v);
 }
 
 extern "C" void __cdecl sub_00590270(void* a, void* b, void* c, int d);
@@ -71,7 +71,7 @@ int Self::sub_00599030(int unused)
     Vec tmp = m18;
     float angle = m24 * 0.017453292f;
     Vec dir = { 0.0f, 0.0f, -1.0f };
-    choreo::RotateYVector(angle, &dir);
+    choreo::sub_004BEC90(angle, &dir);
     sub_00590270((char*)this + 0x14, &tmp, &dir, m28);
     return 0;
 }
