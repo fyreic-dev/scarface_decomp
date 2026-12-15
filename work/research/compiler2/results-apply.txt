@@ -1,0 +1,68 @@
+=== apply_xb_00098BE0 /G6 rc=0
+-- ?Random@Script@@YAMHHPAPBD@Z (2 ins)
+   call _sub_0009A620
+   ret 0
+=== apply_xb_00098BE0 /G7 rc=0
+-- ?Random@Script@@YAMHHPAPBD@Z (2 ins)
+   call _sub_0009A620
+   ret 0
+=== apply_xb_0015C6C0 /G6 rc=0
+-- ?CameraObject_GetFOVDegrees@Script@@YAMPAVClass_001527E0@@HPAPBD@Z (3 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   call ?sub_001527E0@Class_001527E0@@QAEMXZ ; Class_001527E0::sub_001527E0
+   ret 0
+=== apply_xb_0015C6C0 /G7 rc=0
+-- ?CameraObject_GetFOVDegrees@Script@@YAMPAVClass_001527E0@@HPAPBD@Z (3 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   call ?sub_001527E0@Class_001527E0@@QAEMXZ ; Class_001527E0::sub_001527E0
+   ret 0
+=== apply_xb_001EE240 /G6 rc=0
+-- ?StatePropObject_GetCurrentHealth@Script@@YAMPAVClass_001EEEF0@@HPAPBD@Z (3 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   call ?sub_001EEEF0@Class_001EEEF0@@QAEMXZ ; Class_001EEEF0::sub_001EEEF0
+   ret 0
+=== apply_xb_001EE240 /G7 rc=0
+-- ?StatePropObject_GetCurrentHealth@Script@@YAMPAVClass_001EEEF0@@HPAPBD@Z (3 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   call ?sub_001EEEF0@Class_001EEEF0@@QAEMXZ ; Class_001EEEF0::sub_001EEEF0
+   ret 0
+=== apply_xb_00260660 /G6 rc=0
+-- ?vfunc_11@AmbientLight@pure3d@@UAEXH@Z (6 ins)
+   mov ecx, DWORD PTR [ecx+16]
+   mov eax, DWORD PTR _DAT_00492F00
+   mov edx, DWORD PTR [eax]
+   push ecx
+   push eax 00 call DWORD PTR [edx+176]
+   ret 4
+=== apply_xb_00260660 /G7 rc=0
+-- ?vfunc_11@AmbientLight@pure3d@@UAEXH@Z (6 ins)
+   mov ecx, DWORD PTR [ecx+16]
+   mov eax, DWORD PTR _DAT_00492F00
+   mov edx, DWORD PTR [eax]
+   push ecx
+   push eax 00 call DWORD PTR [edx+176]
+   ret 4
+=== apply_xb_00292320 /G6 rc=0
+-- ?vfunc_07@d3dDevice@pure3d@@UAEMH@Z (15 ins)
+   test eax, eax
+   je SHORT $L305
+   mov ecx, DWORD PTR [esi+16]
+   push ecx
+   mov ecx, eax
+   call ?sub_0029B080@Class_0029B080@@QAEMH@Z ; Class_0029B080::sub_0029B080
+   pop esi
+   ret 4 00 fld DWORD PTR __real@00000000
+   pop esi
+   ret 4
+=== apply_xb_00292320 /G7 rc=0
+-- ?vfunc_07@d3dDevice@pure3d@@UAEMH@Z (15 ins)
+   test eax, eax
+   je SHORT $L305
+   mov ecx, DWORD PTR [esi+16]
+   push ecx
+   mov ecx, eax
+   call ?sub_0029B080@Class_0029B080@@QAEMH@Z ; Class_0029B080::sub_0029B080
+   pop esi
+   ret 4 00 fld DWORD PTR __real@00000000
+   pop esi
+   ret 4
