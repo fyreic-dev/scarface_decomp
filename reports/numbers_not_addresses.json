@@ -751,6 +751,12 @@
    "va": "0x004386C0",
    "value": "0x00FFFFFF",
    "why": "A 24-bit colour mask, not an address: `and ecx, 0xffffff` keeps the RGB part of a colour before the alpha byte is put back."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x005A36B0",
+   "value": "0x00640000",
+   "why": "A packed byte, not an address: `and ecx, 0xFF64FFFF; or ecx, 0x00640000` sets byte 2 of a packed word to 0x64 (100) through a variable, in GenericWeaponHUD::vfunc_54 (docs/COMPILER_NOTES.md, the research swarm section, floats R17)."
   }
  ]
 }
