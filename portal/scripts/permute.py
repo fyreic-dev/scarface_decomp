@@ -54,6 +54,10 @@ well and now and then a little worse, and goes back to the best so far after 60 
 try in three starts from the best so far itself, or from the file as it was given, so the moves that reshape
 a function still meet it whole.
 
+Each round's variants (--batch, default 8) are checked together with agent.check_many: one cl.exe start per
+flag set compiles them all, in --jobs groups at once, and a text already scored is not compiled again. The
+verdict and score of each are the ones `agent.py check` gives for it alone.
+
 The best file goes to work/<name>.perm.cpp. A MATCH is reported; `python portal/agent.py keep` it as usual.
 Only the work file is read and written: nothing here records a match.
 """
@@ -61,11 +65,11 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import hashlib
 import random
 import re
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -1874,45 +1878,65 @@ def mutate(body: str, rng: random.Random) -> str:
 # ---------------------------------------------------------------- scoring through the project's own check
 
 class Scorer:
-    def __init__(self, path: Path, match: str, flags: str):
+    """Scores sources through agent.check_many: the variants of one round go through the compiler together
+    (two cl.exe starts per flag set, not two per variant), and a text seen before is not compiled again."""
+
+    def __init__(self, path: Path, match: str, flags: str, jobs: int = 2):
         if not (ROOT / "portal" / "agent.py").exists():
             add_project_paths(path.resolve().parent)
         import agent
         self.agent = agent
-        self.path, self.match, self.flags = path, match, flags
+        self.path, self.match, self.flags, self.jobs = path, match, flags, jobs
         text = path.read_text(encoding="utf-8")
         h = agent.header(text)
         self.bin, self.va = h["bin"], int(h["va"], 16)
         t = agent.find(self.bin, self.va)
         self.target = agent.image(self.bin).read(self.va, int(t["size"]))
-        self.n = 0
+        self.n = 0                              # compiles run (a text seen before costs none)
         self.ties = {}                          # slot -> {PERM_CONST_n: the address the game reads there}
+        self.seen = {}                          # sha1 of a text -> (score, ok, ties)
 
     def score(self, text: str, slot: int) -> tuple:
-        trial = self.path.with_name(f"{self.path.stem}.perm{slot}.cpp")
-        trial.write_text(text, encoding="utf-8")
-        try:
-            ok, r, _t, _x = self.agent.check(trial, self.match, self.flags)
-        except SystemExit:
-            return (-1, 0.0, 0), False
-        except Exception:
-            return (-1, 0.0, 0), False
-        finally:
-            if trial.exists():
-                trial.unlink()
-        self.n += 1
+        (s, ok, ties), = self.score_many([text])
+        self.ties[slot] = ties
+        return s, ok
+
+    def score_many(self, texts: list) -> list:
+        """[(score, ok, ties)] for each text, in order."""
+        keys = [hashlib.sha1(t.encode("utf-8")).hexdigest() for t in texts]
+        fresh = {}
+        for k, t in zip(keys, texts):
+            if k not in self.seen and k not in fresh:
+                fresh[k] = t
+        if fresh:
+            name = str(self.path.with_name(self.path.stem + ".perm.cpp"))
+            try:
+                got = self.agent.check_many([(name, t) for t in fresh.values()], self.match, self.flags, jobs=self.jobs)
+            except Exception:                   # check them one by one, so one bad text costs only itself
+                got = []
+                for t in fresh.values():
+                    try:
+                        got += self.agent.check_many([(name, t)], self.match, self.flags, jobs=1)
+                    except Exception:
+                        got.append((False, {"ok": False}, None, t))
+            for k, (ok, r, _t, _x) in zip(fresh, got):
+                self.n += 1
+                self.seen[k] = self._score(ok, r)
+        return [self.seen[k] for k in keys]
+
+    def _score(self, ok: bool, r: dict) -> tuple:
         if not r.get("ok"):
-            return (-1, 0.0, 0), False
-        self.ties[slot] = {m.group(1): int(m.group(2), 16) for note in r.get("notes") or []
-                           for m in [re.search(r"'[^']*?(PERM_CONST_\d+)[^']*' could not be tied to the original's "
-                                               r"address 0x([0-9A-Fa-f]{8})", str(note))] if m}
+            return (-1, 0.0, 0), False, {}
+        ties = {m.group(1): int(m.group(2), 16) for note in r.get("notes") or []
+                for m in [re.search(r"'[^']*?(PERM_CONST_\d+)[^']*' could not be tied to the original's "
+                                    r"address 0x([0-9A-Fa-f]{8})", str(note))] if m}
         mine = bytearray(bytes.fromhex(r.get("compiled_hex") or ""))
         for d in r.get("diff_details") or []:          # addresses already checked count as alike
             if d.get("status") == "linked" and d["idx"] < len(mine):
                 mine[d["idx"]] = self.target[d["idx"]]
         mine = bytes(mine)
         alike = difflib.SequenceMatcher(None, self.target, mine, autojunk=False).ratio()
-        return (int(r.get("matched_bytes", 0)), round(alike, 4), -abs(len(mine) - len(self.target))), ok
+        return (int(r.get("matched_bytes", 0)), round(alike, 4), -abs(len(mine) - len(self.target))), ok, ties
 
 
 def main() -> int:
@@ -1922,13 +1946,14 @@ def main() -> int:
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--match", default="", help="which compiled function is the target, as for agent.py check")
     ap.add_argument("--flags", default="", help="compiler flags, as for agent.py check")
-    ap.add_argument("--jobs", type=int, default=2, help="checks run at once (default 2)")
+    ap.add_argument("--jobs", type=int, default=2, help="compilers run at once (default 2)")
+    ap.add_argument("--batch", type=int, default=8, help="variants compiled together each round (default 8)")
     ap.add_argument("--quiet", action="store_true", help="print only the last line (for runs over many files)")
     a = ap.parse_args()
 
     path = Path(a.file).resolve()
     rng = random.Random(a.seed)
-    sc = Scorer(path, a.match, a.flags)
+    sc = Scorer(path, a.match, a.flags, jobs=max(1, a.jobs))
     # The new moves work on the function under test: the one --match names, else sub_<the address>.
     FOCUS[:] = [x for x in (re.sub(r"^[?_]+|@.*$", "", a.match), "sub_%08X" % sc.va) if x]
     head, body = split_header(path.read_text(encoding="utf-8"))
@@ -1945,53 +1970,53 @@ def main() -> int:
     best_body, start = body, time.time()
     cur_body, cur_score, stale = body, best_score, 0
     out = path.with_name(path.stem + ".perm.cpp")
-    with ThreadPoolExecutor(max(1, a.jobs)) as ex:
-        done = 0
-        while done < a.tries:
-            # One try in three starts again from the best so far, or (half of those) from the file as it was
-            # given. The moves that reshape a function (a helper, sibling blocks, two arms given one ending)
-            # need its statements as they stood: a walk that takes every equal score drifts away from that
-            # within a few tries, and a better score can be a shape those moves no longer fit.
-            batch = []
-            for _ in range(max(1, a.jobs)):
-                x = rng.random()
-                batch.append(mutate(body if x < 0.17 else best_body if x < 0.34 else cur_body, rng))
-            results = list(ex.map(lambda p: sc.score(head + p[1], p[0] + 1), enumerate(batch)))
-            done += len(batch)
-            stale += len(batch)
-            for k, (cand, (s, ok)) in enumerate(zip(list(batch), list(results))):
-                # A constant the last move introduced is named for the address the game reads in its place,
-                # when the check could tell; that costs one more check, counted as a try.
-                ties = sc.ties.pop(k + 1, None)
-                if ties and not ok and s[0] >= 0 and tie_constants(cand, ties) != cand:
-                    tied = tie_constants(cand, ties)
-                    s2, ok2 = sc.score(head + tied, k + 1)
-                    done += 1
-                    if ok2 or s2 >= s:
-                        batch[k], results[k] = tied, (s2, ok2)
-            for cand, (s, ok) in zip(batch, results):
-                if ok:
-                    out.write_text(head + cand, encoding="utf-8")
-                    print(f"MATCH after {done} tries ({time.time() - start:.0f}s): {out}")
-                    if not a.quiet:
-                        print("Read it, tidy it, then: python portal/agent.py check / keep as usual.")
-                    return 0
-                if s[0] < 0:
-                    continue
-                # the walker takes anything as good as where it stands, and now and then a step down
-                if s >= cur_score or (s[0] >= cur_score[0] - 2 and rng.random() < 0.05):
-                    cur_body, cur_score = cand, s
-                if s > best_score:
-                    best_score, best_body, stale = s, cand, 0
-                    out.write_text(head + best_body, encoding="utf-8")
-                    if not a.quiet:
-                        print(f"[{done}] {s[0]}/{total} bytes in place, {s[1]:.0%} alike  -> {out.name}", flush=True)
-                        if "PERM_CONST_" in cand:
-                            print("    it reads a constant by name (PERM_CONST_n): rename it to DAT_<the address the "
-                                  "game's instruction reads at that place> before you keep it", flush=True)
-            if stale >= 60:                     # nothing new for a while: back to the best so far
-                cur_body, cur_score, stale = best_body, best_score, 0
-    print(f"{path.name}: no match in {done} tries ({time.time() - start:.0f}s). Best: {best_score[0]}/{total} bytes in place"
+    done = 0
+    while done < a.tries:
+        # One try in three starts again from the best so far, or (half of those) from the file as it was
+        # given. The moves that reshape a function (a helper, sibling blocks, two arms given one ending)
+        # need its statements as they stood: a walk that takes every equal score drifts away from that
+        # within a few tries, and a better score can be a shape those moves no longer fit.
+        batch = []
+        for _ in range(max(1, min(a.batch, a.tries - done))):
+            x = rng.random()
+            batch.append(mutate(body if x < 0.17 else best_body if x < 0.34 else cur_body, rng))
+        scored = sc.score_many([head + c for c in batch])
+        results, ties = [(s, ok) for s, ok, _ in scored], [t for _, _, t in scored]
+        done += len(batch)
+        stale += len(batch)
+        # A constant the last move introduced is named for the address the game reads in its place, when
+        # the check could tell; that costs one more check, counted as a try.
+        redo = [k for k, (cand, (s, ok)) in enumerate(zip(batch, results))
+                if ties[k] and not ok and s[0] >= 0 and tie_constants(cand, ties[k]) != cand]
+        if redo:
+            tied = [tie_constants(batch[k], ties[k]) for k in redo]
+            for k, t, (s2, ok2, _x) in zip(redo, tied, sc.score_many([head + t for t in tied])):
+                done += 1
+                if ok2 or s2 >= results[k][0]:
+                    batch[k], results[k] = t, (s2, ok2)
+        for cand, (s, ok) in zip(batch, results):
+            if ok:
+                out.write_text(head + cand, encoding="utf-8")
+                print(f"MATCH after {done} tries ({time.time() - start:.0f}s): {out}")
+                if not a.quiet:
+                    print("Read it, tidy it, then: python portal/agent.py check / keep as usual.")
+                return 0
+            if s[0] < 0:
+                continue
+            # the walker takes anything as good as where it stands, and now and then a step down
+            if s >= cur_score or (s[0] >= cur_score[0] - 2 and rng.random() < 0.05):
+                cur_body, cur_score = cand, s
+            if s > best_score:
+                best_score, best_body, stale = s, cand, 0
+                out.write_text(head + best_body, encoding="utf-8")
+                if not a.quiet:
+                    print(f"[{done}] {s[0]}/{total} bytes in place, {s[1]:.0%} alike  -> {out.name}", flush=True)
+                    if "PERM_CONST_" in cand:
+                        print("    it reads a constant by name (PERM_CONST_n): rename it to DAT_<the address the "
+                              "game's instruction reads at that place> before you keep it", flush=True)
+        if stale >= 60:                         # nothing new for a while: back to the best so far
+            cur_body, cur_score, stale = best_body, best_score, 0
+    print(f"{path.name}: no match in {done} tries, {sc.n} compiled ({time.time() - start:.0f}s). Best: {best_score[0]}/{total} bytes in place"
           + (f", saved in {out.name}" if out.exists() else ""))
     return 2
 
