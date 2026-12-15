@@ -664,25 +664,41 @@ def check(path: Path, match: str = "", flags: str = "") -> tuple:
     tb = img.read(va, int(t["size"]))
     pick, fixed = selection(t, text, match, flags)
     best = None
+    tried = []
     for flags in fixed or flags_for(t, tb):
         r = MV.verify_submission(text, tb, flags, pick, fn_va=va, image=img,
                                  include_dirs=[ROOT / "reconstructed_src" / "include", ROOT / "reconstructed_src"],
                                  known_names=known_names(b))
         r["flags"] = flags
+        tried.append(flags)
         if best is None or (r.get("ok") and r.get("matched_bytes", 0) > best.get("matched_bytes", -1)):
             best = r
         if r.get("ok") and r.get("is_exact"):
             break
+    best["flags_tried"], best["flags_asked"] = tried, bool(fixed)
     ok = bool(best.get("ok") and best.get("is_exact") and not best.get("hardcoded_addresses")
               and not best.get("reloc_unverified"))
     return ok, best, t, text
+
+
+def flags_line(r: dict) -> str:
+    """The flag set that gave the result, and the ones it was picked from ('// verify: --flags' gives just one)."""
+    tried = r.get("flags_tried") or [r["flags"]]
+    others = [f for f in tried if f != r["flags"]]
+    if others:
+        return r["flags"] + "  (the better of " + str(len(tried)) + "; also tried: " + " | ".join(others) + ")"
+    if r.get("flags_asked"):
+        return r["flags"] + "  (the only set asked for, by --flags or the '// verify:' line)"
+    return r["flags"] + ("  (matched on the first set, so no other was tried)" if r.get("is_exact")
+                         else "  (the only set for this function)")
 
 
 def report(r: dict) -> None:
     if not r.get("ok"):
         print("DID NOT COMPILE\n" + str(r.get("compiler_error") or r.get("error") or "")[:4000])
         return
-    print(f"function : {r.get('compiled_sym')} ({r.get('compiled_size')} bytes), flags {r['flags']}")
+    print(f"function : {r.get('compiled_sym')} ({r.get('compiled_size')} bytes)")
+    print(f"flags    : {flags_line(r)}")
     print(f"result   : {r['matched_bytes']}/{r['total_bytes']} bytes | addresses checked {r['reloc_checked']}, "
           f"unchecked {r['reloc_unverified']}")
     aligned = r["total_bytes"] - r["matched_bytes"] <= 4 * len(r.get("reloc_mismatch") or [])
