@@ -1259,6 +1259,8 @@ class Lifter:
         self.locals: Dict[str, str] = {}
         self.local_addr: Set[str] = set()       # locals whose address is taken (lea)
         self.local_direct: Set[str] = set()     # locals read or written as values
+        self.reg_offsets: Dict[str, int] = {}   # register variable -> pending constant offset (reg_update readings)
+        self.reg_update = False
         self.arg_types: Dict[int, str] = {}
         self.max_arg = 0
         self.temps = 0
@@ -1650,6 +1652,7 @@ class Lifter:
                     self.pushes = list(push_in.get(x.off, []))
                 self.stmts.append(SLabel(f"L_{x.off:02X}"))
                 self.var_val = {}
+                self.reg_offsets = {}
                 for r in R32:
                     if r in self.vars:
                         reg[r] = Var("r_" + r)
@@ -1720,6 +1723,21 @@ class Lifter:
     def set_reg(self, r: str, val: E) -> None:
         if r == "esp":
             return
+        if getattr(self, "reg_update", False) and r in self.vars and isinstance(val, Bin) \
+                and val.op in ("+", "-"):
+            cur = self.get_reg(Reg(r))
+            for side, other in ((val.a, val.b), (val.b, val.a)):
+                if isinstance(other, Num) and (side is cur or _same(self, side, cur)):
+                    if val.op == "-" and side is val.b:
+                        break
+                    delta = other.v if val.op == "+" else -other.v
+                    total = self.reg_offsets.get(r, 0) + delta
+                    if total:
+                        self.reg_offsets[r] = total
+                    else:
+                        self.reg_offsets.pop(r, None)
+                    return
+        self.reg_offsets.pop(r, None)
         if r in self.vars:
             v = Var("r_" + r)
             # An argument pushed from this register before (push eax; mov eax, [eax+0Ch]; call) keeps the old
@@ -1785,6 +1803,10 @@ class Lifter:
                 self.pushes[k] = (ps, self.define(pe))
 
     def get_reg(self, op: Reg) -> E:
+        if getattr(self, "reg_update", False) and op.size == 4 and op.parent in self.reg_offsets:
+            base = self.reg.get(op.parent)
+            if isinstance(base, Var) and base.name == "r_" + op.parent:
+                return Bin("+", base, Num(self.reg_offsets[op.parent]))
         v = self.reg.get(op.parent)
         if isinstance(v, Var) and op.parent in self.var_val and self.var_val[op.parent] is not None:
             v = self.var_val[op.parent]
@@ -2705,6 +2727,16 @@ class Lifter:
         if mn != "sub":
             self.flags = ("res", new)
         if isinstance(dst, Reg) and dst.parent in self.vars:
+            if getattr(self, "reg_update", False) and mn in ("add", "sub", "inc", "dec") \
+                    and isinstance(src, Num):
+                total = self.reg_offsets.get(dst.parent, 0) + (src.v if op == "+" else -src.v)
+                if total:
+                    self.reg_offsets[dst.parent] = total
+                else:
+                    self.reg_offsets.pop(dst.parent, None)
+                var = Var("r_" + dst.parent)
+                self.flags = ("res", Bin("+", var, Num(total))) if total else ("res", var)
+                return True
             self.flush()
             self.snap_pushes("r_" + dst.parent)
             self.stmts.append(SAssign(Var("r_" + dst.parent), src, op + "="))
@@ -4118,6 +4150,13 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
                     out.append(code)
             except Exception:
                 pass
+    for flip in (False, True):
+        try:
+            code = synthesize(symbol, va_label, target, disasm, relocs, flip_value=flip, reg_update=True)
+            if code not in out:
+                out.append(code)
+        except Exception:
+            continue
     if out and "    switch (" in out[0]:
         try:                                # the switch with its cases as gotos, as before
             code = synthesize(symbol, va_label, target, disasm, relocs, switch_goto=True)
@@ -4389,7 +4428,7 @@ def member_order(cpp: str) -> str:
 def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str], relocs=None,
                flip_value: bool = False, pass_this: bool = False, switch_goto: bool = False,
                ctor_inits: bool = False, base_stores: bool = False, real_ctors: bool = False,
-               use_shapes: bool = False) -> str:
+               use_shapes: bool = False, reg_update: bool = False) -> str:
     m = re.search(r"0x([0-9A-Fa-f]+)", va_label or "")
     va = int(m.group(1), 16) if m else None
     thunk = adjustor_thunk(target, va)
@@ -4414,6 +4453,7 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
         lf.base_stores = base_stores
         lf.real_ctors = real_ctors
         lf.use_shapes = use_shapes
+        lf.reg_update = reg_update
         lf.game = game
         lf.eh = eh_frame_for(lf.game, va)
         lf.has_vptr = lf.own_slot is not None

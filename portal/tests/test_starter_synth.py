@@ -675,6 +675,37 @@ def test_a_call_to_operator_delete_is_also_read_as_a_delete_expression(monkeypat
     assert SS.delete_reading(cpp, "xb") is None and SS.delete_reading("void f()\n{\n}\n", "pc") is None
 
 
+@needs_pc
+@needs_compiler
+def test_the_reg_update_reading_matches_0x004D2330(monkeypatch):
+    """`add ebp, 52; push ebp` at the tail: written as a use of `r_ebp + 52` (no assignment), the
+    compiler emits the add-and-push the game has; as `r_ebp += 52; use(r_ebp)` it emits lea/push
+    (issue #435 3.7; 383/386 -> 386/386)."""
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import agent
+    import decompme
+
+    monkeypatch.delenv("SCARFACE_PC_OFFICIAL_ONLY", raising=False)
+    img = agent.image("pc")
+    if img.reference is None:
+        pytest.skip("needs the optional PC reference copy")
+    va = 0x004D2330
+    task = agent.find("pc", va)
+    code = img.read(va, int(task["size"]))
+    variants = DS.synthesize_all(task.get("symbol") or f"sub_{va:08X}", f"PC 0x{va:08X}",
+                                 code, DS.disassemble(code),
+                                 relocs=decompme.find_relocations(code, va, img))
+    assert any("r_ebp + 52" in v for v in variants)
+    items = [(f"{va:08X}.r{i}", f"// bin: pc\n// va: 0x{va:08X}\n\n{cpp.rstrip()}\n")
+             for i, cpp in enumerate(variants)]
+    results = agent.check_many(items)
+    assert all(result.get("ok") for _ok, result, _t, _text in results)
+    assert any(ok for ok, _result, _t, _text in results)
+
+
 def test_a_member_passed_on_is_also_read_through_an_inline_getter():
     """`f(m_Field00, a1)` has a second reading, `f(Get00(), a1)` with the getter written in the class: the
     same value, another order of registers (0x00529E40). A member the class does not declare is left."""
