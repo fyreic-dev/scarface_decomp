@@ -4125,6 +4125,10 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
             freed = delete_reading(base, key)
             if freed and freed not in out:
                 out.append(freed)
+        for base in list(out[:2]):          # float globals holding a common literal, written as the literal
+            lit = float_literals(base, key)
+            if lit and lit not in out:
+                out.append(lit)
         for base in list(out[:2]):          # a member passed on, read through the class's inline getter
             got = getter_reading(base)
             if got and got not in out:
@@ -4255,6 +4259,32 @@ def getter_reading(cpp: str) -> Optional[str]:
             owner = ("?$" if method[2] else "") + method[1]
             head = f"// verify: python portal/verify.py x --match '?{method[3]}@{owner}@'\n" + head
     return head + sep + body
+
+
+_FLOAT32_LITERALS = {struct.unpack("<f", struct.pack("<f", v))[0] for v in (0.3, 1.0, 5.0, 25.0, 30.0)}
+
+
+def float_literals(cpp: str, game: str) -> Optional[str]:
+    """The same code with a float global whose .rdata value is one of the common literals
+    (0.3f, 1.0f, 5.0f, 25.0f, 30.0f) written as the literal instead of DAT_<address>: that is
+    how the source wrote it, and the compiler then loads the constant instead of the global
+    (issue #435 3.7; 0x0062FFD0 goes 224 to 263/263). Only globals declared float are touched,
+    and only when the game's own bytes hold exactly one of those values."""
+    lines = cpp.splitlines(keepends=True)
+    for m in re.finditer(r'extern "C" float (DAT_[0-9A-F]{8});', cpp):
+        name = m.group(1)
+        raw = game_bytes(game, int(name[4:], 16), 4)
+        if not raw or len(raw) < 4:
+            continue
+        v = struct.unpack("<f", raw[:4])[0]
+        if v not in _FLOAT32_LITERALS:
+            continue
+        decl = re.compile(rf'extern "C" float {name};')
+        lit = f"{v:g}"
+        lit = (lit if "." in lit else lit + ".0") + "f"
+        lines = [ln if decl.search(ln) else re.sub(rf"\b{name}\b", lit, ln) for ln in lines]
+    changed = "".join(lines)
+    return changed if changed != cpp else None
 
 
 def delete_reading(cpp: str, game: str) -> Optional[str]:
