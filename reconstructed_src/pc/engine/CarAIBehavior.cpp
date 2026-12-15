@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CarAIBehavior.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CarAIBehavior.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 10 functions matched (80.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 10 functions matched (90.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -1739,5 +1739,108 @@ CarAIBehavior* CarAIBehavior::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] CarAIBehavior::vfunc_30 (0x00554390, 828 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances timers, checks the linked body's condition, runs the current mode's update, and writes the resulting control state.
+// ============================================================================
+// bin: pc
+// va: 0x00554390
+// what: Advances timers, checks the linked body's condition, runs the current mode's update, and writes the resulting control state.
+// tool: gpt-6-astra
+// how: read
+
+extern "C" float DAT_0072F994,DAT_007652E4,DAT_0075F8FC;
+extern "C" double __cdecl cos(double);
+struct Unk_00554390_2{char pad_00[0xc]; /* off 0x0 */ float unk0C; /* off 0xC */};
+struct Vec{float x,y,z;};
+struct Unk_00554390_3{char pad_00[0x64]; /* off 0x0 */ Vec unk64; /* off 0x64 */};
+struct Body{void sub_006C8030();};
+struct Unk_00554390_4{char pad_00[0x28]; /* off 0x0 */ Body *unk28; /* off 0x28 */ char pad_2C[0x1c]; /* off 0x2C */ float unk48; /* off 0x48 */void sub_004D15F0();float sub_004D0AB0();};
+struct Unk_00554390_5{float x,y,z; /* off 0x0..0x8 */ unsigned char unk0C; /* off 0xC */ char pad_0D[3]; /* off 0xD */ int unk10; /* off 0x10 */void sub_004E6470();};
+struct Unk_00554390_6{char pad_00[0x60]; /* off 0x0 */bool sub_0044D460();};
+struct Unk_00554390_7{void sub_00455EE0(int,int,Unk_00554390_6*,Vec,float*,int*,int);};
+extern "C" Unk_00554390_7* __cdecl sub_00454250();
+struct Unk_00554390 {
+ char pad_00[0x28]; /* off 0x0 */
+ int unk28; /* off 0x28 */
+ char pad_2C[8]; /* off 0x2C */
+ char unk34[0x60]; /* off 0x34 */
+ Unk_00554390_3 *unk94; /* off 0x94 */
+ Unk_00554390_4 *unk98; /* off 0x98 */
+ int pad_9C; /* off 0x9C */
+ Unk_00554390_5 *unkA0; /* off 0xA0 */
+ int pad_A4; /* off 0xA4 */
+ int unkA8; /* off 0xA8 */
+ int unkAC; /* off 0xAC */
+ int unkB0; /* off 0xB0 */
+ char pad_B4[0x24]; /* off 0xB4 */
+ int unkD8; /* off 0xD8 */
+ int unkDC; /* off 0xDC */
+ char pad_E0[0x30]; /* off 0xE0 */
+ float unk110; /* off 0x110 */
+ int pad_114; /* off 0x114 */
+ volatile float unk118; /* off 0x118 */
+ float unk11C; /* off 0x11C */
+ float unk120; /* off 0x120 */
+ char pad_124[8]; /* off 0x124 */
+ int unk12C; /* off 0x12C */
+ char pad_130[0xc]; /* off 0x130 */
+ float unk13C; /* off 0x13C */
+ char pad_140[0x10]; /* off 0x140 */
+ int unk150; /* off 0x150 */
+ char pad_154[0x1e]; /* off 0x154 */
+ unsigned char unk172; /* off 0x172 */
+ bool sub_00554390(Unk_00554390_2*);
+ void sub_0054C370();void sub_0054CD70(Unk_00554390_2*);void sub_0054EAD0(Unk_00554390_2*);void sub_00552700(Unk_00554390_2*);void sub_005542D0(Unk_00554390_2*);
+ void sub_00553450(Unk_00554390_2*);void sub_00551420(Unk_00554390_2*);void sub_005523F0(Unk_00554390_2*);void sub_005539D0(Unk_00554390_2*);void sub_00550E10(Unk_00554390_2*,int);void sub_00551370(Unk_00554390_2*);
+ void sub_0054C210(int);void sub_005503E0();
+};
+bool Unk_00554390::sub_00554390(Unk_00554390_2*arg0){
+ if(unk150>=0){unk98->sub_004D15F0();unk98->unk28->sub_006C8030();unk150--;}
+ unk118+=arg0->unk0C;
+ int value=0;
+ if(unkA8==3 && ((Unk_00554390_6 *)unk34)->sub_0044D460()){
+  float value2=-1;
+  ((Unk_00554390_7 *)sub_00454250())->sub_00455EE0(unkD8,unkDC,(Unk_00554390_6 *)unk34,unk94->unk64,&value2,&value,0);
+ }
+ if(unk13C>DAT_0072F994)unk13C-=arg0->unk0C;
+ if(unk110>DAT_0072F994)unk110-=arg0->unk0C;
+ if(unk98->sub_004D0AB0()<=DAT_0072F994){
+  if(unkA8==2){unkAC=2;unk11C=8;}
+  unkA8=8;unk118=0;unk12C=0;
+ }
+ if(unk120>DAT_0072F994)sub_0054C370();
+ if(unkA8==1){unkA0->sub_004E6470();unkA0->unk0C=1;}
+ else if(unkA8!=8 && unkA8!=9){
+  sub_0054CD70(arg0);
+  if(unk172&2)sub_0054EAD0(arg0);
+  else if(unkB0)sub_00552700(arg0);
+  else{
+   sub_005542D0(arg0);
+   switch(unkA8){
+    case 2:sub_00553450(arg0);break;
+    case 6:sub_00551420(arg0);break;
+    case 4:sub_005523F0(arg0);break;
+    case 5:sub_005539D0(arg0);break;
+    case 3:sub_00550E10(arg0,value);break;
+    case 7:sub_00551370(arg0);break;
+    default:unkA0->sub_004E6470();break;
+   }
+  }
+ }else{
+  if(unk118>=unk11C && unkAC>0 && unkA8!=9)sub_0054C210(unkAC);
+  else{
+   float value3=0.5f;
+   if(!((float)cos(unk118*DAT_007652E4)>DAT_0072F994))value3=-0.5f;
+   unkA0->sub_004E6470();unkA0->x=value3;unkA0->y=0;unkA0->unk0C=0;unkA0->z=0.5f;
+   sub_005503E0();
+   if(unkAC>2){if(unk98->unk48<DAT_0075F8FC)unkA8=9;else unkA8=8;}
+  }
+ }
+ unkA0->unk10=unk28;
+ return true;
 }
 

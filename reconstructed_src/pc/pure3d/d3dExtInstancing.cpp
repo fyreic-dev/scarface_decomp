@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtInstancing.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtInstancing.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -261,4 +259,112 @@ void d3dExtInstancing::vfunc_05() {
 }
 
 } // namespace pure3d
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtInstancing::vfunc_04 (0x00650810, 863 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Draws one or two stored regions with the handler selected by device support and shared rendering flags, restoring temporary state.
+// ============================================================================
+// bin: pc
+// va: 0x00650810
+// what: Draws one or two stored regions with the handler selected by device support and shared rendering flags, restoring temporary state.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Obj {virtual void s0();virtual void s1();virtual void s2();virtual void s3();virtual void s4();virtual void s5();virtual void s6();virtual void s7();virtual void s8();virtual void s9();virtual void s10();virtual void s11();virtual void s12();virtual void s13();virtual void s14();virtual void s15();virtual void s16();virtual void s17();virtual void s18();virtual void s19();virtual void s20();virtual void s21();virtual void s22();virtual void s23();virtual void s24();virtual void s25();virtual void s26();virtual void s27();virtual void s28();virtual void s29();virtual void s30();virtual void s31();virtual void s32();virtual void s33();virtual void s34();virtual void s35();virtual void s36();virtual void s37();virtual void s38();virtual void s39();virtual void s40();virtual void s41();virtual void s42();virtual void s43();virtual void s44();virtual void s45();virtual void s46();virtual void s47();virtual void s48();virtual void s49();virtual void s50();virtual void s51();virtual void s52();virtual void s53();virtual void s54();virtual void s55();virtual void s56();virtual void s57();virtual void s58();virtual void s59();virtual void s60();virtual void s61();virtual void s62();virtual void s63();virtual void s64(int,int,int,int);virtual void s65();virtual void s66();virtual void s67();virtual void s68();virtual void s69();virtual void s70(int);virtual void s71();virtual void s72();virtual void s73();virtual void s74();virtual void s75();virtual void s76();virtual void s77();virtual void s78();virtual void s79();virtual void s80();virtual void s81();virtual void s82();virtual void s83();virtual void s84();virtual void s85();virtual void s86();virtual void s87();virtual void s88();virtual void s89();virtual void s90();virtual void s91();virtual void s92();virtual void s93();virtual void s94();virtual void s95();virtual void s96();virtual void s97();virtual void s98();virtual void s99();virtual void s100();virtual void s101();virtual void s102();virtual void s103();virtual void s104();virtual void s105();virtual void s106();virtual unsigned char s107();};
+typedef unsigned char (Obj::*MB)();
+typedef void (Obj::*M1)(int);
+typedef void (Obj::*M4)(int, int, int, int);
+
+#define VB(o, i) ((((Obj*)(o))->*(*(MB*)&(*(void***)(o))[i]))())
+#define V1(o, i, a) ((((Obj*)(o))->*(*(M1*)&(*(void***)(o))[i]))(a))
+#define V4(o, i, a, b, c, d) ((((Obj*)(o))->*(*(M4*)&(*(void***)(o))[i]))(a, b, c, d))
+
+extern "C" unsigned char DAT_007EC4B8;
+extern "C" unsigned char DAT_00830A30;
+extern "C" unsigned char DAT_00830A31;
+extern "C" unsigned char DAT_00830A41;
+
+struct Self {
+    int f0;
+    Obj* p4;
+    int i8;
+    int ic;
+    int f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+
+    void sub_0064C8C0(int, int, float, float, float, float);
+    void sub_0064C210(int, int, float, float, float, float);
+    void sub_0064CDA0(int, int, float, float, float, float);
+    void sub_0064D3F0(int, int, float, float, float, float);
+    void sub_00650810(int a1);
+};
+
+#define FIRST_ARGS ic, a1, f18, f30 + f18, f20 - f28, f20
+#define SECOND_ARGS i8, a1, f14, f2c + f14, f1c - f24, f1c
+
+void Self::sub_00650810(int a1)
+{
+    if (i8 && ic) {
+        if (DAT_007EC4B8) {
+            if (p4->s107()) {
+                sub_0064C8C0(FIRST_ARGS);
+                return;
+            }
+            sub_0064C210(FIRST_ARGS);
+            sub_0064C210(SECOND_ARGS);
+            return;
+        }
+        if (DAT_00830A30) {
+            for (int edi = 1; edi >= 0; --edi) {
+                if (edi == 0) {
+                    DAT_00830A31 = 1;
+                    p4->s64(0,0,0,1);
+                } else {
+                    p4->s70(0);
+                    p4->s64(1,1,1,0);
+                }
+                sub_0064D3F0(i8, a1, f14, f14+f2c, f1c-f24, f1c);
+                sub_0064D3F0(ic, a1, f18, f18+f30, f20-f28, f20);
+                if (edi == 0) {DAT_00830A31=0;p4->s64(1,1,1,1);} else {p4->s70(1);p4->s64(1,1,1,1);}
+            }
+            return;
+        }
+        DAT_00830A41 = 1;
+        sub_0064CDA0(FIRST_ARGS);
+        sub_0064CDA0(SECOND_ARGS);
+        DAT_00830A41 = 0;
+        return;
+    }
+    if (DAT_007EC4B8) {
+        if (p4->s107()) {
+            sub_0064C8C0(SECOND_ARGS);
+            return;
+        }
+        sub_0064C210(SECOND_ARGS);
+        return;
+    }
+    if (DAT_00830A30) {
+        for (int edi = 1; edi >= 0; --edi) {
+            if (edi == 0) {
+                DAT_00830A31 = 1;
+                p4->s64(0,0,0,1);
+            } else {
+                p4->s70(0);
+                p4->s64(1,1,1,0);
+            }
+            sub_0064D3F0(i8, a1, f14, f14+f2c, f1c-f24, f1c);
+            if (edi == 0) {DAT_00830A31=0;p4->s64(1,1,1,1);} else {p4->s70(1);p4->s64(1,1,1,1);}
+        }
+        return;
+    }
+    sub_0064CDA0(SECOND_ARGS);
+}
 

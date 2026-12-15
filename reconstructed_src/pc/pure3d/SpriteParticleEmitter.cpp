@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/SpriteParticleEmitter.cpp (15 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/SpriteParticleEmitter.cpp (16 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 15 of 17 functions matched (88.24%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 16 of 17 functions matched (94.12%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -774,6 +774,74 @@ void Class_00688230::sub_00688230(int arg0) {
             m_Field7C = ptr;
         }
     }
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::SpriteParticleEmitter::vfunc_18 (0x006885E0, 637 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances the transform and blends its rotation and translation changes into the target matrix before updating elapsed state.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006885E0.cpp --va 0x006885E0 --bin pc --match sub_006885E0@Self
+// bin: pc
+// what: Advances the transform and blends its rotation and translation changes into the target matrix before updating elapsed state.
+// va: 0x006885E0
+// tool: gpt-6.1-sol
+// how: read
+
+struct Vec {float x,y,z; Vec operator-(const Vec&b)const{Vec r;r.x=x-b.x;r.y=y-b.y;r.z=z-b.z;return r;} Vec operator*(float f)const {Vec r;r.x=x*f;r.y=y*f;r.z=z*f;return r;} };
+namespace math {
+struct Matrix {float f[16];void Identity();void sub_006618C0();void sub_006614D0(const Matrix&,const Matrix&);Vec pos()const{return *(const Vec*)&f[12];} };
+struct Quaternion {float q[4];void sub_006624B0(const Matrix&);void sub_00662AA0(const Quaternion&,const Quaternion&,float);void ConvertToMatrix(Matrix&);};
+}
+extern "C" float DAT_007F3088;
+extern "C" float sub_00402990(const float&,const float&,const float&);
+struct Self {
+ char pad[0xa8]; math::Matrix matrix;
+ char padE8[0x50]; math::Matrix* target;
+ float translationWeight,rotationWeight,weight;unsigned count;float elapsed,speed;
+ void sub_00688270(float,int);
+ void sub_006883C0(float,unsigned);
+ void sub_006882F0(float,float,const math::Matrix&);
+ void sub_006885E0(float,int,float);
+};
+struct Unk_006885E0 { volatile float unk00; /* off 0x0 */ };
+struct Unk_006885E0_2 { math::Matrix* volatile unk00; /* off 0x0 */ };
+void Self::sub_006885E0(float a,int b,float c) {
+ if(c>0.0f) {
+ struct Temps {float zero,a,b;union {math::Quaternion qNew;Vec delta;}; math::Quaternion qResult;math::Matrix old;math::Quaternion qOld;math::Matrix rotation;} tmp;
+ math::Matrix&old=tmp.old;old=matrix;
+ sub_00688270(a,b);
+ if(a-c==0.0f)old=matrix;
+ if(count>0 && target) {
+ target->Identity();
+ if(rotationWeight>0.0f) {
+ math::Matrix&rotation=tmp.rotation;rotation.Identity();
+ math::Quaternion&qOld=tmp.qOld;math::Quaternion&qNew=tmp.qNew;math::Quaternion&qResult=tmp.qResult;
+ qOld.sub_006624B0(old);
+ qNew.sub_006624B0(matrix);
+ tmp.b=weight*rotationWeight;tmp.a=1.0f;tmp.zero=0.0f;
+ qResult.sub_00662AA0(qOld,qNew,sub_00402990(tmp.b,tmp.zero,tmp.a));
+ qResult.ConvertToMatrix(rotation);
+ math::Matrix*t=target;
+ *t=old;
+ t->sub_006618C0();
+ target->sub_006614D0(*target,rotation);
+ }
+ if(translationWeight>0.0f) {
+ Vec&delta=tmp.delta;delta=matrix.pos();
+ delta.x-=old.f[12];delta.y-=old.f[13];delta.z-=old.f[14];
+ tmp.a=weight*translationWeight;tmp.b=1.0f;tmp.zero=0.0f;
+ float scale=sub_00402990(tmp.a,tmp.zero,tmp.b);
+ Vec*dest=(Vec*)&((Unk_006885E0_2*)&target)->unk00->f[12];
+ dest->x=((Unk_006885E0*)&delta.x)->unk00*scale;dest->y=delta.y*scale;dest->z=delta.z*scale;
+ }
+ }
+ sub_006883C0(c,0);
+ unsigned n=count;
+ elapsed+=DAT_007F3088*speed;
+ sub_006882F0(a,c,old);
+ if(n<count)sub_006883C0(0.001f,n);
+ }
 }
 
 // ============================================================================

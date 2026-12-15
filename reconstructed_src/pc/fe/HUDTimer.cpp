@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDTimer.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDTimer.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 12 functions matched (91.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 12 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -800,6 +798,123 @@ void HUDTimer::vfunc_00(int a1, int a2)
     if (a1 == 156) {
         ((Object*)(int)this + -100)->sub_005CEC80(*(int*)(a2 + 8));
     }
+}
+
+// ============================================================================
+// [VERIFIED] HUDTimer::vfunc_54 (0x005CF150, 537 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances an active count-up or countdown display, triggers threshold warnings and completion, and restores widgets after transitions.
+// ============================================================================
+// bin: pc
+// va: 0x005CF150
+// what: Advances an active count-up or countdown display, triggers threshold warnings and completion, and restores widgets after transitions.
+// tool: gpt-6.1-sol
+// how: read
+
+struct G { char pad[0x177]; unsigned char b177; };
+extern "C" G* DAT_0080ac04;
+extern "C" char DAT_00755168[];
+extern "C" char DAT_007552b0[];
+extern "C" char DAT_00755280[];
+extern "C" char DAT_00755298[];
+extern "C" void* __cdecl sub_00430570(void);
+extern "C" void __cdecl sub_004A4500(const char*);
+struct Con { static int evaluate(const char*, int, int, int, int); };
+
+struct VT {
+    virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4();
+    virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9();
+    virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14();
+    virtual void p15(); virtual void p16();
+    virtual void s17(int);
+    virtual void p23(); virtual void p24(); virtual void p25(); virtual void p26(); virtual void p27();
+    virtual void p18(); virtual void p19(); virtual void p20(); virtual void p21(); virtual void p22();
+    virtual void p28();
+    virtual void s29(int);
+    virtual void p30();
+    virtual void s31(int, int, int);
+    virtual void p32(); virtual void p33(); virtual void p34(); virtual void p35();
+    virtual void s36(int, int);
+};
+
+struct C {
+    void* sub_00430580(int, int);
+    void sub_004310C0(int, int, int);
+};
+struct Ob { bool sub_005DAE30(); void sub_005DB370(); };
+struct Arg { int a0; int delta; };
+
+struct Self {
+    char a[0x60];
+    unsigned char m_60;
+    char b[0x0f];
+    void* m_70;
+    void* m_74;
+    char c78;
+    unsigned char m_79;
+    unsigned char m_7a;
+    char c7b;
+    int m_7c;
+    int m_80;
+    char c84[4];
+    void* m_88;
+    void* m_8c;
+    int m_90;
+    int m_94;
+
+    void sub_005CF150(Arg* arg);
+    void sub_005CEC80(void* p);
+    void sub_005CED60(void* p);
+};
+
+void Self::sub_005CF150(Arg* arg)
+{
+    if (!(m_60 & 1)) return;
+    if (DAT_0080ac04->b177) return;
+    C* obj = (C*)sub_00430570();
+    void* value = obj->sub_00430580(0x9c, 0);
+    sub_005CEC80(value);
+    obj->sub_004310C0(0x9f, m_7c, 0);
+    if (m_90 == 2) {
+        if ((m_94 == 1 && m_7c <= 0) || (m_94 == 0 && m_7c >= m_80)) {
+            sub_004A4500(DAT_00755168);
+            Con::evaluate(DAT_007552b0, 0, 0, 0, -1);
+            if (m_90 != 0) {
+                m_90 = 0;
+                C* obj2 = (C*)sub_00430570();
+                obj2->sub_004310C0(0x9e, 0, 0);
+                obj2->sub_004310C0(0x9f, 0, 0);
+                ((VT*)this)->s36(0, 1);
+            }
+            return;
+        }
+        if(m_94 == 1) m_7c -= arg->delta;
+        else if(m_94 == 0) m_7c += arg->delta;
+        obj->sub_004310C0(0x9f, m_7c, 0);
+        if(m_7c <= 0xea60 && m_7c > 0x2710) {
+            if(!m_79) { sub_004A4500(DAT_00755298); m_79=1; }
+            ((VT*)m_70)->s31(0x32, 0, 0);
+            ((VT*)m_70)->s29(0xff);
+        } else if(m_7c <= 0x2710) {
+            if(!m_7a) { sub_004A4500(DAT_00755280); m_7a=1; }
+            ((VT*)m_70)->s31(0x32, 0, 0);
+            ((VT*)m_70)->s29(0xff);
+        }
+    }
+    if (m_90 != 0) {
+        void* value2 = obj->sub_00430580(0x9f, 0);
+        sub_005CED60(value2);
+    }
+    if (m_8c == 0) return;
+    if (m_88 == 0) return;
+    ((Ob*)m_88)->sub_005DB370();
+    ((Ob*)m_8c)->sub_005DB370();
+    ((VT*)m_88)->p0();
+    ((VT*)m_8c)->p0();
+    if (((Ob*)m_88)->sub_005DAE30()) return;
+    if (((Ob*)m_8c)->sub_005DAE30()) return;
+    ((VT*)m_70)->s17(1);
+    ((VT*)m_74)->s17(1);
 }
 
 // ============================================================================

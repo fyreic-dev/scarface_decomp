@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveVehicleObject.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveVehicleObject.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -373,5 +371,116 @@ void ActiveVehicleObject::vfunc_09()
     sub_00638C60();
     vfunc_16();
     vfunc_03();
+}
+
+// ============================================================================
+// [VERIFIED] ActiveVehicleObject::vfunc_01 (0x0063A650, 679 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates active physics and control components, copies the resulting transform and motion to linked objects, and tracks idle time.
+// ============================================================================
+// bin: pc
+// va: 0x0063A650
+// what: Updates active physics and control components, copies the resulting transform and motion to linked objects, and tracks idle time.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Time {char pad[12];float dt;};
+struct Vec {float x,y,z;};
+struct Physics {unsigned char b0:1,b1:1,enabled:1,rest:5;char pad[0x4b];Vec velocity,rotation;void sub_006C8030();};
+struct Engine {virtual void first(Time*);virtual void second(Time*);virtual void third(Time*);virtual void f3();virtual void f4();virtual void f5();virtual void f6();virtual void seventh(Time*);int unk;bool active;};
+struct Special {virtual void begin();virtual void end();};
+struct Dynamic {virtual void f0();
+virtual void f1();
+virtual void f2();
+virtual void f3();
+virtual void f4();
+virtual void f5();
+virtual void f6();
+virtual void f7();
+virtual void f8();
+virtual void f9();
+virtual void f10();
+virtual void f11();
+virtual void f12();
+virtual void f13();
+virtual void f14();
+virtual void f15();
+virtual void f16();
+virtual void f17();
+virtual void f18();
+virtual void f19();
+virtual void f20();
+virtual void f21();
+virtual void f22();
+virtual void f23();
+virtual void f24();
+virtual void f25();
+virtual void f26();
+virtual void f27();
+virtual void f28();
+virtual void f29();
+virtual void f30();
+virtual void f31();
+virtual void f32();
+virtual void f33();
+virtual void f34();
+virtual void f35();virtual int mode();};
+struct Motion {void sub_004AD500(const Vec*,const Vec*,int);};
+struct Obj {char pad[0xb0];int field;char padB4[0x14];Motion*motion;Dynamic*dyn;Obj*sub_004BF5D0(int);void sub_00441F60(void*);};
+struct Body {char pad[0x28];Physics*physics;char pad2c[0xc];void sub_004D15F0();bool sub_004D2190(int);void sub_004D08B0(int);void sub_004D16F0();void sub_004D4340(Time*);void sub_004D3530(Time*);void sub_004D0B10();};
+struct Timer {char pad[16];void sub_004D03F0(Time*);};
+extern "C" {extern Obj DAT_0082FF08;extern int DAT_0082FF0C;Obj*sub_00443A00(int);void sub_005E1BB0(...);extern float DAT_00763FFC;}
+struct Manager {
+ virtual void f0();
+virtual void f1();
+virtual void f2();
+virtual void f3();
+virtual void f4();
+virtual void f5();
+virtual void f6();
+virtual void f7();
+virtual void f8();
+virtual void f9();
+virtual void f10();
+virtual void f11();
+virtual void f12();
+virtual void f13();
+virtual void f14();
+virtual void f15();
+virtual void f16();
+virtual void f17();
+ int pad4,id,padC;Engine*engine;char pad14[8];Special*special;int ids[4];Timer timer;Engine*control;bool active;char pad45[3];Body body;char pad80[0x530];int field5b0;char pad5b4[0x4e];bool flag602;char pad603[0x1d];float idle;int target;char pad628[0x14];bool flag63c;char pad63d[15];bool flag64c;char pad64d[7];int counter;
+ bool sub_00639DC0(Time*);void sub_0063A650(Time*);
+};
+void Manager::sub_0063A650(Time*t){
+ if(!active)return;
+ if(counter>0){--counter;body.sub_004D15F0();body.physics->sub_006C8030();}
+ if(DAT_0082FF08.sub_004BF5D0(DAT_0082FF0C))field5b0=DAT_0082FF08.sub_004BF5D0(DAT_0082FF0C)->field;
+ bool handled=false;
+ bool fallback=true;
+ if(flag63c){
+ if(flag602){if(control){control->first(t);handled=control->active;fallback=false;}}
+ else if(active&&body.sub_004D2190(0)){sub_005E1BB0(11);handled=sub_00639DC0(t);sub_005E1BB0();fallback=false;}
+ }
+ if(fallback)f10();
+ if(sub_00443A00(id)){
+ if(!sub_00443A00(target))body.sub_004D08B0(3);
+ else if(sub_00443A00(id)->dyn)body.sub_004D08B0(sub_00443A00(id)->dyn->mode());
+ }
+ bool update=true;
+ if(special)special->begin();
+ else if(engine){if(handled){update=false;body.sub_004D16F0();}engine->second(t);}
+ if(body.physics)body.physics->enabled=update;
+ f17();body.sub_004D4340(t);
+ sub_00443A00(id)->sub_00441F60(&body.pad2c[8]);
+ Vec*velocity=&body.physics->velocity;Vec*rotation=&body.physics->rotation;
+ if(body.physics){for(int i=0;i<4;++i){Obj*o=sub_00443A00(ids[i]);if(o&&o->motion)o->motion->sub_004AD500(velocity,rotation,1);}}
+ if(engine)engine->third(t);
+ timer.sub_004D03F0(t);
+ if(special)special->end();else if(engine)engine->seventh(t);
+ body.sub_004D3530(t);
+ if(flag64c&&(!active||!flag602))body.sub_004D0B10();
+ float z=velocity->z,y=velocity->y,x=velocity->x;
+ if(x*x+y*y+z*z<DAT_00763FFC)idle+=t->dt;else idle=0;
 }
 

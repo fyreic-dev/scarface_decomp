@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/LocatableSoundObject.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/LocatableSoundObject.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -216,5 +214,137 @@ extern "C" void __fastcall sub_005EF690(Self* self, void* unused, int arg) {
     }
     self->v29(self->fb4);
     self->sub_005EF620();
+}
+
+// ============================================================================
+// [VERIFIED] LocatableSoundObject::vfunc_08 (0x005EF7E0, 740 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates linked playback state and maintains nearby candidate slots by comparing each object's distance from the player.
+// ============================================================================
+// bin: pc
+// va: 0x005EF7E0
+// what: Updates linked playback state and maintains nearby candidate slots by comparing each object's distance from the player.
+// tool: gpt-6.1-sol
+// how: read
+
+namespace math { struct Vector { float x; float y; float z; float MagnitudeSqr(); }; }
+
+
+struct Obj {
+    char _0[0x64];
+    bool sub_00572880();
+    math::Vector pos;
+};
+
+struct Self {
+    char _0[0xb4];
+    math::Vector* b4;
+    unsigned long _b8;
+    void* bc;
+    long _c0;
+    float c4;
+    int c8;
+    char _cc[8];
+    unsigned char d4;
+    unsigned char d5;
+    unsigned char d6;
+    void sub_005EF620();
+    void sub_005EF7E0(void* arg);
+};
+
+extern "C" {
+    bool sub_0049AF90(void* p);
+    void sub_0049AF70(void* p, int n);
+    bool sub_0049B020(void* p);
+    void sub_0049AF50(void* p, int* q, bool b);
+    extern unsigned char DAT_007da9e4;
+    extern int DAT_0081cc08;
+    extern Obj* DAT_00825a78;
+    extern Self* DAT_0082b49c[3];
+    extern int DAT_0082b4ac;
+    extern Self* DAT_0082b4a8;
+    extern float DAT_00745edc;
+    extern float DAT_00732b88;
+    extern float DAT_0072f994;
+}
+
+void Self::sub_005EF7E0(void* arg) {
+    if (!bc) return;
+    bool flagA = sub_0049AF90(bc);
+    if (!(d4 && d5 && d6)) {
+        if (flagA) sub_0049AF70(bc, 500);
+    }
+    if (!d4 || !d6) return;
+    if (DAT_0081cc08 == c8) return;
+    if (DAT_007da9e4) sub_005EF620();
+    if (d5 && !flagA) {
+        bool result = sub_0049B020(bc);
+        sub_0049AF50(bc, &c8, !result);
+    }
+    d5 = 0;
+    math::Vector vec;
+    vec.x = 0.0f;
+    vec.y = 0.0f;
+    vec.z = 0.0f;
+    Obj* obj = DAT_00825a78;
+    if (obj) {
+        vec.x = obj->pos.x;
+        vec.y = obj->pos.y;
+        vec.z = obj->pos.z;
+    }
+    float dx = vec.x - b4->x;
+    float dy = vec.y - b4->y;
+    float dz = vec.z - b4->z;
+    float dist2 = dx * dx + dy * dy + dz * dz;
+    bool flagB = !(c4 < DAT_0072f994) && !(dist2 < c4 * c4);
+    int idx;
+    if (!flagB && !sub_0049B020(bc)) {
+        idx = DAT_0082b4ac;
+        Self* cur = DAT_0082b49c[idx];
+        if (cur == 0) {
+            DAT_0082b49c[idx] = this;
+        } else {
+            math::Vector delta;
+            delta.x = vec.x - cur->b4->x;
+            delta.y = vec.y - cur->b4->y;
+            delta.z = vec.z - cur->b4->z;
+            float magSqr = delta.MagnitudeSqr();
+            if (magSqr>dist2) DAT_0082b49c[idx] = this;
+        }
+    } else {
+        if (!flagB) {
+            bool flagC = DAT_00825a78->sub_00572880() && !(dist2 < DAT_00745edc);
+            if (flagC == 0) {
+                Self* cur = DAT_0082b4a8;
+                float magSqr = DAT_00732b88;
+                if (cur) {
+                    math::Vector delta;
+                    delta.x = vec.x - cur->b4->x;
+                    delta.y = vec.y - cur->b4->y;
+                    delta.z = vec.z - cur->b4->z;
+                    magSqr = delta.MagnitudeSqr();
+                }
+                if (magSqr>dist2) DAT_0082b4a8 = this;
+            }
+        }
+        idx = DAT_0082b4ac;
+    }
+    if (DAT_0082b49c[idx] != this) return;
+    float maxSqr = 0.0f;
+    for (unsigned i = 0; i < 3; ++i) {
+        Self* cand = DAT_0082b49c[i];
+        if (!cand) {
+            DAT_0082b4ac = i;
+            return;
+        }
+        float ex = vec.x - cand->b4->x;
+        float ey = vec.y - cand->b4->y;
+        float ez = vec.z - cand->b4->z;
+        float magSqr = ex * ex + ey * ey + ez * ez;
+        if (magSqr > maxSqr) {
+            maxSqr = magSqr;
+            DAT_0082b4ac = i;
+        }
+    }
 }
 

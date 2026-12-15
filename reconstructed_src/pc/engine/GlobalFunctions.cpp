@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (14611 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (14845 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 14,611 of 16,952 functions matched (86.19%). NOT COMPLETE YET.
-// The 2,341 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 14,845 of 16,952 functions matched (87.57%). NOT COMPLETE YET.
+// The 2,107 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -10776,6 +10776,64 @@ void Class_0040BB60::sub_0040BB60(int a1, int a2, int a3, int a4) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_0040BBB0 (0x0040BBB0, 559 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Computes a direction angle and applies blended rotations to selected actor parts according to the current mode.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0040BBB0.cpp --va 0x0040BBB0 --bin pc --match sub_0040BBB0@Action
+// bin: pc
+// what: Computes a direction angle and applies blended rotations to selected actor parts according to the current mode.
+// va: 0x0040BBB0
+// tool: claude-opus
+// how: read
+
+extern "C" {
+extern char DAT_007F1BF0[];
+extern float DAT_0072F85C,DAT_0072FA0C;
+extern unsigned DAT_007BC450[];
+float __cdecl sub_004BED80(float,float);
+float __cdecl sub_0040B330(float,float,float);
+}
+struct Vec {float x,y,z;Vec(){} Vec(float a,float b,float c):x(a),y(b),z(c){} Vec operator-()const{return Vec(-x,-y,-z);} float heading()const{return sub_004BED80(x,z);}};
+struct Renderer {virtual void f0();virtual void f1();virtual void f2();virtual void f3();virtual void f4();virtual void f5();virtual void f6();virtual void f7();virtual void f8(unsigned,const char*,Vec*);};
+struct Mode {bool sub_00572690();bool sub_005726A0();};
+struct Actor {char pad[0x50];Mode* mode;Vec pos;unsigned sub_00402D30(int);Vec position() const{return pos;}};
+struct World {bool sub_0056B9F0();};
+extern "C" {World* sub_0056C6E0();extern Mode* DAT_00825A78;void __cdecl sub_004096D0(Renderer*,unsigned,Vec,float,float);}
+struct Action {int a,b;Actor* actor;Renderer** renderer;char pad10[0x158];unsigned kind;char pad16c[0x44];Vec dir;char pad1bc[0x38];float blend;void sub_0040BBB0();};
+void Action::sub_0040BBB0(){
+Renderer* r=*renderer;
+struct {Vec v;float reserve[13];} work;
+r->f8(actor->sub_00402D30(25),DAT_007F1BF0,&work.v);
+float second=(-work.v).heading();
+second=actor->position().heading()+second;
+float angle=Vec(dir).heading()-second;
+float first=sub_0040B330(-3.14159274f,3.14159274f,angle)*DAT_0072F85C;
+second=first;
+Vec axis(0,1,0);
+unsigned a=actor->sub_00402D30(10);
+unsigned b=actor->sub_00402D30(11);
+Mode* mode=actor->mode;
+if(mode->sub_00572690()){
+if(mode->sub_005726A0()){a=actor->sub_00402D30(25);b=actor->sub_00402D30(24);}
+double t=first;t*=DAT_0072FA0C;first=(float)t;double u=second;u*=DAT_0072FA0C;second=(float)u;
+}else{
+bool special=false;
+if(DAT_00825A78&&actor->mode==DAT_00825A78){
+if(DAT_007BC450[kind]==3)special=true;
+if(sub_0056C6E0()->sub_0056B9F0()||special){
+a=actor->sub_00402D30(21);
+float w=blend;
+int s2=*(int*)&second;
+sub_004096D0(r,actor->sub_00402D30(13),axis,*(float*)&s2,w);
+}
+}
+}
+sub_004096D0(r,a,axis,first,blend);
+sub_004096D0(r,b,axis,second,blend);
+}
+
+// ============================================================================
 // [VERIFIED] sub_0040C2F0 (0x0040C2F0, 113 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Checks that two enable bits are set, blocking flags are clear, a stored value meets its minimum and three linked checks are false.
@@ -20304,6 +20362,80 @@ bool Class_00416E30::sub_00416E30()
         break;
     }
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00417530 (0x00417530, 1008 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Derives a desired direction from the control mode and updates the motion direction or the axis and rate of rotation.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00417530.cpp --va 0x00417530 --bin pc --match sub_00417530@Obj
+// bin: pc
+// what: Derives a desired direction from the control mode and updates the motion direction or the axis and rate of rotation.
+// va: 0x00417530
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" {extern const float DAT_0072F3C8,DAT_00730D5C,DAT_00763FFC,DAT_007495E8,DAT_00730D48,DAT_00730DB0;void* sub_00443A00(int);}
+struct Mat {float v[16];void sub_006609D0(float);};
+struct Vec {float x,y,z;void assign(const Vec&v){x=v.x;y=v.y;z=v.z;}float sub_006605D0();void sub_00660720(Mat*);void sub_00401840(const Vec*,const Vec*);void sub_00660640();};
+extern "C" Vec DAT_007BA650,DAT_007BA65C;
+struct Quat {float x,y,z,w;void clear(){z=0;y=0;x=0;w=1;}void sub_00662610(Vec*,Vec*);};
+struct MoveExtra {char pad[0x1c0];Vec dir;};
+struct Motion {char pad[0x178];MoveExtra* extra;Vec* sub_00401B00();void sub_004049E0(Vec*);};
+struct Camera {char pad[0x34];Mat m;};
+struct Frame {void sub_00415310(float,float,Quat*);};
+struct Proxy {char pad[0x1c];int handle;};
+struct SubActor {void sub_00570890(Vec*);};
+struct Control {bool sub_0041C160();int sub_0055EFB0();float sub_0041C180();bool sub_0065EF30();};
+extern "C" float sub_00416B90(const Vec*,const Vec*,int);
+static float absval(float f){union{float f;unsigned u;}v;v.f=f;v.u&=0x7fffffff;return v.f;}
+union AbsTemp {float f;unsigned u;void set(float x){f=x;u&=0x7fffffff;}};
+struct Obj {
+ char pad[8];Proxy* proxy;Motion* motion;int u10;Camera* camera;int u18;Frame* frame;float rate;char pad24[0x30];Vec axis,cached;char pad6c[2];bool active,b6f;
+ bool sub_00417530(Vec*,Control*,float,float);
+};
+struct Work {Vec dir,ref;Quat q;Mat m;};
+bool Obj::sub_00417530(Vec*target,Control*control,float a,float b){
+ Work w;
+ active=false;
+ if(control->sub_0041C160()){
+ w.q.clear();frame->sub_00415310(a,b,&w.q);
+ Vec* original=motion->sub_00401B00();
+ w.q.sub_00662610(original,&w.ref);
+ w.dir=*original;
+ switch(control->sub_0055EFB0()){
+ case 0:if(camera){w.m=camera->m;w.dir.x=w.m.v[12]-target->x;w.dir.z=w.m.v[14]-target->z;w.dir.y=0;}break;
+ case 1:if(camera){w.m=camera->m;w.dir=*(Vec*)&w.m.v[8];}break;
+ case 2:case 3:if(motion->extra){w.dir.assign(motion->extra->dir);b6f=true;cached.assign(w.dir);}break;
+ }
+ if(!camera && control->sub_0055EFB0()!=2 && control->sub_0055EFB0()!=3)return false;
+ float angle=control->sub_0041C180()*0.01745329238474369f;
+ if(!(absval(angle)<=DAT_00730D5C)){w.m.sub_006609D0(angle);w.dir.sub_00660720(&w.m);}
+ w.dir.sub_006605D0();
+ float factor=1.0f/(b-1.0f-a);
+ a=w.ref.z*w.dir.z;a+=w.ref.x*w.dir.x;a+=w.ref.y*w.dir.y;
+ if(control->sub_0065EF30()){
+ motion->sub_004049E0(&w.dir);
+ if(proxy){SubActor* actor=(SubActor*)((char*)sub_00443A00(proxy->handle)+0x1b0);actor->sub_00570890(&w.dir);}
+ return true;
+ }
+ AbsTemp temp;temp.set(a-DAT_007495E8);
+ if(temp.f<=DAT_00730D5C){
+ rate=factor*3.1415927410125732f;
+ float d=((const volatile float&)w.dir.z)*DAT_007BA650.z+((const volatile float&)w.dir.x)*DAT_007BA650.x+DAT_007BA650.y*w.dir.y;
+ temp.set(d);
+ if(temp.f<DAT_00763FFC)axis.assign(DAT_007BA650);else axis.assign(DAT_007BA65C);
+ active=true;return true;
+ }
+ temp.set(a-DAT_00763FFC);
+ if(!(temp.f<=DAT_00730DB0)){
+ if(control->sub_0055EFB0()==3)rate=sub_00416B90(&w.dir,original,0)*factor;
+ else rate=sub_00416B90(&w.dir,&w.ref,0)*factor;
+ axis.sub_00401840(&w.dir,&w.ref);axis.sub_00660640();active=true;
+ }
+ }
+ return true;
 }
 
 // ============================================================================
@@ -31650,6 +31782,48 @@ S8 __cdecl sub_004216C0(int index)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00421790 (0x00421790, 289 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Creates and configures an entity for a valid type, then returns a wrapper for it, or null when the type is invalid.
+// ============================================================================
+// bin: pc
+// va: 0x00421790
+// what: Creates and configures an entity for a valid type, then returns a wrapper for it, or null when the type is invalid.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00421790.cpp --va 0x00421790 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match '?sub_00421790@@YAPAUClass_00420510@@HHHH@Z'
+
+void sub_005E1BB0();
+struct Guard { char c; Guard(int n){((void(__cdecl*)(int))sub_005E1BB0)(n);} ~Guard(){((void(__cdecl*)())sub_005E1BB0)();}};
+struct Part{void sub_00409CF0(int);};
+struct Obj{int pad[2];Part part; Obj* sub_0041FE00(int);void sub_00420020(int);};
+struct Class_00420510{int v[2];Class_00420510(Obj*);};
+typedef Class_00420510 Wrapper;
+extern "C" int DAT_00801774;
+extern "C" int sub_004205D0(int);
+extern "C" void* sub_006E97E0(int,int);
+extern "C" void* sub_0043CE20(int,int);
+inline void* operator new(unsigned n,int heap){return sub_0043CE20(n,heap);}
+extern "C" int sub_006DC360(int);
+extern "C" void sub_00421700(int);
+Wrapper* sub_00421790(int a1,int a2,int a3,int a4){
+ Guard g(9);
+ int id=sub_004205D0(a2);
+ if(id>=0 && id<56){
+    Obj* mem=(Obj*)sub_006E97E0(36,DAT_00801774);
+    if(mem)id=(int)mem->sub_0041FE00(id);else id=0;
+    Obj* p=(Obj*)id;
+    p->part.sub_00409CF0(a1);
+    int saved=sub_006DC360(DAT_00801774);
+    p->sub_00420020(a3);
+    sub_006DC360(saved);
+    sub_00421700(a4);
+    return new(DAT_00801774)Wrapper(p);
+ }
+ return 0;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004218C0 (0x004218C0, 113 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -32966,6 +33140,50 @@ bool __cdecl sub_00424950(int arg0, int arg1, int arg2, int arg3, int arg4, int 
     Class_004B4250 obj(10);
     result = sub_00424050(arg0, arg1, arg2, 0, -0x80000000, 0, arg4, arg6, 0, arg5);
     return result;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00424D00 (0x00424D00, 199 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Rebuilds two global arrays with the model's items and values obtained from each item's key.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00424D00.cpp --va 0x00424D00 --bin pc --match sub_00424D00
+// bin: pc
+// what: Rebuilds two global arrays with the model's items and values obtained from each item's key.
+// va: 0x00424D00
+// tool: claude-opus
+// how: read
+
+struct Item { char pad[0x20]; int key; };
+extern "C" void __cdecl OperatorDelete(void*);
+extern "C" int __cdecl sub_006DC230(int, int);
+extern "C" int __cdecl sub_006DC350(void);
+extern "C" void __cdecl sub_006DC360(int);
+template<class T> struct Vec {
+    T* first; T* last; T* end;
+    void sub_00468D60(unsigned n, const T& v);
+    void resize(unsigned n) { sub_00468D60(n, T()); }
+    void clear() { if (first) OperatorDelete(first); first = 0; last = 0; }
+    T& operator[](unsigned i) { return first[i]; }
+};
+extern "C" Vec<Item*> DAT_00801844;
+extern "C" Vec<int> DAT_00801850;
+struct Model { char pad[0x30]; Item** items; char pad34[4]; short count; };
+void __cdecl sub_00424D00(Model* m)
+{
+    unsigned n = m->count;
+    DAT_00801844.clear();
+    DAT_00801850.clear();
+    int old = sub_006DC350();
+    sub_006DC360(24);
+    DAT_00801844.resize(n);
+    DAT_00801850.resize(n);
+    sub_006DC360(old);
+    for (unsigned i = 0; i < n; i++) {
+        Item* it = m->items[(short)i];
+        DAT_00801844[i] = it;
+        DAT_00801850[i] = sub_006DC230(it->key, 0);
+    }
 }
 
 // ============================================================================
@@ -35983,6 +36201,72 @@ Class_004B1220* __cdecl sub_0042A180(void)
         DAT_00806B44 = new Class_004B1220(DAT_0073BA9C);
     }
     return DAT_00806B44;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0042A310 (0x0042A310, 672 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Applies an effect's amount and motion to an actor or its pending state, triggers related effects, and reports whether motion was applied.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0042A310.cpp --va 0x0042A310 --bin pc --match sub_0042A310
+// bin: pc
+// what: Applies an effect's amount and motion to an actor or its pending state, triggers related effects, and reports whether motion was applied.
+// va: 0x0042A310
+// tool: gpt-6.1-sol
+// how: read
+
+namespace math{struct Vector{float x,y,z;float MagnitudeSqr()const;Vector& operator=(const Vector& b){x=b.x;y=b.y;z=b.z;return *this;}Vector& operator*=(double s){x*=s;y*=s;z*=s;return *this;}float Len2()const{return x*x+y*y+z*z;}};}
+typedef math::Vector V;
+struct Info{char pad[0xf9];unsigned char flags;char padfa[0x76];unsigned bits;};
+extern "C" Info* sub_00443A00(int);
+struct Table{int a,b,c;};
+extern "C" Table DAT_00806B48[];
+extern "C" unsigned char DAT_007BC3D0;
+extern "C" char DAT_00733120[];
+extern "C" const float DAT_00733118,DAT_00733108,DAT_0072F994;
+struct Physics{unsigned flags;char pad[0x60];V velocity;};
+struct Result{char pad[0x2c];Physics* phys;};
+struct Body{Result* sub_004ACDD0();};
+struct Pending{char pad[0xc];float value;int type;bool enable;char pad15[3];V vector;};
+struct Interface{virtual void a();virtual void b();virtual void* Get();};
+struct Actor{char pad[0xa8];Interface iface;char padac[0x14];int handle;int padc4;Body* body;char padcc[0x50];Pending* pending;
+ void sub_0060A880(float,int);void sub_0060A960(const V*,int);};
+struct Effect{char pad[0x54];V vector;char pad60[0x80];int type;float sub_005ED1A0();void sub_005ECD10(V*);void sub_005ED410(int,V);};
+struct Kind{int sub_004AF6F0();};
+extern "C" Kind* __stdcall sub_0042A180(int);
+extern "C" Actor* sub_00609C40(int,int,bool*,int);
+extern "C" void sub_004A6460(void*,const char*);
+extern "C" void sub_004A4560(int,const V*,int);
+extern "C" bool sub_0042A310(int id,Effect* effect,V* position,const V* direction){
+ bool applied=false,flag=false;
+ Actor* actor=sub_00609C40(id,1,&flag,1032);
+ if(effect){
+ float amount=effect->sub_005ED1A0();
+ Table* entry;
+ if(actor){
+  entry=&DAT_00806B48[(sub_00443A00(actor->handle)->bits>>8)&15];
+  if(!(sub_00443A00(actor->handle)->flags&4))amount=0;
+  bool enabled=(sub_00443A00(actor->handle)->bits>>3)&1;
+  V vec=effect->vector;
+  vec*=amount<DAT_00733118?amount:DAT_00733118;
+  Pending* pending=actor->pending;
+  if(actor->body){
+   actor->sub_0060A880(amount,effect->type);
+   Physics* p=actor->body->sub_004ACDD0()->phys;
+   if(enabled && p && (p->flags&1) && p->velocity.MagnitudeSqr()<DAT_00733108){actor->sub_0060A960(&vec,0);applied=true;}
+  }else if(pending){
+   if(enabled){pending->enable=true;pending->vector=vec;applied=true;}
+   pending->value=amount;pending->type=effect->type;
+  }
+  void* p=actor->iface.Get();
+  if(p && DAT_007BC3D0)sub_004A6460(p,DAT_00733120);
+ }else entry=&DAT_00806B48[sub_0042A180(id)->sub_004AF6F0()];
+ effect->sub_005ECD10(position);
+ V point=*position,dir=*direction;
+ effect->sub_005ECD10(&point);
+ if(entry && dir.Len2()>DAT_0072F994){effect->sub_005ED410(entry->b,dir);sub_004A4560(entry->c,&point,0);}
+ }
+ return applied;
 }
 
 // ============================================================================
@@ -40679,6 +40963,31 @@ int Class_00430740::sub_00430740(int arg0, int arg1, int arg2) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_00430780 = DataBroker::DataBroker (0x00430780, 266 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructs the object with five allocated helper objects and sets its state flag.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00430780.cpp --va 0x00430780 --bin pc --match sub_00430780
+// bin: pc
+// what: Constructs the object with five allocated helper objects and sets its state flag.
+// va: 0x00430780
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void*sub_0043CE20(unsigned,int);
+inline void*operator new(unsigned n,int heap){return sub_0043CE20(n,heap);}
+struct Class_00432AB0{char pad[0x60c];Class_00432AB0(int,int);};
+struct A{char pad[28];void sub_006E8DE0();A(){sub_006E8DE0();}};
+struct B{char pad[16];void sub_006E8960();B(){sub_006E8960();}};
+struct C{char pad[16];void sub_004ACC00();void sub_006E8960();C(){sub_004ACC00();sub_006E8960();}};
+struct Class_00436590{Class_00436590(){}~Class_00436590();virtual void v0();};
+struct sub_00430780:Class_00436590{A*a;C*c,*d;B*b;Class_00432AB0*p;bool flag;sub_00430780();virtual void v0();};
+sub_00430780::sub_00430780(){
+ p=new(7)Class_00432AB0(0,0);flag=true;
+ a=new(7)A;b=new(7)B;c=new(7)C;d=new(7)C;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00430890 (0x00430890, 93 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Probably notifies each enabled listener in a registry whose flag equals the given value, passing two numbers.
@@ -41477,6 +41786,52 @@ void Class_00430E50::sub_00430E50() {
         entry = (Unk_00430E50_e *)obj->sub_006F2470((int)entry);
     }
     ((Object *)m_Field04)->sub_006E90F0((int)DAT_00430630, m_Field04);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00430F60 = DataBroker::~DataBroker (0x00430F60, 351 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Destroys the owned item and three node lists, releases their storage, and runs the base destructor.
+// ============================================================================
+// bin: pc
+// va: 0x00430F60
+// what: Destroys the owned item and three node lists, releases their storage, and runs the base destructor.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00430F60.cpp --va 0x00430F60 --bin pc --match '??1Self@@UAE@XZ'
+
+extern "C" {
+extern char DAT_00733ABC[];
+void sub_00430630(void*);
+void sub_006DC430(int,void*);
+void OperatorDelete(void*);
+}
+struct Node {Node* next;};
+struct List {
+ Node* head;
+ void sub_006E8960();
+ __forceinline void clear(int flag){Node* n=head;while(n){Node* old=n;n=n->next;sub_006DC430(flag,old);}sub_006E8960();}
+};
+struct Item {void sub_006E90F0(void(*)(void*),void*);};
+struct Class_00436590 {virtual ~Class_00436590();};
+struct Self:Class_00436590 {
+ Item* item;List* a;List* b;List* c;
+ void sub_00430E50();void sub_00430C00();
+ virtual ~Self();
+};
+Self::~Self(){
+ sub_00430E50();
+ if(item){Item* p=item;p->sub_006E90F0(sub_00430630,p);OperatorDelete(p);}
+ item=0;
+ sub_00430C00();
+ if(c){List* p=c;p->clear(1);OperatorDelete(p);}
+ c=0;
+ a->clear(7);
+ if(a){List*p=a;p->clear(7);OperatorDelete(p);}
+ a=0;
+ b->clear(1);
+ if(b){List*p=b;p->clear(1);OperatorDelete(p);}
+ b=0;
 }
 
 // ============================================================================
@@ -49769,6 +50124,44 @@ void Class_004378C0::sub_004378C0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00437CF0 (0x00437CF0, 254 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Constructs a wrapper for the supplied object and stores a bounding rectangle computed from its points.
+// ============================================================================
+// bin: pc
+// va: 0x00437CF0
+// what: Constructs a wrapper for the supplied object and stores a bounding rectangle computed from its points.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00437CF0.cpp --va 0x00437CF0 --bin pc --match '??0Derived@@QAE@_NPAUObject@@HH@Z'
+
+extern "C" char DAT_0073572C[];
+struct Object {char pad[17];bool flag;int sub_006747C0();void sub_006747E0(int,int*,int*);};
+struct Class_004378C0 {
+ void* vt;char pad[28];Object* obj;bool flag;char tail[3];
+ void sub_00443D40(int,int,int);
+ ~Class_004378C0();
+ Class_004378C0(bool b,Object* p,int a,int c) {sub_00443D40(1,a,c);obj=p;flag=1;p->flag=b;}
+};
+struct Derived:Class_004378C0 {
+ Object* obj28;unsigned short w,h,x,y;
+ Derived(bool,Object*,int,int);
+};
+Derived::Derived(bool b,Object* p,int a,int c):Class_004378C0(b,p,a,c) {
+ vt=DAT_0073572C;obj28=p;
+ int maxx=0,minx=640,miny=480,maxy=0;
+ int n=p->sub_006747C0();
+ for(int i=0;i<n;++i) {
+ int px,py;p->sub_006747E0(i,&px,&py);
+ if(px>maxx)maxx=px;
+ if(px<minx)minx=px;
+ if(py>maxy)maxy=py;
+ if(py<miny)miny=py;
+ }
+ w=(unsigned short)(maxx-minx);h=(unsigned short)(maxy-miny);x=(unsigned short)minx;y=(unsigned short)miny;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00437E30 (0x00437E30, 145 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Sets the four corners of a four-point shape on a menu object from its stored position and size, then refreshes it when flagged.
@@ -50609,6 +51002,45 @@ Class_004382E0* Class_004382E0::sub_004382E0(bool a1, int a2, int a3, int a4)
     m_Field28 = a2;
     m_Field00 = (int)DAT_00735914;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00438430 = FETextObject::FETextObject (0x00438430, 150 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Constructs an animation track, sets the player's flag, copies its count, and changes its color to gray with a callback when needed.
+// ============================================================================
+// bin: pc
+// va: 0x00438430
+// what: Constructs an animation track, sets the player's flag, copies its count, and changes its color to gray with a callback when needed.
+// tool: gpt-6-astra
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00438430.cpp --va 0x00438430 --bin pc --match '??0NISCharacterAnimationTrack@@'
+
+extern "C" char DAT_00735664[];
+struct Color{unsigned v;Color(unsigned x):v(x){} bool operator!=(Color b)const{return v!=b.v;}};
+struct Player{
+ virtual void f0();virtual void f1();virtual void f2();virtual void f3();virtual void f4();virtual void f5();virtual void f6();virtual void f7();virtual void f8();
+ char pad4[0xd];unsigned char flag;char pad12[2];Color color;char pad18[0x38];short count;
+ void sub_006735E0(Color);
+};
+struct Class_004378C0{
+ void*vt;char pad[0x1c];
+ void sub_00443D40(int,int,int);
+ Class_004378C0(int a,int b,int c){sub_00443D40(a,b,c);}
+ ~Class_004378C0();
+};
+struct NISCharacterAnimationTrack:Class_004378C0{
+ Player*p;bool flag;Player* volatile other;volatile int count;
+ NISCharacterAnimationTrack(unsigned char,Player*,int,int);
+};
+NISCharacterAnimationTrack::NISCharacterAnimationTrack(unsigned char a,Player*q,int b,int c):Class_004378C0(1,b,c){
+ p=q;flag=true;q->flag=a;other=q;count=0;
+ vt=DAT_00735664;
+ count=q->count;
+ if(p->color!=Color(0xffbebebe)){
+  p->sub_006735E0(Color(0xffbebebe));
+  if(flag)p->f8();
+ }
 }
 
 // ============================================================================
@@ -54582,6 +55014,105 @@ void Self::sub_0043B660(unsigned char a1,int a2,int a3) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_0043B730 (0x0043B730, 144 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Resets the linked object's state, removes a matching entry from the selected object, and optionally clears the stored association.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0043B730.cpp --va 0x0043B730 --bin pc --match sub_0043B730@Class_0043B730
+// bin: pc
+// what: Resets the linked object's state, removes a matching entry from the selected object, and optionally clears the stored association.
+// va: 0x0043B730
+// tool: claude-opus
+// how: read
+
+extern "C" char DAT_00735FC0[];
+extern "C" int DAT_0080C7D0;
+extern "C" int __cdecl sub_0047E700(int);
+struct Name { const char* s; Name(const char* p):s(p){} };
+class Obj_0043B730
+{
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual int v4(const Name& p, int a);
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17(int a);
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29(int a);
+    void sub_00438160(int a);
+    void sub_006E9A40(int a);
+};
+
+class Class_0043B730
+{
+public:
+    void sub_0043B730(int a1, unsigned char a2);
+    Obj_0043B730* m_Field00;
+    int m_Field04;
+    unsigned char m_Field08;
+    unsigned char m_Field09;
+    unsigned char m_Field0A;
+    int m_Field0C;
+    unsigned short m_Field10;
+    unsigned char m_Field12;
+    unsigned char m_Field13;
+    unsigned char m_Field14;
+    unsigned char m_Field15;
+    int getId() const { return m_Field04; }
+};
+
+void Class_0043B730::sub_0043B730(int a1, unsigned char a2)
+{
+    Obj_0043B730* o = m_Field00;
+    m_Field12 = 0;
+    if (o) {
+        o->v29(0);
+        m_Field00->v17(0);
+    }
+    m_Field0C = 0;
+    Obj_0043B730* r = (Obj_0043B730*)sub_0047E700(a1);
+    if (r) {
+        int e = r->v4(Name(DAT_00735FC0), getId());
+        if (e) {
+            m_Field00->sub_00438160(DAT_0080C7D0);
+            m_Field00->v29(0);
+            r->sub_006E9A40(e);
+        }
+    }
+    m_Field08 = 0;
+    if (a2) {
+        m_Field00 = 0;
+        m_Field10 = 0;
+        m_Field04 = 0;
+        m_Field15 = 0;
+        m_Field0A = 0;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_0043B7C0 (0x0043B7C0, 167 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Runs one update step for this object: refreshes its three sub-parts and resets its state counters.
@@ -56251,6 +56782,32 @@ int __cdecl sub_0043D8D0(int a1)
 {
     *(int*)(DAT_0080ECEC + 36) = a1;
     return a1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0043D8F0 = MovieDrawHandler::MovieDrawHandler (0x0043D8F0, 187 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Initializes default state, clears a sixteen-entry array, allocates a helper object, and stores a setup result for that helper.
+// ============================================================================
+// bin: pc
+// va: 0x0043D8F0
+// what: Initializes default state, clears a sixteen-entry array, allocates a helper object, and stores a setup result for that helper.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0043D8F0.cpp --va 0x0043D8F0 --bin pc --match '??0Root@@QAE@XZ'
+
+void __cdecl sub_00700F40(int);
+extern "C" void* __cdecl sub_0043CE20(unsigned,int);
+int __cdecl sub_00464F00(void*,int);
+extern "C" void* __cdecl memset(void*,int,unsigned);
+struct Class_00436590 {Class_00436590(){}virtual ~Class_00436590();};
+struct Kind {virtual ~Kind();Kind(){}static void*operator new(unsigned size,int pool){return sub_0043CE20(size,pool);}};
+struct Root:Class_00436590 {float f4;int f8,fc,f10,f14,f18,f1c,f20,f24;int arr[16];bool b68;Kind* p6c;int f70,f74,f78,f7c;float f80;bool b84;Root();virtual ~Root();};
+Root::Root():f4(2),f8(0),fc(0),f10(0),f14(0),f18(0),f1c(0),f20(0),b68(0),p6c(0),f70(0),f74(0),f78(0),f7c(0),f80(1),b84(0){
+sub_00700F40(7);
+memset(arr,0,64);
+p6c=new(7)Kind;
+f7c=sub_00464F00(p6c,2);
 }
 
 // ============================================================================
@@ -58586,6 +59143,43 @@ Class_00440CD0* Class_00440CD0::sub_00440CD0()
     m_Field10 = 0;
     m_Field00 = (int)DAT_007365FC;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00440E10 = NISPartition::NISPartition (0x00440E10, 159 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Initializes the object, resolves the supplied name to a short ID, and allocates space for the requested number of short values.
+// ============================================================================
+// bin: pc
+// va: 0x00440E10
+// what: Initializes the object, resolves the supplied name to a short ID, and allocates space for the requested number of short values.
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00440E10.cpp --va 0x00440E10 --bin pc --match '??0TargetClass@@QAE@HH@Z'
+
+extern "C" char DAT_0073661C[];
+extern "C" unsigned short __cdecl sub_0047E690(int);
+void* OperatorNew(unsigned);
+struct VTable{int vt;__forceinline VTable(){vt=(int)DAT_0073661C;}};
+struct Class_0055C110{
+ unsigned short*begin,*cur,*end;
+ __forceinline Class_0055C110(){begin=0;cur=0;end=0;}
+ ~Class_0055C110();
+ __forceinline void init(unsigned n){
+ if(n){unsigned size=n*2;unsigned short*p=(unsigned short*)OperatorNew(size);begin=p;
+ if(p){cur=p;end=p+n;return;}}
+ else begin=0;
+ cur=0;end=0;
+ }
+};
+struct TargetClass{
+ VTable vt;Class_0055C110 buf;int spare,f14;short val;short pad1a;int f1c,f20,f24,last;
+ TargetClass(int,int);
+};
+TargetClass::TargetClass(int a,int n):val(-1),last(-1){
+f14=0;f1c=0;f20=0;f24=0;
+val=sub_0047E690(a);
+buf.init(n);
 }
 
 // ============================================================================
@@ -62108,6 +62702,50 @@ void Class_00443F20::sub_00443F20(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00443F50 = ScriptObject::Schedule (0x00443F50, 475 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Builds a formatted command from the object ID, name, and up to six optional strings, then submits it and returns the result.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00443F50.cpp --va 0x00443F50 --bin pc --match sub_00443F50@Obj
+// bin: pc
+// what: Builds a formatted command from the object ID, name, and up to six optional strings, then submits it and returns the result.
+// va: 0x00443F50
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" __declspec(dllimport) int __cdecl sprintf(char*,const char*,...);
+extern "C" unsigned __cdecl strlen(const char*);
+extern "C" char DAT_00736EFC[],DAT_00736EF4[],DAT_00736EEC[],DAT_00736EE8[];
+extern "C" int __cdecl sub_00489B70(int,const char*,int,int);
+struct Obj {char pad[16];int field;int get(){return field;} int sub_00443F50(int,const char*,const char*,const char*,const char*,const char*,const char*,const char*);};
+int Obj::sub_00443F50(int n,const char* name,const char* a,const char*b,const char*c,const char*d,const char*e,const char*f) {
+ char buf[2048];
+ if(!name || !*name || n<=0)return 0;
+ sprintf(buf,DAT_00736EFC,field,name);
+ char* p=buf+strlen(buf);
+ if(a&&*a) {
+ sprintf(p,DAT_00736EF4,a);p+=strlen(a)+2;
+ if(b&&*b) {
+ sprintf(p,DAT_00736EEC,b);p+=strlen(b)+4;
+ if(c&&*c) {
+ sprintf(p,DAT_00736EEC,c);p+=strlen(c)+4;
+ if(d&&*d) {
+ sprintf(p,DAT_00736EEC,d);p+=strlen(d)+4;
+ if(e&&*e) {
+ sprintf(p,DAT_00736EEC,e);p+=strlen(e)+4;
+ if(f&&*f) {
+ sprintf(p,DAT_00736EEC,f);p+=strlen(f)+4;
+ }
+ }
+ }
+ }
+ }
+ }
+ sprintf(p,DAT_00736EE8);
+ return sub_00489B70(n,buf,get(),0);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00444130 (0x00444130, 204 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Reads a named property through a field descriptor, callback, or child lookup and returns an empty string when unavailable.
@@ -63921,6 +64559,79 @@ extern "C" Class_00441A40* DAT_0080EFBC;
 struct Class_0043D6E0 {void*vt;int a,b,c,d;Class_0043D6E0():a(0),b(0x8800180),c(0),d(0){}~Class_0043D6E0();};
 struct NISStreamClient:Class_0043D6E0 {NISStreamClient();};
 NISStreamClient::NISStreamClient(){vt=DAT_00736F5C;DAT_0080EFBC=new(9)Class_00441A40(DAT_00736F40,9,DAT_007BE7EC,DAT_007BE7F0);DAT_0080EFBC->f7();}
+
+// ============================================================================
+// [VERIFIED] sub_00445B00 (0x00445B00, 548 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Reads an object's name and properties from a chunk stream, creates it, and returns or appends a wrapper when its type supports one.
+// ============================================================================
+// bin: pc
+// va: 0x00445B00
+// what: Reads an object's name and properties from a chunk stream, creates it, and returns or appends a wrapper when its type supports one.
+// tool: gpt-6-astra
+// how: read
+
+struct Obj;
+struct Inner {void sub_006EB050(void*,unsigned,int,int);};
+struct Host {char pad[0x284];Inner*inner;bool sub_006EB110();void sub_006EB150();unsigned sub_006EB350();void sub_006EB300();};
+struct Obj {virtual void f0();virtual void f1();virtual void f2();virtual void f3();virtual void f4v();virtual void f5();virtual void f6(const char*);virtual void f7(); int f4;int f8;
+ void sub_004453D0(const char*,int,const char*);
+ Obj* sub_00445970(Obj*);
+};
+struct Vec {Obj**first;Obj**cur;Obj**end;};
+struct Owner {virtual void f0();virtual void f1();virtual void f2();virtual void f3();virtual void f4();virtual void f5();virtual void f6();virtual void f7();virtual void f8();virtual void f9();virtual void f10();virtual void f11();virtual void f12();virtual void f13();virtual void f14();virtual void f15();virtual void f16();virtual void f17();virtual void f18();virtual void f19();virtual void f20();virtual void f21();virtual void f22();virtual void f23();virtual void f24();virtual void f25();virtual void f26();virtual void f27();virtual void f28();virtual void f29(Obj*);};
+struct Work {char pad[2];unsigned char a,b;char one[256],four[256],two[256],three[256];};
+extern "C" char DAT_0073676C[];
+extern "C" char DAT_007B8C70[],DAT_007BE95C[];
+extern "C" Obj* sub_004956E0(const char*);
+extern "C" Obj* sub_007027CC(Obj*,int,const void*,const void*,int);
+extern "C" Obj* sub_006E97E0(unsigned,int);
+extern "C" void sub_00445B00(Obj**out1,int*out2,Host*host,Owner*owner,Vec*vec) {
+ Work w;
+ host->inner->sub_006EB050(&w.a,1,1,1);
+ unsigned len=w.a;
+ host->inner->sub_006EB050(w.one,len,1,1);
+ w.one[len]=0;
+ host->inner->sub_006EB050(&w.a,1,1,1);
+ len=w.a;
+ host->inner->sub_006EB050(w.two,len,1,1);
+ w.two[len]=0;
+ Obj* obj=sub_004956E0(w.two);
+ obj->sub_004453D0(DAT_0073676C,0,w.one);
+ while(host->sub_006EB110()) {
+  host->sub_006EB150();
+  if(host->sub_006EB350()==0x8800182) {
+   host->inner->sub_006EB050(&w.a,1,1,1);
+   len=w.a;
+   host->inner->sub_006EB050(w.three,len,1,1);
+   w.three[len]=0;
+   host->inner->sub_006EB050(&w.b,1,1,1);
+   len=w.b;
+   host->inner->sub_006EB050(w.four,len,1,1);
+   w.four[len]=0;
+   obj->sub_004453D0(w.three,0,w.four);
+  }
+  host->sub_006EB300();
+ }
+ obj->f7();
+ Obj* cast=sub_007027CC(obj,0,DAT_007B8C70,DAT_007BE95C,0);
+ if(cast) {
+   Obj* mem=sub_006E97E0(0x10,9);
+   Obj* wrapper=mem?mem->sub_00445970(cast):0;
+   wrapper->f6(w.one);
+   if(out2 && out1) {
+    *out1=wrapper;
+    *out2=wrapper->f8;
+    owner->f29(obj);
+    return;
+   }
+   if(vec->cur<vec->end) {
+     Obj**p=vec->cur++;
+     if(p)*p=wrapper;
+   }
+ }
+ owner->f29(obj);
+}
 
 // ============================================================================
 // [VERIFIED] sub_00445D60 = ConcreteClassRep<GameGroup>::ConcreteClassRep (0x00445D60, 115 B)
@@ -66275,6 +66986,60 @@ struct Object
 void __cdecl sub_004474C0(int a1, int a2, int a3)
 {
     ((Object*)a1)->vfunc_12(*(int*)(a3 + 4));
+}
+
+// ============================================================================
+// [VERIFIED] sub_004474E0 = Script::ScriptObject_Recurse (0x004474E0, 636 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies up to ten argument strings into bounded buffers and dispatches arguments after the first two to the supplied target.
+// ============================================================================
+// bin: pc
+// va: 0x004474E0
+// what: Copies up to ten argument strings into bounded buffers and dispatches arguments after the first two to the supplied target.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void sub_00492520(...);
+extern "C" __declspec(dllimport) char* __cdecl strncpy(char*,const char*,unsigned);
+
+#define PT(j,n) buf[2+(j)]
+
+extern "C" void sub_004474E0(int a1, int a2, const char** a3, int a4, int a5, int a6, int a7)
+{
+    char buf[10][256];
+    for (int i = 0; i < 10; i++) {
+        if(i>=a2) buf[i][0]=0;
+        else {
+            strncpy(buf[i],a3[i],255);
+            buf[i][255]=0;
+        }
+    }
+    switch (a2) {
+    case 3:
+        sub_00492520(a1, 1, PT(0,1));
+        break;
+    case 4:
+        sub_00492520(a1, 2, PT(0,2), PT(1,2));
+        break;
+    case 5:
+        sub_00492520(a1, 3, PT(0,3), PT(1,3), PT(2,3));
+        break;
+    case 6:
+        sub_00492520(a1, 4, PT(0,4), PT(1,4), PT(2,4), PT(3,4));
+        break;
+    case 7:
+        sub_00492520(a1, 5, PT(0,5), PT(1,5), PT(2,5), PT(3,5), PT(4,5));
+        break;
+    case 8:
+        sub_00492520(a1, 6, PT(0,6), PT(1,6), PT(2,6), PT(3,6), PT(4,6), PT(5,6));
+        break;
+    case 9:
+        sub_00492520(a1, 7, PT(0,7), PT(1,7), PT(2,7), PT(3,7), PT(4,7), PT(5,7), PT(6,7));
+        break;
+    case 10:
+        sub_00492520(a1, 8, PT(0,8), PT(1,8), PT(2,8), PT(3,8), PT(4,8), PT(5,8), PT(6,8), PT(7,8));
+        break;
+    }
 }
 
 // ============================================================================
@@ -69108,6 +69873,44 @@ unsigned short Class_00449560::sub_00449560(unsigned short a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004495E0 (0x004495E0, 262 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the first enabled neighbor slot whose node has the requested tag, or 255 if none matches.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004495E0.cpp --va 0x004495E0 --bin pc --match sub_004495E0@Self
+// bin: pc
+// what: Returns the first enabled neighbor slot whose node has the requested tag, or 255 if none matches.
+// va: 0x004495E0
+// tool: claude-opus
+// how: read
+
+typedef unsigned short U16;
+struct Node { U16 a,b,c; U16 tag:13; U16 rest:3; U16 n0,n1,n2,n3; };
+struct Buffer { char pad0[16]; char* data; int pad14; bool wide; };
+struct Chain { char pad[28]; Buffer* buf;
+  Node* get(U16 i) { if (buf->wide) return (Node*)(buf->data + ((unsigned)i<<4)); return (Node*)(buf->data + ((unsigned)i<<3)); } };
+struct Link {Chain* link;};
+struct Owner {char pad[36];Link* link;};
+struct Map {U16 index;unsigned char flags,pad;};
+struct Self {char pad0[12];Owner* owner;char pad10[12];Map* map;unsigned char sub_004495E0(U16,U16);};
+unsigned char Self::sub_004495E0(U16 i,U16 tag) {
+ Map* m=&map[i];
+ Chain* c=owner->link->link;
+ Node* node=c->get(m->index);
+ U16 n0=node->n0,n1=node->n1,n2=node->n2;
+ if(n0<65535 && ((unsigned char)~m->flags&1)) {
+  if(tag==c->get(n0)->tag)return 0;
+ }
+ if(n1<65535 && ((unsigned char)~(m->flags>>1)&1)) {
+  if(tag==c->get(n1)->tag)return 1;
+ }
+ if(n2<65535 && ((unsigned char)~(m->flags>>2)&1)) {
+  if(tag==c->get(n2)->tag)return 2;
+ }
+ return 255;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004496F0 (0x004496F0, 47 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Vector / float: multiplies each component by one over the divisor and returns the new vector.
@@ -69204,6 +70007,28 @@ extern "C" float __fastcall sub_00449770(Unk_00449770 *self, int edx_unused, int
     value2 = (float)(self->unk08 - other->unk08);
     result = (double)sqrt((double)((((value2 * value2) + (value0 * value0)) + (value1 * value1))));
     return (float)(result);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004497A0 (0x004497A0, 60 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the 13-bit tag of the indexed node from the owner's packed node buffer.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004497A0.cpp --va 0x004497A0 --bin pc --match sub_004497A0
+// bin: pc
+// what: Returns the 13-bit tag of the indexed node from the owner's packed node buffer.
+// va: 0x004497A0
+// tool: claude-opus
+// how: read
+
+struct Node { unsigned short a,b,c; unsigned short tag:13; unsigned short rest:3; };
+struct Buffer { char pad0[16]; char* data; int pad14; bool wide; };
+struct Chain { char pad[28]; Buffer* buf;
+  Node* get(unsigned short i) { if (buf->wide) return (Node*)(buf->data + ((unsigned)i<<4)); return (Node*)(buf->data + ((unsigned)i<<3)); } };
+struct Link { Chain* link; };
+struct Owner { char pad[36]; Link* link; };
+extern "C" unsigned sub_004497A0(Owner* o, unsigned short i) {
+  return o->link->link->get(i)->tag;
 }
 
 // ============================================================================
@@ -70035,6 +70860,57 @@ void Class_0044BE60::sub_0044BE60()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0044C600 (0x0044C600, 679 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Follows links from the input key to find two table entries and tries to connect them in either order.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0044C600.cpp --va 0x0044C600 --bin pc --match sub_0044C600@Root
+// bin: pc
+// what: Follows links from the input key to find two table entries and tries to connect them in either order.
+// va: 0x0044C600
+// tool: gpt-6-astra
+// how: read
+
+struct Node {Node* next;Node* previous;short value;short pad;};
+struct Iterator {Node* value;Iterator():value(0){} };
+struct Allocator {virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void* alloc(unsigned);virtual void free(Node*);};
+extern "C" Allocator* radMemoryGetAllocator(int);
+struct sub_0044BE60 {Node* head;Node* tail;int count;Allocator* allocator;
+void sub_004ACC00();void sub_006E8960();void sub_006E89E0(Node*);void sub_0044B360(Node**,Iterator,const short*);
+sub_0044BE60(Allocator* a){sub_004ACC00();allocator=a;sub_006E8960();}
+~sub_0044BE60(){Node* p=head;while(p){Node* n=p;p=p->next;allocator->free(n);}sub_006E8960();}
+__forceinline void push(short value){Node* n;sub_0044B360(&n,Iterator(),&value);}
+__forceinline void pop(){Node* p=tail;sub_006E89E0(p);allocator->free(p);}
+};
+struct Link {int a;short first,second;int b,c;};
+struct Root {char pad[0x20];Link* links;int unknown;short pad2;unsigned short count;bool sub_0044C600(const short*,int,int);short sub_0044B660(short,sub_0044BE60*);bool sub_0044BE90(sub_0044BE60*,int);int sub_00449020(short);bool sub_0044C320(int,int,int,int,int);
+__forceinline int find(short key){for(int i=0;i<count;++i){if(links[i].first==key || links[i].second==key)return i;}return -1;}
+};
+bool Root::sub_0044C600(const short* input,int a2,int a3) {
+ sub_0044BE60 list(radMemoryGetAllocator(12));list.push(*input);
+ short key=*input;
+ int first=-1,second=-1,key1=-1,key2=-1;
+ int next=sub_0044B660(key,&list);
+ int found1=find(key),found2=find((short)next);
+ if(found1<0 && found2<0) {
+  if(sub_0044BE90(&list,next)) {
+   Node* p=list.tail;int i=sub_00449020(p->value);
+   if(i>=0){first=i;list.sub_006E89E0(p);list.allocator->free(p);key1=list.tail->value;}
+  }
+ } else {list.push((short)next);first=found1>=found2?found1:found2;}
+ next=sub_0044B660(*input,&list);
+ if(sub_0044BE90(&list,next)) {
+  Node* p=list.tail;int i=sub_00449020(p->value);
+  if(i>=0){second=i;list.sub_006E89E0(p);list.allocator->free(p);key2=list.tail->value;}
+ }
+ if(first>=0 && second>=0) {
+  if(sub_0044C320(a2,first,second,key1,a3))return true;
+  return sub_0044C320(a2,second,first,key2,a3);
+ }
+ return false;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0044CBC0 (0x0044CBC0, 21 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -70710,6 +71586,77 @@ Class_0044DBC0* Class_0044DBC0::sub_0044DBC0(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0044DC10 = RoadPath::~RoadPath (0x0044DC10, 167 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Cleans up according to the stored kind, frees the data and animation buffers, resets fields, and destroys the base object.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0044DC10.cpp --va 0x0044DC10 --bin pc --match sub_0044DC10
+// bin: pc
+// what: Cleans up according to the stored kind, frees the data and animation buffers, resets fields, and destroys the base object.
+// va: 0x0044DC10
+// tool: claude-opus
+// how: read
+
+extern "C" void __cdecl OperatorDelete(void* p);
+extern "C" char DAT_00737404[];
+
+struct Buf {
+    void* data;
+    unsigned short f08, f0a, f0c, f0e, f10, f12;
+    void Free() { OperatorDelete(data); data = 0; f0c = 0; f0e = 0; f12 = 0; }
+};
+
+class Class_0044D990
+{
+public:
+    ~Class_0044D990();
+    void* volatile m_vt;
+    Buf m_buf;
+    unsigned char m_Field14;
+    volatile unsigned char m_Field15;
+    char m_pad16[0x06];
+};
+
+class sub_0044DC10 : public Class_0044D990
+{
+public:
+    ~sub_0044DC10();
+    void sub_0044CEC0();
+    void sub_0044CF30();
+    int m_Field1C;
+    int m_Field20;
+    int m_Field24;
+    int m_Field28;
+    int m_Field2C;
+    char m_pad30[0x10];
+    int m_Field40;
+    void* m_Animation;
+};
+
+sub_0044DC10::~sub_0044DC10()
+{
+    m_vt = DAT_00737404;
+    unsigned char kind = m_Field15;
+    if (kind == 1) {
+        sub_0044CEC0();
+    } else if (kind == 2) {
+        sub_0044CF30();
+    }
+    m_buf.Free();
+    m_Field14 = 0;
+    m_Field1C = 0;
+    m_Field20 = -1;
+    m_Field24 = -1;
+    m_Field28 = -1;
+    m_Field2C = -1;
+    if (m_Animation) {
+        OperatorDelete(m_Animation);
+        m_Animation = 0;
+        m_Field40 = 0;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_0044DE70 (0x0044DE70, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Passes its three arguments on to 0x34730 of the same object, with the 16-bit value at +0x0C as the second.
@@ -70813,6 +71760,67 @@ int Class_0044DF10::sub_0044DF10(int arg0, int arg1) {
     result = ptr1->unk08;
     m_Field14 = result;
     return result;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0044DF40 (0x0044DF40, 673 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Finds an intersection point on this segment, falling back to a second segment and clamping the result away from the ends.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0044DF40.cpp --va 0x0044DF40 --bin pc --match sub_0044DF40@Segment
+// bin: pc
+// what: Finds an intersection point on this segment, falling back to a second segment and clamping the result away from the ends.
+// va: 0x0044DF40
+// tool: gpt-6-astra
+// how: read
+
+extern "C" double sqrt(double);
+struct Vec{float x,y,z;Vec(){}Vec(float a,float b,float c):x(a),y(b),z(c){}
+__forceinline Vec& operator=(const Vec&r){x=r.x;y=r.y;z=r.z;return *this;}
+__forceinline Vec operator-(const Vec&r)const{return Vec(x-r.x,y-r.y,z-r.z);}
+__forceinline Vec operator+(const Vec&r)const{return Vec(x+r.x,y+r.y,z+r.z);}
+__forceinline Vec operator*(float f)const{return Vec(x*f,y*f,z*f);}
+__forceinline float dot(const Vec&r)const{return z*r.z+y*r.y+x*r.x;}
+__forceinline float length()const{return (float)sqrt(dot(*this));}
+};
+extern "C" bool sub_004BF360(const Vec*,const Vec*,const Vec*,const Vec*,float*,float*);
+struct Segment{Vec start,end;bool sub_0044DF40(Segment*,Segment*,Vec*,bool*);};
+bool Segment::sub_0044DF40(Segment* arg0, Segment* arg1, Vec* arg2, bool* arg3) {
+    Vec value0 = end - start;
+    float value1, value2;
+    if (!sub_004BF360(&start, &value0, &arg0->start,
+                     &(arg0->end - arg0->start), &value1, &value2))
+        return false;
+
+    float value3 = value0.length();
+    float value4 = value3 * .5f;
+    value4 = value4 < .5f ? value4 : .5f;
+    float value5 = value4 / value3;
+    float value6 = value1 * value3;
+    bool value7 = value6 >= value4 && value6 <= value3 - value4;
+    bool value8 = value2 >= 0.f && value2 <= 1.f;
+    Vec value9 = start + value0 * value1;
+    *arg2 = value9;
+    Vec value10 = arg1->end - value9;
+    Vec value11 = value9 - arg1->start;
+    bool value12 = value10.dot(value11) < 0.f;
+    if (value7 && value8 && !value12) {
+        *arg3 = false;
+        return true;
+    }
+    *arg3 = !value7;
+    if (!sub_004BF360(&start, &value0, &arg1->start,
+                     &(arg1->end - arg1->start), &value1, &value2))
+        return false;
+
+    // Preserve the required volatile store without a pointer cast.
+    float value13;
+    volatile float& value = value13;
+    value = 1.f - value5;
+    float value14 = (value1 >= value5 && value1 <= value13)
+                  ? value1 : (value1 > value13 ? value13 : value5);
+    *arg2 = start + value0 * value14;
+    return true;
 }
 
 // ============================================================================
@@ -71629,6 +72637,69 @@ out->sub_0044DF10(&result,b);
 }
 
 // ============================================================================
+// [VERIFIED] sub_0044F660 (0x0044F660, 170 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns a squared distance falloff scaled by the stored strength, or zero when disabled or excluded by the record's type.
+// ============================================================================
+// bin: pc
+// va: 0x0044F660
+// what: Returns a squared distance falloff scaled by the stored strength, or zero when disabled or excluded by the record's type.
+// tool: claude-opus
+// how: read
+
+extern "C" float DAT_0072F994;
+extern "C" int sub_00449720(float v);
+extern "C" double sqrt(double);
+
+struct Unk_0044F660_3 {
+    unsigned char *unk00; /* off 0x0 */
+    unsigned short unk04; /* off 0x4 */
+};
+
+struct Unk_0044F660_2 {
+    char pad_00[0x24];    /* off 0x0 */
+    Unk_0044F660_3 unk24; /* off 0x24 */
+};
+
+struct Unk_0044F660_4 {
+    float unk00; /* off 0x0 */
+    float unk04; /* off 0x4 */
+    float unk08; /* off 0x8 */
+};
+
+struct Unk_0044F660 {
+    float unk00;         /* off 0x0 */
+    float unk04;         /* off 0x4 */
+    float unk08;         /* off 0x8 */
+    char pad_0C[4];      /* off 0xC */
+    float unk10;         /* off 0x10 */
+    float unk14;         /* off 0x14 */
+    unsigned char unk18; /* off 0x18 */
+};
+
+extern "C" short __fastcall sub_0044F660(Unk_0044F660 *arg0, void *, Unk_0044F660_2 *arg2, unsigned short arg3,
+                                         Unk_0044F660_4 *arg4, int arg5) {
+    if (arg0->unk14 == DAT_0072F994)
+        return 0;
+    if (arg0->unk18) {
+        unsigned char value3 = 0;
+        if (arg2->unk24.unk00 && arg3 < arg2->unk24.unk04)
+            value3 = arg2->unk24.unk00[arg3] & 0xf;
+        if (value3 == 1)
+            return 0;
+    }
+    float dx = arg0->unk00 - arg4->unk00;
+    float dy = arg0->unk04 - arg4->unk04;
+    float dz = arg0->unk08 - arg4->unk08;
+    float d = (dz * dz + dx * dx) + dy * dy;
+    float value = arg0->unk10 - (float)sqrt((double)d);
+    if (!(DAT_0072F994 < value))
+        value = DAT_0072F994;
+    float value2 = value / arg0->unk10;
+    return (short)sub_00449720(value2 * value2 * arg0->unk14);
+}
+
+// ============================================================================
 // [VERIFIED] sub_0044F8E0 (0x0044F8E0, 82 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Removes every table entry whose key equals the given value, notifying the owner for each one removed.
@@ -71783,6 +72854,112 @@ extern "C" void __cdecl sub_00451070(E*first,int hole,int len,E value,int pred){
 }
 
 // ============================================================================
+// [VERIFIED] sub_004510E0 (0x004510E0, 474 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Removes the selected bank, notifies linked actors and services, clears its entries and cross-links, and releases it.
+// ============================================================================
+// bin: pc
+// va: 0x004510E0
+// what: Removes the selected bank, notifies linked actors and services, clears its entries and cross-links, and releases it.
+// tool: gpt-6-astra
+// how: read
+
+struct Bank;
+struct V{
+virtual void f0( );
+virtual void f1();
+virtual void f2( );
+virtual void f3( );
+virtual void f4( );
+virtual void f5(int);
+virtual void f6( );
+virtual void f7( );
+virtual void f8( );
+virtual void f9( );
+virtual void f10( );
+virtual void f11( );
+virtual void f12( );
+virtual void f13( );
+virtual void f14( );
+virtual void f15( );
+virtual void f16( );
+virtual void f17( );
+virtual void f18( );
+virtual void f19( );
+virtual void f20( );
+virtual void f21( );
+virtual void f22( );
+virtual void f23( );
+virtual void f24( );
+virtual void f25( );
+virtual void f26( );
+virtual void f27( );
+virtual void f28( );
+virtual void f29( );
+virtual void f30( );
+virtual void f31( );
+virtual void f32( );
+virtual void f33( );
+virtual void f34( );
+virtual void f35(Bank*);
+};
+
+struct Item{short w0,w2,w4;unsigned char flags,pad;};
+struct Bank:V{int p4;int id;int value;char p10[0x1c];unsigned short count;short p2e;Item*items;void sub_004492F0(short,int);};
+struct Actor{char pad[0xcc];V*target;char sub_00636910();};
+struct List{char pad[0x30];Actor**items;int p34;short count;};
+struct Lookup{List* sub_004BF5D0(void*);};
+struct Element{char sub_0044CBF0();void sub_0044D3F0(int);};
+struct Entry{int id;Element*obj;char pad[0x14];int bank,p20,flag;};
+struct Array{Entry*data;int p4;short count;void sub_0044F100(int);};
+struct Service{void sub_005E8130(int);};
+extern "C" int sub_006683B0(int);
+extern "C" Service* sub_005E8350();
+extern "C" Bank* DAT_0080FC44[4];
+extern "C" V* DAT_0080FC58;
+extern "C" Lookup DAT_0082EA78;
+extern "C" void* DAT_0082EA7C;
+extern "C" Array DAT_007BF5FC;
+extern "C" short DAT_007BF604;
+extern "C" void sub_004510E0(int id){
+ int handle=sub_006683B0(id);
+ int i=0;
+ for(;i<4;i++){Bank*p=DAT_0080FC44[i];if(p&&p->id==handle)goto found;}
+ return;
+ found:
+ Bank*obj=DAT_0080FC44[i];
+ if(!obj)return;
+ int n=DAT_0082EA78.sub_004BF5D0(DAT_0082EA7C)->count;
+ for(int j=0;j<n;j++){
+  Actor*a=DAT_0082EA78.sub_004BF5D0(DAT_0082EA7C)->items[(short)j];
+  V*t=a->target;
+  if(!a->sub_00636910())t->f35(obj);
+ }
+ Service*service=sub_005E8350();
+ if(service)service->sub_005E8130(obj->value);
+ int k=0;
+ while(k<DAT_007BF604){
+  Entry*e=&DAT_007BF5FC.data[(short)k];
+  if(e->bank==i){
+   if(e->obj&&e->obj->sub_0044CBF0())e->obj->sub_0044D3F0(0);
+   DAT_0080FC58->f5(e->id);
+   DAT_007BF5FC.sub_0044F100(k);
+  }else k++;
+ }
+ if(DAT_007BF604>0){
+  Entry*e=DAT_007BF5FC.data;
+  if(e->obj->sub_0044CBF0()){e->obj->sub_0044D3F0(0);e->flag=0;}
+ }
+ Bank*b=DAT_0080FC44[i];
+ for(unsigned j=0;j<b->count;j++){
+  Item*e=b->items+j;
+  if((e->flags&0x30)!=0x30)DAT_0080FC44[e->flags&3]->sub_004492F0(e->w2,i);
+  if((e->flags&0xc0)!=0xc0)DAT_0080FC44[(e->flags>>2)&3]->sub_004492F0(e->w4,i);
+ }
+ DAT_0080FC44[i]=0;obj->f1();
+}
+
+// ============================================================================
 // [VERIFIED] sub_00451350 (0x00451350, 109 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -71875,6 +73052,41 @@ extern "C" char DAT_00737458[];struct Tag{void*vt;Tag():vt(DAT_00737458){}};
 struct O{virtual void f0();virtual void f1();virtual void f2();virtual void f3();virtual int f4(Tag*,int);};
 extern "C" O*sub_0047E700(int);extern "C" int sub_006DC230(int,int);
 extern "C" int sub_00451910(int a,int b){int r=0;O*o=sub_0047E700(b);if(o){int h=sub_006DC230(a,r);Tag t;r=o->f4(&t,h);}return r;}
+
+// ============================================================================
+// [VERIFIED] sub_00451960 = PathManager::PathManagerFlowClient::PathManagerFlowClient (0x00451960, 276 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Initializes global allocation state, creates an 8000-byte buffer, and runs a setup routine for shared storage.
+// ============================================================================
+// bin: pc
+// va: 0x00451960
+// what: Initializes global allocation state, creates an 8000-byte buffer, and runs a setup routine for shared storage.
+// tool: gpt-6-astra
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00451960.cpp --va 0x00451960 --bin pc --match '??0S@@QAE@XZ'
+
+extern "C" {
+ extern char DAT_007374A8[],DAT_00737488[],DAT_0080FC58;
+ extern int DAT_0080FC54,DAT_007BF600;
+ extern short DAT_007BF608;
+ void*sub_0043CE20(unsigned,int) throw(...);
+ void*radMemoryAlloc(int,unsigned) throw(...);
+ void sub_006DCA60(void*,int,int,int,int,const char*,int,int) throw(...);
+}
+struct Alloc{int a,b,c,d;};extern "C" Alloc DAT_0080FC44;
+struct Manager{void sub_0044F1A0(int);};extern "C" Manager DAT_007BF5FC;
+struct Class_0051EFF0{char*buf,*cur,*end;__forceinline Class_0051EFF0():buf(0),cur(0),end(0){}~Class_0051EFF0();};
+struct Block{Alloc*alloc;Class_0051EFF0 v;char p[20];
+ static __forceinline void*operator new(unsigned n,int h){return sub_0043CE20(n,h);}
+ __forceinline Block(Alloc*a):alloc(a){v.buf=(char*)radMemoryAlloc(11,8000);if(v.buf){v.cur=v.buf;v.end=v.buf+8000;}else{v.cur=0;v.end=0;}}
+};extern "C" Block*DAT_0080FC5C;
+struct Class_00436590{char*vt;~Class_00436590();};
+struct S:Class_00436590{S();};
+S::S(){vt=DAT_007374A8;DAT_0080FC54=11;DAT_007BF600=11;DAT_007BF5FC.sub_0044F1A0(50);
+ DAT_007BF608=0;DAT_0080FC44.a=0;DAT_0080FC44.b=0;DAT_0080FC44.c=0;DAT_0080FC44.d=0;
+ DAT_0080FC5C=new(DAT_0080FC54)Block(&DAT_0080FC44);
+ sub_006DCA60(&DAT_0080FC58,56,52,0,DAT_0080FC54,DAT_00737488,4,0);
+}
 
 // ============================================================================
 // [VERIFIED] sub_00451A80 (0x00451A80, 214 B)
@@ -75916,6 +77128,39 @@ sub_00458CC0_t::~sub_00458CC0_t() {
 }
 
 // ============================================================================
+// [VERIFIED] sub_00458D30 (0x00458D30, 164 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies a counted reference, a value, and selected flags from another object, clears one flag, and initializes the embedded helper.
+// ============================================================================
+// bin: pc
+// va: 0x00458D30
+// what: Copies a counted reference, a value, and selected flags from another object, clears one flag, and initializes the embedded helper.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00458D30.cpp --va 0x00458D30 --bin pc --match '??0Root@@QAE@ABU0@@Z'
+
+extern "C" int DAT_00737704;
+struct Ref{virtual void v0();virtual void v1();};
+struct Class_0043D6E0{
+ void*vt;int refs;
+ __forceinline Class_0043D6E0():refs(0){}
+ ~Class_0043D6E0();
+};
+struct Class_004ACC00{char pad[12];Class_004ACC00();void sub_006E8960();};
+struct Root:Class_0043D6E0{
+ int f8;Ref*fc;Class_004ACC00 member;
+ unsigned char bit0:1;unsigned char bit1:1;unsigned char bit2:1;unsigned char rest:5;
+ Root(const Root&);
+};
+Root::Root(const Root&s):f8((vt=&DAT_00737704,0)),fc(0){
+ Ref*b=s.fc;if(b)b->v0();
+ if(fc)fc->v1();
+ fc=b;f8=s.f8;
+ bit1=0;bit0=s.bit0;bit2=s.bit2;
+ member.sub_006E8960();
+}
+
+// ============================================================================
 // [VERIFIED] sub_00458DE0 (0x00458DE0, 105 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Unregisters this object when flagged, replaces its retained reference and copies selected state fields from the source, returning the source.
@@ -77648,6 +78893,120 @@ void Class_00459F70::sub_00459F70() {
 }
 
 // ============================================================================
+// [VERIFIED] sub_0045A4C0 (0x0045A4C0, 342 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Updates every object in the owner's list under one or two rendering passes selected by the supplied flag.
+// ============================================================================
+// bin: pc
+// va: 0x0045A4C0
+// what: Updates every object in the owner's list under one or two rendering passes selected by the supplied flag.
+// tool: claude-haiku
+// how: read
+
+struct Obj {
+    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4();
+    virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9();
+    virtual void f10(); virtual void f11(); virtual void f12(); virtual void f13(); virtual void f14();
+    virtual void f15(); virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19();
+    virtual void f20(); virtual void f21(); virtual void f22(); virtual void f23(); virtual void f24();
+    virtual void f25(); virtual void f26(); virtual void f27(int a); virtual void f28(int a); virtual void f29();
+    virtual void f30(); virtual void f31(); virtual void f32(); virtual void f33(); virtual void f34();
+    virtual void f35(); virtual void f36(); virtual void f37(); virtual void f38(); virtual void f39();
+    virtual void f40(); virtual void f41(); virtual void f42(); virtual void f43(); virtual void f44();
+    virtual void f45(); virtual void f46(); virtual void f47(); virtual void f48(); virtual void f49();
+    virtual void f50(); virtual void f51(); virtual void f52(); virtual void f53(int a); virtual void f54();
+    virtual void f55(); virtual void f56(); virtual void f57(); virtual void f58(); virtual void f59();
+    virtual void f60(); virtual void f61(); virtual void f62(); virtual void f63(); virtual void f64();
+    virtual void f65(); virtual void f66(); virtual void f67(); virtual void f68(); virtual void f69();
+    virtual void f70(); virtual void f71(); virtual void f72(); virtual void f73(); virtual void f74();
+    virtual void f75(); virtual void f76(); virtual void f77(); virtual void f78(); virtual void f79();
+    virtual void f80(); virtual void f81(); virtual void f82(); virtual void f83(); virtual void f84();
+    virtual void f85(); virtual void f86(); virtual void f87(); virtual void f88(); virtual void f89();
+    virtual void f90(); virtual void f91(); virtual void f92(); virtual void f93(); virtual void f94();
+    virtual void f95(); virtual void f96(); virtual void f97(); virtual void f98(); virtual void f99();
+    virtual Obj *f100(int a);
+    void sub_0046B930(int a);
+    void sub_0046F030();
+    void sub_0046F0F0();
+};
+
+struct Node {
+    Node *next;
+    char pad[0x50 - 4];
+    Obj **pp;
+};
+
+struct Owner {
+    char pad[0x360];
+    Node *list;
+};
+
+struct Holder {
+    char pad[0x1c];
+    Obj *obj;
+};
+
+extern "C" Holder *DAT_008111D0;
+extern "C" Obj *DAT_00831684;
+
+struct Self {
+    char pad[0x30];
+    Owner *owner;
+    void sub_0045A4C0(unsigned char *flag);
+};
+
+void Self::sub_0045A4C0(unsigned char *flag)
+{
+    DAT_008111D0->obj->sub_0046B930(1);
+    Obj *first = DAT_00831684->f100(0x200200);
+    first->f1();
+    if (*flag)
+    {
+        Obj *b = DAT_00831684->f100(0x10b);
+        b->f25();
+        Node *n = owner->list;
+        while (n)
+        {
+            Obj *x = *n->pp;
+            x->sub_0046F030();
+            x->f8();
+            x->sub_0046F0F0();
+            n = n->next;
+        }
+        b->f26();
+    }
+    else
+    {
+        Obj *s = DAT_00831684->f100(0x10b);
+        s->f53(1);
+        s->f27(0);
+        Node *n = owner->list;
+        while (n)
+        {
+            Obj *x = *n->pp;
+            x->sub_0046F030();
+            x->f8();
+            x->sub_0046F0F0();
+            n = n->next;
+        }
+        s->f28(0);
+        s->f29();
+        n = owner->list;
+        while (n)
+        {
+            Obj *x = *n->pp;
+            x->sub_0046F030();
+            x->f8();
+            x->sub_0046F0F0();
+            n = n->next;
+        }
+        s->f30();
+        s->f53(0);
+    }
+    first->f2();
+}
+
+// ============================================================================
 // [VERIFIED] sub_0045A620 (0x0045A620, 95 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Gets extension 0x200200 from the global context, begins it, runs two steps on each item of the member list at +0x378, then ends it.
@@ -79063,6 +80422,269 @@ int __cdecl sub_0045B200(int arg0, int count, int arg2) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_0045B240 (0x0045B240, 847 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Draws eligible nodes from two scene lists with their matrices and selected lighting, then updates the packed display color.
+// ============================================================================
+// bin: pc
+// va: 0x0045B240
+// what: Draws eligible nodes from two scene lists with their matrices and selected lighting, then updates the packed display color.
+// tool: gpt-6-astra
+// how: read
+
+struct Matrix {float v[16];};
+struct Renderable{
+virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+};
+struct Light{
+virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7(int);
+};
+struct Device{
+virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17(int);
+virtual void v18(int);
+virtual void v19(int,const Matrix*);
+};
+struct Selected{
+virtual void v0();
+virtual void v1(float*,float*,float*);
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6(void*);
+virtual void v7();
+virtual void v8();
+virtual void v9(unsigned);
+virtual void v10(bool);
+};
+struct Other{
+virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11(unsigned);
+};
+struct Scope{
+virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17();
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+};
+struct Manager{
+virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17();
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual void v24();
+virtual void v25();
+virtual void v26();
+virtual void v27();
+virtual void v28();
+virtual void v29();
+virtual void v30();
+virtual void v31();
+virtual void v32();
+virtual void v33();
+virtual void v34();
+virtual void v35();
+virtual void v36();
+virtual void v37();
+virtual void v38();
+virtual void v39();
+virtual void v40();
+virtual void v41();
+virtual void v42();
+virtual void v43();
+virtual void v44();
+virtual void v45();
+virtual void v46(int,void*);
+virtual void v47();
+virtual void v48();
+virtual void v49();
+virtual void v50();
+virtual void v51();
+virtual void v52();
+virtual void v53();
+virtual void v54();
+virtual void v55();
+virtual void v56();
+virtual void v57();
+virtual void v58();
+virtual void v59();
+virtual void v60();
+virtual void v61();
+virtual void v62();
+virtual void v63();
+virtual void v64();
+virtual void v65();
+virtual void v66();
+virtual void v67();
+virtual void v68();
+virtual void v69();
+virtual void v70();
+virtual void v71();
+virtual void v72();
+virtual void v73();
+virtual void v74();
+virtual void v75();
+virtual void v76();
+virtual void v77();
+virtual void v78();
+virtual void v79();
+virtual void v80();
+virtual void v81();
+virtual void v82();
+virtual void v83();
+virtual void v84();
+virtual void v85();
+virtual void v86();
+virtual void v87();
+virtual void v88();
+virtual void v89();
+virtual void v90();
+virtual void v91();
+virtual void v92();
+virtual void v93();
+virtual void v94();
+virtual void v95();
+virtual void v96();
+virtual void v97();
+virtual void v98();
+virtual void v99();
+virtual void* v100(unsigned);
+};
+struct Pipeline {char pad[0x174];unsigned r,g,b;void* value;void sub_0046B930(int);Light* sub_0046B4D0();};
+struct App {char pad[0x1c];Pipeline* pipeline;};
+struct Node {Node*next;int pad4;Matrix mat;char pad48[8];Renderable** ref;};
+struct Scene {char pad[0x9c];Node*first;char pa0[0x14];Node*second;};
+struct Self {char pad[0x30];Scene*scene;bool sub_0045B110(void*,Renderable**,const Matrix*);void sub_0045B240(int);};
+extern "C" App* DAT_008111D0;
+extern "C" Manager* DAT_00831684;
+extern "C" Device** DAT_00831688;
+extern "C" char DAT_007BFA8C[],DAT_007BFAB0[],DAT_007BFADC[];
+extern "C" void* sub_007027CC(void*,int,const void*,const void*,int);
+extern "C" void* sub_00461AD0();
+#define DRAW_BODY(NODE) \
+ Renderable** ref=NODE->ref; \
+ Renderable* render=*ref; \
+ Matrix* mat=&NODE->mat; \
+ if(sub_0045B110(ctx,ref,mat)) { \
+  Light* light=DAT_008111D0->pipeline->sub_0046B4D0(); \
+  int i=0; \
+  if(light){light->v7(0);i=1;} \
+  for(;i<4;++i)DAT_00831684->v46(i,0); \
+  (*DAT_00831688)->v17(0); \
+  (*DAT_00831688)->v19(0,mat); \
+  render->v8(); \
+  (*DAT_00831688)->v18(0); \
+ }
+void Self::sub_0045B240(int) {
+ DAT_008111D0->pipeline->sub_0046B930(1);
+ Selected* selected=(Selected*)sub_007027CC(DAT_00831684->v100(0x200300),0,DAT_007BFA8C,DAT_007BFAB0,0);
+ Node*second=scene->second;
+ Node*first=scene->first;
+ Scope*scope=(Scope*)DAT_00831684->v100(0x10b);
+ if(first||second)scope->v21();
+ void*ctx=sub_00461AD0();
+ if(selected)selected->v10(true);
+ selected->v6(DAT_008111D0->pipeline->value);
+ for(;first;first=first->next){DRAW_BODY(first)}
+ for(;second;second=second->next){DRAW_BODY(second)}
+ Other*other=(Other*)sub_007027CC(DAT_00831684->v100(0x103),0,DAT_007BFA8C,DAT_007BFADC,0);
+ float r,g,b;
+ selected->v1(&r,&g,&b);
+ Pipeline*p=DAT_008111D0->pipeline;
+ unsigned color=(((p->r|0xffffff00u)<<8)|p->g);
+ color=(color<<8)|p->b;
+ unsigned packed=(int)((int)((color>>16)&255)*r);
+ packed<<=8;
+ packed|=(int)((int)((color>>8)&255)*g);
+ packed<<=8;
+ packed|=(int)((int)(color&255)*b);
+ selected->v9(packed);
+ other->v11(packed);
+ scope->v22();
+}
+
+// ============================================================================
 // [VERIFIED] sub_0045B590 = DrawRenderLists (0x0045B590, 723 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -79303,6 +80925,300 @@ extern "C" void __fastcall sub_0045B590(Renderer* self, int unused)
 
     ((C_0003f1b0*)self)->sub_00459910((unsigned int)75, (unsigned int)1);
     return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0045B870 (0x0045B870, 787 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Draws eligible nodes from three lists in separate passes, applying each node's matrix and nonnegative opacity.
+// ============================================================================
+// bin: pc
+// va: 0x0045B870
+// what: Draws eligible nodes from three lists in separate passes, applying each node's matrix and nonnegative opacity.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0045B870.cpp --va 0x0045B870 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+
+struct Renderable {virtual void f0();
+virtual void f1();
+virtual void f2();
+virtual void f3();
+virtual void f4();
+virtual void f5();
+virtual void f6();
+virtual void f7();
+virtual void draw();
+virtual void f9();
+virtual void f10();
+virtual void f11();
+virtual void f12();
+virtual void f13();
+virtual void alpha(float);};
+struct Scalar {virtual void f0();
+virtual void f1();
+virtual void f2();
+virtual void f3();
+virtual void f4();
+virtual void f5();
+virtual void f6();
+virtual void f7();
+virtual void f8();
+virtual void f9();
+virtual void f10();
+virtual void f11();
+virtual void f12();
+virtual void f13();
+virtual void f14();
+virtual void f15();
+virtual void f16();
+virtual void f17();
+virtual void f18();
+virtual void f19();
+virtual float value();};
+struct Backend {virtual void f0();
+virtual void f1();
+virtual void f2();
+virtual void f3();
+virtual void f4();
+virtual void f5();
+virtual void f6();
+virtual void f7();
+virtual void f8();
+virtual void f9();
+virtual void f10();
+virtual void f11();
+virtual void f12();
+virtual void f13();
+virtual void f14();
+virtual void f15();
+virtual void f16();
+virtual void begin(int);
+virtual void end(int);
+virtual void matrix(int,void*);};
+struct Scope {virtual void f0();
+virtual void f1();
+virtual void f2();
+virtual void f3();
+virtual void f4();
+virtual void f5();
+virtual void f6();
+virtual void f7();
+virtual void f8();
+virtual void f9();
+virtual void enable(int);
+virtual void f11();
+virtual void f12();
+virtual void f13();
+virtual void f14();
+virtual void f15();
+virtual void f16();
+virtual void f17();
+virtual void f18();
+virtual void f19();
+virtual void f20();
+virtual void f21();
+virtual void f22();
+virtual void f23();
+virtual void f24();
+virtual void f25();
+virtual void f26();
+virtual void f27();
+virtual void f28();
+virtual void f29();
+virtual void f30();
+virtual void f31();
+virtual void f32();
+virtual void f33();
+virtual void f34();
+virtual void f35();
+virtual void f36();
+virtual void f37();
+virtual void f38();
+virtual void begin(); virtual void end(); virtual void begin2(); virtual void end2(); virtual void f43(); virtual void f44(); virtual void begin3(); virtual void end3();};
+struct Resources {virtual void f0();
+virtual void f1();
+virtual void f2();
+virtual void f3();
+virtual void f4();
+virtual void f5();
+virtual void f6();
+virtual void f7();
+virtual void f8();
+virtual void f9();
+virtual void f10();
+virtual void f11();
+virtual void f12();
+virtual void f13();
+virtual void f14();
+virtual void f15();
+virtual void f16();
+virtual void f17();
+virtual void f18();
+virtual void f19();
+virtual void f20();
+virtual void f21();
+virtual void f22();
+virtual void f23();
+virtual void f24();
+virtual void f25();
+virtual void f26();
+virtual void f27();
+virtual void f28();
+virtual void f29();
+virtual void f30();
+virtual void f31();
+virtual void f32();
+virtual void f33();
+virtual void f34();
+virtual void f35();
+virtual void f36();
+virtual void f37();
+virtual void f38();
+virtual void f39();
+virtual void f40();
+virtual void f41();
+virtual void f42();
+virtual void f43();
+virtual void f44();
+virtual void f45();
+virtual void f46();
+virtual void f47();
+virtual void f48();
+virtual void f49();
+virtual void f50();
+virtual void f51();
+virtual void f52();
+virtual void f53();
+virtual void f54();
+virtual void f55();
+virtual void f56();
+virtual void f57();
+virtual void f58();
+virtual void f59();
+virtual void f60();
+virtual void f61();
+virtual void f62();
+virtual void f63();
+virtual void f64();
+virtual void f65();
+virtual void f66();
+virtual void f67();
+virtual void f68();
+virtual void f69();
+virtual void f70();
+virtual void f71();
+virtual void f72();
+virtual void f73();
+virtual void f74();
+virtual void f75();
+virtual void f76();
+virtual void f77();
+virtual void f78();
+virtual void f79();
+virtual void f80();
+virtual void f81();
+virtual void f82();
+virtual void f83();
+virtual void f84();
+virtual void f85();
+virtual void flag(int);
+virtual void f87();
+virtual void f88();
+virtual void f89();
+virtual void f90();
+virtual void f91();
+virtual void f92();
+virtual void f93();
+virtual void f94();
+virtual void f95();
+virtual void f96();
+virtual void f97();
+virtual void f98();
+virtual void f99();
+virtual Scope* get(int);};
+struct Toggle{void sub_0046B930(int);};
+struct Global{char pad[0x1c];Toggle* p;};
+struct Node{Node*next;int pad;char matrix[0x48];Renderable** ref;Scalar* scalar;};
+struct State{char pad[0x3c];Node*first;char p40[8];Node*third;char p4c[0xa4];Node*second;};
+extern "C" Global* DAT_008111D0;
+extern "C" Resources* DAT_00831684;
+extern "C" Backend** DAT_00831688;
+extern "C" float DAT_0072F994;
+extern "C" char DAT_007BFAB0[],DAT_007BFA8C[];
+extern "C" Scope* sub_007027CC(void*,int,void*,void*,int);
+extern "C" int sub_00461AD0();
+struct Obj{
+ char pad[0x30];State* state;
+ bool sub_0045B110(int,Renderable**,void*);
+ void sub_0045B870();
+ void sub_00459910(int,int);
+};
+void Obj::sub_0045B870(){
+ DAT_008111D0->p->sub_0046B930(1);
+ int context=sub_00461AD0();
+ Node*n=state->first;
+ if(n){Scope* scope=DAT_00831684->get(0x10b);scope->begin();
+ do{
+ Renderable**ref=n->ref;
+ Renderable*captured=*ref;
+ void*matrix=n->matrix;
+ if(sub_0045B110(context,ref,matrix)){
+ float v=n->scalar->value();if(!(v>DAT_0072F994))v=0;
+ (*ref)->alpha(v);
+ (*DAT_00831688)->begin(0);
+ (*DAT_00831688)->matrix(0,matrix);
+ captured->draw();
+ (*DAT_00831688)->end(0);
+ (*ref)->alpha(0);
+ }
+ n=n->next;
+ }while(n);
+ scope->end();}
+ Scope* scope2=DAT_00831684->get(0x10b);scope2->begin3();
+ sub_00459910(0x13,1);
+ DAT_00831684->flag(0);
+ int context2=sub_00461AD0();
+ n=state->second;
+ if(n){DAT_00831684->get(0x10b);
+ do{
+ Renderable**ref=n->ref;
+ Renderable*captured=*ref;
+ void*matrix=n->matrix;
+ if(sub_0045B110(context2,ref,matrix)){
+ float v=n->scalar->value();if(!(v>DAT_0072F994))v=0;
+ (*ref)->alpha(v);
+ (*DAT_00831688)->begin(0);
+ (*DAT_00831688)->matrix(0,matrix);
+ captured->draw();
+ (*DAT_00831688)->end(0);
+ (*ref)->alpha(0);
+ }
+ n=n->next;
+ }while(n);
+ }
+ DAT_00831684->flag(1);
+ scope2->end3();
+ DAT_00831684->flag(0);
+ int context3=sub_00461AD0();
+ n=state->third;
+ if(n){Scope*scope3=DAT_00831684->get(0x10b);scope3->begin2();
+ do{
+ Renderable**ref=n->ref;
+ Renderable*captured=*ref;
+ void*matrix=n->matrix;
+ if(sub_0045B110(context3,ref,matrix)){
+ float v=n->scalar->value();if(!(v>DAT_0072F994))v=0;
+ (*ref)->alpha(v);
+ (*DAT_00831688)->begin(0);
+ (*DAT_00831688)->matrix(0,matrix);
+ captured->draw();
+ (*DAT_00831688)->end(0);
+ (*ref)->alpha(0);
+ }
+ n=n->next;
+ }while(n);
+ scope3->end2();}
+ DAT_00831684->flag(1);
 }
 
 // ============================================================================
@@ -79819,6 +81735,364 @@ void Self::sub_0045C280(int unused){
   }
   outer->v36(i);
  }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0045C3C0 (0x0045C3C0, 456 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Processes eligible objects from two lists with their matrices and nonnegative scalar values, resetting each value afterward.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0045C3C0.cpp --va 0x0045C3C0 --bin pc --match sub_0045C3C0@8
+// bin: pc
+// what: Processes eligible objects from two lists with their matrices and nonnegative scalar values, resetting each value afterward.
+// va: 0x0045C3C0
+// tool: gpt-6-astra
+// how: read
+
+struct V {
+  virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
+  virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
+  virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11();
+  virtual void f12(); virtual void f13(); virtual void f14(int);
+  virtual void f15(); virtual void f16(); virtual void f17(int); virtual void f18(int);
+  virtual void f19(int, void*); virtual float f20();
+  virtual void f21(); virtual void f22(); virtual void f23(); virtual void f24();
+  virtual void f25(); virtual void f26(); virtual void f27(); virtual void f28();
+  virtual void f29(); virtual void f30(); virtual void f31(); virtual void f32();
+  virtual void f33(); virtual void f34(); virtual void f35(); virtual void f36();
+  virtual void f37(); virtual void f38(); virtual void f39(); virtual void f40();
+  virtual void f45(); virtual void f46(); virtual void f47(); virtual void f48();
+  virtual void f41(); virtual void f42(); virtual void f43(); virtual void f44();
+  virtual void f49(); virtual void f50(); virtual void f51(); virtual void f52();
+  virtual void f53(); virtual void f54(); virtual void f55(); virtual void f56();
+  virtual void f57(); virtual void f58(); virtual void f59(); virtual void f60();
+  virtual void f61(); virtual void f62(); virtual void f63(); virtual void f64();
+  virtual void f65(); virtual void f66(); virtual void f67(); virtual void f68();
+  virtual void f69(); virtual void f70(); virtual void f71(); virtual void f72();
+  virtual void f73(); virtual void f74(); virtual void f75(); virtual void f76();
+  virtual void f77(); virtual void f78(); virtual void f79(); virtual void f80();
+  virtual void f81(); virtual void f82(); virtual void f83(); virtual void f84();
+  virtual void f85(); virtual void f86(); virtual void f87(); virtual void f88();
+  virtual void f89(); virtual void f90(); virtual void f91(); virtual void f92();
+  virtual void f93(); virtual void f94(); virtual void f95(); virtual void f96();
+  virtual void f97(); virtual void f98(); virtual void f99();
+  virtual void* f100(int);
+};
+struct C {};
+typedef bool (C::*FB)(void*, void**, void*);
+template<class T> static T mk(void* r) { union { void* p; T m; } u; u.p = r; return u.m; }
+
+struct Unk_0045C3C0_Node {
+  struct Unk_0045C3C0_Node *unk00;  /* off 0x0 */
+  char pad_04[0x4];                 /* off 0x4 */
+  char unk08[0x48];                 /* off 0x8 */
+  V **unk50;                        /* off 0x50 */
+  void *unk54;                      /* off 0x54 */
+};
+
+struct Unk_0045C3C0_X {
+  char pad_00[0x1bc];               /* off 0x0 */
+  Unk_0045C3C0_Node *unk1bc;        /* off 0x1bc */
+  char pad_1c0[0x8];                /* off 0x1c0 */
+  Unk_0045C3C0_Node *unk1c8;        /* off 0x1c8 */
+};
+
+struct Unk_0045C3C0_F {
+  int unk00;                        /* off 0x0 */
+};
+
+struct Unk_0045C3C0_S {
+  char pad_00[0x30];                /* off 0x0 */
+  Unk_0045C3C0_X *unk30;            /* off 0x30 */
+};
+
+extern "C" void* DAT_00831684;
+extern "C" void* DAT_00831688;
+extern "C" float DAT_0072F994;
+extern "C" void* sub_00461AD0(void);
+extern "C" void sub_0045B110(void);
+
+extern "C" void __fastcall sub_0045C3C0(void* self, void* unused) {
+  Unk_0045C3C0_S *s = (Unk_0045C3C0_S *)self;
+  void* a = sub_00461AD0();
+  Unk_0045C3C0_Node *node = s->unk30->unk1c8;
+  if (node) {
+    V* o = (V*)((V*)DAT_00831684)->f100(0x10b);
+    o->f12();
+    do {
+      V** h = node->unk50;
+      V* obj = *h;
+      if ((((C*)self)->*mk<FB>((void*)&sub_0045B110))(a, (void**)h, node->unk08)) {
+        float f = ((V*)node->unk54)->f20();
+        if (!(f > DAT_0072F994)) f = 0.0f;
+        (*h)->f14(((Unk_0045C3C0_F *)&f)->unk00);
+        ((V*)*(void**)DAT_00831688)->f17(0);
+        ((V*)*(void**)DAT_00831688)->f19(0, node->unk08);
+        obj->f8();
+        ((V*)*(void**)DAT_00831688)->f18(0);
+        (*h)->f14(0);
+      }
+      node = node->unk00;
+    } while (node);
+    o->f13();
+  }
+  void* b = sub_00461AD0();
+  node = s->unk30->unk1bc;
+  if (node) {
+    V* o = (V*)((V*)DAT_00831684)->f100(0x10b);
+    o->f12();
+    do {
+      V** h = node->unk50;
+      V* obj = *h;
+      if ((((C*)self)->*mk<FB>((void*)&sub_0045B110))(b, (void**)h, node->unk08)) {
+        float f = ((V*)node->unk54)->f20();
+        if (!(f > DAT_0072F994)) f = 0.0f;
+        (*h)->f14(((Unk_0045C3C0_F *)&f)->unk00);
+        ((V*)*(void**)DAT_00831688)->f17(0);
+        ((V*)*(void**)DAT_00831688)->f19(0, node->unk08);
+        obj->f8();
+        ((V*)*(void**)DAT_00831688)->f18(0);
+        (*h)->f14(0);
+      }
+      node = node->unk00;
+    } while (node);
+    o->f13();
+  }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0045C590 (0x0045C590, 617 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Draws eligible nodes from three lists with their matrices and nonnegative opacity, clearing opacity after each draw.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0045C590.cpp --va 0x0045C590 --bin pc --match sub_0045C590@Target
+// bin: pc
+// what: Draws eligible nodes from three lists with their matrices and nonnegative opacity, clearing opacity after each draw.
+// va: 0x0045C590
+// tool: gpt-6.1-sol
+// how: read
+
+struct State{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void Draw();virtual void v9();virtual void v10();virtual void v11();virtual void Begin();virtual void End();virtual void Set(float);virtual void v15();virtual void v16();virtual void Start(int);virtual void Stop(int);virtual void Matrix(int,void*);virtual float Value();};
+struct Registry{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual void v44();virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual void v57();virtual void v58();virtual void v59();virtual void v60();virtual void v61();virtual void v62();virtual void v63();virtual void v64();virtual void v65();virtual void v66();virtual void v67();virtual void v68();virtual void v69();virtual void v70();virtual void v71();virtual void v72();virtual void v73();virtual void v74();virtual void v75();virtual void v76();virtual void v77();virtual void v78();virtual void v79();virtual void v80();virtual void v81();virtual void v82();virtual void v83();virtual void v84();virtual void v85();virtual void v86();virtual void v87();virtual void v88();virtual void v89();virtual void v90();virtual void v91();virtual void v92();virtual void v93();virtual void v94();virtual void v95();virtual void v96();virtual void v97();virtual void v98();virtual void v99();virtual State*Get(int);};
+struct Wrapper{State* obj;};
+extern "C" Registry*DAT_00831684;
+extern "C" Wrapper*DAT_00831688;
+extern "C" void*sub_00461AD0();
+struct Node{Node*next;int pad;char matrix[0x48];Wrapper*shape;State*anim;};
+struct Lists{char p[0x120];Node*c;char q[0x44];Node*b;char r[0x68];Node*a;};
+struct Target{char p[0x30];Lists*lists;bool sub_0045B110(void*,Wrapper*,void*);void sub_0045C590();__forceinline void A(){void*camera=sub_00461AD0();Node*n=lists->a;
+if(n){State*s=DAT_00831684->Get(0x10b);s->Begin();do{DrawNode(camera,n);n=n->next;}while(n);s->End();}} __forceinline void B(){void*camera=sub_00461AD0();Node*n=lists->b;
+if(n){DAT_00831684->Get(0x10b);do{DrawNode(camera,n);n=n->next;}while(n);}} __forceinline void C(){void*camera=sub_00461AD0();Node*n=lists->c;
+if(n){DAT_00831684->Get(0x10b);do{DrawNode(camera,n);n=n->next;}while(n);}}
+__forceinline void DrawNode(void*camera,Node*n){
+Wrapper*shape=n->shape;State*mesh=shape->obj;void*matrix=n->matrix;
+if(sub_0045B110(camera,shape,matrix)){
+float f=n->anim->Value();f=f>0?f:0;
+shape->obj->Set(f);
+DAT_00831688->obj->Start(0);
+DAT_00831688->obj->Matrix(0,matrix);
+mesh->Draw();
+DAT_00831688->obj->Stop(0);
+shape->obj->Set(0);
+}}
+};
+void Target::sub_0045C590(){A();B();C();}
+
+// ============================================================================
+// [VERIFIED] sub_0045CAF0 (0x0045CAF0, 479 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Processes three object lists with their matrices and optional scalar values while temporarily changing the global rendering state.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0045CAF0.cpp --va 0x0045CAF0 --bin pc --match sub_0045CAF0@8
+// bin: pc
+// what: Processes three object lists with their matrices and optional scalar values while temporarily changing the global rendering state.
+// va: 0x0045CAF0
+// tool: gpt-6.1-sol
+// how: read
+
+struct V { virtual void f0();
+virtual void f1();
+virtual void f2();
+virtual void f3();
+virtual void f4();
+virtual void f5();
+virtual void f6();
+virtual void f7();
+virtual void f8();
+virtual void f9();
+virtual void f10();
+virtual void f11();
+virtual void f12();
+virtual void f13();
+virtual void f14(int);
+virtual void f15();
+virtual void f16();
+virtual void f17(int);
+virtual void f18(int);
+virtual void f19(int,void*);
+virtual float f20();
+virtual void f21();
+virtual void f22();
+virtual void f23();
+virtual void f24();
+virtual void f25();
+virtual void f26();
+virtual void f27();
+virtual void f28();
+virtual void f29();
+virtual void f30();
+virtual void f31();
+virtual void f32();
+virtual void f33();
+virtual void f34();
+virtual void f35();
+virtual void f36();
+virtual void f37();
+virtual void f38();
+virtual void f39();
+virtual void f40();
+virtual void f41();
+virtual void f42();
+virtual void f43();
+virtual void f44();
+virtual void f45();
+virtual void f46();
+virtual void f47();
+virtual void f48();
+virtual void f49();
+virtual void f50();
+virtual void f51();
+virtual void f52();
+virtual void f53();
+virtual void f54();
+virtual void f55();
+virtual void f56();
+virtual void f57();
+virtual void f58();
+virtual void f59();
+virtual void f60();
+virtual void f61();
+virtual void f62();
+virtual void f63();
+virtual void f64();
+virtual void f65();
+virtual void f66();
+virtual void f67();
+virtual void f68();
+virtual void f69();
+virtual void f70(int);
+virtual void f71();
+virtual void f72();
+virtual void f73();
+virtual void f74();
+virtual void f75();
+virtual void f76();
+virtual void f77();
+virtual void f78();
+virtual void f79();
+virtual void f80();
+virtual void f81();
+virtual void f82();
+virtual void f83();
+virtual void f84();
+virtual void f85();
+virtual void f86();
+virtual void f87();
+virtual void f88();
+virtual void f89();
+virtual void f90();
+virtual void f91();
+virtual void f92();
+virtual void f93();
+virtual void f94();
+virtual void f95();
+virtual void f96();
+virtual void f97();
+virtual void f98();
+virtual void f99();
+virtual void f100(int); };
+struct C {};
+typedef bool (C::*FB)(void*,void**,void*);
+template<class T> static T mk(void* p){union{void*p;T m;}u;u.p=p;return u.m;}
+extern "C" V* DAT_00831684;
+extern "C" V** DAT_00831688;
+extern "C" float DAT_0072F994;
+extern "C" void* sub_00461AD0();
+extern "C" void sub_0045B110();
+extern "C" void __fastcall sub_00683340(void*);
+
+/* off 0x30: owner object; list heads at +0x54, +0x60, +0x39c */
+struct Unk_0045CAF0 {
+    char pad_00[0x30];  /* off 0x0 */
+    char* unk30;        /* off 0x30 */
+};
+struct Unk_0045CAF0_2 {
+    char pad_00[0x54];  /* off 0x0 */
+    char* unk54;        /* off 0x54 */
+    char pad_58[0x60 - 0x58]; /* off 0x58 */
+    char* unk60;        /* off 0x60 */
+    char pad_64[0x39c - 0x64]; /* off 0x64 */
+    char* unk39c;       /* off 0x39c */
+};
+/* list node: next at +0, payload pointer +0x50, object pointer +0x54 */
+struct Unk_0045CAF0_3 {
+    char* next;         /* off 0x0 */
+    char pad_04[0x8 - 0x4]; /* off 0x4 */
+    char unk08[0x50 - 0x8]; /* off 0x8 */
+    V** unk50;          /* off 0x50 */
+    char* unk54;        /* off 0x54 */
+};
+
+extern "C" void __fastcall sub_0045CAF0(void* self,void*) {
+ DAT_00831684->f70(0);
+ void* a=sub_00461AD0();
+ char*node=((Unk_0045CAF0_2*)((Unk_0045CAF0*)self)->unk30)->unk54;
+ if(node){
+ DAT_00831684->f100(0x10b);
+ do{
+ V**h=((Unk_0045CAF0_3*)node)->unk50; V*obj=*h;
+ if((((C*)self)->*mk<FB>((void*)&sub_0045B110))(a,(void**)h,((Unk_0045CAF0_3*)node)->unk08)){
+ (*DAT_00831688)->f17(0);
+ (*DAT_00831688)->f19(0,((Unk_0045CAF0_3*)node)->unk08);
+ obj->f8();
+ (*DAT_00831688)->f18(0);
+ }node=((Unk_0045CAF0_3*)node)->next;
+ }while(node);
+ }
+ void*b=sub_00461AD0();
+ node=((Unk_0045CAF0_2*)((Unk_0045CAF0*)self)->unk30)->unk60;
+ if(node){
+ DAT_00831684->f100(0x10b);
+ do{
+ V**h=((Unk_0045CAF0_3*)node)->unk50;V*obj=*h;
+ if((((C*)self)->*mk<FB>((void*)&sub_0045B110))(b,(void**)h,((Unk_0045CAF0_3*)node)->unk08)){
+ float f=((V*)((Unk_0045CAF0_3*)node)->unk54)->f20();
+ if(!(f>DAT_0072F994))f=0.0f;
+ (*h)->f14(*(int*)&f);
+ (*DAT_00831688)->f17(0);
+ (*DAT_00831688)->f19(0,((Unk_0045CAF0_3*)node)->unk08);
+ obj->f8();
+ (*DAT_00831688)->f18(0);
+ (*h)->f14(0);
+ }node=((Unk_0045CAF0_3*)node)->next;
+ }while(node);
+ }
+ node=((Unk_0045CAF0_2*)((Unk_0045CAF0*)self)->unk30)->unk39c;
+ if(node){
+ sub_00461AD0();
+ do{
+ V**h=((Unk_0045CAF0_3*)node)->unk50;
+ float f=((V*)((Unk_0045CAF0_3*)node)->unk54)->f20();
+ (*h)->f14(*(int*)&f);
+ (*DAT_00831688)->f17(0);
+ (*DAT_00831688)->f19(0,((Unk_0045CAF0_3*)node)->unk08);
+ sub_00683340(h);
+ (*DAT_00831688)->f18(0);
+ (*h)->f14(0);
+ node=((Unk_0045CAF0_3*)node)->next;
+ }while(node);
+ }
+ DAT_00831684->f70(1);
 }
 
 // ============================================================================
@@ -80468,6 +82742,437 @@ void Obj::sub_0045DCF0(int) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_0045E030 (0x0045E030, 520 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Disables a rendering option and draws eligible nodes from two lists in separate passes with their matrices and nonnegative opacity.
+// ============================================================================
+// bin: pc
+// va: 0x0045E030
+// what: Disables a rendering option and draws eligible nodes from two lists in separate passes with their matrices and nonnegative opacity.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Renderable {virtual void f0();
+virtual void f1();
+virtual void f2();
+virtual void f3();
+virtual void f4();
+virtual void f5();
+virtual void f6();
+virtual void f7();
+virtual void draw();
+virtual void f9();
+virtual void f10();
+virtual void f11();
+virtual void f12();
+virtual void f13();
+virtual void alpha(float);};
+struct Scalar {virtual void f0();
+virtual void f1();
+virtual void f2();
+virtual void f3();
+virtual void f4();
+virtual void f5();
+virtual void f6();
+virtual void f7();
+virtual void f8();
+virtual void f9();
+virtual void f10();
+virtual void f11();
+virtual void f12();
+virtual void f13();
+virtual void f14();
+virtual void f15();
+virtual void f16();
+virtual void f17();
+virtual void f18();
+virtual void f19();
+virtual float value();};
+struct Backend {virtual void f0();
+virtual void f1();
+virtual void f2();
+virtual void f3();
+virtual void f4();
+virtual void f5();
+virtual void f6();
+virtual void f7();
+virtual void f8();
+virtual void f9();
+virtual void f10();
+virtual void f11();
+virtual void f12();
+virtual void f13();
+virtual void f14();
+virtual void f15();
+virtual void f16();
+virtual void begin(int);
+virtual void end(int);
+virtual void matrix(int,void*);};
+struct Scope {virtual void f0();
+virtual void f1();
+virtual void f2();
+virtual void f3();
+virtual void f4();
+virtual void f5();
+virtual void f6();
+virtual void f7();
+virtual void f8();
+virtual void f9();
+virtual void enable(int);
+virtual void f11();
+virtual void f12();
+virtual void f13();
+virtual void f14();
+virtual void f15();
+virtual void f16();
+virtual void begin();
+virtual void end();
+virtual void begin2();
+virtual void end2();};
+struct Resources {virtual void f0();
+virtual void f1();
+virtual void f2();
+virtual void f3();
+virtual void f4();
+virtual void f5();
+virtual void f6();
+virtual void f7();
+virtual void f8();
+virtual void f9();
+virtual void f10();
+virtual void f11();
+virtual void f12();
+virtual void f13();
+virtual void f14();
+virtual void f15();
+virtual void f16();
+virtual void f17();
+virtual void f18();
+virtual void f19();
+virtual void f20();
+virtual void f21();
+virtual void f22();
+virtual void f23();
+virtual void f24();
+virtual void f25();
+virtual void f26();
+virtual void f27();
+virtual void f28();
+virtual void f29();
+virtual void f30();
+virtual void f31();
+virtual void f32();
+virtual void f33();
+virtual void f34();
+virtual void f35();
+virtual void f36();
+virtual void f37();
+virtual void f38();
+virtual void f39();
+virtual void f40();
+virtual void f41();
+virtual void f42();
+virtual void f43();
+virtual void f44();
+virtual void f45();
+virtual void f46();
+virtual void f47();
+virtual void f48();
+virtual void f49();
+virtual void f50();
+virtual void f51();
+virtual void f52();
+virtual void f53();
+virtual void f54();
+virtual void f55();
+virtual void f56();
+virtual void f57();
+virtual void f58();
+virtual void f59();
+virtual void f60();
+virtual void f61();
+virtual void f62();
+virtual void f63();
+virtual void f64();
+virtual void f65();
+virtual void f66();
+virtual void f67();
+virtual void f68();
+virtual void f69();
+virtual void f70();
+virtual void f71();
+virtual void f72();
+virtual void f73();
+virtual void f74();
+virtual void f75();
+virtual void f76();
+virtual void f77();
+virtual void f78();
+virtual void f79();
+virtual void f80();
+virtual void f81();
+virtual void f82();
+virtual void f83();
+virtual void f84();
+virtual void f85();
+virtual void f86();
+virtual void f87();
+virtual void f88();
+virtual void f89();
+virtual void f90();
+virtual void f91();
+virtual void f92();
+virtual void f93();
+virtual void f94();
+virtual void f95();
+virtual void f96();
+virtual void f97();
+virtual void f98();
+virtual void f99();
+virtual Scope* get(int);};
+struct Toggle{void sub_0046B930(int);};
+struct Global{char pad[0x1c];Toggle* p;};
+struct Node{Node*next;int pad;char matrix[0x48];Renderable** ref;Scalar* scalar;};
+struct State{char pad[0xa8];Node*first;char pad2[0x14];Node*second;};
+extern "C" Global* DAT_008111D0;
+extern "C" Resources* DAT_00831684;
+extern "C" Backend** DAT_00831688;
+extern "C" float DAT_0072F994;
+extern "C" char DAT_007BFAB0[],DAT_007BFA8C[];
+extern "C" Scope* sub_007027CC(void*,int,void*,void*,int);
+extern "C" int sub_00461AD0();
+struct Obj{
+ char pad[0x30];State* state;
+ bool sub_0045B110(int,Renderable**,void*);
+ void sub_0045E030(int);
+};
+void Obj::sub_0045E030(int unused){
+ DAT_008111D0->p->sub_0046B930(1);
+ Scope* cast=sub_007027CC(DAT_00831684->get(0x200300),0,DAT_007BFA8C,DAT_007BFAB0,0);
+ if(cast)cast->enable(0);
+ int context=sub_00461AD0();
+ Node*n=state->first;
+ if(n){
+ Scope* scope=DAT_00831684->get(0x10b);scope->begin();
+ do{
+ Renderable**ref=n->ref;
+ Renderable*captured=*ref;
+ void*matrix=n->matrix;
+ if(sub_0045B110(context,ref,matrix)){
+ float v=n->scalar->value();
+ if(!(v>DAT_0072F994))v=0;
+ (*ref)->alpha(v);
+ (*DAT_00831688)->begin(0);
+ (*DAT_00831688)->matrix(0,matrix);
+ captured->draw();
+ (*DAT_00831688)->end(0);
+ (*ref)->alpha(0);
+ }
+ n=n->next;
+ }while(n);
+ scope->end();
+ }
+ int context2=sub_00461AD0();
+ n=state->second;
+ if(n){
+ Scope*scope=DAT_00831684->get(0x10b);scope->begin2();
+ do{
+ Renderable**ref=n->ref;
+ Renderable*captured=*ref;
+ void*matrix=n->matrix;
+ if(sub_0045B110(context2,ref,matrix)){
+ float v=n->scalar->value();
+ if(!(v>DAT_0072F994))v=0;
+ (*ref)->alpha(v);
+ (*DAT_00831688)->begin(0);
+ (*DAT_00831688)->matrix(0,matrix);
+ captured->draw();
+ (*DAT_00831688)->end(0);
+ (*ref)->alpha(0);
+ }
+ n=n->next;
+ }while(n);
+ scope->end2();
+ }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0045E240 (0x0045E240, 1080 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Draws eligible meshes from five lists with their matrices and nonnegative opacity, switching rendering state between passes.
+// ============================================================================
+// bin: pc
+// va: 0x0045E240
+// what: Draws eligible meshes from five lists with their matrices and nonnegative opacity, switching rendering state between passes.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Matrix{float m[16];};
+
+struct Feature{virtual void f0();virtual void f1();virtual void f2();virtual void f3();virtual void f4();virtual void f5();virtual void f6();virtual void f7();virtual void f8();virtual void f9();virtual void f10();virtual void f11();virtual void f12();virtual void f13();};
+
+struct Manager{virtual void m0();virtual void m1();virtual void m2();virtual void m3();virtual void m4();virtual void m5();virtual void m6();virtual void m7();virtual void m8();virtual void m9();virtual void m10();virtual void m11();virtual void m12();virtual void m13();virtual void m14();virtual void m15();virtual void m16();virtual void m17();virtual void m18();virtual void m19();virtual void m20();virtual void m21();virtual void m22();virtual void m23();virtual void m24();virtual void m25();virtual void m26();virtual void m27();virtual void m28();virtual void m29();virtual void m30();virtual void m31();virtual void m32();virtual void m33();virtual void m34();virtual void m35();virtual void m36();virtual void m37();virtual void m38();virtual void m39();virtual void m40();virtual void m41();virtual void m42();virtual void m43();virtual void m44();virtual void m45();virtual void m46();virtual void m47();virtual void m48();virtual void m49();virtual void m50();virtual void m51();virtual void m52();virtual void m53();virtual void m54();virtual void m55();virtual void m56();virtual void m57();virtual void m58();virtual void m59();virtual void m60();virtual void m61();virtual void m62();virtual void m63();virtual void m64();virtual void m65();virtual void m66();virtual void m67();virtual void m68();virtual void m69();virtual void m70();virtual void m71();virtual void m72();virtual void m73();virtual void m74();virtual void m75();virtual void m76();virtual void m77();virtual void m78();virtual void m79();virtual void m80();virtual void m81();virtual void m82();virtual void m83();virtual void m84();virtual void m85();virtual void m86();virtual void m87();virtual void m88();virtual void m89();virtual void m90();virtual void m91();virtual void m92();virtual void m93();virtual void m94();virtual void m95();virtual void m96();virtual void m97();virtual void m98();virtual void m99();virtual Feature* get(int);};
+typedef struct Unk_0045E240 Mesh;
+struct Unk_0045E240 {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void draw();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void alpha(float);
+};
+
+struct RenderRecord{Mesh*mesh;};
+
+struct FloatValue{virtual void p0();virtual void p1();virtual void p2();virtual void p3();virtual void p4();virtual void p5();virtual void p6();virtual void p7();virtual void p8();virtual void p9();virtual void p10();virtual void p11();virtual void p12();virtual void p13();virtual void p14();virtual void p15();virtual void p16();virtual void p17();virtual void p18();virtual void p19();virtual float value();};
+
+struct RenderState{virtual void s0();virtual void s1();virtual void s2();virtual void s3();virtual void s4();virtual void s5();virtual void s6();virtual void s7();virtual void s8();virtual void s9();virtual void s10();virtual void s11();virtual void s12();virtual void s13();virtual void s14();virtual void s15();virtual void s16();virtual void begin(int);virtual void end(int);virtual void matrix(int,const Matrix*);};
+struct Node{Node*next;int pad;Matrix matrix;char p48[8];RenderRecord*record;FloatValue*value;};
+struct Holder{char p[0x12c];Node*second;char p130[0x174-0x130];Node*fourth;char p178[8];Node*third;char p184[0x1e0-0x184];Node*fifth;char p1e4[0x210-0x1e4];Node*first;};
+struct Inner{void sub_0046B930(int);};
+
+struct Global{char p[0x1c];Inner*inner;};
+extern "C"{extern Global*DAT_008111D0;extern Manager*DAT_00831684;extern RenderState**DAT_00831688;extern float DAT_0072F994;void*sub_00461AD0();}
+struct Self{char p[0x30];Holder*holder;bool sub_0045B110(void*,RenderRecord*,const Matrix*);void sub_0045C070(int);void sub_0045E240(int);
+
+};
+void Self::sub_0045E240(int arg0) {
+    DAT_008111D0->inner->sub_0046B930(1);
+
+    void *ptr1 = sub_00461AD0();
+    Node *n1 = holder->first;
+    if (n1) {
+        DAT_00831684->get(267);
+        do {
+            RenderRecord *r = n1->record;
+            Unk_0045E240 *mesh = r->mesh;
+            Matrix *matrix = &n1->matrix;
+            if (sub_0045B110(ptr1, r, matrix)) {
+                float alpha = n1->value->value();
+                if (!(alpha > DAT_0072F994))
+                    alpha = 0;
+                r->mesh->alpha(alpha);
+                (*DAT_00831688)->begin(0);
+                (*DAT_00831688)->matrix(0, matrix);
+                mesh->draw();
+                (*DAT_00831688)->end(0);
+                r->mesh->alpha(0);
+            }
+            n1 = n1->next;
+        } while (n1);
+    }
+
+    void *ptr2 = sub_00461AD0();
+    Node *n2 = holder->second;
+    if (n2) {
+        Feature *f = DAT_00831684->get(267);
+        f->f4();
+        do {
+            RenderRecord *r = n2->record;
+            Unk_0045E240 *mesh = r->mesh;
+            Matrix *matrix = &n2->matrix;
+            if (sub_0045B110(ptr2, r, matrix)) {
+                float alpha = n2->value->value();
+                if (!(alpha > DAT_0072F994))
+                    alpha = 0;
+                r->mesh->alpha(alpha);
+                (*DAT_00831688)->begin(0);
+                (*DAT_00831688)->matrix(0, matrix);
+                mesh->draw();
+                (*DAT_00831688)->end(0);
+                r->mesh->alpha(0);
+            }
+            n2 = n2->next;
+        } while (n2);
+        f->f5();
+    }
+
+    sub_0045C070(1);
+
+    void *ptr3 = sub_00461AD0();
+    Node *n3 = holder->third;
+    if (n3) {
+        DAT_00831684->get(267);
+        do {
+            RenderRecord *r = n3->record;
+            Unk_0045E240 *mesh = r->mesh;
+            Matrix *matrix = &n3->matrix;
+            if (sub_0045B110(ptr3, r, matrix)) {
+                float alpha = n3->value->value();
+                if (!(alpha > DAT_0072F994))
+                    alpha = 0;
+                r->mesh->alpha(alpha);
+                (*DAT_00831688)->begin(0);
+                (*DAT_00831688)->matrix(0, matrix);
+                mesh->draw();
+                (*DAT_00831688)->end(0);
+                r->mesh->alpha(0);
+            }
+            n3 = n3->next;
+        } while (n3);
+    }
+
+    void *ptr4 = sub_00461AD0();
+    Node *n4 = holder->fourth;
+    if (n4) {
+        Feature *f = DAT_00831684->get(267);
+        f->f6();
+        do {
+            RenderRecord *r = n4->record;
+            Unk_0045E240 *mesh = r->mesh;
+            Matrix *matrix = &n4->matrix;
+            if (sub_0045B110(ptr4, r, matrix)) {
+                float alpha = n4->value->value();
+                if (!(alpha > DAT_0072F994))
+                    alpha = 0;
+                r->mesh->alpha(alpha);
+                (*DAT_00831688)->begin(0);
+                (*DAT_00831688)->matrix(0, matrix);
+                mesh->draw();
+                (*DAT_00831688)->end(0);
+                r->mesh->alpha(0);
+            }
+            n4 = n4->next;
+        } while (n4);
+        f->f7();
+    }
+
+    void *ptr5 = sub_00461AD0();
+    Node *n5 = holder->fifth;
+    if (n5) {
+        Feature *f = DAT_00831684->get(267);
+        f->f12();
+        do {
+            RenderRecord *r = n5->record;
+            Unk_0045E240 *mesh = r->mesh;
+            Matrix *matrix = &n5->matrix;
+            if (sub_0045B110(ptr5, r, matrix)) {
+                float alpha = n5->value->value();
+                if (!(alpha > DAT_0072F994))
+                    alpha = 0;
+                r->mesh->alpha(alpha);
+                (*DAT_00831688)->begin(0);
+                (*DAT_00831688)->matrix(0, matrix);
+                mesh->draw();
+                (*DAT_00831688)->end(0);
+                r->mesh->alpha(0);
+            }
+            n5 = n5->next;
+        } while (n5);
+        f->f13();
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_0045F390 (0x0045F390, 20 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -80538,6 +83243,42 @@ void Class_0045F3B0::sub_0045F3B0(int a1) {
         ((Object *)value)->sub_00685BB0(a1);
         return;
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0045F3C0 (0x0045F3C0, 908 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks whether a point passes the bounds test, lies inside the horizontal polygon, and satisfies its optional height limits.
+// ============================================================================
+// bin: pc
+// va: 0x0045F3C0
+// what: Checks whether a point passes the bounds test, lies inside the horizontal polygon, and satisfies its optional height limits.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Point{float x,z;};
+struct Box{bool sub_00420C60(const float*);};
+extern "C" float DAT_0072F994;
+struct Shape{Point*begin,*end,*cap;int pC;float minHeight,height;Box box;bool sub_0045F3C0(float,float,float);};
+bool Shape::sub_0045F3C0(float x,float y,float z){
+ int n=end-begin;Point*points=begin;int crossings=0;
+ if(n<=1)return false;
+ if(!box.sub_00420C60(&x))return false;
+ Point prev=points[0];
+ for(int i=1;i<=n;++i){
+  Point* p=&points[i%n];
+  Point next=*p;
+  if(((prev.z<z && next.z>=z)||(next.z<z && prev.z>=z)) &&
+     (prev.x+(next.x-prev.x)*(z-prev.z)/(next.z-prev.z)<x))++crossings;
+  prev=*p;
+ }
+ if(crossings%2){
+  if(0.0f==height)return true;
+  if(!(y>=minHeight))return false;
+  if(!(height+minHeight>=y))return false;
+  return true;
+ }
+ return false;
 }
 
 // ============================================================================
@@ -83656,6 +86397,53 @@ void __cdecl sub_004627C0(int arg0) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_00462830 (0x00462830, 175 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00462830.cpp --va 0x00462830 --bin pc --match sub_00462830
+// bin: pc
+// va: 0x00462830
+// tool: claude-opus-5-5
+// how: read; same shape as sub_00463140 (0x00463140), returning the call's result (passing the object itself first)
+
+struct Object {
+    int sub_004675B0(int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730 {
+  public:
+    Class_0043C730(int a1) {
+        sub_0043C710(a1);
+    }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+struct Inner {
+    char pad_00[0x54];
+    int unk54;
+    int sub_0046EC30(struct Unk_00462830*, int, int, int, int, int);
+};
+
+struct Unk_00462830 {
+    char pad_00[0x4];
+    Inner *field_04;
+};
+
+extern "C" int DAT_008111D0;
+
+int __cdecl sub_00462830(Unk_00462830 *obj, int a2, int a3, int a4, int a5, int a6) {
+    Class_0043C730 scope(((Object *)DAT_008111D0)->sub_004675B0(11));
+    if (!obj)
+        return 0;
+    if (obj->field_04->unk54 != 0x2000)
+        return 0;
+    return obj->field_04->sub_0046EC30(obj, a2, a3, a4, a5, a6);
+}
+
+// ============================================================================
 // [VERIFIED] sub_004628E0 (0x004628E0, 119 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -83709,6 +86497,55 @@ void __cdecl sub_004628E0(int arg0, int arg1, int arg2) {
             ((Object *)self->unk04)->sub_0046EBE0(arg1, arg2);
         }
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00462960 (0x00462960, 202 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00462960.cpp --va 0x00462960 --bin pc --match sub_00462960
+// bin: pc
+// va: 0x00462960
+// tool: claude-opus-5-5
+// how: read; same shape as sub_00463140 (0x00463140), returning the call's result (the object and two vectors by value)
+
+struct Object {
+    int sub_004675B0(int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730 {
+  public:
+    Class_0043C730(int a1) {
+        sub_0043C710(a1);
+    }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+struct Vector { float x, y, z; };
+
+struct Inner {
+    char pad_00[0x54];
+    int unk54;
+    int sub_00478720(struct Unk_00462960*, Vector, Vector);
+};
+
+struct Unk_00462960 {
+    char pad_00[0x4];
+    Inner *field_04;
+};
+
+extern "C" int DAT_008111D0;
+
+int __cdecl sub_00462960(Unk_00462960 *obj, const Vector& a2, const Vector& a3) {
+    Class_0043C730 scope(((Object *)DAT_008111D0)->sub_004675B0(11));
+    if (!obj)
+        return 0;
+    if (obj->field_04->unk54 != 2)
+        return 0;
+    return obj->field_04->sub_00478720(obj, a2, a3);
 }
 
 // ============================================================================
@@ -85476,6 +88313,62 @@ void __cdecl sub_00463D30(VehicleHandle* handle, int value)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00463DB0 (0x00463DB0, 169 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Forwards four arguments to the linked object when the input exists and the linked object's field at offset 84 is 512, otherwise returning zero.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00463DB0.cpp --va 0x00463DB0 --bin pc --match sub_00463DB0
+// bin: pc
+// what: Forwards four arguments to the linked object when the input exists and the linked object's field at offset 84 is 512, otherwise returning zero.
+// va: 0x00463DB0
+// tool: gpt-6.1-sol
+// how: read
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_00463DB0 (PC 0x00463DB0, 169 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object {
+    int sub_004675B0(int);
+    int sub_0046FBA0(int, int, int, int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730 {
+  public:
+    Class_0043C730(int a1) {
+        sub_0043C710(a1);
+    }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" int DAT_008111D0;
+
+struct Unk_00463DB0_2 {
+    char pad_00[0x54]; /* off 0x0 */
+    int unk54;         /* off 0x54 */
+};
+
+struct Unk_00463DB0 {
+    char pad_00[0x4]; /* off 0x0 */
+    void *unk04;      /* off 0x4 */
+};
+
+int __cdecl sub_00463DB0(int arg0,int arg1,int arg2,int arg3,int arg4) {
+ Class_0043C730 scope(((Object*)DAT_008111D0)->sub_004675B0(11));
+ if(!arg0)return 0;
+ Unk_00463DB0*self=(Unk_00463DB0*)arg0;
+ Unk_00463DB0_2*target=(Unk_00463DB0_2*)self->unk04;
+ if(target->unk54!=512)return 0;
+ return ((Object*)self->unk04)->sub_0046FBA0(arg1,arg2,arg3,arg4);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00463E60 (0x00463E60, 31 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -86860,6 +89753,185 @@ Class_00465520::Class_00465520()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00465840 (0x00465840, 322 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00465840.cpp --va 0x00465840 --bin pc --match sub_00465840
+// bin: pc
+// va: 0x00465840
+// tool: claude-opus-5-5
+// how: read; same opening as sub_00465BC0 (0x00465BC0); the key is a temporary built in the call
+struct Name { const char* m_Text; Name(const char* text) : m_Text(text) {} };
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(int);
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual int vfunc_04(const struct Name&, int);
+    int sub_004675B0(int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" char DAT_007376E0[];
+extern "C" int DAT_008111D0;
+int __cdecl sub_006DC230(int, int);
+int __cdecl sub_006E97D0(int);
+
+class Class_00461870
+{
+public:
+    Class_00461870(int);
+    char m_pad00[0xC];
+};
+
+class Class_0043CE70
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_00470D70 : public Class_0043CE70
+{
+public:
+    Class_00470D70(int, int);
+    char m_pad00[0xA8];
+};
+
+int __cdecl sub_00465840(int a1, Object* a2, int a3)
+{
+    Class_0043C730 outer(((Object*)DAT_008111D0)->sub_004675B0(5));
+    if (!a2)
+        return 0;
+    int key = sub_006DC230(a1, 0);
+    int found = a2->vfunc_04(Name(DAT_007376E0), key);
+    if (!found)
+        return 0;
+    int request = (int)(new Class_00470D70(found, a3));
+    ((Object*)*(int*)*(int*)(DAT_008111D0 + 4))->vfunc_01(request);
+    Class_0043C730 inner(((Object*)DAT_008111D0)->sub_004675B0(10));
+    return (int)(new Class_00461870(request));
+}
+
+// ============================================================================
+// [VERIFIED] sub_00465990 (0x00465990, 553 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00465990.cpp --va 0x00465990 --bin pc --match sub_00465990
+// bin: pc
+// va: 0x00465990
+// tool: claude-opus-5-5
+// how: read; same shape as sub_00465E60 (0x00465E60); the key is a temporary built in the call
+struct Name { const char* m_Text; Name(const char* text) : m_Text(text) {} };
+
+struct Item
+{
+    char pad_00[0x80];
+    unsigned char m_Flags80;
+    char pad_81[0xB];
+    int m_Field8C;
+    void sub_004779A0();
+    void sub_00477AF0(int, int);
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(Item*);
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual Item* vfunc_04(const Name&, int);
+};
+
+struct Manager
+{
+    char pad_00[4];
+    Object** m_Lists;
+    int sub_004675B0(int);
+    bool sub_004676E0(int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" char DAT_00737840[];
+extern "C" Manager* DAT_008111D0;
+extern "C" int DAT_008111C8;
+int __cdecl sub_006DC230(int, int);
+int __cdecl sub_006E97D0(int);
+
+class Class_00461870
+{
+public:
+    Class_00461870(Item*);
+    char m_pad00[0xC];
+};
+
+class Class_0043CE70
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_00477B20 : public Class_0043CE70
+{
+public:
+    Class_00477B20(Item*);
+    char m_pad00[0x94];
+};
+
+int __cdecl sub_00465990(int a1, Object* source, int index, int a4, int a5)
+{
+    Class_0043C730 outer(DAT_008111C8);
+    if (index < 0 || index >= 4)
+        return 0;
+    if (!source)
+        return 0;
+    int key = sub_006DC230(a1, 0);
+    Item* item = source->vfunc_04(Name(DAT_00737840), key);
+    if (!item)
+        return 0;
+    if (item->m_Flags80 & 8) {
+        if (!(item->m_Flags80 & 0x20))
+            return 0;
+        bool result = DAT_008111D0->sub_004676E0(1);
+        if (item->m_Field8C == 0 && result != false) {
+            Class_0043C730 scope(DAT_008111D0->sub_004675B0(1));
+            item = (Item*)new Class_00477B20(item);
+        } else {
+            DAT_008111D0->sub_004676E0(2);
+            Class_0043C730 scope(DAT_008111D0->sub_004675B0(2));
+            item = (Item*)new Class_00477B20(item);
+        }
+    } else {
+        item->sub_004779A0();
+    }
+    item->sub_00477AF0(a4, a5);
+    DAT_008111D0->m_Lists[index]->vfunc_01(item);
+    Class_0043C730 inner(DAT_008111D0->sub_004675B0(10));
+    return (int)(new Class_00461870(item));
+}
+
+// ============================================================================
 // [VERIFIED] sub_00465BC0 (0x00465BC0, 179 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -86977,6 +90049,220 @@ int __cdecl sub_00465C80(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00465D50 (0x00465D50, 268 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00465D50.cpp --va 0x00465D50 --bin pc --match sub_00465D50
+// bin: pc
+// va: 0x00465D50
+// tool: claude-opus-5-5
+// how: read; same pattern as sub_00465C80 (0x00465C80) inside a second scoped heap; the key is a temporary built in the call
+
+struct Name { const char* m_Text; Name(const char* text) : m_Text(text) {} };
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual int vfunc_04(const struct Name&, int);
+    int sub_004675B0(int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" char DAT_00737858[];
+extern "C" int DAT_008111D0;
+extern "C" int DAT_008111C8;
+int __cdecl sub_006DC230(int, int);
+Object* __cdecl sub_0047E730(int);
+
+class Class_004647B0
+{
+public:
+    Class_004647B0(int, int);
+    char m_pad00[0x14];
+};
+
+int __cdecl sub_00465D50(int a1, int a2)
+{
+    Class_0043C730 outer(DAT_008111C8);
+    Object* source = sub_0047E730(a2);
+    if (!source)
+        return 0;
+    int key = sub_006DC230(a1, 0);
+    int found = source->vfunc_04(Name(DAT_00737858), key);
+    if (!found)
+        return 0;
+    Class_0043C730 inner(((Object*)DAT_008111D0)->sub_004675B0(10));
+    return (int)(new Class_004647B0(*(int*)(DAT_008111D0 + 0x38), found));
+}
+
+// ============================================================================
+// [VERIFIED] sub_00465E60 (0x00465E60, 466 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00465E60.cpp --va 0x00465E60 --bin pc --match sub_00465E60
+// bin: pc
+// va: 0x00465E60
+// tool: claude-opus-5-5
+// how: read; same opening as sub_00465D50 (0x00465D50); the key is a temporary built in the call
+struct Name { const char* m_Text; Name(const char* text) : m_Text(text) {} };
+
+struct Item
+{
+    char pad_00[0x80];
+    unsigned char m_Flags80;
+    void sub_004797A0();
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(Item*);
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual Item* vfunc_04(const Name&, int);
+};
+
+struct Manager
+{
+    char pad_00[4];
+    Object** m_Lists;
+    int sub_004675B0(int);
+    bool sub_004676E0(int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" char DAT_00737860[];
+extern "C" Manager* DAT_008111D0;
+extern "C" int DAT_008111C8;
+int __cdecl sub_006DC230(int, int);
+int __cdecl sub_006E97D0(int);
+Object* __cdecl sub_0047E730(int);
+
+class Class_00461870
+{
+public:
+    Class_00461870(Item*);
+    char m_pad00[0xC];
+};
+
+class Class_0043CE70
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_0047A180 : public Class_0043CE70
+{
+public:
+    Class_0047A180(Item*);
+    char m_pad00[0xC0];
+};
+
+int __cdecl sub_00465E60(int a1, int a2, int index)
+{
+    Class_0043C730 outer(DAT_008111C8);
+    if (index < 0 || index >= 4)
+        return 0;
+    Object* source = sub_0047E730(a2);
+    if (!source)
+        return 0;
+    int key = sub_006DC230(a1, 0);
+    Item* item = source->vfunc_04(Name(DAT_00737860), key);
+    if (!item)
+        return 0;
+    if (item->m_Flags80 & 8) {
+        bool result = DAT_008111D0->sub_004676E0(0);
+        if (result == false)
+            return 0;
+        Class_0043C730 scope(DAT_008111D0->sub_004675B0(0));
+        item = (Item*)new Class_0047A180(item);
+        if (!item)
+            return 0;
+    } else {
+        item->sub_004797A0();
+    }
+    DAT_008111D0->m_Lists[index]->vfunc_01(item);
+    Class_0043C730 inner(DAT_008111D0->sub_004675B0(10));
+    return (int)(new Class_00461870(item));
+}
+
+// ============================================================================
+// [VERIFIED] sub_00466040 (0x00466040, 169 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00466040.cpp --va 0x00466040 --bin pc --match sub_00466040
+// bin: pc
+// va: 0x00466040
+// tool: claude-opus-5-5
+// how: read; same opening as sub_00465BC0 (0x00465BC0)
+
+struct Block70 { int v[0x1C]; };
+
+struct Target {
+    void sub_00479920(Block70);
+};
+
+struct Object {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual Target* vfunc_04(int, int);
+    int sub_004675B0(int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730 {
+  public:
+    Class_0043C730(int a1) {
+        sub_0043C710(a1);
+    }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" char DAT_00737860[];
+extern "C" int DAT_008111D0;
+int __cdecl sub_006DC230(int, int);
+
+void __cdecl sub_00466040(int a1, int a2, const Block70* a3) {
+    Class_0043C730 scope(((Object *)DAT_008111D0)->sub_004675B0(11));
+    if (a1) {
+        if (*(unsigned char *)a1 && a2) {
+            int value = sub_006DC230(a1, 0);
+            a1 = (int)DAT_00737860;
+            Target* t = ((Object *)a2)->vfunc_04((int)(&a1), value);
+            if (t) {
+                t->sub_00479920(*a3);
+            }
+        }
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_004660F0 (0x004660F0, 190 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -87035,6 +90321,846 @@ L_9B:
 }
 
 // ============================================================================
+// [VERIFIED] sub_00466310 (0x00466310, 393 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00466310.cpp --va 0x00466310 --bin pc --match sub_00466310 --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x00466310
+// tool: claude-opus-5-5
+// how: read; same shape as sub_00465E60 (0x00465E60); the key is a temporary built in the call
+struct Name { const char* m_Text; Name(const char* text) : m_Text(text) {} };
+
+struct Item
+{
+    char pad_00[0x80];
+    unsigned char m_Flags80;
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(Item*);
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual Item* vfunc_04(const Name&, int);
+};
+
+struct Manager
+{
+    char pad_00[4];
+    Object** m_Lists;
+    int sub_004675B0(int);
+    void sub_00464660(Item*);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" char DAT_007376E0[];
+extern "C" Manager* DAT_008111D0;
+extern "C" int DAT_008111C8;
+int __cdecl sub_006DC230(int, int);
+int __cdecl sub_006E97D0(int);
+
+class Class_00461870
+{
+public:
+    Class_00461870(Item*);
+    char m_pad00[0xC];
+};
+
+class Class_0043CE70
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_004705B0 : public Class_0043CE70
+{
+public:
+    Class_004705B0(Item*);
+    char m_pad00[0x90];
+};
+
+int __cdecl sub_00466310(int a1, Object* source, int index, bool a4)
+{
+    Class_0043C730 outer(DAT_008111C8);
+    if (index < 0 || index >= 4)
+        return 0;
+    if (!source)
+        return 0;
+    int key = sub_006DC230(a1, 0);
+    Item* item = source->vfunc_04(Name(DAT_007376E0), key);
+    if (!item)
+        return 0;
+    item = (Item*)new Class_004705B0(item);
+    DAT_008111D0->m_Lists[index]->vfunc_01(item);
+    Class_0043C730 inner(DAT_008111D0->sub_004675B0(10));
+    Class_00461870* result = new Class_00461870(item);
+    if (a4)
+        DAT_008111D0->sub_00464660(item);
+    return (int)result;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004664A0 (0x004664A0, 337 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004664A0.cpp --va 0x004664A0 --bin pc --match sub_004664A0
+// bin: pc
+// va: 0x004664A0
+// tool: claude-opus-5-5
+// how: read; same shape as sub_00465E60 (0x00465E60); the key is a temporary built in the call
+struct Name { const char* m_Text; Name(const char* text) : m_Text(text) {} };
+
+struct Object;
+
+struct Item
+{
+    char pad_00[0x80];
+    unsigned char m_Flags80;
+    void sub_00471B10(Object*);
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(Item*);
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual Item* vfunc_04(const Name&, int);
+};
+
+struct Manager
+{
+    char pad_00[4];
+    Object** m_Lists;
+    int sub_004675B0(int);
+    bool sub_004676E0(int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" char DAT_00737870[];
+extern "C" Manager* DAT_008111D0;
+extern "C" int DAT_008111C8;
+int __cdecl sub_006DC230(int, int);
+Object* __cdecl sub_0047E700(int);
+
+class Class_00461870
+{
+public:
+    Class_00461870(Item*);
+    char m_pad00[0xC];
+};
+
+int __cdecl sub_004664A0(int a1, int a2, int index)
+{
+    Class_0043C730 outer(DAT_008111C8);
+    if (index < 0 || index >= 4)
+        return 0;
+    Object* source = sub_0047E700(a2);
+    if (!source)
+        return 0;
+    int key = sub_006DC230(a1, 0);
+    Item* item = source->vfunc_04(Name(DAT_00737870), key);
+    if (!item)
+        return 0;
+    item->sub_00471B10(DAT_008111D0->m_Lists[index]);
+    Class_0043C730 inner(DAT_008111D0->sub_004675B0(10));
+    return (int)(new Class_00461870(item));
+}
+
+// ============================================================================
+// [VERIFIED] sub_00466600 (0x00466600, 441 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00466600.cpp --va 0x00466600 --bin pc --match sub_00466600
+// bin: pc
+// va: 0x00466600
+// tool: claude-opus-5-5
+// how: read; same shape as sub_00465E60 (0x00465E60); the key is a temporary built in the call
+struct Name { const char* m_Text; Name(const char* text) : m_Text(text) {} };
+
+struct Object;
+
+struct Item
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(int);
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(Item*);
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual Item* vfunc_04(const Name&, int);
+};
+
+struct Manager
+{
+    char pad_00[4];
+    Object** m_Lists;
+    int sub_004675B0(int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" char DAT_007376E0[];
+extern "C" Manager* DAT_008111D0;
+extern "C" int DAT_008111C8;
+int __cdecl sub_006DC230(int, int);
+int __cdecl sub_006E97D0(int);
+Object* __cdecl sub_0047E730(int);
+
+class Class_00461870
+{
+public:
+    Class_00461870(Item*);
+    char m_pad00[0xC];
+};
+
+class Class_0043CE70
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_004713E0 : public Class_0043CE70
+{
+public:
+    Class_004713E0(Item*, int, int, int);
+    char m_pad00[0x84];
+};
+
+int __cdecl sub_00466600(int a1, int a2, int a3, int a4, int a5, int index)
+{
+    Class_0043C730 outer(DAT_008111C8);
+    if (index < 0 || index >= 4)
+        return 0;
+    Object* source = sub_0047E730(a5);
+    if (!source)
+        return 0;
+    int key = sub_006DC230(a1, 0);
+    Item* item = source->vfunc_04(Name(DAT_007376E0), key);
+    if (!item)
+        return 0;
+    item = (Item*)new Class_004713E0(item, a2, a3, a4);
+    item->vfunc_06(a1);
+    DAT_008111D0->m_Lists[index]->vfunc_01(item);
+    Class_0043C730 inner(DAT_008111D0->sub_004675B0(10));
+    return (int)(new Class_00461870(item));
+}
+
+// ============================================================================
+// [VERIFIED] sub_004667C0 (0x004667C0, 381 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004667C0.cpp --va 0x004667C0 --bin pc --match sub_004667C0
+// bin: pc
+// va: 0x004667C0
+// tool: claude-opus-5-5
+// how: read; same shape as sub_00465E60 (0x00465E60); the key is a temporary built in the call
+struct Name { const char* m_Text; Name(const char* text) : m_Text(text) {} };
+
+struct Object;
+
+struct Item
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(int);
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(Item*);
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual Item* vfunc_04(const Name&, int);
+};
+
+struct Manager
+{
+    char pad_00[4];
+    Object** m_Lists;
+    int sub_004675B0(int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" char DAT_00737878[];
+extern "C" Manager* DAT_008111D0;
+extern "C" int DAT_008111C8;
+int __cdecl sub_006DC230(int, int);
+Object* __cdecl sub_0047E730(int);
+
+class Class_00461870
+{
+public:
+    Class_00461870(Item*);
+    char m_pad00[0xC];
+};
+
+int __cdecl sub_004667C0(int a1, int a2, int index)
+{
+    Class_0043C730 outer(DAT_008111C8);
+    if (index < 0 || index >= 4)
+        return 0;
+    Object* source = sub_0047E730(a2);
+    if (!source)
+        return 0;
+    int key = sub_006DC230(a1, 0);
+    Item* item = source->vfunc_04(Name(DAT_00737878), key);
+    if (!item)
+        return 0;
+    item->vfunc_06(a1);
+    DAT_008111D0->m_Lists[index]->vfunc_01(item);
+    Class_0043C730 inner(DAT_008111D0->sub_004675B0(10));
+    return (int)(new Class_00461870(item));
+}
+
+// ============================================================================
+// [VERIFIED] sub_00466940 (0x00466940, 450 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00466940.cpp --va 0x00466940 --bin pc --match sub_00466940 --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x00466940
+// tool: claude-opus-5-5
+// how: read; same frame as sub_00465E60 (0x00465E60)
+struct Object;
+
+struct Item
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(const char*);
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(Item*);
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+};
+
+struct Manager
+{
+    char pad_00[4];
+    Object** m_Lists;
+    int sub_004675B0(int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" char DAT_00737904[];
+extern "C" Item* DAT_008111E0;
+extern "C" Manager* DAT_008111D0;
+extern "C" int DAT_008111C8;
+int __cdecl sub_006E97D0(int);
+Object* __cdecl sub_0047E710(int);
+int __cdecl sub_004654A0(Object*, const char*);
+
+class Class_00461870
+{
+public:
+    Class_00461870(Item*);
+    char m_pad00[0xC];
+};
+
+class Class_0043CE70
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_00470AD0 : public Class_0043CE70
+{
+public:
+    Class_00470AD0(int, int, int);
+    char m_pad00[0x88];
+};
+
+int __cdecl sub_00466940(const char* a1, const char* a2, const char* a3, int a4, int index)
+{
+    Class_0043C730 outer(DAT_008111C8);
+    if (index < 0 || index >= 4)
+        return 0;
+    Object* source = sub_0047E710(a4);
+    if (!source)
+        return 0;
+    int first = 0;
+    if (a1 && *a1)
+        first = sub_004654A0(source, a1);
+    int second = 0;
+    if (a2 && *a2)
+        second = sub_004654A0(source, a2);
+    int third = 0;
+    if (a3 && *a3)
+        third = sub_004654A0(source, a3);
+    DAT_008111E0 = (Item*)new Class_00470AD0(first, second, third);
+    DAT_008111E0->vfunc_06(DAT_00737904);
+    DAT_008111D0->m_Lists[index]->vfunc_01(DAT_008111E0);
+    Class_0043C730 inner(DAT_008111D0->sub_004675B0(10));
+    return (int)(new Class_00461870(DAT_008111E0));
+}
+
+// ============================================================================
+// [VERIFIED] sub_00466B10 (0x00466B10, 457 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00466B10.cpp --va 0x00466B10 --bin pc --match sub_00466B10
+// bin: pc
+// va: 0x00466B10
+// tool: claude-opus-5-5
+// how: read; same shape as sub_00465E60 (0x00465E60); the key is a temporary built in the call
+struct Name { const char* m_Text; Name(const char* text) : m_Text(text) {} };
+
+struct Object;
+
+struct Item
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(int);
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(Item*);
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual Item* vfunc_04(const Name&, int);
+};
+
+struct Manager
+{
+    char pad_00[4];
+    Object** m_Lists;
+    int sub_004675B0(int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" char DAT_00737850[];
+extern "C" Manager* DAT_008111D0;
+extern "C" int DAT_008111C8;
+int __cdecl sub_006DC230(int, int);
+int __cdecl sub_006E97D0(int);
+
+class Class_00461870
+{
+public:
+    Class_00461870(Item*);
+    char m_pad00[0xC];
+};
+
+class Class_0043CE70
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_0047B4E0 : public Class_0043CE70
+{
+public:
+    Class_0047B4E0(Item*);
+    char m_pad00[0x88];
+};
+
+int __cdecl sub_00466B10(int a1, Object* source, int index)
+{
+    Class_0043C730 outer(DAT_008111C8);
+    if (index < 0 || index >= 4)
+        return 0;
+    if (!source)
+        return 0;
+    int key = sub_006DC230(a1, 0);
+    Item* item = source->vfunc_04(Name(DAT_00737850), key);
+    if (!item)
+        return 0;
+    {
+        Class_0043C730 scope(DAT_008111D0->sub_004675B0(9));
+        item = (Item*)new Class_0047B4E0(item);
+        item->vfunc_06(a1);
+    }
+    DAT_008111D0->m_Lists[index]->vfunc_01(item);
+    Class_0043C730 inner(DAT_008111D0->sub_004675B0(10));
+    return (int)(new Class_00461870(item));
+}
+
+// ============================================================================
+// [VERIFIED] sub_00466CE0 (0x00466CE0, 426 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00466CE0.cpp --va 0x00466CE0 --bin pc --match sub_00466CE0
+// bin: pc
+// va: 0x00466CE0
+// tool: claude-opus-5-5
+// how: read; same shape as sub_00465E60 (0x00465E60); the key is a temporary built in the call
+struct Name { const char* m_Text; Name(const char* text) : m_Text(text) {} };
+
+struct Object;
+
+struct Item
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(int);
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(Item*);
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual Item* vfunc_04(const Name&, int);
+};
+
+struct Manager
+{
+    char pad_00[4];
+    Object** m_Lists;
+    int sub_004675B0(int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" char DAT_00737888[];
+extern "C" Manager* DAT_008111D0;
+extern "C" int DAT_008111C8;
+int __cdecl sub_006DC230(int, int);
+int __cdecl sub_006E97D0(int);
+Object* __cdecl sub_0047E730(int);
+
+class Class_00461870
+{
+public:
+    Class_00461870(Item*);
+    char m_pad00[0xC];
+};
+
+class Class_0043CE70
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_0046FE70 : public Class_0043CE70
+{
+public:
+    Class_0046FE70(Item*);
+    char m_pad00[0xA4];
+};
+
+int __cdecl sub_00466CE0(int a1, int a2, int index)
+{
+    Class_0043C730 outer(DAT_008111C8);
+    if (index < 0 || index >= 4)
+        return 0;
+    Object* source = sub_0047E730(a2);
+    if (!source)
+        return 0;
+    int key = sub_006DC230(a1, 0);
+    Item* item = source->vfunc_04(Name(DAT_00737888), key);
+    if (!item)
+        return 0;
+    item = (Item*)new Class_0046FE70(item);
+    item->vfunc_06(a1);
+    DAT_008111D0->m_Lists[index]->vfunc_01(item);
+    Class_0043C730 inner(DAT_008111D0->sub_004675B0(10));
+    return (int)(new Class_00461870(item));
+}
+
+// ============================================================================
+// [VERIFIED] sub_00466E90 (0x00466E90, 456 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00466E90.cpp --va 0x00466E90 --bin pc --match sub_00466E90
+// bin: pc
+// va: 0x00466E90
+// tool: claude-opus-5-5
+// how: read; same shape as sub_00465E60 (0x00465E60); the key is a temporary built in the call
+struct Name { const char* m_Text; Name(const char* text) : m_Text(text) {} };
+
+struct Object;
+
+struct Item
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(int);
+    char pad_04[0x78];
+    int m_Field7C;
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(Item*);
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual Item* vfunc_04(const Name&, int);
+};
+
+struct Manager
+{
+    char pad_00[4];
+    Object** m_Lists;
+    int sub_004675B0(int);
+    void sub_0069A890(Item*);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" char DAT_00737890[];
+extern "C" Manager* DAT_008111D0;
+int __cdecl sub_006DC230(int, int);
+int __cdecl sub_006E97D0(int);
+Object* __cdecl sub_0047E730(int);
+int __cdecl sub_004654D0(Object*, int);
+
+class Class_00461870
+{
+public:
+    Class_00461870(Item*);
+    char m_pad00[0xC];
+};
+
+class Class_0043CE70
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_004732C0 : public Class_0043CE70
+{
+public:
+    Class_004732C0(Item*, int);
+    char m_pad00[0x454];
+};
+
+int __cdecl sub_00466E90(int a1, int a2, int a3, int index)
+{
+    Class_0043C730 outer(DAT_008111D0->sub_004675B0(5));
+    if (index < 0 || index >= 4)
+        return 0;
+    Object* source = sub_0047E730(a3);
+    if (!source)
+        return 0;
+    int key = sub_006DC230(a1, 0);
+    Item* found = source->vfunc_04(Name(DAT_00737890), key);
+    if (!found)
+        return 0;
+    int extra = sub_004654D0(source, a2);
+    if (!extra)
+        return 0;
+    Item* item = (Item*)new Class_004732C0(found, extra);
+    item->vfunc_06(a1);
+    item->m_Field7C = 0;
+    Class_0043C730 inner(DAT_008111D0->sub_004675B0(10));
+    Class_00461870* result = new Class_00461870(item);
+    DAT_008111D0->sub_0069A890(item);
+    return (int)result;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00467210 (0x00467210, 427 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00467210.cpp --va 0x00467210 --bin pc --match sub_00467210
+// bin: pc
+// va: 0x00467210
+// tool: claude-opus-5-5
+// how: read; same shape as sub_00465E60 (0x00465E60); the key is a temporary built in the call
+struct Name { const char* m_Text; Name(const char* text) : m_Text(text) {} };
+
+struct Object;
+
+struct Item
+{
+    char pad_00[0x80];
+    unsigned char m_Flags80;
+    void sub_00474C70(int);
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(Item*);
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual Item* vfunc_04(const Name&, int);
+};
+
+struct Manager
+{
+    char pad_00[4];
+    Object** m_Lists;
+    int sub_004675B0(int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" char DAT_00737898[];
+extern "C" Manager* DAT_008111D0;
+extern "C" int DAT_008111C8;
+int __cdecl sub_006DC230(int, int);
+int __cdecl sub_006E97D0(int);
+
+class Class_00461870
+{
+public:
+    Class_00461870(Item*);
+    char m_pad00[0xC];
+};
+
+class Class_0043CE70
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_00474EC0 : public Class_0043CE70
+{
+public:
+    Class_00474EC0(Item*);
+    char m_pad00[0xBC];
+};
+
+int __cdecl sub_00467210(int a1, Object* source, int index, int a4)
+{
+    Class_0043C730 outer(DAT_008111C8);
+    if (index < 0 || index >= 4)
+        return 0;
+    if (!source)
+        return 0;
+    int key = sub_006DC230(a1, 0);
+    Item* item = source->vfunc_04(Name(DAT_00737898), key);
+    if (!item)
+        return 0;
+    if (item->m_Flags80 & 8) {
+        Class_0043C730 scope(DAT_008111D0->sub_004675B0(7));
+        item = (Item*)new Class_00474EC0(item);
+    }
+    item->sub_00474C70(a4);
+    DAT_008111D0->m_Lists[index]->vfunc_01(item);
+    Class_0043C730 inner(DAT_008111D0->sub_004675B0(10));
+    return (int)(new Class_00461870(item));
+}
+
+// ============================================================================
 // [VERIFIED] sub_004673C0 (0x004673C0, 37 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -87062,6 +91188,101 @@ int __cdecl sub_004673C0(void) {
     }
     DAT_008111EC = result;
     return result;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004673F0 (0x004673F0, 416 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004673F0.cpp --va 0x004673F0 --bin pc --match sub_004673F0
+// bin: pc
+// va: 0x004673F0
+// tool: claude-opus-5-5
+// how: read; same shape as sub_00465E60 (0x00465E60); the key is a temporary built in the call
+struct Name { const char* m_Text; Name(const char* text) : m_Text(text) {} };
+
+struct Object;
+
+struct Item
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(int);
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(Item*);
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual Item* vfunc_04(const Name&, int);
+};
+
+struct Manager
+{
+    char pad_00[4];
+    Object** m_Lists;
+    int sub_004675B0(int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" char DAT_007378B0[];
+extern "C" Manager* DAT_008111D0;
+extern "C" int DAT_008111C8;
+int __cdecl sub_006DC230(int, int);
+int __cdecl sub_006E97D0(int);
+
+class Class_00461870
+{
+public:
+    Class_00461870(Item*);
+    char m_pad00[0xC];
+};
+
+class Class_0043CE70
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_004704C0 : public Class_0043CE70
+{
+public:
+    Class_004704C0(Item*, int);
+    char m_pad00[0x84];
+};
+
+int __cdecl sub_004673F0(int a1, Object* source, int index)
+{
+    Class_0043C730 outer(DAT_008111C8);
+    if (index < 0 || index >= 4)
+        return 0;
+    if (!source)
+        return 0;
+    int key = sub_006DC230(a1, 0);
+    Item* item = source->vfunc_04(Name(DAT_007378B0), key);
+    if (!item)
+        return 0;
+    item = (Item*)new Class_004704C0(item, a1);
+    item->vfunc_06(a1);
+    DAT_008111D0->m_Lists[index]->vfunc_01(item);
+    Class_0043C730 inner(DAT_008111D0->sub_004675B0(10));
+    return (int)(new Class_00461870(item));
 }
 
 // ============================================================================
@@ -88346,6 +92567,59 @@ void Vec::sub_00469070(int n) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_004690F0 (0x004690F0, 222 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Changes the array's capacity, copies the entries that still fit, and releases the old allocation.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004690F0.cpp --va 0x004690F0 --bin pc --match sub_004690F0@Class_004690F0
+// bin: pc
+// what: Changes the array's capacity, copies the entries that still fit, and releases the old allocation.
+// va: 0x004690F0
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void* __cdecl sub_0043CE00(unsigned int);
+extern "C" void __cdecl sub_0043CE70(void*);
+
+struct Elem12 { int a; int b; int c; };
+inline void copy(Elem12* d, const Elem12& s) { if(d) *d=s; }
+
+class Class_004690F0
+{
+public:
+    void sub_004690F0(int n);
+    Elem12* m_Begin;
+    Elem12* m_End;
+    Elem12* m_Cap;
+};
+
+void Class_004690F0::sub_004690F0(int n)
+{
+    int size = (int)(m_End - m_Begin);
+    int cap = (int)(m_Cap - m_Begin);
+    if (n != cap) {
+        int count = (n < size) ? n : size;
+        Elem12* nb = (Elem12*)sub_0043CE00(n * 12);
+        if (!nb) {
+            count = 0;
+            n = 0;
+        } else if (count > 0) {
+            int off=0; Elem12* d=nb; int left=count;
+            do {
+                copy(d, *(Elem12*)((char*)m_Begin+off));
+                off+=12; ++d;
+            } while(--left);
+        }
+        if (m_Begin) {
+            sub_0043CE70(m_Begin);
+        }
+        m_Begin = nb;
+        m_End = nb + count;
+        m_Cap = nb + n;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_00469700 (0x00469700, 105 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -89334,6 +93608,74 @@ Vector_0046A570 __cdecl sub_0046A570(Vector_0046A570 a, Vector_0046A570 b, float
 }
 
 // ============================================================================
+// [VERIFIED] sub_0046A720 (0x0046A720, 1937 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Interpolates a composite settings record, clamps two blended values to the unit interval, and combines or copies selected flags.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0046A720.cpp --va 0x0046A720 --bin pc --match sub_0046A720
+// bin: pc
+// what: Interpolates a composite settings record, clamps two blended values to the unit interval, and combines or copies selected flags.
+// va: 0x0046A720
+// tool: gpt-6.1-sol
+// how: read
+
+struct Rec {char c;int i1,i2,i3,i4;float f1,f2,f3;};
+struct M{unsigned char first[4];float f0;int i0,i1,i2;float f1;};
+struct Out{float x,y,z;int ix,iy,iz,iw;};
+struct Keyf{float p0,p1,p2,p3,p4;int q0,q1,q2;float s;int u0,u1,u2;};
+struct Big{
+int id;Rec rec;M m;bool b3c,b3d;short pad3e;int i40,i44;float f48,f4c,f50,f54,f58,f5c,f60,f64,f68,f6c;
+Out out;Keyf key;
+int ibc,ic0,ic4,ic8,icc,id0,id4;float fd8,fdc;int ie0;bool be4,be5;short pe6;float fe8,fec;bool bf0;char pf1[3];
+float ff4,ff8,ffc,f100,f104,f108,f10c,f110,f114,f118,f11c,f120,f124,f128,f12c,f130,f134,f138,f13c;
+void sub_004648D0();
+};
+extern "C"{
+Rec sub_004698D0(Rec,Rec,float);Keyf sub_00469C20(Keyf,Keyf,float);Out sub_00469AE0(Out,Out,float);M sub_004699E0(M,M,float);
+}
+inline void clamp(float& a){if(a>=0.0f && a<=1.0f)return;float old=a;a=1.0f;if(!(old>1.0f))a=0.0f;}
+extern "C" Big sub_0046A720(Big a,Big b,float t){
+Big r;r.sub_004648D0();
+r.rec=sub_004698D0(a.rec,b.rec,t);
+r.key=sub_00469C20(a.key,b.key,t);
+r.out=sub_00469AE0(a.out,b.out,t);
+r.m=sub_004699E0(a.m,b.m,t);
+r.icc=(int)((float)(b.icc-a.icc)*t+a.icc);
+r.id0=(int)((float)(b.id0-a.id0)*t+a.id0);
+r.id4=(int)((float)(b.id4-a.id4)*t+a.id4);
+r.f134=(b.f134-a.f134)*t+a.f134;
+r.f13c=(b.f13c-a.f13c)*t+a.f13c;
+r.f138=(b.f138-a.f138)*t+a.f138;
+r.fd8=(b.fd8-a.fd8)*t+a.fd8;
+r.fdc=(b.fdc-a.fdc)*t+a.fdc;
+r.ibc=(int)((float)(b.ibc-a.ibc)*t+a.ibc);
+r.ic0=(int)((float)(b.ic0-a.ic0)*t+a.ic0);
+r.ic4=(int)((float)(b.ic4-a.ic4)*t+a.ic4);
+r.fe8=(b.fe8-a.fe8)*t+a.fe8;clamp(r.fe8);
+r.fec=(b.fec-a.fec)*t+a.fec;clamp(r.fec);
+r.f12c=(b.f12c-a.f12c)*t+a.f12c;
+r.f130=(b.f130-a.f130)*t+a.f130;
+r.ff4=(b.ff4-a.ff4)*t+a.ff4;
+r.ff8=(b.ff8-a.ff8)*t+a.ff8;
+r.ffc=(b.ffc-a.ffc)*t+a.ffc;
+r.f100=(b.f100-a.f100)*t+a.f100;
+r.f104=(b.f104-a.f104)*t+a.f104;
+r.f108=(b.f108-a.f108)*t+a.f108;
+r.f10c=(b.f10c-a.f10c)*t+a.f10c;
+r.f110=(b.f110-a.f110)*t+a.f110;
+if(a.bf0||b.bf0)r.bf0=true;
+r.ie0=(int)((float)(b.ie0-a.ie0)*t+a.ie0);
+r.be5=b.be5;r.be4=b.be4;
+r.f114=(b.f114-a.f114)*t+a.f114;
+r.f118=(b.f118-a.f118)*t+a.f118;
+r.f11c=(b.f11c-a.f11c)*t+a.f11c;
+r.f120=(b.f120-a.f120)*t+a.f120;
+r.f124=(b.f124-a.f124)*t+a.f124;
+r.f128=(b.f128-a.f128)*t+a.f128;
+return r;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0046AEC0 (0x0046AEC0, 164 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Probably updates a state flag from a range check, then calls a method on each element of an array in that range.
@@ -90063,6 +94405,47 @@ void Self::sub_0046B8C0() {
 }
 
 // ============================================================================
+// [VERIFIED] sub_0046BA90 (0x0046BA90, 130 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Adds items from the selected linked object to the output list, optionally skipping filtered items and appending an extra item.
+// ============================================================================
+// bin: pc
+// va: 0x0046BA90
+// what: Adds items from the selected linked object to the output list, optionally skipping filtered items and appending an extra item.
+// tool: gpt-6-astra
+// how: read
+
+struct Ent { char p[0x50]; int m50; };
+struct Mgr { char p[0xc]; int cnt2; int cnt; Ent** arr; };
+struct Obj { char p[0x84]; Mgr* m84; };
+struct X { void sub_006859C0(void* p); };
+
+struct Self {
+    Obj* m0;
+    Obj* m4;
+    void* m8;
+    char p[0x44 - 0x0c];
+    unsigned char m44;
+    bool sub_0046B4F0(Ent* e);
+    unsigned char m45;
+    void sub_0046BA90(X* a1, bool a2);
+};
+
+void Self::sub_0046BA90(X* a1, bool a2) {
+    Obj* o;
+    if (m44 && m4) o=m4; else o=m0;
+    if (o) {
+        for (int i = 0; i < o->m84->cnt; i++) {
+            Ent* e = (i < o->m84->cnt2) ? o->m84->arr[i] : 0;
+            if (!(e->m50 == 0 && a2 && sub_0046B4F0(e))) {
+                a1->sub_006859C0(e);
+            }
+        }
+        if (m45) a1->sub_006859C0(m8);
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_0046BFD0 (0x0046BFD0, 227 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Releases references in two vectors, a global reference, and four held slots, then frees the vector buffers.
@@ -90304,6 +94687,109 @@ void Class_0046C120::sub_0046C120()
     if (o) {
         o->v2(m_Field1BC, m_Field1C0, m_Field1C4);
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0046C1D0 (0x0046C1D0, 591 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates shared rendering values and, when enabled, advances a daily timer and refreshes settings at the next scheduled update.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0046C1D0.cpp --va 0x0046C1D0 --bin pc --match sub_0046C1D0@Obj
+// bin: pc
+// what: Updates shared rendering values and, when enabled, advances a daily timer and refreshes settings at the next scheduled update.
+// va: 0x0046C1D0
+// tool: gpt-6.1-sol
+// how: read
+
+#define V(n) virtual void* f##n(int) { return 0; }
+struct Blob { int d[0x50]; };
+struct IObj {
+  V(0) V(1)
+  virtual void f2(float, float, float) {}
+  V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10) V(11) V(12)
+  virtual void f13(float) {}
+};
+struct IMgr {
+  V(0) V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9)
+  V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17) V(18) V(19)
+  V(20) V(21) V(22) V(23) V(24) V(25) V(26) V(27) V(28) V(29)
+  V(30) V(31) V(32) V(33) V(34) V(35) V(36) V(37) V(38) V(39)
+  V(40) V(41) V(42) V(43) V(44) V(45) V(46) V(47) V(48) V(49)
+  V(50) V(51) V(52) V(53) V(54) V(55) V(56) V(57) V(58) V(59)
+  V(60) V(61) V(62) V(63) V(64) V(65) V(66) V(67) V(68) V(69)
+  V(70) V(71) V(72) V(73) V(74) V(75) V(76) V(77) V(78) V(79)
+  V(80) V(81) V(82) V(83) V(84) V(85) V(86) V(87) V(88) V(89)
+  V(90) V(91) V(92) V(93) V(94) V(95) V(96) V(97) V(98) V(99)
+  virtual IObj* f100(int) { return 0; }
+};
+extern "C" IMgr* DAT_00831684;
+
+struct Obj {
+  char p0[0x30];int m30,m34,m38;char p3c[4];
+  unsigned char m40,m41,p42,m43,m44,p45,m46;
+  char p47[0xa8-0x47];
+  union {Blob blob;struct {char q0[0x194-0xa8];float m194;char q1[0x1bc-0x198];float m1bc,m1c0,m1c4;};};
+  Blob* ap[6];Blob* bp[6];
+  char q2[0xc24-0x218];unsigned mc24;
+  char q3[0xc41-0xc28];unsigned char mc41;
+  __forceinline void setBlob(const Blob& r){blob=r;sub_0046B300(r);}
+  Blob& B(){return blob;}
+  Blob sub_0046B180();
+  void sub_0046B300(Blob b);
+  void sub_0046BB20();
+  void sub_0046C120();
+  float sub_0046A2C0();
+  int sub_0046A400();
+  void sub_0046C1D0(int* p);
+  bool sub_0046A340();
+};
+
+void Obj::sub_0046C1D0(int* p) {
+  bool ok = true;
+  if (!ap[0] || !bp[0]) ok = (unsigned)false;
+  if (!ap[1] || !bp[1]) ok = false;
+  if (!ap[2] || !bp[2]) ok = false;
+  if (!ap[3] || !bp[3]) ok = false;
+  if (!ap[4] || !bp[4]) ok = (unsigned)false;
+  if (ap[5] && bp[5] && ok) {
+    float v1c4 = m1c4;
+    float v1c0 = m1c0;
+    float v1bc = m1bc;
+    IObj* o = DAT_00831684->f100(0x200300);
+    if (o) o->f2(v1bc, v1c0, v1c4);
+    float v194=m194;
+    IObj* o2 = DAT_00831684->f100(0x200300);
+    if (o2) o2->f13(v194);
+    if (m44 && m46) sub_0046BB20();
+    if(!m40) {
+    if (m43) {
+      setBlob(sub_0046B180());
+      m43 = 0;
+    }
+    if (mc41) {
+      sub_0046C120();
+      mc41=0;
+    }
+    } else {
+
+      float t = sub_0046A2C0() * (float)(unsigned int)p[1];
+      int e = t;
+      int currentTime = (m30 + e) % 86400000;
+      m30=currentTime;
+      m34 = sub_0046A400();
+      if(m38<=e) {
+      m38 = 0x1499;
+      m41 = 1;
+      mc24 = (currentTime > 43200000);
+      if (sub_0046A340()) {
+        if (!mc41) return;
+      }
+      sub_0046C120();
+      if (mc41) mc41 = 0;
+      } else m38-=e;
+      return;
+    }
+  }
 }
 
 // ============================================================================
@@ -91322,6 +95808,32 @@ CDecalDrawable::~CDecalDrawable()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0046D3C0 = renderer::DecalPrimitive::CStaticDecalDrawable::CStaticDecalDrawable (0x0046D3C0, 143 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructs the object with counted references to the two supplied objects.
+// ============================================================================
+// bin: pc
+// va: 0x0046D3C0
+// what: Constructs the object with counted references to the two supplied objects.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0046D3C0.cpp --va 0x0046D3C0 --bin pc --match '??0Root@@'
+
+struct Obj{virtual void addref();virtual void release();};
+inline void set(Obj*&p,Obj*v){if(v)v->addref();if(p)p->release();p=v;}
+struct Class_0046D3A0{
+ virtual ~Class_0046D3A0();
+ Obj*a;
+ __forceinline Class_0046D3A0(Obj*p):a(0){set(a,p);}
+};
+struct Root:Class_0046D3A0{
+ Obj*b;
+ Root(Obj*,Obj*);
+ virtual ~Root();
+};
+Root::Root(Obj*p,Obj*q):Class_0046D3A0(p),b(0){set(b,q);}
+
+// ============================================================================
 // [VERIFIED] sub_0046D450 = renderer::DecalPrimitive::CStaticDecalDrawable::~CStaticDecalDrawable (0x0046D450, 111 B)
 // By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Cleans up a fixed decal's drawing object, letting go of the two objects it held.
@@ -91374,6 +95886,54 @@ CStaticDecalDrawable::~CStaticDecalDrawable()
 }
 
 }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0046D9C0 (0x0046D9C0, 252 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Builds three output vertices per input triangle, offsetting positions along the normal and generating scaled texture coordinates.
+// ============================================================================
+// bin: pc
+// va: 0x0046D9C0
+// what: Builds three output vertices per input triangle, offsetting positions along the normal and generating scaled texture coordinates.
+// tool: gpt-6-astra
+// how: read
+
+extern "C" float DAT_00763FFC,DAT_007C0734,DAT_007644EC;
+struct Vec3 { float x,y,z; };
+struct Vertex { Vec3 p; unsigned color; float u,v; };
+struct Input { char data[12]; void sub_00425FD0(Vec3*,Vec3*); };
+struct Mapping { void sub_006610F0(Vec3*,Vec3*); };
+extern "C" void sub_0046D9C0(float scale,Mapping* map,int count,Input* input,Vertex* out) {
+ Vec3 pts[3];
+ Vec3 offset;
+ Vec3 uv;
+ Vec3 normal;
+ if(count>0) {
+ Input* walk=input;
+ volatile float inv=DAT_00763FFC/scale;
+ volatile float* dst=(float*)out+1;
+ unsigned n=count;
+ do {
+ walk->sub_00425FD0(pts,&normal);
+ offset.x=DAT_007C0734*normal.x;
+ offset.y=(*(volatile float*)&normal.y)*DAT_007C0734;
+ offset.z=(*(volatile float*)&normal.z)*DAT_007C0734;
+ Vec3* p=pts;
+ int k=3;
+ do {
+ map->sub_006610F0(p,&uv);
+ dst[-1]=offset.x+p->x;
+ dst[0]=offset.y+p->y;
+ dst[1]=offset.z+p->z;
+ *(volatile unsigned*)(dst+2)=0xffffffff;
+ dst[3]=inv*uv.x+DAT_007644EC;
+ dst[4]=inv*uv.y+DAT_007644EC;
+ dst+=6; p++;
+ } while(--k);
+ ++walk;
+ } while(--n);
+ }
 }
 
 // ============================================================================
@@ -92987,6 +97547,47 @@ void sub_00470CD0_Obj::sub_00470CD0() {
         ptr->sub_0067C340(m_Field84, m_Field88, 8, m_Field98);
         ptr->sub_0067C340(m_Field84, m_Field88, 9, m_Field90);
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00470F80 (0x00470F80, 394 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores the supplied matrix, recreates and configures the managed instance when inactive or stale, and forwards the matrix to its update.
+// ============================================================================
+// bin: pc
+// va: 0x00470F80
+// what: Stores the supplied matrix, recreates and configures the managed instance when inactive or stale, and forwards the matrix to its update.
+// tool: gpt-6-astra
+// how: read
+
+struct Mat16{int v[16];};struct Handle{int id,index;};struct Source{};
+struct Manager{bool sub_0067C290(int,int);Handle*sub_0067CA20(Handle*,Source*,const Mat16*,float,float,int);void sub_0067C340(int,int,int,int);void sub_0067C340(int,int,int,float);};
+extern "C" Manager*sub_0067BA30();
+struct Self{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void update(const Mat16*);
+char p4[0x10];Mat16 m14;char p54[0x30];Handle handle;bool active;char p8d[3];float f90;int i94,i98;float f9c;int pa0;Source*source;
+void sub_00470EE0();void sub_00470F80(const Mat16*);
+};
+void Self::sub_00470F80(const Mat16*arg){
+ Manager*mgr=sub_0067BA30();
+ m14=*arg;
+ if(active){
+ if(!mgr->sub_0067C290(handle.id,handle.index)){
+ sub_00470EE0();
+ Handle buffer;Handle*r=mgr->sub_0067CA20(&buffer,source,&m14,-1.f,1.f,-1);
+ handle=*r;
+ mgr->sub_0067C340(r->id,r->index,0,i94);
+ mgr->sub_0067C340(handle.id,handle.index,8,i98);
+ mgr->sub_0067C340(handle.id,handle.index,9,f9c*f90);
+ }
+ }else{
+ sub_00470EE0();
+ Handle buffer;Handle*r=mgr->sub_0067CA20(&buffer,source,&m14,-1.f,1.f,-1);
+ handle=*r;
+ mgr->sub_0067C340(r->id,r->index,0,i94);
+ mgr->sub_0067C340(handle.id,handle.index,8,i98);
+ mgr->sub_0067C340(handle.id,handle.index,9,f9c*f90);
+ }
+ update(arg);
 }
 
 // ============================================================================
@@ -95018,6 +99619,64 @@ int Class_00475DA0::sub_00475DA0() {
 }
 
 // ============================================================================
+// [VERIFIED] sub_00475E10 (0x00475E10, 121 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Clears the last record's byte value and limits earlier values using accumulated differences between adjacent records.
+// ============================================================================
+// bin: pc
+// va: 0x00475E10
+// what: Clears the last record's byte value and limits earlier values using accumulated differences between adjacent records.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00475E10.cpp --va 0x00475E10 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+
+extern "C" float DAT_0072F994;
+extern "C" float DAT_0073837C;
+
+struct Unk_00475E10 {
+    unsigned char unk00; /* off 0x0 */
+    char pad_01[3];      /* off 0x1 */
+    float unk04;         /* off 0x4 */
+    char pad_08[0x2C];   /* off 0x8 */
+    float unk34;         /* off 0x34 */
+    char pad_38[0x10];   /* off 0x38 */
+};
+
+class Class_00475E10 {
+  public:
+    void sub_00475E10();
+    char m_pad00[4];
+    int m_04;
+};
+
+void Class_00475E10::sub_00475E10() {
+    int count;
+    int j;
+    Unk_00475E10 *e;
+    float k;
+    float a;
+    float b;
+    int v;
+
+    if (m_04 == 0) {
+        return;
+    }
+    count = m_04;
+    k = DAT_0072F994;
+    ((Unk_00475E10 *)((char *)this + count * 48))->unk00 = 0;
+    for (j = m_04 - 2; j >= 0; j--) {
+        e = (Unk_00475E10 *)((char *)this + (j + 1) * 48);
+        a = e->unk34;
+        b = e->unk04;
+        k += a - b;
+        v = (int)(DAT_0073837C * k);
+        if (e->unk00 > v) {
+            e->unk00 = (unsigned char)v;
+        }
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_00475E90 (0x00475E90, 80 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Counts every entry's byte timer down by the elapsed time scaled by 255 (stopping at 0) and sets the flag at +0x66C once none is left running.
@@ -95081,6 +99740,44 @@ void Class_00475F60::sub_00475F60()
 {
     m_Field00 = (int)DAT_007384CC;
     sub_00685FB0();
+}
+
+// ============================================================================
+// [VERIFIED] sub_00475F70 (0x00475F70, 151 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances each object's timer and updates eligible objects once their timers exceed the threshold, when both enable flags are set.
+// ============================================================================
+// bin: pc
+// va: 0x00475F70
+// what: Advances each object's timer and updates eligible objects once their timers exceed the threshold, when both enable flags are set.
+// tool: claude-opus
+// how: read
+
+extern "C" bool DAT_008114E8;
+extern "C" float DAT_00738474;
+extern "C" int DAT_007C0BB4;
+struct Obj;
+extern "C" Obj* DAT_008113F8[];
+struct Ev { char pad[8]; float f8; };
+struct Obj { char pad[0x67C]; float f67C; bool b680; void sub_00475E90(float); };
+class Class_00475F70 {
+public:
+char pad[0x38];
+bool m38;
+void sub_00475F70(int a);
+};
+void Class_00475F70::sub_00475F70(int a) {
+if (DAT_008114E8 && m38) {
+Ev* p = (Ev*)a;
+union { int i; float f; } u;
+u.f = p->f8 * 0.0002f;
+int i;
+for (i = 0; i < DAT_007C0BB4; i++) {
+DAT_008113F8[i]->f67C = DAT_008113F8[i]->f67C + p->f8;
+if (DAT_008113F8[i]->f67C > DAT_00738474 && !DAT_008113F8[i]->b680)
+DAT_008113F8[i]->sub_00475E90(u.f);
+}
+}
 }
 
 // ============================================================================
@@ -95461,6 +100158,120 @@ extern "C" int __fastcall sub_004769F0(Unk_004769F0 *self, int unused, int arg1)
         ptr->unk19 = 0;
     }
     return result;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00477190 (0x00477190, 419 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Creates or reuses the indexed entry's object, configures it from the supplied parameters, and updates its type and linked child.
+// ============================================================================
+// bin: pc
+// va: 0x00477190
+// what: Creates or reuses the indexed entry's object, configures it from the supplied parameters, and updates its type and linked child.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00477190.cpp --va 0x00477190 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_00477190
+
+struct Vec3 { int x, y, z; };
+struct Child { virtual void vfunc_00(); virtual void vfunc_01(); };
+struct Obj {
+    int a0;
+    int kind;
+    int b[396];
+    Child* slot;
+    void sub_00476BB0(int, int, Vec3, int, float);
+    void sub_00475E10();
+    void sub_00476FB0(Obj*);
+    void sub_00475DA0();
+};
+struct Entry {
+    int a;
+    Obj* obj;
+    bool flag;
+    char pad[19];
+    int kind;
+};
+
+typedef volatile float vfloat;
+
+extern "C" float DAT_00747680;
+extern "C" Child* DAT_008114C4[];
+extern "C" void __cdecl sub_00476010(Obj*);
+extern "C" void __cdecl sub_00476050(Obj*);
+extern "C" Obj* __cdecl sub_00476340(void);
+extern "C" void __stdcall sub_00476FB0(Obj*);
+
+class Mgr
+{
+public:
+    Entry e[1];
+    void sub_00477190(int a1, int a2, int a3, const Vec3* a4, int a5, float a6, int a7);
+};
+
+void Mgr::sub_00477190(int a1, int a2, int a3, const Vec3* a4, int a5, float a6, int a7)
+{
+    Entry* entry;
+    Obj* none;
+    Obj* obj;
+    Child* child;
+    Child** slot;
+    Vec3 vec;
+
+    if (a7 != 2) {
+        a6 = *(vfloat*)&a6 * DAT_00747680;
+    } else {
+        a6 = 1.0f;
+    }
+    entry = &e[a1];
+    none = 0;
+    if (entry->obj != none) {
+        if (entry->kind != a7) {
+            entry->obj->sub_00475E10();
+            sub_00476010(entry->obj);
+            entry->obj = none;
+        }
+    }
+    if (entry->obj != none) {
+        if ((unsigned int)(33 - entry->obj->kind) >= 3u) {
+            vec = *a4;
+            entry->obj->sub_00476BB0(a2, a3, vec, a5, a6);
+            entry->flag = true;
+            return;
+        }
+        obj = sub_00476340();
+        if (obj != none) {
+            entry->obj->sub_00476FB0(obj);
+            sub_00476050(entry->obj);
+            entry->obj = obj;
+            vec = *a4;
+            obj->sub_00476BB0(a2, a3, vec, a5, a6);
+            entry->flag = true;
+            return;
+        }
+        entry->obj->sub_00475E10();
+        sub_00476010(entry->obj);
+        entry->obj = none;
+        entry->flag = false;
+        return;
+    }
+    obj = sub_00476340();
+    entry->obj = obj;
+    if (obj != none) {
+        child = DAT_008114C4[a7];
+        vec = *a4;
+        obj->sub_00476BB0(a2, a3, vec, a5, a6);
+        entry->kind = a7;
+        slot = &entry->obj->slot;
+        entry->flag = true;
+        if (child) {
+            child->vfunc_00();
+        }
+        if (*slot) {
+            (*slot)->vfunc_01();
+        }
+        *slot = child;
+        entry->obj->sub_00475DA0();
+    }
 }
 
 // ============================================================================
@@ -95938,6 +100749,54 @@ extern "C" void __fastcall sub_00477AF0(char* value, int unused, float x, float 
 }
 
 // ============================================================================
+// [VERIFIED] sub_00477B20 = renderer::StatePropRenderable::StatePropRenderable (0x00477B20, 302 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Creates load requests for source parts, copies their coordinates, retains the first part's reference, and registers the initialized object.
+// ============================================================================
+// bin: pc
+// va: 0x00477B20
+// what: Creates load requests for source parts, copies their coordinates, retains the first part's reference, and registers the initialized object.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00477B20.cpp --va 0x00477B20 --bin pc --match '??0Self@@QAE@PAUSource@@@Z'
+
+struct Source; struct R {virtual void add();virtual void release();};
+struct Part {char p[0x94];R* ref;};
+struct Source {unsigned sub_00473FE0();Part* sub_00473FC0(unsigned);void sub_00473F50(unsigned,int*,int*,int*);};
+struct Class_00474930 {
+void* vt; char pad[0x7c]; unsigned char flags;char rest[3];
+void sub_004747F0(Source*);Class_00474930(Source* s){sub_004747F0(s);}~Class_00474930();
+};
+struct Manager {void sub_0046B830(void*);};
+struct Global {char pad[0x1c];Manager* mgr;};
+extern "C" Global* DAT_008111D0;
+extern "C" char DAT_0073864C[];
+struct Self:Class_00474930 {R* ref;bool f88;char p89[3];int f8c;bool f90,f91;
+Self(Source*);
+void* sub_00477A00(R*,int,unsigned,int);
+void sub_00473E70(void*);
+void sub_00473F00(unsigned,int,int,int);
+void sub_00473AA0(float);
+};
+Self::Self(Source* src):Class_00474930(src){
+vt=DAT_0073864C;ref=0;f8c=0;f90=0;f91=0;
+unsigned n=src->sub_00473FE0();
+for(unsigned i=0;i<n;++i){
+Part* p=src->sub_00473FC0(i);
+if(p){
+R* r=p->ref;
+if(r){
+int a,b,c;src->sub_00473F50(i,&a,&b,&c);
+sub_00473E70(sub_00477A00(r,1,i,1));
+sub_00473F00(i,a,b,c);
+}
+if(i==0){if(r)r->add();if(ref)ref->release();ref=r;}
+}}
+f88=1;DAT_008111D0->mgr->sub_0046B830(this);
+flags|=128;sub_00473AA0(250.0f);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00477C50 = renderer::StatePropRenderable::~StatePropRenderable (0x00477C50, 114 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -96244,6 +101103,66 @@ Class_00478160* Class_00478160::sub_00478160()
     m_Field10 = 0;
     m_Field00 = (int)DAT_00738690;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004783A0 = renderer::TraceFireRenderable::~TraceFireRenderable (0x004783A0, 141 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Releases each nonnull object in the entry array, clears its slot, and runs the base destructor.
+// ============================================================================
+// bin: pc
+// va: 0x004783A0
+// what: Releases each nonnull object in the entry array, clears its slot, and runs the base destructor.
+// tool: x86-msvc71-q27-auto-r002
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004783A0.cpp --va 0x004783A0 --bin pc --match '??1Class_004783A0@@'
+
+// origin-what: Destructor of Class_004783A0: releases the objects in its list of 76-byte entries (index +0x84, count +0x88), then runs the destructor of its base GameSetObject.
+// unit: Class_004783A0::~Class_004783A0; the class names are the game's own type information (vtable 0x007386B4)
+// origin-tool: claude-fable-5-2
+
+// An object the list holds pointers to; released through slot 1 of its vtable.
+struct Class_004783A0_Item
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+// One entry of the list at +0x84: 76 bytes, the pointer at +0x48.
+struct Class_004783A0_Entry
+{
+    char m_pad00[0x48];
+    Class_004783A0_Item* m_Field48;   // +0x48
+    char m_pad4C[0x00];
+};
+
+class Class_00474930
+{
+public:
+    virtual ~Class_00474930();        // 0x00474930
+};
+
+class Class_004783A0 : public ::Class_00474930
+{
+public:
+    virtual ~Class_004783A0();
+    char m_pad04[0x80];
+    ::Class_004783A0_Entry* m_Field84;  // +0x84
+    int m_Field88;              // +0x88
+};
+
+Class_004783A0::~Class_004783A0()
+{
+    for (int i = 0; i < m_Field88; i++)
+    {
+        Class_004783A0_Item** slot = &m_Field84[i].m_Field48;
+        Class_004783A0_Item* item = *slot;
+        if (item)
+        {
+            item->vfunc_01();
+            *slot = 0;
+        }
+    }
 }
 
 // ============================================================================
@@ -97709,6 +102628,53 @@ Class_0047AEF0::~Class_0047AEF0()
         ((Object*)t1)->vfunc_01();
         m_Field84 = 0;
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0047AF60 = renderer::WakePrimitive::WakePrimitive (0x0047AF60, 221 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Clears forty records, sets default state, retains the supplied reference, and runs the object's setup routine.
+// ============================================================================
+// bin: pc
+// va: 0x0047AF60
+// what: Clears forty records, sets default state, retains the supplied reference, and runs the object's setup routine.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0047AF60.cpp --va 0x0047AF60 --bin pc --match '??0Class_0047AF60@@'
+
+extern "C" char DAT_007388B4[];
+extern "C" void _ReadWriteBarrier();
+struct Class_00685FB0 {
+ __forceinline Class_00685FB0(){sub_00685F70();}
+ ~Class_00685FB0();
+ int vt;
+ void sub_00685F70();
+ char pad[8];
+};
+struct Ref { virtual void v0();virtual void v1(); };
+struct Row {int a;unsigned char b;char pad[23];};
+struct Class_0047AF60 : Class_00685FB0 {
+ Class_0047AF60(Ref*);
+ ~Class_0047AF60();
+ void sub_0047AD10();
+ int f0c;char pad10[0x3c];
+ Row rows[40];char pad4ac[0x9b8];
+ Ref*e64;int e68,e6c,e70,e74,e78,e7c,e80;
+ float e84,e88;int e8c;
+ unsigned char flags:2;
+};
+Class_0047AF60::Class_0047AF60(Ref*volatile input){
+ *(void**)this=DAT_007388B4;
+ for(int i=0;i<40;++i){rows[i].a=0;rows[i].b=0;}
+ Ref*arg=input;
+ e64=0;e68=0;e6c=0;e70=0;e74=0;e78=0;e7c=0;
+ _ReadWriteBarrier();
+ flags=0;e80=0;e84=2.0f;e88=3.0f;e8c=0;
+ f0c=30;
+ if(arg)arg->v0();
+ if(e64)e64->v1();
+ e64=arg;
+ sub_0047AD10();
 }
 
 // ============================================================================
@@ -112605,6 +117571,96 @@ void __cdecl sub_00488AF0(const char* name)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00488DB0 (0x00488DB0, 401 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Reads a named object's properties from chunks, registers the object, and passes it to the supplied or default recipient when enabled.
+// ============================================================================
+// bin: pc
+// va: 0x00488DB0
+// what: Reads a named object's properties from chunks, registers the object, and passes it to the supplied or default recipient when enabled.
+// tool: gpt-6-astra
+// how: read
+
+extern "C" void* DAT_0082A2C0;
+extern "C" char DAT_00739A60;
+extern "C" char DAT_0073676C;
+extern "C" __declspec(dllimport) int __cdecl _strcmpi(const char*, const char*);
+extern "C" void sub_004C1150(void*, void*, int);
+extern "C" void* sub_004956E0(void*);
+extern "C" void sub_00488B60(void*, void*, int);
+
+struct VBase {
+    virtual void d0() = 0; virtual void d1() = 0; virtual void d2() = 0; virtual void d3() = 0;
+    virtual void d4() = 0; virtual void d5() = 0; virtual void d6() = 0; virtual void d7() = 0;
+    virtual void d12() = 0; virtual void d13() = 0; virtual void d14() = 0; virtual void d15() = 0;
+    virtual void d8() = 0; virtual void d9() = 0; virtual void d10() = 0; virtual void d11() = 0;
+    virtual void d16() = 0; virtual void d17() = 0; virtual void d18() = 0; virtual void d19() = 0;
+    virtual void d20() = 0; virtual void d21() = 0; virtual void d22() = 0; virtual void d23() = 0;
+    virtual void d24() = 0; virtual void d25() = 0; virtual void d26() = 0; virtual void d27() = 0;
+    virtual void d28() = 0;
+    virtual void v29(void*) = 0;
+};
+struct Obj;
+struct Game {int pad;int flag4;int pad8,padC;Obj*p10,*p14;void sub_005DDFA0(void*);};
+struct Obj : VBase {
+    char pad[0x280];
+    Obj* p284;
+    bool sub_006EB110();
+    void sub_006EB150();
+    int sub_006EB350();
+    void sub_006EB300();
+    void sub_006EB050(void*, int, int, int);
+    void sub_004453D0(void*, int, void*);
+};
+struct Locals {
+    int x;
+    char buf1[0x80];
+    char buf2[0x80];
+};
+
+extern "C" void sub_00488DB0(Obj* a1, Obj* a2)
+{
+    register Game* g = (Game*)DAT_0082A2C0;
+    if (g->flag4 == 0) return;
+    register Locals L;
+    sub_004C1150(a1, L.buf1, 0x80);
+    if (!a2) {
+        if (_strcmpi(L.buf1, &DAT_00739A60) == 0)
+            a2 = ((Game*)DAT_0082A2C0)->p14;
+        else
+            a2 = ((Game*)DAT_0082A2C0)->p10;
+    }
+    sub_004C1150(a1, L.buf1, 0x80);
+    sub_004C1150(a1, L.buf2, 0x80);
+    Obj* ebx = (Obj*)sub_004956E0(L.buf2);
+    ebx->sub_004453D0(&DAT_0073676C, 0, L.buf1);
+    if (a1->sub_006EB110()) {
+        int edi;
+        do {
+            a1->sub_006EB150();
+            if (a1->sub_006EB350() == 0x9900192) {
+                sub_004C1150(a1, L.buf1, 0x80);
+                a1->p284->sub_006EB050(&L.x, 1, 4, 1);
+                sub_004C1150(a1, L.buf2, 0x80);
+                edi = *(volatile int*)&L.x;
+                if (edi == 0) {
+                    ebx->sub_004453D0(L.buf1, 0, L.buf2);
+                } else {
+                    if (a1->sub_006EB110()) {
+                        a1->sub_006EB150();
+                        sub_00488B60(a1, ebx, edi);
+                        a1->sub_006EB300();
+                    }
+                }
+            }
+            a1->sub_006EB300();
+        } while (a1->sub_006EB110());
+    }
+    ((Game*)DAT_0082A2C0)->sub_005DDFA0(ebx);
+    a2->v29(ebx);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00488F50 (0x00488F50, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -114719,6 +119775,47 @@ else if(sel==1){switch(code){case 0:return 68;case 2:return 66;case 3:return 67;
 return 89;
 }
 unsigned short wrapper(unsigned a,unsigned b){return sub_0048D260(a,b);}
+
+// ============================================================================
+// [VERIFIED] sub_0048DB60 (0x0048DB60, 532 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Maps the stored operator code to an internal operation and sets whether it takes one or two operands.
+// ============================================================================
+// bin: pc
+// va: 0x0048DB60
+// what: Maps the stored operator code to an internal operation and sets whether it takes one or two operands.
+// tool: gpt-6.1-sol
+// how: read
+
+struct S {
+    char pad0[0x10];
+    int m10;
+    int m14;
+    int m18;
+    int m1c;
+    int m20;
+};
+
+extern "C" void __fastcall sub_0048DB60(S* self) {
+    int v = self->m10;
+    self->m1c = 1;
+    switch(v) {
+case 0x5e: self->m20 = 0x14; break;
+case 0x25: self->m20 = 0x15; break;
+case 0x26: self->m20 = 0x16; break;
+case 0x7c: self->m20 = 0x17; break;
+case 0x3c: self->m20 = 0x11; self->m1c = 2; break;
+case 0x3e: self->m20 = 0xf; self->m1c = 2; break;
+case 0x123: self->m20 = 0x1c; break;
+case 0x124: self->m20=0x1b; break;
+case 0x132: self->m20 = 0x10; self->m1c = 2; break;
+case 0x133: self->m20 = 0x12; self->m1c = 2; break;
+case 0x130: self->m20 = 0xe; self->m1c = 2; break;
+case 0x131: self->m20 = 0x13; self->m1c = 2; break;
+case 0x135: self->m20 = 0x1e; break;
+case 0x134: self->m20 = 0x1d; break;
+    }
+}
 
 // ============================================================================
 // [VERIFIED] sub_0048E950 (0x0048E950, 220 B)
@@ -117426,6 +122523,35 @@ extern "C" void __fastcall sub_00491620(Unk_00491620 *value, int unused, int val
 }
 
 // ============================================================================
+// [VERIFIED] sub_00491670 (0x00491670, 76 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Clears five fields, stores six arguments, links the object at the head of a global list, and returns it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00491670.cpp --va 0x00491670 --bin pc --match 'sub_00491670'
+// bin: pc
+// va: 0x00491670
+// tool: claude-opus-5-5
+// how: twin of sub_004916C0 (0x004916C0); the compiler moves the clear of the field that later takes the third argument to the front.
+extern "C" int DAT_00816688;
+class Class_00491670 { public:
+    Class_00491670* sub_00491670(int a1, int a2, int a3, int a4, int a5, int a6);
+    int m_Field00; int m_Field04; int m_Field08; int m_Field0C; int m_Field10; int m_Field14;
+    int m_Field20; int m_Field18; int m_Field24; volatile int m_Field1C; volatile int m_Field28; };
+Class_00491670* Class_00491670::sub_00491670(int a1, int a2, int a3, int a4, int a5, int a6)
+{
+    m_Field14 = a5;
+    m_Field20 = a6;
+    m_Field24 = a2;
+    m_Field18 = a4;
+    m_Field1C = a1;
+    m_Field08 = 0; m_Field0C = 0; m_Field10 = 0; m_Field04 = 0; m_Field00 = 0;
+    m_Field28 = DAT_00816688;
+    DAT_00816688 = (int)this;
+    m_Field00 = a3;
+    return this;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004916C0 (0x004916C0, 77 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Clears five fields, stores six arguments, links the object at the head of a global list, and returns it.
@@ -117472,6 +122598,93 @@ Class_004916C0* Class_004916C0::sub_004916C0(int a1, int a2, int a3, int a4, int
     m_Field28 = DAT_00816688;
     DAT_00816688 = (int)this;
     m_Field04 = a3;
+    return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00491710 (0x00491710, 77 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Clears five fields, stores six arguments, links the object at the head of a global list, and returns it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00491710.cpp --va 0x00491710 --bin pc --match 'sub_00491710'
+// bin: pc
+// va: 0x00491710
+// tool: claude-opus-5-5
+// how: twin of sub_004916C0 (0x004916C0); the compiler moves the clear of the field that later takes the third argument to the front.
+extern "C" int DAT_00816688;
+class Class_00491710 { public:
+    Class_00491710* sub_00491710(int a1, int a2, int a3, int a4, int a5, int a6);
+    int m_Field00; int m_Field04; int m_Field08; int m_Field0C; int m_Field10; int m_Field14;
+    int m_Field20; int m_Field18; int m_Field24; volatile int m_Field1C; volatile int m_Field28; };
+Class_00491710* Class_00491710::sub_00491710(int a1, int a2, int a3, int a4, int a5, int a6)
+{
+    m_Field14 = a5;
+    m_Field20 = a6;
+    m_Field24 = a2;
+    m_Field18 = a4;
+    m_Field1C = a1;
+    m_Field00 = 0; m_Field0C = 0; m_Field10 = 0; m_Field04 = 0; m_Field08 = 0;
+    m_Field28 = DAT_00816688;
+    DAT_00816688 = (int)this;
+    m_Field08 = a3;
+    return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00491760 (0x00491760, 77 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Clears five fields, stores six arguments, links the object at the head of a global list, and returns it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00491760.cpp --va 0x00491760 --bin pc --match 'sub_00491760'
+// bin: pc
+// va: 0x00491760
+// tool: claude-opus-5-5
+// how: twin of sub_004916C0 (0x004916C0); the compiler moves the clear of the field that later takes the third argument to the front.
+extern "C" int DAT_00816688;
+class Class_00491760 { public:
+    Class_00491760* sub_00491760(int a1, int a2, int a3, int a4, int a5, int a6);
+    int m_Field00; int m_Field04; int m_Field08; int m_Field0C; int m_Field10; int m_Field14;
+    int m_Field20; int m_Field18; int m_Field24; volatile int m_Field1C; volatile int m_Field28; };
+Class_00491760* Class_00491760::sub_00491760(int a1, int a2, int a3, int a4, int a5, int a6)
+{
+    m_Field14 = a5;
+    m_Field20 = a6;
+    m_Field24 = a2;
+    m_Field18 = a4;
+    m_Field1C = a1;
+    m_Field00 = 0; m_Field08 = 0; m_Field10 = 0; m_Field04 = 0; m_Field0C = 0;
+    m_Field28 = DAT_00816688;
+    DAT_00816688 = (int)this;
+    m_Field0C = a3;
+    return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004917B0 (0x004917B0, 77 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Clears five fields, stores six arguments, links the object at the head of a global list, and returns it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004917B0.cpp --va 0x004917B0 --bin pc --match 'sub_004917B0'
+// bin: pc
+// va: 0x004917B0
+// tool: claude-opus-5-5
+// how: twin of sub_004916C0 (0x004916C0); the compiler moves the clear of the field that later takes the third argument to the front.
+extern "C" int DAT_00816688;
+class Class_004917B0 { public:
+    Class_004917B0* sub_004917B0(int a1, int a2, int a3, int a4, int a5, int a6);
+    int m_Field00; int m_Field04; int m_Field08; int m_Field0C; int m_Field10; int m_Field14;
+    int m_Field20; int m_Field18; int m_Field24; volatile int m_Field1C; volatile int m_Field28; };
+Class_004917B0* Class_004917B0::sub_004917B0(int a1, int a2, int a3, int a4, int a5, int a6)
+{
+    m_Field14 = a5;
+    m_Field20 = a6;
+    m_Field24 = a2;
+    m_Field18 = a4;
+    m_Field1C = a1;
+    m_Field00 = 0; m_Field08 = 0; m_Field0C = 0; m_Field04 = 0; m_Field10 = 0;
+    m_Field28 = DAT_00816688;
+    DAT_00816688 = (int)this;
+    m_Field10 = a3;
     return this;
 }
 
@@ -121311,6 +126524,47 @@ Class_00494370* Class_00494370::sub_00494370()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00494390 (0x00494390, 258 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Walks the active global buckets, frees marked allocations under a guard, resets their pointers, and clears each bucket.
+// ============================================================================
+// bin: pc
+// va: 0x00494390
+// what: Walks the active global buckets, frees marked allocations under a guard, resets their pointers, and clears each bucket.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00494390.cpp --va 0x00494390 --bin pc --match '??1Obj@@QAE@XZ'
+
+struct Node{int a;void*p;Node*next;unsigned char flag;};
+struct Bucket{int count;char p[0x104];Node* base;char tail[0x14];void sub_004940F0();};
+extern "C" Bucket DAT_00816F48[];
+extern "C" int DAT_007C255C;
+extern "C" void* DAT_007C2558;
+extern "C" int DAT_007C2554;
+extern "C" void OperatorDelete(void*);
+struct Guard{void sub_0043C800(int);void sub_0043C820();Guard(int x){sub_0043C800(x);}~Guard(){sub_0043C820();}};
+struct Class_00494240{~Class_00494240();};
+struct Obj{char p[0xc];Class_00494240 member;~Obj();};
+Obj::~Obj(){
+ if(DAT_007C255C>0)do{
+  Bucket*b=&DAT_00816F48[DAT_007C255C];
+  for(int i=0;i<b->count;++i){
+   Node*n=b->base+i;
+   if(n)do{
+    if(n->flag==255&&n->p!=DAT_007C2558){
+     Guard lock(DAT_007C2554);
+     unsigned value=(unsigned)n->p;
+     OperatorDelete((void*)value);
+     unsigned replacement=(unsigned)DAT_007C2558;n->p=(void*)replacement;
+    }
+    n=n->next;
+   }while(n);
+  }
+  DAT_00816F48[DAT_007C255C].sub_004940F0();
+ }while(--DAT_007C255C>0);
+}
+
+// ============================================================================
 // [VERIFIED] sub_004944A0 (0x004944A0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Returns the global at 0x007C255C plus 0x1.
@@ -122410,6 +127664,55 @@ public:
 void Class_00495560::sub_00495560()
 {
     m_Field00 = (int)DAT_00736E1C;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00495570 (0x00495570, 177 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Grows the entry array to the requested capacity, copying existing entries and releasing the old allocation.
+// ============================================================================
+// bin: pc
+// va: 0x00495570
+// what: Grows the entry array to the requested capacity, copying existing entries and releasing the old allocation.
+// tool: claude-haiku
+// how: read
+
+extern "C" void __cdecl sub_0043CE70(void*);
+extern "C" int __cdecl sub_0043CE20(int, int);
+extern "C" int __cdecl sub_006DC350(void);
+
+struct Entry { int a; int b; int c; int d; };
+
+class Class_00495570
+{
+public:
+    void sub_00495570(short a1);
+    Entry* m_Field00;
+    int m_Field04;
+    short m_Field08;
+    short m_Field0A;
+};
+
+void Class_00495570::sub_00495570(short a1)
+{
+    if (a1 < m_Field08 + 1) return;
+    if (a1 > 0) {
+        if (a1 == m_Field0A) return;
+        int t = m_Field04;
+        if (t == -1) t = sub_006DC350();
+        Entry* n = (Entry*)sub_0043CE20(a1 << 4, t);
+        for (short i = 0; i < m_Field08; i++) {
+            n[i] = m_Field00[i];
+        }
+        sub_0043CE70(m_Field00);
+        m_Field00 = n;
+        m_Field0A = a1;
+    } else {
+        sub_0043CE70(m_Field00);
+        m_Field08 = 0;
+        m_Field00 = 0;
+        m_Field0A = 0;
+    }
 }
 
 // ============================================================================
@@ -129070,6 +134373,94 @@ void Class_0049F820::sub_0049F820()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0049FB70 (0x0049FB70, 493 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances two channels and refreshes their parameters and counters from the shared settings when each channel is enabled.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0049FB70.cpp --va 0x0049FB70 --bin pc --match sub_0049FB70@Obj
+// bin: pc
+// what: Advances two channels and refreshes their parameters and counters from the shared settings when each channel is enabled.
+// va: 0x0049FB70
+// tool: gpt-6.1-sol
+// how: read
+
+struct Chan {
+    void sub_0049E1B0(int);
+    void sub_0049E140(float, int);
+};
+
+struct Src {
+    int v[0x80 / 4];
+};
+
+struct Obj {
+    char p0[0x0c];
+    Chan A;
+    char p1[0x18 - 0x0d];
+    float i18;
+    char p2[0x24 - 0x1c];
+    char b24;
+    char p3[0x28 - 0x25];
+    Chan B;
+    char p4[0x34 - 0x29];
+    float i34;
+    char p5[0x40 - 0x38];
+    char b40;
+    char p6[0x44 - 0x41];
+    int i44;
+    long i48;
+
+    float sub_0049E900();
+    void sub_0049FB70(int dt);
+};
+
+extern "C" Src* sub_0049A800(void);
+extern "C" float sub_0049F880(int, int, int);
+
+static int fbits(float f) { return *(int*)&f; }
+template<class T> __forceinline T clamp(const T& v,const T& low,const T& high) { if(v>=low && v<=high)return v;return v>high?high:low; }
+static int clampi(const int&v){return clamp(v,0,1);}
+
+void Obj::sub_0049FB70(int dt)
+{
+    A.sub_0049E1B0(dt);
+    B.sub_0049E1B0(dt);
+    Src* s = sub_0049A800();
+    if (!s) return;
+    if (!b24) {
+        if (i44 != 0) {
+            float a = sub_0049F880(s->v[10], s->v[11], 4);
+            float t = sub_0049E900() * a;
+            float b = sub_0049F880(s->v[12], s->v[13], 4);
+            i18 = t;
+            A.sub_0049E140(b, clampi(s->v[18]));
+            i44--;
+        } else {
+            float a = sub_0049F880(s->v[14], s->v[15], 4);
+            float b = sub_0049F880(s->v[16], s->v[17], 4);
+            i44 = b;
+            A.sub_0049E140(a, s->v[18]);
+            i18 = 0;
+        }
+    }
+    if (b40) return;
+    if (i48) {
+        float a = sub_0049F880(s->v[20], s->v[21], 4);
+        float t = sub_0049E900() * a;
+        float b = sub_0049F880(s->v[22], s->v[23], 4);
+        i34 = t;
+        B.sub_0049E140(b, clampi(s->v[28]));
+        i48 -= 1;
+    } else {
+        float a=sub_0049F880(s->v[24], s->v[25], 4);
+        float b = sub_0049F880(s->v[26], s->v[27], 4);
+        i48 = (int)b;
+        B.sub_0049E140(a, s->v[28]);
+        i34 = 0;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_004A02C0 (0x004A02C0, 41 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -130037,6 +135428,89 @@ extern "C" void __cdecl sub_004A22C0(int a1, int a2, int a3)
     if (((Obj_004A22C0*)a2)->sub_006683A0(a1)) {
         sub_004A18C0(a2, a1);
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_004A2780 (0x004A2780, 674 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks speed, state, and distance restrictions, replaces any previous entry, and starts the selected channel with the requested key.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004A2780.cpp --va 0x004A2780 --bin pc --match sub_004A2780@Obj
+// bin: pc
+// what: Checks speed, state, and distance restrictions, replaces any previous entry, and starts the selected channel with the requested key.
+// va: 0x004A2780
+// tool: gpt-6.1-sol
+// how: read
+
+namespace math{struct Vector{float x,y,z;float MagnitudeSqr()const;};}
+typedef math::Vector V;
+extern "C" bool sub_0049B250(),sub_0049B2A0();
+extern "C" const float DAT_00764000,DAT_0073AF7C,DAT_0073AF80;
+__forceinline float Noise(float seed){*(int*)&seed&=4095;return (float)*(int*)&seed*DAT_0073AF80;}
+struct Stats{char pad[0x1c4];float speed;};
+struct Vehicle{Stats* sub_00636740();};
+struct Player{bool sub_00572880();Vehicle* sub_005755D0();};
+extern "C" Player* DAT_00825A78;
+struct Key{unsigned value;Key* sub_004182B0(const char*);};
+extern "C" Key DAT_0081CC08,DAT_0081CD3C;
+struct Channel{bool sub_004A5D70(Key*,int);};
+struct Entry{char pad[0x2c];Channel* channel;char pad30[8];void* handle;float a,b,radius;};
+struct Arg{char pad[0x1c];int value;char pad20[8];int type;const char* sub_006EB6D0();};
+struct Range{char pad[0x64];float low,high;};
+extern "C" void sub_004A16A0(Entry*);
+extern "C" int sub_00437550(float);
+extern "C" void sub_0049B6A0(void*,int,int,int);
+extern "C" Range* sub_0049AC20(void*,Key*);
+extern "C" void sub_0049A860(V*);
+extern "C" void sub_0049BF00(void*,int,int,int,int);
+struct Obj{char pad[0xc];int id;V* position;int pad14;void* collection;Entry* sub_004A15C0();Entry* sub_004A2490(Arg*,int,Entry*);bool sub_004A2780(Arg*);};
+bool Obj::sub_004A2780(Arg* arg){
+ if(sub_0049B250())return false;
+ if(!id){
+  if(!sub_0049B2A0()){
+  float speed=0;
+  Player* player=DAT_00825A78;
+  if(player && player->sub_00572880()){
+   Vehicle* vehicle=player->sub_005755D0();
+   if(vehicle){Stats* stats=vehicle->sub_00636740();if(stats)speed=stats->speed;}
+  }
+  float t=(speed-DAT_00764000)*DAT_0073AF7C;
+  if(t>=1.0f)return false;
+  if(t>0.0f){
+   float chance;
+   if(t<0.5f)chance=1.0f-2.0f*(t*t);
+   else{float d=t-1.0f;chance=2.0f*(d*d);}
+   if(!(Noise(speed)<=chance))return false;
+  }
+ }else return false;
+ }
+ if(!collection)return false;
+ Entry* old=sub_004A15C0();
+ if(old){
+  if(arg->type==1)sub_004A16A0(old);
+  void* h=old->handle;
+  if(h){sub_0049B6A0(h,sub_00437550(old->a),sub_00437550(old->b),0);old->handle=0;}
+  if(arg->type==0||arg->type==3)return false;
+ }
+ Key key=DAT_0081CC08;
+ float radius=-1.0f;
+ if(arg->type!=3){
+  Key temp;key=*temp.sub_004182B0(arg->sub_006EB6D0());
+  Range* range=sub_0049AC20(collection,&key);
+  if(position){
+   V current;sub_0049A860(&current);
+   V delta;delta.x=current.x-position->x;delta.y=current.y-position->y;delta.z=current.z-position->z;
+   float square=delta.MagnitudeSqr();
+   if(range)radius=range->low+(range->high-range->low)*0.5f;else radius=70.0f;
+   if(square>radius*radius)return false;
+  }
+ }else key=DAT_0081CD3C;
+ if(DAT_0081CC08.value==key.value)return false;
+ Entry* result=sub_004A2490(arg,id,old);
+ if(!result)return false;
+ if(result->handle)sub_0049BF00(result->handle,arg->value,0,3,0);
+ result->radius=radius;
+ return result->channel->sub_004A5D70(&Key(key),1);
 }
 
 // ============================================================================
@@ -132525,6 +137999,33 @@ bool Class_004A5670::sub_004A5670()
         m_State50_1 = 0;
     }
     return true;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004A57F0 (0x004A57F0, 120 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Changes the enable flag and updates two linked flags according to the stored value and fallback flag.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004A57F0.cpp --va 0x004A57F0 --bin pc --match sub_004A57F0@Self
+// bin: pc
+// what: Changes the enable flag and updates two linked flags according to the stored value and fallback flag.
+// va: 0x004A57F0
+// tool: gpt-6-astra
+// how: read
+
+struct Q {char pad[0xb8];unsigned char first:1,second:1,other:6; __forceinline void setSecond(bool b){second=b;} };
+struct P{char pad[0x10];Q*q;};
+struct Self{
+ char pad[0x68];P*p;int m6c;char p70[8];unsigned char low:3,third:1,enabled:1,high:3;
+ void sub_004A57F0(bool);
+};
+void Self::sub_004A57F0(bool b){
+ if(enabled==b)return;
+ enabled=b;
+ if(p){
+  p->q->first=(m6c!=0 && enabled);
+  p->q->setSecond(!p->q->first && third);
+ }
 }
 
 // ============================================================================
@@ -136528,6 +142029,47 @@ void Class_004AC540::sub_004AC540() {
         m_Field00 = 0;
     }
 }
+
+// ============================================================================
+// [VERIFIED] sub_004AC6E0 (0x004AC6E0, 273 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructs embedded helpers, initializes numeric and flag defaults, and refreshes the helper's scaling factor and populated-slot count.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004AC6E0.cpp --va 0x004AC6E0 --bin pc --match sub_004AC6E0
+// bin: pc
+// what: Constructs embedded helpers, initializes numeric and flag defaults, and refreshes the helper's scaling factor and populated-slot count.
+// va: 0x004AC6E0
+// tool: gpt-6.1-sol
+// how: read
+
+struct A0 { unsigned char b0;char p1[3];__forceinline A0(){*(volatile unsigned char*)&b0=0;} };
+struct Class_004AC540 {
+ unsigned char b4;char p5[3];
+ int i8,ic,i10,i14,i18;float f1c,f20;int i24,i28;unsigned char b2c;char p2d[3];int i30,i34;
+ __forceinline Class_004AC540(void*); ~Class_004AC540();
+};
+struct Class_004AC1D0 {
+ int i38,i3c,i40,i44;unsigned char b48,b49,b4a,b4b;
+ __forceinline Class_004AC1D0(){i38=0;i3c=0;i40=0;i44=0;b48=0;b49=1;b4a=0;b4b=0;}
+ ~Class_004AC1D0();
+};
+struct Class_004C9670 { char pad[0x78];Class_004C9670();void sub_004CA1C0();};
+struct sub_004AC6E0;
+struct D {
+ Class_004C9670 p4c;
+ float fc4;int fc8;float fcc,fd0;int fd4;float fd8,fdc,fe0,fe4,fe8;
+ __forceinline D(void*); ~D();
+};
+struct sub_004AC6E0 : A0,Class_004AC540,Class_004AC1D0,D { int fec,ff0; sub_004AC6E0(); };
+__forceinline Class_004AC540::Class_004AC540(void* p) {
+ sub_004AC6E0* o=(sub_004AC6E0*)p;
+ o->b4=0;o->i8=0;o->ic=0;o->i10=0;o->i14=0;o->i18=0;o->f1c=32.0f;o->f20=64.0f;o->i24=0;o->i28=0;o->b2c=(*(volatile unsigned char*)&o->b2c&0xfd)|5;o->i30=0;o->i34=0;
+}
+__forceinline D::D(void* p):p4c() {
+ sub_004AC6E0* o=(sub_004AC6E0*)p;
+ o->fc4=101.0f;o->fc8=0;o->fcc=-1.0f;o->fd0=0.05f;o->fd4=1024;o->fd8=5.0f;o->fdc=2.0f;o->fe0=20.0f;o->fe4=4.0f;o->fe8=1.0f/15.0f;
+}
+sub_004AC6E0::sub_004AC6E0():A0(),Class_004AC540(this),Class_004AC1D0(),D(this) {fec=0;ff0=0;p4c.sub_004CA1C0();}
 
 // ============================================================================
 // [VERIFIED] sub_004AC800 (0x004AC800, 150 B)
@@ -147547,6 +153089,45 @@ int __cdecl sub_004B8B10(int arg0) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_004B8F80 (0x004B8F80, 1027 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks a point against the shape's bounds, packed horizontal polygon, and optional vertical span.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004B8F80.cpp --va 0x004B8F80 --bin pc --match sub_004B8F80@Shape
+// bin: pc
+// what: Checks a point against the shape's bounds, packed horizontal polygon, and optional vertical span.
+// va: 0x004B8F80
+// tool: gpt-6-astra
+// how: read
+
+extern "C" float DAT_00763FFC,DAT_00730C8C,DAT_0073BE14;
+union Abs {float f;unsigned u;void set(float v){f=v;u&=0x7fffffff;} };
+struct Pt16{unsigned short x,z;};
+struct Vec{float x,y,z;};
+struct Shape{float x,z;Pt16*points;char p0c[0x26-0xc];short span,bottom;char p2a[8];unsigned char count,kind;bool sub_004B8430(Vec*);bool sub_004B8F80(Vec*);};
+bool Shape::sub_004B8F80(Vec*q){
+ if(!sub_004B8430(q))return false;
+ unsigned crossings=0;
+ float scale=DAT_00763FFC;if(kind==10)scale=DAT_00730C8C;
+ Vec prev;prev.x=points[0].x*scale+x;prev.z=points[0].z*scale+z;
+ int n=count;
+ for(unsigned i=1;i<=(unsigned)n;++i){
+ Pt16*p=&points[i%n];float nx=p->x*scale+x;float nz=p->z*scale+z;
+ if(((prev.z<q->z && nz>=q->z)||(nz<q->z && prev.z>=q->z)) && prev.x+(q->z-prev.z)*(nx-prev.x)/(nz-prev.z)<q->x)++crossings;
+ prev.x=nx;prev.z=nz;
+ }
+ if(crossings&1){
+ float height=span*DAT_00730C8C;
+ float lo=bottom*DAT_00730C8C;
+ float hi;float *hp=&hi;*hp=lo+height;
+ Abs a;a.set((float)height);
+ if(a.f<=DAT_0073BE14)return true;
+ if(lo<=q->y && q->y<=hi)return true;
+ }
+ return false;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004B9440 (0x004B9440, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -148322,6 +153903,69 @@ int __cdecl sub_004BAB50(int a1, int a2, int a3)
         return cursor;
     }
     return a3;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004BAB90 (0x004BAB90, 507 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Finds a group and matching item, checks the requested value, and updates paired entries using a byte value capped by the group's limit.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004BAB90.cpp --va 0x004BAB90 --bin pc --match sub_004BAB90@Manager
+// bin: pc
+// what: Finds a group and matching item, checks the requested value, and updates paired entries using a byte value capped by the group's limit.
+// va: 0x004BAB90
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void _ReadWriteBarrier();
+struct Key {
+unsigned value;
+void sub_005E1BB0();
+~Key();
+};
+struct Ref {char p[16];unsigned id;unsigned char limit;};
+struct Item {
+void** first;void** last;void** cap;int pad;void** other;
+char data[0x1c];Key key;
+};
+struct Group {
+Item* first;Item* last;Item* cap;int pad;Ref* ref;
+unsigned size()const{return last-first;}
+};
+struct Manager {
+char pad[0x24];Group* first;Group* last;Group* cap;
+unsigned size()const{return last-first;}
+__forceinline Group* findGroup(unsigned id) {
+unsigned i=0;
+if(!size())return 0;
+_ReadWriteBarrier();
+Group* base=first;
+do {if(base[i].ref&&base[i].ref->id==id)return base+i;_ReadWriteBarrier();++i;} while(i<size());
+return 0;
+}
+bool sub_004B9CC0(Item*,unsigned);
+void sub_004BA880(Item*,void*,void*,unsigned char);
+bool sub_004BAB90(unsigned,Key,unsigned);
+};
+struct Compare {bool sub_00668380(const Key&);};
+bool Manager::sub_004BAB90(unsigned id,Key key,unsigned requested) {
+if(!id||!key.value)return false;
+Group* group=findGroup(id);
+if(!group)return false;
+unsigned char limit=requested;
+if(limit>group->ref->limit)limit=group->ref->limit;
+Item* item=0;
+for(unsigned i=0;i<group->size();i++){
+if(((Compare*)&group->first[i].key)->sub_00668380(key)){item=&group->first[i];break;}
+}
+if(item){
+if(!sub_004B9CC0(item,requested))return false;
+for(unsigned i=0;i<(unsigned)(item->last-item->first);i++){
+void* a=item->first[i];
+if(a){void* b=item->other[i];if(b)sub_004BA880(item,b,a,limit);}
+}
+}
+return true;
 }
 
 // ============================================================================
@@ -149865,6 +155509,53 @@ int Class_004BD1D0::sub_004BD1D0(float* p)
         }
     }
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004BD240 (0x004BD240, 969 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns whether a point passes the bounds and height checks and lies inside the polygon.
+// ============================================================================
+// bin: pc
+// va: 0x004BD240
+// what: Returns whether a point passes the bounds and height checks and lies inside the polygon.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Pt { float x; float y; };
+struct Probe { float x; float lo; float y; };
+
+struct Poly {
+    char _p0[8];
+    Pt* pts;
+    char _p1[4];
+    short n;
+    char _p2[6];
+    short e;
+    short s;
+
+    bool sub_004BD1D0(const Probe* a);
+    bool sub_004BD240(const Probe* a);
+};
+
+bool Poly::sub_004BD240(const Probe* a) {
+    int count=n;
+    int crossings=0;
+    if(count<=1)return false;
+    if(sub_004BD1D0(a)){
+    if(s==0 || ((float)e<=a->lo && (float)(e+s)>=a->lo)){
+    Pt* vertices=pts;
+    Pt prev=vertices[0];
+    for(int i=1;i<=count;++i){
+      Pt*p=&vertices[(short)(i%count)];
+      Pt next=*p;
+      if(((prev.y<a->y&&next.y>=a->y)||(next.y<a->y&&prev.y>=a->y))&&
+         prev.x+(a->y-prev.y)*(next.x-prev.x)/(next.y-prev.y)<a->x)++crossings;
+      prev=*p;
+    }
+    return crossings%2!=0;
+    }}
+    return false;
 }
 
 // ============================================================================
@@ -151578,6 +157269,42 @@ extern "C" void __fastcall sub_004BEB00(char *arg0, int unused, int arg1) {
     dst->unk04 = ptr->unk04;
     dst->unk08 = ptr->unk08;
     self->sub_004BE9F0((unsigned int)dst);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004BEB30 (0x004BEB30, 248 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Builds an orientation from the supplied direction, handles near-vertical directions, stores its axes, and refreshes the position.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004BEB30.cpp --va 0x004BEB30 --bin pc --match sub_004BEB30@Obj
+// bin: pc
+// what: Builds an orientation from the supplied direction, handles near-vertical directions, stores its axes, and refreshes the position.
+// va: 0x004BEB30
+// tool: gpt-6-astra
+// how: read
+
+struct Vec3{float x,y,z;Vec3(){}Vec3(float a,float b,float c):x(a),y(b),z(c){}};
+struct Mat{float m[16];void sub_00660D10(const Vec3*,const Vec3*);};
+extern "C" float DAT_0073C33C,DAT_00763FFC;
+extern "C" Mat DAT_007F1BF0;
+extern "C" double sqrt(double);
+inline double reverse(float x){return (double)DAT_00763FFC-x;}
+struct Obj{char pad[0x20];Vec3 pos;Vec3 v0,v1,v2;void sub_004BE9F0(Vec3*);void sub_004BEB30(const Vec3*);};
+void Obj::sub_004BEB30(const Vec3* v){
+ Vec3 direction=*v;
+ float x=v->x,z=v->z;
+ float sum=z*z+x*x;
+ Mat matrix=DAT_007F1BF0;
+ Vec3 up(0.f,1.f,0.f);
+ if(sum<DAT_0073C33C){
+  up.x=0.f;up.y=0.f;up.z=1.f;
+  direction.y=sqrt(reverse(sum));
+ }
+ matrix.sub_00660D10(&direction,&up);
+ v0.x=matrix.m[0];v0.y=matrix.m[1];v0.z=matrix.m[2];
+ v1.x=matrix.m[4];v1.y=matrix.m[5];v1.z=matrix.m[6];
+ v2.x=matrix.m[8];v2.y=matrix.m[9];v2.z=matrix.m[10];
+ sub_004BE9F0(&pos);
 }
 
 // ============================================================================
@@ -154633,6 +160360,30 @@ extern "C" char* __cdecl sub_004C1250(const Vec*);
 char* __cdecl sub_004C12D0(char*out,const Vec*src){if(!out)return sub_004C1250(src);float fz=src->z;float fy=src->y;char*y=sub_004C0AD0(0,*(float*)&fy);float fx=src->x;char*x=sub_004C0AD0(0,*(float*)&fx);sprintf(out,DAT_0073C3C4,x,y,sub_004C0AD0(0,*(float*)&fz));return out;}
 
 // ============================================================================
+// [VERIFIED] sub_004C13C0 (0x004C13C0, 87 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Formats a two-component vector as two space-separated values, using a scratch result when no output buffer is supplied.
+// ============================================================================
+// bin: pc
+// va: 0x004C13C0
+// what: Formats a two-component vector as two space-separated values, using a scratch result when no output buffer is supplied.
+// tool: claude-haiku
+// how: read
+
+struct Vec2 { float x, y; };
+extern "C" __declspec(dllimport) int __cdecl sprintf(char*, const char*, ...);
+extern "C" char* __cdecl sub_004C0AD0(char*, float);
+extern "C" char* __cdecl sub_004C1350(const Vec2*);
+extern "C" char* __cdecl sub_004C13C0(char* out, const Vec2* in) {
+  if (!out) return sub_004C1350(in);
+  float y = in->y;
+  float x = in->x;
+  char* a = sub_004C0AD0(0, x);
+  sprintf(out, "%s %s", a, sub_004C0AD0(0, y));
+  return out;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004C1420 = TimeSlicer::~TimeSlicer (0x004C1420, 30 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Points this object at a data block, clears a global flag if set, then calls a routine.
@@ -156187,6 +161938,48 @@ void X::sub_004C1D80(unsigned char* a1, unsigned char* a2) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_004C1E40 = AirplanePlaneCollisionReceiver::AirplanePlaneCollisionReceiver (0x004C1E40, 337 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Initializes two vectors and creates two linked entries using values from the optional owner, then adds each entry to its collection.
+// ============================================================================
+// bin: pc
+// va: 0x004C1E40
+// what: Initializes two vectors and creates two linked entries using values from the optional owner, then adds each entry to its collection.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004C1E40.cpp --va 0x004C1E40 --bin pc --match '??0Self@@QAE@HPAUOwner@@@Z'
+
+extern "C" char DAT_0073C424[],DAT_0073C410[];
+extern "C" void* __cdecl OperatorNew(unsigned);
+struct Class_004D6A70{void* vt;int n;void sub_004D6A50(int);Class_004D6A70(int x){sub_004D6A50(x);}~Class_004D6A70();};
+struct Class_004D6F10{int v[3];void sub_004D6EF0();void sub_004C0380(void*);Class_004D6F10(int=0){sub_004D6EF0();}~Class_004D6F10();};
+struct Class_004DF510{int v;void sub_00409CE0();Class_004DF510(){sub_00409CE0();}~Class_004DF510();};
+struct Vec4{float x,y,z,w;void set(float a,float b,float c,float d){x=a;y=b;z=c;w=d;}};
+struct First{char pad[12];int value;};struct Second{char pad[36];int value;};
+struct Owner{First* sub_004C1B20();Second* sub_004C1B50();};
+struct Entry{void* volatile vt;void* volatile self;volatile int value;Vec4* volatile vec;volatile bool first;};
+struct Self:Class_004D6A70{
+ Owner* owner;Class_004D6F10 a,b;Class_004DF510 s;Vec4 v0,v1;Entry *p0,*p1;volatile bool b50;volatile int i54,i58;volatile bool b5c;
+ Self(int,Owner*);
+};
+Self::Self(int n,Owner* p):Class_004D6A70(n),owner(p),a((vt=DAT_0073C424,0)),b(),s(),b50(false),i54(0),i58(0),b5c(false) {
+ v0.set(0,1,0,0);
+ v1.set(0,-1,0,100);
+ int c=0,d=0;
+ if(owner) {
+  First* f=owner->sub_004C1B20();if(f)c=f->value;
+  Second* g=owner->sub_004C1B50();if(g)d=g->value;
+ }
+ Entry* e=(Entry*)OperatorNew(20);
+ if(e){e->vt=DAT_0073C410;e->self=this;e->value=c;e->vec=&v0;e->first=true;}else e=0;
+ p0=e;
+ e=(Entry*)OperatorNew(20);
+ if(e){e->vt=DAT_0073C410;e->self=this;e->value=d;e->vec=&v1;e->first=false;}else e=0;
+ p1=e;
+ a.sub_004C0380(p0);b.sub_004C0380(p1);
+}
+
+// ============================================================================
 // [VERIFIED] sub_004C1FA0 = AirplaneLocomotion::~AirplaneLocomotion (0x004C1FA0, 152 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -156251,6 +162044,46 @@ Class_004C1FA0::~Class_004C1FA0()
         sub_0043CE70(t3);
     }
     m_Field24.sub_004DF510();
+}
+
+// ============================================================================
+// [VERIFIED] sub_004C2070 (0x004C2070, 465 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies four source vectors or selectively blends two z components with control data, clearing all four vectors when required data is absent.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004C2070.cpp --va 0x004C2070 --bin pc --match sub_004C2070@Self
+// bin: pc
+// what: Copies four source vectors or selectively blends two z components with control data, clearing all four vectors when required data is absent.
+// va: 0x004C2070
+// tool: gpt-6-astra
+// how: read
+
+struct Vec {float x,y,z;Vec& operator=(const Vec&v){x=v.x;y=v.y;z=v.z;return *this;}void Set(float a,float b,float c){x=a;y=b;z=c;}void clear(){x=y=z=0;}Vec(){} Vec(float a,float b,float c):x(a),y(b),z(c){} };
+struct Sample{Vec a,b,c,d;};
+struct Ctl{char pad[0x14];Vec a,b,c,d;};
+struct Source{Sample* sub_004C1C10();Ctl* sub_004C1BE0();};
+struct Obj{char p0[0x180];unsigned char flags;char p1[0x1d0-0x181];float factor;char p2[0x264-0x1d4];Sample out;void* sub_004D0920();};
+struct Self{int pad;Obj*a;Source*b;void sub_004C2070();};
+extern "C" float DAT_0073C450,DAT_00763FFC;
+extern "C" char DAT_007303C8;
+extern "C" float __cdecl sub_00402990(float*,float*,void*);
+void Self::sub_004C2070(){
+Obj*dest=a;void*t=dest->sub_004D0920();Sample*s=b->sub_004C1C10();Ctl*c=b->sub_004C1BE0();
+if(t && s && c){
+Obj*obj=a;
+if(obj->flags&1){
+float value=obj->factor*0.02400000020861626f;float zero=0;
+float r=sub_00402990(&value,&zero,&DAT_007303C8);
+float inv=DAT_00763FFC-r;
+dest->out.a.Set(c->a.x,c->a.y,inv*c->a.z+r*s->a.z);
+dest->out.c.Set(c->c.x,c->c.y,inv*c->c.z+r*s->c.z);
+dest->out.b=c->b;dest->out.d=c->d;
+}else{
+dest->out.a=s->a;dest->out.b=s->b;dest->out.c=s->c;dest->out.d=s->d;
+}
+}else{
+dest->out.a.clear();dest->out.b.clear();dest->out.c.clear();dest->out.d.clear();
+}
 }
 
 // ============================================================================
@@ -156869,6 +162702,51 @@ bool Class_004C3560::sub_004C3560(int a1)
     r = false;
     if (a1 < m_Field0C) {
         r = (*(unsigned char*)(m_Field10 + a1 * 548 + 0x8a) & 1) != 0;
+    }
+    return r;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004C3590 (0x004C3590, 99 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the indexed entry's computed value multiplied by its stored factor, or zero for an absent or inactive entry.
+// ============================================================================
+// bin: pc
+// va: 0x004C3590
+// what: Returns the indexed entry's computed value multiplied by its stored factor, or zero for an absent or inactive entry.
+// tool: gpt-6.1-sol
+// how: read
+
+class Base_004C3590 {
+public:
+    float sub_004E2150();
+};
+
+class Entry_004C3590 {
+public:
+    virtual char* vt0();
+    char pad04[0x5C];
+    float m_60;
+    char pad64[0x224 - 0x64];
+};
+
+class Obj_004C3590 {
+public:
+    char pad00[0x0C];
+    int m_0C;
+    Entry_004C3590* m_10;
+    float sub_004C3590(int a);
+};
+
+float Obj_004C3590::sub_004C3590(int a) {
+    float r = 0.0f;
+    if (a < m_0C) {
+        int off = a * 548;
+        char* f = ((Entry_004C3590*)((char*)m_10 + off))->vt0();
+        if (!*f) { } else {
+            float factor = ((Entry_004C3590*)((char*)m_10 + off))->m_60;
+            r = ((Base_004C3590*)((char*)m_10 + off))->sub_004E2150() * factor;
+        }
     }
     return r;
 }
@@ -162311,6 +168189,28 @@ void Class_004CA780::sub_004CA780(int a1) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_004CA810 (0x004CA810, 132 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Moves the second value toward the first by a limited step chosen from their magnitudes and the supplied rates.
+// ============================================================================
+// bin: pc
+// va: 0x004CA810
+// what: Moves the second value toward the first by a limited step chosen from their magnitudes and the supplied rates.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" float __cdecl sub_004CA810(float x,float y,float a2,float a3,float c){
+union Pair{float f[2];unsigned u[2];}s;
+s.f[0]=x;s.u[0]&=0x7fffffff;s.f[1]=y;s.u[1]&=0x7fffffff;
+float t=s.f[0]>s.f[1]?a2:a3;
+*(float*)&s.f[0]=t*c;
+s.f[1]=-*(volatile float*)&s.f[0];
+float d=x-y;float r;
+if(d>=s.f[1]&&d<=s.f[0])r=d;else r=d>s.f[0]?s.f[0]:s.f[1];
+return r+y;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004CAF10 (0x004CAF10, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -162586,6 +168486,30 @@ public:
 void Class_004CB200::sub_004CB200()
 {
     m_Field00 = (int)DAT_0073C56C;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004CB210 (0x004CB210, 141 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Reads a linked value, returns the default for a sentinel or near-zero result, and otherwise clamps it to the allowed range.
+// ============================================================================
+// bin: pc
+// va: 0x004CB210
+// what: Reads a linked value, returns the default for a sentinel or near-zero result, and otherwise clamps it to the allowed range.
+// tool: gpt-6-astra
+// how: read
+
+struct Holder{float sub_0042C690(int);};
+extern "C" float DAT_0073C564,DAT_0073C55C,DAT_007495E8,DAT_00763FFC,DAT_0072F994;
+union Bits{float f;struct{unsigned low:24,mid:7,sign:1;}b;};
+extern "C" float sub_004CB210(int arg0,int arg1){
+float value;value=((Holder*)arg0)->sub_0042C690(arg1);
+if(value!=DAT_0073C564){
+Bits bits;bits.f=value;bits.b.sign=0;
+if(!(bits.f<=DAT_0073C55C)){
+return value>=DAT_007495E8 ? (value<=DAT_00763FFC?value:DAT_00763FFC) : (value>DAT_00763FFC?DAT_00763FFC:DAT_007495E8);
+}}
+return DAT_0072F994;
 }
 
 // ============================================================================
@@ -164591,6 +170515,73 @@ bool Class_004CCF10::sub_004CCF10(int a1, Unk_004CCF10 *a2) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_004CCFA0 (0x004CCFA0, 109 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Resolves two values from the supplied records to indices and stores each index, using -1 for an absent or unresolved value.
+// ============================================================================
+// bin: pc
+// va: 0x004CCFA0
+// what: Resolves two values from the supplied records to indices and stores each index, using -1 for an absent or unresolved value.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004CCFA0.cpp --va 0x004CCFA0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_004CCFA0
+
+// unit: same source as xb 0x000A6940 (sub_000A6940): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// sub_004CCFA0 (0x000A6940, 110 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field04
+{
+    int sub_006684A0(int);
+};
+
+struct Unk_004CCFA0_2
+{
+    int unk00; /* off 0x0 */
+    char pad_04[0x3C]; /* off 0x4 */
+};
+
+class Class_004CCFA0
+{
+public:
+    void sub_004CCFA0(int a1);
+__forceinline int index(int);
+    int sub_004CCE60(int, int);
+    char m_pad00[0x4]; /* off 0x0 */
+    Field04* m_Field04; /* off 0x4 */
+    char m_pad08[0x9C]; /* off 0x8 */
+    int m_FieldA4[2]; /* off 0xA4 */
+    bool m_FieldAC; /* off 0xAC */
+};
+
+void Class_004CCFA0::sub_004CCFA0(int a1)
+{
+    int value, count, ptr;
+    int *dst;
+
+    ptr = a1;
+    dst = m_FieldA4;
+    ptr += 4;
+    count = 2;
+    do {
+        value = ((Unk_004CCFA0_2 *)ptr)->unk00;
+        if (value) {
+            *dst = index(value);
+        } else {
+            *dst = -1;
+        }
+        dst += 1;
+        ptr += 64;
+        count -= 1;
+    } while (count);
+}
+
+__forceinline int Class_004CCFA0::index(int v){if(m_FieldAC){if(m_Field04){int r=m_Field04->sub_006684A0(v);if(r>=0&&(unsigned)r<*(unsigned*)((char*)m_Field04+12))return r;}else return sub_004CCE60(v,1);}return -1;}
+
+// ============================================================================
 // [VERIFIED] sub_004CD010 (0x004CD010, 178 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Clamps a stored value to a fixed range, then pushes several of its fields to a shared controller when a handle is set.
@@ -165629,6 +171620,39 @@ void Class_004CDBC0::sub_004CDBC0() {
     float value = m_Field00 + DAT_00730C8C;
     m_Field08 = (value > m_Field08) ? value : m_Field08;
     m_Field0C = m_Field08 * DAT_00745E2C;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004CDBF0 (0x004CDBF0, 472 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Interpolates a position between two points and produces two scaled vectors from four time-dependent ramps.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004CDBF0.cpp --va 0x004CDBF0 --bin pc --match sub_004CDBF0@Self
+// bin: pc
+// what: Interpolates a position between two points and produces two scaled vectors from four time-dependent ramps.
+// va: 0x004CDBF0
+// tool: gpt-6-astra
+// how: read
+
+extern "C" float DAT_00763FFC,DAT_0072F994;
+struct Vec{float x,y,z;Vec(){}void set(float a,float b,float c){x=a;y=b;z=c;}};
+struct Self{float pad,min,pad8,max,ly,lxz,loA,hiA,loB,hiB,loC,hiC,loD,hiD;
+ __forceinline float ramp(float t,float lo,float hi)const{
+ float r=0;
+ if(t>=min){if(t<max){float u=(t-min)/(max-min);r=(DAT_00763FFC-u)*lo+u*hi;}else r=hi;}
+ return r;
+ }
+ void sub_004CDBF0(float,const Vec*,const Vec*,const Vec*,void*,Vec*,Vec*,Vec*);
+};
+void Self::sub_004CDBF0(float t,const Vec*scale,const Vec*a,const Vec*b,void*unused,Vec*outpos,Vec*outB,Vec*outA){
+ float A=(float)ramp(t,loA,hiA);
+ float B=(float)ramp(t,loB,hiB);
+ float C=ramp(t,loC,hiC);
+ float D=ramp(t,loD,hiD);
+ Vec delta;delta.x=b->x-a->x;delta.y=b->y-a->y;delta.z=b->z-a->z;
+ outpos->set(a->x+delta.x*lxz,a->y+delta.y*ly,a->z+delta.z*lxz);
+ outA->set(scale->x*B,A,scale->z*B);
+ outB->set((float)(scale->x*D),(float)C,(float)(scale->z*D));
 }
 
 // ============================================================================
@@ -171823,6 +177847,159 @@ void Class_004D3520::sub_004D3520()
 }
 
 // ============================================================================
+// [VERIFIED] sub_004D35C0 (0x004D35C0, 1009 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Changes the stored value, advances threshold-driven states and effects, updates the active channel, and optionally sends notifications.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004D35C0.cpp --va 0x004D35C0 --bin pc --match sub_004D35C0@Self
+// bin: pc
+// what: Changes the stored value, advances threshold-driven states and effects, updates the active channel, and optionally sends notifications.
+// va: 0x004D35C0
+// tool: gpt-6.1-sol
+// how: read
+
+struct Vec {float x,y,z;};
+struct Class_00401190 {int id;Vec pos;int flags;void sub_00401190(const Vec*);};
+struct Class_0052C290 {short value;~Class_0052C290();};
+struct Class_0052C260:Class_0052C290 {Class_0052C260(const Class_0052C260&);};
+struct Class_004F98E0 {int a,b,c;Class_0052C260 key;};
+Class_004F98E0 sub_004FA690();
+struct Actor {virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17();
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual void v24();
+virtual void v25();
+virtual void v26();
+virtual void v27();
+virtual void v28();
+virtual void v29();
+virtual void v30();
+virtual void v31();
+virtual void v32();
+virtual void v33();
+virtual void v34();
+virtual void v35();
+virtual void v36();
+virtual void v37();
+virtual void v38();
+virtual void v39();
+virtual void v40();
+virtual void v41();
+virtual void v42();
+virtual void v43();
+virtual void v44();
+virtual void v45();
+virtual void v46();
+virtual void v47();
+virtual void v48();
+virtual void v49();
+virtual void v50();
+virtual void v51();
+virtual void v52();
+virtual void v53();
+virtual void v54();
+virtual void v55();
+virtual void v56();
+virtual void v57();
+virtual void v58();
+virtual void v59();
+virtual void v60();
+virtual void v61();
+virtual void v62();
+virtual unsigned char blocked();
+char pad[0x60];Vec pos;void sub_00639CB0();bool sub_004444E0(int);
+};
+struct Data {float start;int first;float end;int second,last;};
+struct Details {int p0,p4,p8;Data* data;float* finish;};
+struct Parent {int p0;Details* details;};
+struct Channel {int key;bool sub_004DD0A0();void sub_004DD040(int);void sub_00409CF0(int);};
+struct Event {void sub_00431110();};
+extern "C" {Actor* sub_00443A00(int);Event* __stdcall sub_00430570(int,float,int);void sub_005084A0(int,const Class_00401190*,float,int,int,int,Class_004F98E0);
+__declspec(dllimport) double floor(double);int sub_00437550(float);const char* sub_004C0CE0(int);void sub_00492520(Actor*,int,const char*,...);float sub_0040A680(float);
+extern float DAT_00764004,DAT_0072F994,DAT_0073C8B4[];extern const char DAT_0073C988[],DAT_0073A5E8[],DAT_0073A434[];
+}
+struct Self {int id,p4,actor;Parent* parent;char pad10[0x64];float value,limit;char pad7c[0x460];Channel channel;char pad4e0[0x98];int state;float elapsed;
+void sub_004D2EB0();void sub_004D1960();void sub_004D35C0(float,bool);
+};
+void Self::sub_004D35C0(float input,bool quiet){
+Class_00401190 point;
+float old=value;
+if(input<=old&&sub_00443A00(actor)->blocked())return;
+value=input;
+if(old!=input&&id!=0xe4)sub_00430570(id,input,0)->sub_00431110();
+int key=0;
+Data* data=parent&&parent->details?parent->details->data:0;
+float* finish=parent&&parent->details?parent->details->finish:0;
+if(data&&finish){
+float end=data->end;
+input=*finish;
+if(state==0&&value<data->start){state=1;elapsed=0;}
+if(state==1){key=data->first;if(end>value){state=2;elapsed=0;}}
+if(state==2){
+key=data->second;
+if(value<input&&elapsed>=DAT_00764004){
+if(sub_00443A00(actor))sub_00443A00(actor)->sub_00639CB0();
+state=3;elapsed=0;
+point.sub_00401190(&sub_00443A00(actor)->pos);
+sub_005084A0(27,&point,15,0,0,0,sub_004FA690());
+}
+}
+if(state==3){
+Actor* object=sub_00443A00(actor);point.id=0;point.pos=object->pos;point.flags=0;
+key=0;
+sub_005084A0(27,&point,15,0,0,0,sub_004FA690());
+float timeout=DAT_0073C8B4[state];value=1;
+if(timeout<=elapsed||timeout<DAT_0072F994){
+state=4;if(sub_00443A00(actor))sub_00492520(sub_00443A00(actor),1,DAT_0073C988);
+value=0;elapsed=0;
+}
+}
+if(state==4)key=data->last;
+}
+bool begin=false;
+if(channel.sub_004DD0A0()){
+if(channel.key!=key){channel.sub_004DD040(0);begin=key!=0;}
+}else begin=key!=0;
+channel.sub_00409CF0(key);
+if(begin)sub_004D2EB0();
+if(quiet)return;
+if(sub_00443A00(actor)&&old>value){
+if(sub_00443A00(actor)->sub_004444E0(6)){
+int number=sub_00437550((float)floor(value));
+Actor* obj=sub_00443A00(actor);
+sub_00492520(obj,2,DAT_0073A5E8,sub_004C0CE0(number));
+}
+if(value<=DAT_0072F994&&state==4)sub_004D1960();
+}
+if(value>DAT_0072F994&&old>=limit&&value<limit&&sub_00443A00(actor)->sub_004444E0(26)){
+int number=sub_00437550(sub_0040A680(value));
+Actor* obj=sub_00443A00(actor);
+sub_00492520(obj,1,DAT_0073A434,sub_004C0CE0(number));
+}
+}
+
+// ============================================================================
 // [VERIFIED] sub_004D39C0 (0x004D39C0, 325 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Builds two vectors from linked values, stored axes, and a random signed magnitude, submits them, and updates a held helper.
@@ -175065,6 +181242,46 @@ bool __cdecl sub_004DC0B0(int arg0, int arg1) {
         }
     }
     return result;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004DC3A0 = VehicleSirenBehaviour::VehicleSirenBehaviour (0x004DC3A0, 316 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Initializes source and parent links, configures an embedded handle, copies source values, and performs an optional name-based lookup.
+// ============================================================================
+// bin: pc
+// va: 0x004DC3A0
+// what: Initializes source and parent links, configures an embedded handle, copies source values, and performs an optional name-based lookup.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004DC3A0.cpp --va 0x004DC3A0 --bin pc --match '??0Self@@QAE@PAUSource@@PAUParent@@@Z'
+
+extern "C" void* memset(void*,int,unsigned);
+extern "C" char DAT_0073CAB8[],DAT_0073CAD0[],DAT_0073CAC4[];
+struct Class_004D0360 {void* vt;void sub_004D0350();Class_004D0360(){sub_004D0350();}~Class_004D0360();};
+struct Base2 {void* vt;Base2():vt(DAT_0073CAB8){}};
+struct Class_004AD9C0 {int x,y,z;void sub_004ACC00();Class_004AD9C0(){sub_004ACC00();}~Class_004AD9C0();void sub_004ADA10(int,void*,int);void sub_004ACC50(int);};
+struct Tag {int value;Tag():value(0){}void sub_004BF5B0(int);};
+struct Source {char pad[0x14];void* f14;char p18[0x4c];char p64[0x154];int f1b8;
+int sub_004D0880();int sub_004D1690();void sub_004D0DF0(Base2*);
+};
+struct Parent {char pad[0xc];const char* name;char p10[0x1c];int f2c;};
+struct Req {void* a;void* b;const char* name;bool flag;char pad[3];Req(){memset(this,0,sizeof(*this));}};
+extern "C" void sub_00462EF0(void*,int);
+extern "C" int sub_004A66A0(Req*);
+struct Self:Class_004D0360,Base2 {
+Parent* par;int fc;void* f10;int f14;Tag tag;Source* src;Class_004AD9C0 anim;int f2c;bool f30;
+Self(Source*,Parent*);
+};
+Self::Self(Source* s,Parent* p):par((Class_004D0360::vt=DAT_0073CAD0,Base2::vt=DAT_0073CAC4,p)),fc(0),f10(0),f14(0),src(s),f2c(0),f30(0){
+if(p){anim.sub_004ADA10(0,p,0);anim.sub_004ACC50(1);f10=&p->f2c;
+if(s){
+f14=s->sub_004D0880();tag.sub_004BF5B0(s->sub_004D1690());
+void* q=s->f14;int v=anim.y;if(q&&v)sub_00462EF0(q,v);
+s->sub_004D0DF0(this);
+const char* name=p->name;
+if(name&&*name){Req r;r.name=name;r.a=s->p64;r.b=&s->f1b8;r.flag=0;f2c=sub_004A66A0(&r);}
+}}
 }
 
 // ============================================================================
@@ -179134,6 +185351,24 @@ extern "C" bool __fastcall sub_004DED60(char* value, int unused, float x, int va
     }
     return (bool)false;
 }
+
+// ============================================================================
+// [VERIFIED] sub_004DEDB0 (0x004DEDB0, 105 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores two input values and a callback, invokes the callback with those values, and stores its result.
+// ============================================================================
+// bin: pc
+// va: 0x004DEDB0
+// what: Stores two input values and a callback, invokes the callback with those values, and stores its result.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004DEDB0.cpp --va 0x004DEDB0 --bin pc --match '??0Class_004DEDB0@@QAE@HHP6AHHH@Z@Z'
+
+typedef int(*Fn)(int,int);
+struct Pair{int a,b;Pair(int x,int y):a(x),b(y){}};
+struct Class_004DE970{int value,z;Class_004DE970():value(0),z(0){}~Class_004DE970();};
+struct Class_004DEDB0:Pair{Class_004DE970 m;Fn cb;int z;Class_004DEDB0(int,int,Fn);};
+Class_004DEDB0::Class_004DEDB0(int x,int y,Fn f):Pair(x,y),m(),cb(f),z(0){int r=cb(*(volatile int*)&a,*(volatile int*)&b);if(r)m.value=r;}
 
 // ============================================================================
 // [VERIFIED] sub_004DEEE0 (0x004DEEE0, 257 B)
@@ -186415,6 +192650,64 @@ void Class_004E8370::sub_004E8370()
 }
 
 // ============================================================================
+// [VERIFIED] sub_004E83B0 = AIManager::AIManager (0x004E83B0, 192 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Runs shared subsystem setup routines, initializing settings, allocators, and buffers with allocator 10 where specified.
+// ============================================================================
+// bin: pc
+// va: 0x004E83B0
+// what: Runs shared subsystem setup routines, initializing settings, allocators, and buffers with allocator 10 where specified.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004E83B0.cpp --va 0x004E83B0 --bin pc --match Class_004E83B0
+
+extern "C" void sub_00523BC0(int) throw(...);
+extern "C" void sub_005586C0(int) throw(...);
+extern "C" void sub_00558300(int) throw(...);
+extern "C" void sub_00558BF0(int) throw(...);
+extern "C" void sub_00515280(int) throw(...);
+extern "C" void sub_0053B3F0(int) throw(...);
+extern "C" void sub_00528AF0(int) throw(...);
+extern "C" void sub_00553DF0(int) throw(...);
+extern "C" void sub_00529560() throw(...);
+extern "C" void sub_0053D250() throw(...);
+extern "C" void sub_0051E2A0() throw(...);
+extern "C" void sub_005DF2F0() throw(...);
+extern "C" void sub_00512050() throw(...);
+extern "C" void sub_00535DB0() throw(...);
+extern "C" void sub_00518E90() throw(...);
+extern "C" void sub_00531EF0() throw(...);
+extern "C" void sub_0041EB70() throw(...);
+extern "C" void sub_00520100() throw(...);
+extern "C" void sub_004F9AB0() throw(...);
+struct M{void sub_0052BFE0(int);};
+extern "C" M*sub_0052C1E0() throw(...);
+struct Class_00436590 {virtual void v0();Class_00436590(){}~Class_00436590();};
+struct Class_004E83B0:Class_00436590{Class_004E83B0();virtual void v0();};
+Class_004E83B0::Class_004E83B0(){
+sub_00523BC0(10);
+sub_005586C0(10);
+sub_00558300(10);
+sub_00558BF0(10);
+sub_00515280(10);
+sub_0053B3F0(10);
+sub_00528AF0(10);
+sub_00529560();
+sub_0053D250();
+sub_0051E2A0();
+sub_005DF2F0();
+sub_0052C1E0()->sub_0052BFE0(10);
+sub_00512050();
+sub_00535DB0();
+sub_00518E90();
+sub_00531EF0();
+sub_0041EB70();
+sub_00520100();
+sub_004F9AB0();
+sub_00553DF0(10);
+}
+
+// ============================================================================
 // [VERIFIED] sub_004E8490 (0x004E8490, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Makes the one object of its kind: 4 bytes from heap 10, constructed by sub_00223C20, kept in the global DAT_00491EE0 and returned.
@@ -187982,6 +194275,114 @@ public:
 void Class_004E93B0::sub_004E93B0()
 {
     ((Object*)(int)this + 140)->sub_004C03E0();
+}
+
+// ============================================================================
+// [VERIFIED] sub_004E93C0 (0x004E93C0, 526 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Computes two flag masks from the object's state, linked records, and thresholds, then applies both masks.
+// ============================================================================
+// bin: pc
+// va: 0x004E93C0
+// what: Computes two flag masks from the object's state, linked records, and thresholds, then applies both masks.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Obj;
+struct R1 { unsigned char pad[0xc8]; int v; };
+struct R2 { unsigned char pad[0x77]; unsigned char b; };
+struct R3 { unsigned char pad[0x22c]; unsigned char b; };
+struct Rec { unsigned char pad[0x15]; unsigned char b; };
+struct Obj {
+  virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4();
+  virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9();
+  virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14();
+  virtual void p15(); virtual void p16(); virtual void p17(); virtual void p18(); virtual void p19();
+  virtual void p20(); virtual void p21(); virtual void p22(); virtual void p23(); virtual void p24();
+  virtual void p25(); virtual void p26(); virtual void p27(); virtual void p28(); virtual void p29();
+  virtual void p30(); virtual void p31(); virtual void p32(); virtual void p33(); virtual void p34();
+  virtual void p35(); virtual void p36(); virtual void p37(); virtual void p38(); virtual void p39();
+  virtual void p40(); virtual void p41(); virtual void p42(); virtual void p43(); virtual void p44();
+  virtual float p45(); virtual void p46(); virtual float p47();
+  unsigned char pad0[0x112 - 4];
+  unsigned char b112;
+  unsigned char pad1[0x1a0 - 0x113];
+  Rec* p1a0;
+  unsigned char pad2[0x1a8 - 0x1a4];
+  unsigned p1a8;
+  R1* sub_005755D0();
+  R2* sub_00442E30();
+  bool sub_005729C0();
+  bool sub_005731B0();
+  bool sub_00572C30();
+  R3* sub_00571640();
+  void sub_00573DD0(unsigned);
+  void sub_00576330(unsigned);
+};
+
+extern "C" unsigned long DAT_00822b48;
+extern "C" float DAT_00822b44;
+extern "C" float DAT_00822b40;
+extern "C" float DAT_00822b3c;
+extern "C" Obj* DAT_00825a78;
+extern "C" float DAT_00730c8c;
+
+struct Self {
+  unsigned char pad0[0x2b];
+  unsigned char f2b;
+  unsigned char pad1[0x3bc - 0x2c];
+  unsigned char f3bc;
+  void sub_004E93C0(Obj* o);
+};
+
+void Self::sub_004E93C0(Obj* o) {
+  struct Unk_004E93C0 {
+    unsigned unk00;          /* off 0x0 */
+    float unk04;             /* off 0x4 */
+    unsigned unk08;         /* off 0x8 */
+    unsigned unk0C;          /* off 0xC */
+    Self* volatile unk10;    /* off 0x10 */
+  } w;
+  w.unk10=this;
+  if (!f2b) return;
+  unsigned fl = DAT_00822b48;
+  if (!(fl & 1)) { fl |= 1; DAT_00822b44 = 400.0f; DAT_00822b48 = fl; }
+  if (!(fl & 2)) { fl |= 2; DAT_00822b40 = 361.0f; DAT_00822b48 = fl; }
+  if (!(fl & 4)) { fl |= 4; DAT_00822b3c = 225.0f; DAT_00822b48 = fl; }
+
+  w.unk08=0;
+  unsigned edi = 0;
+  w.unk00 = o->p1a8;
+  w.unk04 = o->p45();
+  w.unk0C=0;
+  if(o->p1a0) w.unk0C=o->p1a0->b;
+  volatile bool b24;
+  if(o->sub_005755D0() && o->sub_005755D0()->v == 1) b24=true;
+  else b24=false;
+  bool bl = o->sub_00442E30() && (o->sub_00442E30()->b & 2);
+  bool al = DAT_00825a78->sub_005729C0() ? false : b24;
+
+  if (w.unk00 & 1) {
+    if (!al) edi = 8;
+    else if (!bl && !o->sub_005731B0() && w.unk04 > DAT_00822b44) w.unk08 = 8;
+    else if (o->sub_005731B0() || bl || w.unk04 < DAT_00822b40) edi = 8;
+  }
+
+  if (w.unk10->f3bc && !(w.unk0C & 0x80)) { w.unk08 |= 8; edi &= ~8u; }
+  if (o->sub_00572C30() || o->b112 != 0) w.unk08 |= 0x10;
+  if (w.unk00 & 4) {
+    if (o->sub_005731B0()) edi |= 0x20;
+    else w.unk08 |= 0x20;
+  }
+  if (w.unk00 & 0x80) { edi |= 0x80; w.unk08 |= 0x20; }
+  if (!(DAT_00825a78 && o == DAT_00825a78)) {
+    float g = o->p47();
+    bool a2 = g < DAT_00730c8c;
+    if ((w.unk00 & 0x20) || (w.unk08 & 0x20) || a2) edi |= 0x40;
+    else if (o->sub_00571640()->b & 1) w.unk08 |= 0x40;
+  }
+  o->sub_00573DD0(w.unk08);
+  o->sub_00576330(edi);
 }
 
 // ============================================================================
@@ -190911,6 +197312,166 @@ bool Self::sub_004EBD10(const Vec*arg,float radius,bool flag){
 }
 
 // ============================================================================
+// [VERIFIED] sub_004EC2E0 (0x004EC2E0, 561 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Changes the shared mode, updates actor flags and animation state, and removes or transfers affected nonplayer objects between lists.
+// ============================================================================
+// bin: pc
+// va: 0x004EC2E0
+// what: Changes the shared mode, updates actor flags and animation state, and removes or transfers affected nonplayer objects between lists.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" char DAT_0073cde4[];
+extern "C" char DAT_0073cddc[];
+extern "C" char DAT_0073cdc8[];
+extern "C" char DAT_0073cda0[];
+struct Game { char p0[0x34]; void* f34; };
+extern "C" Game* DAT_0080ac04;
+extern "C" void* DAT_00825a78;
+extern "C" int (__cdecl *DAT_0072f1dc)(const char*, ...);
+
+
+struct Ext {
+    void sub_004EAA10();
+    unsigned char sub_006383C0();
+    unsigned char sub_00636910();
+    unsigned char* sub_00636740();
+    unsigned char sub_00572880();
+    void sub_00574990(int);
+    unsigned char sub_00402110();
+    void sub_00444DE0();
+    unsigned char sub_00572C30();
+    void sub_004EAFD0();
+    void sub_00576810(int);
+};
+
+#define V(n) virtual void p##n() {}
+
+struct VElem {
+    V(0) V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10) V(11) V(12) V(13) V(14) V(15) V(16)
+    virtual void f44(int) {}
+    V(18) V(19) V(20) V(21) V(22) V(23) V(24) V(25) V(26) V(27) V(28) V(29) V(30) V(31) V(32) V(33) V(34) V(35) V(36) V(37) V(38)
+    virtual void f9c() {}
+    V(40) V(41) V(42) V(43) V(44) V(45) V(46) V(47) V(48) V(49) V(50) V(51) V(52) V(53)
+    virtual bool fd8() { return false; }
+    V(55) V(56) V(57) V(58) V(59)
+    virtual unsigned char ff0() { return 0; }
+};
+
+struct VList {
+    V(0) V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17) V(18) V(19) V(20) V(21) V(22) V(23) V(24) V(25) V(26) V(27) V(28) V(29)
+    virtual void f78(void*) {}
+};
+
+struct VFb8 {
+    V(0) V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17) V(18) V(19) V(20) V(21) V(22) V(23) V(24) V(25) V(26) V(27) V(28)
+    virtual void f74(void*) {}
+};
+
+struct Elem {
+    void** vt;
+    char p4[4];
+    int f8;
+    char pc[4];
+    unsigned f10;
+    char p14[0x112 - 0x14];
+    unsigned char f112;
+    char p113[0x1ac - 0x113];
+    void* f1ac;
+};
+
+struct List {
+    void** vt;
+    char p4[0x2c];
+    Elem** items;
+    char p34[4];
+    short count;
+};
+
+struct Obj {
+    char p0[0x40];
+    List* f40;
+    char p44[0x9c - 0x44];
+    unsigned char f9c;
+    char p9d[0xb4 - 0x9d];
+    List* fb4;
+    void* fb8;
+    char pbc[0x3b8 - 0xbc];
+    int f3b8;
+    unsigned char f3bc;
+    unsigned char f3bd;
+
+    void sub_004EC2E0(unsigned char a, int b);
+};
+
+void Obj::sub_004EC2E0(unsigned char a, int b) {
+    if (a == f3bc) return;
+    f3bc = a;
+    const char* s = a ? DAT_0073cde4 : DAT_0073cddc;
+    DAT_0072f1dc(DAT_0073cdc8, DAT_0080ac04->f34, s);
+    if (f3bc) ((Ext*)this)->sub_004EAA10();
+    f9c = (!f3bc);
+    int i = fb4->count;
+    if (i) do {
+        i = i - 1;
+        Elem* e = fb4->items[(short)i];
+        ((VElem*)e)->f9c();
+        if (f3bc) {
+            if (((Ext*)e)->sub_006383C0() || ((VElem*)e)->fd8() || ((Ext*)e)->sub_00636910()) {
+                ((VElem*)e)->f44(0);
+                ((Ext*)e)->sub_00636740()[0x5b9] = 1;
+            }
+        } else {
+            ((VElem*)e)->f44(1);
+            ((Ext*)e)->sub_00636740()[0x5b9] = 0;
+        }
+    } while (i);
+    if (f3bc) {
+        if (!((Ext*)DAT_00825a78)->sub_00572880()) ((Ext*)DAT_00825a78)->sub_00574990(0);
+        f3b8 = b;
+        List* L = f40;
+        int j = L->count;
+        if (j) do {
+            j = j - 1;
+            Elem* e = L->items[(short)j];
+            void* g = DAT_00825a78;
+            if (!(g && (void*)e == g)) {
+                if (((VElem*)e)->ff0() != 0x80) {
+                    bool A = ((Ext*)e)->sub_00572C30();
+                    if ((A && e->f112 == 0) || ((Ext*)e->f1ac)->sub_00402110()) {
+                        ((Ext*)e)->sub_00444DE0();
+                    } else {
+                        DAT_0072f1dc(DAT_0073cda0, e->f8, e->f10);
+                        if (f3bd) {
+                            ((Ext*)e)->sub_00444DE0();
+                        } else {
+                            ((Ext*)e)->sub_00576810(1);
+                            ((VList*)L)->f78(e);
+                            ((VFb8*)fb8)->f74(e);
+                        }
+                    }
+                }
+            }
+        } while (j != 0);
+    } else {
+        List* L = f40;
+        int k = L->count;
+        if (k) do {
+            k = k - 1;
+            Elem* e = L->items[(short)k];
+            void* g = DAT_00825a78;
+            if (!(g && (void*)e == g)) {
+                ((VList*)L)->f78(e);
+                ((Ext*)e)->sub_00444DE0();
+            }
+        } while (k != 0);
+        ((Ext*)this)->sub_004EAFD0();
+    }
+    f3bd = 0;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004ECC30 (0x004ECC30, 154 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -191235,6 +197796,149 @@ int __cdecl sub_004ED2D0(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004ED390 (0x004ED390, 975 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Creates, configures, and registers an actor from its definition and transform, returning null if resource, limit, or position checks fail.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004ED390.cpp --va 0x004ED390 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_004ED390@Self
+// bin: pc
+// what: Creates, configures, and registers an actor from its definition and transform, returning null if resource, limit, or position checks fail.
+// va: 0x004ED390
+// tool: gpt-6-astra
+// how: read
+
+struct Vec{float x,y,z;};
+struct Definition{const char*name,*subtype,*type,*resource,*scriptA,*scriptB;unsigned char modeA,modeB;};
+struct Component{void sub_00401C20();void sub_00401EB0(int,int);};
+struct State{void sub_004FA310(int);void sub_004FA3F0(int);};
+struct Actor{
+ virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void start();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17();
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual void v24();
+virtual void v25();
+virtual void v26();
+virtual void v27();
+virtual void v28();
+virtual void position(const Vec*);
+virtual void rotation(const Vec*);
+virtual void v31();
+virtual void v32();
+virtual void v33();
+virtual void v34();
+virtual void v35();
+virtual void v36();
+virtual void v37();
+virtual void v38();
+virtual void v39();
+virtual void v40();
+virtual void v41();
+virtual void v42();
+virtual void v43();
+virtual void v44();
+virtual unsigned type();
+virtual void v46();
+virtual void v47();
+virtual void v48();
+virtual void v49();
+virtual void v50();
+virtual void v51();
+virtual void v52();
+virtual void flag(bool);
+virtual void v54();
+virtual void v55();
+virtual void v56();
+virtual void v57();
+virtual void v58();
+virtual void v59();
+virtual void v60();
+virtual void configure(unsigned);
+ char p4[0x76-4];signed char kind;unsigned char bits77;char p78[0x94-0x78];int ownerKind;char p98[0xb4-0x98];int key;char pb8[0x1a0-0xb8];void*resource;char p1a4[8];Component*component;char p1b0[0x424-0x1b0];unsigned char flag0:1;unsigned char specialBit:1;unsigned char otherFlags:6;char end[0x430-0x425];
+ void sub_004453D0(const char*,int,const char*);void sub_00570A40(const Vec*);void sub_00442DE0(const Vec*);void sub_0065AE30(Actor*);void sub_00573460(int,int);void sub_0057ACF0(int,int);State*sub_00574010();void sub_00442E40(float);
+};
+extern "C" {void*sub_0043CE20(unsigned,int);int sub_006DC190(const char*,int);int memcmp(const void*,const void*,unsigned);int strcmp(const char*,const char*);
+extern unsigned DAT_00822B10,DAT_00822B14,DAT_00822B18,DAT_00822B1C,DAT_00822B20,DAT_00822B24,DAT_00822B28;
+extern char DAT_0073CF18[15],DAT_0073BB18,DAT_0073CF08,DAT_0073CF00;extern Actor*DAT_00825A78;
+}
+#define ALLOC static void*operator new(unsigned n,int heap){return sub_0043CE20(n,heap);}
+struct Class_0057C590:Actor{ALLOC Class_0057C590(const char*,int);};
+struct Class_0057C5C0:Actor{ALLOC Class_0057C5C0(const char*,int);};
+struct Class_0057C5F0:Actor{ALLOC Class_0057C5F0(const char*,int);};
+struct Class_0057D810:Actor{char more[0x1c];ALLOC Class_0057D810(const char*,int);};
+struct Class_0057C6F0:Actor{char more[0x10];ALLOC Class_0057C6F0(const char*,int);};
+struct Class_0057C840:Actor{char more[4];ALLOC Class_0057C840(const char*,int);};
+struct Class_0057C640:Actor{char more[4];ALLOC Class_0057C640(const char*,int);};
+struct Resource{char p[0x16];unsigned char flags;int sub_006E9820();};
+struct Manager{Resource*sub_006027F0(const char*,int);};
+struct World{void sub_00528AC0(Actor*);};
+extern "C" {extern Manager*DAT_0082C020;extern World*DAT_00824978;}
+struct Collection{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void add(Actor*);};
+struct Self{char p[0x2b];bool special;char p2c[0x40-0x2c];Collection*collection;char p44[0x39c-0x44];int category;char p3a0[0x3bf-0x3a0];bool b3bf;int i3c0;bool sub_004ED160(int,unsigned);bool sub_004E8A20(const Vec*);Actor*sub_004ED390(Actor*,Definition*,const Vec*,const Vec*,bool,bool,int,int);};
+Actor* Self::sub_004ED390(Actor*owner,Definition*def,const Vec*position,const Vec*rotation,bool validate,bool specialType,int x,int y){
+ Resource*r=DAT_0082C020->sub_006027F0(def->resource,0);
+ if(!r || (r->flags&127))return 0;
+ unsigned type=owner?owner->type():specialType?128:2;
+ if(!sub_004ED160(1,type))return 0;
+ int named=strcmp(def->resource,"CharTemp_Shark");
+ if(validate && named && !sub_004E8A20(position))return 0;
+ int key=r->sub_006E9820();
+ unsigned cls=sub_006DC190(def->type,0);
+ unsigned subtype=sub_006DC190(def->subtype,0);
+ if(!def->type)cls=subtype;
+ Actor*obj;
+ if(cls==DAT_00822B10)obj=new(10)Class_0057C590(def->name,10);
+ else if(cls==DAT_00822B14)obj=new(10)Class_0057C5C0(def->name,10);
+ else if(cls==DAT_00822B1C)obj=new(10)Class_0057C5F0(def->name,10);
+ else if(cls==DAT_00822B20)obj=new(10)Class_0057D810(def->name,10);
+ else if(cls==DAT_00822B24)obj=new(10)Class_0057C6F0(def->name,10);
+ else if(cls==DAT_00822B28)obj=new(10)Class_0057C840(def->name,10);
+ else {cls=DAT_00822B18;obj=new(10)Class_0057C640(def->name,10);}
+ if(subtype!=cls && def->subtype)obj->sub_004453D0(&DAT_0073BB18,0,def->subtype);
+ obj->specialBit=specialType;
+ obj->key=key;
+ obj->sub_004453D0(&DAT_0073CF08,0,def->scriptA);
+ obj->sub_004453D0(&DAT_0073CF00,0,def->scriptB);
+ obj->position(position);obj->sub_00570A40(position);
+ obj->rotation(rotation);obj->sub_00442DE0(rotation);
+ if(owner){obj->sub_0065AE30(owner);obj->ownerKind=owner->kind;obj->flag((owner->bits77>>3)&1);}
+ obj->configure(type);
+ obj->resource=r;
+ obj->sub_00573460(x,y);
+ obj->start();
+ obj->sub_0057ACF0(category,0);
+ if(!(DAT_00825A78 && obj==DAT_00825A78) && !specialType){
+  State*state=obj->sub_00574010();
+  if(state){state->sub_004FA310(def->modeA);state->sub_004FA3F0(def->modeB);}
+ }
+ b3bf=false;i3c0=0;
+ collection->add(obj);
+ if(special){obj->sub_00442E40(500);DAT_00824978->sub_00528AC0(obj);}
+ else {obj->component->sub_00401C20();obj->component->sub_00401EB0(11,0);DAT_00824978->sub_00528AC0(obj);}
+ return obj;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004EF320 = GameLoadingManager::~GameLoadingManager (0x004EF320, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: GameLoadingManager destructor: puts back its vtable, marks its single-instance pointer (0x00822B98) dead, then the base destructor (0x00436590) runs.
@@ -191461,6 +198165,36 @@ bool Class_004EF5E0::sub_004EF5E0()
 extern "C" int DAT_007C7B7C; extern "C" bool DAT_00822B9C;
 extern "C" int __cdecl sub_0043D8D0(int a1); extern "C" void __cdecl sub_004F1DB0(void);
 void __cdecl sub_004EF680(int a1) { DAT_007C7B7C = a1; DAT_00822B9C = true; sub_0043D8D0(a1); sub_004F1DB0(); }
+
+// ============================================================================
+// [VERIFIED] sub_004EF6A0 = GameLoadingManager::GameLoadingManager (0x004EF6A0, 96 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Initializes a script-object parameter enumeration list, calls its constant setup routine, and sets two fields to 12 and 11.
+// ============================================================================
+// bin: pc
+// va: 0x004EF6A0
+// what: Initializes a script-object parameter enumeration list, calls its constant setup routine, and sets two fields to 12 and 11.
+// tool: gpt-6-astra
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004EF6A0.cpp --va 0x004EF6A0 --bin pc --match '??0?$ParamEnumConstList@PAVScriptObject@@@fight@@QAE@XZ'
+
+extern "C" char DAT_0073D1B0[],DAT_0073D1F8[],DAT_00822B9D[];
+extern "C" void __cdecl sub_00491A10(const void*,int,const void*) throw(...);
+struct Class_00436590 {virtual ~Class_00436590();};
+class ScriptObject;
+namespace fight {
+template<class T> struct ParamEnumConstList:Class_00436590 {
+ int a,b,c;
+ ParamEnumConstList();
+ virtual ~ParamEnumConstList();
+};
+}
+template<> fight::ParamEnumConstList<ScriptObject*>::ParamEnumConstList() {
+ *(void**)this=DAT_0073D1B0;
+ a=0;
+ sub_00491A10(DAT_0073D1F8,4,DAT_00822B9D);
+ b=12;c=11;
+}
 
 // ============================================================================
 // [VERIFIED] sub_004EF7D0 (0x004EF7D0, 34 B)
@@ -192938,6 +199672,119 @@ void Class_004F1090::sub_004F1090()
         sub_004F0E50(11);
         m_Field04 = -1;
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_004F1370 = PlayerProfileManager::RequestState (0x004F1370, 532 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Starts the requested save-related operation, queues its steps, opens a system dialog when needed, and records the selected slot.
+// ============================================================================
+// bin: pc
+// va: 0x004F1370
+// what: Starts the requested save-related operation, queues its steps, opens a system dialog when needed, and records the selected slot.
+// tool: claude-haiku
+// how: read
+
+extern "C" void* DAT_00827508;
+extern "C" char DAT_0073d6c0[];
+extern "C" char DAT_0073d674[];
+extern "C" char DAT_0073d6a8[];
+
+extern "C" void* __stdcall sub_005D9BA0(int, const char*, int, int, int, int, int, int);
+extern "C" unsigned char sub_004F0820();
+
+struct G { int sub_005A52B0(int v); void sub_005A59E0(const char* s, float f, int i); };
+struct A { unsigned char sub_004850B0(); void sub_00487770(int v); void sub_00484F20(); };
+struct SystemDialogBox { void OpenSystemDialog(); };
+
+#define FLD(T, o) (*(T*)((char*)this + (o)))
+#define OBJ (*(A**)this)
+
+struct S {
+  char raw[0x40];
+  void sub_004F0F00(int* list, int count);
+  void sub_004F0DD0();
+  void sub_004F1370(int a, int b);
+};
+
+void S::sub_004F1370(int a, int b) {
+  if (FLD(int, 0x2c) == 0)
+    FLD(int, 0x2c) = ((G*)DAT_00827508)->sub_005A52B0(0x49);
+  if (FLD(int, 0x20) != 0)
+    return;
+  FLD(unsigned char, 0x0c) = 1;
+  ((char*)OBJ)[0x75] = 1;
+  if (FLD(int, 0x10) == 0) {
+    OBJ->sub_00487770(1);
+    FLD(int, 0x10) = 0xb;
+  } else {
+    OBJ->sub_00484F20();
+  }
+  FLD(int, 0x14) = a;
+  FLD(int, 0x18) = a;
+  switch (a) {
+  case 2:
+    if (FLD(int, 4) == -1) {
+      a = 7;
+      sub_004F0F00(&a, 1);
+    } else {
+      int l[3] = {5, 7, 9};
+      sub_004F0F00(l, 3);
+    }
+    break;
+  case 9: {
+    unsigned char r = OBJ->sub_004850B0();
+    FLD(unsigned char, 0x32) = r;
+    if (r)
+      break;
+    if (!sub_004F0820())
+      ((G*)DAT_00827508)->sub_005A59E0(DAT_0073d6c0, -1.0f, 0);
+    void* d = sub_005D9BA0(0, DAT_0073d6a8, 1, 6, 0, 0, 0, 0);
+    ((SystemDialogBox*)d)->OpenSystemDialog();
+    if (FLD(int, 4) == -1) {
+      int l[3] = {0xf, 7, 9};
+      sub_004F0F00(l, 3);
+    } else {
+      int l[2] = {0xf, 9};
+      sub_004F0F00(l, 2);
+    }
+    break;
+  }
+  case 10: {
+    if (!sub_004F0820())
+      ((G*)DAT_00827508)->sub_005A59E0(DAT_0073d674, -1.0f, 0);
+    int l[2] = {3, 10};
+    sub_004F0F00(l, 2);
+    sub_004F0DD0();
+    break;
+  }
+  case 3:
+    a = 3;
+    sub_004F0F00(&a, 1);
+    break;
+  case 4:
+    a = 4;
+    sub_004F0F00(&a, 1);
+    break;
+  case 6: {
+    int l[2] = {8, 6};
+    sub_004F0F00(l, 2);
+    break;
+  }
+  case 8:
+    a = 8;
+    sub_004F0F00(&a, 1);
+    break;
+  case 7: {
+    int l[2] = {8, 7};
+    sub_004F0F00(l, 2);
+    break;
+  }
+  default:
+    break;
+  }
+  if (b >= 0 && b <= 3)
+    FLD(int, 4) = b;
 }
 
 // ============================================================================
@@ -195174,6 +202021,107 @@ int __cdecl sub_004F4580(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004F45F0 (0x004F45F0, 948 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates mode-dependent events, queued scripts, active state transitions, and timed user-interface messages.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004F45F0.cpp --va 0x004F45F0 --bin pc --match sub_004F45F0@Self
+// bin: pc
+// what: Updates mode-dependent events, queued scripts, active state transitions, and timed user-interface messages.
+// va: 0x004F45F0
+// tool: gpt-6.1-sol
+// how: read
+
+void __cdecl sub_005E1BB0(...);
+struct Scope{Scope(int x){sub_005E1BB0(x);}~Scope(){sub_005E1BB0();}};
+struct Time{char pad[0xc];float dt;};
+struct Event{void sub_00430920(int,void*,int);void sub_004309D0(int,void*);void sub_004310C0(int,int,int);};
+struct Item{virtual void v0();virtual void start();virtual void tick(Time*);int state;};
+struct App{virtual void v0();virtual void v1();virtual void v2();virtual void v3(int);};
+struct Panel{char pad[0x60];unsigned char flags;char pad2[0x7c-0x61];unsigned char busy;};
+struct Panels{Panel*sub_005A52B0(int);};
+struct Root{char pad[0x48];int mode;};
+struct Tip{void sub_005D8470(int,const char*);void sub_005D7DB0(int);};
+struct Self{
+ int p0,p4;char*script;int status;char pad10[0x44-0x10];int current,pending;Item*items[4];char pad5c[0x78-0x5c];unsigned char flag;char pad79[3];int value;
+ void sub_004F45F0(Time*,int,int);
+ void sub_004F37D0(int);void sub_004F3850();void sub_004F44C0();void sub_004F1C60();
+ char*getScript()const{return script;}
+ void*observer(){return this?(char*)this+4:0;}
+};
+namespace Con{void __cdecl evaluate(const char*,int,int,int,int);}
+extern "C" {
+ void sub_004F3940(float,int,int,int);void sub_004F2510(int);
+ Event*sub_00430570();
+ unsigned char sub_004B4420();void sub_0047EE10(unsigned char);
+ App*sub_004E7C90();
+ void OperatorDelete(void*);
+ void sub_004F3BD0(Time*,int,int);
+ extern unsigned char DAT_00822E79,DAT_00822E78,DAT_00822C15,DAT_00822E77,DAT_00822E76,DAT_00822C02,DAT_00822BFC,DAT_00822C1C;
+ extern Self*DAT_00822C18;extern int DAT_007C7D78;extern Root*DAT_0080AC04;
+ extern Panels*DAT_00827508;extern Panel*DAT_0082A2A8;extern Tip*DAT_00829E88;
+ extern float DAT_00822BF8,DAT_00822C60,DAT_0072F994,DAT_00763FFC;
+ extern char DAT_0073E1D4[];
+}
+void Self::sub_004F45F0(Time*t,int mode,int phase){
+ Scope scope(6);
+ if(DAT_00822E79){sub_004F3940(0.2f,0,0,1);DAT_00822E79=0;}
+ if(DAT_00822E78){sub_004F2510(1);DAT_00822E78=0;}
+ if(mode==0x40)DAT_00822C15=1;
+ if(mode==0x80){
+  if(DAT_00822E77){
+   sub_00430570()->sub_00430920(0xc3,observer(),0);
+   sub_00430570()->sub_00430920(0xcb,observer(),0);
+   DAT_00822E77=1;
+  }
+ }else if(DAT_00822E77){
+  sub_00430570()->sub_004309D0(0xc3,observer());
+  sub_00430570()->sub_004309D0(0xcb,observer());
+  DAT_00822E77=0;
+ }
+ if(phase==3){
+  if(!DAT_00822E76){
+   if(DAT_0080AC04->mode==0x80)sub_0047EE10((unsigned char)(sub_004B4420()-1));
+   if(mode==0x40){DAT_00822C18->sub_004F37D0(DAT_007C7D78);sub_004E7C90()->v3(1);}
+   DAT_00822E76=1;
+  }
+ }else if(DAT_00822E76)DAT_00822E76=0;
+ if(mode==0x40){
+  if(flag){
+   Panel*p=DAT_0082A2A8;
+   Panel*q=DAT_00827508->sub_005A52B0(0x4f);
+   if(p && q && !(p->flags&8) && !q->busy){
+    sub_00430570()->sub_004310C0(0xc3,value,0);
+    flag=0;value=-1;
+   }
+  }
+  if(status!=6){if(status!=current && status<=4)pending=status;status=6;}
+  if(script && phase==1){Con::evaluate(script,0,0,0,-1);OperatorDelete(getScript());script=0;}
+ }
+ if(mode!=0x80 && DAT_00822C02)sub_004F3BD0(t,mode,phase);
+ if(current<4 && items[current])items[current]->tick(t);
+ sub_004F3850();sub_004F44C0();
+ if(pending!=6){
+  if(current==4 || (current<4 && items[current]->state==0)){
+   current=pending;pending=6;
+   if(current<4 && items[current])items[current]->start();
+  }else if(current<4 && items[current]->state==4)sub_004F1C60();
+ }
+ if(DAT_00822BFC==1 && DAT_00822BF8>=DAT_0072F994){
+  if(!(DAT_00827508->sub_005A52B0(0x4e)->flags&8)){
+   DAT_00822BF8+=t->dt;
+   if(DAT_00822BF8>DAT_00822C60){
+    if(DAT_00822C60>=DAT_0072F994)DAT_00822C60=DAT_00822BF8+1.0f;
+    if(DAT_00829E88){DAT_00829E88->sub_005D8470(0x12,DAT_0073E1D4);DAT_00822C1C=1;}
+   }
+  }
+ }else if(DAT_00822C1C){
+  if(DAT_00829E88)DAT_00829E88->sub_005D7DB0(0x12);
+  DAT_00822C1C=0;
+ }
+}
+
+// ============================================================================
 // [VERIFIED] sub_004F4A40 = CVM_IsTemplateLoaded (0x004F4A40, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -196515,6 +203463,66 @@ int __cdecl sub_004F5560(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004F5570 = Script::PauseGame (0x004F5570, 487 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks whether a requested mode transition is allowed, showing a dialog or changing mode when the relevant conditions pass.
+// ============================================================================
+// bin: pc
+// va: 0x004F5570
+// what: Checks whether a requested mode transition is allowed, showing a dialog or changing mode when the relevant conditions pass.
+// tool: claude-haiku
+// how: read
+
+extern "C" unsigned char DAT_00822C1D,DAT_00822BFC;
+struct Gate {char pad[0x10];int active;};extern "C" Gate* DAT_00823508;
+struct SystemDialogBox {char pad[0x60];unsigned char flags;void sub_005D9F50(const char*,const char*,const char*,const char*);void OpenSystemDialog(const char*,const char*,int,int,int,int,int,int);};
+extern "C" SystemDialogBox* DAT_0082A2A8;
+struct Other {bool sub_004F1CA0();};extern "C" Other* DAT_00822C18;
+struct Check {char pad[0x270];int active;};extern "C" Check* DAT_0080ECF4;
+struct Obj {char pad[0x58];unsigned char flags;bool sub_005A5190();bool sub_005A5260(int);bool sub_005A5230();};extern "C" Obj* DAT_00827508;
+struct Actor {bool sub_005728B0();};extern "C" Actor* DAT_00825A78;
+struct World {char pad[0x44];int a,b;void sub_00436610(int);};extern "C" World* DAT_0080AC04;
+extern "C" bool sub_00586600(),sub_00586620();
+extern "C" void sub_004F06A0(int);
+extern "C" bool IsNonEmptyNonExcludedName(const char*);
+extern "C" __declspec(dllimport) int __cdecl _strcmpi(const char*,const char*);
+namespace Con {const char* evaluate(const char*,int,int,int,int);}
+extern "C" char DAT_0073E34C[],DAT_0073E348[],DAT_0073E32C[],DAT_0073E31C[],DAT_0073E300[],DAT_0073E2E4[],DAT_0073E2BC[],DAT_0072FC64[];
+void sub_004F5570(int unused,int argc,const char** argv) {
+ if(DAT_00822C1D==1)return;
+ if(DAT_00823508->active)return;
+ if(IsNonEmptyNonExcludedName(Con::evaluate(DAT_0073E34C,0,0,0,-1)))return;
+ if(DAT_0082A2A8 &&(DAT_0082A2A8->flags&8))return;
+ if(_strcmpi(Con::evaluate(DAT_0073E32C,0,0,0,-1),DAT_0073E348)==0) {
+  SystemDialogBox* d=DAT_0082A2A8;
+  d->sub_005D9F50(DAT_0073E31C,DAT_0072FC64,DAT_0072FC64,DAT_0072FC64);
+  d->OpenSystemDialog(DAT_0072FC64,DAT_0073E300,0,6,0,0,0,0);
+  return;
+ }
+ if(IsNonEmptyNonExcludedName(Con::evaluate(DAT_0073E2E4,0,0,0,-1)))return;
+ if(DAT_00822C18->sub_004F1CA0())return;
+ if(DAT_0080ECF4->active)return;
+ if(sub_00586600())return;
+ if(sub_00586620())return;
+ Obj* o=DAT_00827508;
+ if(o) {
+  if(o->sub_005A5190())return;
+  if(o->flags&0xc0)return;
+  if(!o->sub_005A5260(0x39))return;
+  if(o->sub_005A5230())return;
+ }
+ if(DAT_00822C18 &&DAT_00822BFC)return;
+ if(DAT_00825A78 &&DAT_00825A78->sub_005728B0())return;
+ if(argc>1) {
+  if(!IsNonEmptyNonExcludedName(argv[1]))return;
+  int a=DAT_0080AC04->a;
+  if(a!=0x40 || DAT_0080AC04->b!=a)return;
+  sub_004F06A0(1);
+  DAT_0080AC04->sub_00436610(0x80);
+ } else Con::evaluate(DAT_0073E2BC,0,0,0,-1);
+}
+
+// ============================================================================
 // [VERIFIED] sub_004F5760 = Script::UnpauseGame (0x004F5760, 191 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Checks system state and passes a numeric script argument and optional flag to a manager.
@@ -197143,6 +204151,25 @@ Class_004F64E0* Class_004F64E0::sub_004F64E0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_004F6530 (0x004F6530, 120 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Handles special state codes or pushes a new current value and records the resulting state history.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004F6530.cpp --va 0x004F6530 --bin pc --match sub_004F6530
+// bin: pc
+// what: Handles special state codes or pushes a new current value and records the resulting state history.
+// va: 0x004F6530
+// tool: claude-opus
+// how: read
+
+extern "C" void _ReadWriteBarrier();
+struct Entry{int value;unsigned char flag,pad[3];};
+struct Cfg{char pad[0x34];int value;};extern "C" Cfg*DAT_0080AC04;
+struct Game{char pad0[0x10];int m10;int arr[10];int count;char pad40[0xf4];Entry entries[20];int idx;void sub_004F63E0(int);void sub_004F6320();__forceinline void push(){int&i=idx;Entry&e=entries[i];e.value=DAT_0080AC04->value;entries[i].flag=1;i=(i+1)%20;}__forceinline void add(int code){int&x=++count;if(x<10){arr[x]=code;m10=code;sub_004F6320();}}};
+extern "C" Game*DAT_008234E4;
+extern "C" void sub_004F6530(int code){if(code==4){_ReadWriteBarrier();DAT_008234E4->sub_004F63E0(code);return;}if(code==12){DAT_008234E4->push();return;}DAT_008234E4->add(code);}
+
+// ============================================================================
 // [VERIFIED] sub_004F65B0 (0x004F65B0, 104 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Updates the current value for code four, records a value in the twenty-entry history for code twelve, or pops state for other codes.
@@ -197525,6 +204552,187 @@ void Class_004F69C0::sub_004F69C0() {
     ((Obj_A*)sub_00531DC0())->sub_00531B70();
     ((Obj_B*)sub_005746F0())->sub_005714E0();
     Con::evaluate(DAT_0073E674, 0, 0, 0, -1);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004F6B20 (0x004F6B20, 675 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Resets shared gameplay state, restores the player or vehicle position and orientation, updates the camera, and evaluates a command.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004F6B20.cpp --va 0x004F6B20 --bin pc --match sub_004F6B20@Self
+// bin: pc
+// what: Resets shared gameplay state, restores the player or vehicle position and orientation, updates the camera, and evaluates a command.
+// va: 0x004F6B20
+// tool: claude-haiku
+// how: read
+
+#define V(n) virtual void vf##n();
+#define V10(n) V(n##0) V(n##1) V(n##2) V(n##3) V(n##4) V(n##5) V(n##6) V(n##7) V(n##8) V(n##9)
+
+namespace Con { const char* __cdecl evaluate(const char*, int, int, int, int); }
+extern "C" char DAT_0073E6A8[];
+extern "C" bool DAT_00822AF0;
+extern "C" bool DAT_00822AF1;
+
+struct Vec3 {
+    float x, y, z;
+    bool sub_006607E0();
+    Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
+};
+
+struct Sub1 { void sub_005701E0(); };
+struct Sub2 { void sub_00583A20(int, int, int); };
+struct P {
+    char pad0[0x60];
+    Vec3 f60;
+    char pad6c[0x24];
+    Vec3 f90;
+    char pad9c[0x108];
+    Vec3 f1a4;
+    void sub_00403070(Vec3*);
+};
+struct Sub48 { void sub_004D15F0(); };
+struct Obj636 {
+    char pad[0x48];
+    Sub48 f48;
+    Sub48* Get48() { return &f48; }
+};
+
+struct Ch {
+    V10(0) V10(1) V(20) V(21) V(22) V(23) V(24) V(25) V(26) V(27) V(28)
+    virtual void v29(Vec3*);
+    virtual void v30(Vec3*);
+    V(31) V(32) V(33) V(34) V(35) V(36) V(37) V(38) V(39) V(40) V(41)
+    virtual void v42(int);
+    char pad4[0xc];
+    unsigned f10;
+    char pad14[0xe4];
+    Sub1* ff8;
+    char padfc[0xb0];
+    P* f1ac;
+    char pad1b0[0x138];
+    Sub2 f2e8;
+    bool sub_00572890();
+    bool sub_00572880();
+    Ch* sub_005755D0();
+    Obj636* sub_00636650();
+    void sub_00574990(int);
+    void sub_00571670(int);
+};
+
+struct Cam {
+    V10(0) V10(1) V10(2) V10(3) V(40) V(41) V(42)
+    virtual void v43(Vec3*);
+};
+struct CamMgr { Cam* sub_0055EF80(); };
+
+struct A1 { void sub_004AF9D0(); };
+struct A2 { void sub_005E7F80(); };
+
+extern "C" Ch* DAT_00825A78;
+extern "C" CamMgr* DAT_008251A8;
+
+void sub_004F6530(int);
+A1* sub_0042A180();
+void sub_004BDD70();
+void sub_00462150(int);
+void sub_00461DC0(int);
+void sub_006404A0(int);
+A2* sub_005E8350();
+void sub_00640750(int, int);
+void sub_0047F310(float);
+void sub_0057BE80(int, int);
+void sub_0063A5D0();
+void sub_004B4FD0(unsigned);
+void sub_00577960();
+void sub_0056F950(int);
+void sub_004B4B30();
+
+struct Self {
+    int f0;
+    Vec3 f4;
+    Vec3 f10;
+    Vec3 f1c;
+    char pad28[0x5c];
+    int f84;
+    int f88;
+    int f8c;
+    char f90, f91;
+    bool f92;
+    char f93, f94;
+    bool f95;
+    bool f96;
+    char f97;
+    bool f98;
+    char f99, f9a;
+    bool f9b;
+    void sub_004F6B20();
+};
+
+void Self::sub_004F6B20() {
+    f9b = false;
+    f84 = 0;
+    f8c = 0;
+    f92 = true;
+    sub_004F6530(4);
+    sub_0042A180()->sub_004AF9D0();
+    sub_004BDD70();
+    sub_00462150(0);
+    sub_00461DC0(1);
+    Ch* g = DAT_00825A78;
+    g->ff8->sub_005701E0();
+    sub_006404A0(0x51);
+    if (!f95) {
+        sub_005E8350()->sub_005E7F80();
+        sub_00640750(0, 1);
+        DAT_00822AF1 = true;
+        DAT_00822AF0 = true;
+        sub_0047F310(33.0f);
+        sub_0057BE80(0, 0);
+        f95 = false;
+    }
+    Cam* cam = DAT_008251A8->sub_0055EF80();
+    if (g->sub_00572890()) {
+        Ch* v = g->sub_005755D0();
+        if (f96) {
+            v->v29(&f4);
+            sub_0063A5D0();
+            if (!f10.sub_006607E0()) v->v30(&f10);
+            if (!f1c.sub_006607E0()) cam->v43(&f1c);
+            v->sub_00636650()->Get48()->sub_004D15F0();
+            if (v->f10 > 0) sub_004B4FD0(v->f10);
+        } else {
+            g->f2e8.sub_00583A20(0, 0, 1);
+            g->v29(&f4);
+            P* p = g->f1ac;
+            if (p) {
+                p->sub_00403070(&p->f60);
+                p->f1a4 = p->f90;
+            }
+            sub_00577960();
+            if (!f10.sub_006607E0()) g->v30(&f10);
+            g->sub_00574990(0);
+            g->sub_00571670(1);
+        }
+    } else {
+        if (g->sub_00572880()) g->f2e8.sub_00583A20(0, 0, 1);
+        g->v29(&f4);
+        P* p = g->f1ac;
+        if (p) {
+            p->sub_00403070(&p->f60);
+            p->f1a4 = p->f90;
+        }
+        sub_00577960();
+        if (!f10.sub_006607E0()) g->v30(&f10);
+        if (!f1c.sub_006607E0()) cam->v43(&f1c);
+        sub_0056F950(4);
+    }
+    g->v42(0);
+    if (f98) {
+        sub_004B4B30();
+        f98 = false;
+    }
+    Con::evaluate(DAT_0073E6A8, 0, 0, 0, -1);
 }
 
 // ============================================================================
@@ -202642,6 +209850,66 @@ int Class_004FB7E0::sub_004FB7E0(int arg0) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_004FBAD0 (0x004FBAD0, 848 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates an actor's animation and control values when its direction and timing checks pass, clearing expired pending state.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004FBAD0.cpp --va 0x004FBAD0 --bin pc --match sub_004FBAD0@Obj
+// bin: pc
+// what: Updates an actor's animation and control values when its direction and timing checks pass, clearing expired pending state.
+// va: 0x004FBAD0
+// tool: gpt-6.1-sol
+// how: read
+
+struct V{float x,y,z;float sub_006605D0();float Dot(const V&b)const{float result=z*b.z;result+=y*b.y;result+=x*b.x;return result;}};
+struct Temp{char data[8];Temp* sub_00570980(bool,bool,float);};
+struct Class_005E1BB0{int value;void sub_00668440(const char*);__forceinline Class_005E1BB0(const char*s){sub_00668440(s);}~Class_005E1BB0();};
+struct Class_0041A6E0{char data[44];~Class_0041A6E0();};
+struct Name{char data[36];};
+extern "C" Class_0041A6E0 sub_0049BBA0(const Name*);
+extern "C" Class_0041A6E0 sub_0049BB10(const char*);
+struct CharacterObject{int sub_00572290();int sub_00572250();int PlayAnimation(const Class_005E1BB0*,int,int);Name* sub_005747F0();void sub_00571F50(const Class_0041A6E0*);};
+struct Control{void sub_0051EB00(int,int);void sub_0051EA60(int,V*,Temp*);void sub_0051EAA0(int,V*);void sub_0051EB60(int,int,int);};
+struct Data{CharacterObject* actor;Control* control;char pad8[0x18];V dir;char pad2c[0x5c];V vector;int duration;unsigned stamp;char pad9c[0x62];bool flag;};
+struct Item{char pad[0xac];void* value;};
+extern "C" Item* sub_00443A00(int);
+extern "C" int DAT_007CF5B0;
+extern "C" const float DAT_0075F8FC;
+extern "C" char DAT_0073EB14[],DAT_0073EB0C[],DAT_0073EAFC[];
+extern "C" bool sub_00572CD0();
+struct Obj{char pad0[0x224];int handle;char pad228[0x44];int param;char pad270[0xf4];unsigned stamp;int animation;char pad36c[0x201];bool flag,other;void sub_004FBAD0(Data*,unsigned);void sub_004F9E00(int,int);};
+void Obj::sub_004FBAD0(Data* data,unsigned now){
+ CharacterObject* actor=data->actor;
+ Item* item=sub_00443A00(handle);
+ if(actor->sub_00572290()==animation && item){
+  data->control->sub_0051EB00(5,1);
+  Temp t;t.sub_00570980(1,0,0);
+  data->control->sub_0051EA60(5,&data->vector,&t);
+  data->control->sub_0051EAA0(5,&data->vector);
+  data->flag=true;
+  data->control->sub_0051EB60(5,param,0);
+ }else if(flag && item){
+  if(actor->sub_00572250()>DAT_007CF5B0){
+   bool aligned=true;
+   V second;V first=data->vector;first.y=0;first.sub_006605D0();
+   second=data->dir;second.y=0;second.sub_006605D0();
+   if(first.Dot(second)<DAT_0075F8FC)aligned=false;
+   bool standalone=item->value==0;
+   if(aligned && ((data->duration>=(int)(now-data->stamp) && data->stamp>stamp) || (data->duration>-5000 && (standalone || sub_00572CD0())))){
+    if(other){Class_005E1BB0 key(DAT_0073EB14);animation=actor->PlayAnimation(&key,DAT_007CF5B0,0);}
+    else{Class_005E1BB0 key(DAT_0073EB0C);animation=actor->PlayAnimation(&key,DAT_007CF5B0,0);}
+    if(standalone){Name name=*actor->sub_005747F0();Class_0041A6E0 value=sub_0049BBA0(&name);actor->sub_00571F50(&value);}
+    else{Class_0041A6E0 value=sub_0049BB10(DAT_0073EAFC);actor->sub_00571F50(&value);}
+    flag=false;other=false;data->control->sub_0051EB60(5,param,0);
+   }
+   if(data->duration>=(int)(now-data->stamp) && now-stamp>=2000){
+    if(flag)sub_004F9E00(0,0);flag=false;other=false;
+   }
+  }
+ }else{flag=false;other=false;}
+}
+
+// ============================================================================
 // [VERIFIED] sub_004FC740 (0x004FC740, 244 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Updates a controller when the target moves far enough from the saved position.
@@ -202706,6 +209974,87 @@ void S::sub_004FC840(Arg*arg){
  if(state.sub_00673C00()){state.sub_004ABE50(0);state.sub_004ABEC0();}
  zero.z=0;zero.y=0;zero.x=0;
  state.sub_0050BC60(DAT_008236BC);state.sub_004ABEC0();
+}
+
+// ============================================================================
+// [VERIFIED] sub_004FD760 (0x004FD760, 678 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks whether an action is allowed by linked state and timing, updating randomized deadlines as needed.
+// ============================================================================
+// bin: pc
+// va: 0x004FD760
+// what: Checks whether an action is allowed by linked state and timing, updating randomized deadlines as needed.
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004FD760.cpp --va 0x004FD760 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+
+struct D4 { char pad[0x28]; int f28; char pad2[0xc]; bool b38; };
+struct F48 { char pad[0xc8]; int c8; };
+struct S {
+    char pad0[0x48];
+    F48* f48;
+    char pad1[0x9c - 0x4c];
+    float f9c;
+    char pad2[0xd4 - 0xa0];
+    D4* d4;
+    char pad3[0xfb - 0xd8];
+    bool fb;
+};
+struct Clock { char pad[0x2c]; unsigned int time; };
+struct X { bool sub_00572880(); };
+extern "C" X* __cdecl sub_00443A00(int);
+extern "C" float __cdecl sub_004C10F0();
+extern "C" Clock* DAT_0080AC04;
+extern "C" float DAT_007C8BA4;
+extern "C" float DAT_007C8BA8;
+extern "C" const float DAT_0073EA7C;
+extern "C" const float DAT_0073EA80;
+extern "C" const float DAT_0073EB60;
+extern "C" const float DAT_0073EB5C;
+extern "C" const float DAT_0073EB58;
+
+struct Self {
+    char pad0[0x4c];
+    float f4c;
+    char pad1[0x224 - 0x50];
+    int f224;
+    char pad2[0x270 - 0x228];
+    int f270;
+    bool sub_004FD760(S* s, bool b);
+};
+
+bool Self::sub_004FD760(S* s, bool b) {
+    unsigned int now = DAT_0080AC04->time;
+    bool flag = s->d4 && s->d4->b38;
+    float w = f4c;
+    X* x;
+    if (s->f9c < DAT_0073EA7C || (s->f48 == 0 && (x = sub_00443A00(f224)) != 0 && x->sub_00572880() && s->f9c < DAT_0073EA80))
+        w = 1.0f;
+    if (s->f48 && s->f48->c8 == 3 && flag) {
+        b = true;
+    } else if (!s->fb && s->d4 && s->d4->f28 <= 300) {
+        int v = f270;
+        if (v < 0) {
+            if (now < (unsigned int)-v) b = false;
+            else f270 = 0;
+        } else if (v > 0) {
+            if (now > (unsigned int)v) {
+                float t = (1.0f - w) * DAT_007C8BA4 + DAT_0073EB60;
+                f270 = -200 - (int)(sub_004C10F0() * t) - now;
+            }
+        } else if (b) {
+            f270 = now - (int)(sub_004C10F0() * DAT_0073EB5C) + 200;
+        }
+    } else if (!s->fb && s->d4) {
+        if (now > (unsigned int)f270 && b) {
+            int d = s->d4->f28;
+            if (DAT_007C8BA8 < DAT_0073EB58) DAT_007C8BA8 = 1.5f;
+            float f = (float)d;
+            f270 = (int)(sub_004C10F0() * (DAT_007C8BA8 - DAT_0073EB58) * (1.0f - w) * f)
+                 - (int)(sub_004C10F0() * f * -0.5f) + d + now;
+        } else b = false;
+    }
+    return b;
 }
 
 // ============================================================================
@@ -203621,6 +210970,91 @@ Entry_004FE970* Class_004FE970::sub_004FE970(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004FE9E0 (0x004FE9E0, 752 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates a record's enabled state, timestamps, and positions, and dispatches effects selected by the actor's state when forced.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004FE9E0.cpp --va 0x004FE9E0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_004FE9E0@Self
+// bin: pc
+// what: Updates a record's enabled state, timestamps, and positions, and dispatches effects selected by the actor's state when forced.
+// va: 0x004FE9E0
+// tool: gpt-6.1-sol
+// how: read
+
+struct Vec {int x,y,z;void operator=(const Vec&v){x=v.x;y=v.y;z=v.z;}};
+struct Position {
+ int id;Vec pos;int fn;
+ Position* sub_00401190(const Vec*);
+ __forceinline Position(const Vec&v):id(0),pos(v),fn(0){}
+ __forceinline Position(const Vec*v){sub_00401190(v);}
+};
+
+struct Text {char data[36];void sub_0041EAC0(const char*);};
+struct Actor{
+ char p0[0x64];Vec pos;char p70[0x3c];int count;
+ bool sub_00572690();bool sub_005727A0();bool sub_005754E0();bool sub_00576A30();bool sub_00575670(int);bool sub_004019A0();
+};
+/* Record layout: byte at 0xC bit 0 is the enabled state (orig bitfields active:1, other:7) */
+struct Unk_004FE9E0 {
+ char pad_00[0xC]; /* off 0x0 */
+ unsigned char unk0C; /* off 0xC */
+ char pad_0D[3]; /* off 0xD */
+ unsigned unk10; /* off 0x10 */
+ unsigned unk14; /* off 0x14 */
+ Vec unk18; /* off 0x18 */
+ Vec unk24; /* off 0x24 */
+};
+typedef Unk_004FE9E0 Record;
+union Flag {bool value;unsigned key;};
+struct Self {
+ char p[0x84];unsigned handle;
+ void sub_004FE9E0(Record*,Actor*,bool,unsigned,const Vec*,int,Flag);
+ void sub_00506AC0(int,const Position*,float,Actor*,int,const char*,int);
+ bool sub_004FAA10(Actor*,Actor*,bool*,bool*);
+};
+extern "C" {
+ Actor* __cdecl sub_00443A00(unsigned);
+ extern unsigned DAT_007C8B7C;
+ extern char DAT_0072F720[],DAT_0073ECD4[];
+ unsigned __cdecl sub_006DC230(const char*,int);
+ unsigned __cdecl sub_00572D00();
+}
+void Self::sub_004FE9E0(Record*r,Actor*actor,bool enabled,unsigned tick,const Vec*pos,int aux,Flag force){
+ Actor*owner=sub_00443A00(handle);
+ r->unk14=tick;
+ if((r->unk0C & 1)!=enabled){
+   if(enabled && !force.value){
+     tick-=DAT_007C8B7C;
+     unsigned old=r->unk10;if(old>=tick)tick=old;
+     r->unk0C&=0xFE;
+   }else r->unk0C=(r->unk0C & 0xFE) | (enabled & 1);
+   r->unk10=tick;
+ }
+ if(enabled){r->unk18=*pos;r->unk24=owner->pos;}
+ if((r->unk0C & 1) && force.value){
+   sub_00506AC0(4,&Position(*pos),50.0f,actor,0,0,0);
+   if(actor->sub_00572690())sub_00506AC0(5,&Position(*pos),15.0f,actor,0,0,0);
+   if(actor->sub_005727A0())sub_00506AC0(12,&Position(*pos),50.0f,actor,0,0,0);
+   else if(actor->sub_005754E0())sub_00506AC0(13,&Position(pos),50.0f,actor,0,0,0);
+   force.value=false;enabled=false;
+   if(sub_004FAA10(owner,actor,&force.value,&enabled) && aux==0){
+     sub_00506AC0(6,&Position(pos),20.0f,actor,0,0,0);
+     if(actor->sub_00576A30())sub_00506AC0(7,&Position(pos),20.0f,actor,0,0,0);
+     if(actor->sub_00575670(5))sub_00506AC0(40,&Position(pos),20.0f,actor,0,0,0);
+     if(force.value && (actor->sub_004019A0() || actor->count>=4)){
+       if(enabled){
+         Text text;text.data[0]=0;
+         force.key=sub_006DC230(DAT_0072F720,0);
+         if(actor->sub_004019A0() && sub_00572D00()==force.key)text.sub_0041EAC0(DAT_0073ECD4);
+         sub_00506AC0(8,&Position(pos),20.0f,actor,0,text.data,0);
+       }
+       sub_00506AC0(9,&Position(pos),20.0f,actor,0,DAT_0073ECD4,0);
+     }
+   }
+ }
+}
+
+// ============================================================================
 // [VERIFIED] sub_004FECD0 (0x004FECD0, 141 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Probably searches a list for an entry matching a key and returns its signed value, or a sentinel when not found.
@@ -203969,6 +211403,290 @@ unsigned char Class_004FF8A0::sub_004FF8A0(int a1, int a2)
     return !((Object*)*(int*)a1)->sub_005729B0();
     }
 
+}
+
+// ============================================================================
+// [VERIFIED] sub_004FFC10 (0x004FFC10, 1396 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Collects linked state, chooses bounded parameter ranges and a value within them, records range checks, and copies the selected position.
+// ============================================================================
+// bin: pc
+// va: 0x004FFC10
+// what: Collects linked state, chooses bounded parameter ranges and a value within them, records range checks, and copies the selected position.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Unk_004FFC10 {
+    void * unk00; /* off 0x0 */
+    char pad_04[0x8]; /* off 0x4 */
+    float unk0C; /* off 0xC */
+    char pad_10[0x4]; /* off 0x10 */
+    union {
+        int unk14; /* off 0x14 */
+        volatile int field_14; /* off 0x14 */
+    };
+    union {
+        int unk18; /* off 0x18 */
+        volatile int field_18; /* off 0x18 */
+    };
+    union {
+        int unk1C; /* off 0x1C */
+        volatile int field_1C; /* off 0x1C */
+    };
+    char pad_20[0x18]; /* off 0x20 */
+    volatile int field_38; /* off 0x38 */
+    volatile int field_3C; /* off 0x3C */
+    volatile int field_40; /* off 0x40 */
+    char pad_44[0x1]; /* off 0x44 */
+    unsigned char unk45; /* off 0x45 */
+    char pad_46[0x16]; /* off 0x46 */
+    float unk5C; /* off 0x5C */
+    char pad_60[0x3C]; /* off 0x60 */
+    float unk9C; /* off 0x9C */
+    char pad_A0[0x30]; /* off 0xA0 */
+    void * unkD0; /* off 0xD0 */
+    void * unkD4; /* off 0xD4 */
+    int unkD8; /* off 0xD8 */
+    int unkDC; /* off 0xDC */
+    union {
+        float unkE0; /* off 0xE0 */
+        volatile float field_E0; /* off 0xE0 */
+    };
+    union {
+        float unkE4; /* off 0xE4 */
+        volatile float field_E4; /* off 0xE4 */
+    };
+    float unkE8; /* off 0xE8 */
+    union {
+        float unkEC; /* off 0xEC */
+        volatile float field_EC; /* off 0xEC */
+    };
+    float unkF0; /* off 0xF0 */
+    float unkF4; /* off 0xF4 */
+    unsigned char unkF8; /* off 0xF8 */
+    unsigned char unkF9; /* off 0xF9 */
+    unsigned char unkFA; /* off 0xFA */
+    unsigned char unkFB; /* off 0xFB */
+    unsigned char unkFC; /* off 0xFC */
+    unsigned char unkFD; /* off 0xFD */
+};
+struct Unk_004FFC10_3 {
+    char pad_00[0x24]; /* off 0x0 */
+    int unk24; /* off 0x24 */
+    char pad_28[0x68]; /* off 0x28 */
+    float unk90; /* off 0x90 */
+    float unk94; /* off 0x94 */
+    float unk98; /* off 0x98 */
+    float unk9C; /* off 0x9C */
+    float unkA0; /* off 0xA0 */
+    float unkA4; /* off 0xA4 */
+    float unkA8; /* off 0xA8 */
+};
+struct Unk_004FFC10_2 {
+    char pad_00[0x84]; /* off 0x0 */
+    int unk84; /* off 0x84 */
+    char pad_88[0x1EC]; /* off 0x88 */
+    float unk274; /* off 0x274 */
+    char pad_278[0x28]; /* off 0x278 */
+    float unk2A0; /* off 0x2A0 */
+    char pad_2A4[0x60]; /* off 0x2A4 */
+    float unk304; /* off 0x304 */
+    float unk308; /* off 0x308 */
+    float unk30C; /* off 0x30C */
+    float unk310; /* off 0x310 */
+    float unk314; /* off 0x314 */
+    unsigned char unk318; /* off 0x318 */
+    char pad_319[0x243]; /* off 0x319 */
+    unsigned char unk55C; /* off 0x55C */
+    char pad_55D[0x6]; /* off 0x55D */
+    unsigned char unk563; /* off 0x563 */
+};
+
+struct Unk_004FFC10_4 {
+    int unk00; /* off 0x0 */
+    int unk04; /* off 0x4 */
+    int unk08; /* off 0x8 */
+};
+
+struct VC {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
+    virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
+    virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
+    virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+    virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64();
+    virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69();
+    virtual void v70();
+    virtual void* v71(void* out);
+    virtual void v72(); virtual void v73();
+    virtual unsigned char v74(int a, int b);
+    virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78();
+    virtual unsigned char v79();
+    virtual unsigned char v80();
+};
+
+struct Ext {
+    void* sub_00575CE0();
+    void* sub_0060D730();
+    int sub_0060D710();
+    int sub_0060DEB0();
+    int sub_005755D0();
+};
+extern "C" void* __cdecl sub_00443A00(int);
+extern "C" float __cdecl sub_004C10F0(void);
+extern "C" float DAT_0074660C;
+extern "C" float DAT_0073EA7C;
+extern "C" float DAT_0072F994;
+extern "C" float DAT_0073EB58;
+extern "C" float DAT_00764004;
+
+struct Self {
+    void sub_004FFC10(void* a, int unused);
+};
+
+void Self::sub_004FFC10(void* a, int unused)
+{
+    Unk_004FFC10 *o = (Unk_004FFC10 *)a;
+    Unk_004FFC10_2 *e = (Unk_004FFC10_2 *)this;
+    unsigned char bl = 0;
+    int tmp[3];
+
+    void* p0 = ((Ext*)o->unk00)->sub_00575CE0();
+    o->unkD0 = p0;
+    o->unkFA = 0;
+    o->unkFB = 0;
+    o->unkD4 = 0;
+    o->unkD8 = 0;
+    o->unkF8 = 0;
+    o->unkF9 = 0;
+
+    if (p0) {
+        o->unkD4 = ((Ext*)p0)->sub_0060D730();
+        o->unkD8 = ((Ext*)o->unkD0)->sub_0060D710();
+        if (((VC*)o->unkD0)->v79()) {
+            o->unkDC = 1;
+            o->unkFA = ((VC*)o->unkD0)->v74(0, 0);
+            o->unkFB = 1;
+        } else {
+            o->unkDC = ((Ext*)o->unkD0)->sub_0060DEB0();
+            o->unkFA = ((VC*)o->unkD0)->v74(0, 0);
+            unsigned int edi = 0;
+            if (o->unkD4 != 0) {
+                edi = ((Unk_004FFC10_3 *)o->unkD4)->unk24;
+                o->unkF8 = ((VC*)o->unkD0)->v80();
+            }
+            o->unkF9 = (o->unkF8 != 0 || (edi == 0x1a && o->unk9C > DAT_0074660C) || o->unk0C-o->unk5C > DAT_0073EA7C) ? 1 : 0;
+        }
+    } else {
+        o->unkDC = 1;
+        o->unkFB = 1;
+    }
+
+    o->unkFC = 0;
+    o->unkFD = 0;
+    o->unkE0 = 0;
+    o->unkE4 = 200.0f;
+    o->unkE8 = 0;
+    o->unkEC = 200.0f;
+    o->unkF0 = 0;
+    o->unkF4 = 200.0f;
+
+    if (o->unkD4) {
+        if (e->unk318 != 0 && o->unkFB == 0) {
+            bl = 1;
+        } else bl=0;
+        if (bl && e->unk304 >= DAT_0072F994) {
+            o->unkE0 = e->unk304;
+        } else if (((Unk_004FFC10_3 *)o->unkD4)->unk90 >= DAT_0072F994) {
+            o->unkE0 = ((Unk_004FFC10_3 *)o->unkD4)->unk90;
+        }
+        float val;
+        void* rr = sub_00443A00(e->unk84);
+        int r = ((Ext*)rr)->sub_005755D0();
+        if (r) {
+            if (bl && (e->unk30C >= DAT_0072F994)) val = e->unk30C;
+            else val = ((Unk_004FFC10_3 *)o->unkD4)->unk98;
+        } else {
+            if (bl && (e->unk308 >= DAT_0072F994)) val = e->unk308;
+            else val = ((Unk_004FFC10_3 *)o->unkD4)->unk94;
+        }
+        if ((val >= o->unkE0))
+            o->unkE4 = val;
+
+        if (bl && (e->unk310 >= DAT_0072F994))
+            o->unkE8 = e->unk310;
+        else if ((((Unk_004FFC10_3 *)o->unkD4)->unk9C >= DAT_0072F994))
+            o->unkE8 = ((Unk_004FFC10_3 *)o->unkD4)->unk9C;
+
+        float m1 = (o->unkE8 < o->unkE0) ? o->unkE0 : o->unkE8;
+        o->unkE8 = m1;
+        if (bl && (m1 <= e->unk314)) {
+            o->unkEC = e->unk314;
+        } else {
+            if (m1 <= ((Unk_004FFC10_3 *)o->unkD4)->unkA0)
+                o->unkEC = ((Unk_004FFC10_3 *)o->unkD4)->unkA0;
+        }
+        o->field_EC = (o->field_EC < o->field_E4) ? o->field_EC : o->field_E4;
+        o->field_EC = (o->field_EC < e->unk274) ? o->field_EC : e->unk274;
+        o->field_E4 = (o->field_E4 < e->unk274) ? o->field_E4 : e->unk274;
+        o->unkF0 = ((Unk_004FFC10_3 *)o->unkD4)->unkA4;
+        o->unkF4 = ((Unk_004FFC10_3 *)o->unkD4)->unkA8;
+        bl = 0;
+    } else {
+        if (o->unkFB != 0) {
+            o->unkE0 = 0.5f;
+            o->unkE4 = 1.0f;
+            o->unkE8 = 0.85f;
+            o->unkEC = 1.0f;
+            o->unkF0 = 0.5f;
+            o->unkF4 = 1.0f;
+        }
+    }
+
+    if (e->unk563 != 0) {
+        o->unkEC = 0.9f;
+        o->unkE8 = 0.35f;
+        o->unkE0 = 0.75f;
+    }
+
+    {
+        int fc = (o->unk9C >= o->unkE0 && o->unk9C <= o->unkE4) ? 1 : 0;
+        o->unkFC = fc;
+        int fd = (o->unk9C >= o->unkE8 && o->unk9C <= o->unkEC) ? 1 : 0;
+        o->unkFD = fd;
+        e->unk55C = fd;
+    }
+
+    float chosen;
+    if (o->unk45 != 0 && o->unkFB == 0) {
+        float t=o->field_E0+DAT_0073EB58;
+        float m=(DAT_00764004<t)?t:DAT_00764004;
+        chosen=(m<o->unkE4)?m:o->unkE4;
+        e->unk2A0=chosen;
+    }else{
+        if (e->unk2A0<DAT_0072F994 || e->unk2A0<o->unkE8 || e->unk2A0>o->unkEC) {
+            chosen=sub_004C10F0()*(o->unkEC-o->unkE8)+o->unkE8;
+            e->unk2A0=chosen;
+        }
+    }
+    void* pd0 = o->unkD0;
+    if (pd0 != 0 && o->unkFB == 0) {
+        Unk_004FFC10_4 *res = (Unk_004FFC10_4 *)((VC*)pd0)->v71(tmp);
+        o->unk14 = res->unk00;
+        o->unk18 = res->unk04;
+        o->unk1C = res->unk08;
+    } else {
+        o->field_14 = o->field_38;
+        o->field_18 = o->field_3C;
+        o->field_1C = o->field_40;
+    }
 }
 
 // ============================================================================
@@ -204993,6 +212711,70 @@ void Class_005068D0::sub_005068D0()
     m_Field24 = p;
     if (p)
         sub_006DC430(10, p);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005068F0 (0x005068F0, 464 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns whether the actor is already tracked or any applicable state-dependent proximity check succeeds.
+// ============================================================================
+// bin: pc
+// va: 0x005068F0
+// what: Returns whether the actor is already tracked or any applicable state-dependent proximity check succeeds.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Vec3 { float x, y, z; };
+struct Obj {
+ char p0[0x64]; Vec3 pos; char p1[0xac - 0x70]; int count;
+ bool sub_00572690();
+ bool sub_005727A0();
+ bool sub_005754E0();
+ bool sub_00576A30();
+ bool sub_004019A0();
+ bool sub_00575670(int);
+};
+struct Self {
+ char p0[0x84]; int f84; char p1[0x224 - 0x88]; Obj* f224; char p2[0x250 - 0x228]; Obj* f250;
+ bool sub_005068F0(Obj* a1);
+ bool sub_005019D0(int kind, Vec3* pos, float radius, Obj* a1, int z1, int z2);
+ unsigned char sub_004FAA10(Obj* id, Obj* a1, unsigned char* b1, unsigned char* b2);
+};
+extern "C" Obj* __cdecl sub_00443A00(Obj* p);
+
+bool Self::sub_005068F0(Obj* a1) {
+ if (a1 != sub_00443A00(f224) && a1 != sub_00443A00(f250)) {
+ Vec3* pos = &a1->pos;
+ if (sub_005019D0(4, pos, 50.0f, a1, 0, 0)) return true;
+ if (a1->sub_00572690()) {
+  if (sub_005019D0(5, pos, 50.0f, a1, 0, 0)) return true;
+ }
+ if (a1->sub_005727A0()) {
+  if (sub_005019D0(0xc, pos, 50.0f, a1, 0, 0)) return true;
+ }
+ if (a1->sub_005754E0()) {
+  if (sub_005019D0(0xd, pos, 50.0f, a1, 0, 0)) return true;
+ }
+ unsigned char b18 = 0, bf = 0;
+ Obj* id = sub_00443A00((Obj*)f84);
+ if (sub_004FAA10(id, a1, &b18, &bf)) {
+ if (sub_005019D0(6, pos, 20.0f, a1, 0, 0)) return true;
+ if (a1->sub_00576A30()) {
+  if (sub_005019D0(7, pos, 20.0f, a1, 0, 0)) return true;
+ }
+ if (a1->sub_00575670(5)) {
+  if (sub_005019D0(0x28, pos, 20.0f, a1, 0, 0)) return true;
+ }
+ if (b18 && (a1->sub_004019A0() || a1->count >= 4)) {
+ if (bf) {
+  if (sub_005019D0(8, pos, 20.0f, a1, 0, 0)) return true;
+ }
+ if (sub_005019D0(9, pos, 20.0f, a1, 0, 0)) return true;
+ }
+ }
+ return false;
+ }
+ return true;
 }
 
 // ============================================================================
@@ -206021,6 +213803,99 @@ AICoverState::~AICoverState()
         cover->sub_0051BF50(me);
         cover->sub_0051BFE0(me);
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0050A110 (0x0050A110, 406 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks whether cover should be left using ownership, target, timeout, distance, and visibility tests, updating the waiting timer.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0050A110.cpp --va 0x0050A110 --bin pc --match sub_0050A110@Unk_0050A110_2
+// bin: pc
+// what: Checks whether cover should be left using ownership, target, timeout, distance, and visibility tests, updating the waiting timer.
+// va: 0x0050A110
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void _ReadWriteBarrier();
+struct Sub1 { void sub_00577040(int, int); };
+struct Vec3 { float x, y, z; float sub_0044E9A0(int); };
+struct Sub10 { char pad[0x7c]; float f7c; void sub_004F9D60(int); };
+struct Scalar {float value;__forceinline unsigned bits()const{const unsigned*p=(const unsigned*)this;_ReadWriteBarrier();return*p;}};
+union Unk_0050A110 {
+  bool unk0;               /* off 0x0 */
+  volatile Scalar field_0; /* off 0x0 */
+  unsigned unk00;          /* off 0x0 */
+};
+struct Sub14 { char pad[0xe4]; Scalar fe4; };
+struct Obj2 {
+  bool sub_0051BFB0(Sub1*);
+  bool sub_0051BF20(Sub1*);
+  bool sub_0051C550(int);
+  bool sub_0051C170();
+  bool sub_0051C770();
+  void sub_0051C330(Vec3*);
+  bool sub_0051C480(int);
+};
+extern "C" float sub_004C10F0();
+extern "C" float DAT_007C8BCC;
+extern "C" float DAT_00763FFC;
+extern "C" float DAT_007C8BD0;
+extern "C" float DAT_00764008;
+
+struct Unk_0050A110_2 {
+  char pad_00[0x10];   /* off 0x0 */
+  Sub10* m_Field10;    /* off 0x10 */
+  Sub14* m_Field14;    /* off 0x14 */
+  char pad_18[0x18];   /* off 0x18 */
+  float m_Field30;     /* off 0x30 */
+  unsigned m_Field34;  /* off 0x34 */
+  char pad_38[0x4];    /* off 0x38 */
+  unsigned m_Field3C;  /* off 0x3c */
+  int sub_00673C00();
+  char sub_0050A110(Sub1* me, Obj2* cover, int target, Unk_0050A110 taunted, unsigned now, float step);
+};
+
+char Unk_0050A110_2::sub_0050A110(Sub1* me, Obj2* cover, int target, Unk_0050A110 taunted, unsigned now, float step)
+{
+  if (!cover) return true;
+  int r = sub_00673C00();
+  if (r == 3 || r == 4) {
+    if (!cover->sub_0051BF20(me)) return true;
+  } else {
+    if (!cover->sub_0051BFB0(me)) return true;
+  }
+  if (!target) return true;
+  if (taunted.unk0) {
+    float c1 = DAT_007C8BCC;
+    float value = c1 + (DAT_00763FFC - m_Field10->f7c) * (DAT_007C8BD0 - c1);
+    float g = sub_004C10F0();
+    if (g < value) m_Field3C = now + 0x7d0;
+  }
+  if (now >= m_Field3C) {
+    m_Field34 = now + 0x7530;
+    m_Field10->sub_004F9D60(0);
+    me->sub_00577040(5, 0);
+    m_Field3C = 0xffffffff;
+    return true;
+  }
+  if (cover->sub_0051C550(target + 100)) return true;
+  if (cover->sub_0051C170()) {
+    if (!cover->sub_0051C770()) return true;
+  }
+  Vec3 v;
+  cover->sub_0051C330(&v);
+  taunted.unk00 = m_Field14->fe4.bits();
+  float R = v.sub_0044E9A0(target + 100);
+  if (taunted.field_0.value * taunted.field_0.value < R) return true;
+  if (cover->sub_0051C480(target + 100)) {
+    m_Field30 = 0;
+    return false;
+  }
+  m_Field30 += step;
+  int result;
+  if(m_Field30>DAT_00764008)result=1;else result=0;
+  return result;
 }
 
 // ============================================================================
@@ -211215,6 +219090,47 @@ void T::sub_005119D0() {
 }
 
 // ============================================================================
+// [VERIFIED] sub_00511B30 (0x00511B30, 756 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Advances an actor through a timed turning sequence, chooses an available side, and updates its controller until the state resets.
+// ============================================================================
+// bin: pc
+// va: 0x00511B30
+// what: Advances an actor through a timed turning sequence, chooses an available side, and updates its controller until the state resets.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Vec{float x,y,z;void sub_00401970(float);};
+struct Actor{char p[0x54];Vec dir;bool sub_00573230();bool sub_00575E70(int,float);};
+struct Controller{void sub_005207A0();void sub_005212A0(float,int);};
+struct Owner{char p[0x154];Controller*c;void sub_004FA500(int);};
+struct Temp{char p[24];void sub_004014A0(Actor*);};
+struct Time{char p[0x2c];int now;};
+struct Globals{char p[0x64];};
+extern "C"{extern Time*DAT_0080AC04;extern Globals*DAT_00825A78;extern float DAT_007652E4;int sub_00511610(int,float);float sub_004C10F0();bool sub_0050F3F0(Temp*,float,float,int);float*sub_0050F070(float*,float);bool sub_0050F3C0(Temp*,float,float,int);bool sub_0050EF00(Temp*,void*);void sub_005119A0(Vec*,float);}
+struct Obj{char p[0xc8];int state,deadline;Vec dir;Actor*sub_0050D6B0();Owner*sub_0050D6C0();void sub_00511740();void sub_005119D0();void sub_00511B30();};
+void Obj::sub_00511B30(){
+sub_0050D6B0();Actor*a=sub_0050D6B0();
+switch(state){
+case 0:sub_00511740();if(a->sub_00573230()){state=1;int now=DAT_0080AC04->now;deadline=now+sub_00511610(3000,.75f);}break;
+case 1:{
+if(DAT_0080AC04->now<deadline||!(sub_004C10F0()<=DAT_007652E4))goto fail;
+Temp t1,t2,t3,t4,t5;struct Locals{float turn,f;}local;bool flag;
+t1.sub_004014A0(a);
+flag=sub_0050F3F0(&t1,20.f,4.f,3)||(t2.sub_004014A0(a),sub_0050F3F0(&t2,20.f,4.f,0));
+if(!flag){t3.sub_004014A0(a);if(!sub_0050F3C0(&t3,100.f,*sub_0050F070(&local.f,1.f),3))goto fail;}
+void*point=(char*)DAT_00825A78+0x64;
+if(!flag){t4.sub_004014A0(a);if(sub_0050EF00(&t4,point))goto other;}
+if(a->sub_00575E70(1,6.5f)){local.turn=-45.f;}else{
+if(!flag){other:t5.sub_004014A0(a);if(!sub_0050EF00(&t5,point))goto fail;}
+if(!a->sub_00575E70(2,6.5f))goto fail;local.turn=45.f;}
+local.turn=(sub_004C10F0()+.5f)*local.turn;Actor*obj=sub_0050D6B0();int*from=(int*)&obj->dir;int*to=(int*)&dir;to[0]=from[0];to[1]=from[1];to[2]=from[2];sub_005119A0(&dir,local.turn*.017453292f);dir.sub_00401970(1000.f);sub_005119D0();state=2;break;
+fail:sub_00511740();break;}
+case 2:sub_005119D0();if(!a->sub_00573230()){state=3;sub_0050D6C0()->c->sub_005207A0();sub_0050D6C0()->sub_004FA500(5);}break;
+case 3:if(a->sub_00573230()){state=0;sub_00511740();sub_0050D6C0()->sub_004FA500(0);}else{Owner*owner=sub_0050D6C0();owner->c->sub_005212A0(3.5f,1000);sub_005119D0();}break;
+}}
+
+// ============================================================================
 // [VERIFIED] sub_00511E30 (0x00511E30, 142 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns the shared 128-byte buffer, creating it in heap 10 on first use.
@@ -212150,6 +220066,50 @@ void Obj::sub_00512EF0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00513000 (0x00513000, 479 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Checks a target's range and direction to choose animation and target setup, a tangent movement request, or movement toward the target.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00513000.cpp --va 0x00513000 --bin pc --match sub_00513000@Class_00512D50
+// bin: pc
+// what: Checks a target's range and direction to choose animation and target setup, a tangent movement request, or movement toward the target.
+// va: 0x00513000
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" char DAT_007b8cbc, DAT_007b8c8c, DAT_0073fe50;
+extern "C" float DAT_007cf5b0, DAT_00746564;
+struct Vec {float x,y,z; Vec(){} Vec(float a,float b,float c):x(a),y(b),z(c){} __forceinline Vec operator-(const Vec&v)const{return Vec(x-v.x,y-v.y,z-v.z);} __forceinline float squared()const{float s=z*z;s+=x*x;s+=y*y;return s;} };
+struct Hash {int value; Hash* sub_00668440(const char*);void sub_005E1BB0(); __forceinline Hash(const char*s){sub_00668440(s);} __forceinline ~Hash();};
+struct Pair {int a,b; Pair(){} Pair(int,float);};
+struct Config {Pair pair;char pad[36]; Config* sub_004FA510(); __forceinline Config(){sub_004FA510();} };
+struct CharacterObject {char pad[0x64];Vec pos;__forceinline const Vec& position()const{return pos;} void PlayAnimation(const Hash&,float,int);void sub_004FB760(CharacterObject*);void sub_004FF480(CharacterObject*);void sub_004FE540(CharacterObject*);void sub_00501A30(const Vec&,const Config&);};
+struct Copy {char data[24];Copy* sub_004014A0(CharacterObject*);};
+struct Val {int a; Val(float);};
+extern "C" CharacterObject* __cdecl sub_00443A00(int);
+extern "C" Val __cdecl sub_0050F070(float);
+extern "C" bool __cdecl sub_0050F2F0(const Copy*,const Vec*,float,int,int);
+extern "C" CharacterObject* __cdecl sub_007027CC(CharacterObject*,int,const void*,const void*,int);
+extern "C" Pair __cdecl sub_005709A0(int,float);
+struct Class_00512D50 {char pad[0x24];int handle;char pad2[0x24];int target;
+ CharacterObject* sub_0050D6B0();CharacterObject* sub_0050D6C0();void sub_00512EF0();void ForwardCachedLookupPair();void sub_00513000();
+};
+void Class_00512D50::sub_00513000(){
+ const Vec* dest=&sub_00443A00(target)->position();
+ Copy copy;
+ if(sub_0050F2F0(copy.sub_004014A0(sub_0050D6B0()),dest,3.0f,sub_0050F070(0.3f).a,0)){
+ CharacterObject* other=sub_007027CC(sub_00443A00(target),0,&DAT_007b8c8c,&DAT_007b8cbc,0);
+ if(other){sub_00443A00(handle)->sub_004FB760(other);sub_00443A00(handle)->sub_004FF480(other);sub_00443A00(handle)->sub_004FE540(other);}
+ {Hash hash(&DAT_0073fe50);sub_0050D6B0()->PlayAnimation(hash,DAT_007cf5b0,0);}
+ ForwardCachedLookupPair();return;
+ }
+ Vec d=sub_0050D6B0()->position()-*dest;
+ if(d.squared()<DAT_00746564){sub_00512EF0();ForwardCachedLookupPair();return;}
+ Config conf;conf.pair=sub_005709A0(2,1.0f);
+ sub_0050D6C0()->sub_00501A30(sub_00443A00(target)->position(),conf);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00513210 (0x00513210, 21 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Runs a helper routine, then stores the given value and returns the object.
@@ -212455,6 +220415,46 @@ Class_00513480* Class_00513480::sub_00513480(int a1, int a2)
     sub_0050F440(a1, a2);
     m_Field00 = (int)DAT_00740004;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005135A0 (0x005135A0, 217 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the nearest object produced by the filtered iterator, choosing the last one when distances tie.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005135A0.cpp --va 0x005135A0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_005135A0@X
+// bin: pc
+// what: Returns the nearest object produced by the filtered iterator, choosing the last one when distances tie.
+// va: 0x005135A0
+// tool: gpt-6-astra
+// how: read
+
+extern "C" char DAT_0073FE44[],DAT_0073FE4C[];
+extern "C" void sub_00513280();
+struct Arg{char data[16];Arg(int){ }void sub_00442340(int);};
+struct Class_00442340{char data[16];Class_00442340(int);};
+struct Node{char pad[0x64];float x,y,z;};
+struct Interface{virtual Node*next();};
+inline void* operator new(unsigned,void*p){return p;}
+struct Class_0073FE44 {virtual void apply();void(*fn)();Class_0073FE44(void(*f)()):fn(f){}};
+struct Filter{char bytes[8];};
+struct Iter{void*vt;void*a;void*b;Iter(){} Iter(void*v,void*x,void*y):vt(v),a(x),b(y){}};
+struct X{Node*sub_0050D6B0();Node*sub_005135A0(int,int);};
+Node* X::sub_005135A0(int a,int b){
+ struct Loc {float min;int pad;Filter filter;Iter head,tail;Class_00442340 arg;Loc(int x):arg(x){}} l(a);
+ l.tail.vt=DAT_0073FE4C;l.tail.a=&l.arg;l.tail.b=(void*)b;
+ new (&l.filter) Class_0073FE44(sub_00513280);
+ new (&l.head) Iter(DAT_0073FE4C,&l.tail,&l.filter);
+ Node*best=0;
+ float*pos=&sub_0050D6B0()->x;
+ l.min=9999999.0f;
+ for(Node*cur=((Interface*)&l.head)->next();cur;cur=((Interface*)&l.head)->next()){
+ float x=pos[0]-cur->x,y=pos[1]-cur->y,z=pos[2]-cur->z;
+ float d=z*z+y*y+x*x;
+ if(d<l.min)l.min=(float)d;
+ if(d==l.min)best=cur;
+ }
+ return best;
 }
 
 // ============================================================================
@@ -213602,6 +221602,25 @@ void sub_00515370(Pair*first,Pair*last) {
   sub_005151B0(first,p,n,first[p]);
  }while(p>0);
 }
+
+// ============================================================================
+// [VERIFIED] sub_005153C0 (0x005153C0, 760 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Partitions an item range using a median pivot and the ordering that compares descending keys for nonnull items.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005153C0.cpp --va 0x005153C0 --bin pc --match sub_005153C0@PAUItem
+// bin: pc
+// what: Partitions an item range using a median pivot and the ordering that compares descending keys for nonnull items.
+// va: 0x005153C0
+// tool: gpt-6.1-sol
+// how: read
+
+#define _Unguarded_partition sub_005153C0
+#define _Median sub_005152E0
+#include <algorithm>
+struct Item {void* ptr;float key;};
+inline bool operator<(const Item&a,const Item&b){return a.ptr && a.key>b.key;}
+std::pair<Item*,Item*> instantiate(Item* first,Item*last){return std::sub_005153C0(first,last);}
 
 // ============================================================================
 // [VERIFIED] sub_005156C0 (0x005156C0, 136 B)
@@ -217445,6 +225464,41 @@ void Obj_00519490::sub_00519490(int a1, Tgt_00519490* a2, int a3, int a4)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00519500 = AttractPoint::~AttractPoint (0x00519500, 129 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Removes this object from the shared registry by replacing its slot with the last entry, then runs the base destructor.
+// ============================================================================
+// bin: pc
+// va: 0x00519500
+// what: Removes this object from the shared registry by replacing its slot with the last entry, then runs the base destructor.
+// tool: claude-opus
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00519500.cpp --va 0x00519500 --bin pc --match '??1Root@'
+
+extern "C" void _ReadWriteBarrier();
+struct Root;
+struct Mgr {char pad[192];Root**begin,**end;};
+Mgr* GetInstance();
+class GameSetObject { public: virtual ~GameSetObject(); char pad[0x1c]; };
+class Class_00442080 : public GameSetObject { public: char pad2[0x54]; };
+struct Root : Class_00442080 { virtual ~Root(); };
+Root::~Root() {
+ Mgr*m=GetInstance();
+ Root**e=m->end;
+ Root**p=m->begin;
+ while(p!=e) {
+  if(*p==this) {
+   _ReadWriteBarrier();
+   --m->end;
+   Root**last=*(Root**volatile*)&m->end;
+   if(p<last)*p=*last;
+   break;
+  }
+  ++p;
+ }
+}
+
+// ============================================================================
 // [VERIFIED] sub_00519800 (0x00519800, 38 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Probably forwards a stored value to a sub-object's routine, swapping in a nested value when the argument is a special code.
@@ -217746,6 +225800,41 @@ void Self::sub_00519C50(int a,int b){
 Node*r=sub_00518C60(a);if(r){r->m10=b;return;}
 T t(a,b);
 q.append(t);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00519CE0 (0x00519CE0, 239 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Applies stored position and direction vectors to an actor, copies them into its data, forwards an optional flag, and records the association.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00519CE0.cpp --va 0x00519CE0 --bin pc --match sub_00519CE0@Self
+// bin: pc
+// what: Applies stored position and direction vectors to an actor, copies them into its data, forwards an optional flag, and records the association.
+// va: 0x00519CE0
+// tool: claude-haiku
+// how: read
+
+struct V{int x,y,z;__forceinline V& operator=(const V&v){x=v.x;y=v.y;z=v.z;return*this;}};
+struct Guard{int x;void sub_006ECD80(int);void sub_005E1BB0();Guard(int n){sub_006ECD80(n);}~Guard();};
+struct Data{char p0[0x1c0];V a,b;};
+struct Actor{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29(V*);virtual void v30(V*);char p4[0xc];void* id;Data* sub_00571640();void sub_005756C0(void*,Guard*,int);};
+struct Flag{int value;};
+struct X{char p0[0x30];Flag flag;};
+struct Outer{char p0[0x58];X* x;};
+struct Self{char p0[0x64];V pos;char p70[0x14];Outer* outer;void sub_00518430(V*,int);void sub_00519CE0(Actor*);};
+struct Inst{void sub_00519960();};
+extern "C" Inst* __stdcall GetInstance(void*,Self*,int);
+void Self::sub_00519CE0(Actor* a) {
+ V* position=&pos;
+ V local;sub_00518430(&local,0);
+ a->v29(position);a->v30(&local);
+ Data* d=a->sub_00571640();
+ d->b=*position;d->a=local;
+ Outer* o=outer;
+ X* x=o->x;
+ if(x->flag.value) {Guard g(0);a->sub_005756C0(&x->flag,&g,0);}
+ a=(Actor*)a->id;
+ GetInstance(a,this,0)->sub_00519960();
 }
 
 // ============================================================================
@@ -221465,6 +229554,44 @@ extern "C" void __cdecl sub_0051D800(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0051D830 (0x0051D830, 936 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Finds the nearest listed position within the supplied distance range and vertical tolerance, copying it to the output if found.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0051D830.cpp --va 0x0051D830 --bin pc --match sub_0051D830@20
+// bin: pc
+// what: Finds the nearest listed position within the supplied distance range and vertical tolerance, copying it to the output if found.
+// va: 0x0051D830
+// tool: gpt-6.1-sol
+// how: read
+
+struct V{float x,y,z;V&operator=(const V&r){x=r.x;y=r.y;z=r.z;return *this;}void diff(const V&a,const V&b){x=a.x-b.x;y=a.y-b.y;z=a.z-b.z;}float len2(){return x*x+z*z+y*y;}};
+struct Item{char pad[100];V pos;};
+struct Owner{char p[48];Item**items;int cap;short count;};
+struct Manager{Owner*sub_004BF5D0(int);};
+extern "C" Manager DAT_0082FED0;
+extern "C" int DAT_0082FED4;
+extern "C" float DAT_00732B88,DAT_00764008;
+union Abs{float f;unsigned u;void set(float v){f=v;u&=0x7fffffff;}};
+union Hi{float f;unsigned u;void set(float v){f=v;u&=0x7fffffff;}};
+extern "C" bool __stdcall sub_0051D830(int unused,float lo,Hi hi,const V*p,V*out){
+ Owner*o=DAT_0082FED0.sub_004BF5D0(DAT_0082FED4);
+ struct Work{float min,max;int n;} w;
+ w.min=lo*lo;w.max=hi.f*hi.f;
+ float best=DAT_00732B88;
+ bool found=false;
+ w.n=o->count;
+
+#define SCAN(J) do{const V& v=o->items[(short)(J)]->pos; V d;d.diff(*p,v);hi.set(d.y);if(hi.f<DAT_00764008){float d2=d.x*d.x;d2+=d.z*d.z;d2+=d.y*d.y;if(d2>w.min&&d2<w.max&&d2<best){best=d2;*out=v;found=true;}}}while(0)
+ unsigned i=0;
+ if(w.n>=4){do{SCAN(i);SCAN(i+1);SCAN(i+2);SCAN(i+3);i+=4;}while((int)i<w.n-3);}
+ for(;i<(unsigned)w.n;++i){SCAN(i);}
+#undef SCAN
+
+ return found;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0051DBE0 (0x0051DBE0, 97 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Allocates room for the given number of 8-byte entries (all pointers cleared when it is zero or the allocation fails), then sets up the table for that count.
@@ -223404,6 +231531,29 @@ extern "C" void __cdecl sub_00520040(int a1)
         ((Obj_00520040*)*p)->sub_0051A230(a1);
     }
 }
+
+// ============================================================================
+// [VERIFIED] sub_00520070 (0x00520070, 135 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Initializes a fixed-capacity container for sixty entries and constructs its embedded item storage.
+// ============================================================================
+// bin: pc
+// va: 0x00520070
+// what: Initializes a fixed-capacity container for sixty entries and constructs its embedded item storage.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00520070.cpp --va 0x00520070 --bin pc --match '??0Root@@'
+
+struct Class_0044AB30{int x,y;Class_0044AB30();};
+struct Item{Class_0044AB30 v;int z;Item():z(0){}};
+struct Array{Item data[60];};
+struct Class_004073F0{
+ Item*p,*end,*cap;Array copied;
+ __forceinline Class_004073F0(const Array&a):copied(a){p=copied.data;if(p){end=p;cap=p+60;}else{end=0;cap=0;}}
+ ~Class_004073F0();
+};
+struct Root:Class_004073F0{Array storage;Root();};
+Root::Root():Class_004073F0(storage){}
 
 // ============================================================================
 // [VERIFIED] sub_00520100 (0x00520100, 38 B)
@@ -231463,6 +239613,53 @@ void Class_00528CE0::sub_00528CE0(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00528D10 (0x00528D10, 711 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Refreshes the tracked target and activity state, then displays, replaces, or closes the associated player message.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00528D10.cpp --va 0x00528D10 --bin pc --match sub_00528D10@Obj
+// bin: pc
+// what: Refreshes the tracked target and activity state, then displays, replaces, or closes the associated player message.
+// va: 0x00528D10
+// tool: gpt-6-astra
+// how: read
+
+extern "C" {extern float DAT_007CB61C,DAT_00732B88;}
+struct Vec{float x,y,z;float sub_0044E9A0(const Vec*);__forceinline bool close(const Vec*p){float d=sub_0044E9A0(p);return DAT_00732B88*DAT_007CB61C>d;}};
+struct Manager{char pad[0x5c6];bool active;int sub_0053FC80();void sub_00541B70();int sub_00541C30(const char*);void sub_00540130(const char*);void sub_0053F670();void sub_0053D2A0();void sub_00541CD0();__forceinline void text(const char*s){sub_00540130(s);sub_0053F670();sub_0053D2A0();sub_00541CD0();}};
+struct Player{char pad[0x64];Vec pos;Manager*sub_00574150();};
+struct Entity{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual bool valid();char pad[12];int id;char gap[0x50];Vec pos;void sub_00528500(Player*,int,Entity**);};
+struct Context{char pad[0x514];int id;int sub_004FAC30();int sub_004FAD00(int);int sub_004FACB0(int);int sub_004FAE30(int);int sub_00501850(int);};
+struct Clock{char pad[0x2c];unsigned now;};
+extern "C" {Entity*sub_00443A00(int);Entity*sub_00443A30(int,int);Entity*sub_007027CC(Entity*,int,const void*,const void*,int);const char*sub_004C0CE0(int);extern Clock*DAT_0080AC04;extern int DAT_007C8B7C;extern float DAT_007CB618,DAT_007CB61C,DAT_00732B88;extern char DAT_007B8CBC[],DAT_007B8C8C[],DAT_007B8C70[],DAT_00742498[],DAT_00742488[],DAT_0073EB98[];}
+struct Obj{int ownerId,targetId;unsigned lastCheck,lastActive;int message,filter;bool active;void sub_00528D10(Player*,Context*);};
+void Obj::sub_00528D10(Player*player,Context*context){
+ Entity*owner=sub_00443A00(ownerId);
+ if(!owner){if(message){Manager*m=player->sub_00574150();if(m->active&&m->sub_0053FC80()==message)m->sub_00541B70();message=0;}return;}
+ unsigned now=DAT_0080AC04->now;int oldTarget=targetId;Entity*target=sub_00443A00(targetId);
+ if(!target||!target->valid()||(!filter&&now-lastCheck>10000)){owner->sub_00528500(player,filter,&target);if(target){targetId=target->id;lastCheck=now;}else targetId=0;}
+ bool oldActive=active;int slot=context->sub_004FAC30();int type=context->sub_004FAD00(slot);int mode=context->sub_004FACB0(slot);int id=context->sub_004FAE30(slot);
+ if(mode==4||mode==5){
+ bool eligible=target&&sub_007027CC(target,0,DAT_007B8C8C,DAT_007B8CBC,0)!=0;
+ bool strong=false;if(eligible&&context->sub_00501850(targetId)>-DAT_007C8B7C)strong=true;
+ Vec*pos=&player->pos;Entity*resolved=sub_00443A30(id,0);Entity*other=sub_007027CC(resolved,0,DAT_007B8C70,DAT_007B8CBC,0);
+ if(type==21||type==19||(other&&other->pos.sub_0044E9A0(pos)<DAT_007CB618)){
+ if(!strong||(other&&other->pos.close(pos))){active=true;lastActive=now;}
+ }
+ }
+ if(active&&now-lastActive>5000)active=false;
+ if(active==oldActive&&targetId==oldTarget)return;
+ Manager*m=player->sub_00574150();int current=0;
+ if(m->active){current=m->sub_0053FC80();if(current==context->id)current=0;}
+ if(!active&&targetId){
+ if(current&&current!=message)return;
+ message=m->sub_00541C30(DAT_00742498);m->sub_00540130(sub_004C0CE0(targetId));m->sub_0053F670();m->sub_0053D2A0();m->sub_00541CD0();return;
+ }
+ if(active&&(!current||current==message)){message=m->sub_00541C30(DAT_00742488);m->sub_00540130(DAT_0073EB98);m->sub_0053F670();m->sub_0053D2A0();m->sub_00541CD0();}
+ else if(current&&current==message)m->sub_00541B70();
+}
+
+// ============================================================================
 // [VERIFIED] sub_00528FE0 (0x00528FE0, 40 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -233648,6 +241845,36 @@ extern "C" void __fastcall sub_0052A9C0(Class_0052A9C0*self,void*,int a1,int a2,
 
     Obj1* o = self->sub_0052A8E0(B, A);
     self->sub_00529590(o,self->sub_0052A6F0(a2),o->sub_0052BD80());
+}
+
+// ============================================================================
+// [VERIFIED] sub_0052AA50 (0x0052AA50, 258 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Builds a condition from the stored value and requested state, negates it, and returns the corresponding guarded physical-state action.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0052AA50.cpp --va 0x0052AA50 --bin pc --match sub_0052AA50@Owner
+// bin: pc
+// what: Builds a condition from the stored value and requested state, negates it, and returns the corresponding guarded physical-state action.
+// va: 0x0052AA50
+// tool: gpt-6-astra
+// how: read
+
+struct Object { virtual void add(); virtual void release(); };
+struct Class_0041EAA0 { int value; Class_0041EAA0(int); Class_0041EAA0(const Class_0041EAA0&); ~Class_0041EAA0(); };
+struct Ptr {
+ Object* p;
+ Ptr(const Ptr& s):p(0) { Object* v=s.p; if(v) {v->add();if(p)p->release();}p=v; }
+ ~Ptr() {if(p)p->release();p=0;}
+};
+extern "C" Ptr __cdecl sub_0052E9C0(int,Class_0041EAA0);
+extern "C" Ptr __cdecl sub_0052E370(Ptr);
+struct Owner { int value; int sub_0052A420(int); int sub_0052A790(int,Ptr); int sub_0052AA50(int); };
+int Owner::sub_0052AA50(int a) {
+ int initial=value;
+ Ptr first=sub_0052E9C0(initial,Class_0041EAA0(a));
+ Ptr second=sub_0052E370(first);
+ int result=sub_0052A420(a);
+ return sub_0052A790(result,second);
 }
 
 // ============================================================================
@@ -236716,6 +244943,33 @@ Class_0052DC20 *Class_0052DC20::sub_0052DC20(int arg0, int arg1) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_0052DD00 (0x0052DD00, 131 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructs the object by clearing its count, copying two five-value records, and storing the square of the supplied float.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0052DD00.cpp --va 0x0052DD00 --bin pc --match sub_0052DD00
+// bin: pc
+// what: Constructs the object by clearing its count, copying two five-value records, and storing the square of the supplied float.
+// va: 0x0052DD00
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" char DAT_00742BF4;
+struct Record {
+ int v[5];
+ Record(){v[0]=0;v[1]=0;v[2]=0;v[3]=0;v[4]=0;}
+ Record& operator=(const Record&o){v[0]=o.v[0];v[1]=o.v[1];v[2]=o.v[2];v[3]=o.v[3];v[4]=o.v[4];return *this;}
+};
+struct Squared {float value;__forceinline Squared(float f):value(f*f){} };
+struct Class_sub_0052DD00{
+ virtual void v0();int count;Record rec[2];Squared sq;
+ Class_sub_0052DD00(const Record*,const Record*,float);
+};
+Class_sub_0052DD00::Class_sub_0052DD00(const Record*a,const Record*b,float f):count(0),sq(f){
+ rec[0]=*a;rec[1]=*b;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0052DE00 = AIConditionUnary::AIConditionUnary (0x0052DE00, 132 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds a one-operand AI condition holding a counted reference to the given condition.
@@ -239254,6 +247508,75 @@ int Self::sub_00530D10(int a){
 }
 
 // ============================================================================
+// [VERIFIED] sub_00530EC0 (0x00530EC0, 178 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies an integer vector with its allocator and capacity, allocating new storage and copying the populated entries when allocation succeeds.
+// ============================================================================
+// bin: pc
+// va: 0x00530EC0
+// what: Copies an integer vector with its allocator and capacity, allocating new storage and copying the populated entries when allocation succeeds.
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00530EC0.cpp --va 0x00530EC0 --bin pc --match '??0Vec@@QAE@ABU0@@Z'
+
+struct Alloc {
+    virtual void v0() = 0;
+    virtual void v1() = 0;
+    virtual void v2() = 0;
+    virtual void v3() = 0;
+    virtual void* alloc(unsigned bytes) = 0;
+};
+
+inline void* operator new(unsigned, void* p) { return p; }
+inline void operator delete(void*, void*) {}
+
+struct Class_004485B0 {
+    Alloc* p;
+    Class_004485B0(const Class_004485B0& o) : p(o.p) { p->v0(); }
+    ~Class_004485B0();
+};
+
+struct Vec {
+    int* b;
+    int* e;
+    int* c;
+    Class_004485B0 a;
+    Vec(const Vec& o);
+    bool Buy(unsigned n) {
+        if (n) {
+            int* p = (int*)a.p->alloc(n * 4);
+            b = p;
+            if (p) {
+                e = p;
+                c = p + n;
+                return true;
+            }
+        } else {
+            b = 0;
+        }
+        e = 0;
+        c = 0;
+        return false;
+    }
+    static int* Ucopy(int* f, int* l, int* d) {
+        unsigned cnt = l - f;
+        if (cnt) {
+            do {
+                new ((void*)d) int(*f);
+                ++f; ++d;
+            } while (--cnt);
+        }
+        return d;
+    }
+};
+
+Vec::Vec(const Vec& o) : a(o.a)
+{
+    if (Buy(o.c - o.b))
+        e = Ucopy(o.b, o.e, b);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00530F80 (0x00530F80, 102 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Initializes a sequence object from an argument, assigning a serial from a global counter and a flag from a status byte.
@@ -239380,6 +247703,64 @@ int Class_00531100::sub_00531100(int a1, int a2)
     }
 L_34:
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00531140 (0x00531140, 462 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Classifies the supplied position and direction with nested range and visibility checks, returning a result from zero to three.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00531140.cpp --va 0x00531140 --bin pc --match sub_00531140@Self
+// bin: pc
+// what: Classifies the supplied position and direction with nested range and visibility checks, returning a result from zero to three.
+// va: 0x00531140
+// tool: gpt-6.1-sol
+// how: read
+
+struct Vec3 { float x,y,z; };
+struct Pair { Vec3 a,b; };
+struct Src { char pad[0x54]; Vec3 b; float pad2; Vec3 a; };
+struct Obj {
+ int state; Vec3 pos; int dirty;
+ void sub_004015D0();
+ void* sub_004016E0();
+ void* get() { if(dirty || state) sub_004015D0(); return &pos; }
+};
+extern "C" bool sub_0050EE50(void*,void*,int,int);
+extern "C" bool sub_0050EF00(void*,void*);
+extern "C" int* sub_0050F070(int*,float);
+extern "C" bool sub_0050F200(void*,void*,float,float,int);
+struct Self {
+ int pad; Obj obj;
+ bool sub_00530CB0(void*,float);
+ bool sub_00530C80();
+ int sub_00531140(Src*);
+};
+int Self::sub_00531140(Src* src) {
+ int result=0;
+ Pair p;
+ p.a = src->a;
+ p.b = src->b;
+ if(sub_00530CB0(&p,32.0f)) {
+   if(sub_00530CB0(&p,24.0f)) {
+     result=1;
+     if(sub_00530CB0(&p,18.0f)) {
+       if(sub_00530CB0(&p,7.0f) && sub_0050F200(&p,obj.get(),7.0f,2.5f,0)) {
+         result=3;
+       } else if(sub_00530C80()) {
+         if(sub_0050EF00(&p,obj.sub_004016E0())) {
+           if(sub_0050F200(&p,obj.sub_004016E0(),32.0f,4.0f,1)) result=2;
+         } else {
+           int temp;
+           if(sub_0050EE50(&p,obj.sub_004016E0(),*sub_0050F070(&temp,0.8f),0)) result=2;
+         }
+       }
+     }
+   } else {
+     if(sub_0050F200(&p,obj.get(),32.0f,26.0f,0)) result=1;
+   }
+ }
+ return result;
 }
 
 // ============================================================================
@@ -239840,6 +248221,35 @@ void C::sub_00531B70()
         } while (p != e);
     }
     m4 = m0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00531BA0 (0x00531BA0, 208 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Destroys each element's two owned buffers, frees the containing array, and releases the allocator references.
+// ============================================================================
+// bin: pc
+// va: 0x00531BA0
+// what: Destroys each element's two owned buffers, frees the containing array, and releases the allocator references.
+// tool: gpt-6-astra
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00531BA0.cpp --va 0x00531BA0 --bin pc --match '??1D@@QAE@XZ'
+
+struct Alloc {
+ virtual void v0();virtual void release();virtual void v2();virtual void v3();virtual void v4();virtual void free(void*);
+};
+struct Class_004485B0 {Alloc*alloc;~Class_004485B0(){alloc->release();}};
+struct Base {void*begin;void*end;void*cap;Class_004485B0 r;};
+struct H {void*begin;void*end;void*cap;Class_004485B0 r;
+ ~H(){end=begin;if(begin)r.alloc->free(begin);}
+};
+struct Elem {char pad[0x2c];H a,b;char tail[4];};
+struct D {void*begin;void*end;void*cap;Class_004485B0 r;~D();};
+D::~D() {
+ Elem* first=(Elem*)begin;
+ Elem* last=(Elem*)end;
+ for(;first!=last;++first)first->~Elem();
+ end=begin;if(begin)r.alloc->free(begin);
 }
 
 // ============================================================================
@@ -244307,6 +252717,42 @@ if(n!=capacity) {
  if(begin)sub_006DC430(10,begin);
  begin=data;end=data+count;cap=data+n;
 }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053B060 (0x0053B060, 126 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Walks parent nodes recursively and processes each node's optional entry, returning false if any processing step fails.
+// ============================================================================
+// bin: pc
+// va: 0x0053B060
+// what: Walks parent nodes recursively and processes each node's optional entry, returning false if any processing step fails.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Tbl { int pad[3]; char* nodes; };
+struct Node { unsigned short a; char pad[8]; unsigned short b; };
+struct Obj {
+    int f0, f4;
+    Tbl* t;
+    int f0c, f10;
+    char* f14;
+    bool sub_0053B060(int a1, unsigned short a2, int a3, volatile int a4, int a5, int a6);
+    bool sub_00538370(int, int, int, int, void*, void*);
+};
+
+bool Obj::sub_0053B060(int a1, unsigned short a2, int a3, volatile int a4, int a5, int a6)
+{
+    Node* n = (Node*)(t->nodes + a2 * 20);
+    int v = n->a;
+    if (v != a3) {
+        if (!sub_0053B060(a1, v, a3, a4, a5, a6))
+            return false;
+    }
+    unsigned short x = n->b;
+    if (x != 0xffff)
+        return sub_00538370(a1, x, a4, a5, n, f14 + 4);
+    return true;
 }
 
 // ============================================================================
@@ -259173,6 +267619,45 @@ int Class_00548970::sub_00548970(int arg0) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_00548990 (0x00548990, 709 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Computes bounded steering and throttle inputs from the desired direction and speed relative to the actor's current motion.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00548990.cpp --va 0x00548990 --bin pc --match sub_00548990@Target
+// bin: pc
+// what: Computes bounded steering and throttle inputs from the desired direction and speed relative to the actor's current motion.
+// va: 0x00548990
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" const float DAT_00745E28;
+struct Vec {float x,y,z;};
+struct Motion {char p[0x64];Vec front;char q[0x14];float speed;};
+struct Actor {char p[0x1b8];Motion motion;};
+struct Stats {int p;float max;};
+struct StatsRef {int p;Stats*data;};
+struct Controls {char p[0x18];float steer,throttle;int extra;unsigned char flag;StatsRef*sub_004C6B90();};
+__forceinline float absf(float x){union{float f;unsigned u;}v;v.f=x;v.u&=0x7fffffff;return v.f;}
+__forceinline float clamp(float x){if(x>=-1.0f&&x<=1.0f)return x;return x>1.0f?1.0f:-1.0f;}
+__forceinline float ratio(float x,float y){if(y>DAT_00745E28)return x/y;return x>DAT_00745E28?2.0f:1.0f;}
+__forceinline float range(float x,float limit,float scale){if(x>=limit)return 1.0f;if(x<=-limit)return -1.0f;return x*scale;}
+struct Target {char p[0x34];Actor*actor;int p38;Controls*controls;void sub_00548990(const Vec*,float);};
+void Target::sub_00548990(const Vec*dir,float wanted){
+if(dir->x==0&&dir->z==0)return;
+Motion*m=&actor->motion;Vec front=m->front;float speed=m->speed;
+float max=controls->sub_004C6B90()->data->max;
+float r=ratio(speed,max);wanted=clamp(ratio(wanted,max));
+controls->flag=0;
+float cross=front.x*dir->z-front.z*dir->x;
+float*out=&controls->steer;
+out[0]=-range(cross,.5f,2.0f);if(speed<0)out[0]*=-1.0f;
+if(absf(r-1.0f)<=DAT_00745E28){out[1]=1;return;}
+float delta=range(wanted-r,.01f,100.0f);
+if(absf(delta)<absf(wanted))out[1]=clamp(wanted);else out[1]=clamp(delta);
+if(absf(out[1])<=.01f)out[1]=0;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00549D70 (0x00549D70, 136 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -265745,6 +274230,36 @@ void Class_00555140::sub_00555140(int arg0) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_00555290 = CarAITask_Enemy::CarAITask_Enemy (0x00555290, 223 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Initializes default values and flags, updates a linked object when its handle resolves, and clears the stored target reference.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00555290.cpp --va 0x00555290 --bin pc --match sub_00555290
+// bin: pc
+// what: Initializes default values and flags, updates a linked object when its handle resolves, and clears the stored target reference.
+// va: 0x00555290
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" char DAT_0074637C[];
+struct Class_00554750 {int f00;char p04[0x24];int f28;char p2c[8];Class_00554750(int,int);};
+struct Class_004BF590 {int value;Class_004BF590(int);};
+struct Dt {void sub_0054C020(int);};
+extern "C" Dt* sub_00443A00(int);
+struct Class_005546D0:Class_00554750 {int f34,f38,f3c;__forceinline Class_005546D0(int a,int b):Class_00554750(a,b){f00=(int)DAT_0074637C;f34=0;f38=0;f3c=0;}~Class_005546D0();};
+struct sub_00555290:Class_005546D0 {
+ float f40;int f44;float f48,f4c;Class_004BF590 s50,s54;
+ int f58,f5c,f60,f64,f68,f6c;float f70;int f74,f78;unsigned char b7c,b7d,b7e,b7f,b80;
+ sub_00555290(int,int);void sub_00554DF0(int);
+};
+sub_00555290::sub_00555290(int a,int b):Class_005546D0(a,b),f40(200.0f),f44(0),f48(-1.0f),f4c(1.0f),s50(0),s54(0),f58(0),f5c(0),f60(-1),f6c(0),f70(1.0f),f74(0),b7d(0),b7f(0),b80(0) {
+ f78=1;f64=-1;f68=-1;b7c=0;b7e=1;f44=0;
+ Dt* p=sub_00443A00(f28);
+ if(p) p->sub_0054C020(0);
+ sub_00554DF0(0);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00555380 = CarAITask_Traffic::CarAITask_Traffic (0x00555380, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -271779,6 +280294,94 @@ int __cdecl sub_005601F0(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00560E90 (0x00560E90, 554 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Enters or leaves the final state, updates linked objects and transition effects, and releases pending state when required.
+// ============================================================================
+// bin: pc
+// va: 0x00560E90
+// what: Enters or leaves the final state, updates linked objects and transition effects, and releases pending state when required.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Ext {
+ void sub_00562670();bool sub_00562440();void sub_0055DBC0();bool sub_0055DE10(void*,int,void*);void sub_00575070(void*);
+};
+struct Handle {int id;void sub_004BF5B0(int);};
+struct Loc {char data[40];void sub_00437770(int,float);};
+extern "C" void* sub_00443A00(int);
+extern "C" void sub_004F65B0(int),sub_004F6530(int);
+struct Test{int pad;int type;};
+extern "C" Test* sub_00561320(void*,void*);
+extern "C" void* sub_007027CC(void*,int,const void*,const void*,int);
+extern "C" char DAT_007B8DD4[],DAT_007B8CBC[];
+struct VT {
+#define V(n) virtual void v##n();
+ V(0) V(1) V(2) V(3) V(4) V(5) V(6) V(7)
+ virtual void f8(Loc*);virtual void f9(Loc*);
+ V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17) V(18) V(19)
+ V(20) V(21) V(22) V(23) V(24) V(25) V(26) V(27) V(28) V(29)
+ V(30) V(31) V(32) V(33) V(34) V(35) V(36) virtual void f37(void*);V(38)
+ virtual void f39(void*);virtual void f40();
+};
+struct Result {char pad[16];void* ptr;};
+struct Self :VT {
+ char p4[0x2c];Ext* p30;Ext* p34;
+ char p38[0x7c];int b4;int b8;Handle bc;int c0;
+ VT* slots[9];int state;char pec[0x11];bool fd,fe;
+ bool sub_00560E90(bool);
+ bool sub_0055F080();
+ void sub_00560350(void*,int);
+};
+bool Self::sub_00560E90(bool flag) {
+ if(flag) {
+  int st=state;
+  if(st==8)return true;
+  if(st==7){p34->sub_00562670();return false;}
+  if(p34->sub_00562440())return false;
+  st=state;
+  if(st==8)return true;
+  VT* old=slots[8];
+  bool changed=false;
+  if(st>=0 && st<9) {
+   VT* next=slots[st];
+   changed=old!=next;
+   if(changed) {
+    switch(st){case 7:sub_004F65B0(7);break;case 8:sub_004F65B0(6);break;}
+    sub_004F6530(6);
+    b4=0x5368d4a5;
+    if(fe){p30->sub_0055DBC0();fe=false;}
+    else if(sub_00561320(next,old)->type==1) {
+     if(p30->sub_0055DE10(next,0,old))fe=true;
+    }
+   }
+  }
+  state=8;fd=false;
+  if(sub_00443A00(b8)) {
+   Result*r=(Result*)sub_00443A00(b8);
+   slots[state]->f37(r->ptr);
+  }
+  void* ptr=0;
+  Result*r=(Result*)sub_00443A00(bc.id);
+  if(r)ptr=r->ptr;
+  old->f39(ptr);old->f40();
+  Ext* cast=(Ext*)sub_007027CC(sub_00443A00(bc.id),0,DAT_007B8DD4,DAT_007B8CBC,0);
+  if(cast && sub_0055F080())cast->sub_00575070(sub_00443A00(b8));
+  if(changed){
+   Loc l;l.sub_00437770(0,1.0f);f8(&l);f9(&l);
+  }
+ } else {
+  if(state==8) {
+   void*p=sub_00443A00(bc.id);
+   bc.sub_004BF5B0(0);
+   sub_00560350(p,0);
+  }
+  p34->sub_00562670();
+ }
+ return true;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00561180 (0x00561180, 73 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Switches this object to the given target when it differs from the current one, using one of two update paths.
@@ -273524,6 +282127,156 @@ void Class_00562670::sub_00562670() {
             m_Field104 = 0;
         }
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00562FB0 (0x00562FB0, 600 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Selects an entry for the supplied actor, configures transforms and playback values, releases candidate references, and reports success.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00562FB0.cpp --va 0x00562FB0 --bin pc --match sub_00562FB0@Obj
+// bin: pc
+// what: Selects an entry for the supplied actor, configures transforms and playback values, releases candidate references, and reports success.
+// va: 0x00562FB0
+// tool: gpt-6.1-sol
+// how: read
+
+struct Vec3 { float x, y, z; Vec3(){} Vec3(const Vec3& p){int a=((const int*)&p)[0],b=((const int*)&p)[1],c=((const int*)&p)[2]; ((int*)this)[2]=c;((int*)this)[0]=a;((int*)this)[1]=b;} };
+
+extern "C" float DAT_0072f994;
+extern "C" float DAT_00746b3c;
+extern "C" float DAT_00747178;
+extern "C" float DAT_0072f3c8;
+
+namespace math {
+struct Matrix {
+    float m[16];
+    void RotateVector(Vec3* out, Vec3* in);
+    void Identity();
+    void sub_006609D0(float k);
+};
+}
+
+struct Data { char pad[0xc]; float a; float b; };
+
+struct Iface {
+    virtual void s0();
+    virtual void Release();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+    virtual void s10();
+    virtual void s11();
+    virtual void s12();
+    virtual void s13();
+    virtual void s14(int);
+    virtual void s15();
+    virtual void s16();
+    virtual void s17();
+    virtual void s18();
+    virtual void s19();
+    virtual void s20();
+    virtual void s21();
+    virtual void s22();
+    virtual void s23();
+    virtual void s24();
+    virtual void s25();
+    virtual void s26(void*, int, int);
+    void sub_0069ED30(Iface* other);
+};
+
+struct Arg1 {
+    char pad0[0x10];
+    int v10;
+    char pad1[0x34 - 0x14];
+    math::Matrix m34;
+    Vec3* sub_00572480(int);
+};
+
+struct Ent { Iface* p; float f; int r0; int r1; };
+
+struct Obj {
+    char pad0[0xac];
+    int n;
+    Ent ents[4];
+    int f0f0;
+    int f0f4;
+    float f0f8;
+    int f0fc;
+    Iface* a;
+    Iface* b;
+    bool f108;
+    bool f109;
+    bool f10a;
+    char pad10b;
+    int f10c;
+    Vec3 v110;
+    math::Matrix m11c;
+    math::Matrix m15c;
+
+    int sub_00562AC0(math::Matrix* m, int k, Vec3* v, bool* pb);
+    bool sub_00562FB0(Arg1* a1, Vec3 dir, bool flag, int a6, float a7, int a8, int a9);
+};
+
+bool Obj::sub_00562FB0(Arg1* a1, Vec3 dir, bool flag, int a6, float a7, int a8, int a9) {
+    if (n == 0) return false;
+    if (a1) {
+        m11c = a1->m34;
+        Vec3* src = &v110;
+        m11c.RotateVector(&dir, src);
+        m11c.m[12] += src->x;
+        m11c.m[13] = src->y + m11c.m[13];
+        m11c.m[14] = src->z + m11c.m[14];
+        Vec3* p = a1->sub_00572480(13);
+        Vec3 L(*p);
+        f108 = false;
+        int idx = sub_00562AC0(&m11c, a9, &L, &f109);
+        if (idx >= 0) {
+            Iface* entry = ents[idx].p;
+            a->s26(entry, 0, 0);
+            a->s14(0);
+            a->sub_0069ED30(b);
+            if (a7 > DAT_0072f994)
+                f0f8 = a7;
+            else
+                f0f8 = ((Data*)entry)->a / ((Data*)entry)->b;
+            f0f4 = a6;
+            f0fc = a8;
+            float t = ents[idx].f;
+            m15c.Identity();
+            if (t != DAT_0072f994) {
+                if (t == DAT_00746b3c || t == DAT_00747178) {
+                    m15c.m[10] = -1.0f;
+                    m15c.m[0] = -1.0f;
+                } else {
+                    t *= 0.01745329238474369f;
+                    m15c.sub_006609D0(t);
+                }
+            }
+            f10c = a1->v10;
+            f10a = flag;
+            f108 = true;
+            f0f0 = 0;
+        } else {
+            if (a) { a->Release(); a = 0; }
+            if (b) { b->Release(); b = 0; }
+        }
+    }
+    for (int i = 0; i < n; i++) {
+        Ent* e = &ents[i];
+        if (e->p) {
+            e->p->Release();
+            e->p = 0;
+        }
+    }
+    bool r = f108;
+    n = 0;
+    return r;
 }
 
 // ============================================================================
@@ -285884,6 +294637,129 @@ extern "C" void __fastcall sub_005701E0(char *self) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_005705A0 (0x005705A0, 749 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates the player's current interaction result from its mode and surroundings, then notifies changes to result type and availability.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005705A0.cpp --va 0x005705A0 --bin pc --match sub_005705A0@Owner
+// bin: pc
+// what: Updates the player's current interaction result from its mode and surroundings, then notifies changes to result type and availability.
+// va: 0x005705A0
+// tool: gpt-6.1-sol
+// how: read
+
+struct Vec{float x,y,z;};
+struct Result{int kind;Vec pos;char p[16];void sub_0056F990();__forceinline void set(int k,float x,float y,float z){kind=k;pos.x=x;pos.y=y;pos.z=z;}__forceinline bool differs(const Result&b)const{return kind!=b.kind;}};
+struct Component{virtual void f0();virtual void f1();virtual void f2();virtual void f3();virtual bool get(Vec*);};
+struct Entity{virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17();
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual void v24();
+virtual void v25();
+virtual void v26();
+virtual void v27();
+virtual void v28();
+virtual void v29();
+virtual void v30();
+virtual void v31();
+virtual void v32();
+virtual void v33();
+virtual void v34();
+virtual void v35();
+virtual void v36();
+virtual void v37();
+virtual void v38();
+virtual void v39();
+virtual void v40();
+virtual void v41();
+virtual void v42();
+virtual void v43();
+virtual void v44();
+virtual void v45();
+virtual void v46();
+virtual void v47();
+virtual void v48();
+virtual void v49();
+virtual void v50();
+virtual void v51();
+virtual void v52();
+virtual void v53();
+virtual void v54();
+virtual void v55();
+virtual void v56();
+virtual void v57();
+virtual void v58();
+virtual void v59();
+virtual void v60();
+virtual void v61();
+virtual void v62();
+virtual void v63();
+virtual void v64();
+virtual void v65();
+virtual void v66();
+virtual void v67();
+virtual void v68();
+virtual void v69();
+virtual void v70();
+virtual void v71();
+virtual void v72();
+virtual bool active();char pad[0xc4];int kind;Component*sub_00636650();};
+struct Player{char p[0x64];Vec position;Entity*sub_005755D0();int sub_00572BA0();bool sub_00572E30();};
+struct Global{char p[0x90];unsigned char flag;};
+struct Target{char p[16];int id;};
+extern "C"{extern int DAT_00825A08,DAT_007CF478;extern Global*DAT_008234F4;extern float DAT_007644EC;
+bool sub_0063A120(Vec*,Entity*,int,int*,int*,int*,int*,int);bool sub_0056E270(Vec*,Vec*);Target*sub_0060FBC0(Vec*,float);void sub_005D9130(int,int);}
+struct Owner{int vt;Result results[2];int current;int p48;Player*player;int p50,p54;unsigned flags,oldFlags;
+bool sub_0056F850();void sub_0056FAC0(int,int,int,Result*);void sub_0056FA50(int,Result*);void sub_0056F9E0(Vec,Result*);void sub_005704D0();void sub_00570320();void sub_005705A0(int);
+};
+void Owner::sub_005705A0(int unused){
+if(DAT_00825A08||DAT_008234F4->flag)return;
+if(sub_0056F850()){
+flags&=~2u;Vec*pos=&player->position;Entity*e=player->sub_005755D0();int mode=player->sub_00572BA0();
+Result*r=&results[current];r->sub_0056F990();
+if(player->sub_00572E30()){
+int a=0,b=0,c=-1,d=0;
+if(sub_0063A120(pos,e,1,&a,&b,&c,&d,2)&&b&&c!=-1)sub_0056FAC0(a,b,c,r);
+if(!b||c==-1){Vec v;if(sub_0056E270(pos,&v)){r->set(5,v.x,v.y,v.z);}}
+}else if(mode==0){
+Target*t=sub_0060FBC0(pos,-1.f);
+if(t)sub_0056FA50(t->id,r);
+else{int a=0,b=0,c=-1,d=0;if(sub_0063A120(pos,e,1,&a,&b,&c,&d,-1)&&b&&c)sub_0056FAC0(a,b,c,r);}
+}else if(mode==1){
+Entity*obj=player->sub_005755D0();
+if(obj->kind==2){Vec v;if(obj->active()&&obj->sub_00636650()->get(&v)){r->set(7,v.x,v.y,v.z);}else r->kind=6;}
+else sub_0056F9E0(*pos,r);
+}else if(mode==2){Vec v=*pos;float*vp=&v.y;*vp+=DAT_007644EC;sub_0056F9E0(v,r);}
+int next=(current+1)%2;
+unsigned char changed=r->kind!=results[next].kind;current=next;if(changed)sub_005704D0();sub_00570320();
+}else{flags|=2;DAT_007CF478=-1;}
+if(oldFlags){if(!flags)sub_005D9130(6,0);}
+if(!oldFlags&&flags)sub_005D9130(6,1);
+oldFlags=flags;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00570890 (0x00570890, 89 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores the normalized horizontal direction of a nonzero vector.
@@ -287810,6 +296686,44 @@ int Class_00571A40::sub_00571A40() {
         return 1;
     }
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00571A60 (0x00571A60, 940 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores the mode and selects two name keys, updating a vector or result value for certain modes and using the type to refine mode four.
+// ============================================================================
+// bin: pc
+// va: 0x00571A60
+// what: Stores the mode and selects two name keys, updating a vector or result value for certain modes and using the type to refine mode four.
+// tool: gpt-6-astra
+// how: read
+
+extern "C" {
+extern const char DAT_0072F3CC[],DAT_00747CD8[],DAT_00747CC8[],DAT_00747CBC[],DAT_00747CB4[],DAT_00747CA8[],DAT_00747C94[],DAT_00747C88[],DAT_00747C74[],DAT_00747C68[],DAT_00747C58[],DAT_00747C50[];
+extern int DAT_007CF5B8,DAT_00825AA8;
+}
+struct Class_00668440 {int value;Class_00668440(const char*);void sub_005E1BB0();~Class_00668440();};
+struct Name {int value;void sub_00668370(const Class_00668440&);};
+struct Obj {int state;float x,y,z;int f10,type;Name first,second;int result;void sub_00571A60(int);};
+void Obj::sub_00571A60(int mode){
+ state=mode;
+ switch(mode){
+ case 8:
+ first.sub_00668370(Class_00668440(DAT_0072F3CC));second.sub_00668370(Class_00668440(DAT_0072F3CC));result=DAT_007CF5B8;break;
+ case 1:
+ first.sub_00668370(Class_00668440(DAT_00747CD8));second.sub_00668370(Class_00668440(DAT_00747CC8));x=0;y=1;z=0;result=DAT_00825AA8;break;
+ case 3:
+ first.sub_00668370(Class_00668440(DAT_00747CBC));second.sub_00668370(Class_00668440(DAT_00747CB4));break;
+ case 4:
+ switch(type){
+ case 1:first.sub_00668370(Class_00668440(DAT_00747C68));second.sub_00668370(Class_00668440(DAT_00747C74));break;
+ case 2:first.sub_00668370(Class_00668440(DAT_00747C88));second.sub_00668370(Class_00668440(DAT_00747C74));break;
+ case 3:first.sub_00668370(Class_00668440(DAT_00747CA8));second.sub_00668370(Class_00668440(DAT_00747C94));break;
+ }break;
+ case 7:first.sub_00668370(Class_00668440(DAT_00747C58));second.sub_00668370(Class_00668440(DAT_00747C58));result=DAT_00825AA8;break;
+ default:first.sub_00668370(Class_00668440(DAT_00747C50));second.sub_00668370(Class_00668440(DAT_00747CB4));break;
+ }
 }
 
 // ============================================================================
@@ -293828,6 +302742,50 @@ extern "C" int __stdcall sub_00574230(Blk* a0, volatile float a1, volatile float
 }
 
 // ============================================================================
+// [VERIFIED] sub_005742F0 (0x005742F0, 288 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005742F0.cpp --va 0x005742F0 --bin pc --match 'sub_005742F0@Self' --flags "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x005742F0
+// how: the matched code of 0x00574410 (matched by dnb4ever) with its numbers changed: number 3 -> 5, number 2 -> 4
+// tool: claude-opus-5-5 (from near_lookalikes.py suggestion)
+// Same machine code as sub_00574410 (0x00574410), which was matched first;
+// its addresses and names were swapped for this function's.
+extern "C" float DAT_0073C388,DAT_0072F994;
+struct Vec { float x,y,z; float sub_006605D0();
+ float dot(const Vec& v) const { return *(volatile const float*)&x*v.x+(*(volatile const float*)&y*v.y+*(volatile const float*)&z*v.z); }
+};
+struct Obj { const Vec& sub_006C62D0(); };
+struct Self { char pad[84]; Vec vector; int sub_005742F0(Obj*,Vec,Vec); };
+int Self::sub_005742F0(Obj* arg0, Vec arg1, Vec arg2) {
+    Vec v(vector);
+    if (v.dot(arg1) < DAT_0073C388) {
+        arg1 = arg0->sub_006C62D0();
+        if (arg1.y > arg2.y) {
+            Vec value2;
+            volatile Vec &value = v;
+            float value3 = value.y * DAT_0072F994;
+            value2.x = value3 - v.z;
+            value2.y = value.z * DAT_0072F994 - value.x * DAT_0072F994;
+            value2.z = v.x - value3;
+            v.x = arg1.x - arg2.x;
+            v.y = arg1.y - arg2.y;
+            v.z = arg1.z - arg2.z;
+            v.sub_006605D0();
+
+            // Preserve the component load order used by the target.
+            if (v.x * value2.x +
+                (v.y * value2.y + *(volatile float*)&v.z * value2.z) > DAT_0072F994) {
+                return 5;
+            }
+            return 4;
+        }
+    }
+    return 0;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00574410 (0x00574410, 288 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns 2 or 3 from a side test when direction and height checks pass, otherwise returns 0.
@@ -297615,6 +306573,127 @@ int CharacterObject::PlayAnimation(const pure3d::Name& name, int priority, bool 
 }
 
 // ============================================================================
+// [VERIFIED] sub_00577040 (0x00577040, 644 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Changes an actor's level, updates linked controls and activation, and sends notifications when the value changes.
+// ============================================================================
+// bin: pc
+// va: 0x00577040
+// what: Changes an actor's level, updates linked controls and activation, and sends notifications when the value changes.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Actor;
+struct Control { char pad[188]; void *bc; void *volatile c0; void *sub_00401AE0(int); void sub_00404AA0(int); };
+struct Ref {virtual void f0();virtual void f1();virtual void* get();};
+struct CastObject {char pad[168];Ref ref;};
+struct Related {bool sub_004FF030(Actor*);};
+struct Clock {char pad[44];int time;};
+extern "C" {
+extern Actor *DAT_00825A78;
+extern Clock *DAT_0080AC04;
+extern char DAT_007C8C44[],DAT_007B8C70[],DAT_00732FA4[],DAT_0074800C[],DAT_0073A5C4[],DAT_00748018[];
+void *sub_00443A30(void*,int);
+void *sub_007027CC(void*,int,const void*,const void*,int);
+void sub_004A4E10(void*);
+int sub_004205D0(const char*);
+void sub_00422030(void*,int,int);
+int sub_004C0CE0(int);
+void sub_00492520(Actor*,int,const char*,int);
+Related *sub_00443A00(int);
+bool sub_005AEF60(int);
+void sub_005AED20(int,int,const char*,int,int,int,int,int);
+void sub_005AF120(int);
+}
+struct Actor {
+virtual void f0();
+virtual void f1();
+virtual void f2();
+virtual void f3();
+virtual void f4();
+virtual void f5();
+virtual void f6();
+virtual void f7();
+virtual void f8();
+virtual void f9();
+virtual void f10();
+virtual void f11();
+virtual void f12();
+virtual void f13();
+virtual void f14();
+virtual void f15();
+virtual void f16();
+virtual void f17();
+virtual bool active();
+virtual void f19();
+virtual void f20();
+virtual void f21();
+virtual void f22();
+virtual void f23();
+virtual void f24();
+virtual void f25();
+virtual void f26();
+virtual void f27();
+virtual void f28();
+virtual void f29();
+virtual void f30();
+virtual void f31();
+virtual void f32();
+virtual void f33();
+virtual void f34();
+virtual void f35();
+virtual void f36();
+virtual void f37();
+virtual void f38();
+virtual void f39();
+virtual void f40();
+virtual void f41();
+virtual void enable(bool);
+ char p04[12]; int id; char p14[152]; int level; char pb0[56]; int relation; char pec[192]; Control *control; char p1b0[518]; bool flag; char p3b7[9]; int stamp;
+ bool sub_004444E0(int); bool sub_004019A0(); void sub_00577040(int,bool);
+};
+void Actor::sub_00577040(int value,volatile bool onlyIncrease) {
+ if(onlyIncrease && value<=level) return;
+ flag=false;
+ onlyIncrease=false;
+ if(value!=level) onlyIncrease=true;
+ if(value==0) {
+  void *component=control?control->sub_00401AE0(25):0;
+  void *base=sub_00443A30(component,0);
+  CastObject *obj=(CastObject*)sub_007027CC(base,0,DAT_007B8C70,DAT_007C8C44,0);
+  if(obj && obj->ref.get()) sub_004A4E10(obj->ref.get());
+  Control *c=control;
+  if(c) {
+   if(c->c0) {void *p=c->c0; sub_00422030(p,sub_004205D0(DAT_00732FA4),0);}
+   if(c->bc) {void *p=control->bc;sub_00422030(p,sub_004205D0(DAT_0074800C),0);}
+  }
+ } else {
+  if(!active()) {
+   enable(true);
+   Control *c=control;
+   if(c) {
+    if(c->c0) {void *p=c->c0;sub_00422030(p,sub_004205D0(DAT_00732FA4),1);}
+    if(c->bc) {void *p=control->bc;sub_00422030(p,sub_004205D0(DAT_0074800C),1);}
+   }
+   if(onlyIncrease && control) control->sub_00404AA0(1);
+  }
+  if(value>=4 && level<4) stamp=DAT_0080AC04->time;
+ }
+ level=value;
+ if(DAT_00825A78 && this==DAT_00825A78) return;
+ if(onlyIncrease) {
+  if(sub_004444E0(8)) sub_00492520(this,2,DAT_0073A5C4,sub_004C0CE0(level));
+  if(level>=4) {
+   Related *r=sub_00443A00(relation);
+   if(r && r->sub_004FF030(DAT_00825A78)) {
+    int objectId=id;
+    if(!sub_005AEF60(objectId)) sub_005AED20(objectId,18,DAT_00748018,1,0,0,0,2000);
+   }
+  } else if(level==0 && !sub_004019A0()) sub_005AF120(id);
+ }
+}
+
+// ============================================================================
 // [VERIFIED] sub_005774C0 (0x005774C0, 146 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -300752,6 +309831,103 @@ void Class_0057F5E0::sub_0057F5E0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0057F650 (0x0057F650, 491 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances a timed three-state character sequence from input and status checks, or resets it when a blocking condition applies.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0057F650.cpp --va 0x0057F650 --bin pc --match sub_0057F650@Class_0057F650
+// bin: pc
+// what: Advances a timed three-state character sequence from input and status checks, or resets it when a blocking condition applies.
+// va: 0x0057F650
+// tool: gpt-6.1-sol
+// how: read
+
+struct Vec3 {
+ int a,b,c;
+ Vec3(int x,int y,int z):a(x),b(y),c(z){}
+ Vec3(const Vec3& v):a(((const volatile Vec3&)v).a),b(((const volatile Vec3&)v).b),c(((const volatile Vec3&)v).c){}
+};
+struct Obj2 { int sub_00401E60(int, Vec3); };
+struct Obj3 { bool sub_0056B9D0(); };
+struct Sub { char pad[8]; short w8; bool sub_00570B60(int); };
+struct Obj {
+  char pad0[0x1ac];
+  Obj2* p1ac;
+  Sub sub;
+  bool sub_00572E00();
+  bool sub_005725B0();
+  bool sub_00575670(int);
+  bool sub_00572160();
+  bool sub_0057A770();
+  bool sub_0057A870();
+  bool sub_005724D0();
+  bool sub_00572A70();
+};
+struct Arg { int a0; int a4; };
+struct Unk_0080AC04 { char pad_00[0x2c]; /* off 0x0 */ int field_2c; /* off 0x2c */ };
+
+extern "C" int DAT_007CF78C;
+extern "C" int DAT_0080AC04;
+extern "C" int DAT_00825E58;
+extern "C" Obj3* __cdecl sub_0056C6E0(void);
+extern "C" bool __cdecl sub_005865E0(void);
+
+class Class_0057F650 {
+  public:
+    void sub_0057F650(int arg0);
+    int m_Field00;
+    void sub_0057F510(int);
+    long m_Field04;
+    unsigned m_Field08;
+};
+
+void Class_0057F650::sub_0057F650(int arg0)
+{
+    Obj* obj = (Obj*)m_Field00;
+    Sub* sub = &obj->sub;
+    Arg* ptr = (Arg*)arg0;
+    int edi;
+
+    if (((Obj*)m_Field00)->sub_00572E00() || sub_005865E0() || ((Obj*)m_Field00)->sub_005725B0()) goto L7da;
+    if (((Obj*)m_Field00)->sub_00575670(5)) { if (sub->sub_00570B60(11)) goto L7da; }
+    edi = m_Field04;
+    switch (edi) {
+    case 0:
+        if(((Obj*)m_Field00)->sub_0057A770() && sub->sub_00570B60(30) && !((Obj*)m_Field00)->sub_00572A70()) edi=2;
+        else if(sub->w8==1) {
+            Obj3* p=sub_0056C6E0();
+            if(((Obj*)m_Field00)->sub_005724D0() && p && !p->sub_0056B9D0()) edi=1;
+        }
+        break;
+    case 1:
+        if(sub->w8==1) edi=0;
+        else if(((Obj*)m_Field00)->sub_0057A870() && sub->sub_00570B60(30) && !((Obj*)m_Field00)->sub_005724D0()) edi=2;
+        else if(sub->sub_00570B60(30)) edi=0;
+        break;
+    case 2:
+        m_Field08 += ptr->a4;
+        DAT_00825E58 = ((struct Unk_0080AC04 *)DAT_0080AC04)->field_2c;
+        if(m_Field08 > (unsigned)DAT_007CF78C) {
+            if(!((Obj*)m_Field00)->sub_0057A770() || !sub->sub_00570B60(30)) edi=0;
+        }
+        break;
+    }
+    sub_0057F510(edi);
+    return;
+
+L7da:
+    if (m_Field04) {
+        ((Obj*)m_Field00)->sub_00572160();
+        Obj2* p3 = ((Obj*)m_Field00)->p1ac;
+        if (p3) {
+            Vec3 v(0,0,0);
+            p3->sub_00401E60(0, v);
+        }
+        m_Field04 = 0;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_0057F840 (0x0057F840, 81 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Passes a value from the context to a helper and returns the result.
@@ -302556,6 +311732,80 @@ void Obj::sub_00581EA0(Arg* a) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_00582160 (0x00582160, 499 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates one of two controller slots when the linked animation value crosses the configured thresholds, clearing pending flags.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00582160.cpp --va 0x00582160 --bin pc --match sub_00582160@Self
+// bin: pc
+// what: Updates one of two controller slots when the linked animation value crosses the configured thresholds, clearing pending flags.
+// va: 0x00582160
+// tool: gpt-6.1-sol
+// how: read
+
+struct VObj{
+ virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual VObj* v12();virtual void v13();virtual void v14();virtual float v15();
+};
+struct C{char p[12];VObj*object;};struct B{char p[12];C*ptr;};struct A{char p[0x178];B*ptr;};struct Owner{char p[0x1ac];A*ptr;};
+struct Controller{void sub_004D0E60(unsigned,int);void sub_004D0EA0(unsigned,int);};
+struct Config{char p[0x250];int second,first;float f258,f25c,f260,f264;int f268;unsigned char flag;};
+struct Holder{Config*sub_004C6B90();};struct U{char p[0x67c];Holder h;__forceinline Holder*getH(){return &h;}};
+struct T{char p[0xc8];int kind;Controller*sub_00636740();U*sub_00636650();};
+extern "C" T*sub_00443A00(void*);
+struct Self{
+ int f0,state;char p8[8];unsigned char id10,id11;char p12[0x76];unsigned char flag88,flag89;char p8a[2];Owner*owner;void*handle;
+ void sub_00582160();
+};
+/* scratch triple the two ints must stay in memory across the v12()/v15() virtual calls (they pin the stack homes) */
+struct Unk_00582160 {
+ volatile int field_0; /* off 0x0 */
+ float field_4; /* off 0x4 */
+ volatile int field_8; /* off 0x8 */
+};
+void Self::sub_00582160(){
+ T*t=sub_00443A00(handle);
+ if(!t||t->kind!=1)return;
+ A*a=owner->ptr;
+ Controller*c=t->sub_00636740();
+ Config*v=t->sub_00636650()->getH()->sub_004C6B90();
+ if(!a||v->flag)return;
+ B*b=a->ptr;
+ VObj*d=0;
+ if(b->ptr)d=b->ptr->object;
+ Unk_00582160 vals;
+ vals.field_0=v->first;
+ vals.field_8=v->second;
+ vals.field_4=d->v12()->v15();
+ if(state==3||state==4){
+  if(flag88&&vals.field_4>=v->f258){
+   c->sub_004D0E60(id10,vals.field_8);
+   c->sub_004D0EA0(id10,vals.field_0);
+   flag88=0;
+   return;
+  }
+  if(flag89&&vals.field_4>=v->f25c){
+   c->sub_004D0E60(id10,0);
+   c->sub_004D0EA0(id10,vals.field_0);
+   flag89=0;
+  }
+ }else if(state==6||state==7){
+  unsigned char flag=flag88;
+  vals.field_0=v->f268;
+  if(flag&&vals.field_4>=v->f260){
+   c->sub_004D0E60(id11,vals.field_8);
+   c->sub_004D0EA0(id11,vals.field_0);
+   flag88=0;
+   return;
+  }
+  if(flag89&&!flag&&vals.field_4>=v->f264){
+   c->sub_004D0E60(id11,0);
+   c->sub_004D0EA0(id11,vals.field_0);
+   flag89=0;
+  }
+ }
+}
+
+// ============================================================================
 // [VERIFIED] sub_005824A0 (0x005824A0, 136 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: When the linked flag is set, computes an angular difference between two stored vectors and maps it through a local operation.
@@ -302588,6 +311838,116 @@ float Self::sub_005824A0(){
   result=sub_00580FF0(a0);
  }
  return result;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00582530 (0x00582530, 319 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Maps a linked vector's y component to a controller value, selects mode three when x is negative, and resets to mode one when flagged.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00582530.cpp --va 0x00582530 --bin pc --match sub_00582530@Obj
+// bin: pc
+// what: Maps a linked vector's y component to a controller value, selects mode three when x is negative, and resets to mode one when flagged.
+// va: 0x00582530
+// tool: gpt-6.1-sol
+// how: read
+
+struct Vec3{float x,y,z;};
+struct Values{char pad[0x1ac];Vec3 v;};
+struct Name{int value;void sub_00668440(const char*);void sub_005E1BB0();Name(const char*p){sub_00668440(p);}~Name();};
+struct Controller{void sub_00572F60(float);void sub_005749D0(Name*);bool sub_005731B0();};
+struct Other{Values* sub_00636740();};
+extern "C" Other* __cdecl sub_00443A00(int);
+extern "C" const char* DAT_007CF814;
+extern "C" const char* DAT_007CF80C;
+struct Obj{char pad0[8];int mode;char padc[8];float factor;char pad18[0x74];Controller* ctrl;int id;float sub_005824A0();void sub_00582530();};
+void Obj::sub_00582530(){
+ Vec3 v=sub_00443A00(id)->sub_00636740()->v;
+ float value=(v.y+1.f)*.5f;
+ factor=value;
+ ctrl->sub_00572F60(value);
+ if(v.x<0.f){
+  {
+   Name name(DAT_007CF814);
+   ctrl->sub_005749D0(&name);
+  }
+  mode=3;
+ }
+ if(ctrl->sub_005731B0()){
+  {
+   Name name(DAT_007CF80C);
+   ctrl->sub_005749D0(&name);
+  }
+  mode=1;
+  value=sub_005824A0();
+  factor=value;
+  ctrl->sub_00572F60(value);
+ }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00582670 (0x00582670, 319 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Scales a linked vector's y component into a controller value, selects mode two when x exceeds a threshold, and resets to mode one when flagged.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00582670.cpp --va 0x00582670 --bin pc --match sub_00582670@S
+// bin: pc
+// what: Scales a linked vector's y component into a controller value, selects mode two when x exceeds a threshold, and resets to mode one when flagged.
+// va: 0x00582670
+// tool: gpt-6-astra
+// how: read
+
+extern "C" float DAT_00763FFC,DAT_007644EC,DAT_0072F994;
+struct Handle{int value;void sub_00668440(int);void sub_005E1BB0();__forceinline Handle(int x){sub_00668440(x);}__forceinline ~Handle();};
+struct Ctrl{void sub_00572F60(float);void sub_005749D0(Handle*);bool sub_005731B0();};
+struct Vec3{float x,y,z;};
+struct Info{char pad[0x1ac];Vec3 pos;};
+struct Obj{Info*sub_00636740();};
+extern "C" Obj*sub_00443A00(int);
+extern "C" int DAT_007CF810,DAT_007CF80C;
+struct S{char p[8];int state;char q[8];float value;char r[0x74];Ctrl*ctrl;int id;float sub_005824A0();void sub_00582670();};
+void S::sub_00582670(){
+ Vec3 pos=*(Vec3*)((char*)sub_00443A00(id)->sub_00636740()+0x1ac);
+ float h=(*(volatile float*)&pos.y+DAT_00763FFC)*DAT_007644EC;value=h;ctrl->sub_00572F60(h);
+ if(pos.x>DAT_0072F994){{Handle temp(DAT_007CF810);ctrl->sub_005749D0(&temp);}state=2;}
+ if(ctrl->sub_005731B0()){{Handle temp2(DAT_007CF80C);ctrl->sub_005749D0(&temp2);}state=1;float h2=sub_005824A0();value=h2;ctrl->sub_00572F60(h2);}
+}
+
+// ============================================================================
+// [VERIFIED] sub_005827B0 (0x005827B0, 374 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Looks up two names formed from the stored ID and configures the linked object and owner when both exist, otherwise clearing two state fields.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005827B0.cpp --va 0x005827B0 --bin pc --match sub_005827B0@Self
+// bin: pc
+// what: Looks up two names formed from the stored ID and configures the linked object and owner when both exist, otherwise clearing two state fields.
+// va: 0x005827B0
+// tool: gpt-6-astra
+// how: read
+
+struct Str{int x;Str(const char*p){sub_00668440(p);}~Str();void sub_00668440(const char*);void sub_005E1BB0();};
+struct Names{int sub_004D1850(unsigned,int);};
+struct Info{char pad[0x48];Names names;void sub_006365B0(unsigned);void sub_006365A0(int,unsigned,void*,void*);};
+struct Obj{char pad[0xe4];int field;Info* sub_00636650();};
+struct Owner{char pad[0x10];int x;void sub_005749D0(const Str&);};
+extern "C"{Obj* sub_00443A00(int);unsigned sub_006DC190(const char*,int);extern char DAT_007CF8CC[];extern char DAT_007CF8C4[];extern char DAT_007CF8B8[];extern char DAT_00831664[];extern const char* DAT_007CF818;}
+inline char* nameA(int id){DAT_007CF8CC[5]=(char)(id+48);return DAT_007CF8CC;}
+inline char* nameB(int id){DAT_007CF8C4[4]=(char)(id+48);return DAT_007CF8C4;}
+struct Self{int a,b,c;char pC[4];unsigned char id;char p11[0x7b];Owner* owner;int handle;void sub_005827B0();};
+void Self::sub_005827B0(){
+ Info*info=sub_00443A00(handle)->sub_00636650();
+ Names* names=&info->names;
+ sub_00443A00(handle)->field=-1;
+ int n=names->sub_004D1850(sub_006DC190(nameA(id),0),1);
+ int m=names->sub_004D1850(sub_006DC190(nameB(id),0),1);
+ if(n!=-1 && m!=-1){
+   info->sub_006365B0(sub_006DC190(nameA(id),0));
+   const char* b=nameB(id);
+  int x=owner->x;
+  info->sub_006365A0(x,sub_006DC190(b,0),DAT_00831664,DAT_007CF8B8);
+  owner->sub_005749D0(Str(DAT_007CF818));
+  c=4;
+ }else{a=0;b=0;}
 }
 
 // ============================================================================
@@ -303290,6 +312650,73 @@ bool Class_005839A0::sub_005839A0(int who, Class_005839A0_Object* object, int ty
     if (done && DAT_00825A78 && who == DAT_00825A78)
         sub_004621D0(object->vfunc_39(), 1);
     return done;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00583A20 (0x00583A20, 710 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates an actor's orientation, linked component, and optional animation, then either queues the next state or finishes the transition.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00583A20.cpp --va 0x00583A20 --bin pc --match sub_00583A20@Obj
+// bin: pc
+// what: Updates an actor's orientation, linked component, and optional animation, then either queues the next state or finishes the transition.
+// va: 0x00583A20
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" double sqrt(double);
+extern "C" const float DAT_00763E28;
+struct V{float x,y,z;void sub_00660640();float Len2()const{return x*x+y*y+z*z;}};
+struct M{float a[16];};
+struct Class_005E1BB0{int value;void sub_00668440(int);__forceinline Class_005E1BB0(int a){sub_00668440(a);}~Class_005E1BB0();};
+struct Control{void sub_00570890(V*);void sub_00570A00(V*);};
+struct Body{virtual void f0();virtual void f1();virtual void f2();virtual void f3();virtual void f4();virtual void f5();virtual void f6();virtual void f7();virtual void f8();virtual void f9();virtual void f10();virtual void f11();virtual void f12();virtual void f13();virtual void f14();virtual void f15();virtual void f16();virtual void f17();virtual void f18();virtual void f19();virtual void f20();virtual void f21();virtual void f22();virtual void f23();virtual void f24();virtual void f25();virtual void f26();virtual void f27();virtual void f28();virtual void f29();virtual void f30();virtual void f31();virtual void SetMatrix(const M*);char pad4[0x30];M matrix;char pad74[0x13c];Control control;
+ void sub_00575160();void sub_005749D0(Class_005E1BB0*);void sub_0057A650(int);bool sub_005750D0();void sub_00572200();
+ V& Direction(){return *(V*)&matrix.a[8];}
+};
+extern "C" Body* DAT_00825A78;
+struct Other{void sub_004D0C40(Body*);};
+struct Component{void sub_006395C0(Body*);const V& sub_00636EF0();bool sub_00636510(Body*);void sub_00636CA0(int);};
+struct Item{char pad[0xc8];int kind;Other* sub_00636740();Component* sub_00636650();};
+extern "C" Item* sub_00443A00(int);
+extern "C" void sub_004F6530(int),sub_0056F830(Body*);
+struct Cameras{void sub_005609C0(int,int,int,int);};
+extern "C" Cameras* sub_0055F0D0();
+struct Obj{int state,other;char pad8[0x80];bool flag;char pad89[3];Body* body;int handle;
+ bool sub_00583A20(int,bool,bool);void sub_00581110(int);void sub_00583120();
+};
+bool Obj::sub_00583A20(int value,bool apply,bool finish){
+ Item* item=sub_00443A00(handle);
+ if(!value && state==5)body->sub_00575160();
+ Body* actor=body;
+ if(!item){state=0;other=0;return false;}
+ if(DAT_00825A78 && actor==DAT_00825A78)sub_004F6530(10);
+ flag=true;
+ Other* o=item->sub_00636740();
+ if(o)o->sub_004D0C40(body);
+ if(item->kind==1){
+  Body* b=body;M matrix=b->matrix;
+  matrix.a[0]*=-1.0f;matrix.a[1]*=-1.0f;matrix.a[2]*=-1.0f;
+  matrix.a[8]*=-1.0f;matrix.a[9]*=-1.0f;matrix.a[10]*=-1.0f;
+  b->SetMatrix(&matrix);
+ }
+ Control* control=&body->control;
+ if(control){
+  V dir=body->Direction();dir.sub_00660640();control->sub_00570890(&dir);control->sub_00570A00(&dir);
+ }
+ if(apply && value){Class_005E1BB0 key(value);body->sub_005749D0(&key);}
+ body->sub_0057A650(0);sub_00581110(0);
+ Component* c=item->sub_00636650();
+ if(c){
+  c->sub_006395C0(body);
+  float square=c->sub_00636EF0().Len2();
+  if(body->sub_005750D0() && (float)sqrt(square)>=DAT_00763E28){sub_0056F830(body);sub_0055F0D0()->sub_005609C0(0,0,0,0);}
+ }
+ c=sub_00443A00(handle)->sub_00636650();
+ if(c->sub_00636510(body))c->sub_00636CA0(0);
+ if(!finish && value){state=8;other=7;}
+ else{sub_00583120();body->sub_00572200();}
+ return true;
 }
 
 // ============================================================================
@@ -308239,6 +317666,24 @@ bool sub_00587C70(int a1, int a2, Obj3* a3)
     }
     return false;
 }
+
+// ============================================================================
+// [VERIFIED] sub_00587EF0 = Script::CharacterObject_RequestVocal (0x00587EF0, 129 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Builds a request from the command arguments, submits it to the object, and returns the result.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00587EF0.cpp --va 0x00587EF0 --bin pc --match sub_00587EF0
+// bin: pc
+// what: Builds a request from the command arguments, submits it to the object, and returns the result.
+// va: 0x00587EF0
+// tool: claude-haiku
+// how: read
+
+struct Class_006EBBD0{int data[3];~Class_006EBBD0();};
+struct Request:Class_006EBBD0{int mode;Class_006EBBD0 name;int a,b,c,d;};
+struct Obj{bool sub_00571F50(const Request&);};
+Request __cdecl sub_00587CE0(Obj*,int,const char**);
+bool __cdecl sub_00587EF0(Obj*o,int argc,const char**argv){Request r=sub_00587CE0(o,argc,argv);bool result=o->sub_00571F50(r);return result;}
 
 // ============================================================================
 // [VERIFIED] sub_00588060 = Script::CharacterObject_StartRailShooter (0x00588060, 73 B)
@@ -313763,6 +323208,172 @@ void Owner::sub_0058D7E0() {
 }
 
 // ============================================================================
+// [VERIFIED] sub_0058D9F0 (0x0058D9F0, 357 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: For a matching positive ID that passes the linked object's check, transfers the object to its owner, clears the handle, and returns true.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0058D9F0.cpp --va 0x0058D9F0 --bin pc --match sub_0058D9F0@Self
+// bin: pc
+// what: For a matching positive ID that passes the linked object's check, transfers the object to its owner, clears the handle, and returns true.
+// va: 0x0058D9F0
+// tool: gpt-6-astra
+// how: read
+
+extern "C" void *__cdecl sub_00443A00(int);
+extern "C" void __fastcall sub_0060FA60(void *self);
+extern "C" void __cdecl sub_004A6450(void *p, const char *s);
+extern "C" void __cdecl sub_004A4E10(void *p);
+extern "C" void __cdecl sub_006404A0(int code);
+extern "C" char DAT_00749C8C[];
+extern "C" int DAT_00825A78;
+extern "C" char *DAT_00822AF8;
+
+struct VObj {
+    virtual void p0();
+    virtual void p1();
+    virtual void *v2();
+    virtual void p3();
+    virtual void p4();
+    virtual void p5();
+    virtual void p6();
+    virtual void p7();
+    virtual void p8();
+    virtual void p9();
+    virtual void p10();
+    virtual void p11();
+    virtual void p12();
+    virtual void p13();
+    virtual void p14();
+    virtual void p15();
+    virtual void p16();
+    virtual void v17(int);
+    virtual void p18();
+    virtual void v19(int);
+    virtual void p20();
+    virtual void p21();
+    virtual void p22();
+    virtual void p23();
+    virtual void p24();
+    virtual void p25();
+    virtual void p26();
+    virtual void p27();
+    virtual void p28();
+    virtual void p29();
+    virtual void p30();
+    virtual void p31();
+    virtual void p32();
+    virtual void p33();
+    virtual void p34();
+    virtual void p35();
+    virtual void p36();
+    virtual void p37();
+    virtual void p38();
+    virtual void p39();
+    virtual void p40();
+    virtual void p41();
+    virtual void p42();
+    virtual void p43();
+    virtual void p44();
+    virtual void p45();
+    virtual void p46();
+    virtual void p47();
+    virtual void p48();
+    virtual void p49();
+    virtual void p50();
+    virtual void p51();
+    virtual void p52();
+    virtual void p53();
+    virtual void p54();
+    virtual void p55();
+    virtual void p56();
+    virtual void p57();
+    virtual void p58();
+    virtual void p59();
+    virtual void p60();
+    virtual void p61();
+    virtual void p62();
+    virtual void p63();
+    virtual void p64();
+    virtual void p65();
+    virtual void p66();
+    virtual void p67();
+    virtual void p68();
+    virtual void p69();
+    virtual void p70();
+    virtual void p71();
+    virtual void p72();
+    virtual void p73();
+    virtual void p74();
+    virtual void p75();
+    virtual void p76();
+    virtual void p77();
+    virtual unsigned char v78();
+};
+
+struct Handle {
+int value;void* get(){return sub_00443A00(value);}
+    void sub_004BF5B0(int);
+};
+
+struct Cx {
+    void sub_00572390(void *);
+};
+
+class Self {
+  public:
+    bool sub_0058D9F0(unsigned a1);
+    void sub_0058BDA0();
+    void sub_0058C140(int);
+    void sub_0058B6C0(int);
+    int m_Field0;
+    Handle m_Field4;
+    int m_Field8;
+    char m_pad0C[0x1C];
+    unsigned char m_Field28;
+};
+
+bool Self::sub_0058D9F0(unsigned a1) {
+    if (m_Field8 && m_Field4.get()) {
+    sub_0060FA60(m_Field4.get());
+    char *B = (char *)m_Field4.get();
+    if (*(unsigned*)(B+0x10)==a1) {
+    bool bl=false;
+    if (m_Field4.get() != 0) {
+        char *D = (char *)m_Field4.get();
+        void *ebp = ((VObj *)(D + 0xA8))->v2();
+        if (ebp) {
+            sub_004A6450(ebp, DAT_00749C8C);
+            sub_004A4E10(ebp);
+        }
+    }
+    if (a1 > 0) {
+    void *E = m_Field4.get();
+    if (!((VObj *)E)->v78()) {
+    sub_0058BDA0();
+    void *G = m_Field4.get();
+    ((Cx *)m_Field8)->sub_00572390(G);
+    void *H = m_Field4.get();
+    ((VObj *)H)->v17(0);
+    void *I = m_Field4.get();
+    ((VObj *)I)->v19(1);
+    if (m_Field4.get() != 0) {
+        ((Handle *)&m_Field4)->sub_004BF5B0(0);
+    }
+    if (DAT_00825A78 != 0 && m_Field8 == DAT_00825A78) {
+        sub_0058B6C0(0);
+        *(int *)(DAT_00822AF8 + 0x394) = 4;
+        sub_006404A0(0x51);
+    }
+    bl = true;
+    sub_0058C140(0);
+    m_Field28 = 0;
+    }}
+    return bl;
+    }}
+    return false;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0058DB60 (0x0058DB60, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -313833,6 +323444,119 @@ void Class_0058DB80::sub_0058DB80() {
             }
         }
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0058DC70 (0x0058DC70, 516 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Switches the linked target when its ID changes, attaches and initializes the new target, and reports whether a switch occurred.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0058DC70.cpp --va 0x0058DC70 --bin pc --match sub_0058DC70@Self
+// bin: pc
+// what: Switches the linked target when its ID changes, attaches and initializes the new target, and reports whether a switch occurred.
+// va: 0x0058DC70
+// tool: gpt-6.1-sol
+// how: read
+
+struct Sub {
+  virtual void s0(); virtual void s1(); virtual void* s2();
+};
+struct Id {unsigned v;operator unsigned()const{return v;}};
+struct Ctx {
+  bool sub_00572880();
+  void* sub_005723F0(int v);
+  void sub_005722C0(int a, void* e, float* p1, float* p2);
+  void sub_005729F0();
+};
+struct Node {
+  virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
+  virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11(); virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15();
+  virtual void f16(); virtual void f17(int); virtual void f18(); virtual void f19(int); virtual void f20(); virtual void f21(); virtual void f22(); virtual void f23();
+  virtual void f24(); virtual void f25(); virtual void f26(); virtual void f27(); virtual void f28(); virtual void f29(); virtual void f30(); virtual void f31();
+  virtual void f32(); virtual void f33(); virtual void f34(); virtual void f35(); virtual void f36(); virtual void f37(); virtual void f38(); virtual void f39();
+  virtual void f40(); virtual void f41(); virtual void f42(int); virtual void f43(); virtual void f44(); virtual void f45(); virtual void f46(); virtual void f47();
+  virtual void f48(); virtual void f49(); virtual void f50(); virtual void f51(); virtual void f52(); virtual void f53(); virtual void f54(); virtual void f55();
+  virtual void f56(); virtual void f57(); virtual void f58(); virtual void f59(); virtual void f60(); virtual void f61(); virtual void f62(); virtual void f63();
+  virtual void f64(); virtual void f65(); virtual void f66(); virtual void f67(); virtual void f68(); virtual void f69(); virtual void f70(); virtual void f71();
+  virtual void f72(); virtual void f73(); virtual void f74(); virtual void f75(); virtual void f76(); virtual void f77(); virtual bool f78();
+  char p4[0xc];
+  int v10;
+  char pad14[0x94];Sub sub;
+  void* getSub(){return sub.s2();}
+  void sub_0060E7E0(void* p);
+  void sub_0060FA60();
+};
+struct Self {
+  int f0;
+  unsigned f4;
+  void* f8;
+  int pad[3];
+  int f18;
+  bool sub_0058BE50(void* p);
+  void sub_0058D9F0(int v);
+  void sub_0058D5B0(void* p);
+  void sub_0058BD50();
+  bool sub_0058DC70(volatile int a);
+};
+
+extern "C" {
+  void* sub_00443A00(int id);
+  void sub_004A6450(void* a, const char* b);
+  bool sub_005865E0(void);
+  bool sub_00586600(void);
+  bool sub_00586620(void);
+  extern char* DAT_0080ac04;
+  extern void* DAT_00825a78;
+  extern const char DAT_00747ff8[];
+}
+
+struct Unk_0080AC04 {
+  char pad_00[0x2c]; /* off 0x0 */
+  int unk2c;         /* off 0x2c */
+};
+
+bool Self::sub_0058DC70(volatile int a) {
+  Node* edi = (Node*)sub_00443A00(a);
+  Node* y;
+  Node* w;
+  
+  if (!edi) return false;
+  if (((Ctx*)f8)->sub_00572880() && !sub_0058BE50(edi)) return false;
+  bool r=false;
+  if (sub_00443A00(f4) == 0) f18 = ((Unk_0080AC04*)DAT_0080ac04)->unk2c;
+  y = (Node*)sub_00443A00(f4);
+  bool same = false;
+  if(y) {int key=edi->v10; Node* other=(Node*)sub_00443A00(f4); if(key==other->v10) same = true;}
+  if (!same) {
+    if (f4>0) sub_0058D9F0(f4);
+    sub_0058D5B0(edi);
+    r = true;
+    Node* found=(Node*)sub_00443A00(f4);
+    found->sub_0060E7E0(f8);
+    w = (Node*)sub_00443A00(f4);
+    if (!w->f78()) {
+      float pos[3]={0.0f,0.0f,0.0f};
+      float dir[3]={1.0f,0.0f,0.0f};
+      void* e = ((Ctx*)f8)->sub_005723F0(0x19);
+      if (DAT_00825a78 && f8 == DAT_00825a78 && sub_005865E0() && !sub_00586600() && !sub_00586620())
+        e = ((Ctx*)f8)->sub_005723F0(0x1a);
+      ((Ctx*)f8)->sub_005722C0(a, e, pos, dir);
+      ((Node*)sub_00443A00(f4))->f17(1);
+      ((Node*)sub_00443A00(f4))->f42(0);
+      ((Node*)sub_00443A00(f4))->f19(0);
+      sub_0058BD50();
+    }
+    ((Node*)sub_00443A00(f4))->sub_0060FA60();
+  }
+  {
+    Node* t = (Node*)sub_00443A00(f4);
+    if (t) {
+      void* res = ((Node*)sub_00443A00(f4))->getSub();
+      if (res) sub_004A6450(res, DAT_00747ff8);
+    }
+  }
+  ((Ctx*)f8)->sub_005729F0();
+  return r;
 }
 
 // ============================================================================
@@ -330033,6 +339757,91 @@ void Class_0059E5D0::sub_0059E5D0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0059E610 (0x0059E610, 368 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Builds a list of numbered names for the selected category, applies display settings, and chooses a target value from configuration data.
+// ============================================================================
+// bin: pc
+// va: 0x0059E610
+// what: Builds a list of numbered names for the selected category, applies display settings, and chooses a target value from configuration data.
+// tool: gpt-6-astra
+// how: read
+
+struct Byte{unsigned char value;};
+struct Field5C
+{
+    void sub_0043AD80(const char*);
+    void sub_0043B1A0(Byte);
+    void sub_0043B600(char*, bool);
+    void sub_0043B7C0(int);
+    void sub_0043B3C0(const char*, const char*, const char*, int);
+};
+
+extern "C" char DAT_0074CD18[];
+extern "C" char DAT_0074CD30[];
+extern "C" char DAT_0074CD48[];
+extern "C" char DAT_0074CDF8[];
+extern "C" char DAT_0074CE18[];
+extern "C" char DAT_0074CE34[];
+extern "C" char DAT_0074CE3C[];
+extern "C" char DAT_0074CE58[];
+extern "C" char DAT_0074CE70[];
+extern "C" char DAT_0074CE88[];
+extern "C" char DAT_0074CEA4[];
+extern "C" char DAT_0074CEBC[];
+extern "C" char DAT_0074CED4[];
+extern "C" char DAT_0074CEE8[];
+extern "C" char DAT_0074CEF4[];
+extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+extern "C" const char* __cdecl sub_00491A70(const char*, ...);
+extern "C" int __cdecl sub_006DE930(char*, int, const char*, ...);
+
+class Class_0059E610
+{
+public:
+    void sub_0059E610(int a1);
+    char m_pad00[0x5C];
+    Field5C* m_Field5C; // +0x5C
+};
+
+void Class_0059E610::sub_0059E610(int a1)
+{
+    char buf1[64];
+    char buf2[68];
+    Byte tmp;
+    int esi;
+    int ebx;
+
+    m_Field5C->sub_0043B7C0(0);
+    switch (a1) {
+    case 0: sub_006DE930(buf1, 64, DAT_0074CEF4); break;
+    case 1: sub_006DE930(buf1, 64, DAT_0074CEE8); break;
+    case 2: sub_006DE930(buf1, 64, DAT_0074CED4); break;
+    case 3: sub_006DE930(buf1, 64, DAT_0074CEBC); break;
+    case 4: sub_006DE930(buf1, 64, DAT_0074CEA4); break;
+    case 5: sub_006DE930(buf1, 64, DAT_0074CE88); break;
+    case 6: sub_006DE930(buf1, 64, DAT_0074CE70); break;
+    case 7: sub_006DE930(buf1, 64, DAT_0074CE58); break;
+    }
+    ebx = atoi(sub_00491A70(DAT_0074CE3C, a1));
+    esi = 1;
+    if (ebx >= 1) {
+        do {
+            sub_006DE930(buf2, 68, DAT_0074CE34, buf1, esi);
+            m_Field5C->sub_0043B600(buf2, esi == 1);
+            esi++;
+        } while (esi <= ebx);
+    }
+    m_Field5C->sub_0043AD80(DAT_0074CE18);
+    m_Field5C->sub_0043B3C0(DAT_0074CD48, DAT_0074CD30, DAT_0074CD18, 0xff);
+    {
+        int v = atoi(sub_00491A70(DAT_0074CDF8, a1, 0));
+        if(v<2)tmp.value=75;else tmp.value=255;
+    }
+    m_Field5C->sub_0043B1A0(tmp);
+}
+
+// ============================================================================
 // [VERIFIED] sub_0059E780 (0x0059E780, 184 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Probably runs a string-keyed lookup and a virtual call when the flag is set, otherwise clears a toggle on a sub-object.
@@ -330634,6 +340443,63 @@ void Class_0059EE70::sub_0059EE70() {
 }
 
 // ============================================================================
+// [VERIFIED] sub_0059EE90 (0x0059EE90, 645 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Refreshes the selected item's labels, counts, and enabled controls from its type, index, and stored state.
+// ============================================================================
+// bin: pc
+// va: 0x0059EE90
+// what: Refreshes the selected item's labels, counts, and enabled controls from its type, index, and stored state.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" {
+extern char DAT_0074CF4C[],DAT_0074CF08[],DAT_0074CFB8[],DAT_0074CFA8[],DAT_0074CFC4[],DAT_0074CFD8[],DAT_0074CDF8[],DAT_0074D000[],DAT_0072FC64[],DAT_0074C928[],DAT_0074CF2C[];
+const char* __cdecl sub_00491A70(const char*,int,int);
+char* __cdecl sub_004C0630(int,const char*,int,int);
+int __cdecl sub_00678420(const char*);
+const char* __cdecl sub_00437A40(int,const char*,const char*);
+void __cdecl OperatorDelete(void*);
+__declspec(dllimport) int __cdecl atoi(const char*);
+}
+struct Widget{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual int* info();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void enable(bool);virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void text(const char*,int,int);};
+extern "C" Widget* __cdecl sub_00438F20(const char*);
+struct Root{
+ char pad[0x68];Widget*w68;char pad6c[0x24];Widget*w90,*w94,*w98,*w9c,*wa0;char pada4[8];Widget*wac,*wb0;
+ void sub_0059EE90();void sub_0059E8A0(int,int);
+};
+void Root::sub_0059EE90(){
+ if(w68){
+ int*data=w68->info();int kind=data[2],index=data[3];
+ const char*name=sub_00491A70(DAT_0074CF4C,kind,index);
+ if(w90)w90->text(name,0,0);
+ const char* source=sub_00491A70(DAT_0074CF08,kind,index);
+ char*p=sub_004C0630(1,source,0,0);
+ if(wa0)wa0->enable(sub_00678420(p)==1);
+ if(p)OperatorDelete(p);
+ int count=atoi(sub_00491A70(DAT_0074D000,kind,index));
+ int state=atoi(sub_00491A70(DAT_0074CDF8,kind,index));
+ if(w94){
+ w94->enable(count>0&&state==1);
+ w94->text(sub_00437A40(count,DAT_0074C928,DAT_0072FC64),0,1);
+ }
+ if(wac)wac->enable(false);
+ if(wb0)wb0->text(sub_00437A40(100,DAT_0074CF2C,DAT_0072FC64),0,1);
+ int value=atoi(sub_00491A70(DAT_0074CFD8,kind,index));
+ if(state==2&&index>-1)sub_0059E8A0(1,value);
+ if(w98){w98->enable(state==1);w98->text(DAT_0074CFC4,0,0);}
+ if(w9c)w9c->enable(false);
+ if(index!=-1&&state==2&&kind==3&&w98&&w94&&w9c){
+ w94->enable(false);w98->enable(false);w9c->enable(true);
+ }
+ Widget*first=sub_00438F20(DAT_0074CFB8);
+ Widget*second=sub_00438F20(DAT_0074CFA8);
+ if(first)first->enable(state==0);
+ if(second)second->enable(state==0);
+ }
+}
+
+// ============================================================================
 // [VERIFIED] sub_0059F120 = ExoticsHUD2::ExoticsHUDMenuItem::~ExoticsHUDMenuItem (0x0059F120, 106 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 2 external relocation(s) unchecked
 // ============================================================================
@@ -330798,6 +340664,127 @@ void Self::sub_0059F240(bool arg)
     m6c->sub_005C4D90(m68->m38 + m68->m28);
     sub_0059EE90();
     sub_0059EE70();
+}
+
+// ============================================================================
+// [VERIFIED] sub_0059F580 (0x0059F580, 386 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Handles a selection change by checking configuration, playing a sound, updating the selected category and controls, and clearing state flags.
+// ============================================================================
+// bin: pc
+// va: 0x0059F580
+// what: Handles a selection change by checking configuration, playing a sound, updating the selected category and controls, and clearing state flags.
+// tool: gpt-6-astra
+// how: read
+
+extern "C" char DAT_0074d020[];
+extern "C" char DAT_0074cdf8[];
+extern "C" void __cdecl FrontendPlaySound(void* a);
+extern "C" const char* __cdecl sub_00491A70(void* a, int b, int c);
+extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+
+
+struct VT {
+    virtual void d0() {} virtual void d1() {} virtual void d2() {} virtual void d3() {}
+    virtual void d4() {} virtual void d5() {} virtual void d6() {}
+    virtual void* v7();
+    virtual void d8() {} virtual void d9() {} virtual void d10() {} virtual void d11() {}
+    virtual void d12() {} virtual void d13() {} virtual void d14() {} virtual void d15() {}
+    virtual void d16() {}
+    virtual void v17(int a);
+};
+
+struct Obj {
+    char pad[0x78];
+    unsigned char sub_0043AED0();
+    void sub_0059EC10(int a);
+    void sub_0059F3E0(int a);
+    void sub_0059E610(int a);
+    void sub_00438190(int a);
+    void sub_0043B7C0(int a);
+    void sub_0059F580(int a1);
+    void sub_0059EE90();
+    void sub_005C4D90(int);
+};
+
+#define F(p, o) (*(int*)((char*)(p) + (o)))
+#define PT(p, o) (*(void**)((char*)(p) + (o)))
+
+void Obj::sub_0059F580(int a1)
+{
+    Obj* esi = this;
+    unsigned char bl;
+    int ebp, eax, ecx;
+    register char* edi;
+
+    if (!PT(esi, 0x68)) goto L_6DC;
+    if (!PT(esi, 0x5c)) goto L_6DC;
+    if (!((Obj*)PT(esi, 0x5c))->sub_0043AED0()) goto L_6DC;
+    FrontendPlaySound(DAT_0074d020);
+    edi = (char*)((VT*)PT(esi, 0x68))->v7();
+    ebp = F(edi, 8);
+    eax = atoi(sub_00491A70(DAT_0074cdf8, ebp, F(edi,0xc)));
+
+    ecx = F(esi, 0x74);
+    if (ebp == ecx && a1 == 1) goto L_6FB;
+    if (ecx == -1 && a1 == 0) goto L_6FB;
+    if (ecx != ebp && a1 == 0) goto L_6FB;
+
+    bl = 0;
+    if (F(edi, 0xc) == -1) {
+        if (eax != 2) goto L_6FB;
+        if (ecx == ebp) {
+            esi->sub_0059EC10(-1);
+            *(unsigned char*)((char*)esi + 0xc2) = bl;
+            F(esi, 0x74) = -1;
+        } else {
+            esi->sub_0059EC10(F(edi,8));
+            bl = 1;
+            F(esi, 0x74) = ebp;
+            *(unsigned char*)((char*)esi + 0xc2) = bl;
+        }
+    } else {
+        *(unsigned char*)((char*)esi + 0xc2) = 0;
+        esi->sub_0059EC10(-1);
+        F(esi, 0x74) = -1;
+    }
+
+    if (0 < ebp) {
+        int i = ebp;
+        do {
+            esi->sub_0059F3E0(1);
+            i = i - 1;
+        } while (i);
+    }
+    if (bl) esi->sub_0059F3E0(1);
+
+    eax = F(esi, 0x74);
+    if (eax > -1) {
+        F(esi, 0xbc) = 0;
+        esi->sub_0059E610(eax);
+    } else {
+        F(esi, 0xbc) = -1;
+        ((Obj*)PT(esi, 0x5c))->sub_0043B7C0(0);
+    }
+
+    *(unsigned char*)((char*)esi + 0xc0) = 0;
+    ((Obj*)PT(esi, 0x78))->sub_00438190(ebp);
+    ((VT*)PT(esi, 0x78))->v17(1);
+    if (PT(esi, 0x6c)) {
+        unsigned edx = F(PT(esi, 0x68), 0x38) + F(PT(esi, 0x68), 0x28);
+        ((Obj*)PT(esi,0x6c))->sub_005C4D90(edx);
+    }
+
+L_6DC:
+    esi->sub_0059EE90();
+    if (PT(esi, 0xa8)) {
+        ((VT*)PT(esi, 0xa8))->v17(0);
+    }
+    *(unsigned char*)((char*)esi + 0xc1) = 0;
+    return;
+
+L_6FB:
+    return;
 }
 
 // ============================================================================
@@ -331463,6 +341450,50 @@ void Class_005A1700::sub_005A1700(int a1)
         return;
     }
     m_68 = 0xb;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005A1730 (0x005A1730, 290 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Loads and configures a camera sequence for the player, applies options to two tracks, and activates it if setup succeeds.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005A1730.cpp --va 0x005A1730 --bin pc --match sub_005A1730
+// bin: pc
+// what: Loads and configures a camera sequence for the player, applies options to two tracks, and activates it if setup succeeds.
+// va: 0x005A1730
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" char DAT_0074D7E4[],DAT_0074DD50[];
+struct V {float x,y,z;};
+struct Class_005611D0 { int a,mode,n;float f; Class_005611D0(); };
+struct Class_005611F0 : Class_005611D0 { ~Class_005611F0(); };
+struct File {
+ bool sub_00563210(char*,char*,int,float,bool,bool);
+ bool sub_00562FB0(int,V,bool,int,float,float,int);
+ void sub_00561290(int,Class_005611F0*);
+};
+struct Drive {
+ File* sub_0055EFB0();
+ bool sub_0055F0C0();
+ void sub_00560E90(bool);
+};
+extern "C" Drive* DAT_008251A8;
+extern "C" int DAT_00825A78;
+void sub_005A1730() {
+ Drive* drive=DAT_008251A8;
+ File* file=drive->sub_0055EFB0();
+ int port=DAT_00825A78;
+ Class_005611F0 opt;
+ opt.mode=1;opt.n=3;opt.f=2.0f;
+ V pos;pos.z=0;pos.x=0;pos.y=2;
+ if(drive->sub_0055F0C0()) drive->sub_00560E90(false);
+ if(file->sub_00563210(DAT_0074D7E4,DAT_0074DD50,0,1.0f,true,true) &&
+ file->sub_00562FB0(port,pos,true,0,8.0f,-1.0f,0)) {
+  file->sub_00561290(0,&opt);
+  file->sub_00561290(1,&opt);
+  drive->sub_00560E90(true);
+ }
 }
 
 // ============================================================================
@@ -335479,6 +345510,108 @@ void Class_005A6830::sub_005A6830(bool a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_005A6890 = HUDManager2::ToggleModal (0x005A6890, 337 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Starts or completes a requested interface transition, coordinating visibility, queued elements, and shared display flags.
+// ============================================================================
+// bin: pc
+// va: 0x005A6890
+// what: Starts or completes a requested interface transition, coordinating visibility, queued elements, and shared display flags.
+// tool: claude-haiku
+// how: read
+
+extern "C" __declspec(dllimport) int __cdecl sprintf(char *, const char *, ...);
+extern "C" char DAT_0074E7B4[];
+
+struct Unk_005A6890 {
+    char pad_00[0x60];
+    unsigned char f60;
+    char pad_61[0x3B];
+    int f9C;
+};
+
+struct Object {
+    bool sub_005A3E90(int, int);
+};
+
+class Class_005A6890 {
+  public:
+    void sub_005A6890(int id, int arg2);
+    void sub_005A51C0();
+    Unk_005A6890 *sub_005A52B0(int);
+    void sub_005A5540(int);
+    void sub_005A5870(int, int, int);
+    void sub_005A59E0(char *, int, int);
+    void sub_005A6310();
+    void sub_005A6740();
+    char m_pad00[0x38];
+    int m_Field38;
+    int m_Field3C;
+    char m_pad40[0x8];
+    int m_Field48;
+    int m_Field4C;
+    char m_pad50[0x8];
+    unsigned char m_Field58;
+};
+
+void Class_005A6890::sub_005A6890(int id, int arg2) {
+    char buf[32];
+    unsigned char flags = m_Field58;
+    unsigned char value = (flags >> 6) & 1;
+
+    if (value == 0 || id == m_Field48) {
+        if (value == 1) {
+            if ((flags & 0x80) == 0) {
+                Object *o = (Object *)sub_005A52B0(m_Field48);
+                if (o->sub_005A3E90(2, 0)) {
+                    m_Field58 |= 0x80;
+                    return;
+                }
+            }
+            if ((m_Field58 & 0x80) != 0 && (sub_005A52B0(m_Field48)->f60 & 8) != 0) {
+                return;
+            }
+            m_Field58 &= 0xBF;
+            unsigned char al = m_Field58;
+            m_Field48 = -1;
+            if (m_Field4C == -1) {
+                Unk_005A6890 *p = sub_005A52B0(27);
+                if (p == 0 || p->f9C != 1) {
+                    sub_005A51C0();
+                }
+                m_Field58 &= 0x7F;
+                if ((m_Field58 & 1) != 0) {
+                    if (p != 0 && (p->f60 & 8) != 0) {
+                        return;
+                    }
+                    sub_005A6310();
+                    sub_005A5540(1);
+                    return;
+                }
+                sub_005A6740();
+                return;
+            }
+            m_Field58 = al | 0x80;
+            return;
+        }
+        if (id != 0x4c) {
+            sprintf(buf, DAT_0074E7B4, id);
+            sub_005A59E0(buf, arg2, 0);
+        }
+        m_Field58 = (m_Field58 & 0x3F) | 0x40;
+        m_Field48 = id;
+        if ((m_Field58 & 1) != 0) {
+            if (m_Field38 != m_Field3C) {
+                if ((sub_005A52B0(id)->f60 & 4) != 0) {
+                    return;
+                }
+            }
+            sub_005A5870(id, 0, 0);
+        }
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_005A69F0 (0x005A69F0, 47 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Probably sets a pending selection, or toggles the HUD modal when the first selection is unset.
@@ -337559,6 +347692,61 @@ Class_005A9A50::~Class_005A9A50()
 }
 
 // ============================================================================
+// [VERIFIED] sub_005A9D20 (0x005A9D20, 703 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Moves a point horizontally and, if it lies outside all three allowed radii, clamps it to a selected boundary and reports acceptance.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005A9D20.cpp --va 0x005A9D20 --bin pc --match sub_005A9D20@Obj
+// bin: pc
+// what: Moves a point horizontally and, if it lies outside all three allowed radii, clamps it to a selected boundary and reports acceptance.
+// va: 0x005A9D20
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" double sqrt(double);
+struct V{
+ float x,y,z;
+ void sub_00660640();
+ V* sub_004018E0(V*,const V&);
+ __forceinline V(){}
+ __forceinline V& operator=(const V& b){x=b.x;y=b.y;z=b.z;return *this;}
+ __forceinline V(float a,float b,float c):x(a),y(b),z(c){}
+ __forceinline V operator+(const V& b)const{return V(x+b.x,y+b.y,z+b.z);}
+ __forceinline V operator*(float s)const{return V(x*s,y*s,z*s);}
+ __forceinline void sub(const V& a,const V& b){x=a.x-b.x;y=a.y-b.y;z=a.z-b.z;}
+ __forceinline float length()const{return (float)sqrt(x*x+y*y+z*z);}
+};
+extern "C" V* sub_004015A0(V*,const V&,float);
+struct Obj{
+ char pad[0xec];V p,q,r;char gap[0xc];float rp,rq,rr;char gap2[0x38];bool flag;
+ bool sub_005A9D20(V&,const V&);
+};
+bool Obj::sub_005A9D20(V& pos,const V& delta){
+ pos.x+=delta.x;pos.z+=delta.z;
+ p.y=pos.y;q.y=pos.y;r.y=pos.y;
+ V a,b,c;
+ a.sub(pos,p);b.sub(pos,q);c.sub(pos,r);
+ float la=a.length(),lb=b.length(),lc=c.length();
+ if(la>rp && lb>rq && lc>rr){
+  if(lc<la && lc<lb){
+   c.sub_00660640();
+   V scaled,result;
+   pos=*r.sub_004018E0(&result,*sub_004015A0(&scaled,c,rr));
+   pos.y=r.y;
+  } else if(la<lb) {
+   a.sub_00660640();
+   pos=p+a*rp;pos.y=p.y;
+  } else {
+   b.sub_00660640();
+   pos=q+b*rq;pos.y=q.y;
+  }
+  if(flag)return false;
+ }
+ p.y=0.0f;q.y=0.0f;r.y=0.0f;
+ return true;
+}
+
+// ============================================================================
 // [VERIFIED] sub_005AA330 = MapHUD2::DeactivateMaxiMap (0x005AA330, 124 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Probably triggers a one-time event when conditions match: runs a script, sets its state, and notifies two linked objects.
@@ -337635,6 +347823,164 @@ void Obj::sub_005AB800(bool flag){
  pos.y=height;
  if(flag)sub_005A9750(pos,0,0,true);
  else sub_005A9750(pos,0.025f,5.0f,true);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005AB890 (0x005AB890, 702 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates the player's map display, fits its rectangle to the screen, resolves its resource, and sets the target and camera view.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005AB890.cpp --va 0x005AB890 --bin pc --match sub_005AB890@Obj
+// bin: pc
+// what: Updates the player's map display, fits its rectangle to the screen, resolves its resource, and sets the target and camera view.
+// va: 0x005AB890
+// tool: gpt-6.1-sol
+// how: read
+
+struct V{float x,y,z;V& operator=(const V& b){x=b.x;y=b.y;z=b.z;return *this;}};
+struct Matrix{char pad[0x20];V pos;V& Position(){return pos;}};
+struct Camera{virtual void f0();virtual void f1();virtual void f2();virtual void f3();virtual void f4();virtual void f5();virtual void f6();virtual void f7();virtual void f8();virtual void f9();virtual void f10();virtual void f11();virtual void f12();virtual void f13();virtual void f14();virtual void f15();virtual Matrix* MatrixGet();};
+struct Cameras{Camera* sub_0055EFA0();};
+extern "C" Cameras* sub_0055F0D0();
+struct Player{char pad[0x54];V dir;int pad60;V pos;};
+extern "C" Player* DAT_00825A78;
+struct Resource{char pad[0xdc];V pos;};
+struct Attachment{char pad[0x34];void* resource;};
+struct Item{virtual void f0();virtual void f1();virtual void f2();virtual void f3();virtual void f4();virtual void f5();virtual void f6();virtual void f7();virtual void f8();virtual void f9();virtual void f10();virtual void f11();virtual void f12();virtual void f13();virtual void f14();virtual void f15();virtual void f16();virtual void Enable(int);virtual void f18();virtual void f19();virtual void f20();virtual void f21();virtual void f22();virtual void f23();virtual void f24();virtual void f25();virtual void f26();virtual void f27();virtual void f28();virtual void f29();virtual void f30();virtual void f31();virtual void f32();virtual void Size(short,short);virtual void GetSize(short*,short*);virtual void Position(short,short);virtual void GetPosition(short*,short*);char pad4[0x28];Attachment* attachment;};
+extern "C" char DAT_007BD8F0[],DAT_007BD8D4[],DAT_00736224[],DAT_0074F300[],DAT_0074F2FC[];
+extern "C" void* sub_007027CC(void*,long,void*,void*,int);
+extern "C" int sub_00438F30(int),sub_00438F50(int);
+struct Filter{void* vt;Filter():vt(DAT_0074F2FC){}};
+struct Collection{virtual void a();virtual void b();virtual void c();virtual void d();virtual void* Find(Filter*,unsigned);};
+extern "C" Collection* sub_0047E710(const char*);
+extern "C" unsigned sub_006DC230(const char*,int);
+extern "C" void sub_005ADF80(Resource*,const V*,const V*,const V*);
+inline int Clamp(int x,int lo,int hi){if(x<lo||x>hi)return x>hi?hi:lo;return x;}
+struct Obj{
+ char pad[0x64];Resource* resource;char pad68[8];Item* output;Item* display;char pad78[0x10];short w,h,x,y;char pad90[0xc];int mode;char pada0[0x1c];V pos,dir,target,camera;char padec[0x60];bool fixed;
+ Item* sub_005AC0C0();void sub_005AB890(int);
+};
+void Obj::sub_005AB890(int arg){
+ Item* item=sub_005AC0C0();
+ Player* player=DAT_00825A78;
+ if(player){
+  pos=player->pos;dir=player->dir;
+  if(fixed){camera.x=0;camera.y=0;camera.z=1000.0f;}
+  else camera=sub_0055F0D0()->sub_0055EFA0()->MatrixGet()->Position();
+ }
+ if(item){
+  display->Enable(1);
+  void* p=item->attachment?item->attachment->resource:0;
+  resource=(Resource*)sub_007027CC(p,0,DAT_007BD8D4,DAT_007BD8F0,0);
+  if(mode==1)target=resource->pos;
+  item->GetPosition(&x,&y);
+  item->GetSize(&w,&h);
+  int width=sub_00438F30(1);sub_00438F50(1);
+  x=Clamp(x,0,width);y=Clamp(y,0,480);w=Clamp(w,0,width-x);h=Clamp(h,0,480-y);
+  output->Size(w,h);output->Position(x,y);
+ }else{
+  w=34;h=45;y=90;x=90;
+  if(!resource){
+   Collection* c=sub_0047E710(DAT_00736224);
+   unsigned key=sub_006DC230(DAT_0074F300,0);
+   void* p=c->Find(&Filter(),key);
+   if(!p)return;
+   resource=(Resource*)sub_007027CC(p,0,DAT_007BD8D4,DAT_007BD8F0,0);
+  }
+ }
+ V down={0,-1,0};
+ sub_005ADF80(resource,&target,&down,&camera);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005ABB50 = MapHUD2::UpdateMaxiMap (0x005ABB50, 779 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances interface opening, closing, and movement states, freeing resources and running queued commands when closing finishes.
+// ============================================================================
+// bin: pc
+// va: 0x005ABB50
+// what: Advances interface opening, closing, and movement states, freeing resources and running queued commands when closing finishes.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" {
+extern char DAT_0074F370[],DAT_0074EFEC[],DAT_0074F340[],DAT_007352C0[],DAT_0074F324[],DAT_0074F310[];
+extern int DAT_00827518;
+void __cdecl sub_004F2510(int);
+void* __cdecl sub_00444540(const char*,int);
+void __cdecl sub_00491A70(const char*,const char*);
+void __cdecl OperatorDelete(void*);
+void __cdecl sub_005AD750(int);
+bool __cdecl sub_005AE240(void*,void*,float,float);
+}
+namespace Con {void __cdecl evaluate(const char*,int,int,int,int);}
+struct Mover{virtual void v0();bool sub_005DAE30();void sub_005DBEB0(int,bool);};
+struct Widget{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void enable(bool);};
+struct Heap{void sub_004073F0();void sub_0055C110();};
+struct Item{void sub_004310C0();};
+extern "C" Item* __stdcall sub_00430570(int,void*,int);
+struct Service{void sub_004F7630(int,int);};
+extern "C" Service*DAT_00823508;
+struct FlagObj{char pad[0x60];unsigned char flags;};
+struct UI{char pad[0x59];unsigned char flags;void sub_005A6310();void sub_005A5540(bool);FlagObj*sub_005A52B0(int);};
+extern "C" UI*DAT_00827508;
+struct Root{
+ virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void label(const char*,float);virtual void finish();
+ char pad4[0x60];void*p64;char pad68[4];Widget*w6c;char pad70[0x24];void*p94;int state,count;char pada0[0xc];
+ Mover*left,*right;Heap*heap;char padb8[0x58];char data110[0x3c];bool f14c;char pad14d[7];float time,rate,limit;bool moving,done;char pad162[6];int id;void*p16c;char*script;
+ void sub_005ABB50(char*);void sub_005A8CD0(bool);void sub_005AB800(bool);void sub_005AACB0();void sub_005AB890(char*);void sub_005AA630(char*);
+};
+void Root::sub_005ABB50(char*arg){
+ left->v0();right->v0();
+ if(state==1){
+ label(DAT_0074F370,-1.0f);
+ if(!left->sub_005DAE30()&&!right->sub_005DAE30()){
+ sub_004F2510(1);
+ state=0;done=false;
+ p94=sub_00444540(DAT_0074EFEC,0);
+ sub_005A8CD0(true);sub_005AB800(true);
+ if(id!=-1){
+ DAT_00823508->sub_004F7630(5,DAT_00827518);
+ sub_00430570(id,p16c,0)->sub_004310C0();
+ id=-1;p16c=0;
+ }
+ }
+ }else if(state==2){
+ label(DAT_0074F340,-1.0f);
+ done=false;
+ if(!moving){
+ if(!left->sub_005DAE30()&&!right->sub_005DAE30()){
+ sub_005A8CD0(false);
+ sub_004F2510(1);
+ sub_00491A70(DAT_0074F324,DAT_007352C0);
+ OperatorDelete(left);left=0;
+ OperatorDelete(right);right=0;
+ heap->sub_004073F0();
+ Heap*h=heap;if(h){h->sub_0055C110();OperatorDelete(h);}
+ heap=0;state=0;count=0;
+ Con::evaluate(DAT_0074F310,0,0,0,-1);
+ sub_005AD750(0);
+ w6c->enable(true);
+ p94=0;
+ DAT_00827508->sub_005A6310();
+ DAT_00827508->sub_005A5540(true);
+ DAT_00827508->flags&=0xdf;
+ if(script){Con::evaluate(script,0,0,0,-1);OperatorDelete(script);script=0;}
+ f14c=false;id=-1;p16c=0;
+ if(!(DAT_00827508->sub_005A52B0(28)->flags&8))finish();
+ }
+ }
+ }else{
+ if(done)sub_005AACB0();
+ }
+ if(moving){
+ time+=rate;
+ if(!sub_005AE240(p64,data110,time,limit)){
+ moving=false;done=true;time=0;
+ if(state==2){left->sub_005DBEB0(32,true);right->sub_005DBEB0(32,true);}
+ }
+ }
+ sub_005AB890(arg+8);sub_005AA630(arg+8);
 }
 
 // ============================================================================
@@ -341855,6 +352201,75 @@ Class_005B16D0* Class_005B16D0::sub_005B16D0(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_005B1740 (0x005B1740, 500 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Creates a menu with mode-dependent labels, omits entries blocked by shared settings, and configures its heading and controls.
+// ============================================================================
+// bin: pc
+// va: 0x005B1740
+// what: Creates a menu with mode-dependent labels, omits entries blocked by shared settings, and configures its heading and controls.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Flag {bool value;char pad[3];};
+struct Dummy {
+ Dummy* sub_0043BC60(const char*,int,int,int,int,int,int);
+ void sub_0043B600(const char*,Flag);
+ void sub_0043AD80(const char*);
+ void sub_0043B3C0(const char*,const char*,const char*,int);
+};
+struct Obj {char pad0[0x5c];Dummy* f5c;char pad1[0x3c];unsigned char f9c;void sub_005B1740(int);};
+struct Bf {int sub_00430580(int,int);};
+typedef int (__cdecl*Fmt)(char*,const char*,const char*,int);
+extern "C" {
+ int sub_0043CC30();
+ void* sub_0043CE20(int,int,int);
+ Bf* sub_00430570();
+ const char* sub_004C0D70(const char*);
+ void sub_006DF640(char*,const char*,int);
+ const char* sub_00491A70(const char*,int,int);
+ bool IsNonEmptyNonExcludedName(const char*);
+ extern int DAT_007d4514,DAT_007d4504;
+ __declspec(dllimport) int __cdecl sprintf(char*,const char*,...);
+ extern char DAT_0072fc64[],DAT_0074e030[],DAT_0074ce34[],DAT_00750098[];
+ extern char DAT_007500e4[],DAT_0074cee8[],DAT_007500c4[],DAT_0074ced4[];
+ extern char DAT_00750068[],DAT_00750078[],DAT_00750088[];
+}
+namespace Con {const char* evaluate(const char*,bool,int,int,int);}
+void Obj::sub_005B1740(int n){
+ void* p=sub_0043CE20(0x270,sub_0043CC30(),DAT_007d4514);
+ Dummy* r;
+ if(p)r=((Dummy*)p)->sub_0043BC60(DAT_0072fc64,DAT_007d4504,n,0,0,1,0);
+ else r=0;
+ f5c=r;
+ int mode=f9c?1:2;
+ bool bl=sub_00430570()->sub_00430580(0x97,0)>0;
+ bool c=IsNonEmptyNonExcludedName(Con::evaluate(DAT_0074e030,0,0,0,-1));
+ char L40[32],L20[32],buf[32];
+ if(f9c){
+ sub_006DF640(L40,sub_004C0D70(DAT_007500e4),32);
+ sub_006DF640(L20,sub_004C0D70(DAT_0074cee8),32);
+ }else{
+ sub_006DF640(L40,sub_004C0D70(DAT_007500c4),32);
+ sub_006DF640(L20,sub_004C0D70(DAT_0074ced4),32);
+ }
+ for(int i=1;i<=n;++i){
+ Flag f;f.value=i==1;
+ if(bl){
+ if(f9c){if(i==4)continue; if(i==26)continue; if(i==29)continue;}
+ else{if(i==5)continue; if(i==12)continue;}
+ }
+ if(c){if(f9c){if(i==4)continue;}else{if(i==5)continue;}}
+ if(IsNonEmptyNonExcludedName(sub_00491A70(DAT_00750098,mode,i-1))){
+ sprintf(buf,DAT_0074ce34,L20,i);
+ f5c->sub_0043B600(buf,f);
+ }
+ }
+ f5c->sub_0043AD80(L40);
+ f5c->sub_0043B3C0(DAT_00750068,DAT_00750078,DAT_00750088,255);
+}
+
+// ============================================================================
 // [VERIFIED] sub_005B1940 (0x005B1940, 184 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Checks selection readiness and a scripted numeric result, runs a selected action or stores its identifiers, and invokes a follow-up.
@@ -342027,6 +352442,80 @@ void Class_005B1A00::sub_005B1A00()
     }
 L_3F:
     ;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005B1A50 (0x005B1A50, 497 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Refreshes the selected item's text, count, availability indicators, and five numeric controls from its stored properties.
+// ============================================================================
+// bin: pc
+// va: 0x005B1A50
+// what: Refreshes the selected item's text, count, availability indicators, and five numeric controls from its stored properties.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Dyn {
+    void* sub_005DBF70(); virtual void s0(); virtual void s1(float); virtual void s2(); virtual void s3(const char*);
+    virtual void s4(); virtual void s5(); virtual void s6(); virtual void* s7();
+    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+    virtual void s16(); virtual void s17(bool); virtual void s18(); virtual void s19();
+    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
+    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
+    virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31();
+    virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
+    virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(const char*,int,int);
+};
+struct Info { char p[8]; int a8; int ac; };
+
+extern "C" void* __fastcall sub_005DBF70(void*);
+extern "C" const char* __cdecl sub_00491A70(const char*,...);
+extern "C" const char* __cdecl sub_00431600();
+extern "C" float __cdecl sub_004C0880(const char*);
+extern "C" const char* __cdecl sub_00437A40(int,const char*,const char*);
+extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+extern "C" char DAT_007501CC[],DAT_00750128[],DAT_007501A4[],DAT_0075017C[],DAT_00750154[],DAT_0072FC64[],DAT_0074C928[];
+
+struct Self {
+    char pad0[0x6c];
+    Dyn* f6c;
+    char pad1[0x120 - 0x70];
+    Dyn* f120;
+    Dyn* f124;
+    Dyn* f128;
+    Dyn* f12c;
+    Dyn* f130;
+    Dyn* f134;
+    Dyn* f138[5];
+    void sub_005B1A50();
+};
+
+void Self::sub_005B1A50(){
+if(f120)f120->s17(false);
+if(!f6c->sub_005DBF70())return;
+Info* info=(Info*)f6c->s7();
+int b=info->ac,p=info->a8;
+if(f124)f124->s39(sub_00491A70(DAT_007501CC,b,p),0,0);
+f120->s17(true);
+{
+int r=atoi(sub_00491A70(DAT_00750128,b,p));
+if(f130)f130->s17(false);
+if(f12c)f12c->s17(false);
+if(f134)f134->s17(r==-1);
+if(r>-1&&f12c&&f130){
+int t=atoi(sub_00491A70(DAT_007501A4,b,p));
+f130->s17(t>0);
+f130->s39(sub_00437A40(t,DAT_0074C928,DAT_0072FC64),0,1);
+const char* str=sub_00491A70(DAT_0075017C,b,p);
+f12c->s17(true);
+f12c->s39(str,0,0);
+}
+}
+if(f128)f128->s3(sub_00431600());
+for(int i=0;i<5;++i){
+if(f138[i]){float v=sub_004C0880(sub_00491A70(DAT_00750154,b,p,i));f138[i]->s1(v);}
+}
 }
 
 // ============================================================================
@@ -343029,6 +353518,46 @@ int Class_005B2690::sub_005B2690() {
 }
 
 // ============================================================================
+// [VERIFIED] sub_005B2700 (0x005B2700, 238 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Creates a menu from the stored records, formats each record's name, selects the first item, and configures the menu controls.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005B2700.cpp --va 0x005B2700 --bin pc --match sub_005B2700@Self
+// bin: pc
+// what: Creates a menu from the stored records, formats each record's name, selects the first item, and configures the menu controls.
+// va: 0x005B2700
+// tool: gpt-6-astra
+// how: read
+
+extern "C" void* __cdecl sub_0043CE20(unsigned,int);
+extern "C" char DAT_007504E4[],DAT_007504D0[],DAT_007504BC[],DAT_007504A8[],DAT_00750494[];
+extern "C" int DAT_007d4504;
+extern "C" __declspec(dllimport) int __cdecl sprintf(char*,const char*,...);
+struct Record { int name; double d; char pad[104]; };
+struct List { Record* begin; Record* end; };
+inline void* operator new(unsigned n,int tag){return sub_0043CE20(n,tag);}
+struct Class_0043BC60 {
+ char pad[624];
+ Class_0043BC60(const char*,int,int,int,int,int,int);
+ void sub_0043B600(const char*,bool);
+ void sub_0043B3C0(const char*,const char*,const char*,int);
+};
+typedef Class_0043BC60 Menu;
+struct Self { char pad[104]; List* list; char pad6c[56]; Menu* menu; void sub_005B2700(); };
+void Self::sub_005B2700() {
+ int count=list->end-list->begin;
+ Menu* p=new(22) Menu(DAT_007504E4,DAT_007d4504,count,0,0,1,0);
+ menu=p;
+ for(int i=0;i<count;++i) {
+  Record rec=list->begin[i];
+  char text[32];
+  sprintf(text,DAT_007504D0,rec.name);
+  menu->sub_0043B600(text,i==0);
+ }
+ menu->sub_0043B3C0(DAT_00750494,DAT_007504A8,DAT_007504BC,255);
+}
+
+// ============================================================================
 // [VERIFIED] sub_005B27F0 (0x005B27F0, 219 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Advances menu open and close states, toggles a widget and shared flag, runs console commands, and waits for an activity counter.
@@ -343378,6 +353907,115 @@ void Class_005B2A30::sub_005B2A30()
     }
     sub_005B0E10();
     sub_005B0B70();
+}
+
+// ============================================================================
+// [VERIFIED] sub_005B2B40 (0x005B2B40, 460 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Rebuilds a six-slot interface group and its available data bindings, then resets and scales the related controls.
+// ============================================================================
+// bin: pc
+// va: 0x005B2B40
+// what: Rebuilds a six-slot interface group and its available data bindings, then resets and scales the related controls.
+// tool: gpt-6.1-sol
+// how: read
+
+struct VT {
+  virtual void f0(int);
+  virtual void f1(int);
+  virtual void f2();
+  virtual void f3();
+  virtual void f4(float);
+  virtual void f5();
+  virtual void f6();
+  virtual void* f7();
+};
+struct H {
+  void* sub_005C60A0(void* p);
+  int sub_005B0FF0(int x,int y,int z);
+  int sub_005B1210(void* m8, int i);
+  void sub_005C50B0(int r);
+  void sub_005C51E0(int r);
+  void sub_005C4980();
+  void* sub_0058E810(int x);
+  void sub_005C5ED0();
+  void sub_005C5320();
+};
+struct Self {
+  char p0[0x6c];
+  VT* m6c;
+  VT* m70;
+  char p1[0x98 - 0x74];
+  VT* m98;
+  VT* m9c;
+  int ma0;
+  unsigned long ma4;
+  void sub_005B2B40();
+};
+
+extern "C" void* DAT_007D4514;
+extern "C" void* DAT_0072F1F0;
+extern "C" char DAT_0075061C;
+extern "C" char DAT_00750608;
+extern "C" char DAT_007505F4;
+extern "C" char DAT_007505E0;
+extern "C" char DAT_007505CC;
+extern "C" char DAT_007505B0;
+extern "C" char DAT_00750594;
+extern "C" void* sub_0043CC30(void* a);
+extern "C" void* sub_0043CE20(int size, void* p);
+extern "C" void* sub_00491A70(const char* fmt, void* m8);
+extern "C" const void* sub_004C0D70(const char* fmt, int k);
+extern "C" int sub_00438F20(const void* x);
+
+void Self::sub_005B2B40()
+{
+  void* p;
+  void* q;
+  void* obj;
+  int n;
+  int i;
+
+  if (m70) {
+    m70->f0(1);
+    m70 = 0;
+  }
+  p = sub_0043CC30(DAT_007D4514);
+  void* a = sub_0043CE20(0x44, p);
+  m70 = (VT*)(a ? ((H*)a)->sub_005C60A0(p) : 0);
+  obj = m6c->f7();
+  n = ((int(__cdecl*)(void*))DAT_0072F1F0)(sub_00491A70(&DAT_0075061C, *(void**)((char*)obj + 8)));
+  q = (char*)m70 + 0x14;
+  for (i = 0; i < 6; i++) {
+    if (q) {
+      void* b = sub_0043CE20(0x3c, p);
+      int r;
+      if (b) {
+        r = ((H*)b)->sub_005B0FF0(
+sub_00438F20(sub_004C0D70(&DAT_007505E0, i + 1)),
+sub_00438F20(sub_004C0D70(&DAT_007505F4, i + 1)),
+sub_00438F20(sub_004C0D70(&DAT_00750608, i + 1)));
+      } else {
+        r = 0;
+      }
+      ((H*)q)->sub_005C50B0(r);
+    }
+    if (i < n) {
+      void* c = sub_0043CE20(0x10, p);
+      int r2 = c ? ((H*)c)->sub_005B1210(*(void**)((char*)obj + 8), i) : 0;
+      ((H*)m70)->sub_005C51E0(r2);
+    }
+  }
+  H* current=(H*)((char*)m70+0x14);
+  ((H*)current->sub_0058E810(sub_00438F20(&DAT_007505CC)))->sub_005C4980();
+  ((H*)q)->sub_005C5ED0();
+  ((H*)m70)->sub_005C5320();
+  m98->f1(0);
+  m9c->f1(0);
+  m98->f4(1.5f);
+  m9c->f4(1.4f);
+  ma0 = sub_00438F20(&DAT_007505B0);
+  ma4 = sub_00438F20(&DAT_00750594);
 }
 
 // ============================================================================
@@ -348344,6 +358982,115 @@ void LockerWeaponHUD::sub_005BBBD0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_005BC450 (0x005BC450, 914 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Processes a purchase or refill from the selected list, checks funds and eligibility, updates quantities and money, and refreshes the display.
+// ============================================================================
+// bin: pc
+// va: 0x005BC450
+// what: Processes a purchase or refill from the selected list, checks funds and eligibility, updates quantities and money, and refreshes the display.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" {
+extern char DAT_00751F58,DAT_00751908,DAT_00751F40,DAT_00751AB0,DAT_00751F18,DAT_00751998,DAT_00751E2C,DAT_00751A88,DAT_007519C0,DAT_007519B8,DAT_00751E9C,DAT_00751F08,DAT_00751A6C;
+const char* __cdecl sub_00491A70(const char*,...);
+void __cdecl sub_00431630(int);
+void __cdecl sub_004A4500(const char*);
+void __cdecl FrontendPlaySound(const char*);
+__declspec(dllimport) int __cdecl atoi(const char*);
+}
+struct Entry {char p[12];int id,cost,quantity;char p18[8];int increment;char p24[8];char flag;};
+#define V(n) virtual void v##n();
+struct List {
+ V(0) V(1) V(2) virtual void step(int,const char*); V(4) V(5) V(6) virtual Entry* selected();virtual Entry* at(int);
+ char p24[0x28-4];int first;char p2c[12];int last;
+ int sub_005DBF70();void sub_005C5320();
+};
+struct Self {
+ V(0) V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9)
+ V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17) V(18) V(19)
+ V(20) V(21) V(22) V(23) V(24) V(25) V(26) V(27) V(28) V(29)
+ V(30) V(31) V(32) V(33) V(34) V(35) V(36) V(37) V(38) V(39)
+ V(40) V(41) V(42) V(43) V(44) V(45) V(46) V(47) V(48) V(49)
+ V(50) V(51) V(52) V(53) V(54) V(55) V(56) V(57) V(58) V(59) V(60)
+ virtual void select(int);virtual void refresh();
+ char p4[0xbc-4];List* lists[2];char pc4[0xe4-0xc4];int money;char pe8[16];int index;char changed;
+ bool sub_005BB550(Entry*,int,int);void sub_005B96A0();void sub_005BC450();
+};
+void Self::sub_005BC450(){
+ if(index==0){
+  if(lists[0]->sub_005DBF70()<=0){
+   sub_004A4500(&DAT_00751A6C);
+   return;
+  }
+  Entry* entry=lists[index]->selected();
+  if(money<entry->cost)return;
+  if(entry->flag){
+   sub_00491A70(&DAT_00751F58,0,entry->id);
+   sub_00431630(-entry->cost);
+   money-=entry->cost;
+   int count=lists[0]->last+lists[0]->first-1;
+   select(0);
+   lists[0]->sub_005C5320();
+   for(;count>0;--count)lists[0]->step(1,&DAT_00751908);
+   select(1);
+   lists[1]->sub_005C5320();
+   FrontendPlaySound(&DAT_00751F40);
+   changed=1;
+   sub_005B96A0();
+   refresh();
+   return;
+  }
+  if(!sub_005BB550(entry,1,0)){
+   sub_004A4500(&DAT_00751A6C);
+   return;
+  }
+  sub_00491A70(&DAT_00751F18,1,entry->id,&DAT_00751AB0,1);
+  if(!atoi(sub_00491A70(&DAT_00751998,1,entry->id,&DAT_00751E2C)))
+   sub_00491A70(&DAT_00751A88,1,entry->id,&DAT_00751E2C,entry->increment);
+  sub_00431630(-entry->cost);
+  money-=entry->cost;
+  select(1);
+  lists[1]->sub_005C5320();
+  int i=0;
+  Entry* other=lists[1]->at(0);
+  while(other->id!=entry->id){
+   lists[1]->step(1,&DAT_00751908);
+   ++i;
+   if(i<lists[1]->sub_005DBF70())other=lists[1]->at(i);
+  }
+  FrontendPlaySound(&DAT_00751F40);
+  changed=1;
+  sub_005B96A0();
+  refresh();
+ }else if(index==1){
+  Entry* entry=lists[1]->selected();
+  if(lists[index]->sub_005DBF70()<=0 || entry->increment==-1 || !sub_005BB550(entry,1,1)){
+   sub_004A4500(&DAT_00751A6C);
+   return;
+  }
+  int value0=atoi(sub_00491A70(&DAT_007519C0,index,entry->id));
+  int value1=atoi(sub_00491A70(&DAT_00751998,index,value0,&DAT_007519B8));
+  if(money<value1)return;
+  sub_00431630(-value1);
+  money-=value1;
+  int value2=atoi(sub_00491A70(&DAT_00751E9C,index,entry->id,1));
+  entry->quantity+=entry->increment;
+  if(entry->quantity>value2)entry->quantity=value2;
+  sub_00491A70(&DAT_00751A88,index,entry->id,&DAT_00751E2C,entry->quantity);
+  int count=lists[1]->last+lists[1]->first;
+  select(1);
+  lists[1]->sub_005C5320();
+  for(;count>0;--count)lists[1]->step(1,&DAT_00751908);
+  FrontendPlaySound(&DAT_00751F08);
+  changed=1;
+  sub_005B96A0();
+  refresh();
+ }
+}
+
+// ============================================================================
 // [VERIFIED] sub_005BC8F0 (0x005BC8F0, 447 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Builds either a 108-entry list or thirteen parent entries with selected mapped children, then updates the count and layout.
@@ -352253,6 +363000,51 @@ template <> ConcreteClassRep<DistanceBubble>::ConcreteClassRep(const char* name,
     m_Field18 = 0;
     m_Field28 = 9;
     sub_00495680(this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005C11D0 = SlotMachineHUD::SlotMachineHUD (0x005C11D0, 240 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructs the object with default fields, stores results from two setup calls, and invokes a named operation with a value of 500.
+// ============================================================================
+// bin: pc
+// va: 0x005C11D0
+// what: Constructs the object with default fields, stores results from two setup calls, and invokes a named operation with a value of 500.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005C11D0.cpp --va 0x005C11D0 --bin pc --match '??0S@@QAE@HH@Z'
+
+extern "C" {
+extern char DAT_00752814, DAT_0074C874;
+int __cdecl sub_00431600() throw(...);
+struct Request;
+int __cdecl sub_0049C3D0(Request*) throw(...);
+int __cdecl sub_0049BE20(const char*) throw(...);
+void __cdecl sub_0049BF00(int,int,int,int,int) throw(...);
+}
+struct Request {char enabled;int kind;};
+struct Class_005AF710 {
+ char pad[0x28];
+ Class_005AF710(int a,int b){sub_005AF6D0(a,b);}
+ void sub_005AF6D0(int,int);
+ ~Class_005AF710();
+};
+struct S:Class_005AF710 { S(int,int); };
+#define AT(T,o) (*(T*)((char*)this+(o)))
+S::S(int a,int b):Class_005AF710(a,b) {
+ AT(void*,0)=&DAT_00752814;
+ AT(char,0x2c)=0;
+ AT(int,0x30)=0;AT(int,0x34)=0;AT(int,0x38)=0;AT(int,0x3c)=0;
+ AT(int,0x40)=0;AT(int,0x44)=0;AT(int,0x48)=0;
+ AT(int,0x50)=0;AT(int,0x54)=50;AT(char,0x58)=0;
+ AT(int,0x5c)=0;AT(int,0x64)=0;AT(int,0x68)=0;AT(int,0x6c)=0;
+ AT(int,0x70)=0;AT(int,0x74)=0;AT(int,0x78)=1;AT(int,0x7c)=1;AT(int,0x80)=1;
+ AT(char,0x84)=0;AT(char,0x85)=0;AT(char,0x86)=0;
+ AT(int,0x50)=sub_00431600();
+ Request r;
+ r.kind=2;r.enabled=1;
+ AT(int,0x28)=sub_0049C3D0(&r);
+ sub_0049BF00(sub_0049BE20(&DAT_0074C874),500,0,3,0);
 }
 
 // ============================================================================
@@ -357655,6 +368447,87 @@ void Unk_005C9BA0::sub_005C9BA0() {
 }
 
 // ============================================================================
+// [VERIFIED] sub_005C9DC0 (0x005C9DC0, 343 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Refreshes interface values and visibility from shared counters and displays the signed difference between two totals.
+// ============================================================================
+// bin: pc
+// va: 0x005C9DC0
+// what: Refreshes interface values and visibility from shared counters and displays the signed difference between two totals.
+// tool: claude-haiku
+// how: read
+
+struct VA {
+  virtual void s0(); virtual void s1(); virtual void s2(int); virtual void s3(int);
+  virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+  virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
+  virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+  virtual void s16(); virtual void s17(int); virtual void s18(); virtual void s19();
+  virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
+  virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
+  virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31();
+  virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
+  virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(int, int, int);
+  int sub_00438190(int);
+  void sub_005DB220(int, float, float, int);
+};
+
+struct Ctx { int sub_00430580(int, int); };
+
+extern "C" void* __cdecl sub_00430570(void);
+extern "C" void* __cdecl sub_00438F20(void*);
+extern "C" int __cdecl sub_00437A40(int, int, int);
+extern "C" char DAT_0074cf2c;
+extern "C" char DAT_0072fc64;
+extern "C" char DAT_00733a08;
+extern "C" char DAT_00754860;
+
+struct Self {
+  char raw[0x100];
+  void sub_005C9DC0();
+  void sub_005CAA20();
+};
+
+#define FPV(T,o) (*(T*)((char*)this + (o)))
+
+void Self::sub_005C9DC0() {
+  if (FPV(VA*, 0x74)) {
+    Ctx* ebx = (Ctx*)sub_00430570();
+    int eax = ebx->sub_00430580(0x11, 0);
+    if (eax > 0) {
+      if (FPV(VA*, 0x94)) {
+        FPV(VA*, 0x94)->s39(sub_00437A40(eax, (int)&DAT_0074cf2c, (int)&DAT_0072fc64), 0, 1);
+        FPV(VA*, 0x94)->s17(1);
+      }
+      if (FPV(VA*, 0xe0)) {
+        FPV(VA*, 0xe0)->sub_00438190(FPV(int, 0xe8));
+        FPV(VA*, 0xe0)->s17(1);
+      }
+      VA* x = (VA*)sub_00438F20(&DAT_00754860);
+      if (x) x->s17(1);
+      int e = ebx->sub_00430580(0x12, 0);
+      FPV(VA*, 0x74)->s3(e);
+      if (FPV(VA*, 0xb8)) {
+        FPV(VA*, 0xb8)->sub_005DB220(0, 200.0f, 200.0f, 0);
+        FPV(VA*, 0xb8)->s2(0);
+      }
+    } else {
+      sub_005CAA20();
+    }
+    int a = ebx->sub_00430580(0x12, 0);
+    int d = a - ebx->sub_00430580(8, 0);
+    const char* s = &DAT_0072fc64;
+    if (d > 0) s = &DAT_0074cf2c;
+    else if (d < 0) s = &DAT_00733a08;
+    if (d != 0) {
+      if (d < 0) d = -d;
+      int r = sub_00437A40(d, (int)s, (int)&DAT_0072fc64);
+      if (FPV(VA*, 0x8c)) FPV(VA*, 0x8c)->s39(r, 0, 1);
+    }
+  }
+}
+
+// ============================================================================
 // [VERIFIED] sub_005CA170 (0x005CA170, 24 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -358039,6 +368912,89 @@ void Class_005CA860::sub_005CA860()
         return;
     }
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_005CA910 (0x005CA910, 269 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances the selected slot, hides related widgets, moves its highlight, resets transition state, and dispatches the next update.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005CA910.cpp --va 0x005CA910 --bin pc --match sub_005CA910@8
+// bin: pc
+// what: Advances the selected slot, hides related widgets, moves its highlight, resets transition state, and dispatches the next update.
+// va: 0x005CA910
+// tool: gpt-6.1-sol
+// how: read
+
+static __forceinline int clampv(int v,int lo,int hi){if(v>=lo && v<=hi)return v;if(v>hi)return hi;return lo;}
+extern "C" char DAT_007547C0[];
+extern "C" char DAT_00754860[];
+extern "C" void* __cdecl sub_00438F20(void* name);
+extern "C" void __fastcall sub_005CA860(void* self);
+extern "C" void __fastcall sub_005CAA20(void* self);
+
+struct VObj {
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+    virtual void s16(); virtual void s17(int a);
+    virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21();
+    virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25();
+    virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29();
+    virtual void s30(); virtual void s31(); virtual void s32();
+    virtual void s33(int a, unsigned short b);
+};
+
+struct Unk_5CA910 {
+    char pad_00[0x94];      /* off 0x0 */
+    VObj* field_94;         /* off 0x94 */
+    char pad_98[0x48];      /* off 0x98 */
+    VObj* field_e0;         /* off 0xe0 */
+    char pad_e4[0x4];       /* off 0xe4 */
+    int field_e8;           /* off 0xe8 */
+    int field_ec;           /* off 0xec */
+    char pad_f0[0x4];       /* off 0xf0 */
+    unsigned char field_f4; /* off 0xf4 */
+};
+
+extern "C" void __fastcall sub_005CA910(Unk_5CA910* self, void* dummy) {
+    int values[8];
+    ++self->field_e8;
+    int value = self->field_e8;
+    value = clampv(value, -1, 8);
+    self->field_e8 = value;
+    VObj* obj_94 = self->field_94;
+    if (obj_94) {
+        obj_94->s17(0);
+    }
+    VObj* obj_e0 = self->field_e0;
+    if (obj_e0) {
+        obj_e0->s17(0);
+    }
+    values[4] = 0x74;
+    values[5] = 0x74;
+    values[0] = 0x10e;
+    values[1] = 0xdd;
+    values[2] = 0xba;
+    values[3] = 0x97;
+    values[6] = 0x43;
+    values[7] = 0x43;
+    VObj* highlightPoly = (VObj*)sub_00438F20(DAT_007547C0);
+    if (highlightPoly) {
+        highlightPoly->s33(0xe6, values[self->field_e8]);
+    }
+    VObj* bonus = (VObj*)sub_00438F20(DAT_00754860);
+    if (bonus) {
+        bonus->s17(0);
+    }
+    self->field_ec = -1;
+    if (self->field_e8 == 8) {
+        sub_005CA860(self);
+    } else {
+        sub_005CAA20(self);
+    }
+    self->field_f4 = 0;
 }
 
 // ============================================================================
@@ -367239,6 +378195,144 @@ void Class_005D4190::sub_005D4190(const float *arg0, const float *arg1) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_005D41E0 (0x005D41E0, 704 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets interface widget visibility and colors from the current mode and state, refreshing four values in the detailed display mode.
+// ============================================================================
+// bin: pc
+// va: 0x005D41E0
+// what: Sets interface widget visibility and colors from the current mode and state, refreshing four values in the detailed display mode.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Widget{
+virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8(int);
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17(int);
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual void v24();
+virtual void v25();
+virtual void v26();
+virtual void v27();
+virtual void v28();
+virtual void v29();
+virtual void v30();
+virtual void v31(int,int,int);
+};
+struct Self{void sub_005D4100(void*,void*,void*);void sub_005D41E0();};
+#define FLD(off) (*(void**)((char*)self+(off)))
+#define FBYTE(off) (*((unsigned char*)self+(off)))
+#define FI(off) (*(int*)((char*)self+(off)))
+#define VC1(o,off,a) ((off)==0x20?((Widget*)(o))->v8(a):((Widget*)(o))->v17(a))
+#define VC3(o,off,a,b,c) (((Widget*)(o))->v31(a,b,c))
+void Self::sub_005D41E0(){
+
+    void* self=this;
+    if (FBYTE(0x124) & 0x10) {
+        VC1(FLD(0x74), 0x44, 1);
+        VC1(FLD(0xa0), 0x20, 1);
+        VC1(FLD(0x70), 0x44, 0);
+        VC1(FLD(0x78), 0x44, 0);
+        VC1(FLD(0x7c), 0x44, 0);
+        VC1(FLD(0x8c), 0x44, 0);
+        return;
+    }
+    int t = FI(0xbc);
+    if (t == 7) {
+        VC1(FLD(0x74), 0x44, 0);
+        VC1(FLD(0x70), 0x44, 0);
+        VC1(FLD(0x78), 0x44, 0);
+        VC1(FLD(0x7c), 0x44, 0);
+        VC1(FLD(0x8c), 0x44, 0);
+        return;
+    }
+    if (t == 5) {
+        VC1(FLD(0x74), 0x44, 0);
+        VC1(FLD(0x70), 0x44, 0);
+        VC1(FLD(0x78), 0x44, 1);
+        VC1(FLD(0x7c), 0x44, 0);
+        VC1(FLD(0x8c), 0x44, 0);
+        return;
+    }
+    if (t == 6) {
+        VC1(FLD(0x74), 0x44, 0);
+        VC1(FLD(0x70), 0x44, 0);
+        VC1(FLD(0x78), 0x44, 0);
+        if(FI(0xb8)==3) VC1(FLD(0x7c),0x44,1);
+        else VC1(FLD(0x7c),0x44,0);
+        VC1(FLD(0x8c), 0x44, 0);
+        return;
+    }
+    VC1(FLD(0x74), 0x44, 0);
+    VC1(FLD(0x70), 0x44, 1);
+    VC1(FLD(0x78), 0x44, 0);
+    VC1(FLD(0x7c), 0x44, 0);
+    VC1(FLD(0x8c), 0x44, 0);
+    void** edi = (void**)((char*)self + 0x80);
+    void** ebx = edi;
+    for (int k = 2; k > 0; --k) {
+        VC1(*ebx, 0x44, 0);
+        ++ebx;
+    }
+    switch (FI(0xb8)) {
+    case 4:
+        VC1(FLD(0x68), 0x44, 1);
+        VC1(FLD(0x74), 0x44, 0);
+        VC1(FLD(0x70), 0x44, 0);
+        VC1(FLD(0x78), 0x44, 0);
+        VC1(FLD(0x7c), 0x44, 0);
+        VC1(FLD(0x8c), 0x44, 0);
+        break;
+    case 2:
+        if (FI(0xbc) == 8) break;
+        VC1(*edi, 0x44, 1);
+        VC1(FLD(0x84), 0x44, 1);
+        VC3(FLD(0x84), 0x7c, 200, 200, 200);
+        break;
+    case 3:
+        if (FI(0xbc) == 8) break;
+        VC1(*edi, 0x44, 1);
+        VC1(FLD(0x84), 0x44, 1);
+        VC3(FLD(0x84), 0x7c, 0xc8, 0, 0);
+        for (int i = 0; i < 4; ++i) {
+            sub_005D4100(FLD(0x90 + 4 * i), (char*)self + 0x100 + 4 * i, (char*)self + 0x110 + 4 * i);
+        }
+        VC1(FLD(0x8c), 0x44, 1);
+        break;
+    case 1:
+        if (FI(0xbc) == 8) break;
+        VC1(*edi, 0x44, 1);
+        VC3(*edi, 0x7c, 150, 150, 150);
+        break;
+    case 0:
+        VC1(FLD(0x70), 0x44, 0);
+        break;
+    default:
+        break;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_005D44A0 (0x005D44A0, 163 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -368638,6 +379732,86 @@ void Class_005D60C0::sub_005D60C0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_005D62E0 (0x005D62E0, 692 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Creates the main and optional secondary menus with their resources, or destroys them and clears the related event when closing.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005D62E0.cpp --va 0x005D62E0 --bin pc --match sub_005D62E0@Obj
+// bin: pc
+// what: Creates the main and optional secondary menus with their resources, or destroys them and clears the related event when closing.
+// va: 0x005D62E0
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void* sub_0043CE20(unsigned,int);
+extern "C" void OperatorDelete(void*);
+extern "C" unsigned char DAT_00822C02,DAT_00829E58,DAT_007F5A6C;
+extern "C" int DAT_00829E54;
+extern "C" char DAT_0073894C[],DAT_00756630[],DAT_0075661C[],DAT_00756608[],DAT_007565F4[],DAT_007565E0[],DAT_007565D0[],DAT_007565BC[],DAT_007565AC[],DAT_0075659C[],DAT_0075658C[],DAT_0075657C[],DAT_00756560[],DAT_00735FB4[],DAT_0075654C[];
+extern "C" int sub_00401330(int,int);
+extern "C" __declspec(dllimport) int __cdecl sprintf(char*,const char*,...);
+extern "C" short sub_0047E690(const char*);
+extern "C" int sub_004B4400();
+extern "C" short sub_0047FCE0(const char*,const char*,int);
+extern "C" void sub_006DEA00(char*,const char*,unsigned);
+extern "C" void sub_0047FD90(short,const char*);
+extern "C" void sub_005D5F20();
+extern "C" void sub_0047F3C0(short,void(*)(),int);
+extern "C" void sub_004801D0(short),sub_0047FB70(short);
+extern "C" void* memcpy(void*,const void*,unsigned);
+extern "C" void* memset(void*,int,unsigned);
+struct Menu{
+ Menu* sub_0043BC60(const char*,const char*,int,int,int,int,const char*);
+ void sub_0043B600(const char*,bool);
+ void sub_0043B3C0(const char*,const char*,const char*,int);
+ void sub_0043BDD0();
+};
+__forceinline Menu* Create(int type,int a,const char* label){
+ Menu* p=(Menu*)sub_0043CE20(624,1);
+ if(p)return p->sub_0043BC60(DAT_00756630,DAT_0073894C,type,0,0,a,label);
+ return 0;
+}
+struct Events{void sub_00431160(int,unsigned char,int);};
+extern "C" Events* sub_00430570();
+struct Obj{char pad[0x5c];Menu* menu;char pad60[8];Menu* extra;int val;char pad70[0x18];short group,item;void sub_005D62E0(bool);};
+void Obj::sub_005D62E0(bool close){
+ unsigned char special=DAT_00822C02;
+ if(!menu && !close){
+  DAT_00829E54=0;
+  menu=Create(1,0,0);
+  menu->sub_0043B600(DAT_0075661C,true);
+  menu->sub_0043B3C0(DAT_007565E0,DAT_007565F4,DAT_00756608,255);
+  if(DAT_00829E54!=1){
+   if(!special){
+   extra=Create(3,1,DAT_007565D0);
+   int start=sub_00401330(1,9);
+   for(int i=start;i<start+3;i++){
+    char name[32];sprintf(name,DAT_007565BC,i);
+    extra->sub_0043B600(name,i==1);
+   }
+   extra->sub_0043B3C0(DAT_0075658C,DAT_0075659C,DAT_007565AC,125);val=0;
+  }
+  }
+  if(!special){
+  DAT_00829E58=0;
+  group=sub_0047E690(DAT_0075657C);
+  item=sub_0047FCE0(DAT_0075657C,DAT_0073894C,sub_004B4400());
+  char suffix[2];suffix[0]=DAT_007F5A6C;suffix[1]=0;
+  char path[256];memcpy(path,DAT_00756560,27);memset(path+27,0,229);
+  sub_006DEA00(path,suffix,256);
+  sub_006DEA00(path,DAT_00735FB4,256);
+  sub_0047FD90(item,path);sub_0047FD90(item,DAT_0075654C);
+  sub_0047F3C0(item,sub_005D5F20,0);sub_004801D0(item);
+  }else DAT_00829E58=1;
+ }else if(menu && close){
+  Menu* p=menu;p->sub_0043BDD0();OperatorDelete(p);menu=0;
+  if(!special)sub_0047FB70(group);
+  if(extra){p=extra;p->sub_0043BDD0();OperatorDelete(p);extra=0;}
+  sub_00430570()->sub_00431160(206,0,0);
+ }
+}
+
+// ============================================================================
 // [VERIFIED] sub_005D6760 = ConcreteClassRep<HUDLoadingScreen>::ConcreteClassRep (0x005D6760, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HUDLoadingScreen: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
@@ -369990,6 +381164,135 @@ void Self::sub_005D7DB0(int key) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_005D7EA0 (0x005D7EA0, 718 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Configures a message's text, color, size, position, duration, and up to three animations from its type settings.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005D7EA0.cpp --va 0x005D7EA0 --bin pc --match sub_005D7EA0@Obj
+// bin: pc
+// what: Configures a message's text, color, size, position, duration, and up to three animations from its type settings.
+// va: 0x005D7EA0
+// tool: gpt-6.1-sol
+// how: read
+
+struct Font{int sub_00673EA0();};
+struct Widget{virtual void f0();virtual void f1();virtual void f2();virtual void f3();virtual void f4();virtual void f5();virtual void f6();virtual void f7();virtual void f8();virtual void f9();virtual void f10();virtual void f11();virtual void f12();virtual void f13();virtual void f14();virtual void f15();virtual void f16();virtual void enabled(int);virtual void f18();virtual void f19();virtual void f20();virtual void f21();virtual void f22();virtual void f23();virtual void f24();virtual void f25();virtual void f26();virtual void f27();virtual void f28();virtual void opacity(int);virtual void f30();virtual void color(int,int,int);virtual void f32();virtual void position(short,short);virtual void f34();virtual void size(short,short);virtual void f36();virtual void f37();virtual void f38();virtual void text(const char*,int,int);char pad[0x24];Font*font;int height(){return font->sub_00673EA0();}};
+struct Parent{Parent*sub_005DBED0(int,int);void sub_005DBE20(Widget*,int);};
+struct Anim{Anim*sub_005DAE40(Parent*,int,int);Anim*sub_005DAEA0(Parent*,int,int,int);Anim*sub_005DAF00(Parent*,int,int,int);void sub_005DADC0(int,int,int,int);};
+struct Group{int mode,mask,param,a,b,c;};
+struct Entry{int unused;short x,y,w,h;float duration;Group g[3];unsigned char f58;char pad[3];unsigned char f5c;char pad2[3];};
+struct Flag{char pad[0x60];unsigned char bits;};
+struct Manager{Flag*sub_005A52B0(int);};
+extern "C"{
+ extern Entry DAT_007D6D68[];extern char DAT_007566C8[],DAT_007567E8[];
+ extern Manager*DAT_00827508;
+ const char*sub_004C0D70(const char*,...);
+ Widget*sub_00438F20(const char*);
+ void*sub_0043CE20(unsigned,int);
+ __declspec(dllimport) char* __cdecl strstr(const char*,const char*);
+}
+struct Obj{Widget*widget;int pad[2];int id;Anim*anims[3];Parent*parent;float duration;int pad2[2];int key;short offset;short sub_005D7D30();void sub_005D7160(int,short);void sub_005D7EA0(const char*);};
+void Obj::sub_005D7EA0(const char*name){
+ Entry*e=&DAT_007D6D68[id];
+ widget=sub_00438F20(sub_004C0D70(DAT_007566C8,key));
+ offset=sub_005D7D30();
+ int shift=0;
+ if(id==8){Flag*f=DAT_00827508->sub_005A52B0(22);if(f&&(f->bits&8))shift=-25;}
+ widget->text(name,0,0);
+ if(id>=10&&id<19){if(id<14||id>17)widget->color(100,0,0);else widget->color(255,255,255);}else widget->color(255,255,255);
+ widget->position(e->x,(short)(e->y+offset+shift));
+ widget->size(e->w,e->h);
+ widget->opacity(255);widget->enabled(1);
+ if(id==19)widget->text(name,0,1);else widget->text(name,0,0);
+ short height=e->h;
+ if(widget->height()/height>=3)widget->size(e->w,(short)(e->h-2));
+ if(e->f5c>0||e->f58>0){
+ int amount=(short)shift<0 ? -(short)shift : (short)shift;
+ if((short)amount>0)sub_005D7160(widget->height(),0);
+ else sub_005D7160(widget->height(),offset);
+ }
+ duration=e->duration;
+ if(strstr(name,DAT_007567E8)){duration=20000.0f;return;}
+ if(e->g[0].mode==1&&e->g[1].mode==1&&e->g[2].mode==1)return;
+ Parent*p=(Parent*)sub_0043CE20(0x18,7);
+ Parent*r;if(p)r=p->sub_005DBED0(1,7);else r=0;
+ parent=r;r->sub_005DBE20(widget,3);
+ if(e->g[0].mode!=1){
+ Anim*p=(Anim*)sub_0043CE20(0x3c,7);Anim*r;
+ if(p)r=p->sub_005DAE40(parent,e->g[0].mode,e->g[0].param);else r=0;
+ anims[0]=r;r->sub_005DADC0(e->g[0].a,e->g[0].b,e->g[0].c,e->g[0].mask);
+ }
+ if(e->g[1].mode!=1){
+ Anim*p=(Anim*)sub_0043CE20(0x40,7);Anim*r;
+ if(p)r=p->sub_005DAEA0(parent,e->g[1].mode,e->g[1].param,15);else r=0;
+ anims[1]=r;r->sub_005DADC0(e->g[1].a,e->g[1].b,e->g[1].c,e->g[1].mask);
+ }
+ if(e->g[2].mode!=1){
+ Anim*p=(Anim*)sub_0043CE20(0x3c,7);Anim*r;
+ if(p)r=p->sub_005DAF00(parent,e->g[2].mode,e->g[2].param,1);else r=0;
+ anims[2]=r;r->sub_005DADC0(e->g[2].a,e->g[2].b,e->g[2].c,e->g[2].mask);
+ }
+}
+
+// ============================================================================
+// [VERIFIED] sub_005D8170 = HUDCallout2::HUDCallout2 (0x005D8170, 167 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructs the object, allocates an 80-byte buffer, fills twenty values with minus one, clears state, and stores itself globally.
+// ============================================================================
+// bin: pc
+// va: 0x005D8170
+// what: Constructs the object, allocates an 80-byte buffer, fills twenty values with minus one, clears state, and stores itself globally.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005D8170.cpp --va 0x005D8170 --bin pc --match '??0Class_005D8170@@QAE@HH@Z'
+
+extern "C" char DAT_007567F4[];
+extern "C" void* DAT_00829E88;
+void* __cdecl radMemoryAlloc(int,unsigned);
+extern "C" void* __cdecl memset(void*,int,unsigned);
+struct Base {
+ char pad[0x64];
+ void sub_005A37F0(int,int);
+ __forceinline Base():pad_dummy() {}
+ ~Base();
+ int pad_dummy;
+};
+struct Class_005A4720 {
+ char pad[0x64];
+ void sub_005A37F0(int,int);
+ __forceinline Class_005A4720(int a,int b) {sub_005A37F0(a,b);}
+ ~Class_005A4720();
+};
+struct Class_005A2DD0 {
+ char *begin,*end,*limit;
+ int pad[2];
+ __forceinline Class_005A2DD0() :begin(0),end(0),limit(0){}
+ ~Class_005A2DD0();
+ __forceinline void reserve() {
+  begin=(char*)radMemoryAlloc(7,80);
+  if(begin){end=begin;limit=begin+80;}else{end=0;limit=0;}
+ }
+};
+struct Zeros {
+ int a,b,c,d,e;
+ __forceinline void clear(){a=0;b=0;c=0;d=0;e=0;}
+};
+struct Flag {char value; __forceinline Flag(){*(void**)((char*)this-0x64)=DAT_007567F4;value=0;}};
+struct Class_005D8170 : Class_005A4720 {
+ Flag flag;
+ Class_005A2DD0 arr;
+ int values[20];
+ Zeros z;
+ Class_005D8170(int,int);
+};
+Class_005D8170::Class_005D8170(int,int):Class_005A4720(0,7) {
+ arr.reserve();
+ memset(values,255,sizeof(values));
+ memset(&z,0,sizeof(z));
+ DAT_00829E88=this;
+}
+
+// ============================================================================
 // [VERIFIED] sub_005D8230 = HUDCallout2::~HUDCallout2 (0x005D8230, 114 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Tears down the callout HUD and clears the global pointer to it.
@@ -370095,6 +381398,96 @@ Class_005D8400* Class_005D8400::sub_005D8400(int a1, int a2, int a3)
     m_Field30 = 0;
     sub_005D7EA0(a2);
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005D8470 (0x005D8470, 585 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Validates and queues a typed message when space and state allow, removing conflicting messages before adding it.
+// ============================================================================
+// bin: pc
+// va: 0x005D8470
+// what: Validates and queues a typed message when space and state allow, removing conflicting messages before adding it.
+// tool: claude-haiku
+// how: read
+
+extern "C" void OperatorDelete(void*);
+extern "C" unsigned int strlen(const char*);
+extern "C" char* sub_006DE9B0(char*, const char*, unsigned);
+extern "C" void* sub_004C0630(int, const char*, int, int);
+extern "C" int sub_00678420(void*);
+extern "C" void* sub_0043CE20(unsigned, int);
+extern "C" bool IsNonEmptyNonExcludedName(const char*);
+extern "C" char DAT_007568E0[];
+namespace Con { const char* __cdecl evaluate(const char*, int, int, int, int); }
+
+struct E {
+    char p[0x34];
+    E* sub_005D8400(int, const char*, int);
+};
+struct Vec {
+    E** begin; E** end; E** cap;
+    bool sub_00448670(E** p);
+};
+struct Self {
+ virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36(int,int);
+ char pad[0x60];
+ bool f64;
+ Vec vec;
+ int f74;
+ E** cursor;
+ int map[20];
+ bool flags[20];
+ void sub_005D7DB0(int);
+ int sub_005D69B0(int);
+ int sub_005D73F0(int);
+ void sub_005D8470(int, const char*);
+};
+
+void Self::sub_005D8470(int type, const char* str) {
+    if (f64 && (type == 9 || type == 1 || type == 3 || type == 6)) return;
+    char buf[0x200];
+    E* e;
+    sub_006DE9B0(buf, str, 0x200);
+    if (type < 0 || type >= 0x14) return;
+    Vec* v = &vec;
+    if (v->end == v->cap) return;
+    *(unsigned int*)&e = strlen(buf);
+    if (*(unsigned int*)&e == 0) return;
+    void* s = sub_004C0630(1, buf, 0, 0);
+    if (type != 0x13 && sub_00678420(s) <= 0) {
+        if (s) OperatorDelete(s);
+        return;
+    }
+    if (s) OperatorDelete(s);
+    if (flags[type]) return;
+    if (type == 2) {
+        if (sub_005D69B0(3) > 0) return;
+        if (sub_005D69B0(8) > 0) return;
+    } else if (type == 1) {
+        if (sub_005D69B0(5) > 0) return;
+    } else if (type == 4) {
+        if (IsNonEmptyNonExcludedName(Con::evaluate(DAT_007568E0, 0, 0, 0, -1))) return;
+    } else if (type == 0x13) return;
+    if (type >= 10 && type <= 17) {
+        sub_005D7DB0(type);
+        for (int i = 14; i <= 17; i++) sub_005D7DB0(i);
+    }
+    if (type == 1 || type == 8 || type == 6 || type == 0x12 || type == 5) {
+        sub_005D7DB0(type);
+        sub_005D7DB0(2);
+        if (type == 5) sub_005D7DB0(1);
+    }
+    if (type == 3) {
+        sub_005D7DB0(2);
+        if (sub_005D69B0(type) >= 2) sub_005D7DB0(type);
+    }
+    v36(1, 1);
+    int idx = sub_005D73F0(type);
+    if (idx < 0) return;
+    void* m = sub_0043CE20(0x34, 1);
+    e = m ? ((E*)m)->sub_005D8400(type, buf, idx) : 0;
+    v->sub_00448670(&e);
 }
 
 // ============================================================================
@@ -372140,6 +383533,129 @@ void CObj::sub_005DA7F0(int arg) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_005DAAE0 = SystemDialogBox::OpenSystemDialog (0x005DAAE0, 478 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Initializes a dialog's controls, colors, text, and mode-dependent state, coordinating it with the shared interface manager.
+// ============================================================================
+// bin: pc
+// va: 0x005DAAE0
+// what: Initializes a dialog's controls, colors, text, and mode-dependent state, coordinating it with the shared interface manager.
+// tool: gpt-6-astra
+// how: read
+
+struct VBase {
+  virtual void v0();
+  virtual void v1();
+  virtual void v2();
+  virtual void v3();
+  virtual void v4();
+  virtual void v5();
+  virtual void v6();
+  virtual void v7();
+  virtual void v8();
+  virtual void v9();
+  virtual void v10();
+  virtual void v11();
+  virtual void v12();
+  virtual void v13();
+  virtual void v14();
+  virtual void v15();
+  virtual void v16();
+  virtual void v17();
+  virtual void v18();
+  virtual void v19();
+  virtual void v20();
+  virtual void v21();
+  virtual void v22();
+  virtual void v23();
+  virtual void v24();
+  virtual void v25();
+  virtual void v26();
+  virtual void v27();
+  virtual void v28();
+  virtual void v29();
+  virtual void v30();
+  virtual void v31(int, int, int);
+  virtual void v32();
+  virtual void v33(const char*, float);
+  virtual void v34();
+  virtual void v35();
+  virtual void v36(int, int);
+  virtual void v37();
+  virtual void v38();
+  virtual void v39(const char*, int, int);
+  virtual void v40();
+  virtual float v41();
+};
+
+struct Mgr1 { bool sub_005A5190(); };
+struct Mgr2 { void sub_005D7530(int); };
+
+struct Self : VBase {
+  void sub_005DA460(const char*, int, bool, int, int, int, int, int);
+  void sub_005D9DB0(int);
+  void sub_005A3DD0(void*, int, int);
+  void sub_005DA6A0(int, int*);
+  void sub_005DA2F0();
+  void sub_005DA130(int);
+  void sub_005DAAE0(const char* a0, int a1, bool a2, int a3, int a4, int a5, int a6, int a7);
+};
+
+extern "C" char DAT_00756d90[];
+extern "C" char DAT_00756d80[];
+extern "C" char DAT_00756d5c[];
+extern "C" char DAT_00756d4c[];
+extern "C" char DAT_0072fc64[];
+extern "C" void* DAT_00829e88;
+extern "C" void* DAT_00827508;
+extern "C" void* DAT_0080ac04;
+extern "C" unsigned char DAT_0082a2a0;
+extern "C" void* sub_00438F20(const char*);
+
+#define F(T, off) (*(T*)((char*)this + (off)))
+
+void Self::sub_005DAAE0(const char* a0, int a1, bool a2, int a3, int a4, int a5, int a6, int a7)
+{
+    sub_005DA460(a0, a1, a2, a3, a4, a5, a6, a7);
+    F(int, 0x150) = 0;
+    F(int, 0x154) = 0;
+    sub_005D9DB0(1);
+    int L[4] = { a4, a5, a6, a7 };
+    VBase* p = (VBase*)sub_00438F20(DAT_00756d90);
+    if (a2) p->v31(0x96, 0, 0); else p->v31(0x65, 0x79, 0x80);
+    VBase* q = (VBase*)sub_00438F20(DAT_00756d80);
+    if (q) sub_005A3DD0(q, 1, 1);
+    if (DAT_00829e88) ((Mgr2*)DAT_00829e88)->sub_005D7530(1);
+    if (!(F(unsigned char, 0x60) & 8)) {
+        if (!DAT_0082a2a0) {
+            int en;
+            if (((Mgr1*)DAT_00827508)->sub_005A5190()) en=0;
+            else { en=1; if (*(int*)((char*)DAT_0080ac04 + 0x44)==en) en=0; }
+            F(unsigned char, 0x14c) = (unsigned char)en;
+            if ((unsigned char)en) {
+                this->v33(DAT_00756d5c, this->v41());
+            }
+        }
+        this->v36(1, 1);
+        sub_005DA6A0(a3, L);
+    } else {
+        F(int, 0x138) = 0;
+        sub_005DA6A0(a3, L);
+    }
+    if (a3 != 0 || F(unsigned char, 0x14f) != 0) sub_005DA2F0();
+    if (F(int, 0x138) == 0 && F(unsigned char, 0x490) != 0) {
+        ((VBase*)F(void*, 0xe4))->v39(DAT_00756d4c, 0, 0);
+    } else if (a0 != 0 && *a0 != 0) {
+        ((VBase*)F(void*, 0xe4))->v39(a0, 0, 0);
+    } else {
+        ((VBase*)F(void*, 0xe4))->v39(DAT_0072fc64, 0, 0);
+    }
+    sub_005DA130(a1);
+    F(int, 0x13c) = 0;
+    F(unsigned char, 0x14d) = 0;
+}
+
+// ============================================================================
 // [VERIFIED] sub_005DACC0 (0x005DACC0, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Optionally resets two counters, then returns the second counter when the element is not active; otherwise, when the first counter is zero, clears the second and
@@ -373274,6 +384790,52 @@ if((unsigned)(end-begin)<limit){_ReadWriteBarrier();int*p=end;if(p<cap){end=p+1;
 }
 
 // ============================================================================
+// [VERIFIED] sub_005DC1E0 (0x005DC1E0, 420 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Shuffles a 52-entry table by swapping each entry with a random index using a time-seeded generator.
+// ============================================================================
+// bin: pc
+// va: 0x005DC1E0
+// what: Shuffles a 52-entry table by swapping each entry with a random index using a time-seeded generator.
+// tool: claude-opus
+// how: read
+
+extern "C" unsigned int radTimeGetSeconds(void);
+
+class RS {
+  public:
+    unsigned int lo;
+    unsigned int hi;
+    void sub_006604D0(unsigned int seed);
+};
+
+class Shuffler {
+  public:
+    int pad;
+    unsigned int* table;
+    void sub_005DC1E0();
+};
+
+#define MWC_SWAP(i) do { \
+    r.lo = (r.lo & 0xffff) * 36969u + (r.lo >> 16); \
+    r.hi = (r.hi & 0xffff) * 18000u + (r.hi >> 16); \
+    unsigned int j = ((r.lo << 16) + (r.hi & 0xffff)) % 52u; \
+    unsigned int t = table[i]; \
+    table[i] = table[j]; \
+    table[j] = t; } while (0)
+
+void Shuffler::sub_005DC1E0() {
+    RS r;
+    r.sub_006604D0(radTimeGetSeconds());
+    for (unsigned int i = 0; i < 52; i += 4) {
+        MWC_SWAP(i);
+        MWC_SWAP(i + 1);
+        MWC_SWAP(i + 2);
+        MWC_SWAP(i + 3);
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_005DC460 (0x005DC460, 155 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor: on the "Front-end MiniGame" heap reserves room for 52 four-byte entries, records the count 52, then fills them with sub_005DC390.
@@ -374298,6 +385860,117 @@ void LoadPackage::sub_005DCED0()
     if (m_Type & SUB_ZONE_MASK)
         sub_005FD1B0(GetHashKey());
     sub_005EA9B0(GetLoadInventory());
+}
+
+// ============================================================================
+// [VERIFIED] sub_005DCF70 (0x005DCF70, 539 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Releases named resources, updates shared object managers, notifies child entries, and removes a related named object.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005DCF70.cpp --va 0x005DCF70 --bin pc --match sub_005DCF70@Self
+// bin: pc
+// what: Releases named resources, updates shared object managers, notifies child entries, and removes a related named object.
+// va: 0x005DCF70
+// tool: gpt-6.1-sol
+// how: read
+
+struct Ent {
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+  virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+  virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+};
+struct Range { Ent** begin; Ent** end; };
+struct Self;
+struct Mgr {
+  char pad[0x10];
+  int v10;
+  __forceinline int value()const{return v10;}
+  void sub_006035B0();
+  void sub_005DDFE0(Self* s);
+  void sub_005DDA00(Self* s);
+};
+struct Named {void sub_004B6500(void*,int);};
+struct Self : Ent {
+  char p4[0x08];
+  unsigned f0c;
+  char p10[0x38];
+  Range* f48;
+  Named* f4c;
+  unsigned f50;
+  unsigned char f54;
+  char* sub_00673C00();
+  void sub_00444DE0();
+  void sub_005DCF70(bool b);
+};
+
+extern "C" {
+  void sub_00491BF0(...);
+  void sub_006DE9B0(char* d, const char* s, int n);
+  void sub_006DEA00(...);
+  void sub_0047E810(...);
+  char* sub_0042BF90(void* p);
+  bool sub_00491DB0(void* p);
+  void sub_00491DD0(void* p);
+  Self* sub_00444540(char* r, int v);
+  void sub_005FD630(int v);
+  extern char DAT_007fcdc8[256];
+  extern const char DAT_00757030[];
+  extern const char DAT_0075701c[];
+  extern const char DAT_0075700c[];
+  extern int DAT_0082a2cc;
+  extern int DAT_0082a2d0;
+  extern Mgr* DAT_0082c020;
+  extern Mgr* DAT_0082a2c4;
+  extern Mgr* DAT_0082a2c0;
+  extern Mgr* DAT_0082a2bc;
+  extern char* DAT_007d792c;
+  extern char* DAT_007d7934;
+  extern char* DAT_007d7930;
+}
+
+void Self::sub_005DCF70(bool b) {
+  if (f4c && (f50 & 2)) {
+    f4c->sub_004B6500(DAT_007fcdc8, 0x100);
+    sub_00491BF0(2, DAT_00757030, DAT_007fcdc8);
+  }
+  if (f0c == DAT_0082a2cc || f0c == DAT_0082a2d0) DAT_0082c020->sub_006035B0();
+  char L[0x80] = "";
+  char* edi = 0;
+  if (f50 & 3) edi = DAT_007d792c;
+  else if (f50 & 4) edi = DAT_007d7934;
+  else if (f50 & 8) edi = DAT_007d7930;
+  if (edi) {
+    sub_006DE9B0(L, edi, 0x80);
+    sub_006DEA00(L, sub_00673C00(),0x80);
+    sub_006DEA00(L, DAT_0075701c, 0x80);
+    sub_0047E810(DAT_007fcdc8, 0x100, L);
+    char* e = sub_0042BF90(DAT_007fcdc8);
+    if (sub_00491DB0(e)) sub_00491DD0(e);
+    sub_006DE9B0(L, edi, 0x80);
+    sub_006DEA00(L, sub_00673C00(),0x80);
+    sub_006DEA00(L, DAT_0075700c, 0x80);
+    sub_0047E810(DAT_007fcdc8, 0x100, L);
+    char* e2 = sub_0042BF90(DAT_007fcdc8);
+    if (sub_00491DB0(e2)) sub_00491DD0(e2);
+  }
+  if (b) {
+    DAT_0082a2c4->sub_005DDA00(this);
+    DAT_0082a2c0->sub_005DDFE0(this);
+    f54 |= 2;
+  } else if (f54 & 1) {
+    sub_005FD630(f0c);
+    f54 |= 2;
+  }
+  if (f48) {
+    for (Ent** it = f48->begin, **end=f48->end; it != end; ++it) (*it)->v11();
+  }
+  if (DAT_0082a2bc) {
+    Self* s = sub_00444540(sub_00673C00(), DAT_0082a2bc->value());
+    if (s) {
+      s->v11();
+      s->sub_00444DE0();
+    }
+  }
 }
 
 // ============================================================================
@@ -375744,6 +387417,65 @@ void Class_005DE7A0::sub_005DE7A0(int arg0) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_005DE810 (0x005DE810, 827 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks a record's script condition, time range, and numeric requirements against shared values, returning whether all conditions pass.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005DE810.cpp --va 0x005DE810 --bin pc --match sub_005DE810@Self
+// bin: pc
+// what: Checks a record's script condition, time range, and numeric requirements against shared values, returning whether all conditions pass.
+// va: 0x005DE810
+// tool: gpt-6.1-sol
+// how: read
+
+namespace Con{const char* __cdecl evaluate(const char*,int,int,int,int);}
+extern "C" unsigned char IsNonEmptyNonExcludedName(const char*);
+extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+extern "C" __declspec(dllimport) double __cdecl floor(double);
+extern "C" float sub_0040A680(float);
+extern "C" float DAT_007644EC;
+extern "C" int DAT_0082A430,DAT_0082A434,DAT_0082A438,DAT_0082A43C,DAT_0082A440,DAT_0082A41C;
+extern "C" char DAT_0073A264[];
+extern "C" void sub_004C0DB0(const char*,int,const char*,const char**,unsigned*);
+extern "C" void sub_006DF640(char*,const char*,unsigned);
+struct Session{int sub_005EC8A0();};
+struct Manager{Session*sub_004BF5D0(int);};
+extern "C" Manager DAT_0082A418;
+extern "C" bool sub_005EC970(int,int,int);
+struct Data{const char*sub_00444130(int,int);};
+struct Event{int sub_00430580(int,int);float sub_00430590(int,float);};
+extern "C" Event* sub_00430570();
+__forceinline void parse(const char*&p,unsigned&len,char*buffer){sub_004C0DB0(p,0,DAT_0073A264,&p,&len);unsigned n=len+1;if(n>16)n=16;sub_006DF640(buffer,p,n);p+=len;if(*p)++p;}
+struct Self{unsigned char sub_005DE520(int,const char**,const char**);unsigned char sub_005DE810(Data*);};
+unsigned char Self::sub_005DE810(Data*d){
+ const char*script=d->sub_00444130(DAT_0082A430,0);
+ if(script&&*script)if(!IsNonEmptyNonExcludedName(Con::evaluate(script,0,0,0,-1)))return false;
+ const char* range=d->sub_00444130(DAT_0082A434,0);
+ if(range&&*range){
+  const char*cursor=range;
+  unsigned len;char buffer[16];parse(cursor,len,buffer);int lo=atoi(buffer);parse(cursor,len,buffer);int hi=atoi(buffer);
+  int id=DAT_0082A418.sub_004BF5D0(DAT_0082A41C)->sub_005EC8A0();
+  if(!sub_005EC970(id,lo,hi))return false;
+ }
+ if(IsNonEmptyNonExcludedName(d->sub_00444130(DAT_0082A438,0))==1)return true;
+ Event*e=sub_00430570();
+ const char*first=d->sub_00444130(DAT_0082A43C,0);
+ const char*second=d->sub_00444130(DAT_0082A440,0);
+ int n=e->sub_00430580(0x56,0);
+ if(!sub_005DE520(n,&first,&second))return false;
+ float value=e->sub_00430590(0x20,0);
+ if(!sub_005DE520((int)floor(value+0.5f),&first,&second))return false;
+ value=e->sub_00430590(0x49,0);
+ if(!sub_005DE520((int)floor(value+0.5f),&first,&second))return false;
+ n=e->sub_00430580(0xe,0);
+ if(!sub_005DE520(n,&first,&second))return false;
+ n=e->sub_00430580(0x12,0);
+ if(!sub_005DE520(n,&first,&second))return false;
+ value=e->sub_00430590(0x22,0);
+ return sub_005DE520((int)sub_0040A680(value+0.5f),&first,&second)!=0;
+}
+
+// ============================================================================
 // [VERIFIED] sub_005DEB50 (0x005DEB50, 356 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -376149,6 +387881,61 @@ public:
 
 Class_005DEFD0::Class_005DEFD0()
 {
+}
+
+// ============================================================================
+// [VERIFIED] sub_005DF010 (0x005DF010, 112 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Converts the input to a key, adds it to the array if absent and space remains, and sorts the resulting array.
+// ============================================================================
+// bin: pc
+// va: 0x005DF010
+// what: Converts the input to a key, adds it to the array if absent and space remains, and sorts the resulting array.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005DF010.cpp --va 0x005DF010 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_005DF010
+
+extern "C" void _ReadWriteBarrier();
+// unit: same source as xb 0x001C7510 (sub_001C7510): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+extern "C" int DAT_0072F1D8;
+extern "C" int DAT_0072F1EC;
+extern "C" char sub_0046A550[];
+extern "C" int __cdecl sub_006DC230(int, int);
+
+class Class_005DF010 {
+  public:
+    void sub_005DF010(int a1);
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+};
+
+void Class_005DF010::sub_005DF010(int a1) {
+    int value;
+    int first;
+    int count;
+    int item;
+    int old;
+
+    item = sub_006DC230(a1, 0);
+    first = m_Field00;
+    count = (m_Field04 - first) >> 2;
+    value = item;
+    if (!((int(__cdecl *)(int, int, int, int, int))DAT_0072F1D8)((int)(&value), first, count, 4, (int)sub_0046A550)) {
+        old = m_Field04;
+        if ((unsigned int)m_Field04 < (unsigned int)m_Field08) {
+            m_Field04 = old + 4;
+            if (old != 0) {
+                *(int *)old = item;
+            }
+        }
+        _ReadWriteBarrier();
+        first = m_Field00;
+        count = (m_Field04 - first) >> 2;
+        ((int(__cdecl *)(int, int, int, int))DAT_0072F1EC)(first, count, 4, (int)sub_0046A550);
+    }
 }
 
 // ============================================================================
@@ -387507,6 +399294,115 @@ void Class_005ED1F0::sub_005ED1F0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_005ED200 (0x005ED200, 306 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Creates a collection, attaches it to a named owner, fills the global slots with initialized objects, and adds them to the collection.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005ED200.cpp --va 0x005ED200 --bin pc --match sub_005ED200
+// bin: pc
+// what: Creates a collection, attaches it to a named owner, fills the global slots with initialized objects, and adds them to the collection.
+// va: 0x005ED200
+// tool: x86-msvc71-q27-auto-r005
+// how: read
+
+// origin-tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_005ED200 (PC 0x005ED200, 306 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(int);
+    virtual void vfunc_05(int);
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29(int);
+    int sub_00441A40(int, int, int, unsigned short);
+    void sub_004BF5B0(int);
+    int sub_005ECC20(int, int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730 {
+  public:
+    Class_0043C730(int a1) {
+        sub_0043C710(a1);
+    }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" short DAT_007BE7EC;
+extern "C" unsigned short DAT_007BE7F0;
+extern "C" char DAT_007B8C70[];
+extern "C" char DAT_007BBE3C[];
+extern "C" char DAT_00743A70[];
+extern "C" char DAT_0075A974[];
+extern "C" char DAT_0075A984[];
+extern "C" int DAT_0082B390;
+extern "C" char DAT_0082B3E0[];
+int __cdecl sub_0043CE20(int, int);
+int __cdecl sub_00443A00(int);
+int __cdecl sub_00444540(int, int);
+int __cdecl sub_007027CC(int, int, int, int, int);
+
+void __cdecl sub_005ED200(void) {
+    int ptr2, ptr3, ptr4, ptr5, ptr6, ptr7, ptr8, ptr9, ptr;
+    Class_0043C730 scope(9);
+    int ptr0 = sub_0043CE20(64, 9);
+    if (ptr0) {
+        ptr = ((Object *)ptr0)->sub_00441A40((int)DAT_0075A984, 9, DAT_007BE7EC, DAT_007BE7F0);
+    } else {
+        ptr = 0;
+    }
+    int value = sub_00444540((int)DAT_00743A70, 0);
+    int ptr1 = sub_007027CC(value, 0, (int)DAT_007B8C70, (int)DAT_007BBE3C, 0);
+    if (ptr1) {
+        ((Object *)ptr1)->vfunc_29(ptr);
+    }
+    int *slot = &DAT_0082B390;
+    do {
+        ptr2 = sub_0043CE20(280, 9);
+        ptr3 = ptr2 ? (((Object *)ptr2)->sub_005ECC20((int)DAT_0075A974, 9)) : 0;
+        ((Object *)slot)->sub_004BF5B0(ptr3);
+        sub_00443A00(*slot);
+        ((Object *)sub_00443A00(*slot))->vfunc_04(0);
+        ((Object *)sub_00443A00(*slot))->vfunc_05(0);
+        ptr4 = *slot;
+        ptr5 = ptr;
+        ((Object *)ptr5)->vfunc_29(sub_00443A00(ptr4));
+        slot += 1;
+    } while ((int)slot < (int)DAT_0082B3E0);
+}
+
+// ============================================================================
 // [VERIFIED] sub_005ED340 (0x005ED340, 52 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Loops over a table of twenty handles and calls an update on each one that exists.
@@ -390815,6 +402711,25 @@ Class_005F0FF0::Class_005F0FF0(int a1, int a2)
     }
     ((Object*)t1)->sub_005F0E30();
 }
+
+// ============================================================================
+// [VERIFIED] sub_005F10A0 = SoundLocationObject::~SoundLocationObject (0x005F10A0, 119 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Unlinks the sound-location object from its list, updates the global tail, clears its links, and refreshes shared state.
+// ============================================================================
+// bin: pc
+// va: 0x005F10A0
+// what: Unlinks the sound-location object from its list, updates the global tail, clears its links, and refreshes shared state.
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005F10A0.cpp --va 0x005F10A0 --bin pc --match '??1SoundLocationObject@@UAE@XZ'
+
+void __cdecl sub_005F0E30();
+class GameSetObject{public:virtual ~GameSetObject();char pad[0x1c];};
+class Class_00442080:public GameSetObject{public:char pad2[0x54];};
+class SoundLocationObject:public Class_00442080{public:SoundLocationObject*prev,*next;virtual~SoundLocationObject();};
+extern "C" SoundLocationObject* DAT_0082B9BC;
+SoundLocationObject::~SoundLocationObject(){if(prev)prev->next=next;if(next)next->prev=prev;else DAT_0082B9BC=prev;prev=0;next=0;sub_005F0E30();}
 
 // ============================================================================
 // [VERIFIED] sub_005F1170 (0x005F1170, 42 B)
@@ -415278,6 +427193,208 @@ void Unk_00611580::sub_00611580() {
 }
 
 // ============================================================================
+// [VERIFIED] sub_006116B0 (0x006116B0, 510 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks a paired object's type and state, derives a valid output point, and updates related camera and character flags when successful.
+// ============================================================================
+// bin: pc
+// va: 0x006116B0
+// what: Checks a paired object's type and state, derives a valid output point, and updates related camera and character flags when successful.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Obj;
+struct Gobj;
+struct Vec3 {
+  float x;
+  float y;
+  float z;
+  float sub_00402AA0();
+};
+struct Sub64 { void sub_004012A0(void* a, void* b); };
+struct Sub13c { void sub_0055F0E0(Obj* o); };
+struct Gobj { void sub_00572D10(); };
+struct Cobj { int sub_00402E40(int); };
+struct Obj {
+  bool sub_00575E40();
+  bool sub_00572C30();
+  bool sub_00574530(int id, Vec3* v);
+  int sub_00578CC0(int a1, int a2, Vec3* out);
+  bool sub_00571980(int id);
+};
+struct Node {
+  int pad[4];
+  int id;
+  Obj* child;
+};
+struct Pair {
+  Node* a;
+  Node* b;
+  int c, d, e;
+};
+
+struct Unk_006116B0_G {
+  char pad_00[0x64];          /* off 0x0 */
+  char unk64[0x162];          /* off 0x64 */
+  short unk1c6;               /* off 0x1c6 */
+  short unk1c8;               /* off 0x1c8 */
+};
+
+struct Unk_006116B0_B {
+  char pad_00[0x64];          /* off 0x0 */
+  char unk64;                 /* off 0x64 */
+  char pad_65[0x4b];          /* off 0x65 */
+  int unkb0;                  /* off 0xb0 */
+  char pad_b4[0xf8];          /* off 0xb4 */
+  Cobj *unk1ac;               /* off 0x1ac */
+};
+
+struct Unk_006116B0_Self {
+  char pad_00[0x13c];         /* off 0x0 */
+  char unk13c;                /* off 0x13c */
+  char pad_13d[0x3];          /* off 0x13d */
+  unsigned char unk140;       /* off 0x140 */
+  unsigned char unk141;       /* off 0x141 */
+  unsigned char unk142;       /* off 0x142 */
+};
+
+extern "C" Gobj* DAT_00825a78;
+extern "C" int DAT_007dde44;
+extern "C" float DAT_007dde40;
+extern "C" int DAT_007dde3c;
+extern "C" const char DAT_007330c4[];
+extern "C" int sub_004205D0(const char*);
+extern "C" int sub_00402E40(int);
+extern "C" void sub_00572CF0(int);
+extern "C" Vec3* sub_00566DD0(void*, void*, void*, int);
+
+struct Self {
+  bool sub_006116B0(int a1, int a2, Pair* a3, Vec3* out, bool* hit);
+};
+
+bool Self::sub_006116B0(int a1, int a2, Pair* a3, Vec3* out, bool* hit)
+{
+  bool r = false;
+  Vec3 tv;
+  Vec3 zero;
+  Vec3 x2c;
+  Gobj* g = DAT_00825a78;
+  Unk_006116B0_G *gs = (Unk_006116B0_G *)g;
+  Unk_006116B0_Self *self = (Unk_006116B0_Self *)this;
+  Obj* B;
+  Unk_006116B0_B *bs;
+  int ii, id;
+  Cobj* C;
+  if (a3->a && a3->b) {
+    if (0 > DAT_007dde44) DAT_007dde44 = sub_004205D0(DAT_007330c4);
+    if (a3->a->id == DAT_007dde44) {
+      *hit = true;
+      B = a3->a->child;
+      if (B && !B->sub_00572C30()) {
+        bs = (Unk_006116B0_B *)B;
+        if (!B->sub_00575E40()) {
+          ((Sub64 *)&bs->unk64)->sub_004012A0(&tv, gs->unk64);
+          float f = tv.sub_00402AA0();
+          if (f < DAT_007dde40) {
+            short w1 = gs->unk1c6;
+            if ((w1 == 1 || w1 == 2) || (gs->unk1c8 == 1 || gs->unk1c8 == 2)) {
+              g->sub_00572D10();
+              int* o = (int*)out;
+              o[0] = a3->c;
+              o[1] = a3->d;
+              o[2] = a3->e;
+              r = true;
+            }
+          }
+        } else {
+          ii = bs->unkb0;
+          if (ii != 1) {
+            self->unk141 = 1;
+            ((Sub13c *)&self->unk13c)->sub_0055F0E0(B);
+          }
+          tv.x = 0; tv.y = 0; tv.z = 0;
+          id = B->sub_00578CC0(a1, a2, &tv);
+          C = bs->unk1ac;
+          if (C) {
+            if (id >= 0) sub_00572CF0(C->sub_00402E40(id));
+            else sub_00572CF0(0);
+          }
+          if (id >= 0) {
+            if (ii != 1) self->unk140 = 1;
+            r = true;
+            out->x = tv.x;
+            out->y = tv.y;
+            out->z = tv.z;
+            if (B->sub_00574530(id, &zero)) {
+              Vec3* q = sub_00566DD0(&x2c, &zero, &tv, DAT_007dde3c);
+              *out = *q;
+            }
+            self->unk142 = B->sub_00571980(id);
+          }
+        }
+      }
+    }
+  }
+  return r;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006118B0 (0x006118B0, 187 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the camera position relative to the player when both are available, otherwise the default vector of one, zero, zero.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006118B0.cpp --va 0x006118B0 --bin pc --match sub_006118B0@CameraObject
+// bin: pc
+// what: Returns the camera position relative to the player when both are available, otherwise the default vector of one, zero, zero.
+// va: 0x006118B0
+// tool: x86-msvc71-q27-auto-r005
+// how: read
+
+// origin-what: Where the camera sits in the world (its own position, not the direction it faces); (0, 0, 0) without a camera.
+// origin-tool: Claude Opus 5.5
+
+// CameraObject::sub_006118B0 (PC 0x006118B0, 187 bytes)
+struct Vector
+{
+    float x, y, z;
+    Vector() : x(1.0f), y(0.0f), z(0.0f) {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+    Vector operator-(const Vector& o) const { return Vector(x - o.x, y - o.y, z - o.z); }
+};
+
+extern "C" int DAT_00825A78;
+extern "C" void* __cdecl sub_00443A00(int handle);     // LookUpHandle
+extern "C" void __cdecl sub_00611190(void* object, float* position, int a3);
+
+class CameraObject
+{
+public:
+    Vector sub_006118B0();
+    char m_pad00[0xE0];
+    int m_Camera;   // +0xE0
+};
+
+Vector CameraObject::sub_006118B0()
+{
+    Vector result;
+    if (DAT_00825A78 && sub_00443A00(m_Camera)) {
+        float local[3];
+        sub_00611190(sub_00443A00(m_Camera), local, 0);
+        float world[3];
+        sub_00611190((void*)DAT_00825A78, world, 0);
+        result = *(Vector*)local - *(Vector*)world;
+    }
+    return result;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00611DC0 (0x00611DC0, 49 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Returns the aim position at +0xF4, updating it first (0x00611970) when the flag at +0x145 is set.
@@ -416769,6 +428886,56 @@ void __stdcall sub_00613C90(int a1,int a2,int a3,int a4,int a5,int a6,int a7,int
 }
 
 // ============================================================================
+// [VERIFIED] sub_006140D0 (0x006140D0, 572 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Transforms a linked object's bounds, finds the horizontal and vertical extremes of its corners, and updates four corner markers.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006140D0.cpp --va 0x006140D0 --bin pc --match sub_006140D0@Self
+// bin: pc
+// what: Transforms a linked object's bounds, finds the horizontal and vertical extremes of its corners, and updates four corner markers.
+// va: 0x006140D0
+// tool: gpt-6.1-sol
+// how: read
+
+struct Vec2 {float x,y;};
+struct Vec3 {float x,y,z;};
+struct Box {Vec3 a,b,c,d,e; void sub_00662EE0(Vec3*,int);};
+struct Obj {char pad[52]; float matrix[16]; bool sub_004D0B30(Box*);};
+struct Arg {Obj* sub_00636740();};
+struct VBase {virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual int v15();};
+struct Manager {VBase* sub_006024A0();};
+extern "C" Manager* sub_0055F0D0();
+namespace math {struct Matrix {float m[16]; void sub_00661650(Matrix*,int); void sub_006610F0(Vec3*,Vec3*); void RotateVector(Vec3*,Vec3*); void convert(Matrix* dst,int v) {*dst=*this;dst->sub_00661650(dst,v);}};}
+struct Dest {void sub_00613B10(Vec3*);};
+struct Self {void sub_006140D0(Arg*);};
+void Self::sub_006140D0(Arg* arg) {
+ if(!arg->sub_00636740()) return;
+ Obj* obj=arg->sub_00636740(); if(!obj) return;
+ Vec3 t; Vec2 low,high; Vec3 point; Box output,input; math::Matrix M;
+ if(!obj->sub_004D0B30(&input)) return;
+ math::Matrix* src=(math::Matrix*)obj->matrix;
+ int v=sub_0055F0D0()->sub_006024A0()->v15();
+ src->convert(&M,v);
+ M.sub_006610F0(&input.a,&output.a);
+ M.RotateVector(&input.b,&output.b);
+ M.RotateVector(&input.c,&output.c);
+ M.RotateVector(&input.d,&output.d);
+ output.e=input.e;
+ for(int i=0;i<8;++i) {
+ output.sub_00662EE0(&point,i);
+ if(i==0) {low.x=high.x=point.x; low.y=high.y=point.y;}
+ if(low.x>point.x) low.x=point.x;
+ if(high.x<point.x) high.x=point.x;
+ if(low.y>point.y) low.y=point.y;
+ if(high.y<point.y) high.y=point.y;
+ }
+ t.x=low.x;t.y=high.y;t.z=output.a.z;((Dest*)((char*)this+0x4c))->sub_00613B10(&t);
+ t.x=high.x;t.y=high.y;t.z=output.a.z;((Dest*)((char*)this+0x68))->sub_00613B10(&t);
+ t.x=high.x;t.y=low.y;t.z=output.a.z;((Dest*)((char*)this+0x84))->sub_00613B10(&t);
+ t.x=low.x;t.y=low.y;t.z=output.a.z;((Dest*)((char*)this+0xa0))->sub_00613B10(&t);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00614310 (0x00614310, 186 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Combines two stored vectors, processes the sum, subtracts the current camera position and adjusts the resulting output vector.
@@ -416872,6 +429039,91 @@ void __cdecl sub_006143D0() {
 struct E{int value;char pad[12];E():value(0){}};
 struct O{E entries[8];char pad[32];int value;void sub_006133E0();O();};
 O::O():value(0){sub_006133E0();}
+
+// ============================================================================
+// [VERIFIED] sub_00614AA0 (0x00614AA0, 372 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Selects a shared display state from character and camera checks, updating its value when the final state is chosen.
+// ============================================================================
+// bin: pc
+// va: 0x00614AA0
+// what: Selects a shared display state from character and camera checks, updating its value when the final state is chosen.
+// tool: claude-opus
+// how: read
+
+extern "C" int DAT_0082ce00;
+extern "C" int DAT_0082cdf8;
+extern "C" char DAT_0082cdfc[];
+extern "C" char DAT_0082cdf4[];
+
+extern "C" bool __fastcall sub_005865E0(void* self);
+extern "C" bool __fastcall sub_005729C0(void* self);
+extern "C" bool __fastcall sub_0058B590(void* self);
+extern "C" bool __fastcall sub_0057A8B0(void* self);
+extern "C" bool __fastcall sub_005729B0(void* self);
+extern "C" bool __fastcall sub_00610E00(void* self);
+extern "C" bool __fastcall sub_00610DE0(void* self);
+extern "C" bool __fastcall sub_006113A0(void* self);
+extern "C" bool __fastcall sub_005731B0(void* self);
+extern "C" void __fastcall sub_005D4F80(void* self);
+extern "C" void __fastcall sub_005D4550(void* self);
+extern "C" float __fastcall sub_00613690(void* self);
+
+class Mgr {
+  public:
+    void* sub_004BF5D0(int g, int k);
+    void* sub_004BF5D0(int h);
+};
+class Other {
+  public:
+    void sub_00613D10(void* a);
+    bool sub_00575670(int a);
+};
+
+#define G (DAT_0082ce00)
+#define H (DAT_0082cdf8)
+#define M1 (reinterpret_cast<Mgr*>(&DAT_0082cdfc[0]))
+#define M2 (reinterpret_cast<Mgr*>(&DAT_0082cdf4[0]))
+
+class Self {
+  public:
+    void sub_00614AA0(char* arg);
+};
+
+void Self::sub_00614AA0(char* arg) {
+    if (sub_005865E0(this)) {
+        sub_005D4F80(M1->sub_004BF5D0(G, 4));
+        return;
+    }
+    if (sub_005729C0(arg)) {
+        sub_005D4F80(M1->sub_004BF5D0(G, 3));
+        return;
+    }
+    if (sub_0058B590(arg + 0x2ac)) {
+        sub_005D4F80(M1->sub_004BF5D0(G, 0));
+        return;
+    }
+    if (!sub_0057A8B0(arg) && !sub_005729B0(arg)) {
+        if (sub_00610E00(M2->sub_004BF5D0(H))) {
+            reinterpret_cast<Other*>(this)->sub_00613D10(arg);
+            return;
+        }
+        sub_005D4F80(M1->sub_004BF5D0(G, 0));
+        return;
+    }
+    if ((reinterpret_cast<Other*>(arg)->sub_00575670(0x15) || reinterpret_cast<Other*>(arg)->sub_00575670(0x14)) && sub_005731B0(arg)) {
+        sub_005D4F80(M1->sub_004BF5D0(G, 3));
+        return;
+    }
+    if (!(sub_00610DE0(M2->sub_004BF5D0(H)) || sub_006113A0(M2->sub_004BF5D0(H, 0)))) {
+        sub_005D4F80(M1->sub_004BF5D0(G, 1));
+        return;
+    }
+    sub_005D4F80(M1->sub_004BF5D0(G, 2));
+    float f = sub_00613690(this);
+    int bits = *(int*)&f;
+    sub_005D4550(M1->sub_004BF5D0(G, bits));
+}
 
 // ============================================================================
 // [VERIFIED] sub_00614C20 (0x00614C20, 72 B)
@@ -417053,6 +429305,43 @@ int Class_00614CA0::sub_00614CA0() {
     m_Field44 = 0;
     m_Field48 = 0;
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00615050 (0x00615050, 770 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Projects the player's primary and secondary markers, updates their visibility, and sends events when selected weapon values change.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00615050.cpp --va 0x00615050 --bin pc --match sub_00615050@Obj
+// bin: pc
+// what: Projects the player's primary and secondary markers, updates their visibility, and sends events when selected weapon values change.
+// va: 0x00615050
+// tool: gpt-6.1-sol
+// how: read
+
+struct Vec{float x,y,z;Vec sub_004018E0(const Vec&);};
+struct Projection{Vec out,original;bool flag;Projection(){out.x=0;out.y=0;out.z=0;original.x=0;original.y=0;original.z=0;flag=false;}void sub_00613970(float*,float*,bool*,bool*);void sub_00613B10(const Vec*);};
+struct Interface{void sub_005D4140(float*,float*);void sub_005D4190(float*,float*);bool sub_00610E00();void sub_00611070(int);void sub_005D4A10(float*,float*,bool*);};
+struct Handle{Interface*sub_004BF5D0(unsigned);};
+struct Weapon{int sub_0060DEB0();int sub_0060F3C0();int sub_0060D870();int sub_0060D880();};
+struct Actor{int sub_00572CC0();Weapon*sub_00575CE0();};
+struct GlobalA{char p[0x58];unsigned flags;};
+struct GlobalB{char p[0x44];int value;};
+struct Events{void sub_004310C0(int,int,int);};
+extern "C"{extern Actor*DAT_00825A78;extern Handle DAT_0082CDFC,DAT_0082CDF4;extern unsigned DAT_0082CE00,DAT_0082CDF8;extern GlobalA*DAT_00827508;extern GlobalB*DAT_00822C18;Events*sub_00430570();}
+struct Obj{char p[0x24];Projection primary;Vec extra;Projection samples[4];char pbc[12];int id1,id2,id3,id4;void sub_00614D80();void sub_00614C70(Actor*);void sub_006143D0();void sub_00615050();};
+void Obj::sub_00615050(){
+Actor*actor=DAT_00825A78;if(!actor)return;sub_00614D80();if(!DAT_0082CDFC.sub_004BF5D0(DAT_0082CE00))return;if(!DAT_0082CDF4.sub_004BF5D0(DAT_0082CDF8))return;if(!(DAT_00827508->flags&1))return;if(DAT_00822C18->value)return;
+float x=0,y=0;bool clipped=false,hidden=false;primary.sub_00613970(&x,&y,&hidden,&clipped);DAT_0082CDFC.sub_004BF5D0(DAT_0082CE00)->sub_005D4140(&x,&y);
+if(!hidden){
+Projection projected;projected.sub_00613B10(&primary.original.sub_004018E0(extra));projected.sub_00613970(&x,&y,&hidden,&clipped);DAT_0082CDFC.sub_004BF5D0(DAT_0082CE00)->sub_005D4190(&x,&y);
+if(DAT_0082CDF4.sub_004BF5D0(DAT_0082CDF8)->sub_00610E00()){
+float xs[4],ys[4];bool valid[4];for(int i=0;i<4;i++){float sx,sy;samples[i].sub_00613970(&sx,&sy,&hidden,&clipped);xs[i]=sx;ys[i]=sy;valid[i]=!hidden&&!clipped;}
+DAT_0082CDFC.sub_004BF5D0(DAT_0082CE00)->sub_005D4A10(xs,ys,valid);
+}
+}else DAT_0082CDF4.sub_004BF5D0(DAT_0082CDF8)->sub_00611070(0);
+sub_00614C70(actor);sub_006143D0();int type=actor->sub_00572CC0();Weapon*w=actor->sub_00575CE0();Events*events=sub_00430570();
+if(w){if(id1!=w->sub_0060DEB0()){id1=w->sub_0060DEB0();events->sub_004310C0(125,id1,0);}if(id2!=w->sub_0060F3C0()){id2=w->sub_0060F3C0();events->sub_004310C0(126,id2,0);}if(type==14||type==12){if(id3!=w->sub_0060D870()){id3=w->sub_0060D870();events->sub_004310C0(127,id3,0);}if(id4!=w->sub_0060D880()){id4=w->sub_0060D880();events->sub_004310C0(128,id4,0);}}}
 }
 
 // ============================================================================
@@ -421809,6 +434098,76 @@ public:
 VehicleDropObjectProperties::VehicleDropObjectProperties(int name, int allocator)
     : Template(name, allocator), m_Field44(30.0f), m_Field48(98.43f)
 {
+}
+
+// ============================================================================
+// [VERIFIED] sub_0061BB20 (0x0061BB20, 342 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Notifies animation state changes and, on a qualifying transition, triggers an effect and decrements the stored count.
+// ============================================================================
+// bin: pc
+// va: 0x0061BB20
+// what: Notifies animation state changes and, on a qualifying transition, triggers an effect and decrements the stored count.
+// tool: claude-haiku
+// how: read
+
+struct Vec3_0061BB20 { float x; float y; float z; };
+
+struct Path_0061BB20 {
+    char pad[0x68];
+    float f68;
+    int sub_004D1690();
+    bool sub_004D0C20();
+};
+
+struct Anim_0061BB20 {
+    void sub_004453D0(int, int, int);
+    int sub_00444310(int, int);
+    void sub_00638790(Vec3_0061BB20, int, int, float, float);
+};
+
+extern "C" int DAT_007E016C;
+extern "C" int DAT_007E0168;
+extern "C" int DAT_007E00F0;
+extern "C" int DAT_007E00F4;
+extern "C" char DAT_0075FE40[];
+extern "C" void __cdecl sub_00492520(int, int, int);
+extern "C" int __cdecl sub_004C0CE0(int);
+extern "C" void __cdecl sub_004A4500(const char*);
+extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+
+struct Camera_0061BB20 {
+    char pad[0x44];
+    float f44;
+    void sub_0061BB20(Path_0061BB20* path, bool* outFlag);
+};
+
+void Camera_0061BB20::sub_0061BB20(Path_0061BB20* path, bool* outFlag) {
+    int anim = path->sub_004D1690();
+    if (!anim) return;
+    bool flag = path->sub_004D0C20();
+    if (flag) {
+        if (!*outFlag) sub_00492520(anim, 1, DAT_007E016C);
+    } else if (*outFlag) {
+        sub_00492520(anim, 1, DAT_007E0168);
+        Anim_0061BB20* c = (Anim_0061BB20*)anim;
+        int a = c->sub_00444310(DAT_007E00F0, 0);
+        int b = c->sub_00444310(DAT_007E00F4, 0);
+        if (a) {
+            int n = atoi((const char*)a);
+            if (n > 0 && b) {
+                if (path->f68 <= f44) {
+                    Vec3_0061BB20 v;
+                    v.x = 0.0f; v.y = 0.0f; v.z = 0.0f;
+                    c->sub_00638790(v, b, b, 1.0f, 15000.0f);
+                    int r = sub_004C0CE0(n - 1);
+                    c->sub_004453D0(DAT_007E00F0, 0, r);
+                    sub_004A4500(DAT_0075FE40);
+                }
+            }
+        }
+    }
+    *outFlag = flag;
 }
 
 // ============================================================================
@@ -436589,6 +448948,27 @@ Class_0062F370::Class_0062F370(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0062F430 = VehicleSeveredPartEffectProperties::VehicleSeveredPartEffectProperties (0x0062F430, 114 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructs the ScriptObject base and a member with default settings, then clears three pairs of stored values.
+// ============================================================================
+// bin: pc
+// va: 0x0062F430
+// what: Constructs the ScriptObject base and a member with default settings, then clears three pairs of stored values.
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0062F430.cpp --va 0x0062F430 --bin pc --match sub_0062F430
+
+class ScriptObject{public: virtual void f();char pad[28];ScriptObject(int,int);~ScriptObject();};
+struct Member{char pad[20];void sub_004CCDB0();Member(){sub_004CCDB0();}~Member();};
+struct Z{int v;Z():v(0){}};
+struct Pair{Z a,b;};
+struct sub_0062F430:ScriptObject{
+ virtual void f();Member m20;Pair data[3];sub_0062F430(int,int);
+};
+sub_0062F430::sub_0062F430(int a,int b):ScriptObject(a,b){}
+
+// ============================================================================
 // [VERIFIED] sub_0062F500 = VehicleCameraProperties::VehicleCameraProperties (0x0062F500, 63 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds a vehicle camera property set: three scales of 1.0 and the rest cleared.
@@ -447109,6 +459489,53 @@ ActiveVehicleObject::ActiveVehicleObject(VehicleObject* vehicle, VehicleTemplate
 }
 
 // ============================================================================
+// [VERIFIED] sub_00638AB0 = ActiveVehicleObject::~ActiveVehicleObject (0x00638AB0, 252 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Cleans up linked entities and owned resources, restoring the player when encountered, then destroys its member objects.
+// ============================================================================
+// bin: pc
+// va: 0x00638AB0
+// what: Cleans up linked entities and owned resources, restoring the player when encountered, then destroys its member objects.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00638AB0.cpp --va 0x00638AB0 --bin pc --match '??1Obj@@UAE@XZ'
+
+extern "C" char DAT_007644F4[];
+extern "C" void __cdecl sub_0063BC20(int);
+extern "C" void __cdecl sub_0049AEC0(void*);
+struct Part { void sub_00583A20(int,int,int); };
+struct Entity { char pad[0x2e8]; Part part; void sub_00572240(); void sub_00444DE0(); };
+extern "C" Entity* __cdecl sub_00443A00(int);
+extern "C" Entity* DAT_00825A78;
+struct V { virtual ~V(); };
+struct Class_004D04D0 { ~Class_004D04D0(); char bytes[0x18]; };
+struct Class_004D3370 { ~Class_004D3370(); char bytes[0x5dc]; };
+struct Obj {
+  char pad4[12]; V* m10; int pad14; void* m18; char pad1c[0x14];
+  Class_004D04D0 m30;
+  Class_004D3370 m48;
+  int handles[6];
+  void sub_00637420(); void sub_00636E00();
+  virtual ~Obj();
+};
+Obj::~Obj() {
+  sub_00637420();
+  for(int k=0;k<6;++k) {
+    Entity* e=sub_00443A00(handles[k]);
+    if(e) {
+      if(DAT_00825A78 && e==DAT_00825A78) {
+        e->part.sub_00583A20(0,0,1);
+        e->sub_00572240();
+      } else e->sub_00444DE0();
+    }
+  }
+  if(*((unsigned char*)this+0x44) && *((unsigned char*)this+0x602)) sub_0063BC20(0);
+  if(m10) delete m10;
+  if(m18) {sub_0049AEC0(m18); m18=0;}
+  sub_00636E00();
+}
+
+// ============================================================================
 // [VERIFIED] sub_00638C60 (0x00638C60, 237 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -447520,6 +459947,66 @@ void Class_00638FF0::sub_00638FF0()
             sub_00430570()->sub_00431110(0x27,value,0);
         }
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_006392F0 (0x006392F0, 647 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Triggers the normal or alternate explosion at the object's transform and creates a surface effect beneath the linked entity.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006392F0.cpp --va 0x006392F0 --bin pc --match sub_006392F0@Obj
+// bin: pc
+// what: Triggers the normal or alternate explosion at the object's transform and creates a surface effect beneath the linked entity.
+// va: 0x006392F0
+// tool: gpt-6.1-sol
+// how: read
+
+struct V{float x,y,z;__forceinline V(){} __forceinline V(float a,float b,float c):x(a),y(b),z(c){}};
+namespace math{struct Matrix{float m[16];void FillTranslate(const V&);void sub_00660D10(const V&,const V&);};}
+struct Component{char pad[0x20];int value;char pad2[0x10];math::Matrix matrix;char pad3[0x19c];V orientation,position;char pad4[0x305];bool alt;void sub_004D19E0(V*,V*);};
+extern "C" void* sub_00443A00(unsigned);
+template<class T> struct Handle{unsigned id;__forceinline T* get()const{return (T*)sub_00443A00(id);} __forceinline operator bool()const{return get()!=0;} __forceinline T* operator->()const{return get();}};
+struct ExplosionTemplate;
+struct Entity{char pad[0x10];int id;char pad2[0x50];V pos;};
+struct Source{char pad[0x5c];int value;Handle<ExplosionTemplate> normal,alternate;};
+struct Parent{char pad[0x9c];Handle<Source> source;};
+struct ExplosionTemplate{void Explode(math::Matrix*,int,int,int,Entity*,V*);};
+extern "C" void* sub_00443A00(unsigned);
+struct Hit{int p,obj;V pos;char pad[0x10];int material;int valid;char tail[0x14];};
+struct Surface{char data[12];void sub_00425E30(int,int,int);int sub_00426020();};
+struct Effects{void sub_005E7FD0(int,int,Surface*,V*,V*);};
+extern "C" Effects* sub_005E8350();
+extern "C" bool sub_00424050(V*,V*,Hit*,int,unsigned,int,int,int,int,int);
+extern "C" float DAT_00764544;
+struct Obj{int pad[2];Handle<Entity> self;Parent* parent;char gap[0x38];Component component;char gap2[0x2c];float height;void sub_00637420();void sub_006392F0();};
+void Obj::sub_006392F0(){
+ sub_00637420();
+ Component* comp=&component;
+ if(comp && parent && parent->source.get()){
+  Source* src=(Source*)parent->source.get();
+  ExplosionTemplate* explosion=src->normal.get();
+  bool alternate=false;
+  if(comp->alt && src->alternate.get()){alternate=true;explosion=(ExplosionTemplate*)src->alternate.get();}
+  if(explosion){
+   int id=self.get()?((Entity*)self.get())->id:0;
+   V point(0,0,0),velocity(0,0,0);comp->sub_004D19E0(&point,&velocity);
+   math::Matrix matrix=component.matrix;
+   if(alternate){point.y=height;matrix.sub_00660D10(component.position,component.orientation);}
+   matrix.FillTranslate(point);
+   explosion->Explode(&matrix,component.value,src->value,id,alternate?0:(Entity*)self.get(),alternate?0:&velocity);
+  }
+  if(self.get()){
+   Entity* ent=(Entity*)self.get();
+   V top=ent->pos;top.y+=1.0f;
+   V bottom=ent->pos;bottom.y-=DAT_00764544;
+   Hit hit;
+   if(sub_00424050(&top,&bottom,&hit,0,0x80000000u,0,1,1,0,1)&&hit.valid){
+    Surface surface;surface.sub_00425E30(hit.obj,hit.material,0);
+    Effects* effects=sub_005E8350();
+    if(effects){int type=surface.sub_00426020();V up(0,1,0);effects->sub_005E7FD0(20,type,&surface,&hit.pos,&up);}
+   }
+  }
+ }
 }
 
 // ============================================================================
@@ -451934,6 +464421,80 @@ extern "C" void __cdecl sub_00640050() {
 }
 
 // ============================================================================
+// [VERIFIED] sub_006400C0 (0x006400C0, 926 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Adjusts a bounded shared meter, optionally converts overflow, refreshes its display, and triggers threshold-dependent notifications.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006400C0.cpp --va 0x006400C0 --bin pc --match sub_006400C0
+// bin: pc
+// what: Adjusts a bounded shared meter, optionally converts overflow, refreshes its display, and triggers threshold-dependent notifications.
+// va: 0x006400C0
+// tool: gpt-6-astra
+// how: read
+
+struct Vec{float x,y,z;};
+struct World{char p[0x270];int stopped;};
+struct Actor{char p[0x64];Vec position;};
+struct Manager{bool sub_0055F0B0();};
+struct Widget{void sub_005C23B0(const char*);};
+struct Registry{Widget*sub_004BF5D0(int);};
+struct Settings{char p[0x58];unsigned char flags;};
+namespace Con{const char*evaluate(const char*,bool,const char*,int,int);}
+extern "C" {
+extern World*DAT_0080ECF4;extern Actor*DAT_00825A78;extern Manager*DAT_008251A8;extern Settings*DAT_00827508;extern Registry DAT_0082FF10;extern int DAT_0082FF14;
+extern Vec DAT_0082F408;
+extern unsigned char DAT_0082F4CC,DAT_0082F4CD,DAT_0082F4CE,DAT_0082F4C4;
+extern float DAT_00765158,DAT_0072F994,DAT_0082F434,DAT_00765124,DAT_0082F428,DAT_0082F4AC,DAT_007644EC,DAT_0082F4B8,DAT_007644E4,DAT_0076513C,DAT_00765278,DAT_0072FA30;
+extern char DAT_007652DC[],DAT_007652C8[],DAT_007652B4[],DAT_00765294[],DAT_0076527C[],DAT_007651B0[],DAT_00765258[],DAT_00765248[],DAT_00765230[];
+const char*sub_00491BF0(int,...);bool IsNonEmptyNonExcludedName(const char*);int sub_0063F1F0(int,int,int);void sub_0063F280(const char*,int,int);void sub_0063EE30();const char*sub_00437550(float);const char*sub_00491F50(const char*);void sub_00640050();
+__declspec(dllimport) int __cdecl atoi(const char*);
+
+}
+__forceinline float absf(float f){union U{float f;struct{unsigned magnitude:31;unsigned sign:1;}b;}u;u.f=f;u.b.sign=0;return u.f;}
+__forceinline float adjust(float amount){float change;
+ if(amount>DAT_0072F994){
+ change=DAT_0082F4AC*amount;
+ if(IsNonEmptyNonExcludedName(sub_00491BF0(2,DAT_007652C8,DAT_007652DC)))change=*(volatile float*)&change*DAT_007644EC;
+ if(DAT_008251A8->sub_0055F0B0())change=DAT_0072F994;
+ }else change=amount;
+ if((DAT_0082F4CC&0x10)&&change>DAT_0072F994)change*=DAT_0082F4B8;
+ return change;
+}
+extern "C" void sub_006400C0(float amount,bool raw,bool overflow){
+ if(DAT_0080ECF4->stopped)return;
+ if(absf(amount)<=DAT_00765158)return;
+ if(amount>DAT_0072F994){
+ if(DAT_0082F434<DAT_00765124&&DAT_00825A78){*(int*)&DAT_0082F408.x=*(int*)&DAT_00825A78->position.x;*(int*)&DAT_0082F408.y=*(int*)&DAT_00825A78->position.y;*(int*)&DAT_0082F408.z=*(int*)&DAT_00825A78->position.z;}
+ if(DAT_0082F4CC&0x80)DAT_0082F4CC&=0x7f;
+ DAT_0082F428=4.f;
+ }
+ float old=DAT_0082F434;float change=amount;
+ if(!raw)change=adjust(amount);
+ if(overflow&&DAT_0082F434>=DAT_00765124&&change>=DAT_007644E4){
+ int n=sub_0063F1F0(0x20,(int)(change*DAT_007644EC),0x21);
+ if(n){signed char sign=n>0?'+':' ';sub_0063F280(DAT_007652B4,sign,n);sub_0063EE30();}
+ }else{
+ float value=change+DAT_0082F434;
+ if(value>=DAT_0072F994&&value<=DAT_00765124)DAT_0082F434=value;
+ else DAT_0082F434=value>DAT_00765124?1000.f:0.f;
+ }
+ if(old==DAT_0082F434)return;
+ Widget*w=DAT_0082FF10.sub_004BF5D0(DAT_0082FF14);
+ if(w&&(DAT_00827508->flags&1))w->sub_005C23B0(sub_00437550(DAT_0082F434));
+ if(atoi(Con::evaluate(DAT_00765294,0,0,0,-1))==3&&DAT_0082F434>DAT_0076513C&&!(DAT_0082F4CE&0x10)){
+ sub_00491BF0(2,DAT_007651B0,sub_00491F50(DAT_0076527C));DAT_0082F4CE|=0x10;
+ }
+ if((DAT_0082F4CC&0x10)&&(DAT_0082F4CD&0x10)&&!(DAT_0082F4C4&0x10)&&DAT_0082F434>DAT_00765278){
+ sub_00491BF0(1,DAT_00765258);DAT_0082F4C4|=0x10;
+ }
+ if(absf(DAT_0082F434-DAT_00765124)<=DAT_0072FA30){
+ if((DAT_0082F4CC&0x10)&&(DAT_0082F4CD&0x10))sub_00491BF0(1,DAT_00765248);
+ if(!(DAT_0082F4CC&4))sub_00640050();
+ if(atoi(Con::evaluate(DAT_00765294,0,0,0,-1))==3&&!(DAT_0082F4CE&0x20)){sub_00491BF0(2,DAT_007651B0,sub_00491F50(DAT_00765230));DAT_0082F4CE|=0x20;}
+ }
+}
+
+// ============================================================================
 // [VERIFIED] sub_00640460 (0x00640460, 63 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -452261,6 +464822,60 @@ extern "C" int __cdecl sub_00641910()
     DAT_0082EE04 = 0;
     sub_004B4B40((int)DAT_006418B0);
     return DAT_0082EE04;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00641A00 = Script::AddressManager_GetAddress (0x00641A00, 492 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Parses command arguments into a query, runs it through the shared manager, and returns formatted output values or an empty string.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00641A00.cpp --va 0x00641A00 --bin pc --match sub_00641A00
+// bin: pc
+// what: Parses command arguments into a query, runs it through the shared manager, and returns formatted output values or an empty string.
+// va: 0x00641A00
+// tool: gpt-6-astra
+// how: read
+
+struct Vec {float x,y,z; Vec& operator=(const Vec&v){x=v.x;y=v.y;z=v.z;return *this;}};
+struct Config {
+ const char* name;
+ int n1,n2;
+ Vec pos;
+ bool a,b;
+ char pad[2];
+ Vec out1,out2;
+ int out3,out4;
+ void sub_0063D1F0();
+};
+struct Manager {bool sub_0063E6E0(Config*);};
+extern "C" Manager* sub_0063CEB0();
+extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+extern "C" bool IsNonEmptyNonExcludedName(const char*);
+extern "C" Vec sub_004C11A0(const char*);
+extern "C" char* sub_004C12D0(char*,const Vec*);
+extern "C" char* sub_004C1250(const Vec*);
+extern "C" char* sub_004C0CE0(int);
+extern "C" char* strcat(char*,const char*);
+extern "C" char DAT_007FCDC8[];
+extern "C" const char* sub_00641A00(void*,int argc,const char**argv) {
+ Config cfg;
+ cfg.sub_0063D1F0();
+ cfg.name=argv[2];
+ cfg.n1=atoi(argv[3]);
+ cfg.pos=sub_004C11A0(argv[4]);
+ if(argc>5)cfg.a=IsNonEmptyNonExcludedName(argv[5]);
+ if(argc>6)cfg.b=IsNonEmptyNonExcludedName(argv[6]);
+ if(argc>7)cfg.n2=atoi(argv[7]);
+ if(sub_0063CEB0()->sub_0063E6E0(&cfg)) {
+   sub_004C12D0(DAT_007FCDC8,&cfg.out1);
+   strcat(DAT_007FCDC8," ");
+   strcat(DAT_007FCDC8,sub_004C1250(&cfg.out2));
+   strcat(DAT_007FCDC8," ");
+   strcat(DAT_007FCDC8,sub_004C0CE0(cfg.out3));
+   strcat(DAT_007FCDC8," ");
+   strcat(DAT_007FCDC8,sub_004C0CE0(cfg.out4));
+ } else DAT_007FCDC8[0]=0;
+ return DAT_007FCDC8;
 }
 
 // ============================================================================
@@ -456950,6 +469565,49 @@ extern "C" int __fastcall sub_00645610(char *self, int edx_unused, const char *a
 }
 
 // ============================================================================
+// [VERIFIED] sub_006456C0 (0x006456C0, 284 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Resolves a node path through children, parent references, or the root, returning this node for an empty path or null when resolution fails.
+// ============================================================================
+// bin: pc
+// va: 0x006456C0
+// what: Resolves a node path through children, parent references, or the root, returning this node for an empty path or null when resolution fails.
+// tool: gpt-6-astra
+// how: read
+
+extern "C" unsigned char*DAT_007EB9C0;
+extern "C" unsigned DAT_00830458,DAT_0083043C;
+extern "C" void*memcpy(void*,const void*,unsigned);
+extern "C" unsigned sub_006683B0(const char*);
+struct Node{int a,b;unsigned id;Node*parent;char pad10[16];int count;Node**children;Node*sub_006456C0(const char*);Node*sub_00645610(const char*);};
+Node*Node::sub_006456C0(const char*path){
+ char buf[64];
+ if(path&&*path){
+ unsigned char sep=*DAT_007EB9C0;
+ if((unsigned char)*path==sep){
+ Node*p=this;Node*n=parent;
+ while(n){p=n;n=p->parent;}
+ if(p)return p->sub_00645610(path);
+ return 0;
+ }
+ const char*cursor=path;
+ while(*cursor){if((unsigned char)*cursor==sep)break;++cursor;}
+ int length=cursor-path;
+ int copied=0;
+ if(length>0){memcpy(buf,path,length);copied=length;}
+ buf[copied]=0;
+ unsigned key=sub_006683B0(buf);
+ if(*cursor)++cursor;
+ if(key==DAT_00830458){if(!parent)return 0;return parent->sub_006456C0(cursor);}
+ if(key==DAT_0083043C)return sub_006456C0(cursor);
+ int n=count;
+ for(int i=0;i<n;++i){Node*child=children[i];if(child->id==key)return child->sub_006456C0(cursor);}
+ return 0;
+ }
+ return this;
+}
+
+// ============================================================================
 // [VERIFIED] sub_006457E0 (0x006457E0, 52 B)
 // By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -457568,6 +470226,89 @@ int Class_00646760::sub_00646760(const char* name)
 }
 
 // ============================================================================
+// [VERIFIED] sub_006467D0 (0x006467D0, 845 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Parses a qualified script value into the string or numeric table, checking type conflicts, capacity, and the terminating separator.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006467D0.cpp --va 0x006467D0 --bin pc --match sub_006467D0@ScriptReader
+// bin: pc
+// what: Parses a qualified script value into the string or numeric table, checking type conflicts, capacity, and the terminating separator.
+// va: 0x006467D0
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" unsigned strlen(const char*);
+extern "C" __declspec(dllimport) double __cdecl atof(const char*);
+extern "C" char DAT_00733980[],DAT_00766A24[],DAT_007669FC[],DAT_007669B0[],DAT_00766984[],DAT_0076695C[],DAT_00766930[];
+namespace choreo {void StrSet(char*,unsigned,const char*);void StrCat(char*,unsigned,const char*);
+struct Number {int line;char name[256];float value;int pos;};
+struct String {int line;char name[256];char value[256];int pos;};
+struct ScriptReader {
+ int pad[2];void*source;int position;bool done;char pad11[0x107];int token;char text[256];int line;char prefix[256];int pad320;
+ int numberCount,numberCapacity;Number numbers[1];
+ int stringCount,stringCapacity;String strings[1];
+ static int LoadToken(void*,int*,char*,unsigned);
+ void NextToken();void SetErrorString(const char*);
+ int sub_006466F0(const char*);
+ int sub_00646760(const char*);
+ void sub_006467D0();
+ void read(){token=LoadToken(source,&position,text,256);}
+};}
+extern "C" void sub_006465A0(choreo::ScriptReader*,const char*,...);
+void choreo::ScriptReader::sub_006467D0() {
+ if(done)return;
+ read();
+ if(token!=2){sub_006465A0(this,DAT_00766A24,text);read();return;}
+ char name[256];
+ StrSet(name,256,prefix);
+ unsigned len=strlen(name);
+ if(len)StrCat(name,256,DAT_00733980);
+ StrCat(name,256,text);
+ read();
+ while(token==8){
+  read();
+  if(token!=2){sub_006465A0(this,DAT_00766A24,text);read();return;}
+  StrCat(name,256,DAT_00733980);
+  StrCat(name,256,text);
+  read();
+ }
+ switch(token){
+ case 4:{
+  int i=sub_006466F0(name);
+  if(i>=0){sub_006465A0(this,DAT_007669B0,name,numbers[i].pos);return;}
+  i=sub_00646760(name);
+  if(i<0){
+   i=stringCount;
+   if(i>=1){SetErrorString(DAT_00766984);return;}
+   ++stringCount;
+   if(stringCapacity<stringCount)stringCapacity=stringCount;
+  }
+  String&entry=strings[i];
+  entry.line=line;StrSet(entry.name,256,name);StrSet(entry.value,256,text);entry.pos=position;
+  break;
+ }
+ case 3:{
+  int i=sub_00646760(name);
+  if(i>=0){sub_006465A0(this,DAT_007669B0,name,strings[i].pos);return;}
+  i=sub_006466F0(name);
+  if(i<0){
+   i=numberCount;
+   if(i>=1){SetErrorString(DAT_0076695C);return;}
+   ++numberCount;
+   if(numberCapacity<numberCount)numberCapacity=numberCount;
+  }
+  Number&entry=numbers[i];
+  entry.line=line;StrSet(entry.name,256,name);entry.value=(float)atof(text);entry.pos=position;
+  break;
+ }
+ default:sub_006465A0(this,DAT_007669FC,text);NextToken();return;
+ }
+ NextToken();
+ if(token!=9)sub_006465A0(this,DAT_00766930,text);
+ NextToken();
+}
+
+// ============================================================================
 // [VERIFIED] sub_00646B20 (0x00646B20, 141 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Searches records backward for matching text, stopping with minus one when a record's key differs from the current key.
@@ -457800,6 +470541,53 @@ struct Ptr{Object*p;~Ptr(){Object*t=p;if(t){p=0;t->f1();}}};
 struct Base{virtual~Base(){};};
 struct Root:Base{int f4;Ptr p8;int fc;int f10;char pad[20];int f28;virtual~Root();};
 Root::~Root(){if(f28!=-1)sub_006DC450(f28,f10);f10=0;}
+
+// ============================================================================
+// [VERIFIED] sub_00647EF0 = fight::ScriptReader::ScriptReader (0x00647EF0, 208 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Initializes script-reader state, retains the input stream, and optionally reads the first token into its buffer.
+// ============================================================================
+// bin: pc
+// va: 0x00647EF0
+// what: Initializes script-reader state, retains the input stream, and optionally reads the first token into its buffer.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00647EF0.cpp --va 0x00647EF0 --bin pc --match '??0Class_00647EF0@@QAE@PAUObject@@H_N@Z'
+
+struct Object { virtual void v0(); };
+extern "C" char DAT_00766844[];
+namespace choreo { struct ScriptReader { static int __cdecl LoadToken(Object*,int*,char*,int); }; }
+struct Class_0043D6E0 {
+ void* vt; int refs;
+ Class_0043D6E0(){refs=0;}
+ ~Class_0043D6E0();
+};
+struct Class_00647EF0:Class_0043D6E0 {
+ Object* stream;
+ int c; bool b10,b11;
+ char pad12[0x102];
+ int i114,i118;
+ char data[0x100];
+ int i21C; bool b220;
+ char pad221[0xff];
+ bool b320; char pad321[3];
+ int i324,i328;
+ char pad32c[0x10c];
+ int i438,i43c;
+ char pad440[0x208];
+ int i648,i64c;
+ char pad650[0x4400];
+ int i4a50,i4a54;
+ Class_00647EF0(Object*,int,bool);
+};
+Class_00647EF0::Class_00647EF0(Object* a,int b,bool load) {
+ vt=DAT_00766844;
+ c=b;b10=0;i114=-1;i21C=0;b320=1;
+ i324=0;i328=0;i438=0;i43c=0;i648=0;i64c=0;i4a50=0;i4a54=0;
+ stream=a; stream->v0();
+ b11=0;b220=0;
+ if(load)i118=choreo::ScriptReader::LoadToken(stream,&c,data,256);
+}
 
 // ============================================================================
 // [VERIFIED] sub_00648120 (0x00648120, 182 B)
@@ -459705,6 +472493,95 @@ bool Self::sub_00649FC0(const char*text,void**out){
 }
 
 // ============================================================================
+// [VERIFIED] sub_0064A060 (0x0064A060, 501 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks shader support, loads required programs, creates reduced-size render targets, and applies the default effect settings.
+// ============================================================================
+// bin: pc
+// va: 0x0064A060
+// what: Checks shader support, loads required programs, creates reduced-size render targets, and applies the default effect settings.
+// tool: gpt-6-astra
+// how: read
+
+extern "C" char DAT_007673D4[];
+extern "C" char DAT_00767408[];
+extern "C" char DAT_00767460[];
+extern "C" char DAT_007674D8[];
+extern "C" char DAT_00767578[];
+extern "C" bool __cdecl sub_00655180(unsigned, unsigned, int, int, void*, void*, float);
+
+struct Caps { unsigned a[0x33]; unsigned ps; char rest[0x60]; };
+struct Work {void* tex; void* surf; char pad[20]; unsigned w,h; Caps caps;};
+struct Obj21c { char p0[0x10]; void* m10; void sub_00652E50(void*); };
+struct Obj48 { char p0[0x21c]; Obj21c* m21c; };
+
+class Self
+{
+public:
+    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
+    virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
+    virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11();
+    virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15();
+    virtual void f16(int a, float b, float c, int d, float e, int f, int g, float h);
+    bool sub_00649FC0(const char* id, void* p);
+    void sub_0064A060();
+    char p0[0x48 - 4];
+    Obj48* m48;
+    char p1[0xdc - 0x4c];
+    int f_dc, f_e0, f_e4, f_e8;
+    char p2[0xf0 - 0xec];
+    int f_f0;
+    char p3[0xf8 - 0xf4];
+    int f_f8;
+    int f_fc;
+    int f_100;
+    unsigned char b_104;
+};
+
+void Self::sub_0064A060()
+{
+    Work work;
+    int* primary=&f_fc;
+    Obj21c* o = m48->m21c;
+    void* dev = o->m10;
+    if (*primary != 0 || b_104 != 0)
+        return;
+    b_104 = 1;
+    Caps& caps=work.caps;
+    if (((int (__stdcall*)(void*, Caps*))(*(void***)dev)[7])(dev, &caps) < 0)
+        return;
+    if ((unsigned)caps.ps < 0xffff0101u)
+        return;
+    bool bl=true;
+    bl &= sub_00649FC0(DAT_007673D4, &f_dc);
+    bl &= sub_00649FC0(DAT_00767408, &f_e0);
+    bl &= sub_00649FC0(DAT_00767460, &f_e4);
+    bl &= sub_00649FC0(DAT_007674D8, &f_e8);
+    bl &= sub_00649FC0(DAT_00767578, &f_f0);
+    if (bl) {
+        void** vt=*(void***)dev;
+        work.tex = 0;
+        ((int (__stdcall*)(void*, int, void**))vt[38])(dev, 0, &work.tex);
+        ((int (__stdcall*)(void*, void**))(*(void***)work.tex)[12])(work.tex, &work.surf);
+        ((int (__stdcall*)(void*))(*(void***)work.tex)[2])(work.tex);
+        unsigned& w=work.w;
+        unsigned& h=work.h;
+        if (sub_00655180(w >> 2, h >> 2, 1, 1, work.surf, primary, 0.25f)) {
+            if (sub_00655180(w >> 2, h >> 2, 1, 1, work.surf, &f_100, 0.25f)) {
+                if (sub_00655180(w >> 1, h >> 1, 1, 1, work.surf, &f_f8, 0.5f)) {
+                    m48->m21c->sub_00652E50(primary);
+                    m48->m21c->sub_00652E50(&f_100);
+                    m48->m21c->sub_00652E50(&f_f8);
+                    b_104 = 0;
+                }
+            }
+        }
+    }
+    unsigned bad2=-1,bad1=-1;
+    f16(0, *(float*)&bad1, 1.0f, 0, *(float*)&bad2, 0, 0, 0.5f);
+}
+
+// ============================================================================
 // [VERIFIED] sub_0064AA80 (0x0064AA80, 175 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -460518,6 +473395,39 @@ void Class_00652650::sub_00652650(int a1)
 {
     m_Field18 = a1;
     sub_006525C0();
+}
+
+// ============================================================================
+// [VERIFIED] sub_00652660 (0x00652660, 137 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Clamps the supplied value to the allowed range, stores it in both joint fields, and refreshes the joint.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00652660.cpp --va 0x00652660 --bin pc --match sub_00652660@PhysicsJoint
+// bin: pc
+// what: Clamps the supplied value to the allowed range, stores it in both joint fields, and refreshes the joint.
+// va: 0x00652660
+// tool: claude-opus
+// how: read
+
+extern "C" float DAT_0072F994;
+extern "C" float DAT_00763FFC;
+namespace sim {
+class PhysicsJoint {
+public:
+    void sub_00652660(float v);
+    void sub_006525C0();
+    char pad0[0x30];
+    float m30;
+    float m34;
+};
+}
+inline float clamp(float v) {
+return (v >= DAT_0072F994 && v <= DAT_00763FFC) ? v : (v > DAT_00763FFC ? DAT_00763FFC : DAT_0072F994);
+}
+void sim::PhysicsJoint::sub_00652660(float v) {
+m30=clamp(v);
+m34=clamp(v);
+sub_006525C0();
 }
 
 // ============================================================================
@@ -462094,6 +475004,151 @@ void d3dTexture::ChangeForgedTexture(Class_00655B20_Texture* texture)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00656770 (0x00656770, 833 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Restores four texture stages and shared render settings on the device from the object's stored state.
+// ============================================================================
+// bin: pc
+// va: 0x00656770
+// what: Restores four texture stages and shared render settings on the device from the object's stored state.
+// tool: gpt-6.1-sol
+// how: read
+
+typedef void(__stdcall *M2)(void *, int);
+typedef void(__stdcall *M3)(void *, int, int);
+typedef void(__stdcall *M4)(void *, int, int, int);
+
+struct VO {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21(int);
+};
+
+struct Ent {
+    int a, b, c;
+};
+extern "C" Ent DAT_007EC7E8[];
+extern "C" int DAT_007EC8FC[];
+extern "C" int DAT_007EC924[];
+extern "C" int DAT_007EC8C8[];
+extern "C" int DAT_007EC904[];
+
+/* device object reached through Unk_00656770::unk04 */
+struct Unk_00656770_2 {
+    void (**vtable)(void *); /* off 0x0 */
+};
+
+/* this object */
+struct Unk_00656770 {
+    char pad_00[4];       /* off 0x0 */
+    void *unk04;          /* off 0x4 */
+    void *unk08[4];       /* off 0x8 */
+    char pad_18[0x10];    /* off 0x18 */
+    int unk28[4];         /* off 0x28 */
+    int unk38[4];         /* off 0x38 */
+    int unk48;            /* off 0x48 */
+    unsigned char unk4c;  /* off 0x4c */
+    char pad_4d[7];       /* off 0x4d */
+    int unk54;            /* off 0x54 */
+    int unk58;            /* off 0x58 */
+    unsigned char unk5c;  /* off 0x5c */
+    char pad_5d[3];       /* off 0x5d */
+    int unk60;            /* off 0x60 */
+    int unk64[4];         /* off 0x64 */
+    char pad_74[4];       /* off 0x74 */
+    int unk78[4];         /* off 0x78 */
+    char pad_88[4];       /* off 0x88 */
+    int unk8c[4];         /* off 0x8c */
+    int unk9c[4];         /* off 0x9c */
+    int unkac[4];         /* off 0xac */
+    int unkbc[4];         /* off 0xbc */
+    int unkcc[4];         /* off 0xcc */
+    int unkdc[4];         /* off 0xdc */
+    int unkec[4];         /* off 0xec */
+    int unkfc[4];         /* off 0xfc */
+    unsigned char unk10c; /* off 0x10c */
+    char pad_10d[7];      /* off 0x10d */
+    int unk114;           /* off 0x114 */
+    int unk118;           /* off 0x118 */
+    char pad_11c[4];      /* off 0x11c */
+    int unk120;           /* off 0x120 */
+    int unk124;           /* off 0x124 */
+    int unk128;           /* off 0x128 */
+    float unk12c;         /* off 0x12c */
+};
+
+extern "C" void __fastcall sub_00656770(void *ecx) {
+    Unk_00656770 *self = (Unk_00656770 *)ecx;
+    unsigned i = 0;
+    for (; i < 4; ++i) {
+        if (self->unk08[i])
+            ((VO *)self->unk08[i])->v21(i);
+        else
+            ((M3)((Unk_00656770_2 *)self->unk04)->vtable[65])(self->unk04, i, 0);
+        ((M4)((Unk_00656770_2 *)self->unk04)->vtable[69])(self->unk04, i, 6, DAT_007EC7E8[self->unk38[i]].a);
+        ((M4)((Unk_00656770_2 *)self->unk04)->vtable[69])(self->unk04, i, 5, DAT_007EC7E8[self->unk38[i]].b);
+        ((M4)((Unk_00656770_2 *)self->unk04)->vtable[69])(self->unk04, i, 7, DAT_007EC7E8[self->unk38[i]].c);
+        ((M4)((Unk_00656770_2 *)self->unk04)->vtable[67])(self->unk04, i, 0xb, i);
+        ((M4)((Unk_00656770_2 *)self->unk04)->vtable[69])(self->unk04, i, 1, DAT_007EC8FC[self->unk28[i]]);
+        ((M4)((Unk_00656770_2 *)self->unk04)->vtable[69])(self->unk04, i, 2, DAT_007EC8FC[self->unk28[i]]);
+        ((M4)((Unk_00656770_2 *)self->unk04)->vtable[69])(self->unk04, i, 3, DAT_007EC8FC[self->unk28[i]]);
+        ((M4)((Unk_00656770_2 *)self->unk04)->vtable[67])(self->unk04, i, 2, self->unk8c[i]);
+        ((M4)((Unk_00656770_2 *)self->unk04)->vtable[67])(self->unk04, i, 1, self->unk64[i]);
+        ((M4)((Unk_00656770_2 *)self->unk04)->vtable[67])(self->unk04, i, 3, self->unk9c[i]);
+        ((M4)((Unk_00656770_2 *)self->unk04)->vtable[67])(self->unk04, i, 5, self->unkbc[i]);
+        ((M4)((Unk_00656770_2 *)self->unk04)->vtable[67])(self->unk04, i, 4, self->unk78[i]);
+        ((M4)((Unk_00656770_2 *)self->unk04)->vtable[67])(self->unk04, i, 6, self->unkcc[i]);
+        ((M4)((Unk_00656770_2 *)self->unk04)->vtable[67])(self->unk04, i, 0x1a, self->unkac[i]);
+        ((M4)((Unk_00656770_2 *)self->unk04)->vtable[67])(self->unk04, i, 0x1b, self->unkdc[i]);
+        ((M4)((Unk_00656770_2 *)self->unk04)->vtable[67])(self->unk04, i, 0x1c, self->unkec[i]);
+        ((M4)((Unk_00656770_2 *)self->unk04)->vtable[67])(self->unk04, i, 0x18, self->unkfc[i]);
+    }
+    ((M3)((Unk_00656770_2 *)self->unk04)->vtable[57])(self->unk04, 0x89, self->unk10c);
+    ((M3)((Unk_00656770_2 *)self->unk04)->vtable[57])(self->unk04, 0x1d, self->unk10c);
+    ((M3)((Unk_00656770_2 *)self->unk04)->vtable[57])(self->unk04, 9, DAT_007EC924[self->unk48]);
+    ((M3)((Unk_00656770_2 *)self->unk04)->vtable[57])(self->unk04, 0x1b, self->unk4c);
+    ((M3)((Unk_00656770_2 *)self->unk04)->vtable[57])(self->unk04, 0x13, DAT_007EC8C8[self->unk54]);
+    ((M3)((Unk_00656770_2 *)self->unk04)->vtable[57])(self->unk04, 0x14, DAT_007EC8C8[self->unk58]);
+    ((M3)((Unk_00656770_2 *)self->unk04)->vtable[57])(self->unk04, 0xf, self->unk5c);
+    ((M3)((Unk_00656770_2 *)self->unk04)->vtable[57])(self->unk04, 0x19, DAT_007EC904[self->unk60]);
+    ((M3)((Unk_00656770_2 *)self->unk04)->vtable[57])(self->unk04, 0x3c, self->unk114);
+    ((M3)((Unk_00656770_2 *)self->unk04)->vtable[57])(self->unk04, 0x18, self->unk118);
+    ((M3)((Unk_00656770_2 *)self->unk04)->vtable[57])(self->unk04, 0x8f, 0);
+    ((M2)((Unk_00656770_2 *)self->unk04)->vtable[107])(self->unk04, 0);
+    volatile int value0 = self->unk120;
+    ((M4)((Unk_00656770_2 *)self->unk04)->vtable[67])(self->unk04, 2, 7, value0);
+    volatile int value1 = self->unk124;
+    ((M4)((Unk_00656770_2 *)self->unk04)->vtable[67])(self->unk04, 2, 8, value1);
+    volatile int value2 = self->unk128;
+    ((M4)((Unk_00656770_2 *)self->unk04)->vtable[67])(self->unk04, 2, 9, value2);
+    union {
+        float field_00; /* off 0x0 */
+        int field_01;   /* off 0x0 */
+    } value3;
+    value3.field_00 = self->unk12c;
+    ((M4)((Unk_00656770_2 *)self->unk04)->vtable[67])(self->unk04, 2, 0xa, value3.field_01);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00656AC0 (0x00656AC0, 157 B)
 // By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Resets this object to its default state, clearing four per-slot records and setting default flags and scale values.
@@ -463460,6 +476515,47 @@ int Class_0065A960::sub_0065A960(int count) {
     m_Field0C = ptr;
     m_Field08 = 0;
     return (int)this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0065ACC0 = pure3d::pddiBaseContext::pddiBaseContext (0x0065ACC0, 298 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructs a graphics context, holds two references, initializes matrices and resource pools, clears state, and creates its helper object.
+// ============================================================================
+// bin: pc
+// va: 0x0065ACC0
+// what: Constructs a graphics context, holds two references, initializes matrices and resource pools, clears state, and creates its helper object.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0065ACC0.cpp --va 0x0065ACC0 --bin pc --match '??0Obj@@QAE@PAURef@@0@Z'
+
+extern "C" void* __cdecl memcpy(void*,const void*,unsigned);
+extern "C" void* __cdecl memset(void*,int,unsigned);
+extern "C" char DAT_007683FC[];
+namespace pure3d {struct pddiObject{char p[12];pddiObject();};}
+namespace math{struct Matrix{float data[16];void Identity();};}
+extern "C" math::Matrix DAT_007F1BF0;
+struct Ref{virtual void add();};
+struct Obj;
+struct Class_006ECD80{int p;Class_006ECD80(Obj*) throw();};
+extern "C" void* OperatorNew(unsigned);
+inline void* operator new(unsigned n){return OperatorNew(n);}
+struct Obj:pure3d::pddiObject{
+ math::Matrix a,b;char p8c[0x40];math::Matrix c;int p10c;Ref* first,*second;
+ int array[18];char p160[0x30];int f190,f194;char p198[0x38];int f1d0[12];Class_006ECD80* cell;unsigned char f204,f205;short p206;int f208;unsigned char f20c,f20d;short p20e;int f210;
+ void sub_0065A430();void sub_0065AA00();void sub_00658C80();Obj(Ref*,Ref*);
+};
+Obj::Obj(Ref*x,Ref*y){
+ *(char**)this=DAT_007683FC;
+ a=DAT_007F1BF0;b=DAT_007F1BF0;
+ second=0;cell=0;f204=0;f205=0;f20c=0;f20d=0;f210=0;
+ first=x;first->add();second=y;second->add();
+ memset(array,0,sizeof(array));
+ sub_0065A430();sub_0065AA00();
+ cell=new Class_006ECD80(this);
+ f190=0;f194=0;
+ f1d0[0]=0;f1d0[1]=0;f1d0[2]=0;f1d0[3]=0;f1d0[4]=0;f1d0[5]=0;f1d0[6]=0;f1d0[7]=0;f1d0[8]=0;f1d0[9]=0;f1d0[10]=0;f1d0[11]=0;
+ sub_00658C80();f208=0;c.Identity();
 }
 
 // ============================================================================
@@ -467827,6 +480923,95 @@ Class_0065DD60* Class_0065DD60::sub_0065DD60(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0065E080 (0x0065E080, 537 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Combines and transforms matrices for shader constants, sends optional resource values, and updates a device-dependent flag constant.
+// ============================================================================
+// bin: pc
+// va: 0x0065E080
+// what: Combines and transforms matrices for shader constants, sends optional resource values, and updates a device-dependent flag constant.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Mat {
+  float m[16];
+  void sub_00660F00();
+  void sub_006614D0(void* a, void* b);
+  void sub_00661650(void* a, void* b);
+};
+extern "C" float DAT_00763ffc;
+extern "C" char DAT_00500006;
+
+#define VT(o, i) ((*(void***)(o))[i])
+typedef void (__stdcall *SA)(void*, unsigned, void*);
+typedef void (__stdcall *SB)(void*, unsigned, void*, unsigned);
+
+#define Z(n) virtual void* s##n();
+struct Hd {
+  Z(0) Z(1) Z(2) Z(3)
+  virtual float s4();
+  virtual float s5();
+};
+struct Obj1 {
+  Z(0) Z(1) Z(2) Z(3) Z(4) Z(5) Z(6) Z(7) Z(8) Z(9)
+  Z(10) Z(11) Z(12) Z(13) Z(14) Z(15) Z(16) Z(17) Z(18) Z(19)
+  Z(20) Z(21) Z(22) Z(23) Z(24) Z(25) Z(26) Z(27) Z(28) Z(29)
+  Z(30)
+  virtual void s31(void*, void*, void*, void*);
+  Z(32) Z(33) Z(34) Z(35) Z(36) Z(37) Z(38) Z(39) Z(40) Z(41)
+  Z(42) Z(43) Z(44) Z(45) Z(46) Z(47) Z(48) Z(49) Z(50) Z(51)
+  Z(52) Z(53) Z(54) Z(55) Z(56) Z(57) Z(58) Z(59) Z(60) Z(61)
+  Z(62) Z(63) Z(64) Z(65) Z(66) Z(67) Z(68) Z(69) Z(70) Z(71)
+  Z(72) Z(73) Z(74) Z(75) Z(76) Z(77) Z(78) Z(79) Z(80) Z(81)
+  Z(82) Z(83) Z(84) Z(85) Z(86) Z(87) Z(88) Z(89) Z(90) Z(91)
+  Z(92) Z(93) Z(94) Z(95) Z(96) Z(97) Z(98) Z(99)
+  virtual void* s100(unsigned);
+  Z(101) Z(102) Z(103) Z(104) Z(105) Z(106)
+  virtual bool s107();
+  Z(108) Z(109) Z(110) Z(111) Z(112) Z(113) Z(114)
+};
+
+struct Self {
+  char pad0[0x10];
+  Obj1* p10;
+  char pad1[4];
+  unsigned char flag18;
+  void sub_0065E080(void* dev);
+};
+
+void Self::sub_0065E080(void* dev) {
+ Mat g,f,a,h,b,d,c,e;
+ float col[4];
+ float v0,v1;
+ float flag[4];
+ ((SA)VT(dev,45))(dev,0x100,&a);
+ ((SA)VT(dev,45))(dev,2,&b);
+ ((SA)VT(dev,45))(dev,3,&c);
+ d.sub_006614D0(&a,&b);
+ e.sub_00661650(&d,&c);
+ f=e;f.sub_00660F00();
+ g=a;g.sub_00660F00();
+ ((SB)VT(dev,94))(dev,0xa,&g,4);
+ ((SB)VT(dev,94))(dev,0xe,&f,4);
+ h=*(Mat*)p10->s114();h.sub_00660F00();
+ ((SB)VT(dev,94))(dev,0x33,&h,4);
+ if(flag18){
+  Hd* hnd=(Hd*)p10->s100((unsigned)&DAT_00500006);
+  p10->s31(&v0,&v1,&v0,&v0);
+  float r=DAT_00763ffc/hnd->s5();
+  col[3]=r;col[2]=r;col[1]=r;col[0]=r;
+  ((SB)VT(dev,94))(dev,0x3c,col,1);
+  r=hnd->s4();
+  col[3]=r;col[2]=r;col[1]=r;col[0]=r;
+  ((SB)VT(dev,94))(dev,0x3d,col,1);
+  col[3]=0;col[1]=0;col[0]=0;col[2]=0.01f;
+  ((SB)VT(dev,94))(dev,0x3e,col,1);
+ }
+ flag[1]=p10->s107()?-1.0f:0.0f;
+ ((SB)VT(dev,94))(dev,0x32,flag,1);
+}
+
+// ============================================================================
 // [VERIFIED] sub_0065EC50 (0x0065EC50, 191 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Queries linked scalar values, computes a reciprocal and clamped factor and uploads the four-value result as a constant vector.
@@ -468433,6 +481618,46 @@ Class_0065FD50* Class_0065FD50::sub_0065FD50(void* arg0)
         obj->vtable[106](obj, DAT_007F1998, &DAT_00831638);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006604D0 (0x006604D0, 124 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Seeds the two-part random generator, substitutes a fixed nonzero seed when needed, and advances it twice.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006604D0.cpp --va 0x006604D0 --bin pc --match sub_006604D0@Class_006604D0
+// bin: pc
+// what: Seeds the two-part random generator, substitutes a fixed nonzero seed when needed, and advances it twice.
+// va: 0x006604D0
+// tool: claude-haiku
+// how: read
+
+static inline void Step(unsigned int& x, unsigned int k)
+{
+    x = k * (x & 65535) + (x >> 16);
+}
+
+class Class_006604D0
+{
+public:
+    void sub_006604D0(unsigned int seed);
+    void Next()
+    {
+        Step(m_z, 36969);
+        Step(m_w, 18000);
+    }
+    unsigned int m_z; // +0x00
+    unsigned int m_w; // +0x04
+};
+
+void Class_006604D0::sub_006604D0(unsigned int seed)
+{
+    if (seed == 0)
+        seed = 0xFC7D2BA2u;
+    m_z = seed >> 16;
+    m_w = seed & 0xffff;
+    Next();
+    Next();
 }
 
 // ============================================================================
@@ -470010,6 +483235,69 @@ void Matrix::SetRotationAboutXToward(const Vector3& direction)
     m[2][0] = 0.0f;
     m[2][1] = s;
     m[2][2] = c;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00661AA0 (0x00661AA0, 652 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Tests a ray against the triangle from either side and writes the intersection parameter when its barycentric coordinates are valid.
+// ============================================================================
+// bin: pc
+// va: 0x00661AA0
+// what: Tests a ray against the triangle from either side and writes the intersection parameter when its barycentric coordinates are valid.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" float DAT_00768a30;
+extern "C" float DAT_0072f994;
+extern "C" float DAT_0072f548;
+
+struct Vec3 { float x, y, z; void sub_00401840(const Vec3*,const volatile Vec3*); };
+
+struct Seg {
+    Vec3 a, b, c;
+    bool sub_00661AA0(Vec3* p, Vec3* n, float* out);
+};
+
+
+
+bool Seg::sub_00661AA0(Vec3* p, Vec3* n, float* out)
+{
+    volatile Vec3 u = { b.x - a.x, b.y - a.y, b.z - a.z };
+    Vec3 v = { c.x - a.x, c.y - a.y, c.z - a.z };
+    Vec3 w = { ((Vec3&)v).z * n->y - ((Vec3&)v).y * n->z, ((Vec3&)v).x * n->z - ((Vec3&)v).z * n->x, ((Vec3&)v).y * n->x - ((Vec3&)v).x * n->y };
+    float dot = ((Vec3&)u).z * w.z + ((Vec3&)u).y * w.y + ((Vec3&)u).x * w.x;
+    volatile float t;
+    float rd;
+    Vec3 q, r;
+    if (dot > DAT_00768a30) {
+        q.x = p->x - a.x; q.y = p->y - a.y; q.z = p->z - a.z;
+        t = q.z * w.z + q.y * w.y + q.x * w.x;
+        if (DAT_0072f994 > t) return false;
+        if (dot < t) return false;
+        r.x = q.y * ((Vec3&)u).z - q.z * ((Vec3&)u).y;
+        r.y = q.z * ((Vec3&)u).x - u.z * q.x;
+        r.z = q.x * ((Vec3&)u).y - q.y * ((Vec3&)u).x;
+        rd = r.x * n->x + r.z * n->z + r.y * n->y;
+        if (rd < DAT_0072f994) return false;
+        if (!(t + rd > dot)) goto success;
+        return false;
+    } else {
+        if (!(dot < DAT_0072f548)) goto fail;
+        q.x = p->x - a.x; q.y = p->y - a.y; q.z = p->z - a.z;
+        t = q.z * w.z + q.y * w.y + q.x * w.x;
+        if (t > DAT_0072f994) goto fail;
+        if (t < dot) goto fail;
+        r.sub_00401840(&q,&u);
+        rd = r.x * n->x + r.z * n->z + r.y * n->y;
+        if (rd > DAT_0072f994) goto fail;
+        if (t + rd < dot) goto fail;
+    }
+success:
+    *out = (r.z * ((Vec3&)v).z + r.y * ((Vec3&)v).y + r.x * ((Vec3&)v).x) / dot;
+    return true;
+fail:
+    return false;
 }
 
 // ============================================================================
@@ -479855,6 +493143,63 @@ extern "C" Asset* __stdcall sub_006770C0(Loader* loader,Provider* provider) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_006773E0 (0x006773E0, 486 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Reads a named node from a chunk stream, recursively loads supported children, attaches them, and stores the node's flag.
+// ============================================================================
+// bin: pc
+// va: 0x006773E0
+// what: Reads a named node from a chunk stream, recursively loads supported children, attaches them, and stores the node's flag.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void* __cdecl OperatorNew_Lib(unsigned);
+struct Stream {void sub_006EB050(void*,unsigned,unsigned,bool);};
+struct Input {char pad[0x284];Stream* stream;bool sub_006EB110();unsigned sub_006EB150();void sub_006EB300();};
+struct Out {char pad[0x10];unsigned char flag;char pad2[0x24-0x11];Out* sub_006A4060(const char*);void sub_006A3410(unsigned);void sub_006A3460(Out*);};
+struct Self {
+ Out* sub_006773E0(Input*,void*);
+ Out* sub_00676990(Input*,void*);
+ Out* sub_00676C70(Input*,void*);
+ Out* sub_006764B0(Input*,void*);
+ Out* sub_00676680(Input*,void*);
+ Out* sub_00677220(Input*,void*);
+};
+Out* Self::sub_006773E0(Input* in,void* context) {
+ unsigned char length;
+ char name[256];
+ Out* children[256];
+ unsigned flag;
+ in->stream->sub_006EB050(&length,1,1,true);
+ unsigned n=length;
+ in->stream->sub_006EB050(name,n,1,true);
+ name[n]=0;
+ Out* p=(Out*)OperatorNew_Lib(0x24);
+ Out* result;
+ if(p) result=p->sub_006A4060(name);else result=0;
+ in->stream->sub_006EB050(&flag,1,4,true);
+ in->stream->sub_006EB050(&flag,1,4,true);
+ unsigned count=0;
+ while(in->sub_006EB110()) {
+  Out* item=0;
+  switch(in->sub_006EB150()) {
+  case 0x18004:case 0x18021:item=sub_006773E0(in,context);break;
+  case 0x18006:case 0x18022:item=sub_00676990(in,context);break;
+  case 0x18007:case 0x18023:item=sub_00676C70(in,context);break;
+  case 0x18009:item=sub_006764B0(in,context);break;
+  case 0x18008:case 0x18024:item=sub_00676680(in,context);break;
+  case 0x18025:item=sub_00677220(in,context);break;
+  }
+  in->sub_006EB300();
+  if(item)children[count++]=item;
+ }
+ result->sub_006A3410(count);
+ for(unsigned i=0;i<count;++i) result->sub_006A3460(children[i]);
+ result->flag=(unsigned char)flag;
+ return result;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00677800 (0x00677800, 327 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Reads an asset name, loads children from two supported chunk types, reserves child storage, and appends the loaded children.
@@ -479954,6 +493299,39 @@ bool __cdecl sub_00677C70(const char *arg0, char arg1, char arg2) {
         return true;
     }
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00677D30 (0x00677D30, 103 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Scans the global table for the supplied value, shifts entries after a match, clears the trailing slot, and updates the count.
+// ============================================================================
+// bin: pc
+// va: 0x00677D30
+// what: Scans the global table for the supplied value, shifts entries after a match, clears the trailing slot, and updates the count.
+// tool: claude-haiku
+// how: read
+
+extern "C" unsigned int DAT_00831AC4[];
+extern "C" unsigned int DAT_00831B18;
+
+extern "C" int __cdecl sub_00677D30(int value)
+{
+    unsigned int n = DAT_00831B18;
+    unsigned int i = 0;
+    if (n > 0) {
+        do {
+            if (DAT_00831AC4[i] == (unsigned int)value) {
+                for (i++; i < n; i++)
+                    DAT_00831AC4[i - 1] = DAT_00831AC4[i];
+                DAT_00831AC4[n - 1] = 0;
+                n--;
+            }
+            i++;
+        } while (i < n);
+        DAT_00831B18 = n;
+    }
+    return (int)i;
 }
 
 // ============================================================================
@@ -481182,6 +494560,144 @@ extern "C" void __cdecl sub_00679A00() {
     s[15] = 1.0f;
     VO* obj = *DAT_00831688;
     obj->d19(0, s);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00679AA0 (0x00679AA0, 593 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Temporarily installs the listed camera and viewport, processes two item lists, and restores the previous camera and rendering state.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00679AA0.cpp --va 0x00679AA0 --bin pc --match sub_00679AA0@Self
+// bin: pc
+// what: Temporarily installs the listed camera and viewport, processes two item lists, and restores the previous camera and rendering state.
+// va: 0x00679AA0
+// tool: claude-haiku
+// how: read
+
+#define V1(n) virtual void pad##n();
+#define V5(n) V1(n##0) V1(n##1) V1(n##2) V1(n##3) V1(n##4)
+#define V10(n) V5(n##a) V5(n##b)
+
+struct Pddi {
+    V10(A) V10(B) V5(C) V1(D)
+    virtual void vf68(int);
+    V1(E)
+    virtual void vf70(float, float, float, float);
+    V10(F) V10(G) V10(H) V5(I) V1(J) V1(K)
+    virtual void vf108(int);
+    V1(L)
+    virtual void vf110(int);
+    V1(M)
+    virtual void vf118(int);
+    V10(N) V10(O) V5(P) V1(Q) V1(R)
+    virtual void vf188(int);
+    virtual void vf18c(int);
+};
+
+struct Stack {
+    V10(A) V5(B)
+    virtual void vf3c(int);
+    V1(C)
+    virtual void vf44(int);
+    virtual void vf48(int);
+};
+
+struct Cam {
+    virtual void vf00();
+    virtual void vf04();
+    V5(A) V1(B) V1(C) V1(D)
+    virtual float vf28();
+    V1(E)
+    virtual float vf30();
+    V1(F) V1(G)
+    virtual int vf3c(int);
+    virtual int vf40();
+    V5(H) V1(I) V1(J) V1(K) V1(L)
+    virtual void vf68();
+    void sub_0067DD30(float);
+    void sub_00699480(float);
+    void sub_0069E8E0(int);
+};
+
+struct View {
+    char pad[0x18];
+    Cam* f18;
+    void sub_0067E500(float, float, float, float);
+    void sub_0067E4A0(Cam*);
+    Cam* GetCam() { return f18; }
+};
+
+struct Ctx {
+    View* sub_004979A0();
+    void sub_0067E790(int);
+};
+
+struct Inner {
+    char pad[0x34];
+    Cam* f34;
+};
+
+struct Item {
+    int f0;
+    Inner* f4;
+};
+
+extern "C" Pddi* DAT_00831684;
+extern "C" Stack** DAT_00831688;
+extern "C" Ctx* DAT_00831690;
+
+struct Self {
+    char pad[0x134];
+    Item* m_items;
+    unsigned int m_count;
+    int m_cap;
+    Item* m_items2;
+    unsigned int m_count2;
+    void sub_00679AA0(float a1, float a2, float a3, float a4);
+    void sub_006799D0(unsigned int, Item*);
+};
+
+void Self::sub_00679AA0(float a1, float a2, float a3, float a4) {
+    if (m_count > 0) {
+        Cam* c = m_items->f4->f34;
+        DAT_00831684->vf188(1);
+        DAT_00831684->vf188(2);
+        DAT_00831684->vf110(3);
+        DAT_00831684->vf118(1);
+        DAT_00831684->vf108(1);
+        (*DAT_00831688)->vf44(0);
+        (*DAT_00831688)->vf3c(0);
+        View* view = DAT_00831690->sub_004979A0();
+        Cam* old = view->GetCam();
+        old->vf00();
+        if (a1 > 0.0f || a2 < 1.0f || a4 < 1.0f || a3 > 0.0f) {
+            DAT_00831684->vf70(a1, a3, a2, a4);
+            view->sub_0067E500(a1, a3, a2, a4);
+        }
+        c->sub_0069E8E0(0);
+        view->sub_0067E4A0(c);
+        Cam* cam = c;
+        c = view->f18;
+        c->sub_0067DD30(cam->vf28());
+        c = view->f18;
+        c->sub_00699480(cam->vf30());
+        DAT_00831684->vf68(0);
+        cam->vf68();
+        int w = cam->vf40();
+        int h = cam->vf3c(w);
+        DAT_00831690->sub_0067E790(h);
+        if (m_count > 0) sub_006799D0(m_count, m_items);
+        if (m_count2 > 0) sub_006799D0(m_count2, m_items2);
+        view->sub_0067E4A0(old);
+        view->GetCam()->sub_0067DD30(old->vf28());
+        view->GetCam()->sub_00699480(old->vf30());
+        view->sub_0067E500(0.0f, 0.0f, 1.0f, 1.0f);
+        old->vf04();
+        old->vf68();
+        (*DAT_00831688)->vf48(0);
+        DAT_00831684->vf18c(1);
+        DAT_00831684->vf18c(2);
+    }
 }
 
 // ============================================================================
@@ -490996,6 +504512,56 @@ S* S::sub_00689AF0(){
 }
 
 // ============================================================================
+// [VERIFIED] sub_00689C20 (0x00689C20, 501 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances elapsed time, smoothly blends two vectors and two scalars toward their targets, calls the handler twice, and notifies a listener.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00689C20.cpp --va 0x00689C20 --bin pc --match sub_00689C20@Obj
+// bin: pc
+// what: Advances elapsed time, smoothly blends two vectors and two scalars toward their targets, calls the handler twice, and notifies a listener.
+// va: 0x00689C20
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" float __cdecl sub_0047AAD0(float);
+extern "C" float DAT_0072F994,DAT_00763FFC,DAT_0073CB48;
+struct Vec4 {
+ float x,y,z,w;
+ Vec4() {}
+ Vec4(float a,float b,float c,float d):x(a),y(b),z(c),w(d){}
+ Vec4 operator*(float f) const {return Vec4(x*f,y*f,z*f,w*f);}
+ Vec4 operator+(const Vec4& v) const {return Vec4(x+v.x,y+v.y,z+v.z,w+v.w);}
+ __forceinline void blend(const Vec4&goal,float s,float u) {*this=*this*u+goal*s;}
+};
+struct State {
+ char pad[0x180];unsigned elapsed;char pad2[0x18];float b,a;char pad3[16];Vec4 first;char pad4[8];Vec4 second;
+};
+struct Handler {void sub_006A8420(State*,unsigned);};
+struct Listener {
+ virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void update(void*,State*,unsigned);
+};
+struct Obj {
+ char pad[8];Handler* handler;State* state;Listener* listener;
+ Vec4 first,second;float a,b,time,duration;
+ void sub_00689C20(void*,unsigned);
+};
+void Obj::sub_00689C20(void* context,unsigned delta) {
+ state->elapsed+=delta;
+ if(duration>DAT_0072F994 && time<duration) {
+  float s=sub_0047AAD0(time/duration);
+  float u=DAT_00763FFC-s;
+  state->first.blend(first,s,u);
+  state->second.blend(second,s,u);
+  state->a=a*s+state->a*u;
+  state->b=b*s+state->b*u;
+  time+=(float)delta*DAT_0073CB48;
+ }
+ if(handler)handler->sub_006A8420(state,delta);
+ if(handler)handler->sub_006A8420(state,delta);
+ if(listener)listener->update(context,state,delta);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00689E20 (0x00689E20, 307 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Reads six bytes and six unsigned shorts from the stream into their corresponding fields in a record.
@@ -492374,6 +505940,105 @@ o->x30=s->read4();
 extern "C" void wrapper(Out*o,Stream*s){sub_0068CB50(s,o);}
 
 // ============================================================================
+// [VERIFIED] sub_0068D260 (0x0068D260, 883 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies a bordered image region, extends edge pixels into missing border areas, and creates and activates a texture for the selected slot.
+// ============================================================================
+// bin: pc
+// va: 0x0068D260
+// what: Copies a bordered image region, extends edge pixels into missing border areas, and creates and activates a texture for the selected slot.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0068D260.cpp --va 0x0068D260 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+
+struct Rect{int x0,y0,x1,y1;};
+struct Texture{virtual void use();};
+struct Image{
+ virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7(int,int);
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual int v11(int,int);
+virtual void v12(int,int,int);
+virtual void v13(int);
+virtual void v14(int,int,int,int,int,int,int);
+virtual void v15();
+virtual void v16();
+virtual void v17();
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual int v22(int,int);
+ char p[0x10];int format;
+ __forceinline int pixel(int y,int x){if(format==8)return v22(y,x);return v11(y,x);}
+};
+struct Factory{virtual void v0();virtual Texture*create(Image*,bool);};
+struct Self{
+ char p0[0x40];Texture**textures;char p44[8];int width,height,border;char p58[0x40];bool flag;
+ void sub_0068D260(int,Rect*,int,int,int,Image*,Factory*);
+};
+void Self::sub_0068D260(int index,Rect*r,int outH,int outW,int source,Image*image,Factory*factory){
+ image->v7(outH,outW);
+ image->v13(0);
+ int ay=r->y0>border?r->y0-border:0;
+ int by=height-r->y1>border?r->y1+border:height;
+ int ax=r->x0>border?r->x0-border:0;
+ int bx=width-r->x1>border?r->x1+border:width;
+ int h=by-ay;
+ int w=bx-ax;
+ int ky=r->y0>border?0:border-r->y0;
+ int endY=ky+h;
+ int kx=r->x0>border?0:border-r->x0;
+ int endX=kx+w;
+ image->v14(source,ay,ax,h,w,ky,kx);
+ if(h<outH){
+   if(ky>0)for(int y=ky-1;y>=0;--y)image->v14(source,ay,ax,1,w,y,kx);
+   if(endY<outH){
+     int row=endY;
+     int srcY=by-1;
+     for(;row<outH;++row)image->v14(source,srcY,ax,1,w,row,kx);
+   }
+ }
+ if(w<outW){
+   if(kx>0)for(int x=kx-1;x>=0;--x)image->v14(source,ay,ax,h,1,ky,x);
+   if(endX<outW){
+     int srcX=bx-1;
+     for(int x=endX;x<outW;++x)image->v14(source,ay,srcX,h,1,ky,x);
+   }
+ }
+ if(ky>0){
+   if(kx>0){
+     int p;if(image->format==8)p=image->v22(ky,kx);else p=image->v11(ky,kx);
+     for(int y=ky-1;y>=0;--y)for(int x=kx-1;x>=0;--x)image->v12(y,x,p);
+   }
+   if(endX<outW){
+     int p;if(image->format==8)p=image->v22(ky,endX-1);else p=image->v11(ky,endX-1);
+     for(int y=ky-1;y>=0;--y)for(int x=endX;x<outW;++x)image->v12(y,x,p);
+   }
+ }
+ if(endY<outH){
+   if(kx>0){
+     int p;if(image->format==8)p=image->v22(endY-1,kx);else p=image->v11(endY-1,kx);
+     for(int y=endY;y<outH;++y)for(int x=kx-1;x>=0;--x)image->v12(y,x,p);
+   }
+   if(endX<outW){
+     int p;if(image->format==8)p=image->v22(endY-1,endX-1);else p=image->v11(endY-1,endX-1);
+     for(int y=endY;y<outH;++y)for(int x=endX;x<outW;++x)image->v12(y,x,p);
+   }
+ }
+ textures[index]=factory->create(image,flag);
+ textures[index]->use();
+}
+
+// ============================================================================
 // [VERIFIED] sub_0068D5E0 = GangNestSpawnObject::GetTotalToSpawnCount (0x0068D5E0, 4 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -493669,6 +507334,37 @@ __forceinline bool init(Arr* self,int n,int arg){
 bool Arr::sub_00690900(int n,int arg){return init(this,n,arg);}
 
 // ============================================================================
+// [VERIFIED] sub_00690970 (0x00690970, 112 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Initializes the output array and fills it with pairs of indexed record addresses and values from the linked table.
+// ============================================================================
+// bin: pc
+// va: 0x00690970
+// what: Initializes the output array and fills it with pairs of indexed record addresses and values from the linked table.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void* __cdecl memset(void*,int,unsigned);
+struct C {
+    void sub_006908A0(int a1, int* a2);
+    void sub_00690970(int* a1, int a2, int* a3, int a4);
+};
+
+void C::sub_00690970(int* a1, int a2, int* a3, int a4) {
+    char* self = (char*)this;
+    int arr[2];
+    memset(arr,0,sizeof(arr));
+    ((C*)a1)->sub_006908A0(a2, arr);
+    for (int i = 0; i < a2; i++) {
+        int* dst = *(int**)a1;
+        dst[i * 2] = *(int*)(self + 0x1c) + a3[i] * 24;
+        int* b = *(int**)(*(int*)(self + 0xc) + 0xc);
+        dst = *(int**)a1;
+        dst[i * 2 + 1] = *(int*)((char*)b + (a4 + i) * 4);
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_00690A80 (0x00690A80, 93 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -493849,6 +507545,138 @@ public:
 
 VertexOffsetExpressionMixer::~VertexOffsetExpressionMixer()
 {
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_00690F50 (0x00690F50, 416 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Allocates an object, configures four callback pairs by decoding the supplied selector, and returns the object.
+// ============================================================================
+// bin: pc
+// va: 0x00690F50
+// what: Allocates an object, configures four callback pairs by decoding the supplied selector, and returns the object.
+// tool: gpt-6-astra
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00690F50.cpp --va 0x00690F50 --bin pc --match sub_00690F50
+
+// origin-what: Sets up a new image of the given size: makes it, gives it the right colour depth and fills it with the right row and pixel data.
+// unit: the engine's pure3d library
+// origin-tool: claude-haiku-5-5
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+namespace pure3d {
+typedef void (*Fn)();
+
+class pddiImage
+{
+public:
+    pddiImage* sub_006AA630();
+    void sub_006AA660(Fn,Fn);
+    void sub_006AA680(Fn,Fn);
+    void sub_006AA6A0(Fn,Fn);
+    void sub_006AA6C0(Fn,Fn);
+};
+
+class pddiSurface;
+
+extern "C" void sub_006AA6E0();
+void sub_006AA700(int);
+void sub_006AA700(float);
+extern "C" void sub_006AA720();
+extern "C" void sub_006AA760();
+extern "C" void sub_006AA850();
+void sub_005E1BB0();
+void sub_005E1BB0(int);
+void sub_005E1BB0(float);
+void sub_005E1BB0(double);
+extern "C" void sub_006AAA80();
+extern "C" void sub_006AAAC0();
+extern "C" void sub_006AAB00();
+extern "C" void sub_006AA940();
+extern "C" void sub_006AA9E0();
+extern "C" void sub_006AAB20();
+extern "C" void sub_006AAB60();
+extern "C" void sub_006AABB0();
+extern "C" void sub_006AAC10();
+extern "C" void sub_006AACB0();
+extern "C" void sub_006AAD10();
+extern "C" void sub_006AADD0();
+extern "C" void sub_006AAE60();
+extern "C" void sub_006AAF60();
+extern "C" void sub_006AB020();
+extern "C" void sub_006AB120();
+
+pddiImage* __cdecl sub_00690F50(unsigned int width)
+{
+    unsigned int fmt = width / 3;
+    unsigned int bpp = width % 3;
+    unsigned int a = fmt & 3;
+    unsigned int t = fmt >> 2;
+    unsigned int b = t & 3;
+    width = (t >> 2) & 3;
+    pddiImage* p = (pddiImage*)OperatorNew(0x28);
+    pddiImage* result = p ? p->sub_006AA630() : 0;
+    switch (bpp)
+    {
+    case 0:
+        result->sub_006AA660((Fn)(void(*)(int))sub_006AA700, sub_006AA6E0);
+        break;
+    case 1:
+        result->sub_006AA660((Fn)(void(*)(float))sub_006AA700, sub_006AA720);
+        break;
+    case 2:
+        result->sub_006AA660(sub_006AA850, sub_006AA760);
+        break;
+    }
+    switch (a)
+    {
+    case 0:
+        result->sub_006AA680(sub_005E1BB0, sub_005E1BB0);
+        break;
+    case 1:
+        result->sub_006AA680(sub_006AAAC0, sub_006AAA80);
+        break;
+    case 2:
+        result->sub_006AA680(sub_005E1BB0, sub_006AAB00);
+        break;
+    case 3:
+        result->sub_006AA680(sub_006AA9E0, sub_006AA940);
+        break;
+    }
+    switch (b)
+    {
+    case 0:
+        result->sub_006AA6A0((Fn)(void(*)())sub_005E1BB0, sub_005E1BB0);
+        break;
+    case 1:
+        result->sub_006AA6A0((Fn)(void(*)(int))sub_005E1BB0, sub_006AAB20);
+        break;
+    case 2:
+        result->sub_006AA6A0((Fn)(void(*)(float))sub_005E1BB0, sub_006AAB60);
+        break;
+    case 3:
+        result->sub_006AA6A0((Fn)(void(*)(double))sub_005E1BB0, sub_006AABB0);
+        break;
+    }
+    switch (width)
+    {
+    case 0:
+        result->sub_006AA6C0(sub_006AACB0, sub_006AAC10);
+        break;
+    case 1:
+        result->sub_006AA6C0(sub_006AADD0, sub_006AAD10);
+        break;
+    case 2:
+        result->sub_006AA6C0(sub_006AAF60, sub_006AAE60);
+        break;
+    case 3:
+        result->sub_006AA6C0(sub_006AB120, sub_006AB020);
+        break;
+    }
+    return result;
 }
 
 }
@@ -494218,6 +508046,122 @@ int __cdecl sub_006917B0(int arg0, int count, int arg2) {
         return result;
     }
     return arg0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00691930 (0x00691930, 476 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Loads three stored values and a model chunk, then creates and retains one wrapper for each model element.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00691930.cpp --va 0x00691930 --bin pc --match sub_00691930@8
+// bin: pc
+// what: Loads three stored values and a model chunk, then creates and retains one wrapper for each model element.
+// va: 0x00691930
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void* __cdecl OperatorNew_Lib(unsigned);
+extern "C" void* __cdecl OperatorNew(unsigned);
+extern "C" char DAT_007F2494, DAT_007BE524;
+struct Input;
+struct Ref { virtual void add(); virtual void release(); };
+struct Data:Ref {char pad[0x20]; int count; void* sub_0066DF70(int);};
+struct Item:Ref {char pad[0x10]; Item* sub_006AB440(void*);};
+struct Array {Item** first;Item** end;bool sub_00468D60(int,Item* const&); Item*& operator[](int i){return first[i];}};
+struct Result {char pad[0x18];int size;int f1c;Data* data;Array array;int f2c;unsigned a,b,c; Result* sub_006AC620();};
+struct Manager {void sub_006EB050(unsigned*,int,int,int); __forceinline unsigned read(){unsigned v;sub_006EB050(&v,1,4,1);return v;}};
+struct Input {char pad[0x284];Manager* manager;bool sub_006EB110();unsigned sub_006EB150();void sub_006EB300();};
+struct Loader:Ref {virtual void f2();virtual void f3();virtual void f4();virtual void f5();virtual void load(Data**,int*,Input*,int);int sub_0066E150();void sub_00692840(int);};
+struct LoaderList {Loader* sub_006EA150(unsigned);};
+extern "C" LoaderList* DAT_0085CE58;
+extern "C" Loader* __cdecl sub_007027CC(Loader*,int,const void*,const void*,int);
+extern "C" Result* __stdcall sub_00691930(Input* input,int arg){
+input->manager->read();
+Result* r=(Result*)OperatorNew_Lib(0x48);
+if(r) r=r->sub_006AC620();else r=0;
+r->a=input->manager->read();r->b=input->manager->read();r->c=input->manager->read();
+while(input->sub_006EB110()){
+unsigned chunk=input->sub_006EB150();
+if(chunk==0x121000){
+Loader* l=sub_007027CC(DAT_0085CE58->sub_006EA150(chunk),0,&DAT_007BE524,&DAT_007F2494,0);
+l->add();int old=l->sub_0066E150();l->sub_00692840(1);
+Data* data;int tmp;l->load(&data,&tmp,input,arg);
+if(data){
+Data* hold=data;hold->add();
+if(r->data)r->data->release();r->data=hold;
+int count=data->count;r->array.sub_00468D60(count,(Item*)0);
+for(int i=0;i<count;++i){
+Item* p=(Item*)OperatorNew(0x14);if(p)p=p->sub_006AB440(data->sub_0066DF70(i));else p=0;
+r->array[r->size]=p;r->array[r->size]->add();r->size++;
+}
+}
+l->sub_00692840(old);l->release();
+}
+input->sub_006EB300();
+}
+return r;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00691B10 (0x00691B10, 538 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Loads five stored values and a model chunk, then creates and retains one node for each model element.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00691B10.cpp --va 0x00691B10 --bin pc --match sub_00691B10
+// bin: pc
+// what: Loads five stored values and a model chunk, then creates and retains one node for each model element.
+// va: 0x00691B10
+// tool: gpt-6.1-sol
+// how: read
+
+struct Stream {
+ void sub_006EB050(void*,unsigned,unsigned,unsigned);
+ __forceinline unsigned read(){unsigned v;sub_006EB050(&v,1,4,1);return v;}
+};
+struct Reader {char pad[0x284];Stream* stream;bool sub_006EB110();unsigned sub_006EB150();void sub_006EB300();};
+extern "C" void* __cdecl OperatorNew_Lib(unsigned);
+extern "C" void* __cdecl OperatorNew(unsigned);
+struct Node {virtual void v0();char pad[24];Node* Class_006AB860(void*);};
+struct Model {virtual void v0();virtual void v1();char pad[0x20];int count;__declspec(nothrow) void* sub_0066DF70(int);};
+struct Array {Node**items;int n,p;void sub_00468D60(int,const unsigned&);};
+struct Obj {
+ char pad[0x18];int count;int unused;Model* model;Array array;unsigned a,b,c,d,e;char rest[0x14];
+ Obj* Class_006AC810();
+ __forceinline void set(Model* m){if(m)m->v0();if(model)model->v1();model=m;}
+};
+struct Resource {virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void load(Model**,unsigned*,Reader*,void*);int sub_0066E150();void sub_00692840(int);};
+struct Manager {void* sub_006EA150(unsigned);};
+extern "C" Manager* DAT_0085CE58;
+extern "C" char DAT_007F2494[],DAT_007BE524[];
+extern "C" Resource* __cdecl sub_007027CC(void*,int,const void*,const void*,int);
+struct Class_006AC810:Obj{__declspec(nothrow) Class_006AC810();static void*operator new(unsigned n){return OperatorNew_Lib(n);}};
+struct Class_006AB860:Node{__declspec(nothrow) Class_006AB860(void*);static void*operator new(unsigned n){return OperatorNew(n);}};
+Obj* __stdcall sub_00691B10(Reader* r,void*context) {
+ r->stream->read();
+ Obj* o=new Class_006AC810();
+ o->a=r->stream->read();o->b=r->stream->read();o->c=r->stream->read();o->d=r->stream->read();o->e=r->stream->read();
+ while(r->sub_006EB110()) {
+  unsigned tag=r->sub_006EB150();
+  if(tag==0x121000) {
+   Resource* p=sub_007027CC(DAT_0085CE58->sub_006EA150(tag),0,DAT_007BE524,DAT_007F2494,0);
+   p->v0();
+   int saved=p->sub_0066E150();p->sub_00692840(1);
+   Model* model;unsigned data;p->load(&model,&data,r,context);
+   if(model) {
+    o->set(model);
+    int count=model->count;{unsigned zero=0;o->array.sub_00468D60(count,zero);}
+    for(int i=0;i<count;++i) {
+     Node* n=new Class_006AB860(model->sub_0066DF70(i));
+     o->array.items[o->count]=n;
+     o->array.items[o->count]->v0();
+     ++o->count;
+    }
+   }
+   p->sub_00692840(saved);p->v1();
+  }
+  r->sub_006EB300();
+ }
+ return o;
 }
 
 // ============================================================================
@@ -495053,6 +508997,88 @@ void Class_00694350::sub_00694350() {
 }
 
 // ============================================================================
+// [VERIFIED] sub_006943F0 (0x006943F0, 476 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Builds or rebuilds a combined reference list from two optional objects and every provider's items, then finalizes the list.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006943F0.cpp --va 0x006943F0 --bin pc --match sub_006943F0@Obj
+// bin: pc
+// what: Builds or rebuilds a combined reference list from two optional objects and every provider's items, then finalizes the list.
+// va: 0x006943F0
+// tool: gpt-6.1-sol
+// how: read
+
+struct RefObj {virtual void add();virtual void release();};
+struct Ref {RefObj*p; __forceinline void assign(RefObj*x){if(x)x->add();if(p)p->release();p=x;}};
+struct Provider {virtual void dummy0();
+virtual void dummy1();
+virtual void dummy2();
+virtual void dummy3();
+virtual void dummy4();
+virtual void dummy5();
+virtual void dummy6();
+virtual void dummy7();
+virtual void dummy8();
+virtual void dummy9();
+virtual void dummy10();
+virtual void dummy11();
+virtual void dummy12();
+virtual void dummy13();
+virtual void dummy14();
+virtual void dummy15();
+virtual void dummy16();
+virtual void dummy17();
+virtual void dummy18();
+virtual void dummy19();
+virtual void dummy20();
+virtual void dummy21();
+virtual void dummy22();
+virtual void dummy23();
+virtual void dummy24();
+virtual void dummy25();
+virtual void dummy26();
+virtual unsigned count();
+virtual void dummy28();
+virtual RefObj* get(unsigned);
+};
+struct Pair{Provider*p;int other;};
+struct Arr{Pair*begin,*end;__forceinline unsigned short size(){return end-begin;} __forceinline Provider* get(unsigned short i){return begin[i].p;}};
+struct Store {char pad[36];Arr arr;__forceinline Arr& getArray(){return arr;}};
+struct Out:RefObj {char p4[32];Ref*items;char p28[8];Out* sub_006942C0(int);void sub_006937E0();};
+extern "C" void* OperatorNew(unsigned);
+inline void* operator new(unsigned n){return OperatorNew(n);}
+template<class T> struct Ptr {T*p; __forceinline operator bool()const{return p!=0;} __forceinline T*operator->()const{return p;} __forceinline void clear(){if((unsigned)p){p->release();p=0;}} __forceinline void operator=(T*x){p=x;}};
+struct Obj {char pad[68];Store*store;Ptr<Out> out;RefObj*first,*second;void sub_006943F0(unsigned char);};
+void Obj::sub_006943F0(unsigned char rebuild) {
+ if(out) {
+  if(rebuild==1){out.clear();}
+  if(out)return;
+ }
+ int n=store->getArray().size();
+ int total=0;
+ for(int i=0;i<n;++i){Provider*p=store->getArray().get((unsigned short)i);if(p)total+=p->count();}
+ if(first)++total;
+ if(second)++total;
+ Out*created=(Out*)OperatorNew(48);
+ if(created)created=created->sub_006942C0(total);else created=0;
+ out=created;
+ out->add();
+ int index=0;
+ if(first){out->items[0].p=0;out->items[0].assign(first);index=1;}
+ if(second){out->items[index].p=0;out->items[index].assign(second);++index;}
+ for(int j=0;j<n;++j) {
+ Provider*p=store->getArray().get((unsigned short)j);
+ for(unsigned k=0;k<p->count();++k){
+ out->items[index].p=0;
+ Ref& item=out->items[index];
+ item.assign(p->get(k));
+ ++index;
+ }
+ }
+ out->sub_006937E0();
+}
+
+// ============================================================================
 // [VERIFIED] sub_006945D0 (0x006945D0, 43 B)
 // By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -495638,6 +509664,34 @@ void Class_006950F0::sub_006950F0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_006951D0 = pure3d::PolySkinLoader::PolySkinLoader (0x006951D0, 139 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006951D0.cpp --va 0x006951D0 --bin pc --match '??0Class_006951D0@' --flags "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x006951D0
+// how: the matched code of 0x0069C720 (matched by dnb4ever) with its numbers changed: number 0x10000 -> 0x10001
+// tool: claude-opus-5-5 (from near_lookalikes.py suggestion)
+// Same machine code as sub_0069C720 (0x0069C720), which was matched first;
+// its addresses and names were swapped for this function's.
+extern "C" void* OperatorNew(unsigned);
+extern "C" void _ReadWriteBarrier();
+struct Virt{virtual void v0();virtual void v1();};
+struct Blk{Virt*sub_006A4990();};
+struct __declspec(novtable) Base{virtual void v0();int f4,f8,fc,f10;Base():f4(0),f8(0x10001),fc(0),f10(0){}};
+struct Color{unsigned char a,b,c,d;Color(unsigned char v){d=v;c=v;b=v;a=v;}};
+struct RGB{unsigned char a,b,c,d;RGB(unsigned char v):a(v),b(v),c(v),d(0){}};
+struct Zero{int x;Zero():x(0){}};
+struct Class_006951D0:Base{
+ bool enabled;int f18;Virt*ptr;Color color;RGB rgb;char pad28[0x10];Zero f38;int f3c,f40,f44;Class_006951D0();
+};
+Class_006951D0::Class_006951D0():enabled(true),f18(-1),ptr(0),color(32),rgb(32) {
+ f3c=0;f40=0;f44=0;
+ Blk*p=(Blk*)OperatorNew(0x2c);Virt*made;if(p)made=p->sub_006A4990();else made=0;_ReadWriteBarrier();
+ if(made)made->v0();if(ptr)ptr->v1();ptr=made;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00695A50 (0x00695A50, 49 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -495660,6 +509714,88 @@ int __cdecl sub_00695A50(int a1)
         return 1;
     }
     return 3;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00695A90 (0x00695A90, 748 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Computes optional horizontal and vertical attenuation factors from the transformed axes, input direction, and supplied thresholds.
+// ============================================================================
+// bin: pc
+// va: 0x00695A90
+// what: Computes optional horizontal and vertical attenuation factors from the transformed axes, input direction, and supplied thresholds.
+// tool: gpt-6-astra
+// how: read
+
+extern "C" float DAT_00763FFC;
+struct Matrix { float m[16]; };
+
+struct Vec3 {
+    void sub_00660720(const Matrix* m);
+    float x, y, z;
+    bool sub_00660770(Vec3* v, float eps);
+    void sub_00660640();
+};
+
+extern "C" void sub_00695A90(float* a1, float* a2, int flags, float* r1, float* r2, Matrix* m, Vec3* n) {
+    *a1 = 1.0f;
+    *a2 = 1.0f;
+    if (flags == 0) return;
+    Vec3 V = {0.0f, 0.0f, 1.0f};
+    V.sub_00660720(m);
+    if (n->sub_00660770(&V, 1e-5f)) return;
+
+    float D = V.y * n->y;
+    D += V.x * n->x;
+    D += V.z * n->z;
+    float L = V.z * V.z;
+    L += V.y * V.y;
+    L += V.x * V.x;
+    float k = D / L;
+    Vec3 P = {V.x * k, V.y * k, *(volatile float*)&V.z * k};
+    float T;
+
+    if (flags & 1) {
+        Vec3 W = {0.0f, 1.0f, 0.0f};
+        W.sub_00660720(m);
+        float D2 = W.y * n->y;
+        D2 += W.x * n->x;
+        D2 += W.z * n->z;
+        float L2 = W.z * W.z;
+        L2 += W.y * W.y;
+        L2 += W.x * W.x;
+        float k2 = D2 / L2;
+        Vec3 Q = {W.x * k2, *(volatile float*)&W.y * k2, *(volatile float*)&W.z * k2};
+        Vec3 R = {Q.x + P.x, Q.y + P.y, Q.z + P.z};
+        R.sub_00660640();
+        T = R.z * V.z;
+        T += R.y * V.y;
+        T += R.x * V.x;
+        if (T > r1[0]) *a1 = 1.0f;
+        else if (T > r1[1]) *a1 = DAT_00763FFC - (T - r1[0]) / (r1[1] - r1[0]);
+        else *a1 = 0.0f;
+    }
+
+    if (flags & 2) {
+        Vec3 W = {1.0f, 0.0f, 0.0f};
+        W.sub_00660720(m);
+        float D3 = W.y * n->y;
+        D3 += W.x * n->x;
+        float L3 = W.z * W.z;
+        L3 += W.y * W.y;
+        D3 += W.z * n->z;
+        L3 += W.x * W.x;
+        float k3 = D3 / L3;
+        Vec3 Q3 = {W.x * k3, *(volatile float*)&W.y * k3, *(volatile float*)&W.z * k3};
+        Vec3 R3 = {Q3.x + P.x, Q3.y + P.y, Q3.z + P.z};
+        R3.sub_00660640();
+        T = R3.z * V.z;
+        T += R3.y * V.y;
+        T += R3.x * V.x;
+        if (T > r2[0]) *a2 = 1.0f;
+        else if (T > r2[1]) *a2 = DAT_00763FFC - (T - r2[0]) / (r2[1] - r2[0]);
+        else *a2 = 0.0f;
+    }
 }
 
 // ============================================================================
@@ -496521,6 +510657,51 @@ Class_0069BC50* Class_0069BC50::sub_0069BC50()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0069BC70 (0x0069BC70, 134 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Packages the supplied parameters, creates and stores a shared interface object, initializes it, and reports whether creation succeeded.
+// ============================================================================
+// bin: pc
+// va: 0x0069BC70
+// what: Packages the supplied parameters, creates and stores a shared interface object, initializes it, and reports whether creation succeeded.
+// tool: claude-opus
+// how: read
+
+struct Iface {
+    virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3();
+    virtual void m4(); virtual void m5(); virtual void m6(); virtual void m7();
+    virtual void m8(); virtual void m9();
+    virtual void* m10(void* p);
+};
+extern "C" Iface* DAT_0083167c;
+struct Blob {
+    unsigned long a1; long a2; int z; unsigned a3; int a4; long a5; unsigned a8; int a6; unsigned int a7; char c1; char c0;
+};
+struct Self {
+    int f0; int f4; unsigned long f8; Iface* m_c;
+    bool f(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
+};
+bool Self::f(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8) {
+    Blob s;
+    s.a1 = a1;
+    s.a2 = a2;
+    s.a3 = a3;
+    s.a4 = a4;
+    s.a5 = a5;
+    s.z = 0;
+    s.c1 = 0;
+    s.c0 = 0;
+    s.a6 = a6;
+    s.a7 = a7;
+    s.a8 = a8;
+    Iface* r = (Iface*)DAT_0083167c->m10(&s);
+    m_c = r;
+    if(!r)return false;
+    r->m0();
+    return true;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0069BD00 (0x0069BD00, 134 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Creates a resource from eight parameters and retains it if creation succeeds.
@@ -496594,6 +510775,133 @@ bool Class_0069BD00::sub_0069BD00(int a1, int a2, int a3, int a4, int a5, int a6
     }
     r->vt0();
     return 1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0069BD90 (0x0069BD90, 527 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Loads or updates a texture from a referenced file or embedded image chunk and assigns the stored name to the result.
+// ============================================================================
+// bin: pc
+// va: 0x0069BD90
+// what: Loads or updates a texture from a referenced file or embedded image chunk and assigns the stored name to the result.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Stream {void sub_006EB050(void*,int,int,int);};
+struct Tex {virtual void f0();virtual void f1();virtual void f2();virtual void f3();virtual void f4();virtual void f5();virtual void f6(const char*);};
+struct tImageFactory {
+Tex* sub_0068B2D0(const char*);
+void sub_0068B460(const char*,Tex*,int);
+Tex* sub_0068B3C0(void*,int,int);
+void ParseIntoTexture(void*,Tex*,int,int);
+};
+struct Ctx {
+char pad[0x284];Stream* stream;
+bool sub_006EB110();int sub_006EB150();void* sub_006EB360();void sub_006EB300();void sub_00438400(void*);
+};
+struct Owner {
+char pad[0x14];tImageFactory* h14;
+Tex* sub_0069BD90(Ctx*,tImageFactory*,Tex*,int);
+};
+Tex* Owner::sub_0069BD90(Ctx* ctx,tImageFactory* h,Tex* tex,int flags){
+if(!h)h=h14;
+unsigned char len;
+int tmp,format;
+char name[128],path[256];
+ctx->stream->sub_006EB050(&len,1,1,1);
+int count=len;
+ctx->stream->sub_006EB050(name,count,1,1);
+name[count]=0;
+ctx->stream->sub_006EB050(&tmp,1,4,1);
+ctx->stream->sub_006EB050(&tmp,1,4,1);
+ctx->stream->sub_006EB050(&tmp,1,4,1);
+ctx->stream->sub_006EB050(&tmp,1,4,1);
+ctx->stream->sub_006EB050(&tmp,1,4,1);
+ctx->stream->sub_006EB050(&tmp,1,4,1);
+ctx->stream->sub_006EB050(&format,1,4,1);
+Tex* result=tex;
+if(ctx->sub_006EB110()) do{
+switch(ctx->sub_006EB150()){
+case 0x19003:
+{
+ctx->stream->sub_006EB050(&len,1,1,1);
+int n=len;
+ctx->stream->sub_006EB050(path,n,1,1);
+path[n]=0;
+if(!result)result=h->sub_0068B2D0(path);
+else h->sub_0068B460(path,result,flags);
+break;
+}
+case 0x19002:
+{
+ctx->stream->sub_006EB050(&tmp,1,4,1);
+void* data=ctx->sub_006EB360();
+if(!result){result=h->sub_0068B3C0(data,tmp,format);ctx->sub_00438400(data);}
+else {h->ParseIntoTexture(data,result,format,flags);ctx->sub_00438400(data);}
+break;
+}
+}
+ctx->sub_006EB300();
+}while(ctx->sub_006EB110());
+if(result)result->f6(name);
+return result;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0069BFA0 (0x0069BFA0, 765 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Loads referenced or embedded image resources from child chunks, creates or updates the combined resource, and releases temporary references.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0069BFA0.cpp --va 0x0069BFA0 --bin pc --match sub_0069BFA0@Obj
+// bin: pc
+// what: Loads referenced or embedded image resources from child chunks, creates or updates the combined resource, and releases temporary references.
+// va: 0x0069BFA0
+// tool: gpt-6-astra
+// how: read
+
+struct Resource{virtual void addRef();virtual void release();};
+struct Reader{void sub_006EB050(void*,int,int,int);};
+struct Stream{char pad[0x284];Reader*reader;bool sub_006EB110();int sub_006EB150();void sub_006EB300();void*sub_006EB360();void sub_00438400(void*);
+__forceinline void text(char*out){unsigned char n;reader->sub_006EB050(&n,1,1,1);int count=n;reader->sub_006EB050(out,count,1,1);out[count]=0;}
+__forceinline int word(){int n;reader->sub_006EB050(&n,1,4,1);return n;}
+};
+struct Manager{Resource*sub_0068B1B0(const char*);Resource*sub_0068B260(void*,int);};
+struct Factory{virtual void v0();virtual void v1();virtual int create(Resource**,int,int,int);virtual int update(Resource**,int,int,int);};
+extern "C" {void*OperatorNew(unsigned);void OperatorDelete(void*);__declspec(dllimport) int __cdecl sprintf(char*,const char*,...);extern const char DAT_0076B330[];}
+struct Obj{char pad[0x14];Manager*manager;Factory*factory;int sub_0069BFA0(Stream*,Manager*,int,int,int);};
+int Obj::sub_0069BFA0(Stream*s,Manager*m,int previous,int opt,int finalArg){
+ Obj*self=this;
+ if(!m)m=manager;
+ char name[128],child[256],debug[256];
+ s->text(name);
+ s->word();s->word();s->word();
+ int count=s->word();
+ s->word();s->word();s->word();int last=s->word();
+ int result=previous;
+ Resource**items=(Resource**)OperatorNew(count*4);
+ int n=0;
+ while(s->sub_006EB110()){
+ if(s->sub_006EB150()==0x19001&&n<count){
+ bool done=false;
+ sprintf(debug,DAT_0076B330,name,n);
+ while(s->sub_006EB110()&&!done){
+ switch(s->sub_006EB150()){
+ case 0x19002:{
+ int ignored=s->word();void*p=s->sub_006EB360();
+ items[n]=m->sub_0068B260(p,last);items[n]->addRef();++n;s->sub_00438400(p);done=true;break;
+ }
+ case 0x19003:
+ s->text(child);items[n]=m->sub_0068B1B0(child);items[n]->addRef();++n;done=true;break;
+ }
+ s->sub_006EB300();
+ }
+ }
+ s->sub_006EB300();
+ }
+ if(n>0){if(!previous)result=self->factory->create(items,n,finalArg,0);else result=self->factory->update(items,n,previous,opt);}
+ for(int i=0;i<n;++i)items[i]->release();
+ OperatorDelete(items);return result;
 }
 
 // ============================================================================
@@ -497941,6 +512249,43 @@ int __cdecl sub_0069F8C0(int a1)
 {
     DAT_00859C7C = a1;
     return a1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0069F8D0 (0x0069F8D0, 116 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores the indexed record's input values, normalized two-dimensional direction, and three values scaled to radians.
+// ============================================================================
+// bin: pc
+// va: 0x0069F8D0
+// what: Stores the indexed record's input values, normalized two-dimensional direction, and three values scaled to radians.
+// tool: claude-haiku
+// how: read
+
+extern "C" double __cdecl sqrt(double);
+#pragma intrinsic(sqrt)
+
+class Mat_0069F8D0 {
+public:
+    int sub_0069F8D0(int a1, int a2, int a3, int a4, int a5);
+};
+
+int Mat_0069F8D0::sub_0069F8D0(int a1, int a2, int a3, int a4, int a5)
+{
+    char* b = (char*)this + a1 * 32;
+    float x=(float)a3;
+    *(float*)(b + 0xc) = x;
+    *(int*)(b + 8) = a2;
+    float y=(float)a4;
+    *(float*)(b + 0x10) = y;
+    a3 = a3 * a3 + a4 * a4;
+    float f = 1.0f / (float)sqrt((double)a3);
+    *(float*)(b + 0x14) = f * x;
+    *(float*)(b + 0x18) = f * y;
+    *(float*)(b + 0x1c) = x * 6.2831855f;
+    *(float*)(b + 0x20) = y * 6.2831855f;
+    *(float*)(b + 0x24) = (float)a5 * 6.2831855f;
+    return (int)b;
 }
 
 // ============================================================================
@@ -503209,6 +517554,53 @@ void Class_006A55D0::sub_006A55D0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_006A5C00 (0x006A5C00, 420 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Applies enabled groups of stored records to the linked object according to the supplied update mask.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006A5C00.cpp --va 0x006A5C00 --bin pc --match sub_006A5C00@Class_006A5C00
+// bin: pc
+// what: Applies enabled groups of stored records to the linked object according to the supplied update mask.
+// va: 0x006A5C00
+// tool: gpt-6.1-sol
+// how: read
+
+struct E16 {int id; int value[3];};
+struct E12 {int id; int value[2];};
+template<class T> struct Vec {T* first; T* last; T* cap; unsigned size()const{return last-first;} T& operator[](unsigned i){return first[i];}};
+struct Data {char pad[0x14]; Vec<E16> a,b; Vec<E12> c[4],d[2];};
+struct Object {
+ char pad[0x10]; int a,b,c[4],d[2];
+ void sub_006AE610(int,int*,int);
+ void sub_006AE650(int,int*,int);
+ void sub_006AE690(int,int*,int,int);
+ void sub_006AE6D0(int,int*,int,int);
+};
+struct Class_006A5C00 {char pad[0x50]; Object* m50; void sub_006A5C00(Data*,int,unsigned);};
+void Class_006A5C00::sub_006A5C00(Data* data,int ctx,unsigned flags) {
+ if(m50->a && (flags&16)) {
+  unsigned n=data->a.size();
+  for(unsigned i=0;n;--n,++i) {E16& e=data->a[i]; m50->sub_006AE610(e.id,e.value,ctx);}
+ }
+ if(m50->b && (flags&32)) {
+  unsigned n=data->b.size();
+  for(unsigned i=0;n;--n,++i) {E16& e=data->b[i]; m50->sub_006AE650(e.id,e.value,ctx);}
+ }
+ for(unsigned k=0;k<4;k++) {
+  if(m50->c[k] && (flags&(1<<k))) {
+   unsigned n=data->c[k].size();
+   for(unsigned i=0;n;--n,++i) {E12& e=data->c[k][i]; m50->sub_006AE690(e.id,e.value,k,ctx);}
+  }
+ }
+ for(unsigned k=0;k<2;k++) {
+  if(m50->d[k] && (flags&(64<<k))) {
+   unsigned n=data->d[k].size();
+   for(unsigned i=0;n;--n,++i) {E12& e=data->d[k][i]; m50->sub_006AE6D0(e.id,e.value,k,ctx);}
+  }
+ }
+}
+
+// ============================================================================
 // [VERIFIED] sub_006A7DF0 (0x006A7DF0, 211 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Checks input compatibility, selects one of three processing paths from flags, capacity, and renderer availability, and releases temporary state.
@@ -504419,6 +518811,99 @@ void sub_006AA720(float arg0, int arg1, float arg2, Unk_006AA720_2 *arg3, Unk_00
 }
 
 // ============================================================================
+// [VERIFIED] sub_006AA760 (0x006AA760, 240 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Computes an angle from projected point differences when a view exists, otherwise stores a normalized 3D direction and the base angle.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006AA760.cpp --va 0x006AA760 --bin pc --match sub_006AA760
+// bin: pc
+// va: 0x006AA760
+// tool: claude-opus-5-5
+// how: twin of sub_006AA850 (0x006AA850), which takes two fewer leading arguments
+
+extern "C" double __cdecl atan2(double,double);
+struct Unk_006AA760 {
+    union {
+        float unk00; /* off 0x0 */
+        int field_00; /* off 0x0 */
+    }; /* off 0x0 */
+    union {
+        float unk04; /* off 0x4 */
+        int field_04; /* off 0x4 */
+    }; /* off 0x4 */
+    union {
+        float unk08; /* off 0x8 */
+        int field_08; /* off 0x8 */
+    }; /* off 0x8 */
+    Unk_006AA760 operator-(const Unk_006AA760& b)const {Unk_006AA760 r;r.unk00=unk00-b.unk00;r.unk04=unk04-b.unk04;r.unk08=unk08-b.unk08;return r;}
+    void sub_00660640();
+};
+
+struct Unk_006AA760_2 {
+    float unk00; /* off 0x0 */
+    float unk04; /* off 0x4 */
+    float unk08; /* off 0x8 */
+    Unk_006AA760_2(const Unk_006AA760&v):unk00(v.unk00),unk04(v.unk04),unk08(v.unk08){}
+};
+
+struct Unk_006AA760_3 {
+    void sub_0067E1F0(Unk_006AA760, Unk_006AA760*);
+};
+
+struct Unk_006AA760_4 {
+    Unk_006AA760_3* sub_004979A0();
+};
+
+struct Unk_006AA760_5 {
+    char pad_00[4]; /* off 0x0 */
+    Unk_006AA760_4* unk04; /* off 0x4 */
+};
+extern "C" Unk_006AA760_5* DAT_0083168c;
+
+struct Unk_006AA760_6 {
+    Unk_006AA760 unk00; /* off 0x0 */
+    Unk_006AA760 unk0C; /* off 0xC */
+    char pad_18[8]; /* off 0x18 */
+    union {
+        float unk20; /* off 0x20 */
+        int field_20; /* off 0x20 */
+    }; /* off 0x20 */
+    char pad_24[4]; /* off 0x24 */
+    union {
+        float unk28; /* off 0x28 */
+        int field_28; /* off 0x28 */
+    }; /* off 0x28 */
+};
+
+extern "C" void __cdecl sub_006AA760(int, int, int, int, Unk_006AA760_6* arg2,
+                                      const Unk_006AA760* arg3) {
+    Unk_006AA760_5* ptr0 = DAT_0083168c;
+    if (ptr0) {
+        Unk_006AA760_4* ptr1 = ptr0->unk04;
+        Unk_006AA760_3* ptr2 = ptr1->sub_004979A0();
+        Unk_006AA760 value1, value2;
+        ptr2->sub_0067E1F0(arg2->unk00, &value1);
+        ptr2->sub_0067E1F0(*arg3, &value2);
+        volatile Unk_006AA760* ptr = &value1;
+        float value3 = ptr->unk00 - value2.unk00;
+        float value4 = ptr->unk04 - value2.unk04;
+        arg2->unk20 = atan2(value4, value3) + arg2->unk28;
+    } else {
+        Unk_006AA760_2 value1(arg2->unk00), value2(*arg3);
+        Unk_006AA760 value3;
+        value3.unk00 = value1.unk00 - value2.unk00;
+        value3.unk04 = value1.unk04 - value2.unk04;
+        value3.unk08 = value1.unk08 - value2.unk08;
+        value3.sub_00660640();
+        volatile Unk_006AA760_6* ptr = arg2;
+        ptr->unk0C.field_00 = value3.field_00;
+        ptr->unk0C.field_04 = value3.field_04;
+        ptr->unk0C.field_08 = value3.field_08;
+        arg2->field_20 = ptr->field_28;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_006AA850 (0x006AA850, 240 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Computes an angle from projected point differences when a view exists, otherwise stores a normalized 3D direction and the base angle.
@@ -505466,6 +519951,101 @@ bool Class_006AD110::sub_006AD110(unsigned int count, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_006AD170 (0x006AD170, 95 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Allocates and initializes an element array from the supplied source when none exists, returning whether allocation succeeded.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006AD170.cpp --va 0x006AD170 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_006AD170@Array
+// bin: pc
+// what: Allocates and initializes an element array from the supplied source when none exists, returning whether allocation succeeded.
+// va: 0x006AD170
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void* __cdecl OperatorNew(unsigned);
+struct Elem {char data[12];static void* operator new[](unsigned n){return OperatorNew(n);}};
+extern "C" void __cdecl sub_006AD060(Elem*,unsigned,const void*);
+class Array {public:
+ Elem* begin;Elem* end;
+ __forceinline bool work(unsigned n,const void* src) {
+  if(n>0) {
+   Elem* p=new Elem[n];begin=p;
+   if(p){end=p+n;sub_006AD060(p,n,src);return true;}
+  }
+  begin=0;end=0;return false;
+ }
+ bool sub_006AD170(unsigned,const void*);
+};
+bool Array::sub_006AD170(unsigned n,const void* src) {if(begin)return false;return work(n,src);}
+
+// ============================================================================
+// [VERIFIED] sub_006AD1D0 (0x006AD1D0, 132 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Retains the supplied owner, initializes a key lookup, and records the last element index of the matching entry when found, returning itself.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006AD1D0.cpp --va 0x006AD1D0 --bin pc --match sub_006AD1D0@Class_006AD1D0
+// bin: pc
+// what: Retains the supplied owner, initializes a key lookup, and records the last element index of the matching entry when found, returning itself.
+// va: 0x006AD1D0
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void _ReadWriteBarrier();
+// Same machine code as sub_002914F0 (Proto 0x002914F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_006AD1D0 (Proto 0x006AD1D0, 132 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_006AD1D0;
+struct Key{int value;__forceinline Key(Class_006AD1D0*,int);};
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    bool sub_006ACFC0(Key, int);
+};
+
+class Class_006AD1D0
+{
+public:
+    Class_006AD1D0* sub_006AD1D0(int a1, int a2);
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    volatile int m_Field0C; // +0x0C
+};
+
+Class_006AD1D0* Class_006AD1D0::sub_006AD1D0(int a1, int a2)
+{
+    int r_edi, t3;
+
+    r_edi = (int)(&m_Field04);
+    m_Field00 = 0;
+    *(int*)r_edi = 0;
+    m_Field08 = 0;
+    m_Field0C = 0;
+    if (a1) {
+        ((Object*)a1)->vfunc_00();
+    }
+    t3 = m_Field0C;
+    if (t3) {
+        ((Object*)t3)->vfunc_01();
+    }
+    int n=*(volatile int*)&a2;
+    m_Field0C = a1;
+    _ReadWriteBarrier();
+    if (((Object*)m_Field0C)->sub_006ACFC0(Key(this,n), (int)(&m_Field04)) == 1) {
+        int owner=m_Field0C;
+        r_edi = *(int*)r_edi;
+        int*entry=(int*)(*(int*)(owner+20)+r_edi*12);
+        m_Field08=((entry[1]-entry[0])>>2)-1;
+    }
+    return this;
+}
+__forceinline Key::Key(Class_006AD1D0*p,int n):value(n){p->m_Field00=n;p->m_Field04=0;p->m_Field08=-1;}
+
+// ============================================================================
 // [VERIFIED] sub_006AD260 (0x006AD260, 51 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -505549,6 +520129,35 @@ void Root::sub_006AD300(){
  if(s14.begin)OperatorDelete(s14.begin);
  vt=DAT_0073523C;
 }
+
+// ============================================================================
+// [VERIFIED] sub_006AD9C0 (0x006AD9C0, 95 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_006AD170 (PC 0x006AD170), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_006AD9C0.cpp --va 0x006AD9C0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_006AD9C0@Array
+// bin: pc
+// what: Allocates and initializes an element array from the supplied source when none exists, returning whether allocation succeeded.
+// va: 0x006AD9C0
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void* __cdecl OperatorNew(unsigned);
+struct Elem {char data[12];static void* operator new[](unsigned n){return OperatorNew(n);}};
+extern "C" void __cdecl sub_006AD260(Elem*,unsigned,const void*);
+class Array {public:
+ Elem* begin;Elem* end;
+ __forceinline bool work(unsigned n,const void* src) {
+  if(n>0) {
+   Elem* p=new Elem[n];begin=p;
+   if(p){end=p+n;sub_006AD260(p,n,src);return true;}
+  }
+  begin=0;end=0;return false;
+ }
+ bool sub_006AD9C0(unsigned,const void*);
+};
+bool Array::sub_006AD9C0(unsigned n,const void* src) {if(begin)return false;return work(n,src);}
 
 // ============================================================================
 // [VERIFIED] sub_006ADCF0 (0x006ADCF0, 24 B)
@@ -509911,6 +524520,59 @@ extern "C" void __fastcall sub_006C58E0(Self* self, int unused) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_006C5930 (0x006C5930, 201 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Initializes state, allocates glyph and index arrays, copies the supplied values with zero indices as a fallback, and refreshes its tables.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006C5930.cpp --va 0x006C5930 --bin pc --match sub_006C5930
+// bin: pc
+// what: Initializes state, allocates glyph and index arrays, copies the supplied values with zero indices as a fallback, and refreshes its tables.
+// va: 0x006C5930
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+extern "C" int DAT_0077103C;
+struct Class_00409CE0 {Class_00409CE0();};
+
+
+struct Triple {int a,b,c; Triple():a(0),b(-1),c(0){}};
+struct Base {virtual void vf();int m_04;Base():m_04(0){}};
+struct sub_006C5930 : Base
+{
+    sub_006C5930(const unsigned int* a1, const unsigned int* a2, int count);
+    int m_08, m_0c, m_10, m_14, m_18, m_1c;
+    int m_20;
+    unsigned int* m_Glyphs;      // +0x24
+    unsigned short* m_Indices;   // +0x28
+    int m_2c;
+    unsigned short m_30;         // +0x30
+    unsigned short m_32;         // +0x32
+    unsigned char m_34;          // +0x34
+    unsigned char m_pad35[3];
+    int m_38;
+    int m_3c;
+    int m_40, m_44, m_48, m_4c; Triple triple;
+    Class_00409CE0 m_5c;
+    void sub_006C58E0();
+};
+
+sub_006C5930::sub_006C5930(const unsigned int*a1,const unsigned int*a2,int count)
+: m_20(0),m_2c(0),m_30((unsigned short)count),m_32(0),m_40(-1),m_44(-1),m_48(-1),m_4c(-1)
+{
+    m_38 |= 0x1ffffff;
+    m_34 = (unsigned char)((m_34 & 0xf8) | 0x50);
+    m_Glyphs = (unsigned int*)OperatorNew(m_30 * 4);
+    m_Indices = (unsigned short*)OperatorNew(m_30 * 2);
+    for (unsigned int i = 0; i != (unsigned int)count; i++)
+    {
+        m_Glyphs[i] = a1[i];
+        m_Indices[i] = a2 ? a2[i] : 0;
+    }
+    sub_006C58E0();
+}
+
+// ============================================================================
 // [VERIFIED] sub_006C5A20 (0x006C5A20, 202 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Updates one indexed object or the whole group and refreshes derived state.
@@ -510631,6 +525293,33 @@ void Class_006C6670::sub_006C6670(int a1)
     *(float*)(a1 + 48) = m_Field1C - m_Field2C;
     *(float*)(a1 + 52) = m_Field20 - m_Field30;
     *(float*)(a1 + 56) = m_Field24 - m_Field34;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006C66B0 (0x006C66B0, 109 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the minimum and maximum corners to the center minus and plus the radius on every axis.
+// ============================================================================
+// bin: pc
+// va: 0x006C66B0
+// what: Sets the minimum and maximum corners to the center minus and plus the radius on every axis.
+// tool: claude-opus
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006C66B0.cpp --va 0x006C66B0 --bin pc --match '?sub_006C66B0@Box@@QAEXXZ'
+
+struct Vec { float x,y,z;
+  Vec(){}
+  Vec(float a,float b,float c):x(a),y(b),z(c){}
+  Vec& operator=(const Vec& v){ x=v.x; y=v.y; z=v.z; return *this; }
+  Vec operator-() const { return Vec(-x,-y,-z); }
+  Vec& operator+=(const Vec& v){ x+=v.x; y+=v.y; z+=v.z; return *this; }
+};
+struct Box { int pad; Vec min, max, center; float radius; void sub_006C66B0(); };
+void Box::sub_006C66B0() {
+  max.x = radius; max.y = radius; max.z = radius;
+  min = -max;
+  min += center;
+  max += center;
 }
 
 // ============================================================================
@@ -512929,6 +527618,39 @@ void sub_006C8840_Obj::sub_006C8840(float a1) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_006C8D40 (0x006C8D40, 568 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Finds the best separating box face over the selected axes, stores its index, and returns the negated separation value.
+// ============================================================================
+// bin: pc
+// va: 0x006C8D40
+// what: Finds the best separating box face over the selected axes, stores its index, and returns the negated separation value.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Vec {float v[3];};
+extern "C" float sub_006C8D40(const Vec* points,const float* half,int* out,bool includeY) {
+ float best=-3.402823466e38f;
+ int index=-1;
+ for(unsigned i=0;i<3;i++) {
+  if(!includeY && i==1) continue;
+  float mins[2]={3.402823466e38f,3.402823466e38f};
+  float h=half[i], neg=-h;
+  for(unsigned j=0;j<8;j++) {
+   float p=points[j].v[i];
+   float a=p-h;
+   if(a<mins[0]) mins[0]=a;
+   float b=neg-p;
+   if(b<mins[1]) mins[1]=b;
+  }
+  if(mins[0]>best){best=mins[0];index=i;}
+  if(mins[1]>best){best=mins[1];index=i+3;}
+ }
+ *out=index;
+ return -best;
+}
+
+// ============================================================================
 // [VERIFIED] sub_006C8F80 (0x006C8F80, 317 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Transforms a direction, reports its dominant signed axis, and returns the magnitude of that axis.
@@ -513720,6 +528442,39 @@ void Cls::sub_006CE3C0(char* a1, int a2, int a3) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_006CE470 = ravenphysics::BroadPhaseDetectorSweepAndPrune::BroadPhaseDetectorSweepAndPrune (0x006CE470, 650 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Allocates arrays and maps for the supplied sizes, creates a shared pool, and assigns that allocator to both maps.
+// ============================================================================
+// bin: pc
+// va: 0x006CE470
+// what: Allocates arrays and maps for the supplied sizes, creates a shared pool, and assigns that allocator to both maps.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006CE470.cpp --va 0x006CE470 --bin pc --match '??0Target@@QAE@IIH@Z'
+
+extern "C" char DAT_0077122C[],DAT_00771208[];
+extern "C" void*OperatorNew(unsigned) throw();
+struct Alloc {virtual void AddRef() throw();virtual void Release() throw();};
+extern "C" Alloc*radMemoryGetAllocator(int) throw();
+extern "C" void sub_006DCA60(Alloc**,unsigned,unsigned,int,int,const char*,int,int) throw();
+struct Ref {Alloc*p;Ref(Alloc*a) throw():p(a){p->AddRef();}Ref(const Ref&r) throw():p(r.p){p->AddRef();}~Ref() throw(){p->Release();}void operator=(Alloc*a) throw(){a->AddRef();p->Release();p=a;}};
+struct Map {char data[24];void sub_006E8DE0() throw();};
+struct AllocMap {Map map;Ref alloc;AllocMap(Ref a) throw():alloc(a){map.sub_006E8DE0();}};
+template<unsigned S>struct Elem {char bytes[S];};
+template<class T>struct Vec {T*begin,*cur,*cap;unsigned unused;Vec() throw(){begin=0;cur=0;cap=0;}
+__forceinline void init(unsigned n) throw(){if(n){unsigned size=n*sizeof(T);T*p=(T*)OperatorNew(size);begin=p;if(p){cur=p;cap=p+n;return;}}else begin=0;cur=0;cap=0;}
+};
+struct Class_006CCF40 {char data[16];Class_006CCF40(unsigned,unsigned) throw();};
+struct Target {void*vt;int x4;Vec<Elem<12> > a,b;Vec<Elem<8> > pair[2];Class_006CCF40 c,d;AllocMap map1,map2;Vec<unsigned> e,f;int xc0;Alloc*pool;Target(unsigned,unsigned,int);};
+Target::Target(unsigned n,unsigned m,int arg):vt(DAT_0077122C),x4(0),c(n,n),d(n,m),map1(radMemoryGetAllocator(0)),map2(radMemoryGetAllocator(0)),xc0(0),pool(0){
+a.init(n);b.init(m);e.init(n);f.init(m);
+unsigned total=(n+m)*2;pair[0].init(total);pair[1].init(total);
+sub_006DCA60(&pool,20,n*8,0,arg,DAT_00771208,4,0);
+map1.alloc=pool;map2.alloc=pool;
+}
+
+// ============================================================================
 // [VERIFIED] sub_006CF390 (0x006CF390, 48 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -514128,6 +528883,41 @@ int Class_006CFC60::sub_006CFC60(int arg0) {
     ptr->unk08 = value;
     ptr->unk0C = value;
     return value;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006CFC70 (0x006CFC70, 107 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Allocates the source array's capacity and copies its active elements, returning this array.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006CFC70.cpp --va 0x006CFC70 --bin pc --match sub_006CFC70@Vec
+// bin: pc
+// what: Allocates the source array's capacity and copies its active elements, returning this array.
+// va: 0x006CFC70
+// tool: gpt-6.1-sol
+// how: read
+
+struct Elem {char data[16];};
+extern "C" void* __cdecl OperatorNew(unsigned);
+extern "C" Elem* __cdecl sub_006CFAE0(Elem*,int,Elem*);
+struct Vec {
+ Elem*begin,*end,*cap;
+ Vec* sub_006CFC70(const Vec*src);
+ __forceinline bool allocate(int n){
+ if(n){
+ begin=(Elem*)OperatorNew(n*sizeof(Elem));
+ if(begin){end=begin;cap=begin+n;return true;}
+ }else begin=0;
+ end=0;cap=0;return false;
+ }
+};
+Vec*Vec::sub_006CFC70(const Vec*src){
+ if(allocate(src->cap-src->begin)){
+ Elem* first=src->begin;
+ int count=src->end-first;
+ end=sub_006CFAE0(first,count,begin);
+ }
+ return this;
 }
 
 // ============================================================================
@@ -514856,6 +529646,67 @@ int __cdecl sub_006D1560(int a1, int a2, int a3, int a4, int a5)
 }
 
 // ============================================================================
+// [VERIFIED] sub_006D1AC0 (0x006D1AC0, 757 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Tests two capsules for overlap, computes contact points and a normal, and appends a contact when they intersect.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006D1AC0.cpp --va 0x006D1AC0 --bin pc --match sub_006D1AC0
+// bin: pc
+// what: Tests two capsules for overlap, computes contact points and a normal, and appends a contact when they intersect.
+// va: 0x006D1AC0
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" {double sqrt(double);extern float DAT_0077131C,DAT_0072F994,DAT_007495E8,DAT_00763FFC;}
+struct Vec{float x,y,z;Vec(){}Vec(float a,float b,float c):x(a),y(b),z(c){}void scaleAdd(const Vec&v,float f,const Vec&b){x=v.x*f+b.x;y=v.y*f+b.y;z=v.z*f+b.z;}void scaleAddLast(const Vec&v,float f,const Vec&b){x=v.x*f+b.x;y=v.y*f+b.y;z=*(volatile float*)&v.z*f+b.z;}void scale(float f){x*=f;y*=f;z*=f;}Vec operator-(const Vec&v)const{return Vec(x-v.x,y-v.y,z-v.z);}float dot(const Vec&v)const{return z*v.z+y*v.y+x*v.x;}void sub_00660640();};
+struct Capsule{char p[0x1c];Vec center,axis;float length,radius;};
+struct Contact{char p[72];Contact*sub_00420E20(Capsule*,const Vec*,Capsule*,const Vec*,float,const Vec*,int);};
+inline void*operator new(unsigned,void*p){return p;}
+struct Array{Contact*begin,*end,*cap;void append(const Contact&c){Contact*p=end;if(p<cap){end=p+1;new(p)Contact(c);}}};
+extern "C"{void sub_006665E0(const Vec*,const Vec*,float,const Vec*,const Vec*,float,float*,float*);void sub_006D7E70(const Vec*,const Vec*,Vec*,bool*);}
+__forceinline float square(float f){return f*f;}
+struct Work{Vec n;char pad[3];bool same;float depth;Vec pa;float d2,tb,ta;Vec pb,startB,startA,ca;Contact c;};
+extern "C" bool sub_006D1AC0(Capsule*arg0,Capsule*arg1,Array*arg2){
+Work w;
+w.startA.scaleAdd(arg0->axis,-arg0->length,arg0->center);
+w.startB.scaleAdd(arg1->axis,-arg1->length,arg1->center);
+sub_006665E0(&w.startA,&arg0->axis,arg0->length+arg0->length,&w.startB,&arg1->axis,arg1->length+arg1->length,&w.ta,&w.tb);
+w.pa.scaleAdd(arg0->axis,w.ta,w.startA);
+w.pb.scaleAdd(arg1->axis,w.tb,w.startB);
+w.n.x=w.pa.x-w.pb.x;
+w.n.y=w.pa.y-w.pb.y;
+w.n.z=w.pa.z-w.pb.z;
+w.d2=w.n.dot(w.n);
+float ra=arg0->radius;
+w.depth=ra+arg1->radius;
+if(w.d2>square(ra+arg1->radius))return false;
+if(w.d2<=DAT_0077131C){
+sub_006D7E70(&arg0->axis,&arg1->axis,&w.n,&w.same);
+if(!w.same){
+Vec d=arg1->center-arg0->center;
+if(w.n.dot(d)>DAT_0072F994){
+w.n.x=*(volatile float*)&w.n.x*DAT_007495E8;
+w.n.y=*(volatile float*)&w.n.y*DAT_007495E8;
+w.n.z=w.n.z*DAT_007495E8;
+}
+}
+w.depth=-(arg0->radius+arg1->radius);
+w.n.sub_00660640();
+}else{
+float d=(float)sqrt(w.d2);
+float factor=DAT_00763FFC/d;
+w.n.x=w.n.x*factor;
+w.n.y=w.n.y*factor;
+w.n.z=*(volatile float*)&w.n.z*factor;
+w.depth=d-w.depth;
+}
+w.ca.scaleAddLast(w.n,-arg0->radius,w.pa);
+w.pa.scaleAddLast(w.n,arg1->radius,w.pb);
+arg2->append(*w.c.sub_00420E20(arg0,&w.ca,arg1,&w.pa,w.depth,&w.n,0));
+return true;
+}
+
+// ============================================================================
 // [VERIFIED] sub_006D27B0 (0x006D27B0, 117 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Combines two cyclically selected matrix rows weighted by stored components, optionally negating the first weight.
@@ -514936,6 +529787,59 @@ extern "C" int __cdecl sub_006D6B60(Obj*o,int a,Range*r){
  unsigned n=r->size();
  sub_006D5920(o,a,&b->a,&b->b,b->flags,b->mode,0,r);
  return n<r->size();
+}
+
+// ============================================================================
+// [VERIFIED] sub_006D6BD0 (0x006D6BD0, 98 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Passes the object's shape data to the contact routine and returns whether the output contact array grew.
+// ============================================================================
+// bin: pc
+// va: 0x006D6BD0
+// what: Passes the object's shape data to the contact routine and returns whether the output contact array grew.
+// tool: gpt-6-astra
+// how: read
+
+// Same machine code as sub_00248A70 (Proto 0x00248A70), which was matched first;
+// its addresses and names were swapped for this function's.
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
+
+// sub_006D6BD0 (Proto 0x006D6BD0, 98 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Unk_006D6BD0 {
+    char pad_00[0x1C]; /* off 0x0 */
+    char pad_1C[0x1C]; /* off 0x1C */
+    int unk38;         /* off 0x38 */
+};
+
+struct Unk_006D6BD0_2 {
+    char pad_00[0xC]; /* off 0x0 */
+    char pad_0C[0xC]; /* off 0xC */
+    int unk18;        /* off 0x18 */
+    int unk1C;
+};
+
+struct Unk_006D6BD0_3 {
+    int unk00; /* off 0x0 */
+    int unk04; /* off 0x4 */
+};
+
+extern "C" void __cdecl sub_006D5920(int, int, int, int, int, int, int, int);
+
+int __cdecl sub_006D6BD0(int arg1, int arg0, int arg4) {
+    Unk_006D6BD0 *obj = (Unk_006D6BD0 *)arg1;
+    Unk_006D6BD0_2 *sub = (Unk_006D6BD0_2 *)&obj->pad_1C;
+    Unk_006D6BD0_3 *range = (Unk_006D6BD0_3 *)arg4;
+    int value0;
+    int value1;
+
+    value0 = (range->unk04 - range->unk00) / 72;
+    sub_006D5920(arg1, arg0, (int)sub, (int)&sub->pad_0C, sub->unk18, sub->unk1C, 1, arg4);
+    value1 = (range->unk04 - range->unk00) / 72;
+    return (unsigned int)value0 < (unsigned int)value1;
 }
 
 // ============================================================================
@@ -515047,6 +529951,69 @@ bool __cdecl sub_006D6FC0(Obj1_006D6FC0* a1, Obj2_006D6FC0* a2)
         return true;
     }
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006D79F0 (0x006D79F0, 491 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Tests a line segment against an axis-aligned box and writes the entry distance, exit distance, or zero when it intersects.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006D79F0.cpp --va 0x006D79F0 --bin pc --match sub_006D79F0
+// bin: pc
+// what: Tests a line segment against an axis-aligned box and writes the entry distance, exit distance, or zero when it intersects.
+// va: 0x006D79F0
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" float DAT_00771364,DAT_00763FFC,DAT_0072F994;
+
+struct Unk_006D79F0_2 {
+    float unk00[3]; /* off 0x0 */
+    float sub_006605D0();
+};
+
+inline float Abs(float f){union{float f;unsigned i;}u;u.f=f;u.i&=0x7fffffff;return u.f;}
+
+extern "C" bool sub_006D79F0(const float* arg0,const float* arg1,const float* arg2,const float* arg3,float* arg4){
+    struct Unk_006D79F0 {
+        float unk00; /* off 0x0 */
+        float unk04; /* off 0x4 */
+        float unk08; /* off 0x8 */
+        Unk_006D79F0_2 unk0C; /* off 0xC */
+    } w;
+    w.unk00=-3.4028234663852886e38f;
+    w.unk04=3.4028234663852886e38f;
+    w.unk0C.unk00[0]=arg1[0]-arg0[0];
+    w.unk0C.unk00[1]=arg1[1]-arg0[1];
+    w.unk0C.unk00[2]=arg1[2]-arg0[2];
+    w.unk08=w.unk0C.sub_006605D0();
+    for(unsigned i=0;i<3;++i){
+        float value=arg2[i]-arg0[i];
+        float value2=w.unk0C.unk00[i];
+        if(Abs(value2)>DAT_00771364){
+            float value3=DAT_00763FFC/value2;
+            float value4=(value+arg3[i])*value3;
+            float value5=(value-arg3[i])*value3;
+            if(value4>value5){
+                if(value5>w.unk00)w.unk00=value5;
+                if(value4<w.unk04)w.unk04=value4;
+            }
+            else{
+                if(value4>w.unk00)w.unk00=value4;
+                if(value5<w.unk04)w.unk04=value5;
+            }
+            if(w.unk00>w.unk04)return false;
+            if(w.unk04<DAT_0072F994)return false;
+        }
+        else{
+            if(-value-arg3[i]>DAT_0072F994)return false;
+            if(arg3[i]-value<DAT_0072F994)return false;
+        }
+        if(w.unk00>w.unk08)return false;
+    }
+    if(DAT_0072F994<=w.unk00&&w.unk00<=w.unk08){*arg4=w.unk00;return true;}
+    if(DAT_0072F994<=w.unk04&&w.unk04<=w.unk08){*arg4=w.unk04;return true;}
+    *arg4=0;return true;
 }
 
 // ============================================================================
@@ -515337,6 +530304,166 @@ Class_006D8430* Class_006D8430::sub_006D8430()
 {
     m_Field40 = 10;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006D8A70 (0x006D8A70, 993 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Computes and applies opposing impulses to two bodies, then conditionally damps their linear and angular velocities.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006D8A70.cpp --va 0x006D8A70 --bin pc --match sub_006D8A70@Self
+// bin: pc
+// what: Computes and applies opposing impulses to two bodies, then conditionally damps their linear and angular velocities.
+// va: 0x006D8A70
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" float DAT_0073C724,DAT_007F575C,DAT_007F5758,DAT_007F5750,DAT_007F574C,DAT_007F5754;
+struct Vec{float x,y,z;Vec& operator=(const Vec&r){x=r.x;y=r.y;z=r.z;return *this;}void scale(float s){x*=s;y*=s;z*=s;}};
+struct Six{float a[6];void sub_006CCC90();void sub_006CC8A0(const Six&,const Six&);};
+struct Shape{unsigned short type;char pad2[0x2a];float a;char pad30[8];float b;char pad3c[8];float c;};
+struct ShapeGroup{char pad[0x24];Shape** shapes;char gap[8];short count;};
+struct Body{
+unsigned char flags;char pad1[0x4b];Vec velocity,angular;char pad64[0x8c];ShapeGroup* shape;
+void sub_006C7E30(const Vec&,Six*);void sub_006C7D40(const Vec&,const Vec*);
+void sub_006C81F0(const Vec*);void sub_006C8230(const Vec*);
+};
+struct Data{char p[0xc];Vec a;char gap[0xc];Vec b;char gap30[8];float value;};
+struct Self{Data* data;char p4[0x1c];Body* first;Body* second;Six combined;
+bool sub_006D8500(Vec*);void sub_006D8A70();};
+inline float absf(float f){union{float f;unsigned i;}v;v.f=f;v.i&=0x7fffffff;return v.f;}
+void Self::sub_006D8A70(){
+Six a,b;
+if(first)first->sub_006C7E30(data->a,&a);else a.sub_006CCC90();
+if(second)second->sub_006C7E30(data->b,&b);else b.sub_006CCC90();
+combined.sub_006CC8A0(a,b);
+Vec impulse;
+if(!sub_006D8500(&impulse))return;
+if(first && !(first->flags&1))first->sub_006C7D40(data->a,&impulse);
+if(second && !(second->flags&1)){Vec neg;neg.x=-impulse.x;neg.y=-impulse.y;neg.z=-impulse.z;second->sub_006C7D40(data->b,&neg);}
+if(!first)return;
+unsigned char flags=first->flags;if(flags&1)return;
+ShapeGroup* g=first->shape;if(g->count!=1)return;
+Shape* shape=*g->shapes;unsigned short type=shape->type;
+if(type!=2&&type!=1)return;
+if(!second || (second->flags&1))return;
+ShapeGroup* h=second->shape;if(h->count!=1)return;
+Shape* other=*h->shapes;unsigned short type2=other->type;
+if(type2!=2&&type2!=1)return;
+if(!(absf(data->value)>DAT_0073C724))return;
+if(!(flags&0x10)){
+bool damp=false;
+if(type==2){if(absf(shape->a)>DAT_007F575C||absf(shape->b)>DAT_007F575C||absf(shape->c)>DAT_007F575C)damp=true;}
+else if(type==1 && absf(shape->a)<DAT_007F5758)damp=true;
+if(damp){
+Vec v=first->velocity;v.scale(DAT_007F5754);first->sub_006C81F0(&v);
+v=first->angular;v.scale(DAT_007F5754);first->sub_006C8230(&v);
+first->flags|=0x10;
+}
+}
+Body* body=second;
+if(!(body->flags&0x10)){
+Shape* shp=*body->shape->shapes;
+bool damp=false;
+if(shp->type==2){if(absf(shp->a)>DAT_007F5750||absf(shp->b)>DAT_007F5750||absf(shp->c)>DAT_007F5750)damp=true;}
+else if(shp->type==1 && absf(shp->a)<DAT_007F574C)damp=true;
+if(damp){
+Vec v=second->velocity;v.scale(DAT_007F5754);second->sub_006C81F0(&v);
+body=second;v=body->angular;v.scale(DAT_007F5754);body->sub_006C8230(&v);
+second->flags|=0x10;
+}
+}
+}
+
+// ============================================================================
+// [VERIFIED] sub_006D8E60 (0x006D8E60, 404 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Iterates over unflagged pairs, projects relative vectors onto each normal, and calls an adjustment routine while below the threshold.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006D8E60.cpp --va 0x006D8E60 --bin pc --match sub_006D8E60@Owner
+// bin: pc
+// what: Iterates over unflagged pairs, projects relative vectors onto each normal, and calls an adjustment routine while below the threshold.
+// va: 0x006D8E60
+// tool: gpt-6-astra
+// how: read
+
+struct Vec3 { float x, y, z; float product(const Vec3&n)const volatile{return z*n.z+y*n.y+x*n.x;} };
+struct Body{void sub_006C7C70(Vec3*,Vec3*);};
+struct Obj { char pad[0x34]; unsigned char flags; };
+struct Elem {
+    Obj* objA; int pad04;        // 0x00
+    Body* vA;           // 0x08
+    Vec3 pa;          // 0x0c
+    Obj* objB;        // 0x18
+    Body* vB;           // 0x1c
+    int pad20;        // 0x20
+    Vec3 pb;          // 0x24
+    int pad30;        // 0x30
+    Vec3 n;           // 0x34
+    char pad40[6];    // 0x40
+    short flag;       // 0x46
+    char pad48[0];
+};
+struct Range { Elem* begin; Elem* end; };
+
+extern "C" float DAT_0072F994;
+extern "C" char DAT_00859E14;
+extern "C" char DAT_00771440[],DAT_007713D8[];
+extern "C" void __cdecl sub_006DEE00(const char*, const char*, int);
+
+class Owner
+{
+public:
+    Elem*volatile cur; char pad04[12];     // 0x00
+    volatile Vec3 d;        // 0x10
+    float dot;     // 0x1c
+    Body* v20;       // 0x20
+    Body* v24;       // 0x24
+    char pad28[0x18];
+    int count;     // 0x40
+    void sub_006D8E60(Range* r, int unused);
+    void sub_006D8A70();
+};
+
+void Owner::sub_006D8E60(Range* r, int unused)
+{
+    if (r->begin == r->end) return;
+    int k = 0;
+    unsigned char flag = 0;
+    if (count == 0) return;
+    do {
+        if (flag) break;
+        Elem* e = r->begin;
+        flag = 1;
+        if (e != r->end) {
+            do {
+                cur = e;
+                if (e->flag == 0) {
+                    if(e->objA->flags&1)v20=0;else v20=e->vA;
+                    if(e->objB->flags&1)v24=0;else v24=e->vB;
+                    if (v20 == 0 && v24 == 0 && !DAT_00859E14) {
+                        DAT_00859E14 = 1;
+                        sub_006DEE00(DAT_007713D8, DAT_00771440, 0x5f);
+                    }
+                    Vec3 a, b;
+                    if (v20) v20->sub_006C7C70(&cur->pa, &a);
+                    else { a.z = 0; a.y = 0; a.x = 0; }
+                    if (v24) v24->sub_006C7C70(&cur->pb, &b);
+                    else { b.z = 0; b.y = 0; b.x = 0; }
+                    d.x = a.x - b.x;
+                    d.y = a.y - b.y;
+                    d.z = a.z - b.z;
+                    dot = d.product(cur->n);
+                    if (dot < DAT_0072F994) {
+                        flag = 0;
+                        sub_006D8A70();
+                    }
+                }
+                ++e;
+            } while (e != r->end);
+        }
+        k++;
+    } while (k != count);
 }
 
 // ============================================================================
@@ -527595,6 +542722,60 @@ void* HashFinder::sub_006E92A0(unsigned int key)
 }
 
 // ============================================================================
+// [VERIFIED] sub_006E9340 (0x006E9340, 96 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances through a wrapped hash table by the stored step, returning a matching value or zero at an empty slot or after a full scan.
+// ============================================================================
+// bin: pc
+// va: 0x006E9340
+// what: Advances through a wrapped hash table by the stored step, returning a matching value or zero at an empty slot or after a full scan.
+// tool: gpt-6.1-sol
+// how: read
+
+// Same machine code as sub_002407E0 (0x002407E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_006E9340 (0x006E9340, 96 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_006E9340
+{
+public:
+    int sub_006E9340();
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+};
+
+int Class_006E9340::sub_006E9340()
+{
+    int r_eax, r_ebp, r_ebx, r_edi, r_edx, r_esi;
+
+    r_edx = m_Field00;
+    r_edi = m_Field0C;
+    r_ebx = 0;
+    m_Field08 = m_Field08 + r_edi;
+    r_esi = m_Field08;
+    for(;;){
+        r_eax=*(unsigned short*)(r_edx+12)-1;
+        r_eax&=r_esi;
+        m_Field08=r_eax;
+        r_esi=*(int*)(*(int*)r_edx+r_eax*4);
+        if((r_esi && *(int*)(*(int*)(r_edx+4)+r_eax*4)!=m_Field04) || r_esi==r_edx+8){
+            r_esi=*(unsigned short*)(r_edx+12);
+            ++r_ebx;
+            --r_esi;
+            if((unsigned)r_ebx<=(unsigned)r_esi){
+                r_esi=r_eax+r_edi;m_Field08=r_esi;continue;
+            }
+            return 0;
+        }
+        return *(int*)(*(int*)r_edx+r_eax*4);
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_006E9450 (0x006E9450, 121 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Advances through masked hash buckets by the stored step until finding a matching key, empty bucket or sentinel, or exhausting the table.
@@ -529214,6 +544395,40 @@ void Class_006EA9E0::sub_006EA9E0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_006EAA20 (0x006EAA20, 80 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Reverses the bytes of every multi-byte element when the object's byte-swap flag is enabled.
+// ============================================================================
+// bin: pc
+// va: 0x006EAA20
+// what: Reverses the bytes of every multi-byte element when the object's byte-swap flag is enabled.
+// tool: claude-haiku
+// how: read
+
+struct Self {
+  char pad[0xf];
+  unsigned char flag;
+  void sub_006EAA20(unsigned char* a1, unsigned int count, unsigned int size);
+};
+
+void Self::sub_006EAA20(unsigned char* a1, unsigned int count, unsigned int size) {
+  if (flag == 0) return;
+  if (size == 1) return;
+  for (unsigned int i = 0; i < count; i++) {
+    unsigned char* lo = a1 + i * size;
+    unsigned char* hi = lo + size - 1;
+    while (lo < hi) {
+      unsigned char t = *hi;
+      unsigned char u = *lo;
+      *lo = t;
+      *hi = u;
+      lo++;
+      hi--;
+    }
+  }
+}
+
+// ============================================================================
 // [VERIFIED] sub_006EAAE0 (0x006EAAE0, 43 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -530630,6 +545845,58 @@ extern "C" Out* __cdecl sub_006EB850(Out* out, int a2, int a3, int a4)
 }
 
 // ============================================================================
+// [VERIFIED] sub_006EB940 (0x006EB940, 104 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns writable string storage, copying the current text when the buffer is unowned or shared.
+// ============================================================================
+// bin: pc
+// va: 0x006EB940
+// what: Returns writable string storage, copying the current text when the buffer is unowned or shared.
+// tool: gpt-6.1-sol
+// how: read
+
+// Same machine code as sub_002AC990 (0x002AC990), which was matched first;
+// its addresses and names were swapped for this function's.
+// origin-what:
+// origin-tool: the portal's starter code (no AI)
+
+// sub_006EB940 (0x006EB940, 104 bytes)
+
+struct Object {
+    void sub_006EB750();
+};
+
+extern "C" void __cdecl sub_006EB630(char**, const char*, unsigned, unsigned);
+
+class Class_006EB940 {
+  public:
+    char* sub_006EB940();
+    char* m_Field00; // +0x00
+    short m_Field04; // +0x04
+    char m_pad06[0x2];
+    unsigned short m_Field08; // +0x08
+};
+
+char* Class_006EB940::sub_006EB940() {
+    union Out {char*p;float f;} value;
+
+    if (!m_Field04) {
+        sub_006EB630(&value.p, m_Field00, m_Field08, m_Field08);
+        *(float*)&m_Field00 = value.f;
+        m_Field04 = 2;
+        return value.p;
+    }
+    if ((unsigned short)(*(short *)(m_Field00 + -4)) > 1) {
+        sub_006EB630(&value.p, m_Field00, m_Field08, m_Field08);
+        if (m_Field04 == 2) {
+            ((Object *)m_Field00)->sub_006EB750();
+        }
+        *(float*)&m_Field00 = value.f;
+    }
+    return m_Field00;
+}
+
+// ============================================================================
 // [VERIFIED] sub_006EB9B0 (0x006EB9B0, 19 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -531559,6 +546826,47 @@ int __cdecl sub_006ECBD0(int a1, int a2)
     }
 L_45:
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006ECC20 (0x006ECC20, 133 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Reads a length-prefixed string into the output, assigns an empty string if the data read fails, and returns the read status.
+// ============================================================================
+// bin: pc
+// va: 0x006ECC20
+// what: Reads a length-prefixed string into the output, assigns an empty string if the data read fails, and returns the read status.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" char DAT_0072FC64[];
+struct Inner{unsigned char sub_006EDDF0(char*,int,int);};
+struct Str{
+ int a,b,c;
+ void sub_006EB7A0(const char*,int);
+ void sub_006EB7A0(char*,bool);
+ void sub_006EBBD0();
+ void sub_006EB9D0(const Str&);
+};
+struct Obj{Inner*inner;};
+extern "C" unsigned char __cdecl sub_006F33D0(Obj*,int*);
+struct Work{Str temp;int out;char buf[0x400];};
+extern "C" unsigned char __cdecl sub_006ECC20(Obj*in,Str*out){
+ Work w;
+ unsigned char ok=sub_006F33D0(in,&w.out);
+ if(ok){
+ int n=w.out;Inner*r=in->inner;
+ ok=r->sub_006EDDF0(w.buf,n+1,1);
+ if(!ok){
+ w.temp.sub_006EB7A0((const char*)DAT_0072FC64,0);
+ out->sub_006EB9D0(w.temp);
+ }else{
+ w.temp.sub_006EB7A0(w.buf,true);
+ out->sub_006EB9D0(w.temp);
+ }
+ w.temp.sub_006EBBD0();
+ }
+ return ok;
 }
 
 // ============================================================================
@@ -533355,6 +548663,66 @@ void Class_006EE090::sub_006EE090()
 }
 
 // ============================================================================
+// [VERIFIED] sub_006EE0A0 (0x006EE0A0, 115 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006EE0A0.cpp --va 0x006EE0A0 --bin pc --match 'sub_006EE0A0' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x006EE0A0
+// tool: claude-opus-5-5
+// how: twin of sub_006ECFF0 (0x006ECFF0) with the node's base 4 bytes before the link instead of 0x1C
+
+struct Unk_006EE0A0_2 {
+    char pad_00[0x28]; /* off 0x0 */
+    int m_Key;         /* off 0x28 */
+};
+
+struct Pad {char p[4];};
+struct Unk_006EE0A0_3 : Pad,Unk_006EE0A0_2 {};
+
+class Class_006EE0A0 {
+  public:
+    int sub_006EE0A0(int a1);
+    int sub_006F24C0(int);
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+};
+
+int Class_006EE0A0::sub_006EE0A0(int a1) {
+    int *node = (int *)m_Field00;
+    int *end = &m_Field04;
+    int *arg = (int *)a1;
+    if (node != end) {
+        do {
+            Unk_006EE0A0_3 *prev = node ? (Unk_006EE0A0_3 *)(node - 1) : (Unk_006EE0A0_3 *)0;
+            int diff = arg[0] - prev->m_Key;
+            if (diff < 0) {
+                node = (int *)*node;
+            } else if (diff > 0) {
+                node = (int *)node[1];
+            } else {
+                Unk_006EE0A0_2 *found = (Unk_006EE0A0_2 *)sub_006F24C0((int)node);
+                if (found) {
+                    Unk_006EE0A0_2 *cur = found;
+                    do {
+                        if (arg[0] - static_cast<Unk_006EE0A0_3*>(cur)->m_Key != 0) {
+                            break;
+                        }
+                        node = (int *)cur;
+                        cur = (Unk_006EE0A0_2 *)sub_006F24C0((int)cur);
+                    } while (cur);
+                }
+                if (node == 0) {
+                    break;
+                }
+                return (int)node - 4;
+            }
+        } while (node != end);
+    }
+    return 0;
+}
+
+// ============================================================================
 // [VERIFIED] sub_006EE300 (0x006EE300, 16 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -533500,6 +548868,61 @@ void M::sub_006EE350(int a1) {
     o->sub_006EE150(a1);
     e = e->next;
   }
+}
+
+// ============================================================================
+// [VERIFIED] sub_006EE3B0 (0x006EE3B0, 97 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Searches an ordered tree for a key and walks backward through equal-key nodes, returning the last one visited or zero if absent.
+// ============================================================================
+// bin: pc
+// va: 0x006EE3B0
+// what: Searches an ordered tree for a key and walks backward through equal-key nodes, returning the last one visited or zero if absent.
+// tool: gpt-6.1-sol
+// how: read
+
+// Same machine code as sub_002D0330 (0x002D0330), which was matched first;
+// its addresses and names were swapped for this function's.
+// origin-what: Finds the deepest heap in the object's heap tree whose index matches the given one, or 0 when none does.
+// origin-how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// origin-tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_006f24c0 { int sub_006F24C0(unsigned int); };
+
+extern "C" int __fastcall sub_006EE3B0(char* value, int unused, int obj)
+{
+    int ptr2;
+    int ptr = *(int*)(int)value;
+    int value2 = (int)value + 4;
+    if (ptr != value2) {
+        ptr2 = obj;
+        do {
+            if ((unsigned int)*(int*)ptr2 >= (unsigned int)*(int*)(ptr + 36)) {
+                if ((unsigned int)*(int*)ptr2 > (unsigned int)*(int*)(ptr + 36)) {
+                    ptr = *(int*)(ptr + 4);
+                    if(ptr==value2)return 0;
+                } else {
+                    ptr2 = (int)((C_006f24c0*)(int)value)->sub_006F24C0((unsigned int)ptr);
+                    if (ptr2 != 0) {
+                        do {
+                            if ((unsigned int)*(int*)obj < (unsigned int)*(int*)(ptr2 + 36)) {
+                                break;
+                            }
+                            if ((unsigned int)*(int*)obj > (unsigned int)*(int*)(ptr2 + 36)) {
+                                break;
+                            }
+                            ptr = ptr2;
+                            ptr2 = (int)((C_006f24c0*)(int)value)->sub_006F24C0((unsigned int)ptr2);
+                        } while (ptr2 != 0);
+                    }
+                    return ptr;
+                }
+            } else {
+                ptr = *(int*)ptr;
+            }
+        } while (ptr != value2);
+    }
+    return 0;
 }
 
 // ============================================================================
@@ -535588,6 +551011,81 @@ int __cdecl sub_006EFF60(int a1) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_006EFFC0 = IDirectSound::SetCooperativeLevel (0x006EFFC0, 590 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Initializes the shared sound engine and primary buffer from the options, configures playback, and returns success or an error message.
+// ============================================================================
+// bin: pc
+// va: 0x006EFFC0
+// what: Initializes the shared sound engine and primary buffer from the options, configures playback, and returns success or an error message.
+// tool: gpt-6.1-sol
+// how: read
+
+typedef int HRESULT;
+struct Guid {unsigned a;unsigned short b,c;char d[8];};
+struct Desc{unsigned size,flags,bytes,reserved;void*wave;Guid guid;};
+struct Buffer {virtual void __stdcall f0();};
+struct Device {
+ virtual void __stdcall f0();virtual void __stdcall f1();virtual void __stdcall f2();
+ virtual HRESULT __stdcall Create(Desc*,Buffer**,void*);
+ virtual void __stdcall f4();virtual void __stdcall f5();
+ virtual HRESULT __stdcall Cooperative(void*,int);
+ virtual void __stdcall f7();virtual void __stdcall f8();virtual void __stdcall f9();
+ virtual HRESULT __stdcall Init(void*);
+};
+struct Host {virtual void f0();virtual void f1();virtual void f2();virtual void f3();virtual void* Window();};
+struct Options{unsigned rate;unsigned char hardware,enabled,env;};
+struct String {int x[3]; void sub_006EB7A0(const char*,int);void sub_006EB9D0(const String&);void sub_006EBBD0();};
+struct Engine {unsigned a[4],b[4];unsigned char enabled,env;char p22[2];Device *device;Buffer *primary;unsigned char hardware,initialized;char p2e[2];float volume1,volume2;char pad38[0x2904b8-0x38];void *listener;char tail[0x7f69d0-0x2904bc];Engine(){a[0]=a[1]=a[2]=a[3]=0;}void sub_006EF190();};
+extern "C" {
+void *sub_006EE870(const void*);
+void* __cdecl memset(void*,int,unsigned);
+extern char DAT_007F69D0[];
+extern Engine *DAT_0085D134;
+void sub_006EF190();bool sub_006EF360(bool);
+__declspec(dllimport) HRESULT __stdcall CoInitialize(void*);
+__declspec(dllimport) HRESULT __stdcall CoCreateInstance(const Guid&,void*,unsigned,const Guid&,void**);
+extern Guid DAT_0077468C,DAT_007745D8,DAT_0077469C;
+extern const char DAT_00772890[],DAT_0077286C[],DAT_00772840[],DAT_00772820[],DAT_0077281C[];
+bool sub_006EFE00(int,String*,const char*);
+Host *sub_006DF490();
+void sub_006FD740(Engine*,unsigned);void sub_006F4010(Engine*,Options*);
+}
+extern "C" bool sub_006EFFC0(Options*options,String*out) {
+ Engine *allocated=(Engine*)sub_006EE870(DAT_007F69D0);
+ if(allocated){allocated->a[0]=0;allocated->a[1]=0;allocated->a[2]=0;allocated->a[3]=0;} else allocated=0;
+ DAT_0085D134=allocated;
+ DAT_0085D134->hardware=options->hardware;
+ DAT_0085D134->initialized=0;
+ DAT_0085D134->volume1=1.0f;
+ DAT_0085D134->volume2=1.0f;
+ DAT_0085D134->enabled=options->enabled;
+ DAT_0085D134->env=options->env;
+ DAT_0085D134->listener=0;
+ sub_006EF190();
+ sub_006EF360(1);
+ DAT_0085D134->b[0]=0;DAT_0085D134->b[1]=0;DAT_0085D134->b[2]=0;DAT_0085D134->b[3]=0;
+ CoInitialize(0);
+ if(CoCreateInstance(DAT_007745D8,0,1,DAT_0077468C,(void**)&DAT_0085D134->device)<0) {
+  if(CoCreateInstance(DAT_0077469C,0,1,DAT_0077468C,(void**)&DAT_0085D134->device)<0)
+   return sub_006EFE00(0,out,DAT_00772890);
+ }
+ if(DAT_0085D134->device->Init(0)<0) return sub_006EFE00(0,out,DAT_0077286C);
+ Host *host=sub_006DF490();
+ Device *device=DAT_0085D134->device;
+ if(device->Cooperative(host->Window(),2)<0) return sub_006EFE00(0,out,DAT_00772840);
+ Desc desc;memset(&desc,0,sizeof(desc));
+ desc.size=36;desc.flags=0x91;
+ if(DAT_0085D134->hardware==1)desc.flags=0x4091;
+ desc.bytes=0;desc.wave=0;
+ if(DAT_0085D134->device->Create(&desc,&DAT_0085D134->primary,0)<0) return sub_006EFE00(0,out,DAT_00772820);
+ sub_006FD740(DAT_0085D134,options->rate);
+ sub_006F4010(DAT_0085D134,options);
+ if(out){String temp;temp.sub_006EB7A0(DAT_0077281C,0);out->sub_006EB9D0(temp);temp.sub_006EBBD0();}
+ return true;
+}
+
+// ============================================================================
 // [VERIFIED] sub_006F0430 = audio::LayerTemplate::LayerTemplate (0x006F0430, 99 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Initializes base and embedded state, sets default limits and scalar values, registers the object with two managers and returns it.
@@ -536118,6 +551616,84 @@ void Obj::sub_006F0CB0(int arg) {
    } while(n);
    o=o->next;
  } while(o);
+}
+
+// ============================================================================
+// [VERIFIED] sub_006F0D00 (0x006F0D00, 97 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006F0D00.cpp --va 0x006F0D00 --bin pc --match 'sub_006F0D00@Tree' --flags "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x006F0D00
+// how: the matched code of 0x004A2250 (matched by RRutherrfordd (Founder)) with its numbers changed: offset 0x2c -> 0x18
+// tool: claude-opus-5-5 (from near_lookalikes.py suggestion)
+// Same machine code as sub_004A2250 (0x004A2250), which was matched first;
+// its addresses and names were swapped for this function's.
+struct Id
+{
+    unsigned int v;
+    operator unsigned int() const { return v; }
+};
+
+struct Node
+{
+    Node* left;
+    Node* right;
+    char pad[0x10];
+    Id id; // +0x18
+    Id& key() { return id; }
+};
+
+__forceinline int cmp(const Id& a, const Id& b)
+{
+    if ((unsigned int)a < (unsigned int)b)
+        return -1;
+    if ((unsigned int)a > (unsigned int)b)
+        return 1;
+    return 0;
+}
+
+__forceinline int cmpv(unsigned int a, unsigned int b)
+{
+    if (b < a)
+        return 1;
+    if (b > a)
+        return -1;
+    return 0;
+}
+
+struct Tree
+{
+    Node* root;
+    Node nil;
+    Node* sub_006F24C0(Node*);
+    Node* sub_006F0D00(const Id&);
+};
+
+Node* Tree::sub_006F0D00(const Id& key)
+{
+    Node* n = root;
+    if (n != &nil)
+        do {
+            int c = cmp(key, n->key());
+            if (c < 0)
+                n = n->left;
+            else if (c > 0)
+                n = n->right;
+            else
+                goto Found;
+        } while (n != &nil);
+    return 0;
+Found:
+    Node* p = sub_006F24C0(n);
+    if (p)
+        do {
+            if (cmpv(p->id, key) != 0)
+                break;
+            n = p;
+            p = sub_006F24C0(p);
+        } while (p);
+    return n;
 }
 
 // ============================================================================
@@ -537585,6 +553161,66 @@ Node* Class_006F25C0::sub_006F25C0(Node* a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_006F2600 (0x006F2600, 603 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Restores red-black tree balance after deletion using recoloring and rotations, finishing with a black node.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006F2600.cpp --va 0x006F2600 --bin pc --match sub_006F2600@Tree
+// bin: pc
+// what: Restores red-black tree balance after deletion using recoloring and rotations, finishing with a black node.
+// va: 0x006F2600
+// tool: gpt-6.1-sol
+// how: read
+
+struct Node { Node *left,*right,*parent; int color; };
+struct Tree {
+ Node *root; Node nil;
+ __forceinline void left(Node *x) {
+ Node *y=x->right; x->right=y->left;
+ if(y->left!=&nil)y->left->parent=x;
+ y->parent=x->parent;
+ if(x->parent==&nil)root=y;
+ else if(x==x->parent->left)x->parent->left=y;
+ else x->parent->right=y;
+ y->left=x; x->parent=y;
+ }
+ __forceinline void right(Node *x) {
+ Node *y=x->left; x->left=y->right;
+ if(y->right!=&nil)y->right->parent=x;
+ y->parent=x->parent;
+ if(x->parent==&nil)root=y;
+ else if(x==x->parent->left)x->parent->left=y;
+ else x->parent->right=y;
+ y->right=x; x->parent=y;
+ }
+ void sub_006F2600(Node*x);
+};
+void Tree::sub_006F2600(Node*x) {
+ while(x!=root && x->color==0) {
+ if(x==x->parent->left) {
+ Node*w=x->parent->right;
+ if(w->color==1){w->color=0;x->parent->color=1;left(x->parent);w=x->parent->right;}
+ if(w->left->color==0 && w->right->color==0){w->color=1;x=x->parent;}
+ else {
+ if(w->right->color==0){w->left->color=0;w->color=1;right(w);w=x->parent->right;}
+ w->color=x->parent->color;x->parent->color=0;w->right->color=0;
+ left(x->parent);x=root;
+ }
+ }else{
+ Node*w=x->parent->left;
+ if(w->color==1){w->color=0;x->parent->color=1;right(x->parent);w=x->parent->left;}
+ if(w->right->color==0 && w->left->color==0){w->color=1;x=x->parent;}
+ else {
+ if(w->left->color==0){w->right->color=0;w->color=1;left(w);w=x->parent->left;}
+ w->color=x->parent->color;x->parent->color=0;w->left->color=0;
+ right(x->parent);x=root;
+ }
+ }
+ }
+ x->color=0;
+}
+
+// ============================================================================
 // [VERIFIED] sub_006F2A20 (0x006F2A20, 23 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -538064,6 +553700,63 @@ void Class_006F2F00::sub_006F2F00() {
         value = sub_006EFF60(value);
     }
     sub_006ED0C0();
+}
+
+// ============================================================================
+// [VERIFIED] sub_006F2F30 (0x006F2F30, 451 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Opens and converts a stream, copies its data into a new output buffer while polling and calling the callback, then closes the stream.
+// ============================================================================
+// bin: pc
+// va: 0x006F2F30
+// what: Opens and converts a stream, copies its data into a new output buffer while polling and calling the callback, then closes the stream.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Stream {
+ virtual void open(); virtual int state();virtual void *format();virtual void f3();virtual unsigned length();
+ virtual void f5(); virtual void read(void*,unsigned,unsigned);
+ virtual void f7();virtual bool done(unsigned*);
+ virtual void f9();virtual void f10();virtual void poll();virtual void close();
+};
+extern "C" {
+void sub_005E1BB0();
+Stream *sub_006EBDA0(Stream*,void*);
+void *sub_006EFD70(void*,unsigned,bool);
+bool sub_006EF9A0(void*,unsigned,unsigned,int,void**,unsigned*,unsigned*);
+int sub_006EF990(void*,unsigned);
+bool sub_006EF9E0(void*);
+void *sub_006F2F30(Stream *stream,void *arg,void (__cdecl *callback)()) {
+ if(!callback) callback=sub_005E1BB0;
+ if(stream->state()==0) {
+  stream->open();
+  while(stream->state()==1){stream->poll();callback();}
+  if(stream->state()!=2){stream->close();return 0;}
+ }
+ stream=sub_006EBDA0(stream,arg);
+ if(stream->state()==0) {
+  stream->open();
+  while(stream->state()==1){stream->poll();callback();}
+  if(stream->state()!=2){stream->close();return 0;}
+ }
+ unsigned total=stream->length();
+ if(!total){stream->close();return 0;}
+ void *result=sub_006EFD70(stream->format(),total,false);
+ if(!result){stream->close();return 0;}
+ unsigned remaining=total;
+ while(remaining>0) {
+  void *buffer;unsigned a,b,transferred;
+  if(sub_006EF9A0(result,total-remaining,remaining,0,&buffer,&a,&b)) {
+   stream->read(buffer,a,b);
+   while(!stream->done(&transferred)){stream->poll();callback();}
+   sub_006EF990(result,transferred);
+   while(!sub_006EF9E0(result))callback();
+   remaining-=transferred;
+  } else callback();
+ }
+ stream->close();
+ return result;
+}
 }
 
 // ============================================================================
@@ -538843,6 +554536,101 @@ extern "C" void __cdecl sub_006F3C90(int, int, int, int, int);
 void __cdecl sub_006F3D30(int a1, int a2, int a3, int a4)
 {
     sub_006F3C90(a1 + 12, *(int*)(a1 + 20) + (((((((unsigned int)*(int*)(a1 + 12)) >> 4) & 31) * a3) + a2) * 2), *(int*)(a1 + (a2 * 4) + 40), a3, a4);
+}
+
+// ============================================================================
+// [VERIFIED] sub_006F4010 (0x006F4010, 595 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Configures three-dimensional sound and listener defaults, probes environmental-audio support, and releases interfaces when setup fails.
+// ============================================================================
+// bin: pc
+// va: 0x006F4010
+// what: Configures three-dimensional sound and listener defaults, probes environmental-audio support, and releases interfaces when setup fails.
+// tool: claude-haiku
+// how: read
+
+typedef int HRESULT;
+struct Guid { unsigned a; unsigned short b,c; unsigned char d[8]; };
+struct Wave { unsigned short tag,channels; unsigned samples,average; unsigned short align,bits,extra; char tail[22]; };
+struct Desc { unsigned size,flags,bytes,reserved; Wave *wave; Guid algorithm; };
+struct Unknown {
+ virtual HRESULT __stdcall Query(const Guid&,void**)=0;
+ virtual unsigned __stdcall AddRef()=0;
+ virtual unsigned __stdcall Release()=0;
+};
+struct Buffer:Unknown {
+ virtual HRESULT __stdcall GetFirst(int*)=0;
+ virtual HRESULT __stdcall GetSecond(int*)=0;
+};
+struct Device:Unknown {
+ virtual HRESULT __stdcall Create(Desc*,Buffer**,Unknown*)=0;
+};
+struct Listener:Unknown {
+ virtual void __stdcall f3()=0; virtual void __stdcall f4()=0; virtual void __stdcall f5()=0;
+ virtual void __stdcall f6()=0; virtual void __stdcall f7()=0; virtual void __stdcall f8()=0;
+ virtual void __stdcall f9()=0; virtual void __stdcall f10()=0; virtual void __stdcall f11()=0; virtual void __stdcall f12()=0;
+ virtual HRESULT __stdcall Orientation(float,float,float,float,float,float,unsigned)=0;
+ virtual HRESULT __stdcall Position(float,float,float,unsigned)=0;
+};
+struct Props:Unknown {
+ virtual void __stdcall f3()=0;
+ virtual HRESULT __stdcall Set(const Guid&,unsigned,void*,unsigned,void*,unsigned)=0;
+};
+struct Options { char pad[5]; bool enabled,environment; };
+struct Engine {
+ char pad0[32]; bool enabled; char pad21[3]; Device *device; Unknown *primary;
+ char rest[0x2904ac-0x2c]; bool enabled3d,environment; char p[2]; unsigned a,b; Listener *listener; Buffer *buffer; Props *props; float min,max;
+};
+extern "C" {
+extern int DAT_0085D3D8;
+extern Guid DAT_007745E8,DAT_0077467C,DAT_0077466C,DAT_0077465C,DAT_00774478;
+extern char DAT_00774488[];
+void* memset(void*,int,unsigned);
+float sub_006F39E0(int);
+void sub_006F4010(Engine *e,Options *options) {
+ e->enabled3d=options->enabled;
+ e->environment=options->environment;
+ e->a=0;e->b=0;e->listener=0;e->buffer=0;e->props=0;e->min=0;e->max=0;
+ DAT_0085D3D8=0;
+ if(e->enabled3d) {
+  e->enabled3d=e->enabled=e->device->Query(DAT_007745E8,(void**)&e->buffer)>=0;
+  if(e->enabled3d) {
+   e->primary->Query(DAT_0077467C,(void**)&e->listener);
+   e->listener->Position(0,0,0,1);
+   e->listener->Orientation(0,0,1,0,1,0,1);
+   if(e->environment) {
+    bool success=false;
+    if(e->device->Query(DAT_007745E8,(void**)&e->buffer)>=0) {
+     int first,second;
+     e->buffer->GetFirst(&first);
+     e->buffer->GetSecond(&second);
+     e->min=sub_006F39E0(second);
+     e->max=sub_006F39E0(first);
+     Device *device=e->device;
+     Wave wave;
+     wave.tag=1;wave.channels=1;wave.bits=16;wave.samples=22050;wave.align=2;wave.average=44100;wave.extra=0;
+     Desc desc;
+     memset(&desc,0,sizeof(desc));
+     desc.size=36;desc.bytes=4;desc.flags=20;desc.wave=&wave;
+     Buffer *buffer=0;Unknown *other=0;
+     if(device->Create(&desc,&buffer,0)>=0) {
+      if(buffer->Query(DAT_0077466C,(void**)&other)>=0) {
+       if(other->Query(DAT_0077465C,(void**)&e->props)>=0) {
+        if(e->props->Set(DAT_00774478,2,0,0,DAT_00774488,16)>=0) success=true;
+       }
+       other->Release();
+      }
+      buffer->Release();
+     }
+    }
+    if(!success) {
+     if(e->buffer) {e->buffer->Release();e->buffer=0;}
+     if(e->props) {e->props->Release();e->props=0;}
+    }
+   }
+  }
+ }
+}
 }
 
 // ============================================================================
@@ -548608,6 +564396,148 @@ void Class_00705F50::sub_00705F50(float a1) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_00705FA0 (0x00705FA0, 927 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sends position, attenuation, and color constants for four selected lights, retaining defaults for missing or disabled lights.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00705FA0.cpp --va 0x00705FA0 --bin pc --match sub_00705FA0@Shader
+// bin: pc
+// what: Sends position, attenuation, and color constants for four selected lights, retaining defaults for missing or disabled lights.
+// va: 0x00705FA0
+// tool: gpt-6.1-sol
+// how: read
+
+struct V4{float x,y,z,w;V4(float value){x=y=z=w=value;}};
+struct Light{bool flag;V4 position,attenuation,color;Light():flag(false),position(1.0f),attenuation(10000000000.0f),color(0.0f){}};
+struct NativeLight{unsigned type;float diffuse[4],specular[4],ambient[4];float position[3],direction[3],range,falloff,atten0,atten1,atten2,theta,phi;};
+struct Device {virtual void __stdcall f0();
+virtual void __stdcall f1();
+virtual void __stdcall f2();
+virtual void __stdcall f3();
+virtual void __stdcall f4();
+virtual void __stdcall f5();
+virtual void __stdcall f6();
+virtual void __stdcall f7();
+virtual void __stdcall f8();
+virtual void __stdcall f9();
+virtual void __stdcall f10();
+virtual void __stdcall f11();
+virtual void __stdcall f12();
+virtual void __stdcall f13();
+virtual void __stdcall f14();
+virtual void __stdcall f15();
+virtual void __stdcall f16();
+virtual void __stdcall f17();
+virtual void __stdcall f18();
+virtual void __stdcall f19();
+virtual void __stdcall f20();
+virtual void __stdcall f21();
+virtual void __stdcall f22();
+virtual void __stdcall f23();
+virtual void __stdcall f24();
+virtual void __stdcall f25();
+virtual void __stdcall f26();
+virtual void __stdcall f27();
+virtual void __stdcall f28();
+virtual void __stdcall f29();
+virtual void __stdcall f30();
+virtual void __stdcall f31();
+virtual void __stdcall f32();
+virtual void __stdcall f33();
+virtual void __stdcall f34();
+virtual void __stdcall f35();
+virtual void __stdcall f36();
+virtual void __stdcall f37();
+virtual void __stdcall f38();
+virtual void __stdcall f39();
+virtual void __stdcall f40();
+virtual void __stdcall f41();
+virtual void __stdcall f42();
+virtual void __stdcall f43();
+virtual void __stdcall f44();
+virtual void __stdcall f45();
+virtual void __stdcall f46();
+virtual void __stdcall f47();
+virtual void __stdcall f48();
+virtual void __stdcall f49();
+virtual void __stdcall f50();
+virtual void __stdcall f51();
+virtual int __stdcall GetLight(unsigned,NativeLight*);
+virtual void __stdcall f53();
+virtual void __stdcall f54();
+virtual void __stdcall f55();
+virtual void __stdcall f56();
+virtual void __stdcall f57();
+virtual void __stdcall f58();
+virtual void __stdcall f59();
+virtual void __stdcall f60();
+virtual void __stdcall f61();
+virtual void __stdcall f62();
+virtual void __stdcall f63();
+virtual void __stdcall f64();
+virtual void __stdcall f65();
+virtual void __stdcall f66();
+virtual void __stdcall f67();
+virtual void __stdcall f68();
+virtual void __stdcall f69();
+virtual void __stdcall f70();
+virtual void __stdcall f71();
+virtual void __stdcall f72();
+virtual void __stdcall f73();
+virtual void __stdcall f74();
+virtual void __stdcall f75();
+virtual void __stdcall f76();
+virtual void __stdcall f77();
+virtual void __stdcall f78();
+virtual void __stdcall f79();
+virtual void __stdcall f80();
+virtual void __stdcall f81();
+virtual void __stdcall f82();
+virtual void __stdcall f83();
+virtual void __stdcall f84();
+virtual void __stdcall f85();
+virtual void __stdcall f86();
+virtual void __stdcall f87();
+virtual void __stdcall f88();
+virtual void __stdcall f89();
+virtual void __stdcall f90();
+virtual void __stdcall f91();
+virtual void __stdcall f92();
+virtual void __stdcall f93();
+virtual int __stdcall SetConstants(unsigned,const float*,unsigned);};
+struct Wrapper {char pad[16];Device *device;};
+struct Context{char pad[540];Wrapper*wrapper;void sub_0064BD40(int*,int);};
+struct Shader{char pad[16];Context *context;char p14[128];bool special,enabled;char p96[2];int mode;void sub_00705FA0();};
+void Shader::sub_00705FA0() {
+ Light light[4];
+ Device *device=context->wrapper->device;
+ if(mode==1 || enabled) {
+  int indices[4];context->sub_0064BD40(indices,3);
+  for(int i=0;i<4;i++) {
+   if(indices[i]!=-1) {
+    NativeLight src;device->GetLight(indices[i],&src);
+    light[i].position.x=src.position[0];light[i].position.y=src.position[1];light[i].position.z=src.position[2];
+    light[i].attenuation.z=src.atten2;
+    if(mode==1 && special)light[i].color.w=1.0f;
+    else {light[i].color.x=src.diffuse[0];light[i].color.y=src.diffuse[1];light[i].color.z=src.diffuse[2];}
+   }
+  }
+ }
+ device->SetConstants(30,&light[0].position.x,1);
+device->SetConstants(31,&light[0].attenuation.x,1);
+device->SetConstants(32,&light[0].color.x,1);
+device->SetConstants(33,&light[1].position.x,1);
+device->SetConstants(34,&light[1].attenuation.x,1);
+device->SetConstants(35,&light[1].color.x,1);
+device->SetConstants(36,&light[2].position.x,1);
+device->SetConstants(37,&light[2].attenuation.x,1);
+device->SetConstants(38,&light[2].color.x,1);
+device->SetConstants(39,&light[3].position.x,1);
+device->SetConstants(40,&light[3].attenuation.x,1);
+device->SetConstants(41,&light[3].color.x,1);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00706630 (0x00706630, 44 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores a new node in a slot, releasing the previous node that was in that slot.
@@ -548690,6 +564620,308 @@ void Class_00706660::sub_00706660(int value)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00706E90 (0x00706E90, 1067 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Uploads combined matrices, depth and blend parameters, lighting values, and transformed position constants to the shader.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00706E90.cpp --va 0x00706E90 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_00706E90@Self
+// bin: pc
+// what: Uploads combined matrices, depth and blend parameters, lighting values, and transformed position constants to the shader.
+// va: 0x00706E90
+// tool: gpt-6.1-sol
+// how: read
+
+namespace math {
+struct Vector4 {float x,y,z,w;void set(float a,float b,float c,float d){x=a;y=b;z=c;w=d;}Vector4(){}Vector4(float a,float b,float c,float d):x(a),y(b),z(c),w(d){}};
+struct Matrix{float m[16];void sub_006614D0(const Matrix&,const Matrix&);void sub_00661650(const Matrix&,const Matrix&);void sub_00660F00();void sub_006618C0();void Transform(const Vector4*,Vector4*);};
+}
+extern "C" {
+extern float DAT_0073EDF0,DAT_007359B0,DAT_007FC020;
+extern float DAT_007EC4F0,DAT_007EC4F4,DAT_007EC4F8,DAT_007EC4A4,DAT_007EC4A8,DAT_007EC4AC;
+union Color {unsigned packed;unsigned char c[4];};extern Color DAT_00830A50;
+}
+struct Device{virtual void __stdcall d0();
+virtual void __stdcall d1();
+virtual void __stdcall d2();
+virtual void __stdcall d3();
+virtual void __stdcall d4();
+virtual void __stdcall d5();
+virtual void __stdcall d6();
+virtual void __stdcall d7();
+virtual void __stdcall d8();
+virtual void __stdcall d9();
+virtual void __stdcall d10();
+virtual void __stdcall d11();
+virtual void __stdcall d12();
+virtual void __stdcall d13();
+virtual void __stdcall d14();
+virtual void __stdcall d15();
+virtual void __stdcall d16();
+virtual void __stdcall d17();
+virtual void __stdcall d18();
+virtual void __stdcall d19();
+virtual void __stdcall d20();
+virtual void __stdcall d21();
+virtual void __stdcall d22();
+virtual void __stdcall d23();
+virtual void __stdcall d24();
+virtual void __stdcall d25();
+virtual void __stdcall d26();
+virtual void __stdcall d27();
+virtual void __stdcall d28();
+virtual void __stdcall d29();
+virtual void __stdcall d30();
+virtual void __stdcall d31();
+virtual void __stdcall d32();
+virtual void __stdcall d33();
+virtual void __stdcall d34();
+virtual void __stdcall d35();
+virtual void __stdcall d36();
+virtual void __stdcall d37();
+virtual void __stdcall d38();
+virtual void __stdcall d39();
+virtual void __stdcall d40();
+virtual void __stdcall d41();
+virtual void __stdcall d42();
+virtual void __stdcall d43();
+virtual void __stdcall d44();
+virtual int __stdcall get(int,void*);
+virtual void __stdcall d46();
+virtual void __stdcall d47();
+virtual void __stdcall d48();
+virtual void __stdcall d49();
+virtual void __stdcall d50();
+virtual void __stdcall d51();
+virtual void __stdcall d52();
+virtual void __stdcall d53();
+virtual void __stdcall d54();
+virtual void __stdcall d55();
+virtual void __stdcall d56();
+virtual void __stdcall d57();
+virtual void __stdcall d58();
+virtual void __stdcall d59();
+virtual void __stdcall d60();
+virtual void __stdcall d61();
+virtual void __stdcall d62();
+virtual void __stdcall d63();
+virtual void __stdcall d64();
+virtual void __stdcall d65();
+virtual void __stdcall d66();
+virtual void __stdcall d67();
+virtual void __stdcall d68();
+virtual void __stdcall d69();
+virtual void __stdcall d70();
+virtual void __stdcall d71();
+virtual void __stdcall d72();
+virtual void __stdcall d73();
+virtual void __stdcall d74();
+virtual void __stdcall d75();
+virtual void __stdcall d76();
+virtual void __stdcall d77();
+virtual void __stdcall d78();
+virtual void __stdcall d79();
+virtual void __stdcall d80();
+virtual void __stdcall d81();
+virtual void __stdcall d82();
+virtual void __stdcall d83();
+virtual void __stdcall d84();
+virtual void __stdcall d85();
+virtual void __stdcall d86();
+virtual void __stdcall d87();
+virtual void __stdcall d88();
+virtual void __stdcall d89();
+virtual void __stdcall d90();
+virtual void __stdcall d91();
+virtual void __stdcall d92();
+virtual void __stdcall d93();
+virtual int __stdcall set(int,const void*,int);};
+struct Holder{char pad[16];Device*device;};
+struct Render{virtual void r0();
+virtual void r1();
+virtual void r2();
+virtual void r3();
+virtual void r4();
+virtual void r5();
+virtual void r6();
+virtual void r7();
+virtual void r8();
+virtual void r9();
+virtual void r10();
+virtual void r11();
+virtual void r12();
+virtual void r13();
+virtual void r14();
+virtual void r15();
+virtual void r16();
+virtual void r17();
+virtual void r18();
+virtual void r19();
+virtual void r20();
+virtual void r21();
+virtual void r22();
+virtual void r23();
+virtual void r24();
+virtual void r25();
+virtual void r26();
+virtual void r27();
+virtual void r28();
+virtual void r29();
+virtual void r30();
+virtual void r31();
+virtual void r32();
+virtual void r33();
+virtual void r34();
+virtual void r35();
+virtual void r36();
+virtual void r37();
+virtual void r38();
+virtual void r39();
+virtual void r40();
+virtual void r41();
+virtual void r42();
+virtual void r43();
+virtual void r44();
+virtual void r45();
+virtual void r46();
+virtual void r47();
+virtual void r48();
+virtual void r49();
+virtual void r50();
+virtual void r51();
+virtual void r52();
+virtual void r53();
+virtual void r54();
+virtual void r55();
+virtual void r56();
+virtual void r57();
+virtual void r58();
+virtual void r59();
+virtual void r60();
+virtual void r61();
+virtual void r62();
+virtual void r63();
+virtual void r64();
+virtual void r65();
+virtual void r66();
+virtual void r67();
+virtual void r68();
+virtual void r69();
+virtual void r70();
+virtual void r71();
+virtual void r72();
+virtual void r73();
+virtual void r74();
+virtual void r75();
+virtual void r76();
+virtual void r77();
+virtual void r78();
+virtual void r79();
+virtual void r80();
+virtual void r81();
+virtual void r82();
+virtual void r83();
+virtual void r84();
+virtual void r85();
+virtual void r86();
+virtual void r87();
+virtual void r88();
+virtual void depth(float*,float*,float*);
+virtual void r90();
+virtual unsigned amount();
+virtual void r92();
+virtual void r93();
+virtual void r94();
+virtual void r95();
+virtual void r96();
+virtual void r97();
+virtual void r98();
+virtual void r99();
+virtual void r100();
+virtual void r101();
+virtual void r102();
+virtual void r103();
+virtual void r104();
+virtual void r105();
+virtual void r106();
+virtual bool enabled();
+virtual void r108();
+virtual void r109();
+virtual void r110();
+virtual void r111();
+virtual void r112();
+virtual void r113();
+virtual const math::Matrix& matrix();char pad[0x21c-4];Holder*holder;};
+struct Self{char pad[16];Render*render;void sub_00706E90();};
+/* Frame-local block of the 0x2E0-byte stack frame (732 bytes used). */
+struct Unk_00706E90 {
+ union {
+  float unk00;       /* off 0x0 */
+  volatile float field_00; /* off 0x0 */
+ };
+ float unk04;       /* off 0x4 */
+ math::Vector4 unk08;   /* off 0x8 */
+ math::Vector4 unk18;   /* off 0x18 */
+ math::Vector4 unk28;   /* off 0x28 */
+ math::Vector4 unk38;   /* off 0x38 */
+ math::Vector4 unk48;   /* off 0x48 */
+ math::Vector4 unk58;   /* off 0x58 */
+ math::Vector4 unk68;   /* off 0x68 */
+ float unk78;       /* off 0x78 */
+ math::Vector4 unk7C;   /* off 0x7C */
+ math::Vector4 unk8C;   /* off 0x8C */
+ math::Matrix unk9C;    /* off 0x9C */
+ math::Matrix unkDC;    /* off 0xDC */
+ math::Matrix unk11C;   /* off 0x11C */
+ math::Matrix unk15C;   /* off 0x15C */
+ math::Matrix unk19C;   /* off 0x19C */
+ math::Matrix unk1DC;   /* off 0x1DC */
+ math::Matrix unk21C;   /* off 0x21C */
+ math::Matrix unk25C;   /* off 0x25C */
+ math::Matrix unk29C;   /* off 0x29C */
+};
+void Self::sub_00706E90(){
+ using namespace math;
+ Device*d=render->holder->device;
+ Unk_00706E90 f;
+ f.unk48.set(0,.5f,1,1.f/255.f);
+ d->set(0,&f.unk48,1);
+
+ d->get(256,&f.unk9C);d->get(2,&f.unk21C);d->get(3,&f.unk25C);
+ f.unkDC.sub_006614D0(f.unk9C,f.unk21C);
+ f.unk29C.sub_00661650(f.unkDC,f.unk25C);
+ f.unk15C=f.unk29C;f.unk15C.sub_00660F00();
+ f.unk19C=f.unk9C;f.unk19C.sub_00660F00();
+ d->set(10,&f.unk19C,4);d->set(14,&f.unk15C,4);
+ f.unk1DC=render->matrix();f.unk1DC.sub_00660F00();
+ d->set(51,&f.unk1DC,4);
+
+ f.unk7C.y=render->enabled()?-1.f:0.f;
+ d->set(50,&f.unk7C,1);
+
+ render->depth(&f.unk78,&f.unk00,&f.unk04);
+
+ f.unk08.x=f.unk00;f.unk08.y=f.unk04;f.unk08.z=DAT_0073EDF0/(f.field_00+f.unk04);
+ float value=(float)render->amount()*DAT_007359B0;
+ if(value>=0.f && value<=1.f)f.unk08.w=value;
+ else f.unk08.w=value>1.f?1.f:0.f;
+ d->set(49,&f.unk08,1);
+ f.unk68.set(0,1,0,DAT_007FC020);d->set(70,&f.unk68,1);
+ f.unk18.set(-DAT_007EC4F0,-DAT_007EC4F4,-DAT_007EC4F8,0);
+ const unsigned& packed=DAT_00830A50.packed;
+ int gray=(((int)(packed&255)*29)>>8)+(((int)((packed&65280)>>8)*149)>>8)+((DAT_00830A50.c[2]*76)>>8);
+ f.unk18.w=(float)gray*f.unk18.y*DAT_007359B0;
+ d->set(71,&f.unk18,1);
+ f.unk58.set(DAT_007EC4A4,DAT_007EC4A8,DAT_007EC4AC,1);d->set(73,&f.unk58,1);
+ f.unk11C=f.unkDC;
+ f.unk38.set(0,0,0,1);
+ f.unk11C.sub_006618C0();
+ f.unk11C.Transform(&f.unk38,&f.unk8C);
+ d->set(72,&f.unk8C,1);
+ d->set(50,&f.unk7C,1);
+ f.unk28.set(6400.f,.00015625f,.3f,.0001f);d->set(74,&f.unk28,1);
+}
+
+// ============================================================================
 // [VERIFIED] sub_007078E0 = pure3d::d3dCharacterShader::d3dCharacterShader (0x007078E0, 77 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Points this object at a data block, clears two fields, and calls a routine on a linked object when a global is zero.
@@ -548732,6 +564964,269 @@ Obj* Obj::sub_007078E0(void* a) {
     table[106](y, DAT_007fc028, DAT_0085d758);
   }
   return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00707B30 (0x00707B30, 593 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Uploads transformed matrices and device flags, refreshes related shader state, and sends depth and clamped blend parameters.
+// ============================================================================
+// bin: pc
+// va: 0x00707B30
+// what: Uploads transformed matrices and device flags, refreshes related shader state, and sends depth and clamped blend parameters.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" const float DAT_0073EDF0,DAT_007359B0,DAT_0072F994,DAT_00763FFC;
+struct Matrix {float m[16];void sub_006614D0(const Matrix&,const Matrix&);void sub_00661650(const Matrix&,const Matrix&);void sub_00660F00();};
+struct Vec {float x,y,z,w;};
+struct Device {
+virtual void __stdcall v0();
+virtual void __stdcall v1();
+virtual void __stdcall v2();
+virtual void __stdcall v3();
+virtual void __stdcall v4();
+virtual void __stdcall v5();
+virtual void __stdcall v6();
+virtual void __stdcall v7();
+virtual void __stdcall v8();
+virtual void __stdcall v9();
+virtual void __stdcall v10();
+virtual void __stdcall v11();
+virtual void __stdcall v12();
+virtual void __stdcall v13();
+virtual void __stdcall v14();
+virtual void __stdcall v15();
+virtual void __stdcall v16();
+virtual void __stdcall v17();
+virtual void __stdcall v18();
+virtual void __stdcall v19();
+virtual void __stdcall v20();
+virtual void __stdcall v21();
+virtual void __stdcall v22();
+virtual void __stdcall v23();
+virtual void __stdcall v24();
+virtual void __stdcall v25();
+virtual void __stdcall v26();
+virtual void __stdcall v27();
+virtual void __stdcall v28();
+virtual void __stdcall v29();
+virtual void __stdcall v30();
+virtual void __stdcall v31();
+virtual void __stdcall v32();
+virtual void __stdcall v33();
+virtual void __stdcall v34();
+virtual void __stdcall v35();
+virtual void __stdcall v36();
+virtual void __stdcall v37();
+virtual void __stdcall v38();
+virtual void __stdcall v39();
+virtual void __stdcall v40();
+virtual void __stdcall v41();
+virtual void __stdcall v42();
+virtual void __stdcall v43();
+virtual void __stdcall v44();
+virtual int __stdcall getTransform(int,Matrix*);
+virtual void __stdcall v46();
+virtual void __stdcall v47();
+virtual void __stdcall v48();
+virtual void __stdcall v49();
+virtual void __stdcall v50();
+virtual void __stdcall v51();
+virtual void __stdcall v52();
+virtual void __stdcall v53();
+virtual void __stdcall v54();
+virtual void __stdcall v55();
+virtual void __stdcall v56();
+virtual void __stdcall v57();
+virtual void __stdcall v58();
+virtual void __stdcall v59();
+virtual void __stdcall v60();
+virtual void __stdcall v61();
+virtual void __stdcall v62();
+virtual void __stdcall v63();
+virtual void __stdcall v64();
+virtual void __stdcall v65();
+virtual void __stdcall v66();
+virtual void __stdcall v67();
+virtual void __stdcall v68();
+virtual void __stdcall v69();
+virtual void __stdcall v70();
+virtual void __stdcall v71();
+virtual void __stdcall v72();
+virtual void __stdcall v73();
+virtual void __stdcall v74();
+virtual void __stdcall v75();
+virtual void __stdcall v76();
+virtual void __stdcall v77();
+virtual void __stdcall v78();
+virtual void __stdcall v79();
+virtual void __stdcall v80();
+virtual void __stdcall v81();
+virtual void __stdcall v82();
+virtual void __stdcall v83();
+virtual void __stdcall v84();
+virtual void __stdcall v85();
+virtual void __stdcall v86();
+virtual void __stdcall v87();
+virtual void __stdcall v88();
+virtual void __stdcall v89();
+virtual void __stdcall v90();
+virtual void __stdcall v91();
+virtual void __stdcall v92();
+virtual void __stdcall v93();
+virtual int __stdcall setConstant(int,const void*,int);
+};
+struct Holder {char pad[16];Device* dev;};
+struct Renderer {
+virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17();
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual void v24();
+virtual void v25();
+virtual void v26();
+virtual void v27();
+virtual void v28();
+virtual void v29();
+virtual void v30();
+virtual void v31();
+virtual void v32();
+virtual void v33();
+virtual void v34();
+virtual void v35();
+virtual void v36();
+virtual void v37();
+virtual void v38();
+virtual void v39();
+virtual void v40();
+virtual void v41();
+virtual void v42();
+virtual void v43();
+virtual void v44();
+virtual void v45();
+virtual void v46();
+virtual void v47();
+virtual void v48();
+virtual void v49();
+virtual void v50();
+virtual void v51();
+virtual void v52();
+virtual void v53();
+virtual void v54();
+virtual void v55();
+virtual void v56();
+virtual void v57();
+virtual void v58();
+virtual void v59();
+virtual void v60();
+virtual void v61();
+virtual void v62();
+virtual void v63();
+virtual void v64();
+virtual void v65();
+virtual void v66();
+virtual void v67();
+virtual void v68();
+virtual void v69();
+virtual void v70();
+virtual void v71();
+virtual void v72();
+virtual void v73();
+virtual void v74();
+virtual void v75();
+virtual void v76();
+virtual void v77();
+virtual void v78();
+virtual void v79();
+virtual void v80();
+virtual void v81();
+virtual void v82();
+virtual void v83();
+virtual void v84();
+virtual void v85();
+virtual void v86();
+virtual void v87();
+virtual void v88();
+virtual void getValues(float*,float*,float*);
+virtual void v90();
+virtual unsigned getValue();
+virtual void v92();
+virtual void v93();
+virtual void v94();
+virtual void v95();
+virtual void v96();
+virtual void v97();
+virtual void v98();
+virtual void v99();
+virtual void v100();
+virtual void v101();
+virtual void v102();
+virtual void v103();
+virtual void v104();
+virtual void v105();
+virtual void v106();
+virtual bool getFlag();
+virtual void v108();
+virtual void v109();
+virtual void v110();
+virtual void v111();
+virtual void v112();
+virtual void v113();
+virtual const Matrix* getMatrix();
+char pad[0x218];Holder* holder;
+};
+struct Obj {char pad[16];Renderer* renderer;void sub_007073B0();void sub_00707B30();};
+void Obj::sub_00707B30(){
+Device* dev=renderer->holder->dev;
+Vec initial;initial.x=0.0f;initial.y=0.5f;initial.z=1.0f;initial.w=1.0f/255.0f;
+dev->setConstant(0,&initial,1);
+Matrix world,view,projection;
+dev->getTransform(0x100,&world);
+dev->getTransform(2,&view);
+dev->getTransform(3,&projection);
+Matrix temp,total;
+temp.sub_006614D0(world,view);
+total.sub_00661650(temp,projection);
+Matrix inverse=total;inverse.sub_00660F00();
+Matrix invWorld=world;invWorld.sub_00660F00();
+dev->setConstant(10,&invWorld,4);
+dev->setConstant(14,&inverse,4);
+Matrix special=*renderer->getMatrix();special.sub_00660F00();
+dev->setConstant(0x33,&special,4);
+struct Uniform {float unused,x,y,z,w;} values;
+values.y=renderer->getFlag()?-1.0f:0.0f;
+dev->setConstant(0x32,&values.x,1);
+sub_007073B0();
+float y,z;
+renderer->getValues(&values.unused,&y,&z);
+Vec parameters;
+parameters.x=y;parameters.y=z;parameters.z=DAT_0073EDF0/(y+z);
+Renderer* r=renderer;
+float f=(float)r->getValue()*DAT_007359B0;
+if(f>=DAT_0072F994 && f<=DAT_00763FFC)parameters.w=f;
+else parameters.w=f>DAT_00763FFC?1.0f:0.0f;
+dev->setConstant(6,&parameters,1);
 }
 
 // ============================================================================
@@ -549721,6 +566216,197 @@ Class_00709350* Class_00709350::sub_00709350(int a1)
     sub_0065BD30(a1);
     m_Field00 = (int)DAT_00774EA4;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_007094D0 (0x007094D0, 1239 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Transforms four selected light directions into object space and uploads their colors with material and shared lighting constants.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_007094D0.cpp --va 0x007094D0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_007094D0@T
+// bin: pc
+// what: Transforms four selected light directions into object space and uploads their colors with material and shared lighting constants.
+// va: 0x007094D0
+// tool: gpt-6.1-sol
+// how: read
+
+struct V {float x,y,z;V(){}V(float a,float b,float c):x(a),y(b),z(c){}};
+namespace math {struct Matrix {float m[16];void sub_006618C0();void RotateVector(const V*,V*);};}
+struct Light {int type;float diffuse[4];float specular[4];float ambient[4];V position;V direction;float range,falloff,att0,att1,att2,theta,phi;};
+struct Device;
+struct VT {void*pad0[52];int(__stdcall*GetLight)(Device*,unsigned,Light*);void*padD4[41];int(__stdcall*SetConst)(Device*,unsigned,const void*,unsigned);};
+struct Device {VT*v;};
+struct C {char pad[0x10];Device*device;};
+struct Col {unsigned c;};
+struct Colour {float a,b,c,d;};
+extern "C" const float DAT_007359B0;
+static __declspec(noinline) void sub_006495D0(Colour*self,Col colour){
+ int r=(colour.c>>16)&255;int g=(colour.c>>8)&255;int b=colour.c&255;int a=colour.c>>24;
+ self->a=(float)r*DAT_007359B0;self->b=(float)g*DAT_007359B0;self->c=(float)b*DAT_007359B0;self->d=(float)a*DAT_007359B0;
+}
+struct Owner{
+virtual void f0();
+virtual void f1();
+virtual void f2();
+virtual void f3();
+virtual void f4();
+virtual void f5();
+virtual void f6();
+virtual void f7();
+virtual void f8();
+virtual void f9();
+virtual void f10();
+virtual void f11();
+virtual void f12();
+virtual void f13();
+virtual void f14();
+virtual void f15();
+virtual void f16();
+virtual void f17();
+virtual void f18();
+virtual void f19();
+virtual void f20();
+virtual void f21();
+virtual void f22();
+virtual void f23();
+virtual void f24();
+virtual void f25();
+virtual void f26();
+virtual void f27();
+virtual void f28();
+virtual void f29();
+virtual void f30();
+virtual void f31();
+virtual void f32();
+virtual void f33();
+virtual void f34();
+virtual void f35();
+virtual void f36();
+virtual void f37();
+virtual void f38();
+virtual void f39();
+virtual void f40();
+virtual void f41();
+virtual void f42();
+virtual void f43();
+virtual Col colour();
+virtual void f45();
+virtual void f46();
+virtual void f47();
+virtual void f48();
+virtual void f49();
+virtual void f50();
+virtual void f51();
+virtual void f52();
+virtual void f53();
+virtual void f54();
+virtual void f55();
+virtual void f56();
+virtual void f57();
+virtual void f58();
+virtual void f59();
+virtual void f60();
+virtual void f61();
+virtual void f62();
+virtual void f63();
+virtual void f64();
+virtual void f65();
+virtual void f66();
+virtual void f67();
+virtual void f68();
+virtual void f69();
+virtual void f70();
+virtual void f71();
+virtual void f72();
+virtual void f73();
+virtual void f74();
+virtual void f75();
+virtual void f76();
+virtual void f77();
+virtual void f78();
+virtual void f79();
+virtual void f80();
+virtual void f81();
+virtual void f82();
+virtual void f83();
+virtual void f84();
+virtual void f85();
+virtual void f86();
+virtual void f87();
+virtual void f88();
+virtual void f89();
+virtual void f90();
+virtual void f91();
+virtual void f92();
+virtual void f93();
+virtual void f94();
+virtual void f95();
+virtual void f96();
+virtual void f97();
+virtual void f98();
+virtual void f99();
+virtual void f100();
+virtual void f101();
+virtual void f102();
+virtual void f103();
+virtual void f104();
+virtual void f105();
+virtual void f106();
+virtual void f107();
+virtual void f108();
+virtual void f109();
+virtual void f110();
+virtual void f111();
+virtual void f112();
+virtual void f113();
+virtual const math::Matrix*matrix();
+char pad4[0x218];C*c;void sub_0064BD40(int*,int);
+};
+struct T {char pad[0x10];Owner*owner;void sub_007094D0();};
+extern "C" V DAT_007EC4F0;
+extern "C" float DAT_007495E8,DAT_007EC4BC;
+extern "C" unsigned DAT_00830A50;
+extern "C" unsigned char DAT_00830A52;
+void T::sub_007094D0(){
+ Device*d=owner->c->device;
+ int indices[4];
+ owner->sub_0064BD40(indices,0);
+ Light l0,l1,l2,l3;
+ d->v->GetLight(d,indices[0]==-1?0:indices[0],&l0);
+ d->v->GetLight(d,indices[1]==-1?0:indices[1],&l1);
+ d->v->GetLight(d,indices[2]==-1?0:indices[2],&l2);
+ d->v->GetLight(d,indices[3]==-1?0:indices[3],&l3);
+ Colour colour;
+ sub_006495D0(&colour,owner->colour());
+ math::Matrix m=*owner->matrix();
+ m.sub_006618C0();
+ V v0=l0.direction;
+ V v1=l1.direction;
+ V v2=l2.direction;
+ V v3=l3.direction;
+ V out0,out1,out2,out3;
+ m.RotateVector(&v0,&out0);m.RotateVector(&v1,&out1);m.RotateVector(&v2,&out2);m.RotateVector(&v3,&out3);
+ V global(DAT_007EC4F0.x,DAT_007EC4F0.y,DAT_007EC4F0.z);
+ global.x*=DAT_007495E8;global.y*=DAT_007495E8;global.z*=DAT_007495E8;
+ V rotated;m.RotateVector(&global,&rotated);
+ int color=DAT_00830A50;
+ int grey=(((color>>8)&255)*149>>8)+((color&255)*29>>8)+(DAT_00830A52*76>>8);
+ float factor=(float)grey*DAT_007359B0*DAT_007EC4BC;
+ rotated.x*=factor;rotated.y*=factor;rotated.z*=factor;
+ d->v->SetConst(d,42,&rotated,1);
+ d->v->SetConst(d,29,&colour,1);
+ d->v->SetConst(d,30,&out0,1);
+ d->v->SetConst(d,33,&out1,1);
+ d->v->SetConst(d,36,&out2,1);
+ d->v->SetConst(d,39,&out3,1);
+ float r[4],g[4],b[4];
+ r[0]=indices[0]==-1?0:l0.diffuse[0];r[1]=indices[1]==-1?0:l1.diffuse[0];r[2]=indices[2]==-1?0:l2.diffuse[0];r[3]=indices[3]==-1?0:l3.diffuse[0];
+ g[0]=indices[0]==-1?0:l0.diffuse[1];g[1]=indices[1]==-1?0:l1.diffuse[1];g[2]=indices[2]==-1?0:l2.diffuse[1];g[3]=indices[3]==-1?0:l3.diffuse[1];
+ b[0]=indices[0]==-1?0:l0.diffuse[2];b[1]=indices[1]==-1?0:l1.diffuse[2];b[2]=indices[2]==-1?0:l2.diffuse[2];b[3]=indices[3]==-1?0:l3.diffuse[2];
+ d->v->SetConst(d,29,&colour,1);
+ d->v->SetConst(d,32,r,1);
+ d->v->SetConst(d,35,g,1);
+ d->v->SetConst(d,38,b,1);
 }
 
 // ============================================================================

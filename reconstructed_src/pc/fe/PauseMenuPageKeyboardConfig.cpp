@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageKeyboardConfig.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageKeyboardConfig.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -77,5 +75,86 @@ void Class_005E3960::sub_005E3960()
         m_Field68->vfunc_06(0, (int)DAT_00758800);
     }
     ((Object*)sub_00430570())->sub_004310C0(208, 5, 0);
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageKeyboardConfig::vfunc_44 (0x005E3B20, 492 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Builds a ten-row pause-menu list with data entries and a counter linked to its selection.
+// ============================================================================
+// bin: pc
+// va: 0x005E3B20
+// what: Builds a ten-row pause-menu list with data entries and a counter linked to its selection.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" {
+ void* sub_0043CC30(const char*);
+ void* sub_0043CE20(unsigned,void*);
+ const char* sub_004C0D70(const char*,...);
+ const char* sub_00438F20(const char*);
+ __declspec(dllimport) int __cdecl atoi(const char*);
+ extern char DAT_007393E4[],DAT_00758A10[],DAT_007580D8[],DAT_007580BC[],DAT_007580A8[],DAT_00758098[],DAT_00758088[],DAT_00758078[],DAT_0075805C[],DAT_00758044[];
+}
+namespace Con{const char* evaluate(const char*,int,int,int,int);}
+struct Gen;
+struct Entry {void sub_005C4980();};
+struct List {
+ void sub_005C50B0(Gen*);
+ Entry* sub_0058E810(const char*);
+ void sub_005C5ED0();
+};
+struct Gen {
+ char pad[0x14];List list;
+ Gen* sub_005C60A0(void*);
+ Gen* sub_005E3990(const char*,const char*,const char*,const char*,const char*);
+ Gen* sub_005E1ED0(int);
+ Gen* sub_005C4710();
+ void sub_005C51E0(Gen*);
+ void sub_005C5320();
+ Gen* sub_005DBF70(int,int);
+ void sub_005C4CE0(const char*,const char*,Gen*);
+};
+struct PauseMenuPage {
+ char pad[0x68];Gen*f68;Gen*f6c;
+ bool ActivateElement(int);
+ bool sub_005E3B20(int);
+};
+bool PauseMenuPage::sub_005E3B20(int a){
+ if(ActivateElement(a))return true;
+ void*pool=sub_0043CC30(DAT_007393E4);
+ Gen*p=(Gen*)sub_0043CE20(0x44,pool);
+ Gen*r;
+ if(p)r=p->sub_005C60A0(pool);else r=0;
+ f68=r;
+ List* list=&r->list;
+ int count=atoi(Con::evaluate(DAT_00758A10,0,0,0,-1));
+ for(int i=1,n=10;n;--n,++i){
+ Gen*p=(Gen*)sub_0043CE20(0x44,pool);
+ Gen*r;
+ if(p)r=p->sub_005E3990(
+ sub_00438F20(sub_004C0D70(DAT_00758088,i)),
+ sub_00438F20(sub_004C0D70(DAT_00758098,i)),
+ sub_00438F20(sub_004C0D70(DAT_007580A8,i)),
+ sub_00438F20(sub_004C0D70(DAT_007580BC,i)),
+ sub_00438F20(sub_004C0D70(DAT_007580D8,i)));
+ else r=0;
+ list->sub_005C50B0(r);
+ }
+ for(int i=0;i<count;++i){
+ Gen*p=(Gen*)sub_0043CE20(0xc,pool);
+ Gen*r;
+ if(p)r=p->sub_005E1ED0(i);else r=0;
+ f68->sub_005C51E0(r);
+ }
+ list->sub_0058E810(sub_00438F20(DAT_00758078))->sub_005C4980();
+ list->sub_005C5ED0();
+ f68->sub_005C5320();
+ Gen*q=(Gen*)sub_0043CE20(0x28,pool);
+ Gen*other;
+ if(q)other=q->sub_005C4710();else other=0;
+ f6c=other;
+ f6c->sub_005C4CE0(sub_00438F20(DAT_00758044),sub_00438F20(DAT_0075805C),f68->sub_005DBF70(10,0));
+ return false;
 }
 

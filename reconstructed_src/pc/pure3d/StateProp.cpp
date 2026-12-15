@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/StateProp.cpp (12 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/StateProp.cpp (13 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12 of 13 functions matched (92.31%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 13 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -620,6 +618,116 @@ StateProp* StateProp::vfunc_03(int a1)
 }
 
 } }
+
+// ============================================================================
+// [VERIFIED] pure3d::prop::StateProp::vfunc_08 (0x0069DF00, 697 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates active entries, removes finished pairs, advances timed frame transitions, and updates or removes completed child animations.
+// ============================================================================
+// bin: pc
+// va: 0x0069DF00
+// what: Updates active entries, removes finished pairs, advances timed frame transitions, and updates or removes completed child animations.
+// tool: gpt-6-astra
+// how: read
+
+struct Queue;
+struct Obj { virtual void vf0();virtual void release();virtual void vf2();virtual void vf3();virtual void vf4();virtual void vf5();virtual void vf6();virtual void vf7();virtual void update(float,unsigned char);virtual void vf9();virtual void vf10();virtual void vf11();virtual void vf12();virtual void vf13();virtual void vf14();virtual void vf15();virtual void vf16();virtual void vf17();virtual void vf18();virtual void vf19();virtual void vf20();virtual void vf21();virtual void vf22();virtual void vf23();virtual unsigned char finished(); char pad[0x44];Queue* queue; };
+struct Queue {char pad[8];unsigned char count;char pad1[15];unsigned char* indices;char pad2[8];Obj** objects;void sub_00693FE0(unsigned char);};
+struct Entry {Obj* obj;int id;unsigned char flags;char pad[3];};
+struct Pair {int a,b;};
+struct Event {unsigned char type;char pad[3];int next;float time;};
+struct Frame {char pad[12];Event* event;};
+struct Frames {char pad[20];Frame** items;};
+struct Manager {unsigned char sub_0067C290(int,int);};
+extern "C" {Manager* sub_0067BA30();extern float DAT_0076B4B4,DAT_0076B4A0,DAT_0076B4C0;}
+struct Root {
+ char pad[0x3c];int state;float time;char pad1[0x40];Obj* obj;unsigned char enabled;char pad2[11];Frames* frames;Obj* child;
+ union {Entry entries[11];struct {char paddingPairs[12];Pair pairs[16];};};
+ short countPairs,countEntries;
+ void sub_0069DF00(float,unsigned char);void sub_0069D550(Obj*,int);void sub_0069D990();void sub_0069DC30();void sub_0069D160(Frame*,float,float);void sub_0069DCB0(Frame*,float,float);
+};
+void Root::sub_0069DF00(float arg0, unsigned char arg1) {
+    for (int i = 0; i < countEntries; ++i) {
+        Entry& value = entries[i];
+        if (value.flags & 4)
+            sub_0069D550(value.obj, value.id);
+        if (value.flags & 1)
+            value.obj->update(arg0, arg1);
+    }
+
+    Manager* ptr = sub_0067BA30();
+    int count = 0;
+    for (int i = 0; i < countPairs; ++i) {
+        Pair& value = pairs[i];
+        if (!ptr->sub_0067C290(value.a, value.b))
+            ++count;
+        else if (count > 0)
+            pairs[i - count] = value;
+    }
+    if (count)
+        countPairs -= count;
+
+    // Preserve the required volatile load without a pointer cast.
+    volatile float& value = arg0;
+    float value0 = time;
+    time += value * DAT_0076B4B4;
+    if (state == -1) {
+        obj->update(arg0, arg1);
+        if (arg1 == 1 && obj->finished() == 1) {
+            if (obj) {
+                obj->release();
+                obj = 0;
+            }
+            state = 0;
+            time = 0;
+            sub_0069D990();
+            if (enabled == 1)
+                sub_0069DC30();
+        }
+    } else {
+        Frame* value1 = frames->items[state];
+        Event* value2 = value1->event;
+        unsigned char value3 = 0;
+        while (value2->type == 1) {
+            if (!(value2->time >= value0 && value2->time < time))
+                break;
+            if (enabled == 1)
+                sub_0069D160(value1, value0, value2->time);
+            if (state == value2->next) {
+                union {float f;unsigned u;} value;
+                value.f = value2->time;
+                value.u &= 0x7fffffff;
+                if (value.f <= DAT_0076B4A0)
+                    break;
+            }
+            state = value2->next;
+            value1 = frames->items[state];
+            time -= value2->time;
+            value3 = 1;
+            value0 = 0;
+            arg0 = time * DAT_0076B4C0;
+            if (enabled == 1)
+                sub_0069DC30();
+        }
+        if (value3 == 1)
+            sub_0069D990();
+        if (enabled == 1)
+            sub_0069D160(value1, value0, time);
+        sub_0069DCB0(value1, value0, time);
+
+        Obj* value4 = child;
+        Queue* value5 = value4->queue;
+        if (value5->count || arg1)
+            value4->update(arg0, arg1);
+        unsigned count = value5->count;
+        while (count) {
+            --count;
+            unsigned char index = (unsigned char)count;
+            if (value5->objects[value5->indices[index]]->finished())
+                value5->sub_00693FE0(value5->indices[index]);
+        }
+    }
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::prop::StateProp::vfunc_11 (0x0069E220, 23 B)

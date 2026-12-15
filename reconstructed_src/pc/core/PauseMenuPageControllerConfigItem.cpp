@@ -1,13 +1,104 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/PauseMenuPageControllerConfigItem.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/PauseMenuPageControllerConfigItem.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageControllerConfig::PauseMenuPageControllerConfigItem::vfunc_05 (0x005E26F0, 355 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates an entry's flag and linked controls' text, position, and visibility using named configuration values and a formatted numeric value.
+// ============================================================================
+// bin: pc
+// va: 0x005E26F0
+// what: Updates an entry's flag and linked controls' text, position, and visibility using named configuration values and a formatted numeric value.
+// tool: gpt-6-astra
+// how: read
+
+extern "C" {
+const char* __cdecl sub_00491A70(const char* a, const char* b);
+bool __cdecl IsNonEmptyNonExcludedName(const char* s);
+extern char DAT_00758018[];
+extern char DAT_00757FF0[];
+extern char DAT_00757FCC[];
+extern char DAT_00757F9C[];
+extern char DAT_00757F78[];
+extern char DAT_00757F54[];
+extern char DAT_0072FC64[];
+extern char DAT_00757F28[];
+const char* __cdecl sub_004C0D70(const char* fmt, int v);
+}
+extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+struct Flag{bool value;};
+
+struct VT {
+    virtual void d0() {} virtual void d1() {} virtual void d2() {} virtual void d3() {}
+    virtual void d4() {} virtual void d5() {} virtual void d6() {} virtual void d7() {}
+    virtual void d8() {} virtual void d9() {} virtual void d10() {} virtual void d11() {}
+    virtual void d12() {} virtual void d13() {} virtual void d14() {} virtual void d15() {}
+    virtual void d16() {}
+    virtual void v17(bool a);
+    virtual void d18() {} virtual void d19() {} virtual void d20() {} virtual void d21() {}
+    virtual void d22() {} virtual void d23() {} virtual void d24() {} virtual void d25() {}
+    virtual void d26() {} virtual void d27() {} virtual void d28() {} virtual void d29() {}
+    virtual void d30() {} virtual void d31() {} virtual void d32() {}
+    virtual void v33(int a, int b);
+    virtual void v34(int* a, int* b);
+    virtual void d35() {} virtual void d36() {} virtual void d37() {} virtual void d38() {}
+    virtual void v39(void* a, int b, int c);
+};
+
+struct Ent {
+    char pad[8];
+    const char* name;
+    void sub_005C4510(Flag v);
+};
+
+struct Self {
+    char pad[0x34];
+    void* f34;
+    void* f38;
+    void* f3c;
+    void* f40;
+    void sub_005E26F0(Ent* e);
+};
+
+void Self::sub_005E26F0(Ent* e)
+{
+    const char* name = e->name;
+    Flag n1 = {IsNonEmptyNonExcludedName(sub_00491A70(DAT_00758018, name))};
+    e->sub_005C4510(n1);
+    bool n2 = IsNonEmptyNonExcludedName(sub_00491A70(DAT_00757FF0, name));
+    const char* s3 = sub_00491A70(DAT_00757FCC, name);
+    VT* A = (VT*)f34;
+    if (A) {
+        int y = 0, x = 0;
+        ((VT*)f34)->v34((int*)&y, &x);
+        ((VT*)f34)->v33(n2 ? 0xe6 : 0xd2, x);
+        ((VT*)f34)->v39((void*)s3, 0, 0);
+    }
+    int r = atoi(sub_00491A70(DAT_00757F9C, name));
+    VT* B = (VT*)f38;
+    if (B) {
+        ((VT*)f38)->v17(true);
+        if (n1.value) {
+            const char* p;
+            if (r > -1 && r <= 200) p = sub_004C0D70(DAT_00757F78,r);
+            else p = DAT_00757F54;
+            ((VT*)f38)->v39((void*)p, 0, 0);
+        } else {
+            ((VT*)f38)->v39((void*)DAT_0072FC64, 0, 0);
+        }
+    }
+    bool n3=IsNonEmptyNonExcludedName(sub_00491A70(DAT_00757F28, name));
+    VT* C = (VT*)f3c;
+    VT* D = (VT*)f40;
+    if (f3c) ((VT*)f3c)->v17(n3);
+    if (f40) ((VT*)f40)->v17(n3);
+}
 
 // ============================================================================
 // [VERIFIED] PauseMenuPageControllerConfig::PauseMenuPageControllerConfigItem::vfunc_01 (0x005E2A80, 57 B)

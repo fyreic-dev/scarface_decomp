@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CharacterInVehicleSpawnObject.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CharacterInVehicleSpawnObject.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 8 functions matched (62.50%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -241,5 +241,119 @@ CharacterInVehicleSpawnObject* CharacterInVehicleSpawnObject::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] CharacterInVehicleSpawnObject::vfunc_38 (0x005F3480, 497 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates proximity flags on a main trigger and four optional triggers, invoking their inner-range actions when allowed.
+// ============================================================================
+// bin: pc
+// va: 0x005F3480
+// what: Updates proximity flags on a main trigger and four optional triggers, invoking their inner-range actions when allowed.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" float DAT_0075cde0;
+struct Trigger { void sub_005F7980(int); void sub_005F76A0(int); };
+extern "C" void sub_005F2E60();
+
+#define Z(n) virtual void* s##n();
+struct Self {
+  Z(0) Z(1) Z(2) Z(3) Z(4) Z(5) Z(6) Z(7) Z(8) Z(9)
+  Z(10) Z(11) Z(12) Z(13) Z(14) Z(15) Z(16) Z(17) Z(18) Z(19)
+  Z(20) Z(21) Z(22) Z(23) Z(24) Z(25) Z(26) Z(27) Z(28) Z(29)
+  Z(30) Z(31) Z(32) Z(33) Z(34) Z(35) Z(36) Z(37) Z(38) Z(39)
+  Z(40) Z(41) Z(42) Z(43)
+  virtual bool s44();
+  bool sub_005F2F00();
+  void sub_005F3180(int i);
+  void sub_005F3480(float* v);
+};
+
+struct Unk_005F3480 {
+    char pad_00[0x94];          /* off 0x0 */
+    void *unk94;                /* off 0x94 */
+    int unk98;                  /* off 0x98 */
+    unsigned char unk9c;        /* off 0x9c */
+    char pad_9d[0x7f];          /* off 0x9d */
+    float unk11c;               /* off 0x11c */
+    float unk120;               /* off 0x120 */
+    float unk124;               /* off 0x124 */
+    char pad_128[0x7c];         /* off 0x128 */
+    void *unk1a4[8];            /* off 0x1a4 */
+    unsigned char unk1c4[4];    /* off 0x1c4 */
+    unsigned char unk1c8[4];    /* off 0x1c8 */
+    char pad_1cc[0x10];         /* off 0x1cc */
+    float unk1dc[12];           /* off 0x1dc */
+    char pad_20c[0x30];         /* off 0x20c */
+    float unk23c;               /* off 0x23c */
+};
+
+struct Unk_005F3480_Slot {
+    char pad_00[0x16];          /* off 0x0 */
+    unsigned char unk16;        /* off 0x16 */
+};
+
+void Self::sub_005F3480(float* v) {
+  Unk_005F3480 *self = (Unk_005F3480 *)this;
+  if (self->unk94) {
+    float dx = v[0] - self->unk11c;
+    float dy = v[1] - self->unk120;
+    float dz = v[2] - self->unk124;
+    float d2 = (dy * dy + dz * dz) + dx * dx;
+    float bound = DAT_0075cde0 + self->unk23c;
+    if (d2 < bound * bound) {
+      if (!self->unk9c) {
+        ((Trigger*)self->unk94)->sub_005F7980(0x40);
+        self->unk9c = 1;
+      }
+      if (self->unk98 == 0) {
+        if (s44()) {
+          float value = self->unk23c;
+          if (d2 < value * value) {
+            if (!sub_005F2F00()) sub_005F2E60();
+          }
+        }
+      }
+    } else {
+      if (self->unk9c) {
+        ((Trigger*)self->unk94)->sub_005F76A0(0x40);
+        self->unk9c = 0;
+      }
+    }
+  }
+  int i = 0;
+  void **pp = self->unk1a4;
+  float *bx = &self->unk1dc[2];
+  for (; i < 4; ++i) {
+    if (*pp) {
+      float dx = v[0] - bx[-2];
+      float dy = v[1] - bx[-1];
+      float dz = v[2] - bx[0];
+      float d2 = (dy * dy + dz * dz) + dx * dx;
+      float bound = DAT_0075cde0 + self->unk23c;
+      if (d2 < bound * bound) {
+        if (!self->unk1c4[i]) {
+          ((Trigger*)*pp)->sub_005F7980(0x40);
+          self->unk1c4[i] = 1;
+        }
+        if (!(self->unk1c8[i] && self->unk98 == 0) && !pp[4] && s44()) {
+          float value = self->unk23c;
+          if (d2 < value * value) {
+            if (!self->unk1c4[i] || !(((Unk_005F3480_Slot *)*pp)->unk16 & 0x7f))
+              sub_005F3180(i);
+          }
+        }
+      } else {
+        if (self->unk1c4[i]) {
+          ((Trigger*)*pp)->sub_005F76A0(0x40);
+          self->unk1c4[i] = 0;
+        }
+      }
+    }
+    pp += 1;
+    bx += 3;
+  }
 }
 

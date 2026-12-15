@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BroadPhaseDetectorSweepAndPrune.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BroadPhaseDetectorSweepAndPrune.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 14 functions matched (57.14%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 14 functions matched (64.29%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -229,6 +229,103 @@ void* BroadPhaseDetectorSweepAndPrune::vfunc_08()
     return &m_FieldB0;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] ravenphysics::BroadPhaseDetectorSweepAndPrune::vfunc_10 (0x006CF070, 333 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sorts pointers by ascending float value, processes flagged records in two lists, and clears the corresponding state bits.
+// ============================================================================
+// bin: pc
+// va: 0x006CF070
+// what: Sorts pointers by ascending float value, processes flagged records in two lists, and clears the corresponding state bits.
+// tool: gpt-6-astra
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006CF070.cpp --va 0x006CF070 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_006CF070
+
+// origin-what: Orders its elements by their value from lowest to highest, then runs a second pass over two of its lists and clears their flags.
+// origin-how: twin
+// unit: same source as xb 0x002C1820 (sub_002C1820): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct C_0029d4c0 { int sub_006CDA40(unsigned int, unsigned int); };
+struct C_0029d6e0 { int sub_006CDD70(unsigned int, unsigned int); };
+struct C_0029dbf0 { int sub_006CE3C0(unsigned int, unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_006CF070(char* value, int unused)
+{
+    int ptr3;
+    int ptr4;
+    int ptr5;
+    int ptr6;
+    int ptr7;
+    int ptr8;
+    int ptr = *(int*)((char*)(int)value + 0xb4);
+    int value2 = (ptr - *(int*)((char*)(int)value + 0xb0)) >> 2;
+    int index = 1;
+    if ((unsigned int)value2 > (unsigned int)index) {
+        do {
+            ptr3 = *(int*)((char*)*(int*)((char*)(int)value + 0xb0) + index * 4);
+            ptr4 = *(int*)((char*)ptr3 + 8);
+            ptr5 = index;
+            if ((unsigned int)index > (unsigned int)0) {
+                do {
+                    ptr6 = *(int*)((char*)*(int*)((char*)(int)value + 0xb0) + ptr5 * 4 - 4);
+                    if (!(*(float*)((char*)ptr6 + 8) > *(float*)&ptr4)) break;
+                    {
+                        ptr7 = *(int*)((char*)*(int*)((char*)(int)value + 0xb0) + ptr5 * 4 - 4);
+                        ptr8 = *(int*)((char*)(int)value + 0xb0) + ptr5 * 4;
+                        *(int*)ptr8 = ptr7;
+                        --ptr5;
+                    }
+                } while (ptr5 != 0);
+            }
+            *(int*)((char*)*(int*)((char*)(int)value + 0xb0) + ptr5 * 4) = ptr3;
+            ++index;
+        } while ((unsigned int)index < (unsigned int)((*(int*)((char*)(int)value + 0xb4) - *(int*)((char*)(int)value + 0xb0)) >> 2));
+    }
+    int cursor = *(int*)((char*)(int)value + 0x18);
+    if (cursor != *(int*)((char*)(int)value + 0x1c)) {
+        do {
+            ptr3 = *(int*)cursor;
+            if (ptr3 != 0) {
+                if ((*(unsigned char*)((char*)ptr3 + 0x34) & 2) != 0) {
+                    ((C_0029dbf0*)(int)value)->sub_006CE3C0((unsigned int)cursor, (unsigned int)0, (unsigned int)0);
+                    ((C_0029dbf0*)(int)value)->sub_006CE3C0((unsigned int)cursor, (unsigned int)1, (unsigned int)2);
+                }
+                *(unsigned char*)((char*)*(int*)cursor + 0x34) &= (unsigned char)251;
+            }
+            cursor += 12;
+        } while (cursor != *(int*)((char*)(int)value + 0x1c));
+    }
+    int cursor2 = *(int*)((char*)(int)value + 0x18);
+    unsigned char flag = 247;
+    if (cursor2 != *(int*)((char*)(int)value + 0x1c)) {
+        do {
+            ptr4 = *(int*)cursor2;
+            if (ptr4 != 0) {
+                if ((*(unsigned char*)((char*)ptr4 + 0x34) & 8) != 0) {
+                    ((C_0029d6e0*)(int)value)->sub_006CDD70((unsigned int)cursor2, (unsigned int)((cursor2 - *(int*)((char*)(int)value + 0x18)) / 12));
+                    *(unsigned char*)((char*)*(int*)cursor2 + 0x34) &= flag;
+                }
+            }
+            cursor2 += 12;
+        } while (cursor2 != *(int*)((char*)(int)value + 0x1c));
+    }
+    int cursor3 = *(int*)((char*)(int)value + 8);
+    if (cursor3 != *(int*)((char*)(int)value + 0xc)) {
+        do {
+            ptr5 = *(int*)cursor3;
+            if (ptr5) {
+                if ((*(unsigned char*)((char*)ptr5 + 0x34) & 8) != 0) {
+                    ((C_0029d4c0*)(int)value)->sub_006CDA40((unsigned int)cursor3, (unsigned int)((cursor3 - *(int*)((char*)(int)value + 8)) / 12));
+                    *(unsigned char*)((char*)*(int*)cursor3 + 0x34) &= flag;
+                }
+            }
+            cursor3 += 12;
+        } while (cursor3 != *(int*)((char*)(int)value + 0xc));
+    }
+    return;
 }
 
 // ============================================================================
