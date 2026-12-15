@@ -1,0 +1,1012 @@
+=== t_a1_externc /G6 rc=0
+-- ?caller_a1@@YAHHHPAPBD@Z (1 ins)
+   jmp _callee_a1
+=== t_a1_externc /G7 rc=0
+-- ?caller_a1@@YAHHHPAPBD@Z (1 ins)
+   jmp _callee_a1
+=== t_a2_cpplink /G6 rc=0
+-- ?caller_a2@@YAHHHPAPBD@Z (1 ins)
+   jmp ?callee_a2@@YAHXZ ; callee_a2
+=== t_a2_cpplink /G7 rc=0
+-- ?caller_a2@@YAHHHPAPBD@Z (1 ins)
+   jmp ?callee_a2@@YAHXZ ; callee_a2
+=== t_a3_throw /G6 rc=0
+-- ?caller_a3@@YAHHHPAPBD@Z (1 ins)
+   jmp ?callee_a3@@YAHXZ ; callee_a3
+=== t_a3_throw /G7 rc=0
+-- ?caller_a3@@YAHHHPAPBD@Z (1 ins)
+   jmp ?callee_a3@@YAHXZ ; callee_a3
+=== t_a4_local /G6 rc=0
+-- ?caller_a4@@YAHHHPAPBD@Z (1 ins)
+   jmp _callee_a4
+=== t_a4_local /G7 rc=0
+-- ?caller_a4@@YAHHHPAPBD@Z (1 ins)
+   jmp _callee_a4
+=== t_a5_bodyabove /G6 rc=0
+-- ?callee_a5@@YAHXZ (3 ins)
+   mov eax, DWORD PTR _DAT_G5
+   inc eax
+   ret 0
+-- ?caller_a5@@YAHHHPAPBD@Z (1 ins)
+   jmp ?callee_a5@@YAHXZ ; callee_a5
+=== t_a5_bodyabove /G7 rc=0
+-- ?callee_a5@@YAHXZ (3 ins)
+   mov eax, DWORD PTR _DAT_G5
+   add eax, 1
+   ret 0
+-- ?caller_a5@@YAHHHPAPBD@Z (1 ins)
+   jmp ?callee_a5@@YAHXZ ; callee_a5
+=== t_a6_bodyabove_c /G6 rc=0
+-- _callee_a6 (3 ins)
+   mov eax, DWORD PTR _DAT_G6
+   inc eax
+   ret 0
+-- ?caller_a6@@YAHHHPAPBD@Z (1 ins)
+   jmp _callee_a6
+=== t_a6_bodyabove_c /G7 rc=0
+-- _callee_a6 (3 ins)
+   mov eax, DWORD PTR _DAT_G6
+   add eax, 1
+   ret 0
+-- ?caller_a6@@YAHHHPAPBD@Z (1 ins)
+   jmp _callee_a6
+=== t_a7_staticbody /G6 rc=0
+-- ?callee_a7@@YAHXZ (3 ins)
+   mov eax, DWORD PTR _DAT_G7
+   inc eax
+   ret 0
+-- ?caller_a7@@YAHHHPAPBD@Z (1 ins)
+   jmp ?callee_a7@@YAHXZ ; callee_a7
+=== t_a7_staticbody /G7 rc=0
+-- ?callee_a7@@YAHXZ (3 ins)
+   mov eax, DWORD PTR _DAT_G7
+   add eax, 1
+   ret 0
+-- ?caller_a7@@YAHHHPAPBD@Z (1 ins)
+   jmp ?callee_a7@@YAHXZ ; callee_a7
+=== t_a8_variadic /G6 rc=0
+-- ?caller_a8@@YAHHHPAPBD@Z (1 ins)
+   jmp _callee_a8
+=== t_a8_variadic /G7 rc=0
+-- ?caller_a8@@YAHHHPAPBD@Z (1 ins)
+   jmp _callee_a8
+=== t_a9_stdcall /G6 rc=0
+-- ?caller_a9@@YAHHHPAPBD@Z (1 ins)
+   jmp _callee_a9@0
+=== t_a9_stdcall /G7 rc=0
+-- ?caller_a9@@YAHHHPAPBD@Z (1 ins)
+   jmp _callee_a9@0
+=== t_b1_member /G6 rc=0
+-- ?caller_b1@@YAMPAUClassB1@@HPAPBD@Z (2 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   jmp ?sub_b1@ClassB1@@QAEMXZ ; ClassB1::sub_b1
+=== t_b1_member /G7 rc=0
+-- ?caller_b1@@YAMPAUClassB1@@HPAPBD@Z (2 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   jmp ?sub_b1@ClassB1@@QAEMXZ ; ClassB1::sub_b1
+=== t_b2_memberbody /G6 rc=0
+-- ?sub_b2@ClassB2@@QAEMXZ (2 ins)
+   fadd DWORD PTR [ecx]
+   ret 0
+-- ?caller_b2@@YAMPAUClassB2@@HPAPBD@Z (3 ins)
+   mov eax, DWORD PTR _object$[esp-4]
+   fadd DWORD PTR [eax]
+   ret 0
+=== t_b2_memberbody /G7 rc=0
+-- ?sub_b2@ClassB2@@QAEMXZ (2 ins)
+   fadd DWORD PTR [ecx]
+   ret 0
+-- ?caller_b2@@YAMPAUClassB2@@HPAPBD@Z (3 ins)
+   mov eax, DWORD PTR _object$[esp-4]
+   fadd DWORD PTR [eax]
+   ret 0
+=== t_b3_fastcall /G6 rc=0
+-- ?caller_b3@@YAMPAUClassB3@@HPAPBD@Z (2 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   jmp @callee_b3@4
+=== t_b3_fastcall /G7 rc=0
+-- ?caller_b3@@YAMPAUClassB3@@HPAPBD@Z (2 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   jmp @callee_b3@4
+=== t_b4_statichelper /G6 rc=0
+-- ?callee_b4@@YAMPAUClassB4@@@Z (2 ins)
+   fld DWORD PTR [eax] 00 fadd DWORD PTR __real@3f800000
+   ret 0
+-- ?caller_b4@@YAMPAUClassB4@@HPAPBD@Z (2 ins)
+   mov eax, DWORD PTR _object$[esp-4]
+   jmp ?callee_b4@@YAMPAUClassB4@@@Z ; callee_b4
+=== t_b4_statichelper /G7 rc=0
+-- ?callee_b4@@YAMPAUClassB4@@@Z (2 ins)
+   fld DWORD PTR [eax] 00 fadd DWORD PTR __real@3f800000
+   ret 0
+-- ?caller_b4@@YAMPAUClassB4@@HPAPBD@Z (2 ins)
+   mov eax, DWORD PTR _object$[esp-4]
+   jmp ?callee_b4@@YAMPAUClassB4@@@Z ; callee_b4
+=== t_b5_local /G6 rc=0
+-- ?caller_b5@@YAMPAUClassB5@@HPAPBD@Z (3 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   call ?sub_b5@ClassB5@@QAEMXZ ; ClassB5::sub_b5
+   ret 0
+=== t_b5_local /G7 rc=0
+-- ?caller_b5@@YAMPAUClassB5@@HPAPBD@Z (3 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   call ?sub_b5@ClassB5@@QAEMXZ ; ClassB5::sub_b5
+   ret 0
+=== t_c1_virtualmember /G6 rc=0
+-- ?vfunc_11@LightC1@@UAEXH@Z (5 ins)
+   mov eax, ecx 00 mov ecx, DWORD PTR _DAT_GC1
+   mov eax, DWORD PTR [eax+4]
+   mov edx, DWORD PTR [ecx]
+   mov DWORD PTR _a1$[esp-4], eax
+   jmp DWORD PTR [edx]
+=== t_c1_virtualmember /G7 rc=0
+-- ?vfunc_11@LightC1@@UAEXH@Z (5 ins)
+   mov eax, ecx 00 mov ecx, DWORD PTR _DAT_GC1
+   mov eax, DWORD PTR [eax+4]
+   mov edx, DWORD PTR [ecx]
+   mov DWORD PTR _a1$[esp-4], eax
+   jmp DWORD PTR [edx]
+=== t_c2_stdcallvirt /G6 rc=0
+-- ?vfunc_11@LightC2@@UAEXH@Z (7 ins)
+   mov ecx, DWORD PTR [ecx+4]
+   mov eax, DWORD PTR _DAT_GC2
+   mov edx, DWORD PTR [eax]
+   push ecx
+   push eax
+   call DWORD PTR [edx]
+   ret 4
+=== t_c2_stdcallvirt /G7 rc=0
+-- ?vfunc_11@LightC2@@UAEXH@Z (7 ins)
+   mov ecx, DWORD PTR [ecx+4]
+   mov eax, DWORD PTR _DAT_GC2
+   mov edx, DWORD PTR [eax]
+   push ecx
+   push eax
+   call DWORD PTR [edx]
+   ret 4
+=== t_c3_localarg /G6 rc=0
+-- ?vfunc_11@LightC3@@UAEXH@Z (5 ins)
+   mov eax, ecx 00 mov ecx, DWORD PTR _DAT_GC3
+   mov eax, DWORD PTR [eax+4]
+   mov edx, DWORD PTR [ecx]
+   mov DWORD PTR _a1$[esp-4], eax
+   jmp DWORD PTR [edx]
+=== t_c3_localarg /G7 rc=0
+-- ?vfunc_11@LightC3@@UAEXH@Z (5 ins)
+   mov eax, ecx 00 mov ecx, DWORD PTR _DAT_GC3
+   mov eax, DWORD PTR [eax+4]
+   mov edx, DWORD PTR [ecx]
+   mov DWORD PTR _a1$[esp-4], eax
+   jmp DWORD PTR [edx]
+=== t_c4_calleeabove /G6 rc=0
+-- ?vfunc_c4@ObjC4@@UAEXH@Z (3 ins)
+   mov eax, DWORD PTR _a1$[esp-4]
+   add ecx, eax 00 mov DWORD PTR _DAT_GC4B, ecx
+   ret 4
+-- ?vfunc_11@LightC4@@UAEXH@Z (5 ins)
+   mov eax, ecx 00 mov ecx, DWORD PTR _DAT_GC4
+   mov eax, DWORD PTR [eax+4]
+   mov edx, DWORD PTR [ecx]
+   mov DWORD PTR _a1$[esp-4], eax
+   jmp DWORD PTR [edx]
+=== t_c4_calleeabove /G7 rc=0
+-- ?vfunc_c4@ObjC4@@UAEXH@Z (2 ins)
+   mov eax, DWORD PTR _a1$[esp-4] 00 add DWORD PTR _DAT_GC4B, eax
+   ret 4
+-- ?vfunc_11@LightC4@@UAEXH@Z (5 ins)
+   mov eax, ecx 00 mov ecx, DWORD PTR _DAT_GC4
+   mov eax, DWORD PTR [eax+4]
+   mov edx, DWORD PTR [ecx]
+   mov DWORD PTR _a1$[esp-4], eax
+   jmp DWORD PTR [edx]
+=== t_d1_ifbranch /G6 rc=0
+-- ?vfunc_07@DevD1@@UAEHH@Z (15 ins)
+   test eax, eax
+   je SHORT $L297
+   mov ecx, DWORD PTR [esi+4]
+   pop esi
+   mov DWORD PTR _a1$[esp-4], ecx
+   mov ecx, eax
+   jmp ?sub_d1@ClassD1@@QAEHH@Z ; ClassD1::sub_d1
+   xor eax, eax
+   pop esi
+   ret 4
+=== t_d1_ifbranch /G7 rc=0
+-- ?vfunc_07@DevD1@@UAEHH@Z (15 ins)
+   test eax, eax
+   je SHORT $L297
+   mov ecx, DWORD PTR [esi+4]
+   pop esi
+   mov DWORD PTR _a1$[esp-4], ecx
+   mov ecx, eax
+   jmp ?sub_d1@ClassD1@@QAEHH@Z ; ClassD1::sub_d1
+   xor eax, eax
+   pop esi
+   ret 4
+=== t_d2_local /G6 rc=0
+-- ?vfunc_07@DevD2@@UAEHH@Z (15 ins)
+   test eax, eax
+   je SHORT $L297
+   mov ecx, DWORD PTR [esi+4]
+   pop esi
+   mov DWORD PTR _a1$[esp-4], ecx
+   mov ecx, eax
+   jmp ?sub_d2@ClassD2@@QAEHH@Z ; ClassD2::sub_d2
+   xor eax, eax
+   pop esi
+   ret 4
+=== t_d2_local /G7 rc=0
+-- ?vfunc_07@DevD2@@UAEHH@Z (15 ins)
+   test eax, eax
+   je SHORT $L297
+   mov ecx, DWORD PTR [esi+4]
+   pop esi
+   mov DWORD PTR _a1$[esp-4], ecx
+   mov ecx, eax
+   jmp ?sub_d2@ClassD2@@QAEHH@Z ; ClassD2::sub_d2
+   xor eax, eax
+   pop esi
+   ret 4
+=== t_d3_calleeabove /G6 rc=0
+-- ?sub_d3@ClassD3@@QAEHH@Z (3 ins)
+   mov eax, DWORD PTR [ecx] 00 add eax, DWORD PTR _DAT_GD3
+   add eax, DWORD PTR _a1$[esp-4]
+   ret 4
+-- ?vfunc_07@DevD3@@UAEHH@Z (17 ins)
+   je SHORT $L303
+   mov eax, DWORD PTR [esi+4]
+   mov edx, DWORD PTR [ecx] 00 mov ecx, DWORD PTR _DAT_GD3
+   add eax, edx
+   add eax, ecx
+   pop esi
+   ret 4
+   xor eax, eax
+   pop esi
+   ret 4
+=== t_d3_calleeabove /G7 rc=0
+-- ?sub_d3@ClassD3@@QAEHH@Z (3 ins)
+   mov eax, DWORD PTR [ecx] 00 add eax, DWORD PTR _DAT_GD3
+   add eax, DWORD PTR _a1$[esp-4]
+   ret 4
+-- ?vfunc_07@DevD3@@UAEHH@Z (15 ins)
+   add esp, 4
+   test ecx, ecx
+   je SHORT $L303
+   mov eax, DWORD PTR [esi+4]
+   add eax, DWORD PTR [ecx]
+   pop esi 00 add eax, DWORD PTR _DAT_GD3
+   ret 4
+   xor eax, eax
+   pop esi
+   ret 4
+=== t_d4_virtual /G6 rc=0
+-- ?vfunc_07@DevD4@@UAEHH@Z (16 ins)
+   je SHORT $L300
+   mov ecx, DWORD PTR [esi+4]
+   mov edx, DWORD PTR [eax]
+   pop esi
+   mov DWORD PTR _a1$[esp-4], ecx
+   mov ecx, eax
+   jmp DWORD PTR [edx]
+   xor eax, eax
+   pop esi
+   ret 4
+=== t_d4_virtual /G7 rc=0
+-- ?vfunc_07@DevD4@@UAEHH@Z (16 ins)
+   je SHORT $L300
+   mov ecx, DWORD PTR [esi+4]
+   mov edx, DWORD PTR [eax]
+   pop esi
+   mov DWORD PTR _a1$[esp-4], ecx
+   mov ecx, eax
+   jmp DWORD PTR [edx]
+   xor eax, eax
+   pop esi
+   ret 4
+=== t_e10_intfree_uninit /G6 rc=0
+-- ?caller_e10@@YAHHHPAPBD@Z (1 ins)
+   jmp _callee_e10
+=== t_e10_intfree_uninit /G7 rc=0
+-- ?caller_e10@@YAHHHPAPBD@Z (1 ins)
+   jmp _callee_e10
+=== t_e11_ptrfree_direct /G6 rc=0
+-- ?caller_e11@@YAPAHHHPAPBD@Z (1 ins)
+   jmp _callee_e11
+=== t_e11_ptrfree_direct /G7 rc=0
+-- ?caller_e11@@YAPAHHHPAPBD@Z (1 ins)
+   jmp _callee_e11
+=== t_e12_ptrfree_local /G6 rc=0
+-- ?caller_e12@@YAPAHHHPAPBD@Z (1 ins)
+   jmp _callee_e12
+=== t_e12_ptrfree_local /G7 rc=0
+-- ?caller_e12@@YAPAHHHPAPBD@Z (1 ins)
+   jmp _callee_e12
+=== t_e13_floatmember1arg_direct /G6 rc=0
+-- ?caller_e13@@YAMPAUClassE13@@HPAPBD@Z (5 ins)
+   mov eax, DWORD PTR _argc$[esp-4]
+   mov ecx, DWORD PTR _object$[esp-4]
+   push eax
+   call ?sub_e13@ClassE13@@QAEMH@Z ; ClassE13::sub_e13
+   ret 0
+=== t_e13_floatmember1arg_direct /G7 rc=0
+-- ?caller_e13@@YAMPAUClassE13@@HPAPBD@Z (5 ins)
+   mov eax, DWORD PTR _argc$[esp-4]
+   mov ecx, DWORD PTR _object$[esp-4]
+   push eax
+   call ?sub_e13@ClassE13@@QAEMH@Z ; ClassE13::sub_e13
+   ret 0
+=== t_e14_floatmember1arg_local /G6 rc=0
+-- ?caller_e14@@YAMPAUClassE14@@HPAPBD@Z (5 ins)
+   mov eax, DWORD PTR _argc$[esp-4]
+   mov ecx, DWORD PTR _object$[esp-4]
+   push eax
+   call ?sub_e14@ClassE14@@QAEMH@Z ; ClassE14::sub_e14
+   ret 0
+=== t_e14_floatmember1arg_local /G7 rc=0
+-- ?caller_e14@@YAMPAUClassE14@@HPAPBD@Z (5 ins)
+   mov eax, DWORD PTR _argc$[esp-4]
+   mov ecx, DWORD PTR _object$[esp-4]
+   push eax
+   call ?sub_e14@ClassE14@@QAEMH@Z ; ClassE14::sub_e14
+   ret 0
+=== t_e15_intmember1arg_direct /G6 rc=0
+-- ?caller_e15@@YAHPAUClassE15@@HPAPBD@Z (5 ins)
+   mov eax, DWORD PTR _argc$[esp-4]
+   mov ecx, DWORD PTR _object$[esp-4]
+   push eax
+   call ?sub_e15@ClassE15@@QAEHH@Z ; ClassE15::sub_e15
+   ret 0
+=== t_e15_intmember1arg_direct /G7 rc=0
+-- ?caller_e15@@YAHPAUClassE15@@HPAPBD@Z (5 ins)
+   mov eax, DWORD PTR _argc$[esp-4]
+   mov ecx, DWORD PTR _object$[esp-4]
+   push eax
+   call ?sub_e15@ClassE15@@QAEHH@Z ; ClassE15::sub_e15
+   ret 0
+=== t_e16_intmember1arg_local /G6 rc=0
+-- ?caller_e16@@YAHPAUClassE16@@HPAPBD@Z (5 ins)
+   mov eax, DWORD PTR _argc$[esp-4]
+   mov ecx, DWORD PTR _object$[esp-4]
+   push eax
+   call ?sub_e16@ClassE16@@QAEHH@Z ; ClassE16::sub_e16
+   ret 0
+=== t_e16_intmember1arg_local /G7 rc=0
+-- ?caller_e16@@YAHPAUClassE16@@HPAPBD@Z (5 ins)
+   mov eax, DWORD PTR _argc$[esp-4]
+   mov ecx, DWORD PTR _object$[esp-4]
+   push eax
+   call ?sub_e16@ClassE16@@QAEHH@Z ; ClassE16::sub_e16
+   ret 0
+=== t_e17_floatmember_membercaller_direct /G6 rc=0
+-- ?wrap@CallerE17@@QAEMPAUClassE17@@@Z (3 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   call ?sub_e17@ClassE17@@QAEMXZ ; ClassE17::sub_e17
+   ret 4
+=== t_e17_floatmember_membercaller_direct /G7 rc=0
+-- ?wrap@CallerE17@@QAEMPAUClassE17@@@Z (3 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   call ?sub_e17@ClassE17@@QAEMXZ ; ClassE17::sub_e17
+   ret 4
+=== t_e18_floatmember_membercaller_local /G6 rc=0
+-- ?wrap@CallerE18@@QAEMPAUClassE18@@@Z (3 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   call ?sub_e18@ClassE18@@QAEMXZ ; ClassE18::sub_e18
+   ret 4
+=== t_e18_floatmember_membercaller_local /G7 rc=0
+-- ?wrap@CallerE18@@QAEMPAUClassE18@@@Z (3 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   call ?sub_e18@ClassE18@@QAEMXZ ; ClassE18::sub_e18
+   ret 4
+=== t_e1_intmember_direct /G6 rc=0
+-- ?caller_e1@@YAHPAUClassE1@@HPAPBD@Z (2 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   jmp ?sub_e1@ClassE1@@QAEHXZ ; ClassE1::sub_e1
+=== t_e1_intmember_direct /G7 rc=0
+-- ?caller_e1@@YAHPAUClassE1@@HPAPBD@Z (2 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   jmp ?sub_e1@ClassE1@@QAEHXZ ; ClassE1::sub_e1
+=== t_e2_intmember_local /G6 rc=0
+-- ?caller_e2@@YAHPAUClassE2@@HPAPBD@Z (2 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   jmp ?sub_e2@ClassE2@@QAEHXZ ; ClassE2::sub_e2
+=== t_e2_intmember_local /G7 rc=0
+-- ?caller_e2@@YAHPAUClassE2@@HPAPBD@Z (2 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   jmp ?sub_e2@ClassE2@@QAEHXZ ; ClassE2::sub_e2
+=== t_e3_floatfree_direct /G6 rc=0
+-- ?caller_e3@@YAMHHPAPBD@Z (1 ins)
+   jmp _callee_e3
+=== t_e3_floatfree_direct /G7 rc=0
+-- ?caller_e3@@YAMHHPAPBD@Z (1 ins)
+   jmp _callee_e3
+=== t_e4_floatfree_local /G6 rc=0
+-- ?caller_e4@@YAMHHPAPBD@Z (2 ins)
+   call _callee_e4
+   ret 0
+=== t_e4_floatfree_local /G7 rc=0
+-- ?caller_e4@@YAMHHPAPBD@Z (2 ins)
+   call _callee_e4
+   ret 0
+=== t_e5_floatmember_uninit /G6 rc=0
+-- ?caller_e5@@YAMPAUClassE5@@HPAPBD@Z (3 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   call ?sub_e5@ClassE5@@QAEMXZ ; ClassE5::sub_e5
+   ret 0
+=== t_e5_floatmember_uninit /G7 rc=0
+-- ?caller_e5@@YAMPAUClassE5@@HPAPBD@Z (3 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   call ?sub_e5@ClassE5@@QAEMXZ ; ClassE5::sub_e5
+   ret 0
+=== t_e6_doublemember_direct /G6 rc=0
+-- ?caller_e6@@YANPAUClassE6@@HPAPBD@Z (2 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   jmp ?sub_e6@ClassE6@@QAENXZ ; ClassE6::sub_e6
+=== t_e6_doublemember_direct /G7 rc=0
+-- ?caller_e6@@YANPAUClassE6@@HPAPBD@Z (2 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   jmp ?sub_e6@ClassE6@@QAENXZ ; ClassE6::sub_e6
+=== t_e7_doublemember_local /G6 rc=0
+-- ?caller_e7@@YANPAUClassE7@@HPAPBD@Z (3 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   call ?sub_e7@ClassE7@@QAENXZ ; ClassE7::sub_e7
+   ret 0
+=== t_e7_doublemember_local /G7 rc=0
+-- ?caller_e7@@YANPAUClassE7@@HPAPBD@Z (3 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   call ?sub_e7@ClassE7@@QAENXZ ; ClassE7::sub_e7
+   ret 0
+=== t_f10_floatstdcallcaller /G6 rc=0
+-- ?caller_f10@@YGMH@Z (2 ins)
+   call _callee_f10
+   ret 4
+=== t_f10_floatstdcallcaller /G7 rc=0
+-- ?caller_f10@@YGMH@Z (2 ins)
+   call _callee_f10
+   ret 4
+=== t_f11_voidmembercaller /G6 rc=0
+-- ?wrap@CallerF11@@QAEXPAUClassF11@@H@Z (3 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   call ?sub_f11@ClassF11@@QAEXXZ ; ClassF11::sub_f11
+   ret 8
+=== t_f11_voidmembercaller /G7 rc=0
+-- ?wrap@CallerF11@@QAEXPAUClassF11@@H@Z (3 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   call ?sub_f11@ClassF11@@QAEXXZ ; ClassF11::sub_f11
+   ret 8
+=== t_f12_cdecl3virt /G6 rc=0
+-- ?caller_f12@@YAXHHH@Z (7 ins)
+   mov edx, DWORD PTR _a3$[esp-4]
+   mov ecx, DWORD PTR _a1$[esp-4]
+   mov edx, DWORD PTR [edx+4]
+   mov eax, DWORD PTR [ecx]
+   push edx
+   call DWORD PTR [eax+12]
+   ret 0
+=== t_f12_cdecl3virt /G7 rc=0
+-- ?caller_f12@@YAXHHH@Z (7 ins)
+   mov edx, DWORD PTR _a3$[esp-4]
+   mov ecx, DWORD PTR _a1$[esp-4]
+   mov edx, DWORD PTR [edx+4]
+   mov eax, DWORD PTR [ecx]
+   push edx
+   call DWORD PTR [eax+12]
+   ret 0
+=== t_f13_floatstmt_discard /G6 rc=0
+-- ?vfunc_11@LightF13@@UAEXH@Z (7 ins)
+   mov eax, ecx 00 mov ecx, DWORD PTR _DAT_GF13
+   mov eax, DWORD PTR [eax+4]
+   mov edx, DWORD PTR [ecx]
+   push eax
+   call DWORD PTR [edx]
+   fstp ST(0)
+   ret 4
+=== t_f13_floatstmt_discard /G7 rc=0
+-- ?vfunc_11@LightF13@@UAEXH@Z (7 ins)
+   mov eax, ecx 00 mov ecx, DWORD PTR _DAT_GF13
+   mov eax, DWORD PTR [eax+4]
+   mov edx, DWORD PTR [ecx]
+   push eax
+   call DWORD PTR [edx]
+   fstp ST(0)
+   ret 4
+=== t_f1_floatvirt_local /G6 rc=0
+-- ?caller_f1@@YAMPAUClassF1@@HPAPBD@Z (4 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   mov eax, DWORD PTR [ecx]
+   call DWORD PTR [eax]
+   ret 0
+=== t_f1_floatvirt_local /G7 rc=0
+-- ?caller_f1@@YAMPAUClassF1@@HPAPBD@Z (4 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   mov eax, DWORD PTR [ecx]
+   call DWORD PTR [eax]
+   ret 0
+=== t_f2_floatvirt_direct /G6 rc=0
+-- ?caller_f2@@YAMPAUClassF2@@HPAPBD@Z (3 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   mov eax, DWORD PTR [ecx]
+   jmp DWORD PTR [eax]
+=== t_f2_floatvirt_direct /G7 rc=0
+-- ?caller_f2@@YAMPAUClassF2@@HPAPBD@Z (3 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   mov eax, DWORD PTR [ecx]
+   jmp DWORD PTR [eax]
+=== t_f3_intmembercaller_direct /G6 rc=0
+-- ?wrap@CallerF3@@QAEHPAUClassF3@@@Z (3 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   call ?sub_f3@ClassF3@@QAEHXZ ; ClassF3::sub_f3
+   ret 4
+=== t_f3_intmembercaller_direct /G7 rc=0
+-- ?wrap@CallerF3@@QAEHPAUClassF3@@@Z (3 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   call ?sub_f3@ClassF3@@QAEHXZ ; ClassF3::sub_f3
+   ret 4
+=== t_f4_intmembercaller_local /G6 rc=0
+-- ?wrap@CallerF4@@QAEHPAUClassF4@@@Z (3 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   call ?sub_f4@ClassF4@@QAEHXZ ; ClassF4::sub_f4
+   ret 4
+=== t_f4_intmembercaller_local /G7 rc=0
+-- ?wrap@CallerF4@@QAEHPAUClassF4@@@Z (3 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   call ?sub_f4@ClassF4@@QAEHXZ ; ClassF4::sub_f4
+   ret 4
+=== t_f5_floatif_local /G6 rc=0
+-- ?vfunc_07@DevF5@@UAEMH@Z (15 ins)
+   test eax, eax
+   je SHORT $L297
+   mov ecx, DWORD PTR [esi+4]
+   push ecx
+   mov ecx, eax
+   call ?sub_f5@ClassF5@@QAEMH@Z ; ClassF5::sub_f5
+   pop esi
+   ret 4 00 fld DWORD PTR __real@00000000
+   pop esi
+   ret 4
+=== t_f5_floatif_local /G7 rc=0
+-- ?vfunc_07@DevF5@@UAEMH@Z (15 ins)
+   test eax, eax
+   je SHORT $L297
+   mov ecx, DWORD PTR [esi+4]
+   push ecx
+   mov ecx, eax
+   call ?sub_f5@ClassF5@@QAEMH@Z ; ClassF5::sub_f5
+   pop esi
+   ret 4 00 fld DWORD PTR __real@00000000
+   pop esi
+   ret 4
+=== t_f6_floatif_direct /G6 rc=0
+-- ?vfunc_07@DevF6@@UAEMH@Z (14 ins)
+   add esp, 4
+   test eax, eax
+   je SHORT $L297
+   mov ecx, DWORD PTR [esi+4]
+   pop esi
+   mov DWORD PTR _a1$[esp-4], ecx
+   mov ecx, eax
+   jmp ?sub_f6@ClassF6@@QAEMH@Z ; ClassF6::sub_f6 00 fld DWORD PTR __real@00000000
+   pop esi
+   ret 4
+=== t_f6_floatif_direct /G7 rc=0
+-- ?vfunc_07@DevF6@@UAEMH@Z (14 ins)
+   add esp, 4
+   test eax, eax
+   je SHORT $L297
+   mov ecx, DWORD PTR [esi+4]
+   pop esi
+   mov DWORD PTR _a1$[esp-4], ecx
+   mov ecx, eax
+   jmp ?sub_f6@ClassF6@@QAEMH@Z ; ClassF6::sub_f6 00 fld DWORD PTR __real@00000000
+   pop esi
+   ret 4
+=== t_f7_boolfree_direct /G6 rc=0
+-- ?caller_f7@@YA_NHHPAPBD@Z (1 ins)
+   jmp _callee_f7
+=== t_f7_boolfree_direct /G7 rc=0
+-- ?caller_f7@@YA_NHHPAPBD@Z (1 ins)
+   jmp _callee_f7
+=== t_f8_boolfree_local /G6 rc=0
+-- ?caller_f8@@YA_NHHPAPBD@Z (1 ins)
+   jmp _callee_f8
+=== t_f8_boolfree_local /G7 rc=0
+-- ?caller_f8@@YA_NHHPAPBD@Z (1 ins)
+   jmp _callee_f8
+=== t_f9_i64free_local /G6 rc=0
+-- ?caller_f9@@YA_JHHPAPBD@Z (1 ins)
+   jmp _callee_f9
+=== t_f9_i64free_local /G7 rc=0
+-- ?caller_f9@@YA_JHHPAPBD@Z (1 ins)
+   jmp _callee_f9
+=== t_g1_shortfree_local /G6 rc=0
+-- ?caller_g1@@YAFHHPAPBD@Z (1 ins)
+   jmp _callee_g1
+=== t_g1_shortfree_local /G7 rc=0
+-- ?caller_g1@@YAFHHPAPBD@Z (1 ins)
+   jmp _callee_g1
+=== t_g2_unsignedfree_local /G6 rc=0
+-- ?caller_g2@@YAIHHPAPBD@Z (1 ins)
+   jmp _callee_g2
+=== t_g2_unsignedfree_local /G7 rc=0
+-- ?caller_g2@@YAIHHPAPBD@Z (1 ins)
+   jmp _callee_g2
+=== t_g3_floatstd_local /G6 rc=0
+-- ?caller_g3@@YGMH@Z (4 ins)
+   mov eax, DWORD PTR _a1$[esp-4]
+   push eax
+   call _callee_g3@4
+   ret 4
+=== t_g3_floatstd_local /G7 rc=0
+-- ?caller_g3@@YGMH@Z (4 ins)
+   mov eax, DWORD PTR _a1$[esp-4]
+   push eax
+   call _callee_g3@4
+   ret 4
+=== t_g4_floatstd_direct /G6 rc=0
+-- ?caller_g4@@YGMH@Z (1 ins)
+   jmp _callee_g4@4
+=== t_g4_floatstd_direct /G7 rc=0
+-- ?caller_g4@@YGMH@Z (1 ins)
+   jmp _callee_g4@4
+=== t_g5_floatfastcall_local /G6 rc=0
+-- ?caller_g5@@YAMPAUClassG5@@HPAPBD@Z (3 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   call @callee_g5@4
+   ret 0
+=== t_g5_floatfastcall_local /G7 rc=0
+-- ?caller_g5@@YAMPAUClassG5@@HPAPBD@Z (3 ins)
+   mov ecx, DWORD PTR _object$[esp-4]
+   call @callee_g5@4
+   ret 0
+=== t_g6_charfree_local /G6 rc=0
+-- ?caller_g6@@YADHHPAPBD@Z (1 ins)
+   jmp _callee_g6
+=== t_g6_charfree_local /G7 rc=0
+-- ?caller_g6@@YADHHPAPBD@Z (1 ins)
+   jmp _callee_g6
+=== t_h1_floatcallee_doublelocal /G6 rc=0
+-- ?caller_h1@@YANHHPAPBD@Z (2 ins)
+   call _callee_h1
+   ret 0
+=== t_h1_floatcallee_doublelocal /G7 rc=0
+-- ?caller_h1@@YANHHPAPBD@Z (2 ins)
+   call _callee_h1
+   ret 0
+=== t_h2_floatvariadic_local /G6 rc=0
+-- ?caller_h2@@YAMHHPAPBD@Z (2 ins)
+   call _callee_h2
+   ret 0
+=== t_h2_floatvariadic_local /G7 rc=0
+-- ?caller_h2@@YAMHHPAPBD@Z (2 ins)
+   call _callee_h2
+   ret 0
+=== t_i10_voidpreserves /G6 rc=0
+-- ?sub_i10@ClassI10@@QAEXH@Z (3 ins)
+   mov eax, DWORD PTR _DAT_GI10
+   add DWORD PTR [ecx], eax
+   ret 4
+-- ?vfunc_07@DevI10@@UAEHH@Z (17 ins)
+   je SHORT $L303
+   mov eax, DWORD PTR [esi+4]
+   push eax
+   call ?sub_i10@ClassI10@@QAEXH@Z ; ClassI10::sub_i10
+   mov eax, ecx
+   pop esi
+   ret 4
+   xor eax, eax
+   pop esi
+   ret 4
+=== t_i10_voidpreserves /G7 rc=0
+-- ?sub_i10@ClassI10@@QAEXH@Z (3 ins)
+   mov eax, DWORD PTR _DAT_GI10
+   add DWORD PTR [ecx], eax
+   ret 4
+-- ?vfunc_07@DevI10@@UAEHH@Z (17 ins)
+   je SHORT $L303
+   mov eax, DWORD PTR [esi+4]
+   push eax
+   call ?sub_i10@ClassI10@@QAEXH@Z ; ClassI10::sub_i10
+   mov eax, ecx
+   pop esi
+   ret 4
+   xor eax, eax
+   pop esi
+   ret 4
+=== t_i11_voidpreserves_local /G6 rc=0
+-- ?sub_i11@ClassI11@@QAEXH@Z (3 ins)
+   mov eax, DWORD PTR _DAT_GI11
+   add DWORD PTR [ecx], eax
+   ret 4
+-- ?vfunc_07@DevI11@@UAEHH@Z (17 ins)
+   je SHORT $L303
+   mov eax, DWORD PTR [esi+4]
+   push eax
+   call ?sub_i11@ClassI11@@QAEXH@Z ; ClassI11::sub_i11
+   mov eax, ecx
+   pop esi
+   ret 4
+   xor eax, eax
+   pop esi
+   ret 4
+=== t_i11_voidpreserves_local /G7 rc=0
+-- ?sub_i11@ClassI11@@QAEXH@Z (3 ins)
+   mov eax, DWORD PTR _DAT_GI11
+   add DWORD PTR [ecx], eax
+   ret 4
+-- ?vfunc_07@DevI11@@UAEHH@Z (17 ins)
+   je SHORT $L303
+   mov eax, DWORD PTR [esi+4]
+   push eax
+   call ?sub_i11@ClassI11@@QAEXH@Z ; ClassI11::sub_i11
+   mov eax, ecx
+   pop esi
+   ret 4
+   xor eax, eax
+   pop esi
+   ret 4
+=== t_i12_preserveeax /G6 rc=0
+-- ?sub_i12@ClassI12@@QAEXH@Z (5 ins)
+   mov eax, DWORD PTR [ecx+4]
+   add eax, edx
+   add eax, DWORD PTR _a1$[esp-4]
+   mov DWORD PTR [ecx], eax
+   ret 4
+-- ?vfunc_07@DevI12@@UAEHH@Z (17 ins)
+   je SHORT $L304
+   mov eax, DWORD PTR [esi+4]
+   push eax
+   call ?sub_i12@ClassI12@@QAEXH@Z ; ClassI12::sub_i12
+   mov eax, ecx
+   pop esi
+   ret 4
+   xor eax, eax
+   pop esi
+   ret 4
+=== t_i12_preserveeax /G7 rc=0
+-- ?sub_i12@ClassI12@@QAEXH@Z (4 ins)
+   mov eax, DWORD PTR [ecx+4] 00 add eax, DWORD PTR _DAT_GI12
+   add eax, DWORD PTR _a1$[esp-4]
+   mov DWORD PTR [ecx], eax
+   ret 4
+-- ?vfunc_07@DevI12@@UAEHH@Z (17 ins)
+   je SHORT $L304
+   mov eax, DWORD PTR [esi+4]
+   push eax
+   call ?sub_i12@ClassI12@@QAEXH@Z ; ClassI12::sub_i12
+   mov eax, ecx
+   pop esi
+   ret 4
+   xor eax, eax
+   pop esi
+   ret 4
+=== t_i13_preserveeax2 /G6 rc=0
+-- ?sub_i13@ClassI13@@QAEXH@Z (1 ins)
+   ret 4
+-- ?vfunc_07@DevI13@@UAEHH@Z (15 ins)
+   test eax, eax
+   je SHORT $L303
+   mov ecx, DWORD PTR [esi+4]
+   pop esi
+   mov DWORD PTR _a1$[esp-4], ecx
+   mov ecx, eax
+   jmp ?sub_i13@ClassI13@@QAEXH@Z ; ClassI13::sub_i13
+   xor eax, eax
+   pop esi
+   ret 4
+=== t_i13_preserveeax2 /G7 rc=0
+-- ?sub_i13@ClassI13@@QAEXH@Z (1 ins)
+   ret 4
+-- ?vfunc_07@DevI13@@UAEHH@Z (15 ins)
+   test eax, eax
+   je SHORT $L303
+   mov ecx, DWORD PTR [esi+4]
+   pop esi
+   mov DWORD PTR _a1$[esp-4], ecx
+   mov ecx, eax
+   jmp ?sub_i13@ClassI13@@QAEXH@Z ; ClassI13::sub_i13
+   xor eax, eax
+   pop esi
+   ret 4
+=== t_i1_floatshared /G6 rc=0
+-- ?vfunc_07@DevI1@@UAEMH@Z (15 ins)
+   test eax, eax
+   je SHORT $L311
+   mov ecx, DWORD PTR [esi+4]
+   fstp ST(0)
+   pop esi
+   mov DWORD PTR _a1$[esp-4], ecx
+   mov ecx, eax
+   jmp ?sub_i1@ClassI1@@QAEMH@Z ; ClassI1::sub_i1
+   pop esi
+   ret 4
+=== t_i1_floatshared /G7 rc=0
+-- ?vfunc_07@DevI1@@UAEMH@Z (15 ins)
+   test eax, eax
+   je SHORT $L311
+   mov ecx, DWORD PTR [esi+4]
+   fstp ST(0)
+   pop esi
+   mov DWORD PTR _a1$[esp-4], ecx
+   mov ecx, eax
+   jmp ?sub_i1@ClassI1@@QAEMH@Z ; ClassI1::sub_i1
+   pop esi
+   ret 4
+=== t_i2_intshared /G6 rc=0
+-- ?vfunc_07@DevI2@@UAEHH@Z (15 ins)
+   add esp, 4
+   xor eax, eax
+   test ecx, ecx
+   je SHORT $L309
+   mov eax, DWORD PTR [esi+4]
+   pop esi
+   mov DWORD PTR _a1$[esp-4], eax
+   jmp ?sub_i2@ClassI2@@QAEHH@Z ; ClassI2::sub_i2
+   pop esi
+   ret 4
+=== t_i2_intshared /G7 rc=0
+-- ?vfunc_07@DevI2@@UAEHH@Z (15 ins)
+   add esp, 4
+   xor eax, eax
+   test ecx, ecx
+   je SHORT $L309
+   mov eax, DWORD PTR [esi+4]
+   pop esi
+   mov DWORD PTR _a1$[esp-4], eax
+   jmp ?sub_i2@ClassI2@@QAEHH@Z ; ClassI2::sub_i2
+   pop esi
+   ret 4
+=== t_i3_floatreturn0int /G6 rc=0
+-- ?vfunc_07@DevI3@@UAEMH@Z (15 ins)
+   test eax, eax
+   je SHORT $L297
+   mov ecx, DWORD PTR [esi+4]
+   push ecx
+   mov ecx, eax
+   call ?sub_i3@ClassI3@@QAEMH@Z ; ClassI3::sub_i3
+   pop esi
+   ret 4 00 fld DWORD PTR __real@00000000
+   pop esi
+   ret 4
+=== t_i3_floatreturn0int /G7 rc=0
+-- ?vfunc_07@DevI3@@UAEMH@Z (15 ins)
+   test eax, eax
+   je SHORT $L297
+   mov ecx, DWORD PTR [esi+4]
+   push ecx
+   mov ecx, eax
+   call ?sub_i3@ClassI3@@QAEMH@Z ; ClassI3::sub_i3
+   pop esi
+   ret 4 00 fld DWORD PTR __real@00000000
+   pop esi
+   ret 4
+=== t_i4_com_localobj /G6 rc=0
+-- ?vfunc_11@LightI4@@UAEXH@Z (6 ins)
+   mov ecx, DWORD PTR [ecx+16]
+   mov eax, DWORD PTR _DAT_I4
+   mov edx, DWORD PTR [eax]
+   push ecx
+   push eax 00 call DWORD PTR [edx+176]
+   ret 4
+=== t_i4_com_localobj /G7 rc=0
+-- ?vfunc_11@LightI4@@UAEXH@Z (6 ins)
+   mov ecx, DWORD PTR [ecx+16]
+   mov eax, DWORD PTR _DAT_I4
+   mov edx, DWORD PTR [eax]
+   push ecx
+   push eax 00 call DWORD PTR [edx+176]
+   ret 4
+=== t_i5_com_localboth /G6 rc=0
+-- ?vfunc_11@LightI5@@UAEXH@Z (6 ins)
+   mov ecx, DWORD PTR [ecx+16]
+   mov eax, DWORD PTR _DAT_I5
+   mov edx, DWORD PTR [eax]
+   push ecx
+   push eax 00 call DWORD PTR [edx+176]
+   ret 4
+=== t_i5_com_localboth /G7 rc=0
+-- ?vfunc_11@LightI5@@UAEXH@Z (6 ins)
+   mov ecx, DWORD PTR [ecx+16]
+   mov eax, DWORD PTR _DAT_I5
+   mov edx, DWORD PTR [eax]
+   push ecx
+   push eax 00 call DWORD PTR [edx+176]
+   ret 4
+=== t_i6_com_direct_exact /G6 rc=0
+-- ?vfunc_11@LightI6@@UAEXH@Z (6 ins)
+   mov ecx, DWORD PTR [ecx+16]
+   mov eax, DWORD PTR _DAT_I6
+   mov edx, DWORD PTR [eax]
+   push ecx
+   push eax 00 call DWORD PTR [edx+176]
+   ret 4
+=== t_i6_com_direct_exact /G7 rc=0
+-- ?vfunc_11@LightI6@@UAEXH@Z (6 ins)
+   mov ecx, DWORD PTR [ecx+16]
+   mov eax, DWORD PTR _DAT_I6
+   mov edx, DWORD PTR [eax]
+   push ecx
+   push eax 00 call DWORD PTR [edx+176]
+   ret 4
+=== t_i7_placementnew /G6 rc=0
+-- ??2@YAPAXIPAX@Z (2 ins)
+   mov eax, DWORD PTR _place$[esp-4]
+   ret 0
+-- ?vfunc_07@DevI7@@UAEPAXH@Z (15 ins)
+   test eax, eax
+   je SHORT $L302
+   mov ecx, DWORD PTR [esi+4]
+   pop esi
+   mov DWORD PTR _a1$[esp-4], ecx
+   mov ecx, eax
+   jmp ??0ClassI7@@QAE@H@Z ; ClassI7::ClassI7
+   xor eax, eax
+   pop esi
+   ret 4
+=== t_i7_placementnew /G7 rc=0
+-- ??2@YAPAXIPAX@Z (2 ins)
+   mov eax, DWORD PTR _place$[esp-4]
+   ret 0
+-- ?vfunc_07@DevI7@@UAEPAXH@Z (15 ins)
+   test eax, eax
+   je SHORT $L302
+   mov ecx, DWORD PTR [esi+4]
+   pop esi
+   mov DWORD PTR _a1$[esp-4], ecx
+   mov ecx, eax
+   jmp ??0ClassI7@@QAE@H@Z ; ClassI7::ClassI7
+   xor eax, eax
+   pop esi
+   ret 4
+=== t_i8_ctorresultlocal /G6 rc=0
+-- ??2@YAPAXIPAX@Z (2 ins)
+   mov eax, DWORD PTR _place$[esp-4]
+   ret 0
+-- ?vfunc_07@DevI8@@UAEPAXH@Z (15 ins)
+   test eax, eax
+   je SHORT $L302
+   mov ecx, DWORD PTR [esi+4]
+   pop esi
+   mov DWORD PTR _a1$[esp-4], ecx
+   mov ecx, eax
+   jmp ??0ClassI8@@QAE@H@Z ; ClassI8::ClassI8
+   xor eax, eax
+   pop esi
+   ret 4
+=== t_i8_ctorresultlocal /G7 rc=0
+-- ??2@YAPAXIPAX@Z (2 ins)
+   mov eax, DWORD PTR _place$[esp-4]
+   ret 0
+-- ?vfunc_07@DevI8@@UAEPAXH@Z (15 ins)
+   test eax, eax
+   je SHORT $L302
+   mov ecx, DWORD PTR [esi+4]
+   pop esi
+   mov DWORD PTR _a1$[esp-4], ecx
+   mov ecx, eax
+   jmp ??0ClassI8@@QAE@H@Z ; ClassI8::ClassI8
+   xor eax, eax
+   pop esi
+   ret 4
+=== t_i9_membercall_localvoid /G6 rc=0
+-- ?vfunc_07@DevI9@@UAEHH@Z (15 ins)
+   test eax, eax
+   je SHORT $L298
+   mov ecx, DWORD PTR [esi+4]
+   pop esi
+   mov DWORD PTR _a1$[esp-4], ecx
+   mov ecx, eax
+   jmp ?sub_i9@ClassI9@@QAEHH@Z ; ClassI9::sub_i9
+   xor eax, eax
+   pop esi
+   ret 4
+=== t_i9_membercall_localvoid /G7 rc=0
+-- ?vfunc_07@DevI9@@UAEHH@Z (15 ins)
+   test eax, eax
+   je SHORT $L298
+   mov ecx, DWORD PTR [esi+4]
+   pop esi
+   mov DWORD PTR _a1$[esp-4], ecx
+   mov ecx, eax
+   jmp ?sub_i9@ClassI9@@QAEHH@Z ; ClassI9::sub_i9
+   xor eax, eax
+   pop esi
+   ret 4
