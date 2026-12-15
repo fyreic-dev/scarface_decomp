@@ -105,6 +105,33 @@ def test_a_frame_pointer_and_a_jump_means_the_arguments_are_handed_on(tmp_path):
     assert "vfunc_01(int a1)" in cpp and "sub_00011100(a1);" in cpp
 
 
+def test_an_indexed_stack_access_is_an_element_of_the_local(tmp_path):
+    """sub esp,0xC; mov ecx, a1; mov eax, 1; mov [esp+ecx*4], eax; mov eax, [esp+ecx*4]: the indexed
+    accesses are elements of the 12-byte local at the frame base (issue #435 3.2), declared whole
+    instead of dropped as TODOs."""
+    code = bytes.fromhex("83 EC 0C 8B 4C 24 10 B8 01 00 00 00 89 04 8C 8B 04 8C 83 C4 0C C3")
+    img = image_with(tmp_path, code)
+    cpp = starter(img, code, "sub_00011000")
+    assert "char local_C[12];" in cpp and "TODO" not in cpp, cpp
+    res = {}
+    for flags in MV.flag_options("xb", FLAGS, code):
+        res = MV.verify_submission(cpp, code, flags, "", fn_va=FN, image=img)
+        assert res.get("ok"), res.get("compiler_error")
+        if res["is_exact"]:
+            break
+    assert res.get("ok"), res.get("compiler_error") or res.get("error")
+
+
+def test_an_indexed_stack_access_records_its_slot():
+    import starter_synth as S
+
+    lf = S.Lifter("sub_00011000", FN, b"", [])
+    lf.depth = 12
+    lf.stack_ok = True
+    assert lf.stack_slot(S.Mem("esp", "eax", 4, 0, 4, None)) is None
+    assert lf.indexed_slots == {-12}
+
+
 def test_a_com_call_is_a_stdcall_virtual_without_this_as_an_argument(tmp_path):
     code = CASES["Com::vfunc_01"]
     cpp = starter(image_with(tmp_path, code), code, "Com::vfunc_01")
