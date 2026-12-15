@@ -62,9 +62,69 @@ def test_find_reads_the_list_once_per_address(monkeypatch, tmp_path):
     assert len(calls) == 1
 
 
+def test_batch_indexes_only_the_requested_build_and_refreshes_on_edit(monkeypatch, tmp_path):
+    monkeypatch.setattr(A, "QUEUE", tmp_path / "none.json")
+    monkeypatch.setattr(A, "ROOT", tmp_path)
+    monkeypatch.setattr(A, "_MEMO", {})
+    recon = tmp_path / "reconstructed_src"
+    recon.mkdir()
+    listing = recon / RO.BIN_INFO["pc"][0]
+    listing.write_text("// " + RO.FULL_LISTING + "\n" +
+                       "".join(f"// [TODO] 0x{va:08X} sub_{va:08X} (16 B)\n" for va in range(16, 64, 16)))
+    calls = []
+    real = RO.known_from_files
+
+    def index(path, *, only):
+        calls.append(only)
+        return real(path, only=only)
+
+    monkeypatch.setattr(RO, "known_from_files", index)
+    for va in (16, 32, 48, 16, 32, 64):
+        assert A._known_function("pc", va) == RO.known_one(recon, "pc", va)
+    assert calls == ["pc"]
+    listing.write_text(listing.read_text() + "// [VERIFIED] Example::Run (0x00000020, 24 B)\n")
+    assert A.find("pc", 32)["symbol"] == "Example::Run"
+    assert A.find("pc", 16)["size"] == 16
+    assert calls == ["pc", "pc"]
+
+
+@pytest.mark.parametrize("exact,winner", [(False, "second"), (True, "last")])
+def test_packet_checks_readings_together_and_preserves_ranking(tmp_path, monkeypatch, exact, winner):
+    import disasm_synth as DS
+    readings = ["bad", "second", "tie", "last"]
+    monkeypatch.setattr(DS, "synthesize_all", lambda *a, **kw: readings)
+    monkeypatch.setattr(MV, "find_msvc71_bin", lambda: tmp_path)
+    original = tmp_path / "demo.reading.cpp"
+    original.write_text("keep me")
+
+    def check(items, jobs):
+        assert [text for _, text in items] == [f"// bin: pc\n// va: 0x00401000\n\n{s}\n" for s in readings]
+        return [(ok, {"ok": n >= 0, "matched_bytes": n}, {}, "")
+                for ok, n in [(False, -1), (False, 8), (False, 8), (exact, 8)]]
+
+    monkeypatch.setattr(A, "check_many", check)
+    assert A.best_starter(tmp_path / "demo.cpp", "pc", 0x401000, "demo", "", b"", [], []) == winner
+    assert original.read_text() == "keep me"
+
+
 # ------------------------------------------------------------------ cl.exe: TMP, and many files in one start
 
+def test_packet_still_writes_a_draft_if_the_compiler_cannot_start(tmp_path, monkeypatch, capsys):
+    import disasm_synth as DS
+    monkeypatch.setattr(DS, "synthesize_all", lambda *a, **kw: ["first", "second"])
+    monkeypatch.setattr(MV, "find_msvc71_bin", lambda: tmp_path)
+
+    def unavailable(*args, **kwargs):
+        raise OSError("cannot start cl.exe")
+
+    monkeypatch.setattr(A, "check_many", unavailable)
+    assert A.best_starter(tmp_path / "demo.cpp", "pc", 0x401000, "demo", "", b"", [], []) == "first"
+    assert "cannot start cl.exe" in capsys.readouterr().err
+
+
 def test_cl_gets_a_temp_folder_of_its_own_under_wibo(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    monkeypatch.setattr(MV, "os", SimpleNamespace(name="posix"))  # wibo is a Linux runner
     monkeypatch.setattr(MV, "_wibo", lambda: "/x/wibo")
     env = MV._private_temp({"TMP": "/tmp", "PATH": "p"}, tmp_path)
     assert env["TMP"] == env["TEMP"] == str(tmp_path / "cltmp") and (tmp_path / "cltmp").is_dir()

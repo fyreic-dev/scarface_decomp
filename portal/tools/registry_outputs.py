@@ -851,11 +851,13 @@ _DONE_RE = re.compile(r"^// \[VERIFIED\] (.*) \((0x[0-9A-Fa-f]{8}), (\d+) B\)$")
 FULL_LISTING = "every function in address order"
 
 
-def known_from_files(recon_dir: Path) -> Dict[str, Dict[int, dict]]:
+def known_from_files(recon_dir: Path, *, only: Optional[str] = None) -> Dict[str, Dict[int, dict]]:
     """The function list as the address-order files already have it (their [TODO] and [VERIFIED] lines), for
     when the game files are not here: the regenerated files then keep every function in its place."""
     out: Dict[str, Dict[int, dict]] = defaultdict(dict)
     for b, (fname, _f, _l) in BIN_INFO.items():
+        if only is not None and b != only:
+            continue
         path = recon_dir / fname
         if not path.exists():
             continue
