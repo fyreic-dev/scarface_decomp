@@ -620,6 +620,36 @@ def test_a_local_whose_register_is_reassigned_before_the_call_is_not_folded(tmp_
     assert "Class_00011140 local_10(6);" not in cpp and "sub_00011120" in cpp, cpp
 
 
+@needs_pc
+@needs_compiler
+def test_a_scope_guard_with_a_zero_register_between_call_and_state_store():
+    """Push(9); xor ebp,ebp; cmp guard; mov [state], ebp: the state value is the register variable
+    r_ebp (known 0), and its assignment sits between the Push call and the store. The guard still
+    folds to a declared local (0x00422320: 5/202 bytes before, 121/202 after)."""
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import agent
+
+    img = agent.image("pc")
+    if img.reference is None:
+        pytest.skip("needs the optional PC reference copy")
+    va = 0x00422320
+    task = agent.find("pc", va)
+    code = img.read(va, int(task["size"]))
+    cpp = DS.synthesize_cpp(task.get("symbol") or f"sub_{va:08X}", f"PC 0x{va:08X}",
+                            code, DS.disassemble(code), relocs=D.find_relocations(code, va, img))
+    assert "local_14(9)" in cpp, cpp
+    res = {}
+    for flags in MV.flag_options("pc", FLAGS, code):
+        res = MV.verify_submission(cpp, code, flags, "", fn_va=va, image=img)
+        assert res.get("ok"), res.get("compiler_error")
+        if res["is_exact"]:
+            break
+    assert res.get("ok"), res.get("compiler_error") or res.get("error")
+
+
 def test_the_other_reading_calls_the_constructor_as_the_real_function(tmp_path, monkeypatch):
     """The same local, read with its constructor as a real function of the class: the class is named for
     both addresses (constructor first) and nothing forwards. A member built this way has its arguments

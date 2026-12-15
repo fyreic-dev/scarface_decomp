@@ -2005,8 +2005,13 @@ class Lifter:
             slot = self.stack_slot(ops[0])
             if slot == self.eh_state_slot:
                 v = self.get_reg(ops[1])         # `xor eax, eax; mov [state], eax`: the zero does for both
+                if isinstance(v, Var):           # `xor ebp, ebp` where ebp is already a register variable:
+                    resolved = self.var_val.get(v.name[2:])   # its known value is the state (0x00422320)
+                    if isinstance(resolved, Num):
+                        v = resolved
                 if isinstance(v, Num):
-                    self.eh_set_state(v.v)
+                    val = (self.eh_state & ~0xFF) | (v.v & 0xFF) if ops[0].size == 1 else v.v
+                    self.eh_set_state(s32(val))
                     return True
             elif slot is not None and slot in self.eh_new_slots:
                 v = self.get_reg(ops[1])
@@ -2289,9 +2294,22 @@ class Lifter:
             if not code or code[0] != 0xE9:
                 continue
             tail = (int(o["calls"], 16) + 5 + struct.unpack_from("<i", code, 1)[0]) & 0xFFFFFFFF
-            last = next((st for st in reversed(self.stmts) if not isinstance(st, SComment)), None)
+            idx = None
+            for k in range(len(self.stmts) - 1, -1, -1):
+                st = self.stmts[k]
+                if isinstance(st, SComment) or (isinstance(st, SAssign) and isinstance(st.lhs, Var)):
+                    continue
+                idx = k
+                break
+            if idx is None:
+                continue
+            last = self.stmts[idx]
             if not (isinstance(last, SDef) and isinstance(last.value, Call) and last.value.callee.kind == "func"
                     and last.value.obj is None):
+                continue
+            if any(isinstance(e, Temp) and e.d is last
+                   for st in self.stmts[idx + 1:] if isinstance(st, SAssign)
+                   for e0 in st.exprs() for e in walk(e0)):
                 continue
             self.flush()
             self.stmts.remove(last)
