@@ -142,6 +142,46 @@ def test_a_group_spans_gaps_between_its_touched_slots(tmp_path):
     assert res.get("ok"), res.get("compiler_error") or res.get("error")
 
 
+def test_a_buffer_room_stops_at_the_top_of_the_frame(tmp_path):
+    """push ebx; push esi; sub esp,0x14; lea ecx, [esp]; push ecx; call; ...: the address-only local is
+    the whole 0x14 frame the sub created (depth already 8 from the pushes), not everything up to offset
+    0 (issue #435 3.2: the frame range is recorded at the sub, touched or not)."""
+    code = (bytes.fromhex("53 56 83 EC 14 8D 4C 24 00 51") + call(0xA, OTHER)
+            + bytes.fromhex("83 C4 04 83 C4 14 5E 5B C3"))
+    img = image_with(tmp_path, code)
+    cpp = starter(img, code, "sub_00011000")
+    assert "char local_1C[20];" in cpp and "char local_1C[28];" not in cpp, cpp
+    res = {}
+    for flags in MV.flag_options("xb", FLAGS, code):
+        res = MV.verify_submission(cpp, code, flags, "", fn_va=FN, image=img)
+        assert res.get("ok"), res.get("compiler_error")
+        if res["is_exact"]:
+            break
+    assert res.get("ok"), res.get("compiler_error") or res.get("error")
+
+
+def test_buffer_room_uses_the_frame_range_and_indexed_slots():
+    from types import SimpleNamespace
+
+    import starter_synth as S
+
+    lf = SimpleNamespace(locals={"local_1C": "int"}, local_addr={"local_1C"}, local_direct=set(),
+                         eh_local={}, frame_slots={-28, -24, -20, -16, -12}, indexed_slots=set())
+    assert S.local_arrays(lf) == {"local_1C": 20}
+    lf.indexed_slots = {-16}
+    assert S.local_arrays(lf) == {"local_1C": 12}
+
+
+def test_an_indexed_stack_access_records_its_slot():
+    import starter_synth as S
+
+    lf = S.Lifter("sub_00011000", FN, b"", [])
+    lf.depth = 12
+    lf.stack_ok = True
+    assert lf.stack_slot(S.Mem("esp", "eax", 4, 0, 4, None)) is None
+    assert lf.indexed_slots == {-12}
+
+
 def test_a_com_call_is_a_stdcall_virtual_without_this_as_an_argument(tmp_path):
     code = CASES["Com::vfunc_01"]
     cpp = starter(image_with(tmp_path, code), code, "Com::vfunc_01")

@@ -1259,6 +1259,8 @@ class Lifter:
         self.locals: Dict[str, str] = {}
         self.local_addr: Set[str] = set()       # locals whose address is taken (lea)
         self.local_direct: Set[str] = set()     # locals read or written as values
+        self.frame_slots: Set[int] = set()      # negative slots the prologue sub esp created, touched or not (issue #435 3.2)
+        self.indexed_slots: Set[int] = set()    # slots reached only indexed ([esp+reg*4+N]); recorded, codegen unchanged
         self.arg_types: Dict[int, str] = {}
         self.max_arg = 0
         self.temps = 0
@@ -1834,6 +1836,15 @@ class Lifter:
     # ---- memory ----
     def stack_slot(self, m: Mem) -> Optional[int]:
         if m.index is not None:
+            # An indexed access still names a frame slot (its base): record it so grouping and buffer
+            # room can see the slot exists (issue #435 3.2). Codegen for the access itself is unchanged.
+            slot = None
+            if m.base == "esp" and self.stack_ok:
+                slot = m.disp - self.depth
+            elif m.base == "ebp" and self.frame is not None:
+                slot = m.disp - self.frame
+            if slot is not None and slot < 0:
+                self.indexed_slots.add(slot)
             return None
         if m.base == "esp":
             return m.disp - self.depth if self.stack_ok else None
@@ -2588,6 +2599,8 @@ class Lifter:
                         self.pushes.append((-self.depth, Num(0)))
                     self.depth += n % 4
                 else:
+                    for k in range(4, n + 1, 4):
+                        self.frame_slots.add(-(self.depth + k))
                     self.depth += n
                     self.local_size += n
                 return True
@@ -3506,6 +3519,8 @@ def local_groups(lf) -> Dict[str, Tuple[str, int]]:
     every element of an array/struct local, written or not), so the span includes them; trailing
     untouched slots above the last touched member are not claimed."""
     slots = {int(n[6:], 16): n for n in lf.locals if re.fullmatch(r"local_[0-9A-F]+", n)}
+    frame_offs = {-s for s in getattr(lf, "frame_slots", set())}
+    indexed_offs = {-s for s in getattr(lf, "indexed_slots", set())}
     out: Dict[str, Tuple[str, int]] = {}
     for n in sorted(lf.local_addr):
         if n not in lf.locals or not re.fullmatch(r"local_[0-9A-F]+", n) or eh_object(lf, n):
@@ -3514,13 +3529,17 @@ def local_groups(lf) -> Dict[str, Tuple[str, int]]:
         members = [n]
         span: List[Optional[str]] = [n]
         o = off - 4
-        while o > 0:
+        while o > 0 and (not frame_offs or o >= min(frame_offs)):
             m = slots.get(o)
             if m is not None and (m in lf.local_addr or m in out):
                 break
-            span.append(m)
             if m is not None:
+                span.append(m)
                 members.append(m)
+            elif o in indexed_offs:
+                span.append(f"local_{o:X}")
+            else:
+                span.append(None)
             o -= 4
         while len(span) > 1 and span[-1] is None:
             span.pop()
@@ -3540,13 +3559,16 @@ def local_arrays(lf) -> Dict[str, int]:
     above them up to the next local or the top of the frame: a buffer (`char buf[32]`), not an int. Declared
     as an int, the frame comes out smaller and every offset in it differs."""
     slots = sorted(int(n[6:], 16) for n in lf.locals if re.fullmatch(r"local_[0-9A-F]+", n))
+    frame_offs = {-s for s in getattr(lf, "frame_slots", set())}
+    indexed_offs = {-s for s in getattr(lf, "indexed_slots", set())}
+    top = (min(frame_offs) - 4) if frame_offs else 0
     out: Dict[str, int] = {}
     for n in lf.local_addr - lf.local_direct:
         if not re.fullmatch(r"local_[0-9A-F]+", n) or eh_object(lf, n):
             continue
         off = int(n[6:], 16)                  # the local sits at -off
-        above = [o for o in slots if o < off]
-        room = off - (max(above) if above else 0)
+        above = [o for o in slots if o < off] + [o for o in indexed_offs if o < off]
+        room = off - (max(above) if above else top)
         if room > 4:
             out[n] = room
     return out
