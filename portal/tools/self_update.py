@@ -19,6 +19,13 @@ careful person would do by hand:
   3. copy every file it is about to replace to portal/private/update_backups/<time>/ first, move forward
      with `git merge --ff-only`, and put everything back as it was if that fails.
 
+Nothing saved here may be lost on the way (#422): it doesn't start while a file it would replace is held open
+(it waits a moment first), nor when the merge would drop a match saved here that isn't on GitHub yet; putting
+back writes the registry first, retries a file held open, never stops at one file, and checks the registry
+against its copy. A file it still can't write is named with its copy and listed in update_backups/
+PENDING_RESTORE.json; finish_pending() puts it in place at the next update or portal start (merging, should
+the portal have written the file again meanwhile).
+
 It never merges histories, never rebases, never resets, never touches a file GitHub didn't change, and
 never pushes. Standard library only: the launchers run it before the portal's own packages are installed.
 
@@ -288,7 +295,7 @@ def plan(base: Path) -> dict:
     mine = set(_lines(base, "diff", "--name-only", "-z", "HEAD"))                    # tracked, changed here
     untracked = set(_lines(base, "ls-files", "--others", "--exclude-standard", "-z"))
     out: dict = {"same": [], "merge": [], "regenerate": [], "blocked": [], "untracked": [],
-                 "local": bool({REGISTRY, NAMES} & mine)}
+                 "local": bool({REGISTRY, NAMES} & mine), "changed": sorted(changed)}
     for path in sorted((mine | untracked) & changed):
         here = _lf(_read(base / path))
         there = _lf(_blob(base, "@{u}", path))
@@ -317,17 +324,32 @@ def _prune_backups(root: Path) -> None:
         shutil.rmtree(p, ignore_errors=True)
 
 
+def _backup_root(base: Path, backup_root: Optional[Path]) -> Path:
+    return Path(backup_root) if backup_root else base / "portal" / "private" / "update_backups"
+
+
 def update(base: Path, backup_root: Optional[Path] = None, fetch: bool = True) -> dict:
     """Bring the folder up to date with its branch on GitHub. Returns
-    {"ok", "updated", "commits", "message", "merged": {...}, "regenerate", "portal_changed", "backup", ...}."""
+    {"ok", "updated", "commits", "message", "merged": {...}, "regenerate", "portal_changed", "backup",
+     "failed": [files that couldn't be written], "pending": {file: the copy still to be put in place}, ...}.
+    Never raises for a file another program holds open: it waits a little, then stops or puts back what it can,
+    names what it couldn't and where its copy is, and finishes putting it back the next time (finish_pending)."""
     base = Path(base)
-    st = status(base, fetch=fetch)
+    root = _backup_root(base, backup_root)
     res: dict = {"ok": True, "updated": False, "commits": 0, "message": "", "merged": {}, "conflicts": [],
-                 "regenerate": False, "portal_changed": st.get("portal_changed", False),
-                 "launcher_changed": st.get("launcher_changed", False), "backup": "",
-                 "new_matches": st.get("new_matches", 0), "state": st["state"]}
+                 "regenerate": False, "portal_changed": False, "launcher_changed": False, "backup": "",
+                 "new_matches": 0, "state": "", "failed": [], "pending": {}}
+    # An earlier update that couldn't put everything back: finish that first, and update only once it is done.
+    pend = finish_pending(base, root)
+    if pend["failed"]:
+        return dict(res, ok=False, state="pending", failed=pend["failed"], message=pend["message"])
+    st = status(base, fetch=fetch)
+    res.update(portal_changed=st.get("portal_changed", False), launcher_changed=st.get("launcher_changed", False),
+               new_matches=st.get("new_matches", 0), state=st["state"])
+    if pend["message"]:
+        res["message"] = pend["message"] + " "
     if st["state"] in ("current", "ahead"):
-        return dict(res, message="Already up to date.")
+        return dict(res, message=res["message"] + "Already up to date.")
     if st["state"] != "behind":
         return dict(res, ok=False, message=st["message"])
     p = plan(base)
@@ -355,71 +377,100 @@ def update(base: Path, backup_root: Optional[Path] = None, fetch: bool = True) -
         mine: List[str] = []
         merged[path] = _dump(fn(b, o, t, mine))
         conflicts += [f"{path}: {c}" for c in mine]
+    merged = {k: merged[k] for k in _first_things_first(merged)}
 
-    # Keep a copy of everything about to be replaced, then make those files as they were in the last commit
-    # so git can move forward.
-    touched = p["same"] + p["merge"] + p["regenerate"]
-    backup = None
+    touched = _first_things_first(p["same"] + p["merge"] + p["regenerate"])
+    # The matches saved here that the last commit doesn't have: none of them may be lost, whatever happens.
+    unsent: set = set()
+    if REGISTRY in touched:
+        unsent = _entry_keys(_read(base / REGISTRY)) - _entry_keys(_blob(base, "HEAD", REGISTRY))
+    if REGISTRY in merged:
+        dropped = unsent - _entry_keys(merged[REGISTRY])
+        if dropped:
+            return dict(res, ok=False, message=(
+                f"Not updated: merging GitHub's registry would lose {len(dropped)} of your matches that aren't on "
+                f"GitHub yet ({', '.join(sorted(dropped)[:5])}). Nothing was changed. Submit your work first, "
+                "or ask in #help on Discord."))
+
+    # Files another program has open (the portal writing its generated files, an editor, a virus scanner)
+    # can't be replaced, and git would stop halfway on them. Wait a moment for them; else don't start.
+    busy = _held_open(base, sorted(set(touched) | set(p["changed"])))
+    if busy:
+        files = ", ".join(busy[:5]) + (f" and {len(busy) - 5} more" if len(busy) > 5 else "")
+        return dict(res, ok=False, message=(
+            f"Not updated: {files} is open in another program (the portal, an editor or a virus scanner?). "
+            "Nothing was changed. Close the portal and start it again to update, or press Update in the "
+            "portal when it isn't busy."))
+
+    # Keep a copy of everything about to be replaced (and of the merged files), then make those files as they
+    # were in the last commit so git can move forward.
+    backup: Optional[Path] = None
+    saved: Dict[str, Optional[bytes]] = {}
     if touched:
-        root = Path(backup_root) if backup_root else base / "portal" / "private" / "update_backups"
         backup = root / time.strftime("%Y%m%d-%H%M%S")
         n = 1
         while backup.exists():
             backup = root / (time.strftime("%Y%m%d-%H%M%S") + f"-{n}")
             n += 1
-        saved: Dict[str, Optional[bytes]] = {}
-        for path in touched:
-            data = _read(base / path)
-            saved[path] = data
-            if data is not None:
-                dst = backup / path
-                dst.parent.mkdir(parents=True, exist_ok=True)
-                dst.write_bytes(data)
-        (backup / "UPDATE.txt").parent.mkdir(parents=True, exist_ok=True)
-        (backup / "UPDATE.txt").write_text(
-            "Your copies of these files, from just before the portal updated the folder from GitHub.\n"
-            "Nothing here is needed unless something went missing.\n\n" + "\n".join(touched) + "\n",
-            encoding="utf-8")
+        try:
+            for path in touched:
+                data = _read(base / path)
+                saved[path] = data
+                if data is not None:
+                    _save_copy(backup / path, data)
+            for path, data in merged.items():
+                _save_copy(backup / "merged" / path, data)
+            (backup / "UPDATE.txt").write_text(
+                "Your copies of these files, from just before the portal updated the folder from GitHub.\n"
+                "Nothing here is needed unless something went missing. merged/ holds the files as the update\n"
+                "merged them (your work and GitHub's together).\n\n" + "\n".join(touched) + "\n",
+                encoding="utf-8")
+        except OSError as e:
+            return dict(res, ok=False, message=f"Not updated: couldn't save a copy of your files first ({e}). "
+                        "Nothing was changed.")
+    res["backup"] = str(backup) if backup else ""
 
-        def put_back() -> None:
-            for path, data in saved.items():
-                f = base / path
-                if data is None:
-                    if f.exists():
-                        f.unlink()
-                else:
-                    f.parent.mkdir(parents=True, exist_ok=True)
-                    f.write_bytes(data)
+    def undo(why: str) -> dict:
+        failed = _put_back(base, saved)
+        return _after_undo(base, root, backup, saved, failed, unsent, why, res)
 
+    try:
         tracked = [x for x in touched if x not in p["untracked"]]
         if tracked:
             rc, out = _git(base, "checkout", "HEAD", "--", *tracked)
             if rc:
-                put_back()
-                return dict(res, ok=False, message="Not updated: git couldn't set the files aside: " + str(out)[-300:])
+                return undo("git couldn't set the files aside: " + str(out)[-300:])
         for path in p["untracked"]:
-            try:
-                (base / path).unlink()
-            except FileNotFoundError:
-                pass
-    else:
-        def put_back() -> None:
-            return None
+            err = _remove_file(base / path)
+            if err:
+                return undo(f"{path} couldn't be set aside ({err}).")
+        rc, out = _git(base, "merge", "--ff-only", "--quiet", "@{u}", timeout=300)
+        if rc:
+            return undo("git said: " + str(out)[-400:])
+    except Exception as e:  # noqa: BLE001 - whatever stopped it, put everything back first
+        return undo(f"The update stopped: {e}")
 
-    rc, out = _git(base, "merge", "--ff-only", "--quiet", "@{u}", timeout=300)
-    if rc:
-        put_back()
-        return dict(res, ok=False, message="Not updated; everything is as it was. git said: " + str(out)[-400:])
-
+    # Moved forward: write the merged files (the registry first) and check the registry holds every match.
+    failed: Dict[str, str] = {}
     for path, data in merged.items():
-        f = base / path
-        tmp = f.with_name(f.name + ".updating")
-        tmp.write_bytes(data)
-        os.replace(tmp, f)
+        err = _write_file(base / path, data)
+        if err:
+            failed[path] = err
+    if REGISTRY in merged and REGISTRY not in failed and _read_quiet(base / REGISTRY) != merged[REGISTRY]:
+        failed[REGISTRY] = "it reads back differently"
+    if failed:
+        pending = {path: backup / "merged" / path for path in failed}       # type: ignore[operator]
+        _add_pending(root, base, pending)
+        lost = unsent - _entry_keys(_read_quiet(base / REGISTRY)) if REGISTRY in failed else set()
+        return dict(res, ok=False, updated=True, commits=st["behind"], merged={k: k not in failed for k in merged},
+                    conflicts=conflicts, regenerate=True, failed=list(failed),
+                    pending={k: str(v) for k, v in pending.items()},
+                    message=_loud(failed, lost, backup, "The folder was updated from GitHub, but ") +
+                    " The portal puts them in place itself the next time it starts or updates.")
     if backup:
         _prune_backups(backup.parent)
     regen = bool(p["merge"] or p["regenerate"] or p["local"])
-    msg = f"Updated from GitHub ({st['behind']} new commit{'s' if st['behind'] != 1 else ''}"
+    msg = res["message"] + f"Updated from GitHub ({st['behind']} new commit{'s' if st['behind'] != 1 else ''}"
     msg += f", {st['new_matches']:,} new match{'es' if st['new_matches'] != 1 else ''})." if st["new_matches"] else ")."
     if p["merge"]:
         msg += " Your own unsent work was kept."
@@ -428,3 +479,258 @@ def update(base: Path, backup_root: Optional[Path] = None, fetch: bool = True) -
                 "GitHub; GitHub's version was kept and yours is in the backup folder.")
     return dict(res, updated=True, commits=st["behind"], message=msg, merged={k: True for k in merged},
                 conflicts=conflicts, regenerate=regen, backup=str(backup) if backup else "")
+
+
+# --------------------------------------------------------------------------- #
+# Writing safely: files held open, putting things back, restores left for later (#422)
+# --------------------------------------------------------------------------- #
+
+RESTORE_TRIES = 12           # a file another program holds open is tried again for a few seconds
+RESTORE_WAIT = 0.25
+LOCK_TRIES = 12
+LOCK_WAIT = 0.25
+PENDING = "PENDING_RESTORE.json"      # in the backups folder: copies still to be put in place
+
+
+def _first_things_first(paths) -> List[str]:
+    """The registry first, then the names and the audit log, then the rest: what matters most is written
+    while the chance is best."""
+    rank = {REGISTRY: 0, NAMES: 1, AUDIT: 2}
+    return sorted(paths, key=lambda x: (rank.get(x, 3), x))
+
+
+def _entry_keys(data: Optional[bytes]) -> set:
+    try:
+        reg = json.loads((data or b"{}").decode("utf-8"))
+    except ValueError:
+        return set()
+    entries = reg.get("entries") if isinstance(reg, dict) else None
+    return set(entries) if isinstance(entries, dict) else set()
+
+
+def _read_quiet(path: Path) -> Optional[bytes]:
+    try:
+        return path.read_bytes()
+    except OSError:
+        return None
+
+
+def _save_copy(dst: Path, data: bytes) -> None:
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_bytes(data)
+    if dst.read_bytes() != data:
+        raise OSError(f"the copy of {dst.name} reads back differently")
+
+
+def _write_file(path: Path, data: bytes, tries: Optional[int] = None, wait: Optional[float] = None) -> str:
+    """Write `data` to `path`, trying again for a while if another program holds it open. "" when done (and
+    read back the same), else why not. A finished temporary file replaces the old one; where that is refused
+    (Windows, a file held open without delete sharing) the file is written in place."""
+    tries = RESTORE_TRIES if tries is None else tries
+    wait = RESTORE_WAIT if wait is None else wait
+    why = ""
+    for left in range(tries - 1, -1, -1):
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_name(f"{path.name}.{os.getpid()}.restoring")
+            try:
+                with tmp.open("wb") as fh:
+                    fh.write(data)
+                os.replace(tmp, path)
+            except OSError:
+                try:
+                    tmp.unlink()
+                except OSError:
+                    pass
+                with path.open("wb") as fh:
+                    fh.write(data)
+            if _read_quiet(path) == data:
+                return ""
+            why = "it reads back differently"
+        except OSError as e:
+            why = str(e)
+        if left:
+            time.sleep(wait)
+    return why or "it couldn't be written"
+
+
+def _remove_file(path: Path, tries: Optional[int] = None, wait: Optional[float] = None) -> str:
+    tries = RESTORE_TRIES if tries is None else tries
+    wait = RESTORE_WAIT if wait is None else wait
+    why = ""
+    for left in range(tries - 1, -1, -1):
+        try:
+            path.unlink()
+            return ""
+        except FileNotFoundError:
+            return ""
+        except OSError as e:
+            why = str(e)
+        if left:
+            time.sleep(wait)
+    return why
+
+
+def _held_open(base: Path, paths: List[str]) -> List[str]:
+    """The files among `paths` that can't be opened for writing now (held open by another program), after
+    waiting a little for them. Files that aren't there are fine."""
+    left = [x for x in paths if (base / x).is_file()]
+    for n in range(LOCK_TRIES):
+        busy = []
+        for x in left:
+            try:
+                with (base / x).open("r+b"):
+                    pass
+            except FileNotFoundError:
+                pass
+            except OSError:
+                busy.append(x)
+        if not busy:
+            return []
+        left = busy
+        if n < LOCK_TRIES - 1:
+            time.sleep(LOCK_WAIT)
+    return left
+
+
+def _put_back(base: Path, saved: Dict[str, Optional[bytes]]) -> Dict[str, str]:
+    """Every file as it was before the update, the registry first. Never stops at a file that can't be
+    written: returns {file: why} for those."""
+    failed: Dict[str, str] = {}
+    for path in _first_things_first(saved):
+        data = saved[path]
+        try:
+            err = _remove_file(base / path) if data is None else _write_file(base / path, data)
+        except Exception as e:  # noqa: BLE001 - one file must never stop the others being put back
+            err = str(e) or type(e).__name__
+        if err:
+            failed[path] = err
+    return failed
+
+
+def _after_undo(base: Path, root: Path, backup: Optional[Path], saved: Dict[str, Optional[bytes]],
+                failed: Dict[str, str], unsent: set, why: str, res: dict) -> dict:
+    """The result of an update that was put back: checks the registry against the copy taken first."""
+    if REGISTRY in saved and REGISTRY not in failed and _read_quiet(base / REGISTRY) != saved[REGISTRY]:
+        failed[REGISTRY] = "it reads back differently from your copy"
+    if not failed:
+        return dict(res, ok=False, updated=False, message="Not updated; everything is as it was. " + why)
+    pending = {path: (backup / path if saved.get(path) is not None else None)      # type: ignore[operator]
+               for path in failed}
+    _add_pending(root, base, pending)
+    lost = unsent - _entry_keys(_read_quiet(base / REGISTRY)) if REGISTRY in failed else set()
+    msg = _loud(failed, lost, backup, "The update failed, and ") + (
+        " The portal puts them back itself the next time it starts or updates. Why it failed: " + why)
+    return dict(res, ok=False, updated=False, failed=list(failed),
+                pending={k: str(v) if v else "" for k, v in pending.items()}, message=msg)
+
+
+def _loud(failed: Dict[str, str], lost: set, backup: Optional[Path], start: str) -> str:
+    names = "; ".join(f"{k} ({v})" for k, v in list(failed.items())[:5])
+    msg = (f"{start}{len(failed)} file{'s' if len(failed) != 1 else ''} couldn't be put in place, probably "
+           f"because another program (the portal?) has {'them' if len(failed) != 1 else 'it'} open: {names}. "
+           f"Your copies are in {backup}.")
+    if lost:
+        msg = (f"!!! {REGISTRY} is missing {len(lost)} of your matches that aren't on GitHub yet. They are NOT "
+               f"lost: they are in {backup}. Close the portal and run portal/scripts/update_portal.py (or start "
+               "the portal again) to put them back, and don't submit until it has. !!! " + msg)
+    return msg
+
+
+def _pending_file(root: Path) -> Path:
+    return root / PENDING
+
+
+def _add_pending(root: Path, base: Path, files: Dict[str, Optional[Path]]) -> None:
+    """Remember copies still to be put in place, with what the file held when that failed (to tell whether
+    the portal wrote it again since)."""
+    mark = _pending_file(root)
+    try:
+        cur = json.loads(mark.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        cur = {}
+    todo = cur.get("files") if isinstance(cur.get("files"), dict) else {}
+    for path, copy in files.items():
+        now = _read_quiet(base / path)
+        seen = None
+        if now is not None and copy is not None:
+            seen = copy.parent / (copy.name + ".at_failure")
+            try:
+                seen.write_bytes(now)
+            except OSError:
+                seen = None
+        todo[path] = {"copy": str(copy) if copy else "", "at_failure": str(seen) if seen else "",
+                      "absent": now is None}
+    try:
+        root.mkdir(parents=True, exist_ok=True)
+        mark.write_text(json.dumps({"files": todo}, indent=2), encoding="utf-8")
+    except OSError:
+        pass                 # the message still names the backup folder
+
+
+def finish_pending(base: Path, backup_root: Optional[Path] = None) -> dict:
+    """Put in place the copies an earlier update couldn't (#422). A file written again since (the portal saved
+    a match meanwhile) is merged with the copy, not overwritten: the registry, the names and the audit log entry
+    by entry; any other file is left as it is now (the portal makes those again). {"done", "failed", "message"}."""
+    base = Path(base)
+    mark = _pending_file(_backup_root(base, backup_root))
+    out: dict = {"done": [], "failed": [], "message": ""}
+    try:
+        todo = json.loads(mark.read_text(encoding="utf-8")).get("files") or {}
+    except FileNotFoundError:
+        return out
+    except (OSError, ValueError) as e:
+        out["message"] = f"(An earlier update's note {mark} couldn't be read: {e}.)"
+        return out
+    left: dict = {}
+    for path in _first_things_first(todo):
+        item = todo[path]
+        f = base / path
+        copy = Path(item["copy"]) if item.get("copy") else None
+        at = _read_quiet(Path(item["at_failure"])) if item.get("at_failure") else None
+        now = _read_quiet(f)
+        untouched = (now is None and item.get("absent")) or (at is not None and now == at)
+        err = ""
+        if copy is None:
+            err = _remove_file(f) if untouched else ""
+        else:
+            data = _read_quiet(copy)
+            if data is None:
+                err = f"its copy {copy} is missing"
+            elif untouched or now is None:
+                err = _write_file(f, data)
+            elif path in MERGERS:
+                kind, fn = MERGERS[path]
+                try:
+                    b = json.loads((at or b"null").decode("utf-8"))
+                    o = json.loads(now.decode("utf-8"))
+                    t = json.loads(data.decode("utf-8"))
+                except ValueError as e:
+                    b, o, t = None, None, None
+                    err = f"it couldn't be read ({e})"
+                if not err:
+                    b = b if isinstance(b, kind) else kind()
+                    if isinstance(o, kind) and isinstance(t, kind):
+                        # the copy is "theirs": where both changed an entry, the copy's (the work kept) wins
+                        err = _write_file(f, _dump(fn(b, o, t, [])))
+                    else:
+                        err = "it isn't in the expected form"
+        if err:
+            left[path] = item
+            out["failed"].append(path)
+        else:
+            out["done"].append(path)
+    try:
+        if left:
+            mark.write_text(json.dumps({"files": left}, indent=2), encoding="utf-8")
+        else:
+            mark.unlink()
+    except OSError:
+        pass
+    if out["failed"]:
+        out["message"] = (f"Not updated: an earlier update couldn't put back {', '.join(out['failed'][:5])}, and it "
+                          f"still can't (another program has it open?). The copies are listed in {mark}. Close "
+                          "the portal and try again.")
+    elif out["done"]:
+        out["message"] = f"Put back {len(out['done'])} file(s) an earlier update couldn't: {', '.join(out['done'][:5])}."
+    return out

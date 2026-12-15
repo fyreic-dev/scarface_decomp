@@ -32,7 +32,7 @@ def server():
 
 
 GF_FLAGS = ("gf_missing", "gf_interrupted", "no_blender", "no_ffmpeg", "model_error", "partial_city", "cant_show", "bad_glb",
-            "porting", "no_fog", "update")
+            "porting", "no_fog", "update", "gh_waiting", "gh_token")
 
 
 def reset(lease_sec=900, no_login=False, legacy_claim=False, dme_browser_fail=False, **delays):
@@ -739,6 +739,61 @@ def test_maintainers_push_and_import(page, tmp_path):
     page.wait_for_function("document.getElementById('sd-title').textContent.includes('Submission imported')")
     text = page.text_content("#sd-body")
     assert "Added 1 function from Alice" in text and "core::Bad" in text and "Submit your work" in text
+
+
+def test_github_submissions_are_not_shown_to_contributors(page):
+    """Only a maintainer's page asks about the GitHub issues: a contributor sees no count and no Import."""
+    reset(gh_waiting=2)
+    sign_in(page)
+    page.click("#nav-dashboard")
+    page.wait_for_timeout(300)
+    assert not page.is_visible("#gh-strip") and not calls("/api/github-submissions")
+
+
+def test_github_submissions_hidden_when_github_does_not_answer(page):
+    reset()                                           # gh_waiting None: the portal couldn't read GitHub
+    sign_in(page, user="Founder")
+    page.click("#nav-dashboard")
+    assert wait_for_calls("/api/github-submissions")
+    page.wait_for_timeout(200)
+    assert not page.is_visible("#gh-strip")
+
+
+def test_maintainer_imports_github_submissions_and_gets_the_comments_to_paste(page):
+    """A signed-in maintainer sees how many submissions wait on GitHub and imports them with one press: the PIN
+    the page already has is sent, nothing is typed again. Without a GitHub sign-in the comments are given to
+    paste, each with the file's fingerprint."""
+    reset(gh_waiting=2)
+    sign_in(page, user="Founder", pin="1234")
+    page.click("#nav-dashboard")
+    page.wait_for_selector("#gh-strip", state="visible")
+    assert page.text_content("#gh-strip-count") == "2 submissions"
+    assert "#400 Submission: 3 new matches from Alice0" in page.text_content("#gh-strip-list")
+    assert "comment to paste" in page.text_content("#gh-strip-progress")
+    page.click("#btn-gh-import")
+    page.wait_for_function("document.getElementById('gh-strip-progress').textContent.includes('1 of 3 checked, 1 added (issue 1 of 2)')")
+    assert page.is_disabled("#btn-gh-import")                # in the background, with its progress on the page
+    page.wait_for_function("document.getElementById('sd-title').textContent.includes('Submissions from GitHub imported')")
+    sent = calls("/api/github-import")
+    assert len(sent) == 1 and sent[0][1] == {"user": "Founder", "pin": "1234"}
+    text = page.text_content("#sd-body")
+    assert "Added 4 functions from 2 issues" in text and "#400" in text and "Comment for #401" in text
+    boxes = page.eval_on_selector_all("#sd-body textarea", "els => els.map(e => e.value)")
+    assert len(boxes) == 2 and all("<!-- import_issues.py sha256=" in b for b in boxes)
+    page.click("#sd-actions button")
+    page.wait_for_selector("#gh-strip", state="hidden")      # nothing waits any more
+
+
+def test_maintainer_import_comments_and_closes_with_a_github_sign_in(page):
+    reset(gh_waiting=1, gh_token=True)
+    sign_in(page, user="Founder")
+    page.click("#nav-dashboard")
+    page.wait_for_selector("#btn-gh-import", state="visible")
+    assert page.text_content("#gh-strip-count") == "1 submission"
+    page.click("#btn-gh-import")
+    page.wait_for_function("document.getElementById('sd-title').textContent.includes('Submissions from GitHub imported')")
+    assert "Commented and closed." in page.text_content("#sd-body")
+    assert not page.query_selector("#sd-body textarea")
 
 
 def test_the_ai_key_is_hidden_but_not_a_password_field(page):

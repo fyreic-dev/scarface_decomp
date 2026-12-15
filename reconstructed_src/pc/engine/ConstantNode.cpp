@@ -1,13 +1,46 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ConstantNode.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ConstantNode.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 2 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] ConstantNode::vfunc_04 (0x0048E6F0, 254 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Appends a mode-specific tag and two value words to the output buffer and returns the next write index.
+// ============================================================================
+// bin: pc
+// va: 0x0048E6F0
+// what: Appends a mode-specific tag and two value words to the output buffer and returns the next write index.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" int (__cdecl *DAT_007C1ECC)(int, unsigned short);
+struct C {char pad[16];int m10;float m14;unsigned short m18;unsigned sub_0048E6F0(unsigned short*,unsigned short,int);};
+unsigned C::sub_0048E6F0(unsigned short*p,unsigned short i,int mode) {
+ switch(mode) {
+ case 1:
+ p[i++]=0x45;
+ p[i++]=(unsigned short)((unsigned)(int)m14>>16);
+ p[i++]=(unsigned short)m14;
+ break;
+ case 2:
+ p[i++]=0x46;
+ p[i++]=0;
+ p[i++]=m18;
+ break;
+ case 3:
+ p[i++]=0x49;
+ unsigned r=DAT_007C1ECC(m10,i);
+ p[i++]=(unsigned short)(r>>16);
+ p[i++]=(unsigned short)r;
+ break;
+ }
+ return i;
+}
 
 // ============================================================================
 // [VERIFIED] ConstantNode::vfunc_03 (0x0048FBA0, 134 B)

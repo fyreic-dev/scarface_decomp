@@ -159,6 +159,17 @@ def _env(bin_dir: Path, include_dirs: Sequence[Path]) -> dict:
     return env
 
 
+def _private_temp(env: dict, tmp_path: Path) -> dict:
+    """cl.exe writes its scratch files (_CL_xxxxxxxx) to TMP. wibo looks a file name up by listing its folder,
+    so a shared /tmp with thousands of entries made every compile 5 to 7 times slower (0.17 s against
+    0.023 s for a small function); a folder of the compile's own costs nothing. The object is the same."""
+    if os.name != "nt" and _wibo():
+        t = tmp_path / "cltmp"
+        t.mkdir(exist_ok=True)
+        env = dict(env, TMP=str(t), TEMP=str(t))
+    return env
+
+
 @dataclass
 class CompileResult:
     ok: bool
@@ -194,6 +205,7 @@ def compile_cpp(cpp_code: str, flags: str, include_dirs: Optional[Sequence[Path]
         src = tmp_path / "candidate.cpp"
         obj = tmp_path / "candidate.obj"
         src.write_text(cpp_code, encoding="utf-8")
+        env = _private_temp(env, tmp_path)
         base = runner + ["/nologo"] + flags.split()
         try:
             # Compile first: a failing /E run can hang under Wine, and errors are reported faster this way.
@@ -212,6 +224,115 @@ def compile_cpp(cpp_code: str, flags: str, include_dirs: Optional[Sequence[Path]
         except subprocess.TimeoutExpired:
             return CompileResult(False, error=f"cl.exe did not finish within {timeout} s (template recursion or a huge translation unit?).")
         return CompileResult(True, obj=obj.read_bytes())
+
+
+BATCH_STEM = "sfbatch_"
+_REFUSED_FLAGS = ("/fo", "/fe", "/fa", "/fd", "/fp", "/fr", "/yc", "/yu", "/i", "/fi", "/d")
+
+
+def _batch_name(i: int) -> str:
+    return f"{BATCH_STEM}{i:04d}"
+
+
+def compile_many(codes: Sequence[str], flags: str, include_dirs: Optional[Sequence[Path]] = None,
+                 bin_dir: Optional[Path] = None, timeout: int = COMPILE_TIMEOUT_SEC,
+                 jobs: int = 1) -> List[CompileResult]:
+    """compile_cpp for many translation units with few cl.exe starts: one `cl /c` over all the files and one
+    `cl /P` (the same text as `/E`, written to one .i file per source) over those that compiled, in up to
+    `jobs` groups at once. Each source is still its own translation unit, so its object is the one a lone
+    compile gives. Every result equals compile_cpp's for the same text: whatever is not a clean success here
+    (a compile error, a policy finding, a timeout, a source that spells its own file name through __FILE__)
+    is done again alone by compile_cpp, so errors read exactly as they always do."""
+    out: List[Optional[CompileResult]] = [None] * len(codes)
+    bin_dir = bin_dir or find_msvc71_bin()
+    if not bin_dir or any(f.lower().startswith(_REFUSED_FLAGS) for f in flags.split()):
+        alone = list(range(len(codes)))
+    else:
+        alone = [i for i, c in enumerate(codes) if check_genuine_cpp(c)]
+    rest = [i for i in range(len(codes)) if i not in set(alone)]
+    if len(rest) == 1:
+        alone, rest = alone + rest, []
+    if rest:
+        jobs = max(1, min(jobs, len(rest) // 2 or 1))
+        groups = [rest[k::jobs] for k in range(jobs)]
+        if jobs == 1:
+            done = [_compile_group([codes[i] for i in groups[0]], flags, include_dirs, bin_dir, timeout)]
+        else:
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(jobs) as ex:
+                done = list(ex.map(lambda g: _compile_group([codes[i] for i in g], flags, include_dirs, bin_dir,
+                                                            timeout), groups))
+        for g, res in zip(groups, done):
+            for i, r in zip(g, res):
+                if r is None:
+                    alone.append(i)
+                else:
+                    out[i] = r
+    for i in sorted(alone):
+        out[i] = compile_cpp(codes[i], flags, include_dirs=include_dirs, bin_dir=bin_dir, timeout=timeout)
+    return out  # type: ignore[return-value]
+
+
+def _compile_group(codes: Sequence[str], flags: str, include_dirs: Optional[Sequence[Path]], bin_dir: Path,
+                   timeout: int) -> List[Optional[CompileResult]]:
+    """One batch: the clean successes, and None for each source that compile_cpp has to do alone."""
+    res: List[Optional[CompileResult]] = [None] * len(codes)
+    include_dirs = [Path(d) for d in (include_dirs if include_dirs is not None else [ROOT / "reconstructed_src" / "include"])]
+    project_dirs = list(include_dirs)
+    std_inc = bin_dir.parent / "include"
+    if (std_inc / "stddef.h").exists() and std_inc not in include_dirs:
+        include_dirs.append(std_inc)
+    runner = _runner(bin_dir)
+    env = _env(bin_dir, include_dirs)
+    with tempfile.TemporaryDirectory(prefix="sfb_") as tmp:
+        tmp_path = Path(tmp)
+        for i, c in enumerate(codes):
+            (tmp_path / (_batch_name(i) + ".cpp")).write_text(c, encoding="utf-8")
+        env = _private_temp(env, tmp_path)
+        base = runner + ["/nologo"] + flags.split()
+        todo = list(range(len(codes)))
+        compiled: List[int] = []
+        try:
+            for _round in range(2):
+                if len(todo) < 2:
+                    break
+                rc, o, e = _run_cl(base + ["/c"] + [_batch_name(i) + ".cpp" for i in todo], tmp_path, env,
+                                   timeout * len(todo))
+                made = [i for i in todo if (tmp_path / (_batch_name(i) + ".obj")).exists()]
+                if rc == 0 and len(made) == len(todo):
+                    compiled = made
+                    break
+                # cl reads every file before it writes any object, so one bad file can leave none at all:
+                # the files an error names go alone, and the others try once more together.
+                text = (o + e).decode("latin-1", "replace")
+                bad = {i for i in todo if re.search(re.escape(_batch_name(i)) + r"\.cpp\(\d+\) : (?:fatal )?error", text)}
+                for i in made:
+                    (tmp_path / (_batch_name(i) + ".obj")).unlink()
+                if not bad:
+                    break
+                todo = [i for i in todo if i not in bad]
+            if compiled:
+                rc, o, e = _run_cl(base + ["/P"] + [_batch_name(i) + ".cpp" for i in compiled], tmp_path, env,
+                                   timeout * len(compiled))
+                if rc != 0:
+                    return res
+        except subprocess.TimeoutExpired:
+            return res
+        user_paths = [str(tmp_path), _compiler_path(tmp_path)] + [str(d) for d in project_dirs] + \
+            [_compiler_path(d) for d in project_dirs]
+        for i in compiled:
+            name = _batch_name(i)
+            pre, obj = tmp_path / (name + ".i"), tmp_path / (name + ".obj")
+            if not pre.exists() or not obj.exists():
+                continue
+            pp_text = pre.read_bytes().decode("latin-1", "replace")
+            # __FILE__ would spell this batch's file name where a lone compile has candidate.cpp
+            if any(f'{name}.cpp"' in ln and not ln.lstrip().startswith("#line") for ln in pp_text.splitlines()):
+                continue
+            if check_preprocessed(pp_text, user_paths=[name + ".cpp"] + user_paths):
+                continue
+            res[i] = CompileResult(True, obj=obj.read_bytes())
+    return res
 
 
 _FATAL_RE = re.compile(rb"\) : fatal error C\d{4}|^cl : Command line error", re.M)
@@ -1758,13 +1879,42 @@ def verify_submission(cpp_code: str, target: bytes, flags: str, match_substr: st
         return ltcg_verify.verify_ltcg(cpp_code, target, flags, match_substr, fn_va=fn_va, image=image,
                                        known_symbols=known_symbols, include_dirs=include_dirs, bin_dir=bin_dir,
                                        known_names=known_names)
+    lost = _lost(target, fn_va, image)
+    if lost:
+        return lost
+    cr = compile_cpp(cpp_code, flags, include_dirs=include_dirs, bin_dir=bin_dir)
+    return _verify_compiled(cr, target, match_substr, fn_va, image, known_symbols, known_names)
+
+
+def verify_many(codes: Sequence[str], target: bytes, flags: str, match_substr: str = "",
+                fn_va: Optional[int] = None, image=None, known_symbols: Optional[Dict[str, int]] = None,
+                include_dirs: Optional[Sequence[Path]] = None, bin_dir: Optional[Path] = None,
+                known_names: Optional[Dict[str, int]] = None, jobs: int = 1) -> List[dict]:
+    """verify_submission for many sources against one function, compiled together (compile_many). Each
+    result is the one verify_submission gives for that source alone."""
+    if "/GL" in flags.split():
+        return [verify_submission(c, target, flags, match_substr, fn_va=fn_va, image=image,
+                                  known_symbols=known_symbols, include_dirs=include_dirs, bin_dir=bin_dir,
+                                  known_names=known_names) for c in codes]
+    lost = _lost(target, fn_va, image)
+    if lost:
+        return [dict(lost) for _ in codes]
+    crs = compile_many(codes, flags, include_dirs=include_dirs, bin_dir=bin_dir, jobs=jobs)
+    return [_verify_compiled(cr, target, match_substr, fn_va, image, known_symbols, known_names) for cr in crs]
+
+
+def _lost(target: bytes, fn_va: Optional[int], image) -> Optional[dict]:
     lost = image.unrestored_in(fn_va, len(target)) if fn_va is not None and hasattr(image, "unrestored_in") else []
     if lost:
         return {"ok": False, "compiler_error":
                 f"0x{fn_va:08X} cannot be checked: at 0x{lost[0]:08X} the protection-removed copy holds a call or an "
                 "address of its own in place of the game's bytes, and the official file is encrypted there "
                 "(docs/GAME_VERSIONS.md)."}
-    cr = compile_cpp(cpp_code, flags, include_dirs=include_dirs, bin_dir=bin_dir)
+    return None
+
+
+def _verify_compiled(cr: CompileResult, target: bytes, match_substr: str, fn_va: Optional[int], image,
+                     known_symbols: Optional[Dict[str, int]], known_names: Optional[Dict[str, int]]) -> dict:
     if not cr.ok:
         return {"ok": False, "compiler_error": cr.error, "policy_violation": cr.policy_violation}
     try:

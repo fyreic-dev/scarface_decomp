@@ -145,6 +145,11 @@
     .submit-strip[hidden] { display: none; }
     .submit-strip p { font-size: 0.92rem; color: var(--text-secondary); max-width: 60em; }
     .submit-strip strong { color: var(--text); }
+    .gh-strip { margin: 0 0 14px; }
+    .gh-strip ul { list-style: none; margin: 4px 0 0; padding: 0; font-size: 0.84rem; color: var(--muted); }
+    .gh-strip ul a { color: var(--text-secondary); }
+    .gh-strip .gh-progress { display: block; margin-top: 4px; font-size: 0.84rem; color: var(--muted); }
+    .gh-comment { width: 100%; min-height: 120px; margin-top: 6px; font-family: var(--mono, monospace); font-size: 0.78rem; background: var(--bg, #000); color: var(--text); border: 1px solid var(--border); border-radius: 2px; padding: 6px; }
     .sd-dialog { margin: auto; width: min(560px, calc(100vw - 32px)); background: var(--bg-card); color: var(--text); border: 1px solid var(--border); border-top: 3px solid var(--blood); border-radius: 2px; padding: 24px 26px 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6); }
     .sd-dialog::backdrop { background: rgba(0, 0, 0, 0.65); }
     .sd-title { font-family: var(--serif); font-weight: 400; font-size: 1.15rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); margin-bottom: 12px; }
@@ -1006,6 +1011,16 @@
               <button type="button" class="btn" onclick="startQuickOne()">Start with a quick one</button>
               <button type="button" class="btn" onclick="switchView('how')">How it works</button>
             </div>
+          </div>
+
+          <div class="submit-strip gh-strip" id="gh-strip" hidden>
+            <div>
+              <p><strong id="gh-strip-count">Submissions</strong> waiting on GitHub. Import compiles every function again
+                and keeps only exact matches, credited to whoever made them.</p>
+              <ul id="gh-strip-list"></ul>
+              <span class="gh-progress" id="gh-strip-progress" role="status"></span>
+            </div>
+            <button type="button" class="btn primary" id="btn-gh-import" onclick="importFromGithub()">Import</button>
           </div>
 
           <div class="card" id="you-card">
@@ -4456,6 +4471,137 @@
     $('submit-strip-count').textContent = matchesText(n);
     $('submit-strip-verb').textContent = n === 1 ? 'is' : 'are';
     $('btn-import').hidden = !isMaintainer();
+    watchGithubSubmissions();
+  }
+
+  /* Submissions waiting on GitHub (maintainers only). The portal reads the open "Submission" issues when this
+   * page first asks and every ten minutes after (portal/scripts/import_issues.py); GitHub not answering just
+   * hides the strip. Import runs the same import as Import a submission for every waiting file, in the
+   * background, with the handle and PIN this page already has, then comments on each issue and closes it, or,
+   * without a GitHub sign-in on that computer, gives the comment to paste. */
+  const GH = { timer: null, polling: false, importing: false };
+  const GH_POLL_MS = 60 * 1000;
+
+  function watchGithubSubmissions() {
+    const strip = $('gh-strip');
+    if (!strip) return;
+    if (!isMaintainer()) {
+      strip.hidden = true;
+      if (GH.timer) clearTimeout(GH.timer);
+      GH.timer = null;
+      GH.polling = false;
+      return;
+    }
+    if (!GH.polling) { GH.polling = true; pollGithubSubmissions(); }
+  }
+
+  async function pollGithubSubmissions() {
+    if (GH.timer) { clearTimeout(GH.timer); GH.timer = null; }
+    if (!isMaintainer()) { GH.polling = false; return; }
+    let info = null;
+    try { info = await apiFetchJson('/api/github-submissions'); } catch (e) { info = null; }
+    renderGithubSubmissions(info);
+    const imp = (info && info['import']) || {};
+    const soon = info && info.ok && !info.off && (imp.running || info.checking || !info.checked);
+    if (GH.polling) GH.timer = setTimeout(pollGithubSubmissions, soon ? 1500 : GH_POLL_MS);
+  }
+
+  function renderGithubSubmissions(info) {
+    const strip = $('gh-strip');
+    const imp = (info && info['import']) || {};
+    const n = info && info.ok && info.available ? Number(info.waiting) || 0 : 0;
+    if (GH.importing && info && info.ok && !imp.running) {       // the import this page started has finished
+      GH.importing = false;
+      showGithubImportResults(imp);
+      refreshSideState();
+      if (typeof loadQueuePage === 'function') loadQueuePage();
+    }
+    strip.hidden = !isMaintainer() || !(n > 0 || imp.running || GH.importing);
+    $('gh-strip-count').textContent = fmtInt(n) + ' submission' + (n === 1 ? '' : 's');
+    const list = $('gh-strip-list');
+    list.innerHTML = '';
+    ((info && info.issues) || []).slice(0, 8).forEach((i) => {
+      const li = el('li');
+      const a = el('a', '#' + i.number + ' ' + i.title);
+      a.href = i.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      li.append(a, ' from ' + i.user);
+      list.appendChild(li);
+    });
+    const btn = $('btn-gh-import');
+    btn.disabled = !!imp.running;
+    btn.textContent = imp.running ? 'Importing…' : 'Import';
+    let prog = '';
+    if (imp.running) {
+      prog = imp.phase || 'Importing';
+      if (imp.file && imp.file.total) prog += ': ' + fmtInt(imp.file.done) + ' of ' + fmtInt(imp.file.total) + ' checked, ' + fmtInt(imp.file.added) + ' added';
+      if (imp.issues_total) prog += ' (issue ' + fmtInt(Math.min(imp.issues_done + 1, imp.issues_total)) + ' of ' + fmtInt(imp.issues_total) + ')';
+    } else if (info && info.ok && info.available && n && !info.can_comment) {
+      prog = 'No GitHub sign-in on this computer: you will get each issue\'s comment to paste.';
+    }
+    $('gh-strip-progress').textContent = prog;
+  }
+
+  async function importFromGithub() {
+    const btn = $('btn-gh-import');
+    if (btn.disabled || !isMaintainer()) return;
+    btn.disabled = true;
+    btn.textContent = 'Starting…';
+    let res;
+    try {
+      res = await postJson('/api/github-import', creds());
+    } catch (e) {
+      res = { ok: false, error: 'Error: ' + e.message };
+    }
+    if (!res.ok) {
+      btn.disabled = false;
+      btn.textContent = 'Import';
+      if (/PIN/.test(String(res.error || ''))) signOutAfterAuthError(res.error);
+      showDialog('Could not import', [res.error || 'Import failed.']);
+      return;
+    }
+    GH.importing = true;
+    toast('Importing the submissions from GitHub in the background…', 'info');
+    pollGithubSubmissions();
+  }
+
+  function showGithubImportResults(imp) {
+    if (imp.error) { showDialog('Could not import', [imp.error]); return; }
+    const results = imp.results || [];
+    if (!results.length) { showDialog('Nothing to import', ['No open submission issue has a file attached.']); return; }
+    const parts = ['Added ' + fmtInt(imp.added || 0) + ' function' + (imp.added === 1 ? '' : 's') + ' from ' + fmtInt(results.length) + ' issue' + (results.length === 1 ? '' : 's') + ', each compiled again and credited to whoever made it.'];
+    const toPaste = [];
+    results.forEach((r) => {
+      const p = el('p');
+      const a = el('a', '#' + r.number);
+      a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      const said = (r.files || []).map((f) => {
+        if (f.status === 'imported') return f.name + ': ' + fmtInt(f.added) + ' of ' + fmtInt(f.matches) + ' added' + (f.failed ? ', ' + fmtInt(f.failed) + ' did not match' : '');
+        if (f.status === 'done') return f.name + ': imported before';
+        return f.name + ': not imported (' + (f.why || f.status) + ')';
+      });
+      p.append(a, ' (' + r.user + '): ' + said.join('; ') + '.' + (r.closed ? ' Commented and closed.' : '') + (r.close_error ? ' ' + r.close_error : ''));
+      parts.push(p);
+      (r.files || []).forEach((f) => { if (f.comment) toPaste.push({ issue: r, file: f }); });
+    });
+    toPaste.forEach((x) => {
+      const p = el('p', x.file.comment_error ? x.file.comment_error + ' ' : '', 'small');
+      const a = el('a', 'Comment for #' + x.issue.number);
+      a.href = x.issue.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      p.append(a, ' (paste it there, then close the issue):');
+      const box = el('textarea', undefined, 'gh-comment');
+      box.readOnly = true;
+      box.value = x.file.comment;
+      const copy = el('button', 'Copy', 'btn-sm');
+      copy.type = 'button';
+      copy.addEventListener('click', () => {
+        box.select();
+        if (navigator.clipboard) navigator.clipboard.writeText(box.value).then(() => toast('Copied.', 'ok'), () => document.execCommand('copy'));
+        else document.execCommand('copy');
+      });
+      parts.push(p, box, copy);
+    });
+    if (imp.added) parts.push('Press Submit your work to send them to GitHub.');
+    showDialog('Submissions from GitHub imported', parts);
   }
 
   function el(tag, text, cls) {

@@ -86,8 +86,13 @@ submission** (under it, shown to maintainers only): every function in the file i
 matches are added, credited to whoever made them, and a list shows what did not match. Then press Submit your
 work to push them.
 
-Submissions posted as GitHub issues ("Submission: ..." with the file attached) can be imported all at once:
-`python portal/scripts/import_issues.py` lists them and what is in each (nothing changes), and with the portal
+Submissions posted as GitHub issues ("Submission: ..." with the file attached) can be imported all at once.
+Signed in as a maintainer, the portal's dashboard says how many are waiting on GitHub (checked when the page
+opens and every ten minutes; hidden when GitHub can't be reached) and its **Import** button imports them all in
+the background, with progress, without asking for the PIN again. With a GitHub sign-in on that computer
+(`gh auth login`, or `GITHUB_TOKEN`) it then comments on each issue with what was added and closes it; without
+one it shows each comment for you to paste. It doesn't run while the portal is updating itself. The same from the
+command line: `python portal/scripts/import_issues.py` lists them and what is in each (nothing changes), and with the portal
 running `python portal/scripts/import_issues.py --import --comment` imports each file through the same route as
 the button, then says on each issue what was added and what was not. A file it has commented on is skipped
 next time. It does not push: press Submit your work afterwards, as after the button.
@@ -145,7 +150,15 @@ It stops and changes nothing when it can't do this safely, and tells you why:
 - you edited a file by hand that GitHub changed too (the portal names it: save your copy, then run
   `git pull`);
 - your folder has commits GitHub doesn't have;
-- GitHub can't be reached (it tries again later).
+- GitHub can't be reached (it tries again later);
+- another program (the portal, an editor, a virus scanner) has a file open that it would replace. Run
+  `update_portal.py` with the portal closed, or use the portal's **Update** button: run by hand while the
+  portal is running, it doesn't update.
+
+If git stops partway, every file is put back as it was, your registry first, and the registry is checked
+against the copy taken before. A file that can't be put back (still held open) is named, with where its copy
+is, and the portal puts it back itself the next time it starts or updates. Your unsent matches are never
+dropped: if an update would lose any of them, it stops before changing anything.
 
 To update by hand, or just to see whether there is anything new:
 
