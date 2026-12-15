@@ -105,6 +105,29 @@ def test_a_frame_pointer_and_a_jump_means_the_arguments_are_handed_on(tmp_path):
     assert "vfunc_01(int a1)" in cpp and "sub_00011100(a1);" in cpp
 
 
+def test_a_mid_function_sub_is_a_temp_region_whose_address_can_be_stored(tmp_path):
+    """sub esp,8; ...; call; push ebx; sub esp,0x10; mov [esp+0x14], esp: the mid-function sub is a
+    compiler temp region, and storing esp into a frame local is its address, not a 0 placeholder
+    (issue #435 3.2, the 0x0052D3D0 shape)."""
+    code = (bytes.fromhex("83 EC 08 8B 44 24 0C 50") + call(0x08, OTHER)
+            + bytes.fromhex("83 C4 04 53 83 EC 10 89 64 24 14 89 DC 6A 09 53") + call(0x1D, OTHER)
+            + bytes.fromhex("83 C4 08 83 C4 10 5B 83 C4 08 C3"))
+    img = image_with(tmp_path, code)
+    variants = DS.synthesize_all("sub_00011000", f"0x{FN:08X}", code, DS.disassemble(code),
+                                 relocs=D.find_relocations(code, FN, img))
+    with_temp = [v for v in variants if "&local_1C" in v]
+    assert with_temp, variants[0]
+    cpp = with_temp[0]
+    assert "local_8 = 0" not in cpp, cpp
+    res = {}
+    for flags in MV.flag_options("xb", FLAGS, code):
+        res = MV.verify_submission(cpp, code, flags, "", fn_va=FN, image=img)
+        assert res.get("ok"), res.get("compiler_error")
+        if res["is_exact"]:
+            break
+    assert res.get("ok"), res.get("compiler_error") or res.get("error")
+
+
 def test_a_com_call_is_a_stdcall_virtual_without_this_as_an_argument(tmp_path):
     code = CASES["Com::vfunc_01"]
     cpp = starter(image_with(tmp_path, code), code, "Com::vfunc_01")

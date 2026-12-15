@@ -1259,6 +1259,8 @@ class Lifter:
         self.locals: Dict[str, str] = {}
         self.local_addr: Set[str] = set()       # locals whose address is taken (lea)
         self.local_direct: Set[str] = set()     # locals read or written as values
+        self.temp_slots: Set[int] = set()       # slots created by a mid-function sub esp (a compiler temp region)
+        self.temp_regions: List[Tuple[int, int]] = []  # (base slot, size) of live temp regions, innermost last
         self.arg_types: Dict[int, str] = {}
         self.max_arg = 0
         self.temps = 0
@@ -1785,6 +1787,13 @@ class Lifter:
                 self.pushes[k] = (ps, self.define(pe))
 
     def get_reg(self, op: Reg) -> E:
+        if op.parent == "esp" and op.size == 4 and getattr(self, "temp_esp", False) \
+                and self.temp_regions and self.temp_regions[-1][0] < 0:
+            # esp itself, right after the sub that made the temp: the temp's address
+            # (`mov ebx, esp` in 0x0052D3D0), not an unfollowed register.
+            name = f"local_{-self.temp_regions[-1][0]:X}"
+            self.locals.setdefault(name, "int")
+            return AddrOf(Local(name))
         v = self.reg.get(op.parent)
         if isinstance(v, Var) and op.parent in self.var_val and self.var_val[op.parent] is not None:
             v = self.var_val[op.parent]
@@ -1966,6 +1975,13 @@ class Lifter:
                     self.fields.pop(0)
                 self.globals.pop(val.sym, None)
                 return True
+            if isinstance(val, Unknown) and val.what == "esp" and getattr(self, "temp_esp", False) \
+                    and self.temp_regions and self.temp_regions[-1][0] < 0:
+                # `mov [slot], esp` inside a mid-function temp region: the address of the temp,
+                # not the old = 0 placeholder for an unfollowed register (issue #435 3.2).
+                name = f"local_{-self.temp_regions[-1][0]:X}"
+                self.locals.setdefault(name, "int")
+                val = AddrOf(Local(name))
             t = val.t(self)
             kind = t if t in ("float", "double") else self.kind_for(op.size, None)
             if op.size == 1 and (t == "bool" or (isinstance(val, Num) and val.v in (0, 1))):
@@ -2582,7 +2598,12 @@ class Lifter:
         if mn in ("sub", "add") and isinstance(ops[1], Imm):
             n = s32(ops[1].value)
             if mn == "sub":
-                if not self.prologue and (self.pushes or self.calls_made):
+                if not self.prologue and (self.pushes or self.calls_made or self.locals):
+                    base = -(self.depth + n)
+                    for k in range(4, n + 1, 4):
+                        self.temp_slots.add(-(self.depth + k))
+                    if n >= 4:
+                        self.temp_regions.append((base, n, self.depth + n))
                     for _ in range(n // 4):
                         self.depth += 4
                         self.pushes.append((-self.depth, Num(0)))
@@ -2594,6 +2615,8 @@ class Lifter:
             self.depth -= n
             while self.pushes and self.pushes[-1][0] < -self.depth:
                 self.pushes.pop()
+            while self.temp_regions and -self.depth >= self.temp_regions[-1][0] + self.temp_regions[-1][1]:
+                self.temp_regions.pop()
             return True
         if mn == "and":
             self.stack_ok = False
@@ -4100,6 +4123,13 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
                     out.append(code)
             except Exception:
                 pass
+    for flip in (False, True):
+        try:
+            code = synthesize(symbol, va_label, target, disasm, relocs, flip_value=flip, temp_esp=True)
+            if code not in out:
+                out.append(code)
+        except Exception:
+            continue
     if out and "    switch (" in out[0]:
         try:                                # the switch with its cases as gotos, as before
             code = synthesize(symbol, va_label, target, disasm, relocs, switch_goto=True)
@@ -4371,7 +4401,7 @@ def member_order(cpp: str) -> str:
 def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str], relocs=None,
                flip_value: bool = False, pass_this: bool = False, switch_goto: bool = False,
                ctor_inits: bool = False, base_stores: bool = False, real_ctors: bool = False,
-               use_shapes: bool = False) -> str:
+               use_shapes: bool = False, temp_esp: bool = False) -> str:
     m = re.search(r"0x([0-9A-Fa-f]+)", va_label or "")
     va = int(m.group(1), 16) if m else None
     thunk = adjustor_thunk(target, va)
@@ -4396,6 +4426,7 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
         lf.base_stores = base_stores
         lf.real_ctors = real_ctors
         lf.use_shapes = use_shapes
+        lf.temp_esp = temp_esp
         lf.game = game
         lf.eh = eh_frame_for(lf.game, va)
         lf.has_vptr = lf.own_slot is not None
