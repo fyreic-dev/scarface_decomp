@@ -3947,7 +3947,100 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
             got = getter_reading(base)
             if got and got not in out:
                 out.append(got)
+        vector = vector_return_reading(out[0], disasm)
+        if vector and vector not in out:
+            out.append(vector)
     return out
+
+
+def forward_float_returns(lf: Lifter) -> None:
+    """A call immediately followed by ret can leave the result on the x87 stack.
+    Require an independent float exit and a single direct use of the callee."""
+    stmts = lf.stmts
+    # The separate use_shapes readings trust the matched callee's declaration.
+    if getattr(lf, "use_shapes", False):
+        return
+    floats = [s.fval for s in stmts if isinstance(s, SRet) and s.fval is not None]
+    if not floats or any(v.t(lf) != "float" for v in floats):
+        return
+    calls = [s.value.callee for s in stmts if isinstance(s, SDef) and isinstance(s.value, Call)]
+    for st, ret in zip(stmts, stmts[1:]):
+        if not (isinstance(st, SDef) and isinstance(st.value, Call)
+                and isinstance(ret, SRet) and ret.fval is None):
+            continue
+        if ret.val is not None:
+            continue
+        call = st.value
+        callee = call.callee
+        if (callee.kind != "func" or callee.variadic or calls.count(callee) != 1
+                or len(callee.arg_types or []) != len(call.args) or callee.ret_hint != "int"):
+            continue
+        # A pushed argument can be identified as float by a later fld on a different path.
+        types = ["float" if isinstance(a, Arg) and a.t(lf) == "float" else t
+                 for a, t in zip(call.args, callee.arg_types or [])]
+        callee.arg_types = types
+        callee.overloads = [types]
+        callee.ret_hint = "float"
+        ret.val, ret.fval = None, Temp(st)
+
+
+def vector_return_reading(cpp: str, disasm: Sequence[str]) -> Optional[str]:
+    """Try an inlined three-float constructor when the final x87 stores fill
+    a hidden return slot. Keep the explicit output-pointer reading too."""
+    if "*(float*)a1 = " not in cpp or not cpp.endswith("    return a1;\n}\n"):
+        return None
+    ops = [line.split("|")[-1].strip() for line in disasm]
+    if ops[-4:-1] != ["fstp dword ptr [eax]", "fstp dword ptr [eax+0x4]", "fstp dword ptr [eax+0x8]"]:
+        return None
+    sig = re.search(r"^int (__cdecl |\w+::)(\w+)\(int a1, (int a2|int a2, float a3|float a2, int a3)\)\n\{\n",
+                    cpp, re.M)
+    if not sig:
+        return None
+    scope, name, args = sig.groups()
+    member = scope != "__cdecl "
+    if member != (args == "int a2") or ops[-1] != ("ret 8" if member else "ret"):
+        return None
+    vec, scalar = ("a2", "a3") if args.startswith("int") else ("a3", "a2")
+    body = cpp[sig.end():].splitlines()[:-2]
+    setup = ""
+    if len(body) == 4 and not member:
+        # fst preserves the quotient on the x87 stack for z, then x and y
+        # reload the new scalar. Do not divide by the updated scalar again.
+        div = re.fullmatch(rf"    {scalar} = (DAT_[0-9A-F]+ / {scalar});", body[0])
+        slot = "0xc" if scalar == "a3" else "0x8"
+        if not div or f"fst dword ptr [esp+{slot}]" not in ops or sum(op.startswith("fdiv") for op in ops) != 1:
+            return None
+        setup = body.pop(0) + "\n"
+        body[2] = body[2].replace("(" + div[1] + ")", scalar)
+    if len(body) != 3:
+        return None
+    exprs = []
+    for line, component, offset in zip(body, "xyz", (0, 4, 8)):
+        addr = f"*(float*)({{}} + {offset})" if offset else "*(float*){}"
+        lhs = "    " + addr.format("a1") + " = "
+        if not line.startswith(lhs) or not line.endswith(";"):
+            return None
+        rhs = line[len(lhs):-1].replace(addr.format(vec), "v." + component)
+        other = f"m_Field{offset:02X}" if member else scalar
+        terms = rhs.split()
+        if (len(terms) != 3 or terms[1] not in ("+", "-", "*", "/")
+                or {terms[0], terms[2]} != {other, "v." + component}):
+            return None
+        exprs.append(rhs)
+    params = args.replace("int " + vec, "const Vector3& v")
+    prefix = cpp[:sig.start()]
+    if member:
+        decl = f"int {name}(int a1, {args});"
+        if prefix.count(decl) != 1:
+            return None
+        prefix = prefix.replace(decl, f"Vector3 {name}({params});")
+    struct = ("struct Vector3\n{\n    float x, y, z;\n"
+              "    Vector3(float a, float b, float c) : x(a), y(b), z(c) {}\n};\n\n")
+    pos = prefix.find("class " + scope[:-2] + "\n") if member else len(prefix)
+    if pos < 0 or "Vector3" in cpp:
+        return None
+    return (prefix[:pos] + struct + prefix[pos:] + f"Vector3 {scope}{name}({params})\n{{\n"
+            + setup + "    return Vector3(" + ", ".join(exprs) + ");\n}\n")
 
 
 def getter_reading(cpp: str) -> Optional[str]:
@@ -4365,6 +4458,7 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
     if is_method:
         lf.cls_ref = (cls if not tmpl else f"{cls}<{', '.join(tmpl[1])}>")
     stmts = lf.stmts
+    forward_float_returns(lf)
     inline_temps(stmts)
 
     def note_whole(ss):
