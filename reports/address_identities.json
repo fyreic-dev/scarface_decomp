@@ -1,0 +1,21 @@
+{
+  "schema": "scarface_address_identities_v1",
+  "note": "Functions the compiled code calls by a fixed decorated name that the game has at more than one address, or that names.json cannot carry (one name, two addresses). Each record ties one exact decorated name to one address of one game file, and holds only while the bytes there have the recorded size and sha256 (portal/tools/msvc_verify.py identity_vouches; issue #420). No record renames anything: 0x006E9810 keeps its names.json name.",
+  "identities": [
+    {"file": "Scarface.exe", "va": "0x0043CE00", "decorated": "??2@YAPAXI@Z", "size": 20,
+     "sha256": "7d01b1338a3723684eaa381834d52481560833756d92369377464b6bed4143e5",
+     "why": "OperatorNew (names.json): what every `new` of the game calls (81 call sites)."},
+    {"file": "Scarface.exe", "va": "0x006E97D0", "decorated": "??2@YAPAXI@Z", "size": 5,
+     "sha256": "14a1138e774bdfaa6c88624b87d0ab9bd5beb38787abcb19abb68e4d9b5ec3ff",
+     "why": "OperatorNew_Lib (names.json): `jmp 0x0043CE00`, the engine libraries' own operator new, called by their `new` (5 call sites)."},
+    {"file": "Scarface.exe", "va": "0x0043CE70", "decorated": "??3@YAXPAX@Z", "size": 18,
+     "sha256": "e9a61c5e8772e94f529030ac1c50665ca2f22cd4e5393c47b29c176c345d6fbc",
+     "why": "OperatorDelete (names.json): what every `delete` of the game calls (6 call sites, 106 in exception frames)."},
+    {"file": "Scarface.exe", "va": "0x006E9810", "decorated": "??3@YAXPAX@Z", "size": 5,
+     "sha256": "34778d0a1cdef34033c9d0385b4454ece381245ee27feff045c935fec48c4cc0",
+     "why": "`jmp 0x0043CE70`: the engine libraries' operator delete (24 references in exception frames). The same entry point is also content::LoadRequest::~LoadRequest (names.json; the linker folded the two), so it is not renamed."},
+    {"file": "Scarface.exe", "va": "0x0043CE70", "decorated": "??_V@YAXPAX@Z", "size": 18,
+     "sha256": "e9a61c5e8772e94f529030ac1c50665ca2f22cd4e5393c47b29c176c345d6fbc",
+     "why": "The game has no array operators of its own: every `delete[]` calls OperatorDelete (docs/COMPILER_NOTES.md, round 2), so a source that declares operator delete[] calls this (5 call sites)."}
+  ]
+}

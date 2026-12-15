@@ -20,6 +20,7 @@ portal/scripts/reverify_all.py, so every path applies the same rules:
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -277,6 +278,7 @@ class CoffSection:
     chars: int
     data: bytes
     relocs: List[Tuple[int, int, int]]   # (offset, symbol index, type)
+    size: int = 0       # SizeOfRawData: for an uninitialized section (.bss) the size it allocates, with no bytes
 
 
 @dataclass
@@ -310,7 +312,7 @@ class CoffObject:
             for r in range(nrel):
                 va, sym, typ = struct.unpack_from("<IIH", data, relptr + r * 10)
                 relocs.append((va, sym, typ))
-            self.sections.append(CoffSection(i + 1, name, chars, sec_data, relocs))
+            self.sections.append(CoffSection(i + 1, name, chars, sec_data, relocs, rsz))
         self.symbols: Dict[int, CoffSymbol] = {}
         idx = 0
         while idx < nsym:
@@ -917,7 +919,7 @@ def _data_there(coff: "CoffObject", sym, image, va: int) -> bool:
 
 def same_checked_code_there(coff: "CoffObject", sym, image, va: int, known_symbols: Dict[str, int],
                             known_names: Dict[str, int], depth: int = 0, statics: Optional[Dict[str, int]] = None,
-                            fn_name: str = "") -> bool:
+                            fn_name: str = "", zero_fill: Optional[Dict[str, Tuple[int, int]]] = None) -> bool:
     """True when sym is a small function this object file defines in a section of its own (a destructor the
     compiler wrote for a class that adds nothing to its base's, or the out-of-line copy of an inline one),
     the original holds the same bytes at va, and everything the function refers to is tied to the same place
@@ -950,10 +952,14 @@ def same_checked_code_there(coff: "CoffObject", sym, image, va: int, known_symbo
             # atexit): the static is tied by agreement with the function's own uses of it
             if tie_static(statics, other, image, target)[0] != "ok":
                 return False
+        elif uninitialized_size(coff, other) is not None:
+            if tie_zero_fill(zero_fill, coff, other, image, target)[0] != "ok":
+                return False
         elif other.section > 0 and not (coff.sections[other.section - 1].chars & IMAGE_SCN_CNT_CODE):
             if not _data_there(coff, other, image, target):
                 return False
-        elif _tied(coff, other, image, target, known_symbols, known_names, depth + 1)[0] != "ok":
+        elif _tied(coff, other, image, target, known_symbols, known_names, depth + 1,
+                   zero_fill=zero_fill)[0] != "ok":
             return False
     return True
 
@@ -1002,11 +1008,167 @@ def tie_static(statics: Dict[str, int], sym, image, va: int) -> Tuple[str, str]:
     return "ok", ""
 
 
+# --------------------------------------------------------------------------- #
+# Data in the zero-filled tail of a section (issue #420, group 1)
+# --------------------------------------------------------------------------- #
+# A variable without a start value (a function-local static of an inline function, its guard, a file-scope
+# static) is put by the compiler in an uninitialized section (.bss): the object file gives its size and no
+# bytes. The linker puts such data where the loader fills the section with zeros, past the bytes the file
+# holds. There the original's bytes are known without reading them, but only there: the span must lie wholly
+# inside [raw end, virtual end) of a writable data section of a game file known by its exact hash. Missing
+# bytes are never read as zero anywhere else.
+
+IMAGE_SCN_CNT_UNINITIALIZED_DATA = 0x00000080
+IMAGE_SCN_MEM_EXECUTE = 0x20000000
+IMAGE_SCN_MEM_WRITE = 0x80000000
+
+# sha256 of the game file -> (section, raw end, virtual end): the zero-filled tail, as measured on that file.
+# PC 1.00.2 (US): .data is VA 0x007B7000, VirtualSize 0x000A67AC, SizeOfRawData 0x00045C00.
+ZERO_FILL_TAILS = {
+    "1c1dd03ff81592acfa43c45f461fbdc4818503c739cd2f127e0a61fe6a6969c6": (".data", 0x007FCC00, 0x0085D7AC),
+}
+
+
+def zero_fill_tail(image) -> Optional[Tuple[int, int]]:
+    """[start, end) of the part of a data section that the loader fills with zeros, or None. Only for a game
+    file listed in ZERO_FILL_TAILS by its exact hash, and only when the file's own section header still says
+    so: a writable section that is not code, whose VirtualSize is larger than its SizeOfRawData."""
+    rec = ZERO_FILL_TAILS.get(getattr(image, "sha256", None) or "") if image is not None else None
+    if rec is None or getattr(image, "kind", "") != "pe":
+        return None
+    name, lo, hi = rec
+    for s in getattr(image, "sections", ()):
+        if s.name != name:
+            continue
+        chars = getattr(s, "chars", 0)
+        if (s.is_code or not chars & IMAGE_SCN_MEM_WRITE or chars & (IMAGE_SCN_CNT_CODE | IMAGE_SCN_MEM_EXECUTE)
+                or s.vsize <= s.raw_size or s.va + s.raw_size != lo or s.va + s.vsize != hi):
+            return None
+        return lo, hi
+    return None
+
+
+def uninitialized_size(coff: "CoffObject", sym) -> Optional[int]:
+    """The size of sym when it is a variable this object file allocates in an uninitialized section (.bss):
+    no bytes in the file, no relocations, the size from the section header and the next symbol in the
+    section. None for anything else."""
+    if sym is None or sym.section < 1 or sym.section > len(coff.sections) or (sym.type & 0xF0) == 0x20:
+        return None
+    sec = coff.sections[sym.section - 1]
+    if not sec.chars & IMAGE_SCN_CNT_UNINITIALIZED_DATA or sec.chars & IMAGE_SCN_CNT_CODE or sec.data or sec.relocs:
+        return None
+    total = getattr(sec, "size", 0) or 0
+    later = [o.value for o in coff.symbols.values() if o is not None and o.section == sym.section and o.value > sym.value]
+    end = min(later) if later else total
+    if not 0 <= sym.value < end <= total:
+        return None
+    return end - sym.value
+
+
+def tie_zero_fill(bases: Optional[Dict[str, Tuple[int, int]]], coff: "CoffObject", sym, image,
+                  va: int) -> Tuple[str, str]:
+    """("ok" | "bad" | "unverified", why) for an uninitialized variable (uninitialized_size) the original uses
+    at va. ok when its whole span lies in the zero-filled tail (zero_fill_tail): both start as zeros. One base
+    per symbol across the function, its helpers and its exception frame (bases, shared by all of them), and
+    no two symbols may overlap."""
+    size = uninitialized_size(coff, sym)
+    tail = zero_fill_tail(image)
+    if size is None or tail is None or bases is None:
+        return "unverified", ""
+    if not (tail[0] <= va and va + size <= tail[1]):
+        return "unverified", ""
+    prev = bases.get(sym.name)
+    if prev is not None and prev != (va, size):
+        return "bad", (f"'{sym.name}' is used for two different original addresses "
+                       f"(0x{prev[0]:08X} and 0x{va:08X})")
+    for n, (a, z) in bases.items():
+        if n != sym.name and a < va + size and va < a + z:
+            return "bad", f"'{sym.name}' and '{n}' would overlap at 0x{max(a, va):08X} in the original"
+    bases[sym.name] = (va, size)
+    return "ok", ""
+
+
+# --------------------------------------------------------------------------- #
+# Functions known at more than one address (issue #420, group 2)
+# --------------------------------------------------------------------------- #
+
+IDENTITIES_FILE = ROOT / "reports" / "address_identities.json"
+_IDENTITIES_CACHE: Dict[str, object] = {"stamp": None, "rows": {}}
+
+
+def _identity_rows() -> Dict[Tuple[str, str], List[dict]]:
+    """{(game file name in lower case, decorated name): [{"va", "size", "sha256"}]} from
+    reports/address_identities.json, read again whenever the file changes."""
+    try:
+        st = IDENTITIES_FILE.stat()
+        stamp = (str(IDENTITIES_FILE), st.st_mtime_ns, st.st_size)
+    except OSError:
+        return {}
+    with _REGISTRY_LOCK:
+        if _IDENTITIES_CACHE["stamp"] != stamp:
+            rows: Dict[Tuple[str, str], List[dict]] = {}
+            try:
+                data = json.loads(IDENTITIES_FILE.read_text(encoding="utf-8"))
+                for r in data.get("identities", []):
+                    rows.setdefault((str(r["file"]).lower(), str(r["decorated"])), []).append(
+                        {"va": int(str(r["va"]), 16), "size": int(r["size"]), "sha256": str(r["sha256"]).lower()})
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                rows = {}
+            _IDENTITIES_CACHE["rows"], _IDENTITIES_CACHE["stamp"] = rows, stamp
+        return _IDENTITIES_CACHE["rows"]
+
+
+def identity_vouches(name: str, image, va: int) -> str:
+    """Why the function the object file calls by the exact decorated name `name` may be the one at va, or "".
+    reports/address_identities.json lists, for one game file, the addresses where a function of that exact
+    name is (the global `operator new` is at two: the game's and the engine libraries' entry), each with the
+    size and sha256 of the bytes there. A record ties only its own address, and only while those bytes are
+    still what the record says."""
+    path = getattr(image, "path", None) if image is not None else None
+    if not path or not name:
+        return ""
+    for r in _identity_rows().get((Path(path).name.lower(), name), ()):
+        if r["va"] != va:
+            continue
+        body = image.read(va, r["size"])
+        if body is not None and hashlib.sha256(body).hexdigest() == r["sha256"]:
+            return f"(reports/address_identities.json: '{name}' is at 0x{va:08X}, {r['size']} bytes as recorded)"
+    return ""
+
+
+# --------------------------------------------------------------------------- #
+# Small functions with no relocations (issue #420, group 3 of the destructor gap)
+# --------------------------------------------------------------------------- #
+
+def same_small_code_there(coff: "CoffObject", sym, image, va: int) -> bool:
+    """True when sym is a function this object file defines in a COMDAT section of its own, shorter than the
+    8 bytes same_code_there() needs, with no relocations at all, and the original has a function of exactly
+    that length at va (its extent is known: a verified registry entry of the same game file at va has that
+    size) holding exactly the same bytes. Nothing is masked: the whole body is compared."""
+    if image is None or sym is None or sym.section <= 0 or sym.value != 0:
+        return False
+    sec = coff.sections[sym.section - 1]
+    n = len(sec.data)
+    if not (sec.chars & IMAGE_SCN_CNT_CODE) or not (sec.chars & IMAGE_SCN_LNK_COMDAT) or sec.relocs or not 1 <= n < 8:
+        return False
+    entry = _registry_entries(image).get(va)
+    if entry is None:
+        return False
+    try:
+        if int(entry.get("size")) != n:
+            return False
+    except (TypeError, ValueError):
+        return False
+    return image.read(va, n) == sec.data
+
+
 def _tied(coff: "CoffObject", sym, image, va: int, known_symbols: Dict[str, int],
           known_names: Dict[str, int], depth: int = 0, statics: Optional[Dict[str, int]] = None,
-          fn_name: str = "") -> Tuple[str, str]:
+          fn_name: str = "", zero_fill: Optional[Dict[str, Tuple[int, int]]] = None) -> Tuple[str, str]:
     """("ok" | "bad" | "unverified", why) for a symbol the exception-frame data refers to, by the same rules
     as a call in the function itself, plus the type-information check for a destructor."""
+    if sym.section == 0 and identity_vouches(sym.name, image, va):
+        return "ok", ""
     for want in (address_named(sym.name), known_symbols.get(sym.name), known_names.get(sym.name),
                  known_names.get(qualified_name(sym.name) or underscore_name(sym.name) or ""),
                  known_names.get(GLOBAL_OPERATORS.get(sym.name, ""))):
@@ -1015,12 +1177,15 @@ def _tied(coff: "CoffObject", sym, image, va: int, known_symbols: Dict[str, int]
                                                          f"frame uses 0x{va:08X}")
     if statics is not None and static_local_of(fn_name, sym, coff):
         return tie_static(statics, sym, image, va)
-    if same_code_there(coff, sym, image, va) or registry_vouches(sym.name, image, va, _defined_body(coff, sym)):
+    if uninitialized_size(coff, sym) is not None:
+        return tie_zero_fill(zero_fill, coff, sym, image, va)
+    if same_code_there(coff, sym, image, va) or registry_vouches(sym.name, image, va, _defined_body(coff, sym)) \
+            or same_small_code_there(coff, sym, image, va):
         return "ok", ""
     if rtti_vouches_destructor(sym.name, image, va) or destructor_named_for(sym.name) == va \
             or operator_delete_named_for(sym.name) == va:
         return "ok", ""
-    if same_checked_code_there(coff, sym, image, va, known_symbols, known_names, depth):
+    if same_checked_code_there(coff, sym, image, va, known_symbols, known_names, depth, zero_fill=zero_fill):
         return "ok", ""
     return "unverified", ""
 
@@ -1038,7 +1203,8 @@ def _symbol_end(coff: "CoffObject", secn: int, start: int) -> int:
 
 
 def eh_frame_check(coff: "CoffObject", hsym, image, h_va: int, known_symbols: Dict[str, int],
-                   known_names: Dict[str, int], statics: Optional[Dict[str, int]] = None) -> Tuple[str, str]:
+                   known_names: Dict[str, int], statics: Optional[Dict[str, int]] = None,
+                   zero_fill: Optional[Dict[str, Tuple[int, int]]] = None) -> Tuple[str, str]:
     """("ok" | "bad" | "unverified", why) for a function's exception handler stub `hsym`, which the original
     has at h_va: the stub, its FuncInfo, the unwind map and every unwind function are compared with what the
     original holds there, and every function they reach is tied to its address. Frames with try blocks are
@@ -1140,7 +1306,7 @@ def eh_frame_check(coff: "CoffObject", hsym, image, h_va: int, known_symbols: Di
             else:
                 target = (struct.unpack_from("<I", orig, rel)[0] - addend) & 0xFFFFFFFF
             verdict, why = _tied(coff, callee, image, target, known_symbols, known_names, statics=statics,
-                                 fn_name=hsym.name[len("__ehhandler$"):])
+                                 fn_name=hsym.name[len("__ehhandler$"):], zero_fill=zero_fill)
             if verdict == "bad":
                 return verdict, why
             if verdict != "ok":
@@ -1179,6 +1345,7 @@ def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Op
     checked = unverified = 0
     ext_seen: Dict[str, int] = {}
     statics: Dict[str, int] = {}          # function-local statics and guards -> the one address each is used for
+    zero_fill: Dict[str, Tuple[int, int]] = {}   # uninitialized data in the zero-filled tail -> (address, size)
 
     reloc_slots = {}
     linked_to: Dict[int, tuple] = {}
@@ -1222,7 +1389,8 @@ def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Op
                 else:
                     verdict, why = "bad", f"+0x{off:X}: fs:[0x{expected:X}] here, fs:[0x{orig_field:X}] in the original"
             elif sym.name.startswith("__ehhandler$") and sym.section > 0 and typ == REL_DIR32 and addend == 0:
-                verdict, why = eh_frame_check(coff, sym, image, orig_target, known_symbols, known_names, statics)
+                verdict, why = eh_frame_check(coff, sym, image, orig_target, known_symbols, known_names, statics,
+                                              zero_fill)
                 if why:
                     why = f"+0x{off:X}: {why}"
             elif sym.section == fn.section:                       # same function / same COMDAT
@@ -1257,6 +1425,12 @@ def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Op
                     else:
                         verdict, why = "bad", (f"+0x{off:X}: '{sym.name}' is named for 0x{address_named(sym.name):08X}, "
                                                f"but the original uses 0x{sym_va_in_orig:08X} here")
+                elif not payload and uninitialized_size(coff, sym) is not None:
+                    # a variable without bytes in the object file (.bss): tied where the original's bytes are
+                    # zeros that the loader fills in (zero_fill_tail), one address per symbol
+                    verdict, why = tie_zero_fill(zero_fill, coff, sym, image, sym_va_in_orig)
+                    if why:
+                        why = f"+0x{off:X}: {why}"
                 elif not payload:
                     verdict = "unverified"
                 else:
@@ -1293,6 +1467,10 @@ def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Op
                     else:
                         verdict, why = "bad", (f"+0x{off:X}: '{sym.name}' is at 0x{want:08X}, but the original "
                                                f"uses 0x{sym_va_in_orig:08X} here")
+                elif sym.section == 0 and identity_vouches(sym.name, image, sym_va_in_orig):
+                    verdict = "ok"          # one of the addresses on record for exactly this decorated name
+                    notes.append(f"+0x{off:X}: '{sym.name}' is the function at 0x{sym_va_in_orig:08X} "
+                                 f"{identity_vouches(sym.name, image, sym_va_in_orig)}")
                 elif GLOBAL_OPERATORS.get(sym.name) in known_names:
                     want = known_names[GLOBAL_OPERATORS[sym.name]]
                     if want == sym_va_in_orig:
@@ -1309,6 +1487,8 @@ def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Op
                                                f"the original uses 0x{sym_va_in_orig:08X} here")
                 elif same_code_there(coff, sym, image, sym_va_in_orig):
                     verdict = "ok"          # a compiler-made or template function compiled here: same bytes there
+                elif same_small_code_there(coff, sym, image, sym_va_in_orig):
+                    verdict = "ok"          # under 8 bytes, no relocations: the whole body equals the one there
                 elif registry_vouches(sym.name, image, sym_va_in_orig, _defined_body(coff, sym)):
                     verdict = "ok"
                     notes.append(f"+0x{off:X}: '{sym.name}' accepted via registry helper 0x{sym_va_in_orig:08X} "
@@ -1352,7 +1532,7 @@ def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Op
                     notes.append(f"+0x{off:X}: '{sym.name}' is the function at 0x{sym_va_in_orig:08X} "
                                  f"{vtable_slot_vouches(coff, sym, fn, target, image, sym_va_in_orig)}")
                 elif same_checked_code_there(coff, sym, image, sym_va_in_orig, known_symbols, known_names,
-                                             statics=statics, fn_name=fn.name):
+                                             statics=statics, fn_name=fn.name, zero_fill=zero_fill):
                     verdict = "ok"          # a small compiler-written function: same bytes there, every address in it tied
                 elif sym.section == 0 and rtti_vouches_destructor(sym.name, image, sym_va_in_orig):
                     verdict = "ok"
