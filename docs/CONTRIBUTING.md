@@ -86,8 +86,13 @@ submission** (under it, shown to maintainers only): every function in the file i
 matches are added, credited to whoever made them, and a list shows what did not match. Then press Submit your
 work to push them.
 
-Submissions posted as GitHub issues ("Submission: ..." with the file attached) can be imported all at once:
-`python portal/scripts/import_issues.py` lists them and what is in each (nothing changes), and with the portal
+Submissions posted as GitHub issues ("Submission: ..." with the file attached) can be imported all at once.
+Signed in as a maintainer, the portal's dashboard says how many are waiting on GitHub (checked when the page
+opens and every ten minutes; hidden when GitHub can't be reached) and its **Import** button imports them all in
+the background, with progress, without asking for the PIN again. With a GitHub sign-in on that computer
+(`gh auth login`, or `GITHUB_TOKEN`) it then comments on each issue with what was added and closes it; without
+one it shows each comment for you to paste. It doesn't run while the portal is updating itself. The same from the
+command line: `python portal/scripts/import_issues.py` lists them and what is in each (nothing changes), and with the portal
 running `python portal/scripts/import_issues.py --import --comment` imports each file through the same route as
 the button, then says on each issue what was added and what was not. A file it has commented on is skipped
 next time. It does not push: press Submit your work afterwards, as after the button.

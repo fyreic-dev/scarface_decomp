@@ -11,7 +11,10 @@ the portal. This does the downloading and the pressing, for every open submissio
     python portal/scripts/import_issues.py --import --comment   # and says on each issue what was added
     python portal/scripts/import_issues.py --issue 401 --import
 
-Import a submission in the portal still works as before; this is the same thing for many files.
+Import a submission in the portal still works as before; this is the same thing for many files. The portal's
+dashboard does the same with one button for a signed-in maintainer (decomp_portal_server.github_import, which
+uses the functions here), commenting and closing each issue when a GitHub token is at hand (gh auth login or
+GITHUB_TOKEN).
 
 What keeps it safe:
 * Nothing in a submission is trusted. Every function is compiled again by the portal and only exact matches
@@ -56,16 +59,47 @@ ATTACHMENT = re.compile(r"https://github\.com/(?:user-attachments|[\w.-]+/[\w.-]
 
 
 # --------------------------------------------------------------------------- #
-# GitHub (public reads need no sign-in; a token in GITHUB_TOKEN is used when set)
+# GitHub (public reads need no sign-in; a token from GITHUB_TOKEN, GH_TOKEN or gh is used when there is one)
 # --------------------------------------------------------------------------- #
+
+_TOKEN: Dict[str, object] = {"value": None, "at": 0.0}
+TOKEN_TTL = 600
+
+
+def github_token() -> str:
+    """A GitHub token for this computer's maintainer: GITHUB_TOKEN or GH_TOKEN, else the gh command's own
+    sign-in (`gh auth token`), else "". Asked of gh at most every TOKEN_TTL seconds; never printed or stored."""
+    env = (os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or "").strip()
+    if env:
+        return env
+    if _TOKEN["value"] is not None and time.time() - float(_TOKEN["at"]) < TOKEN_TTL:
+        return str(_TOKEN["value"])
+    token = ""
+    gh = shutil.which("gh")
+    if gh:
+        try:
+            p = subprocess.run([gh, "auth", "token"], capture_output=True, text=True, timeout=15)
+            token = p.stdout.strip() if p.returncode == 0 else ""
+        except (OSError, subprocess.SubprocessError):
+            token = ""
+    _TOKEN.update(value=token, at=time.time())
+    return token
+
 
 def _get(url: str, limit: int = MAX_BYTES, accept: str = "application/vnd.github+json") -> bytes:
     headers = {"User-Agent": "scarface-decomp-import", "Accept": accept}
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    if token and url.startswith("https://api.github.com/"):
+    token = github_token() if url.startswith("https://api.github.com/") else ""
+    if token:                                  # only ever sent to GitHub's API, never to an attachment address
         headers["Authorization"] = f"Bearer {token}"
-    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as r:
-        data = r.read(limit + 1)
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as r:
+            data = r.read(limit + 1)
+    except urllib.error.HTTPError as e:
+        if not token or e.code != 401:
+            raise
+        headers.pop("Authorization")           # a stale sign-in: public reads work without one
+        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as r:
+            data = r.read(limit + 1)
     if len(data) > limit:
         raise ValueError(f"larger than {limit // (1024 * 1024)} MB")
     return data
@@ -73,6 +107,17 @@ def _get(url: str, limit: int = MAX_BYTES, accept: str = "application/vnd.github
 
 def api(path: str) -> object:
     return json.loads(_get("https://api.github.com/" + path.lstrip("/")).decode("utf-8"))
+
+
+def api_write(method: str, path: str, body: dict, token: str) -> object:
+    """A signed-in change on GitHub (a comment, closing an issue). Needs a token; raises OSError on failure."""
+    req = urllib.request.Request("https://api.github.com/" + path.lstrip("/"), data=json.dumps(body).encode(),
+                                 method=method, headers={"User-Agent": "scarface-decomp-import",
+                                                         "Accept": "application/vnd.github+json",
+                                                         "Content-Type": "application/json",
+                                                         "Authorization": f"Bearer {token}"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read(MAX_BYTES).decode("utf-8") or "{}")
 
 
 def submission_issues(repo: str = REPO, only: Optional[int] = None) -> List[dict]:
@@ -115,6 +160,57 @@ def done_already(repo: str, number: int) -> set:
             break
         page += 1
     return out
+
+
+def waiting(repo: str = REPO) -> List[dict]:
+    """The open submission issues with a file nobody has reported on yet (fewer fingerprint comments than
+    attached files), each as {number, title, user, url, files}. A few requests: the list, and the comments of
+    the issues that have any."""
+    out = []
+    for issue in submission_issues(repo):
+        links = attachments(issue.get("body") or "")
+        if not links:
+            continue
+        done = done_already(repo, issue["number"]) if issue.get("comments", 1) else set()
+        if len(done) >= len(links):
+            continue
+        out.append({"number": issue["number"], "title": str(issue.get("title") or "")[:200],
+                    "user": str((issue.get("user") or {}).get("login") or "?")[:64],
+                    "url": str(issue.get("html_url") or f"https://github.com/{repo}/issues/{issue['number']}"),
+                    "files": len(links) - len(done)})
+    return out
+
+
+def files_in(repo: str, issue: dict, again: bool = False) -> List[dict]:
+    """Each .json attached to an issue, downloaded and read: {url, name, sha, status, why, bundle}. status is
+    "new" (a submission to import), "done" (reported on already: the fingerprint is in a comment), "bad" (not
+    a submission) or "download" (couldn't be downloaded)."""
+    links = attachments(issue.get("body") or "")
+    if not links:
+        return []
+    try:
+        seen = set() if again else done_already(repo, issue["number"])
+    except (OSError, ValueError):
+        seen = set()
+    rows = []
+    for url in links:
+        row = {"url": url, "name": url.rsplit("/", 1)[-1], "sha": "", "status": "new", "why": "", "bundle": None}
+        rows.append(row)
+        try:
+            data = _get(url, accept="application/octet-stream")
+        except (OSError, ValueError) as e:
+            row.update(status="download", why=str(e))
+            continue
+        row["sha"] = hashlib.sha256(data).hexdigest()
+        if row["sha"] in seen:
+            row["status"] = "done"
+            continue
+        bundle, why = read_bundle(data)
+        if bundle is None:
+            row.update(status="bad", why=why)
+        else:
+            row["bundle"] = bundle
+    return rows
 
 
 # --------------------------------------------------------------------------- #
@@ -198,6 +294,11 @@ def report(st: dict, info: dict) -> str:
     return "\n".join(lines)
 
 
+def comment_body(st: dict, info: dict, sha: str) -> str:
+    """The comment for one imported file, ending with its fingerprint so a later run skips the file."""
+    return report(st, info) + f"\n\n{MARK}{sha} -->"
+
+
 def comment(repo: str, number: int, body: str) -> bool:
     gh = shutil.which("gh")
     if not gh:
@@ -205,6 +306,14 @@ def comment(repo: str, number: int, body: str) -> bool:
     p = subprocess.run([gh, "api", f"repos/{repo}/issues/{number}/comments", "-f", f"body={body}"],
                        capture_output=True, text=True)
     return p.returncode == 0
+
+
+def post_comment(repo: str, number: int, body: str, token: str) -> None:
+    api_write("POST", f"repos/{repo}/issues/{number}/comments", {"body": body}, token)
+
+
+def close_issue(repo: str, number: int, token: str) -> None:
+    api_write("PATCH", f"repos/{repo}/issues/{number}", {"state": "closed", "state_reason": "completed"}, token)
 
 
 # --------------------------------------------------------------------------- #
@@ -231,34 +340,25 @@ def main(argv=None) -> int:
     files: List[Tuple[dict, str, str, dict, dict]] = []
     for issue in issues:
         n, who = issue["number"], (issue.get("user") or {}).get("login", "?")
-        links = attachments(issue.get("body") or "")
         print(f"#{n} {issue.get('title', '')!s:.70} (opened by {who})")
-        if not links:
+        rows = files_in(args.repo, issue, again=args.again)
+        if not rows:
             print("    no submission file attached")
             continue
-        try:
-            seen = set() if args.again else done_already(args.repo, n)
-        except (OSError, ValueError):
-            seen = set()
-        for url in links:
-            name = url.rsplit("/", 1)[-1]
-            try:
-                data = _get(url, accept="application/octet-stream")
-            except (OSError, ValueError) as e:
-                print(f"    {name}: couldn't download it ({e}). Download it by hand and use Import a submission.")
-                continue
-            sha = hashlib.sha256(data).hexdigest()
-            if sha in seen:
+        for row in rows:
+            name = row["name"]
+            if row["status"] == "download":
+                print(f"    {name}: couldn't download it ({row['why']}). Download it by hand and use Import a submission.")
+            elif row["status"] == "done":
                 print(f"    {name}: imported already (see the comment on the issue)")
-                continue
-            bundle, why = read_bundle(data)
-            if bundle is None:
-                print(f"    {name}: skipped, {why}")
-                continue
-            info = summary(bundle, registry)
-            print(f"    {name}: from {info['submitted_by']}, {info['matches']} matches ({info['new']} not matched here "
-                  f"yet), {info['descriptions']} descriptions, {info['names']} names, {info['revisions']} better texts")
-            files.append((issue, name, sha, bundle, info))
+            elif row["status"] == "bad":
+                print(f"    {name}: skipped, {row['why']}")
+            else:
+                info = summary(row["bundle"], registry)
+                print(f"    {name}: from {info['submitted_by']}, {info['matches']} matches ({info['new']} not matched "
+                      f"here yet), {info['descriptions']} descriptions, {info['names']} names, {info['revisions']} "
+                      "better texts")
+                files.append((issue, name, row["sha"], row["bundle"], info))
     if not files:
         print("Nothing to import.")
         return 0
@@ -290,7 +390,7 @@ def main(argv=None) -> int:
         print(f"    {st.get('added', 0)} added, {st.get('already', 0)} already matched, "
               f"{len(st.get('failed') or [])} not added" + (f" ({st['error']})" if st.get("error") else ""))
         if args.comment and not st.get("error"):
-            body = report(st, info) + f"\n\n{MARK}{sha} -->"
+            body = comment_body(st, info, sha)
             if not comment(args.repo, issue["number"], body):
                 print("    (couldn't comment: the gh command isn't signed in here. The comment to paste:)\n" + body)
     print(f"\n{total} match(es) added. Press Submit your work in the portal to send them to GitHub.")
