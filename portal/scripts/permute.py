@@ -34,6 +34,9 @@ function under test (the one --match names, else sub_<the address>, else the las
   * extern "C" float DAT_xxxxxxxx  <->  static float DAT_xxxxxxxx   (a read moves above a store to it)
   * x * 0.125f  ->  x * PERM_CONST_1 with "extern const float PERM_CONST_1;" (a constant the compiler cannot
     see is costed differently from a literal); it is renamed DAT_<address> once the check gives the address
+  * the tail of a bool function (an allocation or test that ends `return true;` / `return false;`) into an
+    inline bool helper, the work done on success after it: `if (!Buy(n)) return false; Fill(..); return true;`
+    (14 December 2026; values are weighed before the helper's bool is threaded away, so ESI/EDI/EBX change)
 
 A try is kept when it scores at least as well: first the bytes that match in place, then how alike the two
 byte strings are overall (so an instruction added or removed still counts as progress), then the size.
@@ -1715,6 +1718,126 @@ def r_named_constant(code, masked, rng):
     return new[:at] + decl + new[at:]
 
 
+_RET_TRUE = re.compile(r"\breturn\s*(?:true|1|\(\s*true\s*\))\s*;")
+_RET_FALSE = re.compile(r"\breturn\s*(?:false|0|\(\s*false\s*\))\s*;")
+
+
+def _with_parents(st: Stmt, parent=None):
+    yield st, parent
+    for sub in st.subs:
+        yield from _with_parents(sub, st)
+
+
+@safe
+def r_bool_helper(code, masked, rng):
+    """The tail of a bool function (an allocation or a test, `return true;` on success, `return false;`
+    otherwise) moves into an inline bool helper, and the work done on success comes out after it:
+
+        if (n > 0) { p = New(n * 48); m_First = p; if (p) { m_End = p + n; Fill(p, n, v); return true; } }
+        m_First = 0; m_End = 0; return false;
+    ->  inline bool PermBool1(unsigned n) { if (n > 0) { ..; if (p) { m_End = p + n; return true; } } ..; return false; }
+        if (!PermBool1(n)) { return false; } Fill(m_First, n, v); return true;
+
+    Or, one try in four, a flag tested after the join (`ok = true; goto done; .. done: if (!ok) return false;`).
+    The compiler weighs each value by its uses before the helper's bool is threaded away, so the values the
+    two spellings keep in ESI/EDI/EBX come out in another order: 0x00474790 went from 66 to 94 of 94
+    (docs/COMPILER_NOTES.md, "Why the game and a rebuild swap two values"). A local of the helper that the
+    work after it reads is replaced by the member it was stored to (`p` -> `m_First`)."""
+    fn = pick_function(code, masked, rng)
+    if not re.search(r"\bbool\b", masked[fn.head_start:fn.name_start]):
+        return None
+    root = body_of(masked, fn)
+    st = root.subs
+    if not st or not _RET_FALSE.fullmatch(masked[st[-1].s:st[-1].e].strip()):
+        return None
+    body_text = masked[fn.body_open:fn.body_close]
+    trues = list(_RET_TRUE.finditer(masked, fn.body_open, fn.body_close))
+    if len(trues) != 1:
+        return None
+    if any(not (_RET_TRUE.fullmatch(x) or _RET_FALSE.fullmatch(x)) for x in re.findall(r"\breturn\b[^;]*;", body_text)):
+        return None
+    if re.search(r"\b(goto|__asm|va_start|alloca|_alloca|__try|try|switch|break|continue)\b", body_text):
+        return None
+    tpos = trues[0].start()
+    ret_true = parent = None
+    for s, p in _with_parents(root):
+        if s.kind == "simple" and s.s <= tpos < s.e:
+            ret_true, parent = s, p
+    if ret_true is None or parent is None or parent.kind != "block":
+        return None
+    r = next(k for k, x in enumerate(parent.subs) if x is ret_true)
+
+    def plain(x):
+        return x.kind == "simple" and not parse_decl(masked, x.s, x.e) and not re.search(r"\breturn\b", masked[x.s:x.e])
+    most = 0
+    while most < r and plain(parent.subs[r - most - 1]):
+        most += 1
+    if most == 0:
+        return None
+    k = rng.randint(1, most) if rng.random() < 0.3 else 1
+    moved = parent.subs[r - k:r]
+    top = next(i for i, x in enumerate(st) if x.s <= tpos < x.e)
+    starts = list(range(0, top + 1))
+    i = _weighted(rng, starts, [4.0 if j == top else 1.0 for j in starts])
+    s0, e0 = st[i].s, st[-1].e
+    m0, m1 = moved[0].s, moved[-1].e
+    decls = function_decls(code, masked, fn, root)
+    before = {}
+    for d in decls:
+        if d.pos < s0:
+            before[d.name] = d
+    inside = {d.name for d in decls if s0 <= d.pos < e0}
+    subst = {}                                  # the helper's locals the moved work reads -> where they were stored
+    for name in free_idents(masked, m0, m1):
+        if name not in inside:
+            continue
+        found = None
+        for mm in re.finditer(r"(?:^|[;{}])\s*((?:this\s*->\s*)?[A-Za-z_]\w*(?:\s*(?:\.|->)\s*[A-Za-z_]\w*)*)\s*=(?!=)"
+                              r"\s*(?:\([^()]*\)\s*)?%s\s*;" % re.escape(name), masked[s0:m0]):
+            found = mm
+        if not found:
+            return None
+        target = re.sub(r"\s+", "", found.group(1))
+        base = re.match(r"(?:this->)?([A-Za-z_]\w*)", target).group(1)
+        if base in inside or base in before:
+            return None
+        subst[name] = target
+    work = []
+    for x in moved:
+        text = code[x.s:x.e]
+        for a, b in subst.items():
+            text = re.sub(FREE_IDENT + re.escape(a) + r"\b", b, text)
+        work.append(text.strip())
+    _ls, ind = line_start(code, s0)
+    ind = ind or "    "
+    rest = code[s0:m0] + code[ret_true.s:e0]       # the tail without the moved work
+    mrest = mask_strings(rest)
+    after = "".join(f"{ind}{w}\n" for w in work) + f"{ind}return true;"
+    if rng.random() < 0.25:
+        flag, label = fresh_name(code, "permOk"), fresh_name(code, "PermDone")
+        out, last = [], 0
+        for mm in re.finditer(r"\breturn\b[^;]*;", mrest):
+            out.append(rest[last:mm.start()])
+            out.append("{ %s = true; goto %s; }" % (flag, label) if _RET_TRUE.fullmatch(mm.group(0)) else "goto %s;" % label)
+            last = mm.end()
+        out.append(rest[last:])
+        repl = (f"bool {flag} = false;\n{ind}" + "".join(out) + f"\n{label}:\n{ind}if (!{flag}) {{\n{ind}    return false;\n"
+                f"{ind}}}\n" + after)
+        return code[:s0] + repl + code[e0:]
+    pos, hind, member = helper_site(code, masked, fn)
+    is_static = bool(re.search(r"\bstatic\b", masked[fn.head_start:fn.name_start]))
+    inputs = [before[n] for n in free_idents(mrest, 0, len(mrest)) if n in before]
+    params = ", ".join(_param(d, is_modified(mrest, 0, len(mrest), d.name)) for d in inputs)
+    name = fresh_name(code, "PermBool")
+    const = " const" if member and fn.is_const and not is_static else ""
+    lead = ("static " if member and is_static else "") + ("inline" if member and rng.random() < 0.6 else "__forceinline")
+    helper = (f"{hind}{lead} bool {name}({params}){const}\n{hind}{{\n{hind}    " + _dedent(rest, hind + "    ")
+              + f"\n{hind}}}\n")
+    call = "%s(%s)" % (name, ", ".join(d.name for d in inputs))
+    new = code[:s0] + f"if (!{call}) {{\n{ind}    return false;\n{ind}}}\n" + after + code[e0:]
+    return new[:pos] + helper + new[pos:]
+
+
 def tie_constants(body: str, ties: dict) -> str:
     """Names each PERM_CONST_n for the address the check found the game reading in its place."""
     for name, va in ties.items():
@@ -1724,7 +1847,8 @@ def tie_constants(body: str, ties: dict) -> str:
 
 NEW_REWRITES = [r_wrap_block, r_unwrap_block, r_extract_helper, r_extract_two_helpers, r_nest_call,
                 r_unnest_call, r_float_compare, r_ternary_tails, r_hoist_arg, r_inline_local,
-                r_local_for_store, r_static_helper, r_data_linkage, r_named_constant, r_call_arms]
+                r_local_for_store, r_static_helper, r_data_linkage, r_named_constant, r_call_arms,
+                r_bool_helper]
 
 
 REWRITES = [r_member_toggle, r_ternary_return, r_chain_assign, r_regroup, r_local_for_condition,

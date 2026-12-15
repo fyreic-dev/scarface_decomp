@@ -3,7 +3,7 @@
  "stats": {
   "named": 1870,
   "local": 774,
-  "functions": 2737,
+  "functions": 2763,
   "pointer": 1564,
   "unnamed": 761,
   "delete": 291,
@@ -7267,6 +7267,56 @@
    ],
    "shared_with": 1
   },
+  "0x0043E2F0": {
+   "frame": "0x007A6AB0",
+   "states": 2,
+   "objects": [
+    {
+     "kind": "local",
+     "at": "+4",
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x0070B9D0",
+     "calls": "0x0043C730",
+     "what": "ScopedHeap::~ScopedHeap"
+    },
+    {
+     "kind": "delete",
+     "at": "-0x60",
+     "then": "call",
+     "state": 1,
+     "back_to": 0,
+     "funclet": "0x0070B9D8",
+     "calls": "0x0043CE70",
+     "what": "OperatorDelete"
+    }
+   ]
+  },
+  "0x0043EA50": {
+   "frame": "0x007A6ADC",
+   "states": 2,
+   "objects": [
+    {
+     "kind": "local",
+     "at": "+8",
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x0070B9F0",
+     "calls": "0x0043C730",
+     "what": "ScopedHeap::~ScopedHeap"
+    },
+    {
+     "kind": "delete",
+     "at": "+4",
+     "then": "call",
+     "state": 1,
+     "back_to": 0,
+     "funclet": "0x0070B9F8",
+     "calls": "0x0043CE70",
+     "what": "OperatorDelete"
+    }
+   ]
+  },
   "0x0043F710": {
    "frame": "0x007A6B40",
    "states": 9,
@@ -9111,7 +9161,24 @@
      "calls": "0x00448990",
      "what": "sub_00448990"
     }
-   ]
+   ],
+   "shared_with": 1
+  },
+  "0x00454BD0": {
+   "frame": "0x007A7548",
+   "states": 1,
+   "objects": [
+    {
+     "kind": "local",
+     "at": "-0x68",
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x0070C390",
+     "calls": "0x00448990",
+     "what": "sub_00448990"
+    }
+   ],
+   "shared_with": 1
   },
   "0x00455430": {
    "frame": "0x007A756C",
@@ -9199,6 +9266,21 @@
      "funclet": "0x0070C430",
      "calls": "0x006E9810",
      "what": "content::LoadRequest::~LoadRequest"
+    }
+   ]
+  },
+  "0x004563D0": {
+   "frame": "0x007A7614",
+   "states": 1,
+   "objects": [
+    {
+     "kind": "local",
+     "at": "-0x54",
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x0070C450",
+     "calls": "0x0044DC10",
+     "what": "RoadPath::~RoadPath"
     }
    ]
   },
@@ -22283,6 +22365,57 @@
    ],
    "shared_with": 1
   },
+  "0x004D5790": {
+   "frame": "0x007AAF34",
+   "states": 5,
+   "objects": [
+    {
+     "kind": "local",
+     "at": "-0x74",
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x0070FBD0",
+     "calls": "0x0043C730",
+     "what": "ScopedHeap::~ScopedHeap"
+    },
+    {
+     "kind": "local",
+     "at": "-0x6c",
+     "state": 1,
+     "back_to": 0,
+     "funclet": "0x0070FBD8",
+     "calls": "0x00420AD0",
+     "what": "sub_00420AD0"
+    },
+    {
+     "kind": "local",
+     "at": "-0x70",
+     "state": 2,
+     "back_to": -1,
+     "funclet": "0x0070FBE0",
+     "calls": "0x0043C730",
+     "what": "ScopedHeap::~ScopedHeap"
+    },
+    {
+     "kind": "local",
+     "at": "-0x60",
+     "state": 3,
+     "back_to": 2,
+     "funclet": "0x0070FBE8",
+     "calls": "0x00420AD0",
+     "what": "sub_00420AD0"
+    },
+    {
+     "kind": "local",
+     "at": "-0x78",
+     "state": 4,
+     "back_to": 3,
+     "funclet": "0x0070FBF0",
+     "calls": "0x005E1BB0",
+     "what": "a function of core::IMemoryAllocator (class map: virtual)"
+    }
+   ]
+  },
   "0x004D7AB0": {
    "frame": "0x007AAF58",
    "states": 1,
@@ -23993,6 +24126,57 @@
     }
    ]
   },
+  "0x004F8340": {
+   "frame": "0x007AB874",
+   "states": 5,
+   "objects": [
+    {
+     "kind": "local",
+     "at": "-0x38",
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x00710493",
+     "calls": "0x0041A6E0",
+     "what": "sub_0041A6E0"
+    },
+    {
+     "kind": "pointer",
+     "at": "-0x88",
+     "state": 1,
+     "back_to": 0,
+     "funclet": "0x0071049B",
+     "calls": "0x0052C290",
+     "what": "sub_0052C290"
+    },
+    {
+     "kind": "local",
+     "at": "-0x78",
+     "state": 2,
+     "back_to": 0,
+     "funclet": "0x007104A6",
+     "calls": "0x004F7F00",
+     "what": "AIActionSendStimulus::~AIActionSendStimulus"
+    },
+    {
+     "kind": "local",
+     "at": "-0x64",
+     "state": 3,
+     "back_to": -1,
+     "funclet": "0x00710480",
+     "calls": "0x0041A6E0",
+     "what": "sub_0041A6E0"
+    },
+    {
+     "kind": "local",
+     "at": "-0x84",
+     "state": 4,
+     "back_to": 3,
+     "funclet": "0x00710488",
+     "calls": "0x00427200",
+     "what": "sub_00427200"
+    }
+   ]
+  },
   "0x004F8590": {
    "frame": "0x007AB898",
    "states": 1,
@@ -24476,7 +24660,7 @@
      "what": "a function of core::IMemoryAllocator (class map: virtual)"
     }
    ],
-   "shared_with": 1
+   "shared_with": 2
   },
   "0x004FB9E0": {
    "frame": "0x007ABBCC",
@@ -24492,7 +24676,7 @@
      "what": "a function of core::IMemoryAllocator (class map: virtual)"
     }
    ],
-   "shared_with": 1
+   "shared_with": 2
   },
   "0x004FBAD0": {
    "frame": "0x007ABC08",
@@ -24606,6 +24790,44 @@
     }
    ]
   },
+  "0x004FE060": {
+   "frame": "0x007ABCC8",
+   "states": 4,
+   "objects": [
+    {
+     "kind": "static",
+     "guard": "0x008236E8",
+     "bit": 0,
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x007108B0"
+    },
+    {
+     "kind": "static",
+     "guard": "0x008236E8",
+     "bit": 1,
+     "state": 1,
+     "back_to": -1,
+     "funclet": "0x007108BD"
+    },
+    {
+     "kind": "static",
+     "guard": "0x008236E8",
+     "bit": 2,
+     "state": 2,
+     "back_to": -1,
+     "funclet": "0x007108CA"
+    },
+    {
+     "kind": "static",
+     "guard": "0x008236E8",
+     "bit": 3,
+     "state": 3,
+     "back_to": -1,
+     "funclet": "0x007108D7"
+    }
+   ]
+  },
   "0x004FE5A0": {
    "frame": "0x007ABCF4",
    "states": 2,
@@ -24644,6 +24866,22 @@
      "what": "sub_0041A6E0"
     }
    ]
+  },
+  "0x004FF900": {
+   "frame": "0x007ABBCC",
+   "states": 1,
+   "objects": [
+    {
+     "kind": "local",
+     "at": "+4",
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x007107E0",
+     "calls": "0x005E1BB0",
+     "what": "a function of core::IMemoryAllocator (class map: virtual)"
+    }
+   ],
+   "shared_with": 2
   },
   "0x00500190": {
    "frame": "0x007ABD54",
@@ -25147,6 +25385,77 @@
     }
    ],
    "shared_with": 1
+  },
+  "0x0050A3E0": {
+   "frame": "0x007AC024",
+   "states": 8,
+   "objects": [
+    {
+     "kind": "static",
+     "guard": "0x00823798",
+     "bit": 0,
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x00710C20"
+    },
+    {
+     "kind": "static",
+     "guard": "0x00823798",
+     "bit": 1,
+     "state": 1,
+     "back_to": -1,
+     "funclet": "0x00710C2D"
+    },
+    {
+     "kind": "static",
+     "guard": "0x00823798",
+     "bit": 2,
+     "state": 2,
+     "back_to": -1,
+     "funclet": "0x00710C3A"
+    },
+    {
+     "kind": "static",
+     "guard": "0x00823798",
+     "bit": 3,
+     "state": 3,
+     "back_to": -1,
+     "funclet": "0x00710C47"
+    },
+    {
+     "kind": "static",
+     "guard": "0x00823798",
+     "bit": 4,
+     "state": 4,
+     "back_to": -1,
+     "funclet": "0x00710C54"
+    },
+    {
+     "kind": "static",
+     "guard": "0x00823798",
+     "bit": 5,
+     "state": 5,
+     "back_to": -1,
+     "funclet": "0x00710C61"
+    },
+    {
+     "kind": "static",
+     "guard": "0x00823798",
+     "bit": 7,
+     "state": 6,
+     "back_to": -1,
+     "funclet": "0x00710C6E"
+    },
+    {
+     "kind": "local",
+     "at": "+4",
+     "state": 7,
+     "back_to": -1,
+     "funclet": "0x00710C7B",
+     "calls": "0x005E1BB0",
+     "what": "a function of core::IMemoryAllocator (class map: virtual)"
+    }
+   ]
   },
   "0x0050B530": {
    "frame": "0x007AC048",
@@ -25986,6 +26295,44 @@
     }
    ]
   },
+  "0x00510CD0": {
+   "frame": "0x007AC53C",
+   "states": 4,
+   "objects": [
+    {
+     "kind": "static",
+     "guard": "0x00823808",
+     "bit": 0,
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x00711100"
+    },
+    {
+     "kind": "static",
+     "guard": "0x00823808",
+     "bit": 1,
+     "state": 1,
+     "back_to": -1,
+     "funclet": "0x0071110D"
+    },
+    {
+     "kind": "static",
+     "guard": "0x00823808",
+     "bit": 2,
+     "state": 2,
+     "back_to": -1,
+     "funclet": "0x0071111A"
+    },
+    {
+     "kind": "static",
+     "guard": "0x00823808",
+     "bit": 3,
+     "state": 3,
+     "back_to": -1,
+     "funclet": "0x00711127"
+    }
+   ]
+  },
   "0x00511400": {
    "frame": "0x007AC560",
    "states": 1,
@@ -26609,6 +26956,28 @@
     }
    ]
   },
+  "0x00515CE0": {
+   "frame": "0x007ACA28",
+   "states": 2,
+   "objects": [
+    {
+     "kind": "static",
+     "guard": "0x008238C8",
+     "bit": 0,
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x007115A0"
+    },
+    {
+     "kind": "static",
+     "guard": "0x008238C8",
+     "bit": 1,
+     "state": 1,
+     "back_to": -1,
+     "funclet": "0x007115AD"
+    }
+   ]
+  },
   "0x005160E0": {
    "frame": "0x007ACA54",
    "states": 2,
@@ -26683,6 +27052,30 @@
     }
    ]
   },
+  "0x00516A30": {
+   "frame": "0x007ACAD8",
+   "states": 2,
+   "objects": [
+    {
+     "kind": "local",
+     "at": "-0x90",
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x00711648",
+     "calls": "0x005E1BB0",
+     "what": "a function of core::IMemoryAllocator (class map: virtual)"
+    },
+    {
+     "kind": "local",
+     "at": "-0x78",
+     "state": 1,
+     "back_to": -1,
+     "funclet": "0x00711640",
+     "calls": "0x005E1BB0",
+     "what": "a function of core::IMemoryAllocator (class map: virtual)"
+    }
+   ]
+  },
   "0x005170B0": {
    "frame": "0x007ACAFC",
    "states": 1,
@@ -26695,6 +27088,20 @@
      "funclet": "0x00711660",
      "calls": "0x0062AE50",
      "what": "ScriptContextProperties::~ScriptContextProperties (class map: destructor)"
+    }
+   ]
+  },
+  "0x00517120": {
+   "frame": "0x007ACB20",
+   "states": 1,
+   "objects": [
+    {
+     "kind": "static",
+     "guard": "0x008238D8",
+     "bit": 0,
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x00711680"
     }
    ]
   },
@@ -30966,6 +31373,28 @@
     }
    ]
   },
+  "0x0052F240": {
+   "frame": "0x007ADC40",
+   "states": 2,
+   "objects": [
+    {
+     "kind": "static",
+     "guard": "0x008249B8",
+     "bit": 0,
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x00712540"
+    },
+    {
+     "kind": "static",
+     "guard": "0x008249B8",
+     "bit": 1,
+     "state": 1,
+     "back_to": -1,
+     "funclet": "0x0071254D"
+    }
+   ]
+  },
   "0x0052F460": {
    "frame": "0x007ADC64",
    "states": 1,
@@ -30977,6 +31406,28 @@
      "state": 0,
      "back_to": -1,
      "funclet": "0x00712570"
+    }
+   ]
+  },
+  "0x0052F530": {
+   "frame": "0x007ADC90",
+   "states": 2,
+   "objects": [
+    {
+     "kind": "static",
+     "guard": "0x008249CC",
+     "bit": 0,
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x00712590"
+    },
+    {
+     "kind": "static",
+     "guard": "0x008249CC",
+     "bit": 1,
+     "state": 1,
+     "back_to": -1,
+     "funclet": "0x0071259D"
     }
    ]
   },
@@ -32008,6 +32459,21 @@
     }
    ]
   },
+  "0x00533730": {
+   "frame": "0x007AE3C4",
+   "states": 1,
+   "objects": [
+    {
+     "kind": "local",
+     "at": "+8",
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x00712C00",
+     "calls": "0x004F8050",
+     "what": "sub_004F8050"
+    }
+   ]
+  },
   "0x00533850": {
    "frame": "0x007AE3F0",
    "states": 2,
@@ -32728,6 +33194,47 @@
      "state": 0,
      "back_to": -1,
      "funclet": "0x007130E0"
+    }
+   ]
+  },
+  "0x00536290": {
+   "frame": "0x007AE98C",
+   "states": 4,
+   "objects": [
+    {
+     "kind": "static",
+     "guard": "0x00824BDC",
+     "bit": 0,
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x00713100"
+    },
+    {
+     "kind": "local",
+     "at": "-0x38",
+     "state": 1,
+     "back_to": -1,
+     "funclet": "0x0071310D",
+     "calls": "0x0041A6E0",
+     "what": "sub_0041A6E0"
+    },
+    {
+     "kind": "local",
+     "at": "-0x60",
+     "state": 2,
+     "back_to": 1,
+     "funclet": "0x00713115",
+     "calls": "0x00427200",
+     "what": "sub_00427200"
+    },
+    {
+     "kind": "local",
+     "at": "-0x38",
+     "state": 3,
+     "back_to": -1,
+     "funclet": "0x0071311D",
+     "calls": "0x006EBBD0",
+     "what": "audio::SeqEventPlayTrack::~SeqEventPlayTrack"
     }
    ]
   },
@@ -34914,6 +35421,32 @@
    ],
    "shared_with": 65
   },
+  "0x00540C50": {
+   "frame": "0x007AEDE8",
+   "states": 2,
+   "objects": [
+    {
+     "kind": "local",
+     "at": "-0x14",
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x007134F0",
+     "calls": "0x0043C730",
+     "what": "ScopedHeap::~ScopedHeap"
+    },
+    {
+     "kind": "delete",
+     "at": "-0x10",
+     "then": "call",
+     "state": 1,
+     "back_to": 0,
+     "funclet": "0x007134F8",
+     "calls": "0x0043CE70",
+     "what": "OperatorDelete"
+    }
+   ],
+   "shared_with": 65
+  },
   "0x00540D60": {
    "frame": "0x007AEDE8",
    "states": 2,
@@ -35019,6 +35552,58 @@
    "shared_with": 65
   },
   "0x005411E0": {
+   "frame": "0x007AEDE8",
+   "states": 2,
+   "objects": [
+    {
+     "kind": "local",
+     "at": "-0x14",
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x007134F0",
+     "calls": "0x0043C730",
+     "what": "ScopedHeap::~ScopedHeap"
+    },
+    {
+     "kind": "delete",
+     "at": "-0x10",
+     "then": "call",
+     "state": 1,
+     "back_to": 0,
+     "funclet": "0x007134F8",
+     "calls": "0x0043CE70",
+     "what": "OperatorDelete"
+    }
+   ],
+   "shared_with": 65
+  },
+  "0x00541300": {
+   "frame": "0x007AEDE8",
+   "states": 2,
+   "objects": [
+    {
+     "kind": "local",
+     "at": "-0x14",
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x007134F0",
+     "calls": "0x0043C730",
+     "what": "ScopedHeap::~ScopedHeap"
+    },
+    {
+     "kind": "delete",
+     "at": "-0x10",
+     "then": "call",
+     "state": 1,
+     "back_to": 0,
+     "funclet": "0x007134F8",
+     "calls": "0x0043CE70",
+     "what": "OperatorDelete"
+    }
+   ],
+   "shared_with": 65
+  },
+  "0x00541410": {
    "frame": "0x007AEDE8",
    "states": 2,
    "objects": [
@@ -36025,6 +36610,30 @@
     }
    ]
   },
+  "0x00551420": {
+   "frame": "0x007AF15C",
+   "states": 2,
+   "objects": [
+    {
+     "kind": "local",
+     "at": "-0x9c",
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x007137F0",
+     "calls": "0x0044DC10",
+     "what": "RoadPath::~RoadPath"
+    },
+    {
+     "kind": "local",
+     "at": "-0x54",
+     "state": 1,
+     "back_to": 0,
+     "funclet": "0x007137FB",
+     "calls": "0x0044DC10",
+     "what": "RoadPath::~RoadPath"
+    }
+   ]
+  },
   "0x005523F0": {
    "frame": "0x007AF060",
    "states": 1,
@@ -36170,6 +36779,20 @@
      "funclet": "0x007138E0",
      "calls": "0x00558FF0",
      "what": "VehicleAI::~VehicleAI"
+    }
+   ]
+  },
+  "0x00556A30": {
+   "frame": "0x007AF270",
+   "states": 1,
+   "objects": [
+    {
+     "kind": "static",
+     "guard": "0x00824DC0",
+     "bit": 0,
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x00713900"
     }
    ]
   },
@@ -37095,6 +37718,32 @@
      "funclet": "0x00713E90",
      "calls": "0x00561200",
      "what": "CameraObject::~CameraObject"
+    }
+   ]
+  },
+  "0x00562AC0": {
+   "frame": "0x007AF854",
+   "states": 2,
+   "objects": [
+    {
+     "kind": "pointer",
+     "at": "-0xe8",
+     "then": "call",
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x00713EB0",
+     "calls": "0x006E9810",
+     "what": "content::LoadRequest::~LoadRequest"
+    },
+    {
+     "kind": "pointer",
+     "at": "-0xe8",
+     "then": "call",
+     "state": 1,
+     "back_to": -1,
+     "funclet": "0x00713EBE",
+     "calls": "0x006E9810",
+     "what": "content::LoadRequest::~LoadRequest"
     }
    ]
   },
@@ -38496,6 +39145,105 @@
     }
    ]
   },
+  "0x00578A10": {
+   "frame": "0x007B0228",
+   "states": 2,
+   "objects": [
+    {
+     "kind": "pointer",
+     "at": "-0x14",
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x00714800",
+     "calls": "0x005E1BB0",
+     "what": "a function of core::IMemoryAllocator (class map: virtual)"
+    },
+    {
+     "kind": "local",
+     "at": "+8",
+     "state": 1,
+     "back_to": -1,
+     "funclet": "0x00714808",
+     "calls": "0x0043C730",
+     "what": "ScopedHeap::~ScopedHeap"
+    }
+   ]
+  },
+  "0x00578DB0": {
+   "frame": "0x007B0284",
+   "states": 8,
+   "objects": [
+    {
+     "kind": "static",
+     "guard": "0x00825CD4",
+     "bit": 0,
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x00714820"
+    },
+    {
+     "kind": "static",
+     "guard": "0x00825CD4",
+     "bit": 1,
+     "state": 1,
+     "back_to": -1,
+     "funclet": "0x0071482D"
+    },
+    {
+     "kind": "local",
+     "at": "+4",
+     "state": 2,
+     "back_to": -1,
+     "funclet": "0x0071483A",
+     "calls": "0x005E1BB0",
+     "what": "a function of core::IMemoryAllocator (class map: virtual)"
+    },
+    {
+     "kind": "local",
+     "at": "+4",
+     "state": 3,
+     "back_to": -1,
+     "funclet": "0x00714842",
+     "calls": "0x005E1BB0",
+     "what": "a function of core::IMemoryAllocator (class map: virtual)"
+    },
+    {
+     "kind": "local",
+     "at": "+4",
+     "state": 4,
+     "back_to": -1,
+     "funclet": "0x0071484A",
+     "calls": "0x005E1BB0",
+     "what": "a function of core::IMemoryAllocator (class map: virtual)"
+    },
+    {
+     "kind": "static",
+     "guard": "0x00825CD4",
+     "bit": 2,
+     "state": 5,
+     "back_to": -1,
+     "funclet": "0x00714852"
+    },
+    {
+     "kind": "local",
+     "at": "+4",
+     "state": 6,
+     "back_to": -1,
+     "funclet": "0x0071485F",
+     "calls": "0x005E1BB0",
+     "what": "a function of core::IMemoryAllocator (class map: virtual)"
+    },
+    {
+     "kind": "local",
+     "at": "-0x30",
+     "state": 7,
+     "back_to": -1,
+     "funclet": "0x00714867",
+     "calls": "0x005E1BB0",
+     "what": "a function of core::IMemoryAllocator (class map: virtual)"
+    }
+   ]
+  },
   "0x00579F40": {
    "frame": "0x007B02A8",
    "states": 1,
@@ -38555,6 +39303,124 @@
      "funclet": "0x007148C0",
      "calls": "0x0043C730",
      "what": "ScopedHeap::~ScopedHeap"
+    }
+   ]
+  },
+  "0x0057ADF0": {
+   "frame": "0x007B0314",
+   "states": 1,
+   "objects": [
+    {
+     "kind": "local",
+     "at": "-0x40",
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x007148E0",
+     "calls": "0x00402380",
+     "what": "sub_00402380"
+    }
+   ]
+  },
+  "0x0057B2A0": {
+   "frame": "0x007B03B8",
+   "states": 17,
+   "objects": [
+    {
+     "kind": "local",
+     "at": "-0x80",
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x00714900",
+     "calls": "0x00402380",
+     "what": "sub_00402380"
+    },
+    {
+     "state": 1,
+     "back_to": 0,
+     "kind": "none"
+    },
+    {
+     "state": 2,
+     "back_to": 0,
+     "kind": "none"
+    },
+    {
+     "state": 3,
+     "back_to": 0,
+     "kind": "none"
+    },
+    {
+     "state": 4,
+     "back_to": 0,
+     "kind": "none"
+    },
+    {
+     "state": 5,
+     "back_to": 0,
+     "kind": "none"
+    },
+    {
+     "state": 6,
+     "back_to": 0,
+     "kind": "none"
+    },
+    {
+     "state": 7,
+     "back_to": 0,
+     "kind": "none"
+    },
+    {
+     "state": 8,
+     "back_to": 0,
+     "kind": "none"
+    },
+    {
+     "state": 9,
+     "back_to": 0,
+     "kind": "none"
+    },
+    {
+     "state": 10,
+     "back_to": 0,
+     "kind": "none"
+    },
+    {
+     "state": 11,
+     "back_to": 0,
+     "kind": "none"
+    },
+    {
+     "state": 12,
+     "back_to": 0,
+     "kind": "none"
+    },
+    {
+     "state": 13,
+     "back_to": 0,
+     "kind": "none"
+    },
+    {
+     "state": 14,
+     "back_to": 0,
+     "kind": "none"
+    },
+    {
+     "kind": "local",
+     "at": "-0x9c",
+     "state": 15,
+     "back_to": 0,
+     "funclet": "0x00714908",
+     "calls": "0x005E1BB0",
+     "what": "a function of core::IMemoryAllocator (class map: virtual)"
+    },
+    {
+     "kind": "local",
+     "at": "-0x90",
+     "state": 16,
+     "back_to": 0,
+     "funclet": "0x00714913",
+     "calls": "0x005E1BB0",
+     "what": "a function of core::IMemoryAllocator (class map: virtual)"
     }
    ]
   },
@@ -49379,6 +50245,31 @@
     }
    ]
   },
+  "0x005DD210": {
+   "frame": "0x007B293C",
+   "states": 2,
+   "objects": [
+    {
+     "kind": "local",
+     "at": "-0x18",
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x00716CB0",
+     "calls": "0x0043C730",
+     "what": "ScopedHeap::~ScopedHeap"
+    },
+    {
+     "kind": "delete",
+     "at": "-0x10",
+     "then": "call",
+     "state": 1,
+     "back_to": 0,
+     "funclet": "0x00716CB8",
+     "calls": "0x0043CE70",
+     "what": "OperatorDelete"
+    }
+   ]
+  },
   "0x005DD400": {
    "frame": "0x007B2960",
    "states": 1,
@@ -53151,6 +54042,20 @@
      "state": 5,
      "back_to": -1,
      "funclet": "0x00717FC1"
+    }
+   ]
+  },
+  "0x0060EB80": {
+   "frame": "0x007B3E7C",
+   "states": 1,
+   "objects": [
+    {
+     "kind": "static",
+     "guard": "0x0082CCF4",
+     "bit": 0,
+     "state": 0,
+     "back_to": -1,
+     "funclet": "0x00717FE0"
     }
    ]
   },

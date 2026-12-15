@@ -129,6 +129,9 @@ def codegen_hints(b: str, tb: bytes) -> list:
     if b in ("xb", "proto") and any(t.startswith("fstp dword ptr [esp") for t in text) and "movss" in mn:
         out.append("a called function's float result arrives in ST0 and is stored to the stack to reach an "
                    "xmm register (fstp [esp]; movss): that is normal /arch:SSE code, not a flag miss.")
+    if b == "pc":
+        import round2_hints
+        out += round2_hints.hints(tb)
     return out
 
 

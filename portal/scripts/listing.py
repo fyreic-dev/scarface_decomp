@@ -40,7 +40,7 @@ def compile_listing(text: str, flags: str, include_dirs) -> tuple:
         cmd = MV._runner(bin_dir) + ["/nologo"] + flags.split() + ["/c", "/FAcs", "/Facandidate.cod",
                                                                     "/Focandidate.obj", "candidate.cpp"]
         try:
-            p = subprocess.run(cmd, cwd=t, env=MV._env(bin_dir, list(include_dirs)), capture_output=True,
+            p = subprocess.run(cmd, cwd=t, env=MV._env(bin_dir, list(include_dirs) + [bin_dir.parent / "include"]), capture_output=True,
                                timeout=MV.COMPILE_TIMEOUT_SEC)
         except subprocess.TimeoutExpired:
             return "", "cl.exe did not finish in time."
