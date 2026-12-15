@@ -13,7 +13,7 @@ Claude Code is included with a Claude Pro or Max plan, so this needs no API key 
 | `next_function` | the first function in a list that nobody else is working on |
 | `get_function` | disassembly, the game's bytes, compiler flags, starter C++, names and hints |
 | `claim` | claim a function (checked with everyone else's claims when the shared claim list is set up) |
-| `compile` | compile C++ with the game's compiler and compare: MATCH, or the bytes that differ |
+| `compile` | compile C++ with the game's compiler and compare: MATCH, or the bytes that differ, and which flag set (`/G6` or `/G7`) gave the result; both are tried every time |
 | `save_and_release` | keep the best code so far and free the claim |
 
 The rules are the portal's. A match is the compiler's verdict, and it is recorded under your name on your

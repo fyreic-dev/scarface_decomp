@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CVManager.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CVManager.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -117,5 +117,54 @@ CVManager* CVManager::vfunc_00(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] CVManager::vfunc_01 (0x004EDD30, 181 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Creates and registers a typed object on the initialization event, or unregisters and destroys it on the shutdown event.
+// ============================================================================
+// bin: pc
+// va: 0x004EDD30
+// what: Creates and registers a typed object on the initialization event, or unregisters and destroys it on the shutdown event.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Candidate { char p[12]; int handle; };
+struct Provider {
+ virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+ virtual Candidate* v4(const char**,int);
+};
+struct Obj {
+ virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+ virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+ virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+ char p[0x1c]; unsigned short type;
+ void sub_00444DE0();
+};
+struct Desc { int id; char p[24]; unsigned short type; };
+struct Context { Desc* desc; Obj* obj; };
+extern "C" Provider* sub_0047E700(unsigned short);
+extern "C" int sub_006DC230(int,int);
+extern "C" Obj* sub_00443A00(int);
+extern "C" void sub_005EA9B0(unsigned short);
+extern "C" void sub_005E9880(unsigned short);
+extern "C" char DAT_0073CD28;
+extern "C" void __stdcall sub_004EDD30(int event,Context* ctx) {
+ if(event==3) {
+ unsigned id=ctx->desc->id;
+ Candidate* result=0;
+ Provider* p=sub_0047E700(ctx->desc->type);
+ if(p) {int h=sub_006DC230(id,0); const char* tag=&DAT_0073CD28;result=p->v4(&tag,h);}
+ ctx->obj=sub_00443A00(result->handle);
+ ctx->obj->type=ctx->desc->type;
+ ctx->obj->v10();
+ sub_005EA9B0(ctx->desc->type);
+ } else if(event==9) {
+ ctx->obj->v11();
+ sub_005E9880(ctx->desc->type);
+ ctx->obj->sub_00444DE0();
+ ctx->obj=0;
+ }
 }
 

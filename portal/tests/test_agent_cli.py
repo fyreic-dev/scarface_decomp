@@ -86,6 +86,19 @@ def test_check_picks_the_target_among_several_functions(monkeypatch):
         A.selection(t, "", flags="/O2 /FI evil.h")
 
 
+def test_check_says_which_flag_set_won(capsys):
+    """Issue #423: the check names the flag set that gave the result and the others it compiled."""
+    g6 = "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+    g7 = g6.replace("/G6", "/G7")
+    r = {"ok": True, "is_exact": False, "matched_bytes": 5, "total_bytes": 6, "reloc_checked": 0, "reloc_unverified": 0,
+         "compiled_sym": "?f@@YAXXZ", "compiled_size": 6, "flags": g7, "flags_tried": [g6, g7], "diff_details": []}
+    A.report(r)
+    out = capsys.readouterr().out
+    assert f"flags    : {g7}  (the better of 2; also tried: {g6})" in out
+    assert A.flags_line(dict(r, flags=g6, flags_tried=[g6], is_exact=True)).endswith("so no other was tried)")
+    assert "--flags or the '// verify:' line" in A.flags_line(dict(r, flags_tried=[g7], flags_asked=True))
+
+
 def test_packet_hints_come_from_the_functions_own_instructions():
     # push ebp; mov ebp, esp; and esp, -8; ... ret
     assert any("8 bytes" in h for h in A.codegen_hints("xb", bytes.fromhex("558BEC83E4F8C3")))

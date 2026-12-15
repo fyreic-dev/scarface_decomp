@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MortarTemplate.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MortarTemplate.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -190,5 +188,39 @@ void MortarTemplate::vfunc_11() {
     m_Field34 = 0;
     m_Field58 = 0;
     m_Field22 = false;
+}
+
+// ============================================================================
+// [VERIFIED] MortarTemplate::vfunc_10 (0x00630EA0, 273 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Initializes linked state, resolves an optional named resource variant, and marks a special camera case from its name and entry count.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00630EA0.cpp --va 0x00630EA0 --bin pc --match sub_00630EA0@Cls
+// bin: pc
+// what: Initializes linked state, resolves an optional named resource variant, and marks a special camera case from its name and entry count.
+// va: 0x00630EA0
+// tool: gemini-4 (high effort)
+// how: read
+
+extern "C" char DAT_00759F88[];
+struct Token{const char*ptr;Token(){ptr=DAT_00759F88;}};
+struct IObj{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual int v4(const Token&,int);virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();};
+struct Sub24{void sub_004AC990(unsigned short);};struct P48{char p0[0x14];int a14,a18;};
+extern "C" int __cdecl sub_00443A00(int);
+extern "C" int __cdecl sub_0047E700(unsigned short);
+extern "C" int __cdecl sub_006DC190(char*,int);
+extern "C" char DAT_00763670[],DAT_00759F88[];
+extern "C" int DAT_0082e168[];
+extern "C" int __cdecl strcmp(const char*,const char*);
+#define FLD(T, off) (*(T*)((char*)this+(off)))
+class Cls{public:char p[0x160];int found;char p164[12];union{unsigned flags;struct{unsigned unused:12;unsigned kind:3;unsigned other:17;}bits;};void sub_00630EA0();};
+void Cls::sub_00630EA0(){
+register unsigned long s;int i,r,t;int*ep;char*name;long k;
+unsigned short ax=FLD(unsigned short,0x20);FLD(unsigned char,0x22)=1;
+((Sub24*)((char*)this+0x24))->sub_004AC990(ax);
+ep=(int*)((char*)this+0x13c);
+for(k=2;k!=0;--k){if(sub_00443A00(*ep)){IObj*o=(IObj*)sub_00443A00(*ep);if(!((unsigned char*)o)[0x22]){IObj*o2=(IObj*)sub_00443A00(*ep);o2->v10();}}++ep;}
+found=0;if(FLD(unsigned char,0x173)&8){register IObj*obj=(IObj*)sub_0047E700(FLD(unsigned short,0x20));if(obj){for(i=0;i<2;i++){t=sub_006DC190(DAT_00763670,DAT_0082e168[i]);r=obj->v4(Token(),t);if(r){found=r;bits.kind=i;break;}}}}
+{P48*q=(P48*)FLD(int,0x48);if(q&&!FLD(unsigned char,0x6c)){int c=(q->a18-q->a14)&~3;if(c<=4){register char*e=FLD(char*,0x5c);if(e){if(strcmp(e,"StatePropCamera")==0)FLD(unsigned char,0x173)|=0x10;}}}}
 }
 

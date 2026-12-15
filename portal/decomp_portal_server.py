@@ -1646,11 +1646,13 @@ def run_verify(t: dict, cpp_code: str, object_b64: str = "", slug: str = "") -> 
         return {"ok": False, "compiler_unavailable": True,
                 "compiler_error": f"binaries/{BINARIES[t['bin']].name} is missing, so there is nothing to compare against."}
     best: Optional[dict] = None
+    tried: List[str] = []
     for flags in flag_options(t):
         res = MV.verify_submission(cpp_code, tb, flags, t.get("match_substr", ""), fn_va=t["fva_int"],
                                    image=image_for(t["bin"]), include_dirs=[INCLUDE_DIR, RECON_DIR],
                                    known_names=known_names(t["bin"]))
         res["flags"] = flags
+        tried.append(flags)
         if not res.get("ok"):
             # A compile error or policy rejection does not depend on the flag set.
             return best or res
@@ -1661,6 +1663,7 @@ def run_verify(t: dict, cpp_code: str, object_b64: str = "", slug: str = "") -> 
             best = res
         if res["verified"]:
             break
+    best["flags_tried"] = tried                 # every flag set compiled, so a reply can say which one won
     return best
 
 

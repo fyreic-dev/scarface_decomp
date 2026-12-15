@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BroadPhaseDetectorSweepAndPrune.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BroadPhaseDetectorSweepAndPrune.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 14 functions matched (64.29%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 14 functions matched (71.43%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -160,6 +160,112 @@ bool SeqEventVarVolume::vfunc_00(int a1, int a2, int a3)
     return false;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] ravenphysics::BroadPhaseDetectorSweepAndPrune::vfunc_04 (0x006CD950, 225 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Releases objects in two lists, clears list cursors and auxiliary arrays, and resets two tree structures through a callback.
+// ============================================================================
+// bin: pc
+// va: 0x006CD950
+// what: Releases objects in two lists, clears list cursors and auxiliary arrays, and resets two tree structures through a callback.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Reset9 {int begin,end,pad,count;};
+extern "C" void _ReadWriteBarrier();
+// origin-what: Clears the object's lists of items and links, resetting its counts and two of its sub-objects.
+// origin-how: lifted from the PC machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// origin-tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+};
+
+extern "C" char sub_006CD7E0[];
+struct Tree9 {void sub_006E90F0(void*,void*);};
+
+struct Unk_6CD950_2 {
+    VObject* field_0;    /* off 0x0 */
+    char pad_4[0x8];     /* off 0x4 */
+};
+
+struct Unk_6CD950_3 {
+    VObject2* field_0;   /* off 0x0 */
+    char pad_4[0x8];     /* off 0x4 */
+};
+
+struct Unk_6CD950 {
+    char pad_00[0x8];        /* off 0x0 */
+    Unk_6CD950_3* field_8;   /* off 0x8 */
+    Unk_6CD950_3* field_c;   /* off 0xc */
+    char pad_10[0x8];        /* off 0x10 */
+    Unk_6CD950_2* field_18;  /* off 0x18 */
+    Unk_6CD950_2* field_1c;  /* off 0x1c */
+    char pad_20[0x8];        /* off 0x20 */
+    Reset9 field_28[3];      /* off 0x28 */
+    int* field_58;           /* off 0x58 */
+    char pad_5c[0x8];        /* off 0x5c */
+    int field_64;            /* off 0x64 */
+    Tree9 field_68;          /* off 0x68 */
+    char pad_69[0x1b];       /* off 0x69 */
+    Tree9 field_84;          /* off 0x84 */
+    char pad_85[0x1b];       /* off 0x85 */
+    int field_a0;            /* off 0xa0 */
+    int field_a4;            /* off 0xa4 */
+    char pad_a8[0x8];        /* off 0xa8 */
+    int field_b0;            /* off 0xb0 */
+    int field_b4;            /* off 0xb4 */
+};
+
+extern "C" void __fastcall sub_006CD950(Unk_6CD950* self, int unused)
+{
+    Unk_6CD950_2* cursor = self->field_18;
+    if (cursor != self->field_1c) {
+        do {
+            VObject* ptr = cursor->field_0;
+            if (ptr != 0) {
+                ptr->Unk_01();
+            }
+            ++cursor;
+        } while (cursor != self->field_1c);
+    }
+    Unk_6CD950_3* cursor3 = self->field_8;
+    if (cursor3 != self->field_c) {
+        do {
+            VObject2* ptr2 = cursor3->field_0;
+            if (ptr2 != 0) {
+                ptr2->Unk_01();
+            }
+            ++cursor3;
+        } while (cursor3 != self->field_c);
+    }
+    self->field_c = self->field_8;_ReadWriteBarrier();
+    self->field_a4 = self->field_a0;_ReadWriteBarrier();
+    self->field_1c = self->field_18;_ReadWriteBarrier();
+    self->field_b4 = self->field_b0;
+    Reset9* base = &self->field_28[2];Reset9* q = base;int count = 2;
+    do {--q;q->end=q->begin;}while(--count);
+    int value2 = base->count;
+    if(value2){do {--value2;((int*)base->begin)[value2]=0;}while(value2);}
+    int value3 = self->field_64;
+    if (value3) {
+        do {
+            value3--;
+            self->field_58[value3] = 0;
+        } while (value3 != 0);
+    }
+    Tree9* tree = &self->field_68;
+    tree->sub_006E90F0(sub_006CD7E0, tree);
+    Tree9* tree2 = &self->field_84;
+    tree2->sub_006E90F0(sub_006CD7E0, tree2);
+    return;
 }
 
 // ============================================================================
