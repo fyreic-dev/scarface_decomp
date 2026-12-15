@@ -1086,3 +1086,24 @@ def test_the_leaderboard_ranks_people_by_bytes(S, monkeypatch):
     monkeypatch.setattr(S, "REGISTRY", reg)
     assert list(S.leaderboard())[:2] == ["Many", "Long"]
     assert S.leaderboard_bytes() == {"Long": 900, "Many": 15}
+
+
+def test_run_verify_says_which_flag_set_won_and_which_were_tried(S, monkeypatch):
+    """A PC compile tries /G6, then /G7; the result names the set that gave it and every set compiled (#423)."""
+    g6 = "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+    g7 = g6.replace("/G6", "/G7")
+    t = {"id": "pc_00401000", "bin": "pc", "fva_int": 0x401000, "size": 6, "flags": g6, "symbol": "sub_00401000"}
+    monkeypatch.setattr(S.MV, "find_msvc71_bin", lambda: "cl.exe")
+    monkeypatch.setattr(S, "target_bytes", lambda task: b"\x90" * 6)
+    monkeypatch.setattr(S, "image_for", lambda b: None)
+    monkeypatch.setattr(S, "known_names", lambda b: {})
+    score = {g6: 4, g7: 6}
+    monkeypatch.setattr(S.MV, "verify_submission", lambda code, tb, flags, *a, **k: {
+        "ok": True, "is_exact": score[flags] == 6, "matched_bytes": score[flags], "total_bytes": 6})
+    r = S.run_verify(t, "void f() {}")
+    assert r["verified"] and r["flags"] == g7 and r["flags_tried"] == [g6, g7]
+    score.update({g6: 5, g7: 3})                       # /G6 the better: kept, though /G7 was compiled after it
+    r = S.run_verify(t, "void f() {}")
+    assert not r["verified"] and r["flags"] == g6 and r["flags_tried"] == [g6, g7]
+    score.update({g6: 6})                              # /G6 matches: /G7 isn't needed
+    assert S.run_verify(t, "void f() {}")["flags_tried"] == [g6]

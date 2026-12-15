@@ -699,15 +699,18 @@ def check(path: Path, match: str = "", flags: str = "") -> tuple:
     """(verified, result, task, text) for a work file. verified: exact bytes, every address checked, real C++."""
     import msvc_verify as MV
     text = path.read_text(encoding="utf-8")
-    b, va, t, img, tb, pick, sets = _prepare(str(path), text, match, flags)
+    b, va, t, img, tb, pick, sets, asked = _prepare(str(path), text, match, flags)
     best = None
+    tried = []
     for flags in sets:
         r = MV.verify_submission(text, tb, flags, pick, fn_va=va, image=img, include_dirs=INCLUDE_DIRS,
                                  known_names=known_names(b))
         r["flags"] = flags
+        tried.append(flags)
         best = _better(best, r)
         if r.get("ok") and r.get("is_exact"):
             break
+    best["flags_tried"], best["flags_asked"] = tried, asked
     return _verdict(best), best, t, text
 
 
@@ -726,7 +729,7 @@ def _prepare(name: str, text: str, match: str, flags: str) -> tuple:
     img = image(b)
     tb = img.read(va, int(t["size"]))
     pick, fixed = selection(t, text, match, flags)
-    return b, va, t, img, tb, pick, fixed or flags_for(t, tb)
+    return b, va, t, img, tb, pick, fixed or flags_for(t, tb), bool(fixed)
 
 
 def _better(best, r: dict) -> dict:
@@ -749,11 +752,11 @@ def check_many(items, match: str = "", flags: str = "", jobs: int = 2) -> list:
     "error": the message}, None, text)."""
     import msvc_verify as MV
     out: list = [None] * len(items)
-    live = []                                  # [index, text, b, va, t, img, tb, pick, sets, best]
+    live = []                                  # [index, text, b, va, t, img, tb, pick, sets, asked, best]
     for i, it in enumerate(items):
         name, text = (str(it), Path(it).read_text(encoding="utf-8")) if isinstance(it, (str, Path)) else it
         try:
-            live.append([i, text, *_prepare(name, text, match, flags), None])
+            live.append([i, text, *_prepare(name, text, match, flags), None, []])
         except SystemExit as e:
             out[i] = (False, {"ok": False, "error": str(e.code)}, None, text)
     step = 0
@@ -775,25 +778,40 @@ def check_many(items, match: str = "", flags: str = "", jobs: int = 2) -> list:
                     lost = MV._lost(tb, va, img)
                     r = dict(lost) if lost else MV._verify_compiled(cr, tb, pick, va, img, None, known_names(b))
                 r["flags"] = fl
-                row[9] = _better(row[9], r)
+                row[11].append(fl)
+                row[10] = _better(row[10], r)
                 row.append(bool(r.get("ok") and r.get("is_exact")))
         step += 1
         still = []
         for row in live:
             exact = row.pop()
             if exact or step >= len(row[8]):
-                out[row[0]] = (_verdict(row[9]), row[9], row[4], row[1])
+                row[10]["flags_tried"], row[10]["flags_asked"] = row[11], row[9]
+                out[row[0]] = (_verdict(row[10]), row[10], row[4], row[1])
             else:
                 still.append(row)
         live = still
     return out
 
 
+def flags_line(r: dict) -> str:
+    """The flag set that gave the result, and the ones it was picked from ('// verify: --flags' gives just one)."""
+    tried = r.get("flags_tried") or [r["flags"]]
+    others = [f for f in tried if f != r["flags"]]
+    if others:
+        return r["flags"] + "  (the better of " + str(len(tried)) + "; also tried: " + " | ".join(others) + ")"
+    if r.get("flags_asked"):
+        return r["flags"] + "  (the only set asked for, by --flags or the '// verify:' line)"
+    return r["flags"] + ("  (matched on the first set, so no other was tried)" if r.get("is_exact")
+                         else "  (the only set for this function)")
+
+
 def report(r: dict) -> None:
     if not r.get("ok"):
         print("DID NOT COMPILE\n" + str(r.get("compiler_error") or r.get("error") or "")[:4000])
         return
-    print(f"function : {r.get('compiled_sym')} ({r.get('compiled_size')} bytes), flags {r['flags']}")
+    print(f"function : {r.get('compiled_sym')} ({r.get('compiled_size')} bytes)")
+    print(f"flags    : {flags_line(r)}")
     print(f"result   : {r['matched_bytes']}/{r['total_bytes']} bytes | addresses checked {r['reloc_checked']}, "
           f"unchecked {r['reloc_unverified']}")
     aligned = r["total_bytes"] - r["matched_bytes"] <= 4 * len(r.get("reloc_mismatch") or [])
