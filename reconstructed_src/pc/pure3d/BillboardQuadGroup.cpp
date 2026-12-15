@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/BillboardQuadGroup.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/BillboardQuadGroup.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -188,6 +188,140 @@ bool BillboardQuadGroup::vfunc_12()
     return false;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::BillboardQuadGroup::vfunc_08 (0x00698940, 671 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Draws the element list through a shared stream using camera matrices and a computed blend value, restoring modified device state.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00698940.cpp --va 0x00698940 --bin pc --match sub_00698940@Self
+// bin: pc
+// what: Draws the element list through a shared stream using camera matrices and a computed blend value, restoring modified device state.
+// va: 0x00698940
+// tool: claude-haiku
+// how: read
+
+#define V(n) virtual void f##n();
+#define V10(n) V(n##0) V(n##1) V(n##2) V(n##3) V(n##4) V(n##5) V(n##6) V(n##7) V(n##8) V(n##9)
+
+struct Matrix { float m[16]; };
+struct Stream;
+
+struct Obj100 {
+    V10(0) V(10) V(11) V(12) V(13)
+    virtual float Get();
+    V(15) V(16)
+    virtual bool Has();
+};
+
+struct Device {
+    V10(0) V10(1) V10(2) V(30) V(31)
+    virtual Stream* Begin(void*, int, int, int, int);
+    virtual void End(Stream*);
+    V(34) V(35) V(36) V(37) V(38) V(39) V10(4) V10(5)
+    V(60) V(61) V(62) V(63) V(64) V(65) V(66) V(67)
+    virtual void SetA(int);
+    virtual int GetA();
+    virtual void SetB(bool);
+    virtual bool GetB();
+    V(72) V(73) V(74) V(75) V(76) V(77) V(78) V(79)
+    V(80) V(81) V(82) V(83) V(84) V(85)
+    virtual void SetC(bool);
+    virtual bool GetC();
+    V(88) V(89) V10(9)
+    virtual Obj100* GetObj(int);
+};
+
+struct Obj2 {
+    V10(0) V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17)
+    virtual void v18(int);
+    V(19) V(20) V(21) V(22)
+    virtual void v23(int);
+};
+struct G2 { Obj2* obj; };
+
+struct CamObj {
+    V10(0) V(10) V(11) V(12) V(13) V(14)
+    virtual Matrix* v15();
+    virtual Matrix* v16();
+};
+struct Cam {
+    char pad[0x18];
+    CamObj* f18;
+    Matrix* GetA() { return f18->v16(); }
+    Matrix* GetB() { return f18->v15(); }
+};
+struct Ctx {
+    Matrix* sub_0067E7E0();
+    Cam* sub_004979A0();
+};
+
+extern "C" Device* DAT_00831684;
+extern "C" G2* DAT_00831688;
+extern "C" Ctx* DAT_00831690;
+
+struct Elem {
+    void sub_006968B0(Stream*, Matrix*, Matrix*, Matrix*, float, int);
+};
+struct P7c {
+    char pad[0xc];
+    void* fc;
+    void* Get() const { return fc; }
+};
+struct Vec {
+    Elem** m_begin;
+    Elem** m_end;
+    unsigned size() const { return m_end - m_begin; }
+    Elem** begin() { return m_begin; }
+    Elem*& operator[](unsigned n) { return *(begin() + n); }
+};
+
+struct Self {
+    V10(0) V(10) V(11) V(12) V(13) V(14) V(15) V(16)
+    virtual float v17(Matrix*, Matrix*);
+    char pad[0x74];
+    int f78;
+    P7c* f7c;
+    bool f80;
+    bool f81;
+    unsigned char f82;
+    Vec vec;
+    float sub_00698360();
+    void sub_00698940();
+};
+
+void Self::sub_00698940() {
+    if (vec.size() > 0) {
+        float f = 1.0f;
+        if (f82 == 1) {
+            float a = DAT_00831684->GetObj(0x200300)->Get();
+            f = sub_00698360() * (1.0f - a);
+        } else {
+            Obj100* o = DAT_00831684->GetObj(0x200300);
+            if (o && o->Has()) f = 1.0f - o->Get();
+        }
+        bool saved1 = DAT_00831684->GetB();
+        if (saved1 != f81) DAT_00831684->SetB(f81);
+        int saved2 = DAT_00831684->GetA();
+        if (!f80 && saved2 != 1) DAT_00831684->SetA(1);
+        bool saved3 = DAT_00831684->GetC();
+        if (saved3) DAT_00831684->SetC(false);
+        Matrix m1 = *DAT_00831690->sub_0067E7E0();
+        Matrix m2 = *DAT_00831690->sub_004979A0()->GetA();
+        Matrix m3 = *DAT_00831690->sub_004979A0()->GetB();
+        f *= v17(&m1, &m2);
+        DAT_00831688->obj->v23(0);
+        Stream* s = DAT_00831684->Begin(f7c->Get(), 0, 0x2021, vec.size() * 6, 0);
+        for (int i = 0; i < vec.size(); i++) {
+            vec[i]->sub_006968B0(s, &m1, &m2, &m3, f, f78);
+        }
+        DAT_00831684->End(s);
+        DAT_00831688->obj->v18(0);
+        if (saved3) DAT_00831684->SetC(true);
+        if (!f80 && saved2 != 1) DAT_00831684->SetA(saved2);
+        if (saved1 != f81) DAT_00831684->SetB(saved1);
+    }
 }
 
 // ============================================================================

@@ -1,13 +1,43 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Scene.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Scene.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] renderer::Scene::vfunc_01 (0x00468AC0, 81 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Assigns the object's owner field and stores a counted reference in the first empty list slot.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00468AC0.cpp --va 0x00468AC0 --bin pc --match sub_00468AC0@Self
+// bin: pc
+// what: Assigns the object's owner field and stores a counted reference in the first empty list slot.
+// va: 0x00468AC0
+// tool: claude-haiku
+// how: read
+
+struct Obj { virtual void AddRef(); virtual void Release(); char pad[0x78]; int f7c; };
+template<class T> struct RefPtr { T* p;
+  RefPtr& operator=(T* q){ q->AddRef(); if(p) p->Release(); p=q; return *this; }
+  operator T*() const { return p; } };
+template<class T> struct Vec { T* m_begin; T* m_end; int size() const { return m_end - m_begin; } T& operator[](int i){ return m_begin[i]; } };
+struct Self {
+  int p0;
+  Vec< RefPtr<Obj> > list;
+  int pc, p10;
+  int f14;
+  void sub_00468AC0(Obj* arg);
+};
+void Self::sub_00468AC0(Obj* arg) {
+  arg->f7c = f14;
+  int n = list.size();
+  for (int i = 0; i < n; i++) {
+    if (!list[i]) { list[i] = arg; return; }
+  }
+}
 
 // ============================================================================
 // [VERIFIED] renderer::Scene::vfunc_02 (0x00468B20, 94 B)

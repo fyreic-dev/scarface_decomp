@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GameOverHUD.cpp (13 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GameOverHUD.cpp (14 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13 of 15 functions matched (86.67%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 14 of 15 functions matched (93.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -691,6 +691,117 @@ public:
 void* GameOverHUD::vfunc_00()
 {
     return DAT_00827E24;
+}
+
+// ============================================================================
+// [VERIFIED] GameOverHUD::vfunc_44 (0x005A1FD0, 534 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Initializes an activated interface by hiding controls, recording counters, updating shared state, and starting its display sequence.
+// ============================================================================
+// bin: pc
+// va: 0x005A1FD0
+// what: Initializes an activated interface by hiding controls, recording counters, updating shared state, and starting its display sequence.
+// tool: gpt-6.1-sol
+// how: read
+
+struct VA { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(bool a); };
+struct VB { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(int a, int b); };
+struct VC { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(const char* s, int a, int b); };
+
+struct Field04_005A6BF0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(bool a); };
+struct Class_005A6BF0 { char m_pad00[4]; Field04_005A6BF0* m_Field04; void sub_005A6BF0(int a1); };
+
+struct Obj { int sub_00430580(int, int); void sub_004310C0(int, int, int); };
+struct Mgr { void sub_005D7DB0(int); void sub_005A5B60(int, int); };
+struct Mgr2 { void sub_004366C0(int, const char*); };
+struct Con { static int evaluate(const char*, int, int, int, int); };
+
+extern "C" Mgr* DAT_00829E88;
+extern "C" Mgr* DAT_00827508;
+extern "C" Mgr2* DAT_0080AC04;
+extern "C" int DAT_008251AC;
+extern "C" const char DAT_0074D9D4[];
+extern "C" const char DAT_0074D9E0[];
+extern "C" const char DAT_0074D9BC[];
+extern "C" const char DAT_0074D9AC[];
+extern "C" const char DAT_0074D98C[];
+extern "C" Obj* __cdecl sub_00430570();
+extern "C" int __cdecl sub_0049BE20(const char*);
+extern "C" int __cdecl sub_0049BF00(int, int, int, int, int);
+extern "C" bool __cdecl IsNonEmptyNonExcludedName(int);
+extern "C" void __cdecl sub_004F2510(unsigned char a);
+
+struct HUDElement2 {
+    bool ActivateElement(int a);
+    char pad_04[0x60];
+    unsigned char m60;
+    char pad_61[7];
+    int m68;
+    VA* m6c;
+    VA* m70;
+    VA* m74;
+    VA* m78;
+    VA* m7c;
+    VA* m80;
+    VC* m84;
+    VA* m88;
+    VA* m8c;
+    Class_005A6BF0* m90;
+    Class_005A6BF0* m94;
+    char pad_98[4];
+    int m9c;
+    int ma0;
+    int ma4;
+    bool ma8;
+    unsigned char ma9;
+    unsigned char maa;
+    void sub_005A1860(bool a);
+    bool sub_005A1FD0(int a);
+};
+
+bool HUDElement2::sub_005A1FD0(int a)
+{
+    if (this->ActivateElement(a)) return true;
+    if (m6c) m6c->v17(0);
+    m74->v17(0);
+    m90->sub_005A6BF0(0);
+    m78->v17(0);
+    m94->sub_005A6BF0(0);
+    m70->v17(0);
+    m74->v17(0);
+    m90->sub_005A6BF0(0);
+    m78->v17(0);
+    m94->sub_005A6BF0(0);
+    m88->v17(0);
+    m8c->v17(0);
+    m7c->v17(0);
+    m80->v17(0);
+    DAT_00829E88->sub_005D7DB0(-1);
+    DAT_00827508->sub_005A5B60(0x46, 0);
+    Obj* edi = sub_00430570();
+    int r = edi->sub_00430580(0xe, 0);
+    m9c = r;
+    r = edi->sub_00430580(0x12, 0);
+    ma0 = r;
+    r = edi->sub_00430580(0x16, 0);
+    ma4 = r;
+    edi->sub_004310C0(0x24, edi->sub_00430580(0x24, 0) + 1, 0);
+    ma9 = 0;
+    m68 = 0;
+    Con::evaluate(DAT_0074D9E0, 0, 0, 0, -1);
+    sub_0049BF00(sub_0049BE20(DAT_0074D9D4), 0x1f4, 0, 3, 0);
+    if (m7c) m7c->v17(ma8);
+    if (ma8) {
+        if (IsNonEmptyNonExcludedName(Con::evaluate(DAT_0074D9BC, 0, 0, 0, -1)))
+            m84->v39(DAT_0074D9AC, 0, 0);
+    }
+    if (!maa) DAT_0080AC04->sub_004366C0(0, DAT_0074D98C);
+    m60 |= 1;
+    if (DAT_008251AC != 0) maa = 0;
+    sub_004F2510(1);
+    this->sub_005A1860(true);
+    sub_004F2510(1);
+    return false;
 }
 
 // ============================================================================

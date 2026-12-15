@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageRewards.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageRewards.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 12 functions matched (91.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 12 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -785,5 +783,88 @@ PauseMenuPageRewards* PauseMenuPageRewards::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageRewards::vfunc_44 (0x005E5280, 666 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Builds two seven-row pause-menu lists, initializes their text and selection, and configures the linked counter and visibility controls.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005E5280.cpp --va 0x005E5280 --bin pc --match sub_005E5280@Root
+// bin: pc
+// what: Builds two seven-row pause-menu lists, initializes their text and selection, and configures the linked counter and visibility controls.
+// va: 0x005E5280
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C"{
+extern char DAT_00759400[],DAT_007593E4[],DAT_007393E4[],DAT_007593CC[],DAT_007593B8[],DAT_007593A4[],DAT_00759390[],DAT_00759380[],DAT_0075936C[],DAT_0075934C[],DAT_00759330[];
+void* __cdecl sub_00438F20(const void*);
+void* __cdecl sub_0043CC30(const void*);
+void* __cdecl sub_0043CE20(unsigned,void*);
+void* __cdecl sub_004C0D70(const void*,int);
+}
+#define ALLOC static void*operator new(unsigned n,void*h){return sub_0043CE20(n,h);}
+struct Item{void sub_005C4980();};
+struct List{
+ virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void select(int);virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void enable(bool);
+ void sub_005C50B0(void*);
+ Item*sub_0058E810(void*);
+ void sub_005C5ED0();
+};
+struct Class_005C60A0{
+ char pad[0x14];List list;char rest[0x2c];
+ Class_005C60A0(void*);
+ ALLOC
+ void sub_005C51E0(void*);
+ void sub_005C5320();
+ void*sub_005DBF70(int,int);
+};
+struct Class_005E5040{char data[0x44];Class_005E5040(void*,void*,void*);ALLOC};
+struct Class_005E5130{char data[0x84];Class_005E5130(void*,void*);ALLOC};
+struct Class_005E1ED0{char data[0xc];Class_005E1ED0(int);ALLOC};
+struct Class_005C4710{char data[0x28];Class_005C4710();ALLOC;void sub_005C4CE0(void*,void*,void*);};
+struct Widget{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void select(int);virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void enable(bool);};
+struct PauseMenuPage{
+ char pad[0x68];Class_005C60A0*left;Class_005C4710*layout;char pad70[0xc];Class_005C60A0*right;int state;Widget*w84,*w88;
+ bool ActivateElement(void*);
+};
+struct Root:PauseMenuPage{
+ bool sub_005E5280(int);
+ void sub_005E48D0();void sub_005E4980(int);void sub_005E4AD0();
+};
+bool Root::sub_005E5280(int arg){
+ if(ActivateElement((void*)arg))return true;
+ w88=(Widget*)sub_00438F20(DAT_00759400);
+ w84=(Widget*)sub_00438F20(DAT_007593E4);
+ void*heap=sub_0043CC30(DAT_007393E4);
+ left=new(heap)Class_005C60A0(heap);
+ right=new(heap)Class_005C60A0(heap);
+ List*A=&left->list;List*B=&right->list;
+ unsigned i=1;arg=7;
+ do{
+ A->sub_005C50B0(new(heap)Class_005E5040(
+ sub_00438F20(sub_004C0D70(DAT_007593A4,i)),
+ sub_00438F20(sub_004C0D70(DAT_007593B8,i)),
+ sub_00438F20(sub_004C0D70(DAT_007593CC,i))));
+ B->sub_005C50B0(new(heap)Class_005E5130(
+ sub_00438F20(sub_004C0D70(DAT_00759380,i)),
+ sub_00438F20(sub_004C0D70(DAT_00759390,i))));
+ right->sub_005C51E0(new(heap)Class_005E1ED0(0));
+ ++i;
+ }while(--arg);
+ sub_005E48D0();sub_005E4980(0x20);
+ A->sub_0058E810(sub_00438F20(DAT_0075936C))->sub_005C4980();
+ A->sub_005C5ED0();B->sub_005C5ED0();
+ left->sub_005C5320();right->sub_005C5320();
+ layout=new(heap)Class_005C4710;
+ layout->sub_005C4CE0(sub_00438F20(DAT_00759330),sub_00438F20(DAT_0075934C),left->sub_005DBF70(7,0));
+ state=1;
+ if(right&&left){
+ right->list.select(0);left->list.select(1);
+ sub_005E4AD0();
+ if(w88&&w84){w88->enable(false);w84->enable(true);}
+ }
+ return false;
 }
 

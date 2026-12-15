@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AnimationRetargetingAction.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AnimationRetargetingAction.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -196,6 +194,70 @@ bool Class_004179D0::sub_004179D0(int a1)
     if (((Obj_0065EF30*)m_10)->sub_0065EF30()) return false;
     m_70 = 1;
     return true;
+}
+
+// ============================================================================
+// [VERIFIED] AnimationRetargetingAction::vfunc_12 (0x00417AB0, 551 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances the controller's position and rotation over the active interval, returning false if the position check fails.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00417AB0.cpp --va 0x00417AB0 --bin pc --match sub_00417AB0@Self
+// bin: pc
+// what: Advances the controller's position and rotation over the active interval, returning false if the position check fails.
+// va: 0x00417AB0
+// tool: gpt-6.1-sol
+// how: read
+
+struct Vec {
+ float x,y,z;
+ Vec(){} Vec(float a,float b,float c):x(a),y(b),z(c){}
+ Vec operator*(const volatile float& f) const {return Vec(f*x,f*y,f*z);}
+ Vec operator+(const Vec& b) const {return Vec(x+b.x,y+b.y,z+b.z);}
+};
+struct Mat {float m[16];void sub_006616D0(const Vec&,float);static void __stdcall sub_006614D0(const Mat&,const Mat&);};
+extern "C" {extern Mat DAT_007F1BF0;extern float DAT_0072F994;}
+struct Actor { 
+ virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual float begin();virtual void v24();virtual float end();
+ int sub_0041EF40();int sub_0055EFB0();bool sub_0041C0F0();
+};
+struct Controller {char p[0x40];Vec pos;Mat mat;float sub_0041C180();float sub_004151A0(); Mat getMat() const {return mat;}};
+struct Owner {char p[0x90];Vec pos;};
+struct Self {
+ virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7(void*);
+ char p4[8];Owner*owner;Actor*actor;int flag;int p18;Controller*controller;float rate;Vec velocity;char p30[0x24];Vec axis;char p60[12];bool move;bool p6d;bool rotate;bool p6f;bool done;
+ bool sub_00417920(Vec*);
+ bool sub_00417AB0(void*);
+};
+bool Self::sub_00417AB0(void* arg) {
+ Actor* a=actor;
+ float first=controller->sub_0041C180();
+ if(a->begin()<=first&&!done) v7(arg);
+ float end=controller->sub_0041C180();
+ float begin=controller->sub_004151A0();
+ float lo=actor->begin()>begin?actor->begin():begin;
+ float delta=(actor->end()<end?actor->end():end)-lo;
+ int kind=actor->sub_0041EF40();
+ int mode=actor->sub_0055EFB0();
+ if((flag||mode==2||mode==3||kind==5||kind==6)&&delta>DAT_0072F994) {
+  Vec pos=owner->pos;
+  if(actor->sub_0041C0F0()&&!sub_00417920(&pos)) return false;
+  if(move) {
+   double x=delta*velocity.x;
+   double y=delta*velocity.y;
+   Vec offset; offset.z=delta*velocity.z;
+   if(kind!=6) { Vec base=controller->pos; x=base.x+x; y=base.y+y; offset.z=base.z+offset.z; }
+   Vec& out=controller->pos; out.x=x; out.y=y; out.z=offset.z;
+  }
+  if(rotate) {
+   Mat mat=DAT_007F1BF0;
+   if(mode!=3) mat=controller->getMat();
+   Mat rot=DAT_007F1BF0;
+   rot.sub_006616D0(axis,delta*rate);
+   mat.sub_006614D0(mat,rot);
+   controller->mat=mat;
+  }
+ }
+ return true;
 }
 
 // ============================================================================

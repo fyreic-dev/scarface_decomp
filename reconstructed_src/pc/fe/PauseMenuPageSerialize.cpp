@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageSerialize.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageSerialize.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -444,5 +444,256 @@ void PauseMenuPageSerialize::sub_005E5800()
         return;
     m_DeleteSlot = item->m_Field08;
     sub_005D9BA0()->sub_005DAAE0(0, "[SGM_DELETECONFIRM]", 1, 6, 0, 0, 0, 0);
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageSerialize::vfunc_44 (0x005E5990, 503 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Creates a four-row save-related pause menu, records manager state, opens a system dialog, and resets its operation flags.
+// ============================================================================
+// bin: pc
+// va: 0x005E5990
+// what: Creates a four-row save-related pause menu, records manager state, opens a system dialog, and resets its operation flags.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" char DAT_007393e4[];
+extern "C" char DAT_0075955c[];
+extern "C" char DAT_007595e8[];
+extern "C" char DAT_007595d4[];
+extern "C" char DAT_007595c4[];
+extern "C" char DAT_007595b0[];
+extern "C" char DAT_007595a4[];
+extern "C" char DAT_00759590[];
+extern "C" char DAT_0073940c[];
+extern "C" unsigned char DAT_00822c14;
+
+struct Mgr4F { void sub_004F0D30(); };
+struct Node;
+struct List {
+ void sub_005C50B0(Node*);
+ Node* sub_0058E810(void*);
+ void sub_005C5ED0();
+};
+struct Node {
+ char pad[20]; List list;
+ Node* sub_005C60A0(void*);
+ Node* sub_005E5960(void*,void*,void*);
+ Node* sub_005E1ED0(int);
+ void sub_005C51E0(Node*);
+ void sub_005C4980();
+ void sub_005C5320();
+};
+struct Manager {
+ char pad[128]; bool state;
+ int sub_00485100();
+ bool sub_004850B0();
+};
+struct SystemDialogBox {
+ void OpenSystemDialog(int,const char*,int,int,int,int,int,int);
+ void sub_005D9E90(float);
+};
+extern "C" Mgr4F* sub_004F1010();
+extern "C" void* sub_0043CC30(const char*);
+extern "C" Node* sub_0043CE20(unsigned,void*);
+extern "C" const char* sub_004C0D70(const char*,...);
+extern "C" void* sub_00438F20(const char*);
+extern "C" Manager* sub_00484EA0();
+extern "C" SystemDialogBox* sub_005D9BA0();
+struct Con { static int evaluate(const char*,int,int,int,int); };
+struct V {
+#define F(n) virtual void f##n();
+ F(0) F(1) F(2) F(3) F(4) F(5) F(6) F(7) F(8) F(9)
+ F(10) F(11) F(12) F(13) F(14) F(15) F(16) F(17) F(18) F(19)
+ F(20) F(21) F(22) F(23) F(24) F(25) F(26) F(27) F(28) F(29)
+ F(30) F(31) F(32) F(33) F(34) F(35) F(36) F(37) F(38)
+ virtual void f39(const char*,int,int);
+};
+struct PauseMenuPage {
+ char pad[0x68];
+ Node* m68;
+ char pad6c[16];
+ int m7c,m80;
+ bool m84;
+ char pad85[2];
+ bool m87,m88;
+ char pad89;
+ bool m8a;
+ char pad8b;
+ int m8c;
+ bool ActivateElement(int);
+ bool sub_005E5990(int);
+};
+bool PauseMenuPage::sub_005E5990(int a) {
+ if(ActivateElement(a)) return true;
+ sub_004F1010()->sub_004F0D30();
+ void* heap=sub_0043CC30(DAT_007393e4);
+ Node* n=sub_0043CE20(0x44,heap);
+ m68=n ? n->sub_005C60A0(heap) : 0;
+ List* l=&m68->list;
+ for(int i=1;i-1<4;i++) {
+  n=sub_0043CE20(0x44,heap);
+  Node* q=n ? n->sub_005E5960(
+    sub_00438F20(sub_004C0D70(DAT_007595d4,i)),
+    sub_00438F20(sub_004C0D70(DAT_007595e8,i)),
+    sub_00438F20(sub_004C0D70(DAT_0075955c,i))) : 0;
+  l->sub_005C50B0(q);
+  n=sub_0043CE20(12,heap);
+  m68->sub_005C51E0(n ? n->sub_005E1ED0(i-1) : 0);
+ }
+ l->sub_0058E810(sub_00438F20(DAT_007595c4))->sub_005C4980();
+ l->sub_005C5ED0();
+ m68->sub_005C5320();
+ ((V*)sub_00438F20(DAT_007595b0))->f39(DAT_007595a4,0,0);
+ m7c=sub_00484EA0()->sub_00485100();
+ m8a=sub_00484EA0()->sub_004850B0();
+ sub_00484EA0()->state=false;
+ sub_005D9BA0()->OpenSystemDialog(0,DAT_00759590,1,0,0,0,0,0);
+ sub_005D9BA0()->sub_005D9E90(500.0f);
+ if(DAT_00822c14) Con::evaluate(DAT_0073940c,0,0,0,-1);
+ m80=0; m87=true; m88=true; m84=false; m8c=-1;
+ return false;
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageSerialize::vfunc_54 (0x005E5D10, 554 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates a save-related menu, waits for manager and dialog operations, refreshes rows on a timer, and advances pending actions.
+// ============================================================================
+// bin: pc
+// va: 0x005E5D10
+// what: Updates a save-related menu, waits for manager and dialog operations, refreshes rows on a timer, and advances pending actions.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Tick {float a,b,dt;};
+struct Item {int a,b,id;bool sub_00401260();};
+struct Selector {void sub_005C50E0(int,int);};
+struct UI {virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual Item* v7(); char pad[0x10];Selector sel;};
+struct Row {int state,a,b; bool sub_00484D50();};
+struct Manager {char p0[0x3c];int busy;char p1[0x75-0x40];bool flag;void sub_00486400(int);void sub_00485790(int,int);};
+struct Global {char pad[0x60];unsigned char flags;int sub_005DACC0(int);};
+extern "C" Global* DAT_0082A2A8;
+extern "C" float DAT_0072F9B4;
+extern "C" Manager* __cdecl sub_00484EA0();
+struct Self {
+virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17();
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual void v24();
+virtual void v25();
+virtual void v26();
+virtual void v27();
+virtual void v28();
+virtual void v29();
+virtual void v30();
+virtual void v31();
+virtual void v32();
+virtual void v33();
+virtual void v34();
+virtual void v35();
+virtual void v36();
+virtual void v37();
+virtual void v38();
+virtual void v39();
+virtual void v40();
+virtual void v41();
+virtual void v42();
+virtual void v43();
+virtual void v44();
+virtual void v45();
+virtual void v46();
+virtual void v47();
+virtual void v48();
+virtual void v49();
+virtual void v50();
+virtual void v51();
+virtual void v52();
+virtual void v53();
+virtual void v54();
+virtual void v55();
+virtual void v56();
+virtual void v57();
+virtual void v58();
+virtual void v59();
+virtual void v60();
+virtual void v61();
+virtual void v62();
+virtual void v63();
+virtual void v64();
+ virtual void v65();
+ char pad0[0x60-4];unsigned char flags;char pad1[7];UI* ui;char pad2[0x7c-0x6c];Row* rows;float timer;
+ bool f84,f85,f86,f87,f88,f89;char pad3[6];int mode;
+ void sub_005E1C10(Tick*);
+ bool sub_005E5850();
+ void sub_005E5B90();
+ void sub_005E5930();
+ void sub_005E5D10(Tick*);
+};
+void Self::sub_005E5D10(Tick* tick) {
+ if(!(flags&1)) return;
+ sub_005E1C10(tick);
+ if(sub_005E5850()) return;
+ if(DAT_0082A2A8->flags&8){f85=true;return;}
+ Manager* mgr=sub_00484EA0();
+ if(f87) {
+  if(!mgr->busy) {
+   sub_005E5B90();
+   if(!f84) {
+    for(int i=0;i<4;++i) if(rows[i].state==1) {ui->sel.sub_005C50E0(i,0);break;}
+   }
+   f87=false;
+  }
+ } else {
+  if(!mgr->busy) {
+   int state=DAT_0082A2A8->sub_005DACC0(0);
+   bool special=state==2 || state==8;
+   if(f88) {
+    f88=false;sub_005E5B90();
+    if(f84) {
+     if(!special) f89=true;
+     if(!state) sub_005E5930();
+    }
+   } else if(f89) {
+    v65(); f89=false;return;
+   } else if(state!=2 && state!=8) {
+    if(f84 && state!=16 && state!=4) sub_005E5930();
+    if(state && !mgr->flag && rows->sub_00484D50()){f89=true;return;}
+    DAT_0082A2A8->sub_005DACC0(1);
+   }
+   if((timer>DAT_0072F9B4 || special) && !f89) {
+    timer=0; f88=true;
+    sub_00484EA0()->sub_00486400(0);
+    DAT_0082A2A8->sub_005DACC0(1);
+   }
+   timer=tick->dt+timer;
+  }
+ }
+ if(mode==1 && f86) {
+  Item* item=ui->v7();
+  if(item->sub_00401260()) sub_00484EA0()->sub_00485790(2,item->id);
+  mode=3;
+ }
 }
 

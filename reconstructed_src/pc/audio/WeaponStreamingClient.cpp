@@ -1,13 +1,42 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/WeaponStreamingClient.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/WeaponStreamingClient.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] WeaponStreamingClient::vfunc_04 (0x004E7CC0, 155 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Chooses one of two keys from the supplied type and submits it with this object's identifier and a fixed value.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004E7CC0.cpp --va 0x004E7CC0 --bin pc --match sub_004E7CC0@Self
+// bin: pc
+// what: Chooses one of two keys from the supplied type and submits it with this object's identifier and a fixed value.
+// va: 0x004E7CC0
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" char DAT_0073CC24[],DAT_0073CC1C[];
+struct Class_00668370{
+ unsigned value;
+ void sub_00668440(const char*);void sub_006683C0(const char*);void sub_00668370(const Class_00668370*);
+ Class_00668370(const char*p){sub_00668440(p);}
+ Class_00668370(const Class_00668370&p);
+ ~Class_00668370();
+};
+struct Manager{bool sub_004BAB90(unsigned,Class_00668370,unsigned);};
+extern "C" Manager* __cdecl sub_004B9900();
+struct Self{bool sub_004E7CC0(int*);unsigned sub_00673C00();};
+bool Self::sub_004E7CC0(int*p){
+ int type=*p;
+ Class_00668370 key(DAT_0073CC24);
+ if(type==1)key.sub_006683C0(DAT_0073CC1C);
+ sub_004B9900()->sub_004BAB90(sub_00673C00(),key,50);
+ return true;
+}
 
 // ============================================================================
 // [VERIFIED] WeaponStreamingClient::vfunc_03 (0x004E7D60, 26 B)

@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/MissionCompleteHUD.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/MissionCompleteHUD.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 7 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -575,5 +573,127 @@ MissionCompleteHUD* MissionCompleteHUD::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] MissionCompleteHUD::vfunc_54 (0x005CAAD0, 540 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates active interface animations, handles completion and highlighting, and advances the selected slot after idle time.
+// ============================================================================
+// bin: pc
+// va: 0x005CAAD0
+// what: Updates active interface animations, handles completion and highlighting, and advances the selected slot after idle time.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" const float DAT_0072F9B4;
+struct Ev { int a; int b; float t; };
+
+struct Node {
+  virtual void v0() = 0;
+  virtual void s1(Ev* ev) = 0;
+  virtual bool s2() = 0;
+  virtual void s3() = 0;
+  virtual void s4(int x) = 0;
+  virtual void s5() = 0;
+  virtual int s6() = 0;
+  virtual bool s7() = 0;
+  void sub_005DB1F0(int x);
+  bool sub_0041F630();
+};
+
+struct B {
+  virtual void v0() = 0;
+  virtual void s1(Ev* ev) = 0;
+  virtual void s2() = 0;
+  virtual void s3() = 0;
+  virtual void s4(int x) = 0;
+  virtual void s5() = 0;
+  virtual void s6(Ev* ev) = 0;
+  virtual bool s7() = 0;
+};
+
+struct Ctl {
+  char p0[0x60];
+  unsigned char f60;
+  char p61[3];
+  Node* arr[6];
+  char p7c[0x1c];
+  Node* slot[9];
+  Node* bc;
+  char pc0[0x24];
+  B* e4;
+  int e8;
+  int ec;
+  float f0;
+  unsigned char f4;
+  void sub_005CA860();
+  void sub_005C9BA0();
+  void sub_005CA910();
+  void sub_005CAA20();
+  void sub_005CAAD0(Ev* ev);
+};
+
+void Ctl::sub_005CAAD0(Ev* ev) {
+  if (!(f60 & 1)) return;
+  unsigned char c = f4;
+  bool bl = false;
+  for (int i = 0; i < 6; i++) {
+    if (arr[i] && arr[i]->s2()) {
+      if (c) {
+        arr[i]->s4(arr[i]->s6());
+      } else {
+        bl = true;
+        arr[i]->s1(ev);
+      }
+    }
+  }
+  int idx = e8;
+  if (e8 == 7) idx = 6;
+  if (e8 == 5) idx = 4;
+  if (c) {
+    slot[8]->sub_005DB1F0(0);
+    slot[idx]->s3();
+    if (!ec) {
+      sub_005CA860();
+      for (int i = 0; i < 6; i++) {
+        if (arr[i] && arr[i]->s2()) {
+          arr[i]->s4(arr[i]->s6());
+        }
+      }
+    }
+    ec = 2;
+    sub_005C9BA0();
+    slot[idx]->s3();
+    sub_005CA910();
+    return;
+  }
+  if (e4 && e4->s7()) {
+    bl = true;
+    e4->s6(ev);
+  }
+  if (slot[8] && slot[8]->sub_0041F630()) {
+    bl = true;
+    slot[8]->s1(ev);
+  }
+  if (bc && bc->sub_0041F630()) {
+    bl = true;
+    bc->s1(ev);
+  }
+  if (idx != -1 && idx != 8 && slot[idx]) {
+    if (slot[idx]->sub_0041F630()) {
+      slot[idx]->s1(ev);
+      bl = true;
+    } else if (!bl) {
+      sub_005CAA20();
+    }
+  }
+  f0 = ev->t + f0;
+  if (f0 >= DAT_0072F9B4) {
+    if (!bl && e8 == -1) {
+      sub_005CA910();
+      f0 = 0.0f;
+    }
+  }
 }
 

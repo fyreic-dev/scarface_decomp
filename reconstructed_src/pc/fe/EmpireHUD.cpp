@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/EmpireHUD.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/EmpireHUD.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 8 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -148,6 +146,73 @@ bool EmpireHUD::vfunc_45(int a1) {
     }
     m_Field7D = (unsigned char)value;
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] EmpireHUD::vfunc_44 (0x005B8FB0, 553 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Creates a three-item interface with toggle actions, reads shared settings, initializes its action panel, and resets the selection.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005B8FB0.cpp --va 0x005B8FB0 --bin pc --match sub_005B8FB0@Obj
+// bin: pc
+// what: Creates a three-item interface with toggle actions, reads shared settings, initializes its action panel, and resets the selection.
+// va: 0x005B8FB0
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" char DAT_0072F918[],DAT_007517A8[],DAT_00751798[],DAT_00751788[],DAT_00751774[],DAT_00751764[],DAT_00751744[],DAT_00751728[];
+extern "C" unsigned __cdecl sub_0043CC30(const char*);
+extern "C" void* __cdecl sub_0043CE20(unsigned,unsigned);
+extern "C" const char* __cdecl sub_004C0D70(const char*,int);
+extern "C" unsigned __cdecl sub_00438F20(const char*);
+extern "C" bool __cdecl IsNonEmptyNonExcludedName(const char*);
+namespace Con {const char* __cdecl evaluate(const char*,int,int,int,int);}
+struct Global {char pad[0x59];unsigned char flags;};extern "C" Global* DAT_00827508;
+struct UI {char pad[0x164];bool active;};extern "C" UI* DAT_00827514;
+struct WideBool {bool value;WideBool(bool v):value(v){}};
+struct Child {char data[0x3c];};
+struct Class_005B6C40:Child{__declspec(nothrow) Class_005B6C40(unsigned,unsigned,unsigned);static void*operator new(unsigned n,unsigned h){return sub_0043CE20(n,h);}};
+struct Toggle {char data[8];void sub_005C4510(WideBool);};
+struct Class_005C4500:Toggle{__declspec(nothrow) Class_005C4500();static void*operator new(unsigned n,unsigned h){return sub_0043CE20(n,h);}};
+struct Selected {void sub_005C4980();};
+struct Collection {int data;void sub_005C50B0(Child*);Selected* sub_0058E810(unsigned);void sub_005C5ED0();};
+struct Panel {char pad[0x14];Collection collection;char data[0x2c];void sub_005C51E0(Toggle*);void sub_005C5320();};
+struct Class_005C60A0:Panel{__declspec(nothrow) Class_005C60A0(unsigned);static void*operator new(unsigned n,unsigned h){return sub_0043CE20(n,h);}};
+struct Control {char data[0x4c];void sub_005C4670(int,int,int);void sub_005C4700(int*);};
+struct Class_005C45F0:Control{__declspec(nothrow) Class_005C45F0();static void*operator new(unsigned n,unsigned h){return sub_0043CE20(n,h);}};
+struct HUDElement2 {char pad[0x68];bool ActivateElement(void*);};
+struct Controller {void sub_004310C0(int,int,int);};
+extern "C" Controller* __cdecl sub_00430570();
+struct Obj:HUDElement2 {int value;Panel* panel;Control*control;int unused,selected;bool flag,enabled;
+ void sub_005B80F0();bool sub_005B8FB0(void*);
+};
+bool Obj::sub_005B8FB0(void* arg) {
+ DAT_00827508->flags|=0x20;
+ if(ActivateElement(arg))return true;
+ unsigned heap=sub_0043CC30(DAT_0072F918);
+ panel=new(heap) Class_005C60A0(heap);
+ Collection* list=&panel->collection;
+ flag=false;
+ for(int i=0;i<3;++i) {
+  if(list) {
+   Child* child=new(heap) Class_005B6C40(sub_00438F20(sub_004C0D70(DAT_00751788,i+1)),sub_00438F20(sub_004C0D70(DAT_00751798,i+1)),sub_00438F20(sub_004C0D70(DAT_007517A8,i+1)));
+   list->sub_005C50B0(child);
+  }
+  Toggle* toggle=new(heap) Class_005C4500();
+  if(i==0)toggle->sub_005C4510(WideBool(IsNonEmptyNonExcludedName(Con::evaluate(DAT_00751774,0,0,0,-1))));
+  panel->sub_005C51E0(toggle);
+ }
+ Collection* selection=&panel->collection;
+ selection->sub_0058E810(sub_00438F20(DAT_00751764))->sub_005C4980();
+ list->sub_005C5ED0();panel->sub_005C5320();
+ Con::evaluate(DAT_00751744,0,0,0,-1);
+ control=new(heap) Class_005C45F0();
+ control->sub_005C4670(1,0,0);control->sub_005C4700(&value);
+ selected=-1;
+ enabled=IsNonEmptyNonExcludedName(Con::evaluate(DAT_00751728,0,0,0,-1));
+ sub_005B80F0();DAT_00827514->active=true;
+ sub_00430570()->sub_004310C0(0x9a,0,0);
+ return false;
 }
 
 // ============================================================================

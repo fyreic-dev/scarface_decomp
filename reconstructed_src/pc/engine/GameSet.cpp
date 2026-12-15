@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GameSet.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GameSet.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -124,6 +122,86 @@ void GameSet::vfunc_30(int a1)
         ((Object*)a1)->vfunc_24((int)this);
         m_Field30.sub_004C03E0(a1);
     }
+}
+
+// ============================================================================
+// [VERIFIED] GameSet::vfunc_29 (0x00442770, 105 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Checks an object's compatibility, adds it to the member collection, and notifies it of this owner.
+// ============================================================================
+// bin: pc
+// va: 0x00442770
+// what: Checks an object's compatibility, adds it to the member collection, and notifies it of this owner.
+// tool: x86-msvc71-q27-auto-r005
+// how: read
+
+extern "C" char DAT_007B8C70[];
+extern "C" char DAT_007BBEC4[];
+extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
+
+class Mgr_00442770 {
+public:
+    int sub_00442580(int a);
+};
+
+class Sub_00442770 {
+public:
+    bool sub_004C04D0(int a);
+};
+
+class Obj_00442770 {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23(int a);
+    virtual void v24();
+    virtual bool v25(int a);
+};
+
+class Class_00442770 {
+public:
+    bool sub_00442770(int a1);
+    char m_pad00[0x10];
+    int m_Field10;
+    char m_pad14[0x1c];
+    Sub_00442770 m_Field30;
+};
+
+bool Class_00442770::sub_00442770(int a1)
+{
+    if (a1 == 0) return false;
+    if ((int)a1 == (int)this) return false;
+    Obj_00442770* o = (Obj_00442770*)a1;
+    if (o->v25((int)this)) return false;
+    int r = sub_007027CC((int)o, 0, (int)DAT_007B8C70, (int)DAT_007BBEC4, 0);
+    if (r != 0) {
+        Mgr_00442770* m = (Mgr_00442770*)r;
+        if (m->sub_00442580(m_Field10)) return false;
+    }
+    if (!m_Field30.sub_004C04D0((int)o)) return false;
+    o->v23((int)this);
+    return true;
 }
 
 // ============================================================================

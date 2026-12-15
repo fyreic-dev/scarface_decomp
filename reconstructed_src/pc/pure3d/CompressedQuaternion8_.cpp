@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/CompressedQuaternion8_.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/CompressedQuaternion8_.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -31,6 +29,49 @@ extern "C" void __fastcall sub_00671E40(char* value, int unused, int value2, int
     *(float*)obj = (float)value2;
     ((C_00671e70*)(*(int*)((char*)(int)value + 0x18) + (value4 << 3)))->sub_00671E70((unsigned int)value3);
     return;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::CompressedQuaternionChannel<math::CompressedQuaternion8>::vfunc_05 (0x00671F00, 233 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Finds the key interval for a time and adjusts the result according to the sampling mode.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00671F00.cpp --va 0x00671F00 --bin pc --match sub_00671F00@Obj --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x00671F00
+// tool: claude-opus-5-5
+// how: twin of sub_006723C0 (0x006723C0) with 8-byte compressed keys and their own decoder
+extern "C" const float DAT_0072F994;
+struct Quat {float v[4];void sub_00662BA0(const Quat*,const Quat*,float);};
+struct Handle {int value[2];void sub_00671E70(Quat*);};
+struct Obj {int p0,mode;char p8[8];int count;short*keys;Handle*data;__declspec(noinline) bool sub_0066F060(float,int*,int*);void sub_00671F00(float,Quat*);};
+void Obj::sub_00671F00(float time,Quat*out){
+ int first,second;
+ if(sub_0066F060(time,&first,&second)&&mode){
+  double delta=time-keys[first];
+  if(delta==DAT_0072F994){data[first].sub_00671E70(out);return;}
+  time=(float)(delta/(keys[second]-keys[first]));
+  Handle*handles=data;
+  Quat a,b;
+  handles[first].sub_00671E70(&a);
+  handles[second].sub_00671E70(&b);
+  out->sub_00662BA0(&a,&b,time);
+ }else data[first].sub_00671E70(out);
+}
+bool Obj::sub_0066F060(float time,int*first,int*second){
+ short*d=keys;
+ if((float)d[0]>=time){*second=0;*first=0;return false;}
+ int n=count;
+ if(!((float)d[n-1]>time)){*second=n-1;*first=n-1;return false;}
+ unsigned high=n-1,low=0,mid=(high+low)>>1;
+ int k=(int)time;
+ for(;;){
+  if(d[mid]>k)high=mid-1;
+  else if(k<d[mid+1]){*first=mid;*second=mid+1;return true;}
+  else if(d[mid]<k)low=mid+1;
+  else high=mid-1;
+  mid=(high+low)>>1;
+ }
 }
 
 // ============================================================================

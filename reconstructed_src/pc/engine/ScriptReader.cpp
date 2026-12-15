@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ScriptReader.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ScriptReader.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 11 functions matched (54.55%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 11 functions matched (72.73%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -142,6 +142,79 @@ int ScriptReader::vfunc_06() {
 } // namespace fight
 
 // ============================================================================
+// [VERIFIED] fight::ScriptReader::vfunc_07 (0x00646FE0, 358 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Enters the named script structure, updates its nesting path, and checks for an existing record, or reports a mismatch and advances the token.
+// ============================================================================
+// bin: pc
+// va: 0x00646FE0
+// what: Enters the named script structure, updates its nesting path, and checks for an existing record, or reports a mismatch and advances the token.
+// tool: gpt-6-astra
+// how: read
+
+namespace choreo {
+struct ScriptReader {
+    char pad0[8];
+    void* m8;
+    unsigned long mC;
+    unsigned char m10;
+    char pad11[0x107];
+    int m118;
+    char m11c[0x100];
+    int m21c;
+    char m220[0x100];
+    unsigned char m320;
+    void LoadUntilStruct();
+void sub_00646FE0(const char*);
+int sub_00646760(char*);
+int sub_006466F0(char*);
+    static int LoadToken(void* a, void* b, char* c, int d);
+};
+void StrCat(char* dst, int n, const char* src);
+}
+extern "C" char DAT_00733980[];
+extern "C" char DAT_00766B54[];
+extern "C" char DAT_007662A4[];
+extern "C" int __fastcall sub_00646760(choreo::ScriptReader* self, void* u, char* d);
+extern "C" int __fastcall sub_006466F0(choreo::ScriptReader* self, void* u);
+extern "C" void sub_006465E0(choreo::ScriptReader* self, void* rec, char* fmt, char* name);
+extern "C" void sub_006465A0(choreo::ScriptReader* self, char* fmt, char* buf, const char* arg);
+
+extern "C" int __cdecl strcmp(const char*,const char*);
+extern "C" unsigned __cdecl strlen(const char*);
+void choreo::ScriptReader::sub_00646FE0(const char*arg){
+ScriptReader*self=this;
+    using namespace choreo;
+    self->LoadUntilStruct();
+    if (self->m10) return;
+    if(self->m118!=2 || strcmp(self->m11c,arg)!=0)goto L110;
+    self->m21c++;
+    {
+        register char* d = self->m220;
+        unsigned len=strlen(d);
+        if (len) StrCat(d, 0x100, DAT_00733980);
+        StrCat(d,0x100,arg);
+        self->m320 = 0;
+        self->m118 = ScriptReader::LoadToken(self->m8, &self->mC, self->m11c, 0x100);
+        void* u;
+        int idx = self->sub_00646760(d);
+        if (idx >= 0) {
+            void* rec = *(void**)((char*)self + 0x644 + idx * 0x208);
+            sub_006465E0(self, rec, DAT_00766B54, d);
+            return;
+        }
+        idx = self->sub_006466F0(d);
+        if (idx < 0) return;
+        void* rec2 = *(void**)((char*)self + 0x434 + idx * 0x10c);
+        sub_006465E0(self, rec2, DAT_00766B54, d);
+        return;
+    }
+L110:
+    sub_006465A0(self, DAT_007662A4, self->m11c, arg);
+    self->m118 = ScriptReader::LoadToken(self->m8, &self->mC, self->m11c, 0x100);
+}
+
+// ============================================================================
 // [VERIFIED] fight::ScriptReader::vfunc_09 (0x006473D0, 18 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -179,6 +252,74 @@ void ScriptReader::vfunc_09()
     vfunc_08();
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] fight::ScriptReader::vfunc_11 (0x006476E0, 737 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Registers a named string destination, copies a matching script value into it, and records its line or reports a parse error.
+// ============================================================================
+// bin: pc
+// va: 0x006476E0
+// what: Registers a named string destination, copies a matching script value into it, and records its line or reports a parse error.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C"{
+unsigned __cdecl strlen(const char*);
+int __cdecl strcmp(const char*,const char*);
+extern char DAT_00733980[],DAT_00766CE0[],DAT_00766CB8[],DAT_00766C7C[],DAT_00766AC8[],DAT_00766A50[],DAT_007662A4[];
+}
+namespace choreo {
+void __cdecl StrSet(char*,int,const char*);
+void __cdecl StrCat(char*,int,const char*);
+struct Record{int scope;char name[256];char*dest;int capacity;int*line;bool found;char pad[3];};
+struct ScriptReader{
+ char pad0[0xc];int line;bool done;char pad11[0x107];int token;char text[256];int scope;char prefix[256];bool context;char pad321[0x4a50-0x321];int count,max;Record records[64];
+ int sub_00646760(const char*);int sub_006466F0(const char*);
+ void SetErrorString(const char*);void NextToken();
+ void sub_006476E0(const char*,char*,int,int*);
+};
+}
+extern "C" void __cdecl sub_006465E0(choreo::ScriptReader*,unsigned,const char*,const char*);
+extern "C" void __cdecl sub_006465A0(choreo::ScriptReader*,const char*,...);
+void choreo::ScriptReader::sub_006476E0(const char*name,char*dest,int capacity,int*lineOut){
+ struct Work{unsigned length;char path[256];}w;
+ if(done)return;
+ StrSet(w.path,256,prefix);
+ w.length=strlen(w.path);
+ if(w.length)StrCat(w.path,256,DAT_00733980);
+ StrCat(w.path,256,name);
+ int index=sub_00646760(w.path);
+ if(index>=0){unsigned id=*(unsigned*)((char*)this+0x644+index*0x208);sub_006465E0(this,id,DAT_00766CE0,w.path);return;}
+ index=sub_006466F0(w.path);
+ if(index>=0){unsigned id=*(unsigned*)((char*)this+0x434+index*0x10c);sub_006465E0(this,id,DAT_00766CE0,w.path);return;}
+ if(count>=64){SetErrorString(DAT_00766CB8);return;}
+ Record*r=&records[count];
+ r->scope=scope;
+ StrSet(r->name,256,name);
+ r->dest=dest;r->capacity=capacity;r->line=lineOut;r->found=false;
+ int oldMax=max;
+ ++count;if(oldMax<count)max=count;
+ if(!context){
+ if(token==4){
+ StrSet(dest,capacity,text);
+ if(r->line)*r->line=line;
+ r->found=true;NextToken();return;
+ }
+ if(token!=5){sub_006465A0(this,DAT_00766C7C,text);NextToken();return;}
+ NextToken();context=true;
+ }
+ if(token==2&&strcmp(text,name)==0){
+ NextToken();
+ if(token!=4){sub_006465A0(this,DAT_00766AC8,text);NextToken();return;}
+ StrSet(dest,capacity,text);
+ if(r->line)*r->line=line;
+ r->found=true;NextToken();
+ if(token!=9)sub_006465A0(this,DAT_00766A50,text);
+ NextToken();return;
+ }
+ sub_006465A0(this,DAT_007662A4,text,name);
 }
 
 // ============================================================================

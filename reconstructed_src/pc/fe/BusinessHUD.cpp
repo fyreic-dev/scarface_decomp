@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/BusinessHUD.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/BusinessHUD.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 11 functions matched (90.91%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 11 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -75,6 +73,139 @@ bool Class_005B1DF0::sub_005B1DF0(int a1) {
     ((Unk_005B1DF0_Owner *)DAT_00827514)->unk164 = (unsigned char)value;
     sub_004922D0((int)DAT_0075024C, value, value, value, -1);
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] BusinessHUD::vfunc_44 (0x005B5220, 749 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Builds three interface items and an optional extra item, installs their actions, applies the selected mode, and initializes the action panel.
+// ============================================================================
+// bin: pc
+// va: 0x005B5220
+// what: Builds three interface items and an optional extra item, installs their actions, applies the selected mode, and initializes the action panel.
+// tool: gpt-6.1-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005B5220.cpp --va 0x005B5220 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+
+struct UI {
+ virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17(int);
+ void sub_005C4980();
+};
+struct Item {
+ char pad[0x4c]; int index;
+ Item* sub_005B1F00(UI*,UI*,UI*);
+ Item* sub_005B2030(UI*,UI*,const char*,const char*);
+};
+struct Action {
+ Action* sub_005B22B0(int,int,bool);
+ Action* sub_005B22E0(int,bool);
+ void sub_005C4510(int);
+};
+struct List {
+ void sub_005C50B0(Item*);
+ UI* sub_0058E810(UI*);
+ void sub_005C5ED0();
+};
+struct Gen {
+ char p[0x14]; List list;
+ Gen* sub_005C60A0(int);
+ void sub_005C51E0(Action*);
+ void sub_005C5320();
+};
+struct Flow {
+ Flow* sub_005C45F0();
+ void sub_005C4670(int,int,int);
+ void sub_005C4700(void*);
+};
+struct Query { int sub_00430580(int,int); };
+struct HUDElement2 { bool ActivateElement(int); };
+struct Self:HUDElement2 {
+ char p[0x6c]; Gen* gen; Flow* flow; int mode; unsigned char p78,flag79;short p7a;int query;
+ bool sub_005B5220(int);
+ void sub_005B4270(); void sub_005B4E40();
+};
+struct Game {char p[0x59];unsigned char flags;};
+struct Screen{char p[0x164];unsigned char active;};
+namespace Con { const char* __cdecl evaluate(const char*,int,int,int,int); }
+bool __cdecl IsNonEmptyNonExcludedName(const char*);
+extern "C" {
+ extern Game* DAT_00827508;
+ extern Screen* DAT_00827514;
+ extern int DAT_007D4514;
+ extern char DAT_0074FFFC[],DAT_00750F1C[],DAT_00750F0C[],DAT_00750EFC[],DAT_00750EEC[],DAT_00750EE0[],DAT_00750ED0[],DAT_00750EBC[],DAT_007502EC[],DAT_00750EAC[],DAT_00750E94[],DAT_00750E74[];
+ int __cdecl sub_0043CC30(int);
+ Query* __cdecl sub_00430570();
+ void* __cdecl sub_0043CE20(int,int);
+ const char* __cdecl sub_004C0D70(const char*,...);
+ UI* __cdecl sub_00438F20(const char*);
+}
+bool Self::sub_005B5220(int arg){
+ DAT_00827508->flags|=0x20;
+ if(HUDElement2::ActivateElement(arg))return true;
+ int pool=sub_0043CC30(DAT_007D4514);
+ query=sub_00430570()->sub_00430580(0x95,0);
+ Gen*g=(Gen*)sub_0043CE20(0x44,pool);
+ if(g) g=g->sub_005C60A0(pool); else g=0;
+ gen=g;
+ List*list=&g->list;
+ bool flag=IsNonEmptyNonExcludedName(Con::evaluate(DAT_0074FFFC,0,0,0,-1));
+ mode=flag?6:0;
+ for(int i=1,n=3;n;--n,++i){
+   if(list){
+     Item*r=(Item*)sub_0043CE20(0x3c,pool);
+     if(r) r=r->sub_005B1F00(sub_00438F20(sub_004C0D70(DAT_00750EFC,i)),sub_00438F20(sub_004C0D70(DAT_00750F0C,i)),sub_00438F20(sub_004C0D70(DAT_00750F1C,i))); else r=0;
+     list->sub_005C50B0(r);
+   }
+ }
+ for(int j=0;j<3;++j){
+   Action*a=(Action*)sub_0043CE20(0x14,pool);
+   if(a)a=a->sub_005B22B0(1,j,flag);else a=0;
+   gen->sub_005C51E0(a);
+ }
+ if(list && query==0){
+   Item*r=(Item*)sub_0043CE20(0x50,pool);
+   if(r)r=r->sub_005B2030(sub_00438F20(DAT_00750EBC),sub_00438F20(DAT_00750ED0),DAT_00750EE0,DAT_00750EEC);else r=0;
+   if(query>0)r->index=query-1;
+   list->sub_005C50B0(r);
+   Action*a=(Action*)sub_0043CE20(0x28,pool);
+   if(a)a=a->sub_005B22E0(r->index,flag);else a=0;
+   if(query>0)a->sub_005C4510(0);
+   gen->sub_005C51E0(a);
+ }else{
+   UI*p=sub_00438F20(DAT_007502EC);if(p)p->v17(0);
+ }
+ List*list2=&gen->list;
+ list2->sub_0058E810(sub_00438F20(DAT_00750EAC))->sub_005C4980();
+ list->sub_005C5ED0();
+ gen->sub_005C5320();
+ if(!flag)Con::evaluate(DAT_00750E94,0,0,0,-1);
+ else {sub_005B4270();sub_005B4E40();}
+ Con::evaluate(DAT_00750E74,0,0,0,-1);
+ flag79=0;
+ Flow*f=(Flow*)sub_0043CE20(0x4c,pool);
+ if(f)f=f->sub_005C45F0();else f=0;
+ flow=f;
+ f->sub_005C4670(1,0,0);
+ flow->sub_005C4700((char*)this+0x68);
+ DAT_00827514->active=1;
+ return false;
 }
 
 // ============================================================================
