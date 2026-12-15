@@ -552,8 +552,11 @@ def test_easy_version_follows_the_starter_code(S, monkeypatch, tmp_path):
         (tools / name).write_text("x = 1\n", encoding="utf-8")
     monkeypatch.setattr(S, "PORTAL_DIR", tmp_path)
     before = S._easy_version()
-    (tools / "msvc_verify.py").write_text("x = 1\r\n", encoding="utf-8")       # line endings don't count
+    (tools / "msvc_verify.py").write_bytes(b"x = 1\r\n")  # don't translate CRLF twice on Windows
     assert S._easy_version() == before
+    (tools / "starter_synth.py").write_text("x = 1\n", encoding="utf-8")
+    assert S._easy_version() != before
+    before = S._easy_version()
     (tools / "msvc_verify.py").write_text("x = 2\n", encoding="utf-8")         # a new flag option does
     assert S._easy_version() != before
     monkeypatch.setattr(S, "EASY_RELEASE", S.EASY_RELEASE + 1)
