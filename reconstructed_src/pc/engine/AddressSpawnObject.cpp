@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AddressSpawnObject.cpp (14 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AddressSpawnObject.cpp (15 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 14 of 18 functions matched (77.78%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 15 of 18 functions matched (83.33%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -1148,6 +1148,67 @@ void GenericSpawnObject::sub_006043A0(bool onInit)
         }
     }
     Class_00604520_and_00604340::sub_006043A0(onInit);
+}
+
+// ============================================================================
+// [VERIFIED] AddressSpawnObject::vfunc_55 (0x005FAD40, 977 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Selects an available entry, builds its configuration and optional companions, submits it, and updates creation counters on success.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005FAD40.cpp --va 0x005FAD40 --bin pc --match sub_005FAD40@Self
+// bin: pc
+// what: Selects an available entry, builds its configuration and optional companions, submits it, and updates creation counters on success.
+// va: 0x005FAD40
+// tool: gpt-6.1-sol
+// how: read
+
+struct Class_00604320 {const char* name;int b,c,d,e,f;unsigned char g,h,i,j;Class_00604320();};
+typedef Class_00604320 Conf;
+struct Entry {int a,d;char pad[0x17];unsigned char flags;};
+struct Name {int sub_00673C00();};
+struct Self;
+struct Manager {void* sub_004EDDF0(int,Self*,Conf*,int,int,int,int,Conf**,int,Conf**,int,int,int,int,int);void* sub_004ED390(Self*,Conf*,int,int,bool,int,int,int);};
+extern "C" Manager* DAT_00822AF8;
+extern "C" int DAT_007DB4B0;
+extern "C" unsigned DAT_007DB4AC;
+extern "C" char DAT_0073BDC4[];
+extern "C" int sub_00401330(int,int);
+extern "C" void sub_006DE930(char*,int,const char*,...);
+struct Self {
+virtual void f0();virtual void f1();virtual void f2();virtual void f3();virtual void f4();virtual void f5();virtual void f6();virtual void f7();virtual void f8();virtual void f9();virtual void f10();virtual void f11();virtual void f12();virtual void f13();virtual void f14();virtual void f15();virtual void f16();virtual void f17();virtual void f18();virtual void f19();virtual void f20();virtual void f21();virtual void f22();virtual void f23();virtual void f24();virtual void f25();virtual void f26();virtual void f27();virtual void f28();virtual void f29();virtual void f30();virtual void f31();virtual void f32();virtual void f33();virtual void f34();virtual void f35();virtual void f36();virtual void f37();virtual void f38();virtual void f39();virtual void f40();virtual void f41();virtual void f42();virtual void f43();virtual void f44();virtual void f45();virtual void f46();virtual void f47();virtual void f48();virtual void f49();virtual void f50();virtual void f51();virtual void f52();virtual void f53();virtual void f54();virtual void f55();virtual void f56(void*);
+char pad4[0x94];Entry** nbegin;Entry** nend;Entry** ncap;int na4,na8;Entry** begin;Entry** end;Entry** cap;int nb8,nbc;
+Name** names;Name** namesEnd;Name** namesCap;
+char padcc[0x24];int countF0,countF4;char padf8[0x10];unsigned char flag108;
+char pad109[0x1f];const char* text;int v12c,v130,v134;unsigned char b138,b139,b13a,b13b;int v13c,v140;Conf configs[6];char pad1ec[3];unsigned char flag1ef;
+int sub_005FA9B0(bool);int sub_005FA8A0(bool);int sub_005F9E80();
+void sub_005FAD40(int,int,int,int,int,int);
+};
+void Self::sub_005FAD40(int a1,int a2,int a3,int a4,int a5,int a6){
+if((unsigned)(end-begin)>0){
+int selected=sub_005FA9B0(true);if(selected<0)return;
+Conf conf;conf.name=text;conf.d=begin[selected]->d;conf.b=v130;conf.c=v12c;conf.f=v134;
+Conf local[6];
+for(int i=0;i<6;++i){local[i]=configs[i];if(!local[i].d&&(local[i].name||local[i].c||local[i].b)){int id=sub_005FA8A0(false);if(id>=0)local[i].d=nbegin[id]->d;}}
+Conf* first[4]={local[0].d?local:0,local[1].d?local+1:0,local[2].d?local+2:0,local[3].d?local+3:0};
+Conf* second[2]={local[4].d?local+4:0,local[5].d?local+5:0};
+void* r=DAT_00822AF8->sub_004EDDF0(begin[selected]->flags>>4,this,&conf,a1,a2,a4,a3,first,4,second,2,v13c,a5,a6,0);
+if(!r)return;
+++countF0;++countF4;if(countF4>=sub_005F9E80())flag108=1;f56(r);
+return;
+}
+if((unsigned)(nend-nbegin)>0){
+int selected=sub_005FA8A0(true);if(selected<0)return;
+int name=-1;int n=namesEnd-names;if(n>0)name=sub_00401330(0,n-1);
+Conf conf;conf.name=text;conf.d=nbegin[selected]->d;conf.b=v130;conf.c=v12c;conf.g=b138;conf.h=b139;
+if(name>=0){Name* obj=names[name];conf.e=obj?obj->sub_00673C00():DAT_007DB4B0;}
+conf.f=v134;
+char buffer[128];if(b13b){sub_006DE930(buffer,128,DAT_0073BDC4,conf.name,DAT_007DB4AC);conf.name=buffer;}
+void* r=DAT_00822AF8->sub_004ED390(this,&conf,a1,a2,!flag1ef,0,a5,a6);
+if(!r)return;
+++countF0;++countF4;if(countF4>=sub_005F9E80())flag108=1;
+if(b13b){if(++DAT_007DB4AC>150)DAT_007DB4AC=1;}
+f56(r);
+}
 }
 
 // ============================================================================

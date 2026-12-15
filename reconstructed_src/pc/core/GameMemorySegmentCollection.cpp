@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/GameMemorySegmentCollection.cpp (13 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/GameMemorySegmentCollection.cpp (14 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13 of 15 functions matched (86.67%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 14 of 15 functions matched (93.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -248,6 +248,47 @@ unsigned r=radMemoryRoundUp(count*8,align);
 if(a<b+r+stride*count)return true;
 }
 return false;
+}
+
+// ============================================================================
+// [VERIFIED] GameMemorySegmentCollection::vfunc_10 (0x0043C3E0, 171 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Counts empty and occupied records and writes their scaled totals to the requested outputs, returning false if the array is absent.
+// ============================================================================
+// bin: pc
+// va: 0x0043C3E0
+// what: Counts empty and occupied records and writes their scaled totals to the requested outputs, returning false if the array is absent.
+// tool: claude-opus
+// how: read
+
+struct Unk_0043C3E0 { int unk00; int unk04; };
+class Class_0043C3E0 {
+  public:
+    bool sub_0043C3E0(int* a1, int* a2, int* a3, int* a4);
+    char m_pad00[0x10];
+    Unk_0043C3E0* m_Field10;
+    unsigned m_Field14;
+    int m_Field18;
+};
+bool Class_0043C3E0::sub_0043C3E0(int* a1, int* a2, int* a3, int* a4) {
+    if (!m_Field10) {
+        if (a1) *a1 = (int)m_Field10;
+        if (a2) *a2 = 0;
+        if (a3) *a3 = 0;
+        if (a4) *a4 = 0;
+        return false;
+    }
+    int zero_count = 0;
+    unsigned non_zero_count = 0;
+    for (unsigned i = 0; i < m_Field14; i++) {
+        if (m_Field10[i].unk00 == 0 && m_Field10[i].unk04 == 0) zero_count += m_Field18;
+        else non_zero_count++;
+    }
+    if (a1) *a1 = zero_count;
+    if (a2) *a2 = non_zero_count > 0 ? m_Field18 : 0;
+    if (a3) *a3 = non_zero_count;
+    if (a4) *a4 = m_Field18 * non_zero_count;
+    return true;
 }
 
 // ============================================================================

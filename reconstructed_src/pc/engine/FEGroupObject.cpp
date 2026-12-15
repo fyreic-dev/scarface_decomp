@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FEGroupObject.cpp (19 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FEGroupObject.cpp (20 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 19 of 20 functions matched (95.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 20 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -332,6 +330,73 @@ FEGroupObject* FEGroupObject::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] FEGroupObject::vfunc_29 (0x00441AB0, 128 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Checks whether an object can join this owner, adds it to the member collection, and transfers it from its previous owner.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00441AB0.cpp --va 0x00441AB0 --bin pc --match sub_00441AB0@Obj
+// bin: pc
+// what: Checks whether an object can join this owner, adds it to the member collection, and transfers it from its previous owner.
+// va: 0x00441AB0
+// tool: claude-opus
+// how: read
+
+extern "C" int __cdecl sub_007027CC(void*, int, int, int, int);
+extern "C" int DAT_007b8c70[];
+extern "C" int DAT_007bbe3c[];
+
+struct P {
+    void* sub_004439C0();
+    void sub_00443F20(void* o);
+};
+
+struct Sub1 {
+    int sub_00442580(int v);
+};
+
+struct Sub2 {
+    bool sub_004C04D0(void* p);
+};
+
+#define V(n) virtual void v##n() = 0;
+struct Vi {
+    V(00) V(01) V(02) V(03) V(04) V(05) V(06) V(07) V(08) V(09)
+    V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17) V(18) V(19)
+    V(20) V(21) V(22) V(23) V(24) V(25) V(26) V(27) V(28) V(29)
+    virtual void v30(void* p) = 0;
+};
+
+struct Obj {
+    char p0[0x10];
+    int f10;
+    char p1[0x30 - 0x14];
+    Sub2 f30;
+    int getF10() const { return f10; }
+    bool sub_00441AB0(void* p);
+};
+
+bool Obj::sub_00441AB0(void* p) {
+    if (p == 0)
+        return false;
+    void* b = ((P*)p)->sub_004439C0();
+    if (b == (void*)this)
+        return true;
+    if (p == (void*)this)
+        return false;
+    int r = sub_007027CC(p, 0, (int)DAT_007b8c70, (int)DAT_007bbe3c, 0);
+    if (r != 0) {
+        if (((Sub1*)r)->sub_00442580(getF10()) != 0)
+            return false;
+    }
+    if (!f30.sub_004C04D0(p))
+        return false;
+    if (b != 0)
+        ((Vi*)b)->v30(p);
+    ((P*)p)->sub_00443F20((void*)this);
+    return true;
 }
 
 // ============================================================================

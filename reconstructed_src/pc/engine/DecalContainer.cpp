@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DecalContainer.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DecalContainer.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 13 functions matched (84.62%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 12 of 13 functions matched (92.31%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -397,6 +397,50 @@ int DecalContainer::vfunc_27()
     return total;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] renderer::DecalContainer::vfunc_28 (0x00683630, 96 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Searches each stored span for an element with the requested key and returns the first match, or null.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00683630.cpp --va 0x00683630 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_00683630@Obj
+// bin: pc
+// what: Searches each stored span for an element with the requested key and returns the first match, or null.
+// va: 0x00683630
+// tool: gpt-6.1-sol
+// how: read
+
+struct Elem { char pad[8]; int key; };
+__forceinline Elem* find(Elem** cur,unsigned n,int key) {
+ for(unsigned j=0;j<n;++j,++cur){Elem* e=*cur;if(e->key==key)return e;}
+ return 0;
+}
+struct Entry { int key; Elem** begin; Elem** end; int cap; };
+struct Unk_00683630_Span {
+ Elem** unk00; /* off 0x0 */
+ Elem** unk04; /* off 0x4 */
+ char pad_08[8]; /* off 0x8 */
+};
+class Obj {
+public:
+ char pad[0x44]; Entry* begin; Entry* end;
+ Elem* sub_00683630(int key);
+};
+Elem* Obj::sub_00683630(int key) {
+ unsigned count=end-begin;
+ unsigned i=0;
+ if(count) {
+  Unk_00683630_Span* s=(Unk_00683630_Span*)&(*(Entry* volatile*)&begin)->begin;
+  do {
+   Elem** cur=s->unk00;
+   unsigned n=s->unk04-cur;
+   Elem* e=find(cur,n,key);
+   if(e)return e;
+   ++i; ++s;
+  } while(i<count);
+ }
+ return 0;
 }
 
 // ============================================================================

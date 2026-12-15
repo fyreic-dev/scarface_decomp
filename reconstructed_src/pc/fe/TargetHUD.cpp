@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/TargetHUD.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/TargetHUD.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -147,6 +147,138 @@ TargetHUD* TargetHUD::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] TargetHUD::vfunc_54 (0x005D4C80, 528 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Centers two interface widgets, refreshes detailed values when required, and advances a temporary visibility timer.
+// ============================================================================
+// bin: pc
+// va: 0x005D4C80
+// what: Centers two interface widgets, refreshes detailed values when required, and advances a temporary visibility timer.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" float DAT_00755f30;
+
+class Node {
+public:
+  virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5();
+  virtual void s6(void* a);
+  virtual bool s7();
+  virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16();
+  virtual void s17(bool b);
+  virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25();
+  virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32();
+  virtual void s33(int a, int b);
+  virtual void d34(); virtual void d35();
+  virtual void s36(int* a, int* b);
+  void sub_00438220();
+  void sub_004381C0(float x, float y);
+};
+
+class Ent {
+public:
+  void sub_005D4C80(void* a);
+  void sub_005D4100(int a, void* p, void* q);
+};
+
+struct Unk_005D4C80 {
+  char pad_00[0x60];          /* off 0x0 */
+  unsigned char unk60;        /* off 0x60 */
+  char pad_61[0x7];           /* off 0x61 */
+  int unk68;                  /* off 0x68 */
+  int unk6c;                  /* off 0x6c */
+  int unk70;                  /* off 0x70 */
+  int unk74;                  /* off 0x74 */
+  char pad_78[0x8];           /* off 0x78 */
+  Node* unk80[2];             /* off 0x80 */
+  Node* unk88;                /* off 0x88 */
+  char pad_8c[0x4];           /* off 0x8c */
+  int unk90[4];               /* off 0x90 */
+  Node* unka0;                /* off 0xa0 */
+  float unka4;                /* off 0xa4 */
+  float unka8;                /* off 0xa8 */
+  float unkac;                /* off 0xac */
+  float unkb0;                /* off 0xb0 */
+  char pad_b4[0x4];           /* off 0xb4 */
+  int unkb8;                  /* off 0xb8 */
+  int unkbc;                  /* off 0xbc */
+  char pad_c0[0x40];          /* off 0xc0 */
+  int unk100[4];              /* off 0x100 */
+  int unk110[4];              /* off 0x110 */
+  float unk120;               /* off 0x120 */
+  unsigned char unk124;       /* off 0x124 */
+};
+
+struct Unk_005D4C80_A {
+  char pad_00[0x18];          /* off 0x0 */
+  float unk18;                /* off 0x18 */
+};
+
+struct Unk_005D4C80_P {
+  char pad_00[0x88];          /* off 0x0 */
+  unsigned short unk88;       /* off 0x88 */
+};
+
+struct Unk_005D4C80_N {
+  char pad_00[0x28];          /* off 0x0 */
+  Unk_005D4C80_P *unk28; /* off 0x28 */
+};
+
+void Ent::sub_005D4C80(void* a) {
+  if (!(((Unk_005D4C80 *)this)->unk60 & 1)) return;
+  if (((Unk_005D4C80 *)this)->unk68 == 0 || ((Unk_005D4C80 *)this)->unk6c == 0 || ((Unk_005D4C80 *)this)->unk70 == 0 || ((Unk_005D4C80 *)this)->unk74 == 0) return;
+  if (((Unk_005D4C80 *)this)->unk124 & 0x10) {
+    Node* n = ((Unk_005D4C80 *)this)->unka0;
+    if (n->s7()) {
+      ((Unk_005D4C80 *)this)->unka0->s6(a);
+      ((Unk_005D4C80 *)this)->unk60 |= 1;
+    }
+  }
+  int L1=0,L2=0;
+  Node** pp = ((Unk_005D4C80 *)this)->unk80;
+  for (int i = 2; i != 0; --i, ++pp) {
+    (*pp)->s36(&L1,&L2);
+    Node* n=*pp;
+    Unk_005D4C80_N *nd = (Unk_005D4C80_N *)n;
+    Unk_005D4C80_P *pd = nd->unk28;
+    short dx = (short)(pd->unk88 << 3);
+    int cur;
+    if(dx>=0x18) {cur=0x40; L1=cur;} else cur=L1;
+    float x, y;
+    if (((Unk_005D4C80 *)this)->unkb8 == 3) {
+      x = ((Unk_005D4C80 *)this)->unkac - (float)((short)cur/2);
+      y = ((Unk_005D4C80 *)this)->unkb0 - (float)((short)L2/2);
+    } else {
+      x = ((Unk_005D4C80 *)this)->unka4 - (float)((short)cur/2);
+      y = ((Unk_005D4C80 *)this)->unka8 - (float)((short)L2/2);
+    }
+    n->sub_00438220();
+    n->s33(0, 0);
+    n->sub_004381C0(x, y);
+  }
+  if(((Unk_005D4C80 *)this)->unkb8!=2) {
+  if(((Unk_005D4C80 *)this)->unkb8==3 && ((Unk_005D4C80 *)this)->unkbc!=8) {
+    for (int k = 0; k < 4; ++k)
+      sub_005D4100(((Unk_005D4C80 *)this)->unk90[k], (void*)&((Unk_005D4C80 *)this)->unk100[k], (void*)&((Unk_005D4C80 *)this)->unk110[k]);
+  }
+  }
+  if (((Unk_005D4C80 *)this)->unk124 & 1) {
+    float s = ((Unk_005D4C80_A *)a)->unk18 + ((Unk_005D4C80 *)this)->unk120;
+    ((Unk_005D4C80 *)this)->unk120 = s;
+    if (s >= DAT_00755f30) {
+      ((Unk_005D4C80 *)this)->unk120 = 0.0f;
+      ((Unk_005D4C80 *)this)->unk124 &= 0xfe;
+    }
+  } else {
+    ((Unk_005D4C80 *)this)->unk60 &= 0xfe;
+    return;
+  }
+  Node* n88 = ((Unk_005D4C80 *)this)->unk88;
+  n88->s17(((Unk_005D4C80 *)this)->unk124 & 1);
+  ((Unk_005D4C80 *)this)->unk60 = (unsigned char)((((Unk_005D4C80 *)this)->unk60 & 0xfe) | (((Unk_005D4C80 *)this)->unk124 & 1));
 }
 
 // ============================================================================

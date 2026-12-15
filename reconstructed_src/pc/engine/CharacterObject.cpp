@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CharacterObject.cpp (33 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CharacterObject.cpp (34 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 33 of 35 functions matched (94.29%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 34 of 35 functions matched (97.14%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -2978,6 +2978,181 @@ void CharacterObject::sub_00577F20()
     m_WeaponInventoryId = weaponInventory->GetId();
     weaponInventory->sub_004454A0("character", 0, this);
     GetInventoryGroup()->vfunc_29(weaponInventory);
+}
+
+// ============================================================================
+// [VERIFIED] CharacterObject::vfunc_67 (0x00579B50, 622 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Clears an actor's active state, updates its group and parent links, and replaces its delayed follow-up command.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00579B50.cpp --va 0x00579B50 --bin pc --match sub_00579B50@Actor
+// bin: pc
+// what: Clears an actor's active state, updates its group and parent links, and replaces its delayed follow-up command.
+// va: 0x00579B50
+// tool: gpt-6.1-sol
+// how: read
+
+struct Actor;
+struct Key8{int words[2];Key8*sub_0043FEE0(const char*);};
+struct Key4{int value;Key4*sub_004182B0(const char*);};
+struct Counter{void sub_004305A0(int);};
+struct Group{void sub_0053AF60(Actor*);};
+struct Manager{void sub_00515230(Actor*);};
+struct Container{Actor*sub_00637370(int);};
+struct Inventory{Actor*sub_0058BA40();};
+struct Actor{
+virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17();
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual void v24();
+virtual void v25();
+virtual void v26();
+virtual void v27();
+virtual void v28();
+virtual void v29();
+virtual void v30();
+virtual void v31();
+virtual void v32();
+virtual void v33();
+virtual void v34();
+virtual void v35();
+virtual void v36();
+virtual void v37();
+virtual void v38();
+virtual void v39();
+virtual void v40();
+virtual void v41();
+virtual void v42();
+virtual void v43();
+virtual void v44();
+virtual void v45();
+virtual void v46();
+virtual void v47();
+virtual void v48();
+virtual void v49();
+virtual void v50();
+virtual void v51();
+virtual void v52();
+virtual void v53();
+virtual void v54();
+virtual void v55();
+virtual void v56();
+virtual void v57();
+virtual void v58();
+virtual void v59();
+virtual void v60();
+virtual void v61();
+virtual void v62();
+virtual void v63();
+virtual void v64();
+virtual void v65();
+virtual void v66();
+virtual void v67();
+virtual void v68();
+virtual void v69();
+virtual void v70();
+virtual void detach();
+virtual void v72();
+virtual void v73();
+virtual void v74();
+virtual void v75();
+virtual void v76();
+virtual void v77();
+virtual bool isSpecial();
+ template<class T>T& field(int offset){return *(T*)((char*)this+offset);}
+ void sub_00574640();void sub_00572560();void sub_00444DE0();void sub_00577040(int,bool);
+ Actor*sub_0060E630();Container*sub_00636650();bool sub_004444E0(int);int sub_0060D710();
+ int sub_00443F50(int,const char*,int,int,int,int,int,int);
+ void sub_00579B50(int,int);
+ __forceinline Actor* ParentCandidate();
+};
+extern "C" {
+extern Actor*DAT_00825A78;
+extern const char DAT_007481C0[],DAT_007B8CBC[],DAT_007B8C70[],DAT_00740B88[],DAT_0073B0B0[],DAT_00745920[],DAT_007481B4[],DAT_00748198[],DAT_0073A450[],DAT_007C8C44[],DAT_00748188[];
+extern int (__cdecl *DAT_0072F244)(const char*,const char*);
+void sub_00487ED0(const char*,int);
+void*sub_00443A30(int,int);
+Actor*sub_007027CC(void*,int,const char*,const char*,int);
+bool sub_0063F050();
+int sub_0049BE20(const char*);
+void sub_004A45C0(Key8*,Key4*,int,int,int,int);
+Counter*sub_00430570();
+Actor*sub_00443A00(int);
+Group* __stdcall sub_00537C90(unsigned);
+void sub_004A2240(int);
+Manager*sub_00514FC0();
+void sub_00492520(Actor*,int,const char*);
+void sub_00489820(int);
+}
+__forceinline Actor* Actor::ParentCandidate() {
+ Actor*p=sub_00443A00(field<int>(0x378));
+ if(p) return p;
+ Actor*q=((Inventory*)((char*)this+0x2ac))->sub_0058BA40();
+ if(!q || !q->isSpecial())return 0;
+ return q->sub_0060E630();
+}
+void Actor::sub_00579B50(int source,int unused) {
+ if(DAT_00825A78 && this==DAT_00825A78) {
+  sub_00574640();
+  sub_00487ED0(DAT_007481C0,1);
+  void *base=sub_00443A30(source,0);
+  Actor *other=sub_007027CC(base,0,DAT_007B8C70,DAT_007B8CBC,0);
+  if(sub_0063F050() || (other && other->field<const char*>(8) && DAT_0072F244(DAT_00740B88,other->field<const char*>(8))==0)) {
+   Key8 key;key.sub_0043FEE0(DAT_0073B0B0);
+   Key4 name;
+   sub_004A45C0(&key,name.sub_004182B0(DAT_007481B4),sub_0049BE20(DAT_00745920),0,0,1);
+  }
+  sub_00430570()->sub_004305A0(100);
+ } else {
+  Actor *r=sub_00443A00(field<int>(0xe8));
+  if(r) {
+   unsigned short group=r->field<unsigned short>(0x4d8);
+   if(group!=0xffff) sub_00537C90(group)->sub_0053AF60(this);
+   else sub_00572560();
+  }
+  if(field<unsigned char>(0x166)) sub_004A2240(field<Actor*>(0x1ac)->field<int>(0x174));
+  else sub_00574640();
+  sub_00487ED0(DAT_00748198,1);
+  sub_00514FC0()->sub_00515230(this);
+  r=sub_00443A00(field<int>(0x408));
+  if(r)r->sub_00444DE0();
+ }
+ sub_00577040(0,false);
+ Actor *r=ParentCandidate();
+ if(r) {
+  Actor *parent=r->sub_00636650()?r->sub_00636650()->sub_00637370(0):0;
+  if(parent==this) {
+   if(r->sub_004444E0(25))sub_00492520(r,1,DAT_0073A450);
+   else r->detach();
+  }
+ }
+ int delay=2000;
+ void *base=sub_00443A30(unused,0);
+ Actor *a=sub_007027CC(base,0,DAT_007B8C70,DAT_007C8C44,0);
+ if(a&&a->sub_0060D710()==5)delay=5000;
+ if(field<int>(0x18c))sub_00489820(field<int>(0x18c));
+ field<int>(0x18c)=sub_00443F50(delay,DAT_00748188,0,0,0,0,0,0);
 }
 
 // ============================================================================
