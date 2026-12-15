@@ -11,6 +11,28 @@ By contributing you agree to license your work under the [GPL-3.0-or-later](../L
 [LEGAL.md](LEGAL.md)) and to follow [PROVENANCE.md](PROVENANCE.md), which covers where code and names
 may come from and how AI tools may be used.
 
+## Issue or pull request?
+
+**Use an issue to send a match, report a problem or discuss an idea.** You can contribute a match without making a fork.
+
+- **Portal matches.** Press **Submit your work**, then use the portal's **New GitHub issue** button or the
+  [submission form](https://github.com/scarface-decomp/scarface_decomp/issues/new?template=01-submit-matches.yml). Keep the prefilled title or use `Submission: YourHandle`.
+  Attach the downloaded `.json` file to the issue body. The maintainer dashboard looks for the title prefix
+  and attachment. A maintainer imports the file, recompiles the functions and credits accepted matches.
+- **100% on decomp.me.** [Send the scratch link](https://github.com/scarface-decomp/scarface_decomp/issues/new?template=02-decomp-me.yml) with the PC address and your public handle.
+  A maintainer will check the function in the portal.
+- **Bug reports.** [Report a bug](https://github.com/scarface-decomp/scarface_decomp/issues/new?template=03-bug.yml) with steps, expected results and what happened.
+- **Ideas and research leads.** [Start a discussion in an issue](https://github.com/scarface-decomp/scarface_decomp/issues/new?template=04-proposal.yml).
+  Link related work and explain your evidence. Open an issue first for major changes to tools, verification or rules.
+
+**Use a [pull request](https://github.com/scarface-decomp/scarface_decomp/compare) when you have files ready to review.** Examples include a starter fix
+with a regression test, a documentation correction or a research write-up with sources. Choose **compare across forks**
+if your branch is on a fork. Target `main`, keep the PR focused on one change and link the relevant issue.
+Explain how you checked the change, including skipped tests. If AI generated code or comments, name the tool
+and confirm you reviewed its output. Follow [PROVENANCE.md](PROVENANCE.md).
+
+Keep PINs, tokens, game files, raw byte dumps, compiler files and leaked material out of issues and pull requests.
+
 ## The usual way: the portal
 
 1. Start the portal: double-click `START_PORTAL.bat` (Windows) or run `sh start_portal.sh`
@@ -70,7 +92,7 @@ may come from and how AI tools may be used.
    when you have new matches). Nothing is lost if you close the portal first: every match is saved on your
    computer the moment it verifies. Submitting packs the matches that are not on GitHub yet into one file
    (it goes to your Downloads folder); post it in #help on [Discord](https://discord.gg/azvrtGBvau) or attach
-   it to a GitHub issue. A maintainer imports it, the portal compiles every function again, and each exact
+   it to a [submission issue](https://github.com/scarface-decomp/scarface_decomp/issues/new?template=01-submit-matches.yml). A maintainer imports it, the portal compiles every function again, and each exact
    match is added under your name.
 
 The compiler comes from Microsoft's free Visual C++ Toolkit 2003 installer, `VCToolkitSetup.exe`. Microsoft no
@@ -78,7 +100,7 @@ longer offers it, but the Internet Archive keeps [a copy](https://archive.org/de
 project folder and the portal sets it up the first time it starts ([README](../README.md#the-compiler)).
 
 No compiler installed, or it's acting up? You can still do steps 1 to 4 with decomp.me. Post the 100% decomp.me link in a
-GitHub issue or in #help on [Discord](https://discord.gg/azvrtGBvau), and a maintainer verifies it with the portal and credits you.
+[verification issue](https://github.com/scarface-decomp/scarface_decomp/issues/new?template=02-decomp-me.yml) or in #help on [Discord](https://discord.gg/azvrtGBvau), and a maintainer verifies it with the portal and credits you.
 
 Maintainers (`SCARFACE_MAINTAINERS`): **Submit your work** commits and pushes the verified functions to GitHub.
 It needs a folder that git knows about, made with `git clone`. To add a contributor's file, press **Import a
@@ -274,7 +296,7 @@ or a command into the portal's web page.
 
     Approve each tool the first time Claude asks. Every MATCH is recorded under your name on your computer.
 15. When you're done, press **Submit your work** in the portal and post the file it makes in the Discord or
-    a GitHub issue. A maintainer adds your matches under your name.
+    a [submission issue](https://github.com/scarface-decomp/scarface_decomp/issues/new?template=01-submit-matches.yml). A maintainer adds your matches under your name.
 
 **Making your plan's usage last.** Pro has a five-hour limit and a weekly limit, shared with your Claude chats.
 * Work in short batches (about 10 functions), and start a new `claude` session for each batch rather than

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Open a pull request
+    url: https://github.com/scarface-decomp/scarface_decomp/compare
+    about: Have a code, test or documentation change ready? Compare your branch with main.
+  - name: Ask for help on Discord
+    url: https://discord.gg/azvrtGBvau
+    about: "For setup questions or help with a function, ask in #help."

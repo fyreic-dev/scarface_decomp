@@ -1,0 +1,24 @@
+name: Suggest an improvement or share research
+description: Discuss an idea, a naming lead or a larger change before writing code.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [Search existing issues](https://github.com/scarface-decomp/scarface_decomp/issues?q=is%3Aissue) for related work.
+        For a major change to tools, verification or project rules, discuss the approach here first.
+        If you already have a focused patch or finished documentation, [open a pull request](https://github.com/scarface-decomp/scarface_decomp/compare).
+
+        Follow the [source rules](https://github.com/scarface-decomp/scarface_decomp/blob/main/docs/PROVENANCE.md).
+        Share your findings in words. Exclude game files, raw byte dumps, compiler files and leaked material.
+  - type: textarea
+    id: finding
+    attributes:
+      label: Idea or finding
+      description: What did you discover, or what would you like to improve? Explain who it helps.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or proposed approach
+      description: Include relevant PC addresses, sources, examples or a way to test the idea. Mark guesses clearly.
