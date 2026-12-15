@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerDirectInput.cpp (19 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerDirectInput.cpp (20 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 19 of 20 functions matched (95.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 20 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -796,6 +794,51 @@ public:
 };
 
 ControllerDirectInput::ControllerDirectInput() {}                  // building one is what makes the compiler write its tables and the thunk
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerDirectInput::vfunc_04 (0x006DDFE0, 22 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns true when the virtual call on the object at offset 0x25C, passed this plus 0x1C, returns zero.
+// ============================================================================
+// bin: pc
+// va: 0x006DDFE0
+// what: Returns true when the virtual call on the object at offset 0x25C, passed this plus 0x1C, returns zero.
+// tool: GPT-6 Astra for fyreic
+
+// core::ControllerDirectInput::vfunc_04 (PC 0x006DDFE0, 22 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field25C
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual int __stdcall vfunc_05(int);
+};
+
+namespace core {
+
+class ControllerDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual bool vfunc_04();
+    char m_pad04[0x258];
+    Field25C* m_Field25C; // +0x25C
+};
+
+bool ControllerDirectInput::vfunc_04()
+{
+    return m_Field25C->vfunc_05((int)this + 28) == 0 ? true : false;
+}
+
 }
 
 // ============================================================================

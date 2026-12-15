@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqEventLogicRepeat.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqEventLogicRepeat.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -66,6 +64,67 @@ int SeqEventLogicRepeat::vfunc_01(int arg0) {
 }
 
 } // namespace audio
+
+// ============================================================================
+// [VERIFIED] audio::SeqEventLogicRepeat::vfunc_00 (0x006FA950, 153 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Passes the object's two byte fields through a series of checks and writes the resulting values back to the fields.
+// ============================================================================
+// bin: pc
+// va: 0x006FA950
+// what: Passes the object's two byte fields through a series of checks and writes the resulting values back to the fields.
+// tool: GPT-6 Astra for fyreic
+
+// audio::SeqEventLogicRepeat::vfunc_00 (PC 0x006FA950, 153 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    bool sub_006F5740(int);
+    bool sub_006F5A60(int);
+};
+
+extern "C" bool __cdecl sub_006F33D0(int, int);
+
+namespace audio {
+
+class SeqEventLogicRepeat
+{
+public:
+    virtual bool vfunc_00(int a1);
+    char m_pad04[0xC];
+    unsigned char m_Field10; // +0x10
+    unsigned char m_Field11; // +0x11
+};
+
+bool SeqEventLogicRepeat::vfunc_00(int a1)
+{
+    int local_4, local_8, r_ecx;
+    unsigned char t2;
+
+    r_ecx = (int)this;
+    r_ecx = (unsigned char)m_Field10;
+    if (m_Field10 == 255) {
+        r_ecx |= -1;
+    }
+    t2 = m_Field11;
+    local_8 = r_ecx;
+    r_ecx = (unsigned char)t2;
+    if (m_Field11 == 255) {
+        r_ecx |= -1;
+    }
+    local_4 = r_ecx;
+    r_ecx = (int)this;
+    {
+        bool ok = ((Object*)r_ecx)->sub_006F5740(a1) && ((Object*)r_ecx)->sub_006F5A60(a1) && sub_006F33D0(a1, (int)(&local_8)) && sub_006F33D0(a1, (int)(&local_4));
+        m_Field10 = (unsigned char)local_8;
+        m_Field11 = (unsigned char)local_4;
+        return ok;
+    }
+}
+
+}
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventLogicRepeat::vfunc_04 (0x006FAAA0, 35 B)

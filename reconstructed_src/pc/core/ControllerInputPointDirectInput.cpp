@@ -1,13 +1,157 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerInputPointDirectInput.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerInputPointDirectInput.cpp (14 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 14 functions matched (71.43%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 14 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] core::ControllerInputPointDirectInput::vfunc_11 (0x006DD1C0, 17 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores two values into this input object and returns the first.
+// ============================================================================
+// bin: pc
+// va: 0x006DD1C0
+// what: Stores two values into this input object and returns the first.
+// tool: GPT-6 Astra for fyreic
+
+// core::ControllerInputPointDirectInput::vfunc_11 (PC 0x006DD1C0, 17 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+namespace core {
+
+class ControllerInputPointDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual int vfunc_11(int a1, int a2);
+    char m_pad04[0x20];
+    int m_Field24; // +0x24
+    int m_Field28; // +0x28
+};
+
+int ControllerInputPointDirectInput::vfunc_11(int a1, int a2)
+{
+    m_Field24 = a1;
+    m_Field28 = a2;
+    return a1;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerInputPointDirectInput::vfunc_12 (0x006DD1E0, 29 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Copies the values at +36 and +40 into the supplied pointers when they are non-null and returns its second argument.
+// ============================================================================
+// bin: pc
+// va: 0x006DD1E0
+// what: Copies the values at +36 and +40 into the supplied pointers when they are non-null and returns its second argument.
+// tool: GPT-6 Astra for fyreic
+
+// core::ControllerInputPointDirectInput::vfunc_12 (PC 0x006DD1E0, 29 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+namespace core {
+
+class ControllerInputPointDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual int vfunc_12(int a1, int a2);
+};
+
+int ControllerInputPointDirectInput::vfunc_12(int a1, int a2)
+{
+    int r_eax, r_ecx;
+
+    r_ecx = (int)this;
+    r_eax = a1;
+    if (a1) {
+        *(int*)r_eax = *(int*)(r_ecx + 36);
+    }
+    r_eax = a2;
+    if (a2) {
+        r_ecx = *(int*)(r_ecx + 40);
+        *(int*)r_eax = r_ecx;
+    }
+    return r_eax;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerInputPointDirectInput::vfunc_06 (0x006DD200, 64 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Clamps the input value to the field at +0x20, clearing it below the lower limit and setting it to 1.0 above the upper limit.
+// ============================================================================
+// bin: pc
+// va: 0x006DD200
+// what: Clamps the input value to the field at +0x20, clearing it below the lower limit and setting it to 1.0 above the upper limit.
+// tool: GPT-6 Astra for fyreic
+
+// core::ControllerInputPointDirectInput::vfunc_06 (PC 0x006DD200, 64 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" float DAT_0072F994;
+extern "C" float DAT_00763FFC;
+
+namespace core {
+
+class ControllerInputPointDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(float a1);
+    char m_pad04[0x1C];
+    int m_Field20; // +0x20
+};
+
+void ControllerInputPointDirectInput::vfunc_06(float a1)
+{
+    if (a1 < DAT_0072F994) {
+        m_Field20 = 0;
+        return;
+    }
+    if (a1 > DAT_00763FFC) {
+        m_Field20 = 0x3F800000;
+        return;
+    }
+    *(float*)((char*)this + 0x20) = a1;
+}
+
+}
 
 // ============================================================================
 // [VERIFIED] core::ControllerInputPointDirectInput::vfunc_15 (0x006DD240, 140 B)
@@ -347,6 +491,54 @@ const char* ControllerInputPointDirectInput::GetType()
         return "POV";
     }
     return "Unknown";
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerInputPointDirectInput::vfunc_14 (0x006DD5E0, 31 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores the first argument at +0x10 and the float returned by sub_006DD2D0(0, second argument) at +0x14.
+// ============================================================================
+// bin: pc
+// va: 0x006DD5E0
+// what: Stores the first argument at +0x10 and the float returned by sub_006DD2D0(0, second argument) at +0x14.
+// tool: GPT-6 Astra for fyreic
+
+// core::ControllerInputPointDirectInput::vfunc_14 (PC 0x006DD5E0, 31 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+namespace core {
+
+class ControllerInputPointDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14(int a1, int a2);
+    float sub_006DD2D0(int, int);
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+    float m_Field14; // +0x14
+};
+
+void ControllerInputPointDirectInput::vfunc_14(int a1, int a2)
+{
+    m_Field10 = a1;
+    m_Field14 = sub_006DD2D0(0, a2);
 }
 
 }

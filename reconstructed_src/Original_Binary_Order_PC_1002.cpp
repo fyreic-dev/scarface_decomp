@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 21,232 of 23,819 functions matched (89.14%). NOT COMPLETE YET.
-// The 2,587 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 21,393 of 23,819 functions matched (89.81%). NOT COMPLETE YET.
+// The 2,426 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -319,7 +319,40 @@ void Class_00401290::sub_00401290()
     m_Field04 = false;
 }
 
-// [TODO] 0x004012A0 sub_004012A0 (35 B)
+// ============================================================================
+// [VERIFIED] sub_004012A0 (0x004012A0, 35 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Subtracts the three floats at its second argument from this object's three floats and stores the results at its first argument.
+// ============================================================================
+// bin: pc
+// va: 0x004012A0
+// what: Subtracts the three floats at its second argument from this object's three floats and stores the results at its first argument.
+// tool: GPT-6 Astra for fyreic
+
+// sub_004012A0 (PC 0x004012A0, 35 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_004012A0
+{
+public:
+    void sub_004012A0(int a1, int a2);
+    float m_Field00; // +0x00
+    float m_Field04; // +0x04
+    float m_Field08; // +0x08
+};
+
+void Class_004012A0::sub_004012A0(int a1, int a2)
+{
+    float t8 = m_Field08 - *(float*)(a2 + 8);
+    float t4 = m_Field04 - *(float*)(a2 + 4);
+    float t0 = m_Field00 - *(float*)a2;
+
+    *(float*)a1 = t0;
+    *(float*)(a1 + 4) = t4;
+    *(float*)(a1 + 8) = t8;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004012D0 (0x004012D0, 86 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -643,7 +676,31 @@ extern "C" float* sub_00401530(float* out, float* b, float* a)
     return out;
 }
 
-// [TODO] 0x004015A0 sub_004015A0 (37 B)
+// ============================================================================
+// [VERIFIED] sub_004015A0 (0x004015A0, 37 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Multiplies the three floats at its second argument by its float argument and stores the results at its first argument.
+// ============================================================================
+// bin: pc
+// va: 0x004015A0
+// what: Multiplies the three floats at its second argument by its float argument and stores the results at its first argument.
+// tool: GPT-6 Astra for fyreic
+
+// sub_004015A0 (PC 0x004015A0, 37 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+void __cdecl sub_004015A0(int a1, int a2, float a3)
+{
+    float t8 = a3 * *(float*)(a2 + 8);
+    float t4 = a3 * *(float*)(a2 + 4);
+    float t0 = a3 * *(float*)a2;
+
+    *(float*)a1 = t0;
+    *(float*)(a1 + 4) = t4;
+    *(float*)(a1 + 8) = t8;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004015D0 (0x004015D0, 156 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -1065,10 +1122,133 @@ void Vector_004018A0::sub_004018A0(const Vector_004018A0& a, const Vector_004018
     z = (b.z - a.z) * t + a.z;
 }
 
-// [TODO] 0x004018E0 sub_004018E0 (35 B)
-// [TODO] 0x00401910 sub_00401910 (33 B)
-// [TODO] 0x00401940 sub_00401940 (33 B)
-// [TODO] 0x00401970 sub_00401970 (33 B)
+// ============================================================================
+// [VERIFIED] sub_004018E0 (0x004018E0, 35 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Adds this object's three floats to the three floats at its second argument and stores the results at its first argument.
+// ============================================================================
+// bin: pc
+// va: 0x004018E0
+// what: Adds this object's three floats to the three floats at its second argument and stores the results at its first argument.
+// tool: GPT-6 Astra for fyreic
+
+// sub_004018E0 (PC 0x004018E0, 35 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_004018E0
+{
+public:
+    void sub_004018E0(int a1, int a2);
+    float m_Field00; // +0x00
+    float m_Field04; // +0x04
+    float m_Field08; // +0x08
+};
+
+void Class_004018E0::sub_004018E0(int a1, int a2)
+{
+    float t8 = *(float*)(a2 + 8) + m_Field08;
+    float t4 = *(float*)(a2 + 4) + m_Field04;
+    float t0 = *(float*)a2 + m_Field00;
+
+    *(float*)a1 = t0;
+    *(float*)(a1 + 4) = t4;
+    *(float*)(a1 + 8) = t8;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00401910 (0x00401910, 33 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Adds the three floats pointed to by the argument into the first three fields, component by component, and returns this.
+// ============================================================================
+// bin: pc
+// va: 0x00401910
+// what: Adds the three floats pointed to by the argument into the first three fields, component by component, and returns this.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00401910 (PC 0x00401910, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_00401910
+{
+public:
+    Class_00401910* sub_00401910(int a1);
+    float m_Field00; // +0x00
+    float m_Field04; // +0x04
+    float m_Field08; // +0x08
+};
+
+Class_00401910* Class_00401910::sub_00401910(int a1)
+{
+    m_Field00 = *(float*)a1 + m_Field00;
+    m_Field04 = *(float*)(a1 + 4) + m_Field04;
+    m_Field08 = *(float*)(a1 + 8) + m_Field08;
+    return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00401940 (0x00401940, 33 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Subtracts the three floats pointed to by the argument from the first three fields, component by component, and returns this.
+// ============================================================================
+// bin: pc
+// va: 0x00401940
+// what: Subtracts the three floats pointed to by the argument from the first three fields, component by component, and returns this.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00401940 (PC 0x00401940, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_00401940
+{
+public:
+    Class_00401940* sub_00401940(int a1);
+    float m_Field00; // +0x00
+    float m_Field04; // +0x04
+    float m_Field08; // +0x08
+};
+
+Class_00401940* Class_00401940::sub_00401940(int a1)
+{
+    m_Field00 = m_Field00 - *(float*)a1;
+    m_Field04 = m_Field04 - *(float*)(a1 + 4);
+    m_Field08 = m_Field08 - *(float*)(a1 + 8);
+    return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00401970 (0x00401970, 33 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Multiplies the first three fields by the float argument and returns this.
+// ============================================================================
+// bin: pc
+// va: 0x00401970
+// what: Multiplies the first three fields by the float argument and returns this.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00401970 (PC 0x00401970, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_00401970
+{
+public:
+    Class_00401970* sub_00401970(float a1);
+    float m_Field00; // +0x00
+    float m_Field04; // +0x04
+    float m_Field08; // +0x08
+};
+
+Class_00401970* Class_00401970::sub_00401970(float a1)
+{
+    m_Field00 = a1 * m_Field00;
+    m_Field04 = a1 * m_Field04;
+    m_Field08 = a1 * m_Field08;
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004019A0 (0x004019A0, 22 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -3737,7 +3917,31 @@ int __cdecl sub_00402A40(float a, float b, float distance)
     return 0;
 }
 
-// [TODO] 0x00402A70 sub_00402A70 (37 B)
+// ============================================================================
+// [VERIFIED] sub_00402A70 (0x00402A70, 37 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Multiplies the three floats at its third argument by its float argument and stores the results at its first argument.
+// ============================================================================
+// bin: pc
+// va: 0x00402A70
+// what: Multiplies the three floats at its third argument by its float argument and stores the results at its first argument.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00402A70 (PC 0x00402A70, 37 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+void __cdecl sub_00402A70(int a1, float a2, int a3)
+{
+    float t8 = a2 * *(float*)(a3 + 8);
+    float t4 = a2 * *(float*)(a3 + 4);
+    float t0 = a2 * *(float*)a3;
+
+    *(float*)a1 = t0;
+    *(float*)(a1 + 4) = t4;
+    *(float*)(a1 + 8) = t8;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00402AA0 (0x00402AA0, 33 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -25058,7 +25262,38 @@ Class_00414DA0::~Class_00414DA0()
     }
 }
 
-// [TODO] 0x00414E10 Animation360Action::vfunc_01 (20 B)
+// ============================================================================
+// [VERIFIED] Animation360Action::vfunc_01 (0x00414E10, 20 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Counts down a field and calls another virtual function when it runs out.
+// ============================================================================
+// bin: pc
+// va: 0x00414E10
+// what: Counts down a field and calls another virtual function when it runs out.
+// tool: GPT-6 Astra for fyreic
+
+// Animation360Action::vfunc_01 (PC 0x00414E10, 20 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Animation360Action
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03(int);
+    int m_Field04; // +0x04
+};
+
+void Animation360Action::vfunc_01()
+{
+    m_Field04 += -1;
+    if (m_Field04 < 1) {
+        vfunc_03(1);
+    }
+}
+
 // [TODO] 0x00414E30 Animation360Action::vfunc_07 (307 B)
 // [TODO] 0x00414F70 Animation360Action::vfunc_12 (169 B)
 // ============================================================================
@@ -27862,7 +28097,38 @@ void Class_00418F10::sub_00418F10(int a1)
     }
 }
 
-// [TODO] 0x00418F80 sub_00418F80 (85 B)
+// ============================================================================
+// [VERIFIED] sub_00418F80 (0x00418F80, 85 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns a random number from 0 to 1.
+// ============================================================================
+// bin: pc
+// va: 0x00418F80
+// what: Returns a random number from 0 to 1.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00418F80 (PC 0x00418F80, 85 bytes)
+
+inline unsigned int NextRandom(unsigned int& a, unsigned int& b)
+{
+    a = 36969 * (a & 0xFFFF) + (a >> 16);
+    b = 18000 * (b & 0xFFFF) + (b >> 16);
+    return (a << 16) + (b & 0xFFFF);
+}
+
+class Class_00418F80
+{
+public:
+    float sub_00418F80();
+    unsigned int m_Seed[2];
+};
+
+float Class_00418F80::sub_00418F80()
+{
+    unsigned int bits = (NextRandom(m_Seed[0], m_Seed[1]) & 0x7FFFFF) | 0x3F800000;
+    return *(float*)&bits - 1.0f;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00418FE0 = ExitConditionAction::ExitConditionAction (0x00418FE0, 129 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -30272,7 +30538,44 @@ Class_0041B320* Class_0041B320::sub_0041B320()
     return this;
 }
 
-// [TODO] 0x0041B340 sub_0041B340 (12 B)
+// ============================================================================
+// [VERIFIED] sub_0041B340 (0x0041B340, 12 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: If this holds an object, calls its second virtual function.
+// ============================================================================
+// bin: pc
+// va: 0x0041B340
+// what: If this holds an object, calls its second virtual function.
+// tool: GPT-6 Astra for fyreic
+
+// sub_0041B340 (PC 0x0041B340, 12 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+class Class_0041B340
+{
+public:
+    void sub_0041B340();
+    int m_Field00; // +0x00
+};
+
+void Class_0041B340::sub_0041B340()
+{
+    int t1;
+
+    t1 = m_Field00;
+    if (m_Field00) {
+        ((Object*)t1)->vfunc_01();
+        return;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_0041B350 = TargetAnimationSet::TargetAnimationSet (0x0041B350, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -41692,7 +41995,20 @@ int Class_0041FF30::sub_0041FF30(int arg0, int arg1) {
     return arg0;
 }
 
-// [TODO] 0x0041FF60 sub_0041FF60 (90 B)
+// ============================================================================
+// [VERIFIED] sub_0041FF60 (0x0041FF60, 90 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns half the sum of the two points.
+// ============================================================================
+// bin: pc
+// va: 0x0041FF60
+// what: Returns half the sum of the two points.
+// tool: GPT-6 Astra for fyreic
+
+struct V{float x,y,z;};
+struct O{V a,b;V sub_0041FF60()const;};
+V O::sub_0041FF60()const {V v={b.x+a.x,b.y+a.y,b.z+a.z};v.x*=0.5f;v.y*=0.5f;v.z*=0.5f;return v;}
+
 // ============================================================================
 // [VERIFIED] sub_0041FFC0 (0x0041FFC0, 90 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -43034,7 +43350,42 @@ inline bool operator<(const Class_00420B70 &left, const Class_00420B70 &right)
 // std::_Rotate for random-access iterators, instantiated for Class_00420B70.
 template void std::_Rotate<Class_00420B70 *, int, Class_00420B70>(Class_00420B70 *, Class_00420B70 *, Class_00420B70 *, int *, Class_00420B70 *);
 
-// [TODO] 0x00420C60 sub_00420C60 (73 B)
+// ============================================================================
+// [VERIFIED] sub_00420C60 (0x00420C60, 73 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns 1 if the given position is within this object's radius, otherwise 0.
+// ============================================================================
+// bin: pc
+// va: 0x00420C60
+// what: Returns 1 if the given position is within this object's radius, otherwise 0.
+// tool: GPT-6 Astra for fyreic
+
+class Class_00420C60
+{
+public:
+    int sub_00420C60(int a1);
+    float m_Field00;
+    float m_Field04;
+    float m_Field08;
+    float m_Field0C;
+};
+
+int Class_00420C60::sub_00420C60(int a1)
+{
+    float* pos = (float*)a1;
+    float delta0 = m_Field00 - pos[0];
+    float delta1 = m_Field04 - pos[1];
+    float delta2 = m_Field08 - pos[2];
+    float delta3 = m_Field0C;
+    float dist = delta0 * delta0;
+    dist += delta2 * delta2;
+    dist += delta1 * delta1;
+    if (dist <= (delta3 * delta3)) {
+        return 1;
+    }
+    return 0;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00420CB0 (0x00420CB0, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -47221,7 +47572,24 @@ V12 Obj::sub_00426F60()
     return out;
 }
 
-// [TODO] 0x00426FE0 sub_00426FE0 (69 B)
+// ============================================================================
+// [VERIFIED] sub_00426FE0 (0x00426FE0, 69 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Picks the type-5 part (from +0x04 or +0x20 of the object at +0x00, by the flag at +0x08) and, if the index at +0x44 is below that part's count, passes it to sub
+// ============================================================================
+// bin: pc
+// va: 0x00426FE0
+// what: Picks the type-5 part (from +0x04 or +0x20 of the object at +0x00, by the flag at +0x08) and, if the index at +0x44 is below that part's count, passes it to sub_006C7580; otherwise returns false.
+// tool: GPT-6 Astra for fyreic
+
+struct Info { char pad[0x16]; unsigned short m_Count; };
+struct Part { unsigned short m_Type; char pad[0x1A]; Info* m_Info; bool sub_006C7580(unsigned int n); };
+struct Owner { int m_00; Part* m_Field04; char pad[0x18]; Part* m_Field20; char pad24[0x20]; unsigned short m_Field44; };
+class Class_00426FE0 { public: bool sub_00426FE0(); Owner* m_Field00; int m_Field04; bool m_Field08; };
+bool Class_00426FE0::sub_00426FE0() { Part* p; unsigned int n = m_Field00->m_Field44;
+ if (m_Field08) { Part* q = m_Field00->m_Field04; if (q && q->m_Type == 5) p = q; } else { Part* q = m_Field00->m_Field20; if (q && q->m_Type == 5) p = q; }
+ if (p->m_Info->m_Count > n) return p->sub_006C7580(n); return false; }
+
 // ============================================================================
 // [VERIFIED] sub_00427030 (0x00427030, 69 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -60846,7 +61214,73 @@ struct Arg{char pad[0xc];float value;};
 struct Self{char pad[8];Obj*m8;void sub_004350F0(Arg*);};
 void Self::sub_004350F0(Arg*a){if(m8){Inner*p=m8->f4();if(p){Class_0043C730 guard(DAT_007BD4E4);float v=a->value;p->sub_00644D00(v,m8);p->sub_00644B50(0,v);p->sub_00644B50(1,v);p->sub_00644B60();}}}
 
-// [TODO] 0x00435190 sub_00435190 (151 B)
+// ============================================================================
+// [VERIFIED] sub_00435190 (0x00435190, 151 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Passes a value from the given object to a linked object's update methods on both channels, then refreshes it.
+// ============================================================================
+// bin: pc
+// va: 0x00435190
+// what: Passes a value from the given object to a linked object's update methods on both channels, then refreshes it.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00435190 (PC 0x00435190, 151 bytes)
+
+extern "C" int DAT_007BD4E4;
+
+class Class_0043C730
+{
+public:
+    int m_Field00;
+    __forceinline Class_0043C730(int v) { sub_0043C710(v); }
+    ~Class_0043C730();
+    void sub_0043C710(int);
+};
+
+struct Inner;
+
+struct Obj
+{
+    char m_pad00[0x18];
+    Inner* m_Field18;
+};
+
+struct Inner
+{
+    void sub_00644D00(float, Obj*);
+    void sub_00644B50(int, float);
+    void sub_00644B60();
+};
+
+struct Arg
+{
+    char m_pad00[0xC];
+    float m_Field0C;
+};
+
+class Class_00435190
+{
+public:
+    void sub_00435190(Arg* a);
+    char m_pad00[8];
+    Obj* m_Field08;
+};
+
+void Class_00435190::sub_00435190(Arg* a)
+{
+    if (m_Field08) {
+        Inner* p = m_Field08->m_Field18;
+        if (p) {
+            Class_0043C730 guard(DAT_007BD4E4);
+            float v = a->m_Field0C;
+            p->sub_00644D00(v, m_Field08);
+            p->sub_00644B50(0, v);
+            p->sub_00644B50(1, v);
+            p->sub_00644B60();
+        }
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_00435230 (0x00435230, 114 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -64216,7 +64650,28 @@ Class_00437530* Class_00437530::sub_00437530(int a1, int a2, int a3)
     return this;
 }
 
-// [TODO] 0x00437550 sub_00437550 (35 B)
+// ============================================================================
+// [VERIFIED] sub_00437550 (0x00437550, 35 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Converts its float argument to an int and returns that int.
+// ============================================================================
+// bin: pc
+// va: 0x00437550
+// what: Converts its float argument to an int and returns that int.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00437550 (PC 0x00437550, 35 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+int __cdecl sub_00437550(float a1)
+{
+    int local_4;
+
+    local_4 = (int)a1;
+    return local_4;
+}
+
 // [TODO] 0x00437580 sub_00437580 (157 B)
 // [TODO] 0x00437620 sub_00437620 (321 B)
 // ============================================================================
@@ -95694,7 +96149,61 @@ for(int i=0;i<count;++i){void*p=d.begin[i];if(p){--DAT_0080FC40;OperatorDelete(p
 d.reset();a.reset();b.reset();c.reset();
 }
 
-// [TODO] 0x00448760 sub_00448760 (151 B)
+// ============================================================================
+// [VERIFIED] sub_00448760 (0x00448760, 151 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Makes an empty buffer holder sharing the given allocator, allocating space for the requested count if one is given.
+// ============================================================================
+// bin: pc
+// va: 0x00448760
+// what: Makes an empty buffer holder sharing the given allocator, allocating space for the requested count if one is given.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00448760 (PC 0x00448760, 151 bytes)
+
+struct Allocator
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual char* vfunc_04(int);
+};
+
+class Class_004485B0
+{
+public:
+    Class_004485B0(const Class_004485B0& o) : m_Field00(o.m_Field00) { m_Field00->vfunc_00(); }
+    ~Class_004485B0() { m_Field00->vfunc_01(); }
+    Allocator* m_Field00;
+};
+
+class Class_00448760
+{
+public:
+    Class_00448760(int a1, Class_004485B0* a2);
+    char* m_Field00;
+    char* m_Field04;
+    char* m_Field08;
+    Class_004485B0 m_Field0C;
+};
+
+Class_00448760::Class_00448760(int a1, Class_004485B0* a2) : m_Field0C(*a2)
+{
+    if (a1) {
+        m_Field00 = m_Field0C.m_Field00->vfunc_04(a1 * 4);
+        if (m_Field00) {
+            m_Field08 = (char*)((int)m_Field00 + a1 * 4);
+            m_Field04 = m_Field00;
+            return;
+        }
+    } else {
+        m_Field00 = 0;
+    }
+    m_Field04 = 0;
+    m_Field08 = 0;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00448800 (0x00448800, 87 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
@@ -96423,7 +96932,52 @@ int Class_004493F0::sub_004493F0()
     return 2;
 }
 
-// [TODO] 0x00449430 sub_00449430 (85 B)
+// ============================================================================
+// [VERIFIED] sub_00449430 (0x00449430, 85 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns true when the entry's low four bits are 1 or 14.
+// ============================================================================
+// bin: pc
+// va: 0x00449430
+// what: Returns true when the entry's low four bits are 1 or 14.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00449430 (PC 0x00449430, 85 bytes)
+
+struct Tbl_00449430
+{
+    char m_pad00[0x24];
+    unsigned char* m_Field24;
+    unsigned short m_Field28;
+};
+
+class Class_00449430
+{
+public:
+    bool sub_00449430();
+    unsigned char Cell()
+    {
+        Tbl_00449430* t = m_Field04;
+        unsigned char* d = t->m_Field24;
+        unsigned short i = m_Field00;
+        if (d && i < t->m_Field28) return d[i] & 0xF;
+        return 0;
+    }
+    unsigned short m_Field00;
+    char m_pad02[0x2];
+    Tbl_00449430* m_Field04;
+};
+
+bool Class_00449430::sub_00449430()
+{
+    unsigned char v = Cell();
+    int r;
+    if (v == 1 || v == 0xE) r = 0;
+    else if (v == 0 || v == 0x10) r = 1;
+    else r = 2;
+    return r == 0;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00449490 (0x00449490, 33 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -96712,7 +97266,34 @@ unsigned char Self::sub_004495E0(U16 i,U16 tag) {
  return 255;
 }
 
-// [TODO] 0x004496F0 sub_004496F0 (47 B)
+// ============================================================================
+// [VERIFIED] sub_004496F0 (0x004496F0, 47 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Scales the three floats at the second pointer by a constant divided by the third argument and stores them at the first pointer, returning the first pointer.
+// ============================================================================
+// bin: pc
+// va: 0x004496F0
+// what: Scales the three floats at the second pointer by a constant divided by the third argument and stores them at the first pointer, returning the first pointer.
+// tool: GPT-6 Astra for fyreic
+
+// sub_004496F0 (PC 0x004496F0, 47 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" float DAT_00763FFC;
+
+struct Vec3 {
+    float x, y, z;
+    void Set(float nx, float ny, float nz) { x = nx; y = ny; z = nz; }
+};
+
+int __cdecl sub_004496F0(int a1, int a2, float a3)
+{
+    a3 = DAT_00763FFC / a3;
+    ((Vec3*)a1)->Set(a3 * *(float*)a2, a3 * *(float*)(a2 + 4), a3 * *(float*)(a2 + 8));
+    return a1;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00449720 (0x00449720, 65 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -100817,7 +101398,64 @@ bool Set::sub_00454110(float* p, int* idx, float* best) {
     return *idx >= 0;
 }
 
-// [TODO] 0x004541A0 sub_004541A0 (118 B)
+// ============================================================================
+// [VERIFIED] sub_004541A0 (0x004541A0, 118 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Finds the entry for a value, stores its lookup result, and returns whether that result was nonzero.
+// ============================================================================
+// bin: pc
+// va: 0x004541A0
+// what: Finds the entry for a value, stores its lookup result, and returns whether that result was nonzero.
+// tool: GPT-6 Astra for fyreic
+
+extern "C" int __cdecl sub_0044EDC0(int);
+
+
+struct Entry_004541A0
+{
+    int m_Field00;
+    unsigned short m_Field04;
+    unsigned short m_pad06;
+};
+
+class Class_004541A0
+{
+public:
+    bool sub_004541A0(int a1, int* a2, int* a3);
+    char m_pad00[0xC];
+    unsigned short m_Field0C; // +0x0C
+    char m_pad0E[0x2];
+    Entry_004541A0* m_Field10; // +0x10
+};
+
+bool Class_004541A0::sub_004541A0(int a1, int* a2, int* a3)
+{
+    unsigned short count = m_Field0C;
+    int last = count - 1;
+    int i = 0;
+    if (last > 0) {
+        Entry_004541A0* p = m_Field10 + 1;
+        do {
+            if (a1 >= p[-1].m_Field04) {
+                if (a1 < p->m_Field04) {
+                    last = i;
+                    goto L_3D;
+                }
+            }
+            i += 1;
+            p += 1;
+        } while (i < count - 1);
+    }
+L_3D:
+    int v = sub_0044EDC0(m_Field10[last].m_Field00);
+    *a2 = v;
+    if (v) {
+        *a3 = a1 - m_Field10[last].m_Field04;
+        return true;
+    }
+    return false;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00454220 (0x00454220, 40 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -125389,7 +126027,52 @@ Class_0046D1D0* Class_0046D1D0::sub_0046D1D0()
 }
 
 // [TODO] 0x0046D1F0 sub_0046D1F0 (419 B)
-// [TODO] 0x0046D3A0 sub_0046D3A0 = renderer::DecalPrimitive::COceanDecalDrawable::~COceanDecalDrawable (30 B)
+// ============================================================================
+// [VERIFIED] sub_0046D3A0 = renderer::DecalPrimitive::COceanDecalDrawable::~COceanDecalDrawable (0x0046D3A0, 30 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores the address of DAT_00737C78 in the first field and releases and clears the object pointer in the second field.
+// ============================================================================
+// bin: pc
+// va: 0x0046D3A0
+// what: Stores the address of DAT_00737C78 in the first field and releases and clears the object pointer in the second field.
+// tool: GPT-6 Astra for fyreic
+
+// sub_0046D3A0 (PC 0x0046D3A0, 30 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+extern "C" char DAT_00737C78[];
+
+class Class_0046D3A0
+{
+public:
+    void sub_0046D3A0();
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+};
+
+template <class T> inline void Release_01(T*& p)
+{
+    if (p) {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+void Class_0046D3A0::sub_0046D3A0()
+{
+    int t1;
+
+    m_Field00 = (int)DAT_00737C78;
+    Release_01(*(Object**)&(m_Field04));
+}
+
 // ============================================================================
 // [VERIFIED] sub_0046D3C0 = renderer::DecalPrimitive::CStaticDecalDrawable::CStaticDecalDrawable (0x0046D3C0, 143 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -125891,7 +126574,57 @@ COceanDecalDrawable* COceanDecalDrawable::vfunc_00(int a1)
 // [TODO] 0x0046E130 sub_0046E130 (377 B)
 // [TODO] 0x0046E2B0 sub_0046E2B0 (368 B)
 // [TODO] 0x0046E420 sub_0046E420 (1610 B)
-// [TODO] 0x0046EA70 sub_0046EA70 (133 B)
+// ============================================================================
+// [VERIFIED] sub_0046EA70 = renderer::DecalContainer::DecalContainer (0x0046EA70, 133 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructs a decal container on its base, makes a decal primitive with the given argument, hands it to a helper, and clears a field.
+// ============================================================================
+// bin: pc
+// va: 0x0046EA70
+// what: Constructs a decal container on its base, makes a decal primitive with the given argument, hands it to a helper, and clears a field.
+// tool: GPT-6 Astra for fyreic
+
+int __cdecl sub_006E97D0(int);
+
+class Class_006E9810
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_0046D780 : public Class_006E9810
+{
+public:
+    Class_0046D780(int);
+    char m_pad00[0x40];
+};
+
+class __declspec(novtable) Class_00683D30
+{
+public:
+    Class_00683D30(int a1) { sub_00683B70(a1); }
+    void sub_00683B70(int);
+    ~Class_00683D30();
+    virtual void vfunc_00();
+};
+
+class Class_0046EA70 : public Class_00683D30
+{
+public:
+    Class_0046EA70(int a1);
+    void sub_006836E0(int, Class_0046D780*);
+    char m_pad04[0x38];
+    int m_Field3C; // +0x3C
+};
+
+Class_0046EA70::Class_0046EA70(int a1)
+    : Class_00683D30(1)
+{
+    sub_006836E0(0, new Class_0046D780(a1));
+    m_Field3C = 0;
+}
+
 // [TODO] 0x0046EB00 sub_0046EB00 (168 B)
 // ============================================================================
 // [VERIFIED] renderer::DecalRenderable::vfunc_03 (0x0046EBB0, 30 B)
@@ -126513,7 +127246,50 @@ InstancePrimitive* InstancePrimitive::vfunc_03(int a1)
 
 // [TODO] 0x0046F4B0 sub_0046F4B0 (741 B)
 // [TODO] 0x0046F7A0 sub_0046F7A0 (156 B)
-// [TODO] 0x0046F840 sub_0046F840 (146 B)
+// ============================================================================
+// [VERIFIED] sub_0046F840 = renderer::InstanceContainer::InstanceContainer (0x0046F840, 146 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructs the base object, allocates a load request from the five arguments, and hands it to the base.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0046F840.cpp --va 0x0046F840 --bin pc --match 'Class_0046F840'
+// bin: pc
+// va: 0x0046F840
+// what: Constructs the base object, allocates a load request from the five arguments, and hands it to the base.
+// tool: GPT-6 Astra for fyreic
+
+extern "C" int __cdecl sub_006E97D0(int);
+
+class Class_00683B70_and_00683D30
+{
+public:
+    Class_00683B70_and_00683D30(int);
+    ~Class_00683B70_and_00683D30();
+    void sub_006836E0(int, void *);
+    virtual void vfunc_00();
+};
+
+class Class_0046F2E0_and_006E9810
+{
+public:
+    static void *operator new(unsigned int n) { return (void *)sub_006E97D0(n); }
+    Class_0046F2E0_and_006E9810(int, int, int, int, int);
+    ~Class_0046F2E0_and_006E9810();
+    char m_pad00[0x7C];
+};
+
+class Class_0046F840 : public Class_00683B70_and_00683D30
+{
+public:
+    Class_0046F840(int a1, int a2, int a3, int a4, int a5);
+};
+
+Class_0046F840::Class_0046F840(int a1, int a2, int a3, int a4, int a5)
+    : Class_00683B70_and_00683D30(1)
+{
+    Class_0046F2E0_and_006E9810 *request = new Class_0046F2E0_and_006E9810(a1, a2, a3, a4, a5);
+    sub_006836E0(0, request);
+}
+
 // [TODO] 0x0046F8E0 sub_0046F8E0 (209 B)
 // ============================================================================
 // [VERIFIED] renderer::InstanceRenderable::vfunc_03 (0x0046F9C0, 30 B)
@@ -128340,7 +129116,60 @@ void sub_00470CD0_Obj::sub_00470CD0() {
 }
 
 // [TODO] 0x00470D70 sub_00470D70 (198 B)
-// [TODO] 0x00470E40 sub_00470E40 (125 B)
+// ============================================================================
+// [VERIFIED] sub_00470E40 = renderer::ParticleEffectRenderable::~ParticleEffectRenderable (0x00470E40, 125 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Tears down a ParticleEffectRenderable, handing two of its fields to a helper and releasing the object stored at +0xA4.
+// ============================================================================
+// bin: pc
+// va: 0x00470E40
+// what: Tears down a ParticleEffectRenderable, handing two of its fields to a helper and releasing the object stored at +0xA4.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00470E40 (PC 0x00470E40, 125 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    void sub_0067C0A0(int, int);
+};
+
+class Class_00474930
+{
+public:
+    ~Class_00474930();
+    virtual void vfunc_00();
+};
+
+class Class_00470E40 : public Class_00474930
+{
+public:
+    ~Class_00470E40();
+    int sub_0067BA30();
+    char m_pad04[0x80];
+    int m_Field84; // +0x84
+    int m_Field88; // +0x88
+    char m_pad8C[0x18];
+    int m_FieldA4; // +0xA4
+};
+
+Class_00470E40::~Class_00470E40()
+{
+    int t3;
+
+    Object *obj = (Object*)sub_0067BA30();
+    obj->sub_0067C0A0(m_Field84, m_Field88);
+    t3 = m_FieldA4;
+    if (m_FieldA4) {
+        ((Object*)t3)->vfunc_01();
+        m_FieldA4 = 0;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] renderer::ParticleEffectRenderable::vfunc_03 (0x00470EC0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -130348,7 +131177,71 @@ Struct_00473C00 Class_00473C00::sub_00473C00() const
     return m_Field44;
 }
 
-// [TODO] 0x00473C20 renderer::CharacterRenderable::vfunc_08 (92 B)
+// ============================================================================
+// [VERIFIED] renderer::CharacterRenderable::vfunc_08 (0x00473C20, 92 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets a flag bit from its argument and calls a function on every element it holds.
+// ============================================================================
+// bin: pc
+// va: 0x00473C20
+// what: Sets a flag bit from its argument and calls a function on every element it holds.
+// tool: GPT-6 Astra for fyreic
+
+struct Object
+{
+    int sub_00458EC0(int);
+};
+
+struct Byte80
+{
+    unsigned char m_Low : 4;
+    unsigned char m_Flag : 1;
+    unsigned char m_High : 3;
+};
+
+namespace renderer {
+
+class CharacterRenderable
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08(int a1);
+    char m_pad04[0x54];
+    int m_Field58; // +0x58
+    int m_Field5C; // +0x5C
+    char m_pad60[0x20];
+    Byte80 m_Field80; // +0x80
+};
+
+void CharacterRenderable::vfunc_08(int a1)
+{
+    int count;
+    int offset;
+    int remaining;
+
+    int* p58 = &m_Field58;
+    m_Field80.m_Flag = a1;
+    count = (p58[1] - p58[0]) / 48;
+    if (count > 0) {
+        offset = 0;
+        remaining = count;
+        do {
+            ((Object*)(p58[0] + offset + 12))->sub_00458EC0(a1);
+            offset += 48;
+            remaining -= 1;
+        } while (remaining);
+    }
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] renderer::CharacterRenderable::vfunc_14 (0x00473C80, 60 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -130461,7 +131354,82 @@ void Class_00473D40::sub_00473D40(float a1)
 }
 
 // [TODO] 0x00473D90 sub_00473D90 (216 B)
-// [TODO] 0x00473E70 sub_00473E70 (134 B)
+// ============================================================================
+// [VERIFIED] sub_00473E70 (0x00473E70, 134 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: If the index is in range and an object is given, calls its slot-14 virtual, sets up one vector element with two helper calls, and clears its flag.
+// ============================================================================
+// bin: pc
+// va: 0x00473E70
+// what: If the index is in range and an object is given, calls its slot-14 virtual, sets up one vector element with two helper calls, and clears its flag.
+// tool: GPT-6 Astra for fyreic
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+};
+
+struct Sub
+{
+    char m_pad00[32];
+    void sub_005DC6A0(int);
+    void sub_00458E50(int, int);
+};
+
+struct Elem
+{
+    int m_Field00;
+    float m_Field04;
+    float m_Field08;
+    Sub m_Field0C;
+    bool m_Field2C;
+};
+
+struct ElemVec
+{
+    Elem* m_First;
+    Elem* m_Last;
+    int size() const { return m_Last - m_First; }
+    Elem& operator[](int i) const { return m_First[i]; }
+};
+
+class Class_00473E70
+{
+public:
+    void sub_00473E70(int a1, int a2, int a3);
+    char m_pad00[0x58];
+    ElemVec m_Vec;
+};
+
+void Class_00473E70::sub_00473E70(int a1, int a2, int a3)
+{
+    if (a2 < m_Vec.size()) {
+        if (a1) {
+            ((Object*)a1)->vfunc_14();
+            m_Vec[a2].m_Field0C.sub_005DC6A0((int)this);
+            m_Vec[a2].m_Field0C.sub_00458E50(a1, a3);
+            m_Vec[a2].m_Field00 = 0;
+            m_Vec[a2].m_Field04 = 100.0f;
+            m_Vec[a2].m_Field08 = 10.0f;
+            m_Vec[a2].m_Field2C = false;
+        }
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_00473F00 (0x00473F00, 74 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -136068,7 +137036,57 @@ WakePrimitive* WakePrimitive::vfunc_03(int a1)
 }
 
 // [TODO] 0x0047B060 sub_0047B060 (1003 B)
-// [TODO] 0x0047B450 sub_0047B450 (136 B)
+// ============================================================================
+// [VERIFIED] sub_0047B450 = renderer::WakeContainer::WakeContainer (0x0047B450, 136 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructs a wake container on its base, makes a large object with the given argument, hands it to a helper, and sets a field.
+// ============================================================================
+// bin: pc
+// va: 0x0047B450
+// what: Constructs a wake container on its base, makes a large object with the given argument, hands it to a helper, and sets a field.
+// tool: GPT-6 Astra for fyreic
+
+int __cdecl sub_006E97D0(int);
+
+class Class_006E9810
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_0047AF60 : public Class_006E9810
+{
+public:
+    Class_0047AF60(int);
+    char m_pad00[0xE94];
+};
+
+class __declspec(novtable) Class_00683D30
+{
+public:
+    Class_00683D30(int a1) { sub_00683B70(a1); }
+    void sub_00683B70(int);
+    ~Class_00683D30();
+    virtual void vfunc_00();
+};
+
+class Class_0047B450 : public Class_00683D30
+{
+public:
+    Class_0047B450(int a1);
+    void sub_006836E0(int, Class_0047AF60*);
+    char m_pad04[0x38];
+    int m_Field3C; // +0x3C
+};
+
+Class_0047B450::Class_0047B450(int a1)
+    : Class_00683D30(1)
+{
+    sub_006836E0(0, new Class_0047AF60(a1));
+    m_Field3C = 0x3F63D70A;
+}
+
 // [TODO] 0x0047B4E0 sub_0047B4E0 (210 B)
 // ============================================================================
 // [VERIFIED] renderer::WakeRenderable::vfunc_03 (0x0047B5C0, 30 B)
@@ -154264,7 +155282,45 @@ void Class_00488400::sub_00488400()
     sub_00491850();
 }
 
-// [TODO] 0x00488410 sub_00488410 (20 B)
+// ============================================================================
+// [VERIFIED] sub_00488410 (0x00488410, 20 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Clears a held object and then calls its second virtual function.
+// ============================================================================
+// bin: pc
+// va: 0x00488410
+// what: Clears a held object and then calls its second virtual function.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00488410 (PC 0x00488410, 20 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+class Class_00488410
+{
+public:
+    void sub_00488410();
+    int m_Field00; // +0x00
+};
+
+void Class_00488410::sub_00488410()
+{
+    int t1;
+
+    t1 = m_Field00;
+    if (m_Field00) {
+        m_Field00 = 0;
+        ((Object*)t1)->vfunc_01();
+        return;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_00488430 (0x00488430, 165 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -156993,7 +158049,52 @@ int BreakStmtNode::vfunc_00(int a1)
     return 0;
 }
 
-// [TODO] 0x0048D310 BreakStmtNode::vfunc_01 (119 B)
+// ============================================================================
+// [VERIFIED] BreakStmtNode::vfunc_01 (0x0048D310, 119 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores 12 and a value at the index and the next slot in the buffer, and returns the index after them.
+// ============================================================================
+// bin: pc
+// va: 0x0048D310
+// what: Stores 12 and a value at the index and the next slot in the buffer, and returns the index after them.
+// tool: GPT-6 Astra for fyreic
+
+static int DAT_00815178;
+static unsigned char DAT_0081517C;
+static int DAT_00815188;
+
+class BreakStmtNode
+{
+public:
+    virtual void vfunc_00();
+    virtual int vfunc_01(int a1, int a2, int a3, unsigned short a4);
+    char m_pad04[0x8];
+    int m_Field0C;
+};
+
+int BreakStmtNode::vfunc_01(int a1, int a2, int a3, unsigned short a4)
+{
+    int t1, t2;
+
+    if (a4) {
+        if (DAT_0081517C) {
+            t1 = DAT_00815178 + DAT_00815178;
+            DAT_00815178 = DAT_00815178 + 1;
+            t2 = DAT_00815188;
+            if (*(int*)(t2 + 36)) {
+                *(int*)(*(int*)(t2 + 36) + (t1 * 4)) = m_Field0C;
+                *(int*)(*(int*)(t2 + 36) + (t1 * 4) + 4) = (unsigned short)a2;
+            }
+        }
+        *(unsigned short*)(a1 + (((unsigned short)a2) * 2)) = 12;
+        a2 += 1;
+        *(unsigned short*)(a1 + (((unsigned short)a2) * 2)) = a4;
+        unsigned short r = (unsigned short)(a2 + 1);
+        return r;
+    }
+    return (unsigned short)a2;
+}
+
 // ============================================================================
 // [VERIFIED] ContinueStmtNode::vfunc_00 (0x0048D390, 59 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -157034,7 +158135,52 @@ int ContinueStmtNode::vfunc_00(int a1)
     return 0;
 }
 
-// [TODO] 0x0048D3D0 ContinueStmtNode::vfunc_01 (119 B)
+// ============================================================================
+// [VERIFIED] ContinueStmtNode::vfunc_01 (0x0048D3D0, 119 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores 12 and a value at the index and the next slot in the buffer, and returns the index after them.
+// ============================================================================
+// bin: pc
+// va: 0x0048D3D0
+// what: Stores 12 and a value at the index and the next slot in the buffer, and returns the index after them.
+// tool: GPT-6 Astra for fyreic
+
+static int DAT_00815178;
+static unsigned char DAT_0081517C;
+static int DAT_00815188;
+
+class ContinueStmtNode
+{
+public:
+    virtual void vfunc_00();
+    virtual int vfunc_01(int a1, int a2, unsigned short a3, int a4);
+    char m_pad04[0x8];
+    int m_Field0C;
+};
+
+int ContinueStmtNode::vfunc_01(int a1, int a2, unsigned short a3, int a4)
+{
+    int t1, t2;
+
+    if (a3) {
+        if (DAT_0081517C) {
+            t1 = DAT_00815178 + DAT_00815178;
+            DAT_00815178 = DAT_00815178 + 1;
+            t2 = DAT_00815188;
+            if (*(int*)(t2 + 36)) {
+                *(int*)(*(int*)(t2 + 36) + (t1 * 4)) = m_Field0C;
+                *(int*)(*(int*)(t2 + 36) + (t1 * 4) + 4) = (unsigned short)a2;
+            }
+        }
+        *(unsigned short*)(a1 + (((unsigned short)a2) * 2)) = 12;
+        a2 += 1;
+        *(unsigned short*)(a1 + (((unsigned short)a2) * 2)) = a3;
+        unsigned short r = (unsigned short)(a2 + 1);
+        return r;
+    }
+    return (unsigned short)a2;
+}
+
 // ============================================================================
 // [VERIFIED] IntUnaryExprNode::vfunc_00 (0x0048D450, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -157171,7 +158317,72 @@ int Class_0048D4D0::sub_0048D4D0(int a1)
     return m_Field10->vfunc_03(3) + 1;
 }
 
-// [TODO] 0x0048D500 ReturnStmtNode::vfunc_01 (131 B)
+// ============================================================================
+// [VERIFIED] ReturnStmtNode::vfunc_01 (0x0048D500, 131 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When recording is on, writes this node's field and index into the line table, then stores opcode 13 at the position returned by its child or its own index and r
+// ============================================================================
+// bin: pc
+// va: 0x0048D500
+// what: When recording is on, writes this node's field and index into the line table, then stores opcode 13 at the position returned by its child or its own index and returns the next position.
+// tool: GPT-6 Astra for fyreic
+
+// ReturnStmtNode::vfunc_01 (PC 0x0048D500, 131 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual int vfunc_04(int, int, int);
+};
+
+static int DAT_00815178;    // file-local: the game's instruction order needs it
+static unsigned char DAT_0081517C;    // file-local: the game's instruction order needs it
+static int DAT_00815188;    // file-local: the game's instruction order needs it
+
+class ReturnStmtNode
+{
+public:
+    virtual void vfunc_00();
+    virtual int vfunc_01(int a1, int a2, int a3, int a4);
+    char m_pad04[0x8];
+    int m_Field0C;
+    Object* volatile m_Field10;
+};
+
+int ReturnStmtNode::vfunc_01(int a1, int a2, int a3, int a4)
+{
+    int r_ecx, r_esi, t1, t2, t6, res;
+
+    r_ecx = (int)this;
+    r_esi = a2;
+    if (DAT_0081517C) {
+        t1 = DAT_00815178 + DAT_00815178;
+        DAT_00815178 = DAT_00815178 + 1;
+        t2 = DAT_00815188;
+        if (!*(int*)(DAT_00815188 + 36)) goto L_43;
+        *(int*)(*(int*)(t2 + 36) + (t1 * 4)) = *(int*)(r_ecx + 12);
+        *(int*)(*(int*)(t2 + 36) + (t1 * 4) + 4) = (unsigned short)((unsigned short)a2);
+    }
+L_43:
+    if (!m_Field10) {
+        r_ecx = a1;
+        *(unsigned short*)(r_ecx + (((unsigned short)r_esi) * 2)) = 13;
+        r_esi += 1;
+        return (unsigned short)r_esi;
+    }
+    r_ecx = (int)m_Field10;
+    t6 = r_esi;
+    r_esi = a1;
+    res = ((Object*)r_ecx)->vfunc_04(a1, t6, 3);
+    *(unsigned short*)(r_esi + (((unsigned short)res) * 2)) = 13;
+    return (unsigned short)(res + 1);
+}
+
 // ============================================================================
 // [VERIFIED] IfStmtNode::vfunc_00 (0x0048D590, 176 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -174217,7 +175428,56 @@ void Class_0049C040::sub_0049C040()
 }
 
 // [TODO] 0x0049C050 sub_0049C050 (884 B)
-// [TODO] 0x0049C3D0 sub_0049C3D0 (149 B)
+// ============================================================================
+// [VERIFIED] sub_0049C3D0 (0x0049C3D0, 149 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns a newly made holder whose second field points to a new sound player object, or to nothing if allocation fails.
+// ============================================================================
+// bin: pc
+// va: 0x0049C3D0
+// what: Returns a newly made holder whose second field points to a new sound player object, or to nothing if allocation fails.
+// tool: GPT-6 Astra for fyreic
+
+// sub_0049C3D0 (PC 0x0049C3D0, 149 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_0073AD34[];
+extern "C" char DAT_007C5C00[];
+int __cdecl sub_004A5470(int);
+int __cdecl sub_006EE870(int);
+
+class Class_004A5480
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_004A5470(n); }
+    static void operator delete(void* p);
+};
+
+class Class_004A61E0 : public Class_004A5480
+{
+public:
+    Class_004A61E0(bool, int, int);
+    char m_pad00[0x7C];
+};
+
+int __cdecl sub_0049C3D0(int a1)
+{
+    int r_esi, t1;
+
+    t1 = sub_006EE870((int)DAT_007C5C00);
+    if (t1) {
+        *(int*)t1 = (int)DAT_0073AD34;
+        *(int*)(t1 + 4) = 0;
+        r_esi = t1;
+    } else {
+        r_esi = 0;
+    }
+    *(int*)(r_esi + 4) = (int)(new Class_004A61E0(*(bool*)a1, *(int*)(a1 + 4), 0));
+    return r_esi;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0049C470 (0x0049C470, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -177632,7 +178892,53 @@ Pair __cdecl sub_004A2E60(Elem* first,Elem* last) {
  }
 }
 
-// [TODO] 0x004A3000 sub_004A3000 (145 B)
+// ============================================================================
+// [VERIFIED] sub_004A3000 (0x004A3000, 145 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sorts the range by inserting each element into the ordered prefix before it, using the elements' own comparison method.
+// ============================================================================
+// bin: pc
+// va: 0x004A3000
+// what: Sorts the range by inserting each element into the ordered prefix before it, using the elements' own comparison method.
+// tool: GPT-6 Astra for fyreic
+
+// sub_004A3000 (PC 0x004A3000, 145 bytes)
+
+struct E
+{
+    int d[1];
+    char sub_006683A0(E*);
+};
+
+extern "C" void __cdecl sub_004A19E0(E* a, E* b, E* c, int d, int e);
+
+extern "C" void sub_004A3000(E* first, E* last)
+{
+    if (first == last) return;
+    E* i = first + 1;
+    if (i == last) return;
+    do {
+        E* next = i + 1;
+        if (i->sub_006683A0(first)) {
+            if (first != i && i != next)
+                sub_004A19E0(first, i, next, 0, 0);
+        } else {
+            E* j = i - 1;
+            if (i->sub_006683A0(j)) {
+                E* b;
+                E* k = j;
+                do {
+                    b = k;
+                    k = b - 1;
+                } while (i->sub_006683A0(k));
+                if (b != i && i != next)
+                    sub_004A19E0(b, i, next, 0, 0);
+            }
+        }
+        ++i;
+    } while (i != last);
+}
+
 // ============================================================================
 // [VERIFIED] sub_004A30A0 (0x004A30A0, 57 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -179946,7 +181252,31 @@ bool Class_004A5670::sub_004A5670()
     return true;
 }
 
-// [TODO] 0x004A5770 sub_004A5770 (123 B)
+// ============================================================================
+// [VERIFIED] sub_004A5770 (0x004A5770, 123 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets one flag and updates two linked flags on the attached object to match.
+// ============================================================================
+// bin: pc
+// va: 0x004A5770
+// what: Sets one flag and updates two linked flags on the attached object to match.
+// tool: GPT-6 Astra for fyreic
+
+struct Q { char pad[0xb8]; unsigned char first : 1, second : 1, other : 6; __forceinline void setSecond(bool b) { second = b; } };
+struct P { char pad[0x10]; Q *q; };
+struct Self {
+    char pad[0x68]; P *p; int m6c; char p70[8]; unsigned char low : 3, third : 1, enabled : 1, high : 3;
+    void sub_004A5770(bool);
+};
+void Self::sub_004A5770(bool b) {
+    if (third == b) return;
+    third = b;
+    if (p) {
+        p->q->first = (m6c != 0 && enabled);
+        p->q->setSecond(!p->q->first && third);
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_004A57F0 (0x004A57F0, 120 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -181156,7 +182486,92 @@ void Class_004A6DD0::sub_004A6DD0() {
     }
 }
 
-// [TODO] 0x004A6E30 sub_004A6E30 (142 B)
+// ============================================================================
+// [VERIFIED] sub_004A6E30 (0x004A6E30, 142 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Allocates an object from the pool, constructs it with the given argument, and stores it in the global slot, or 0 if the allocation fails.
+// ============================================================================
+// bin: pc
+// va: 0x004A6E30
+// what: Allocates an object from the pool, constructs it with the given argument, and stores it in the global slot, or 0 if the allocation fails.
+// tool: GPT-6 Astra for fyreic
+
+// sub_004A6E30 (PC 0x004A6E30, 142 bytes)
+
+int __cdecl sub_006EE870(int);
+
+extern "C" char DAT_007C6074[];
+
+struct Head
+{
+    Head(int a1)
+    {
+        m_Field00 = false;
+        m_Field04 = a1;
+        m_Field08 = a1;
+    }
+    bool m_Field00;
+    char m_pad01[0x3];
+    int m_Field04;
+    int m_Field08;
+};
+
+struct Mid
+{
+    Mid()
+    {
+        m_Field0C = 0;
+        m_Field10 = 0;
+    }
+    int m_Field0C;
+    int m_Field10;
+};
+
+struct Member14
+{
+    Member14() { sub_006F2A20(); }
+    void sub_006F2A20();
+    char m_pad00[0x14];
+};
+
+struct Pair28
+{
+    Pair28()
+    {
+        m_Field28 = 0;
+        m_Field2C = 0;
+    }
+    int m_Field28;
+    int m_Field2C;
+};
+
+class Class_004A6C10
+{
+public:
+    static void* operator new(unsigned int size)
+    {
+        return (void*)sub_006EE870((int)DAT_007C6074);
+    }
+    static void operator delete(void* p);
+    Class_004A6C10(int a1) : m_Head(a1)
+    {
+        m_Field44 = false;
+    }
+    Head m_Head;
+    Mid m_Mid;
+    Member14 m_Field14;
+    Pair28 m_Field28;
+    Member14 m_Field30;
+    bool m_Field44;
+};
+
+extern "C" Class_004A6C10* DAT_0081CDAC;
+
+void __cdecl sub_004A6E30(int a1)
+{
+    DAT_0081CDAC = new Class_004A6C10(a1);
+}
+
 // ============================================================================
 // [VERIFIED] sub_004A6EC0 (0x004A6EC0, 34 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -184914,7 +186329,35 @@ void Class_004AC070::sub_004AC070()
     }
 }
 
-// [TODO] 0x004AC0A0 sub_004AC0A0 = BaseLookUp::BaseLookUp (16 B)
+// ============================================================================
+// [VERIFIED] sub_004AC0A0 (0x004AC0A0, 16 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets both fields to 1.0 and returns this object.
+// ============================================================================
+// bin: pc
+// va: 0x004AC0A0
+// what: Sets both fields to 1.0 and returns this object.
+// tool: GPT-6 Astra for fyreic
+
+// sub_004AC0A0 = BaseLookUp::BaseLookUp (PC 0x004AC0A0, 16 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class sub_004AC0A0___BaseLookUp
+{
+public:
+    sub_004AC0A0___BaseLookUp* BaseLookUp();
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+};
+
+sub_004AC0A0___BaseLookUp* sub_004AC0A0___BaseLookUp::BaseLookUp()
+{
+    m_Field00 = 0x3F800000;
+    m_Field04 = 0x3F800000;
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004AC0B0 (0x004AC0B0, 88 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -189186,7 +190629,59 @@ void ColliderTracker_ScriptObjectPointer_GameObject____2_::vfunc_01(int a1, int 
     ((Object*)(int)this + (a1 * 4) + 16)->sub_004BF5B0(a2);
 }
 
-// [TODO] 0x004AE330 sub_004AE330 (133 B)
+// ============================================================================
+// [VERIFIED] sub_004AE330 (0x004AE330, 133 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Applies a validated request to the linked object and reports whether its state changed to a valid different value.
+// ============================================================================
+// bin: pc
+// va: 0x004AE330
+// what: Applies a validated request to the linked object and reports whether its state changed to a valid different value.
+// tool: GPT-6 Astra for fyreic
+
+extern "C" int __cdecl sub_004625D0(int);
+extern "C" void __cdecl sub_00462680(int, int);
+extern "C" int __cdecl sub_004ADAA0(int, int);
+
+class Class_004AE330
+{
+public:
+    char m_pad00[0x4];
+    int m_Field04;
+    bool sub_004AE330(int a1);
+    __forceinline bool apply(int a1);
+};
+
+__forceinline bool Class_004AE330::apply(int a1)
+{
+    int before = -1;
+    int r = sub_004625D0(m_Field04);
+    if (r) before = *(int*)(r + 0x3c);
+    int obj = m_Field04;
+    if (obj) {
+        int r2 = sub_004625D0(obj);
+        if (r2) {
+            int v = sub_004ADAA0(*(int*)(r2 + 0x94), a1);
+            if (v >= 0) sub_00462680(obj, v);
+        }
+    }
+    if (m_Field04) {
+        int r3 = sub_004625D0(m_Field04);
+        if (r3) {
+            int v3 = *(int*)(r3 + 0x3c);
+            if (v3 >= 0 && before != v3) return true;
+        }
+    }
+    return false;
+}
+
+bool Class_004AE330::sub_004AE330(int a1)
+{
+    bool result = false;
+    if (m_Field04) result = apply(a1);
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004AE3C0 = StatePropEngine::StatePropEngine (0x004AE3C0, 426 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
@@ -196150,7 +197645,75 @@ extern "C" Entry* __cdecl sub_004B6EE0(const char* name, int flags)
     return found;
 }
 
-// [TODO] 0x004B6F80 sub_004B6F80 (154 B)
+// ============================================================================
+// [VERIFIED] sub_004B6F80 (0x004B6F80, 154 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Writes the second argument into a slot in the first argument's array, shifting entries backward and comparing them with a stored function when the array is not
+// ============================================================================
+// bin: pc
+// va: 0x004B6F80
+// what: Writes the second argument into a slot in the first argument's array, shifting entries backward and comparing them with a stored function when the array is not aligned.
+// tool: GPT-6 Astra for fyreic
+
+// sub_004B6F80 (PC 0x004B6F80, 154 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_0072F244;
+
+void __cdecl sub_004B6F80(int a1, int a2)
+{
+    int r_eax, r_ebp, r_ebx, r_ecx, r_edi, r_edx, r_esi;
+
+    r_edx = a2;
+    if (!a2) goto L_99;
+    r_eax = a1;
+    r_ecx = *(int*)(r_eax + 4);
+    r_esi = r_ecx;
+    r_esi -= *(int*)r_eax;
+    if (!(r_esi & -4)) {
+        if ((unsigned int)r_ecx >= (unsigned int)*(int*)(r_eax + 8)) goto L_98;
+        r_esi = r_ecx + 4;
+        *(int*)(r_eax + 4) = r_esi;
+        if (!r_ecx) goto L_98;
+        *(int*)r_ecx = a2;
+        return;
+    }
+    if ((unsigned int)r_ecx < (unsigned int)*(int*)(r_eax + 8)) {
+        r_esi = r_ecx + 4;
+        *(int*)(r_eax + 4) = r_esi;
+        if (!r_ecx) goto L_48;
+        *(int*)r_ecx = 0;
+    }
+L_48:
+    r_ecx = *(int*)(r_eax + 4);
+    r_edi = *(int*)r_eax;
+    r_edi -= 4;
+    r_esi = r_ecx + -8;
+    r_ebx = r_ecx + -4;
+    if (r_esi != r_edi) {
+        r_ebp = DAT_0072F244;
+        r_edx = a2;
+        do {
+            r_eax = *(int*)r_edx;
+            r_ecx = *(int*)r_esi;
+            r_ecx = *(int*)r_ecx;
+            r_eax = ((int (__cdecl*)(int, int))r_ebp)(r_ecx, r_eax);
+            if (r_eax <= 0) break;
+            r_edx = *(int*)r_esi;
+            *(int*)r_ebx = r_edx;
+            r_esi -= 4;
+            r_ebx -= 4;
+            r_edx = a2;
+        } while (r_esi != r_edi);
+        r_edx = a2;
+    }
+    *(int*)r_ebx = r_edx;
+L_98:
+L_99:
+    ;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004B7020 (0x004B7020, 345 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -199344,7 +200907,44 @@ done:
 
 // [TODO] 0x004BA5D0 sub_004BA5D0 (122 B)
 // [TODO] 0x004BA650 sub_004BA650 (175 B)
-// [TODO] 0x004BA700 sub_004BA700 (115 B)
+// ============================================================================
+// [VERIFIED] sub_004BA700 (0x004BA700, 115 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Builds the base object and two members from matching parts of the argument, then initializes a third member.
+// ============================================================================
+// bin: pc
+// va: 0x004BA700
+// what: Builds the base object and two members from matching parts of the argument, then initializes a third member.
+// tool: GPT-6 Astra for fyreic
+
+struct Field30
+{
+    void sub_00668370(int);
+};
+
+class Class_004BA5D0_and_0040D3E0
+{
+public:
+    Class_004BA5D0_and_0040D3E0(int a1);
+    ~Class_004BA5D0_and_0040D3E0();
+    char m_pad00[0x10];
+};
+
+class Class_004BA700 : public Class_004BA5D0_and_0040D3E0
+{
+public:
+    Class_004BA700(int a1);
+    Class_004BA5D0_and_0040D3E0 m_Field10;
+    Class_004BA5D0_and_0040D3E0 m_Field20;
+    Field30 m_Field30;
+};
+
+Class_004BA700::Class_004BA700(int a1)
+    : Class_004BA5D0_and_0040D3E0(a1), m_Field10(a1 + 16), m_Field20(a1 + 32)
+{
+    m_Field30.sub_00668370(a1 + 48);
+}
+
 // [TODO] 0x004BA780 sub_004BA780 (251 B)
 // [TODO] 0x004BA880 sub_004BA880 (359 B)
 // ============================================================================
@@ -202297,7 +203897,51 @@ void __cdecl sub_004BDAF0(int a1)
     }
 }
 
-// [TODO] 0x004BDB10 sub_004BDB10 (136 B)
+// ============================================================================
+// [VERIFIED] sub_004BDB10 (0x004BDB10, 136 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: While a counter is below 400, makes an object from four arguments, registers it with a global object, and returns it or nothing.
+// ============================================================================
+// bin: pc
+// va: 0x004BDB10
+// what: While a counter is below 400, makes an object from four arguments, registers it with a global object, and returns it or nothing.
+// tool: GPT-6 Astra for fyreic
+
+struct Object
+{
+    void sub_004C04D0(int);
+};
+
+extern "C" Object DAT_0081D88C;
+extern "C" short DAT_0081D894;
+int __cdecl sub_004BD190(int);
+
+class Class_004BD1B0
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_004BD190(n); }
+    static void operator delete(void* p);
+};
+
+class Class_004BD820 : public Class_004BD1B0
+{
+public:
+    Class_004BD820(int, int, int, int);
+    char m_pad00[0x28];
+};
+
+Class_004BD820* __cdecl sub_004BDB10(int a1, int a2, int a3, int a4)
+{
+    Class_004BD820* result = 0;
+    if (DAT_0081D894 < 400) {
+        result = new Class_004BD820(a1, a2, a3, a4);
+        if (result) {
+            DAT_0081D88C.sub_004C04D0((int)result);
+        }
+    }
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004BDBA0 (0x004BDBA0, 66 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -204011,7 +205655,27 @@ float __cdecl sub_004BED80(float x, float b)
     return r;
 }
 
-// [TODO] 0x004BEE00 sub_004BEE00 (31 B)
+// ============================================================================
+// [VERIFIED] sub_004BEE00 (0x004BEE00, 31 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls sub_0040B330 with the immediate values 0xC0490FDB and 0x40490FDB and the difference of its two arguments.
+// ============================================================================
+// bin: pc
+// va: 0x004BEE00
+// what: Calls sub_0040B330 with the immediate values 0xC0490FDB and 0x40490FDB and the difference of its two arguments.
+// tool: GPT-6 Astra for fyreic
+
+// sub_004BEE00 (PC 0x004BEE00, 31 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_0040B330(int, int, float);
+
+void __cdecl sub_004BEE00(float a1, float a2)
+{
+    sub_0040B330(-0x3FB6F025, 0x40490FDB, a2 - a1);
+}
+
 // ============================================================================
 // [VERIFIED] sub_004BEE20 (0x004BEE20, 43 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -205204,7 +206868,30 @@ template <> void CScript::Function2<float, math::Vector, math::Vector>::vfunc_00
     sub_004BFAE0(a1, a2, m_Field0C);
 }
 
-// [TODO] 0x004BFAE0 sub_004BFAE0 (124 B)
+// ============================================================================
+// [VERIFIED] sub_004BFAE0 (0x004BFAE0, 124 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Gets two vectors from the script stack, passes them to the callback, and stores the callback's float result in the output.
+// ============================================================================
+// bin: pc
+// va: 0x004BFAE0
+// what: Gets two vectors from the script stack, passes them to the callback, and stores the callback's float result in the output.
+// tool: GPT-6 Astra for fyreic
+
+// sub_004BFAE0 (PC 0x004BFAE0, 124 bytes)
+
+struct Raw { float x, y, z; Raw() {} };
+struct Vec { float x, y, z; Vec(const Raw &r) { x = r.x; y = r.y; z = r.z; } };
+extern "C" Raw __cdecl sub_004BFB60();
+typedef float (__cdecl *Callback)(Vec, Vec);
+
+extern "C" void __cdecl sub_004BFAE0(int unused, float *out, Callback fn)
+{
+    Vec a = sub_004BFB60();
+    Vec b = sub_004BFB60();
+    *out = fn(a, b);
+}
+
 // ============================================================================
 // [VERIFIED] sub_004BFB60 (0x004BFB60, 128 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -205401,7 +207088,55 @@ template <> CScript::Function1<float, math::Vector >::Function1(void* function) 
     m_Field09 = sub_00488230((Class_004BFD50_Type*)&function, 4);
 }
 
-// [TODO] 0x004BFDC0 CScript::Function1<float, math::Vector>::vfunc_00 (81 B)
+// ============================================================================
+// [VERIFIED] CScript::Function1<float, math::Vector>::vfunc_00 (0x004BFDC0, 81 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Takes a vector off the argument stack, calls the bound function with it, and stores the float result.
+// ============================================================================
+// bin: pc
+// va: 0x004BFDC0
+// what: Takes a vector off the argument stack, calls the bound function with it, and stores the float result.
+// tool: GPT-6 Astra for fyreic
+
+namespace math {
+struct Vector
+{
+    float x, y, z;
+    Vector& operator=(const Vector& p) { x = p.x; y = p.y; z = p.z; return *this; }
+};
+}
+
+extern "C" math::Vector* __cdecl sub_004BFB60(math::Vector* out);
+
+namespace CScript {
+
+class Object
+{
+};
+
+template <class R, class A> class Function1;
+
+template <class A> class Function1<float, A>
+{
+public:
+    virtual void vfunc_00(Object* object, float* result);
+    int m_Field04;
+    int m_Field08;
+    float (__cdecl *m_Function)(A);
+};
+
+template <class A> void Function1<float, A>::vfunc_00(Object* object, float* result)
+{
+    float (__cdecl *fn)(A) = m_Function;
+    math::Vector temp, first;
+    first = *sub_004BFB60(&temp);
+    *result = fn(first);
+}
+
+template class Function1<float, math::Vector>;
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_004BFE20 (0x004BFE20, 103 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -205578,7 +207313,35 @@ template <> void CScript::Function2<math::Vector, math::Vector, float>::vfunc_00
     sub_004BFFE0(a1, a2, m_Field0C);
 }
 
-// [TODO] 0x004BFFE0 sub_004BFFE0 (122 B)
+// ============================================================================
+// [VERIFIED] sub_004BFFE0 (0x004BFFE0, 122 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Obtains a vector and a scalar, passes both to the supplied callback and copies the callback's vector result into the output.
+// ============================================================================
+// bin: pc
+// va: 0x004BFFE0
+// what: Obtains a vector and a scalar, passes both to the supplied callback and copies the callback's vector result into the output.
+// tool: GPT-6 Astra for fyreic
+
+struct Raw { float x, y, z; Raw() {} };
+struct Result { int x, y, z; Result() {} };
+struct Vec {
+    float x, y, z;
+    Vec(const Raw &r) { x = r.x; y = r.y; z = r.z; }
+    Vec(const Result &r) { *(int*)&x = r.x; *(int*)&y = r.y; *(int*)&z = r.z; }
+    Vec &operator=(const Vec &v) { x = *(volatile float*)&v.x; y = v.y; z = v.z; return *this; }
+};
+extern "C" Raw __cdecl sub_004BFB60();
+extern "C" float __cdecl sub_004C0060();
+typedef Result (__cdecl *Callback)(Vec, float);
+
+void __cdecl sub_004BFFE0(int unused, Vec *out, Callback fn)
+{
+    Vec a = sub_004BFB60();
+    float s = sub_004C0060();
+    *out = fn(a, s);
+}
+
 // ============================================================================
 // [VERIFIED] sub_004C0060 (0x004C0060, 90 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -207001,7 +208764,34 @@ struct Vec {float x,y,z;Vec(const Vec&v):x(v.x),y(v.y),z(v.z){}};
 extern "C" char* __cdecl sub_004C1250(const Vec*);
 char* __cdecl sub_004C12D0(char*out,const Vec*src){if(!out)return sub_004C1250(src);float fz=src->z;float fy=src->y;char*y=sub_004C0AD0(0,*(float*)&fy);float fx=src->x;char*x=sub_004C0AD0(0,*(float*)&fx);sprintf(out,DAT_0073C3C4,x,y,sub_004C0AD0(0,*(float*)&fz));return out;}
 
-// [TODO] 0x004C1350 sub_004C1350 (102 B)
+// ============================================================================
+// [VERIFIED] sub_004C1350 (0x004C1350, 102 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Formats a two-component vector into the next of eight rotating scratch buffers and returns that buffer.
+// ============================================================================
+// bin: pc
+// va: 0x004C1350
+// what: Formats a two-component vector into the next of eight rotating scratch buffers and returns that buffer.
+// tool: GPT-6 Astra for fyreic
+
+struct Vec2 { float x, y; };
+extern "C" __declspec(dllimport) int __cdecl sprintf(char*, const char*, ...);
+extern "C" char* __cdecl sub_004C0AD0(char*, float);
+extern "C" char DAT_007398C4[];
+extern "C" char DAT_008221D8[];
+extern "C" int DAT_008223D8;
+
+char* __cdecl sub_004C1350(const Vec2* in)
+{
+    DAT_008223D8 = (DAT_008223D8 + 1) % 8;
+    char* slot = DAT_008221D8 + DAT_008223D8 * 64;
+    float y = in->y;
+    float x = in->x;
+    char* a = sub_004C0AD0(0, x);
+    sprintf(slot, DAT_007398C4, a, sub_004C0AD0(0, y));
+    return slot;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004C13C0 (0x004C13C0, 87 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -214107,7 +215897,38 @@ void Self::sub_004C7940(Entity*entity,int arg){
 // [TODO] 0x004C84A0 BoatLocomotion::vfunc_09 (413 B)
 // [TODO] 0x004C8640 sub_004C8640 (1921 B)
 // [TODO] 0x004C8DD0 BoatLocomotion::vfunc_01 (310 B)
-// [TODO] 0x004C8F10 sub_004C8F10 = math::Vector2::Clear (14 B)
+// ============================================================================
+// [VERIFIED] sub_004C8F10 (0x004C8F10, 14 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets both values of a 2D vector to zero.
+// ============================================================================
+// bin: pc
+// va: 0x004C8F10
+// what: Sets both values of a 2D vector to zero.
+// tool: GPT-6 Astra for fyreic
+
+// sub_004C8F10 = math::Vector2::Clear (PC 0x004C8F10, 14 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+namespace sub_004C8F10___math {
+
+class Vector2
+{
+public:
+    void Clear();
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+};
+
+void Vector2::Clear()
+{
+    m_Field00 = 0;
+    m_Field04 = 0;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_004C8F20 (0x004C8F20, 15 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -241868,7 +243689,29 @@ int __cdecl sub_004E7C90(void)
     return DAT_00822ACC;
 }
 
-// [TODO] 0x004E7CA0 sub_004E7CA0 (19 B)
+// ============================================================================
+// [VERIFIED] sub_004E7CA0 (0x004E7CA0, 19 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores the argument in a global slot the first time it is called.
+// ============================================================================
+// bin: pc
+// va: 0x004E7CA0
+// what: Stores the argument in a global slot the first time it is called.
+// tool: GPT-6 Astra for fyreic
+
+// sub_004E7CA0 (PC 0x004E7CA0, 19 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_00822ACC;
+
+void __cdecl sub_004E7CA0(int a1)
+{
+    if (!DAT_00822ACC) {
+        DAT_00822ACC = a1;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] WeaponStreamingClient::vfunc_04 (0x004E7CC0, 155 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -258678,7 +260521,49 @@ TutorialManager::~TutorialManager()
     DAT_00823508 = reinterpret_cast<TutorialManager*>(0xDDDDDDDD);
 }
 
-// [TODO] 0x004F7290 sub_004F7290 (129 B)
+// ============================================================================
+// [VERIFIED] sub_004F7290 (0x004F7290, 129 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Searches its table for the given id, converts the matching value, then returns the id of the first entry the converted value matches, or the given id if there i
+// ============================================================================
+// bin: pc
+// va: 0x004F7290
+// what: Searches its table for the given id, converts the matching value, then returns the id of the first entry the converted value matches, or the given id if there is no match.
+// tool: GPT-6 Astra for fyreic
+
+extern "C" int DAT_0072F244;
+extern "C" int __cdecl sub_0042CBE0(int);
+
+struct Pair
+{
+    int m_Field00;
+    int m_Field04;
+};
+
+extern "C" Pair DAT_00823580[];
+
+int __stdcall sub_004F7290(int a1)
+{
+    int i, j, v;
+    int (__cdecl* fn)(int, int);
+
+    for (i = 0; i < 20; i++) {
+        if (DAT_00823580[i].m_Field00 == a1) {
+            v = sub_0042CBE0(DAT_00823580[i].m_Field04);
+            if (v) {
+                fn = (int (__cdecl*)(int, int))DAT_0072F244;
+                for (j = 0; j < 20; j++) {
+                    if (!fn(v, DAT_00823580[j].m_Field04)) {
+                        return DAT_00823580[j].m_Field00;
+                    }
+                }
+            }
+            break;
+        }
+    }
+    return a1;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004F7320 (0x004F7320, 167 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -259315,7 +261200,24 @@ int Class_004F7B80::sub_004F7B80()
     return !m_Field15C.sub_00401220();
 }
 
-// [TODO] 0x004F7BA0 sub_004F7BA0 (91 B)
+// ============================================================================
+// [VERIFIED] sub_004F7BA0 (0x004F7BA0, 91 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns a value made on the first call and kept in a static.
+// ============================================================================
+// bin: pc
+// va: 0x004F7BA0
+// what: Returns a value made on the first call and kept in a static.
+// tool: GPT-6 Astra for fyreic
+
+int __cdecl sub_00534800(void);
+
+int __cdecl sub_004F7BA0(void)
+{
+    static int id = sub_00534800() + 1;
+    return id;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004F7C00 (0x004F7C00, 37 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -308447,7 +310349,76 @@ TargetSetManager* TargetSetManager::vfunc_00(int a1)
     return this;
 }
 
-// [TODO] 0x00528870 sub_00528870 (145 B)
+// ============================================================================
+// [VERIFIED] sub_00528870 (0x00528870, 145 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores the given value in the first empty of four slots, fills that slot from a newly created object, and returns the slot's object.
+// ============================================================================
+// bin: pc
+// va: 0x00528870
+// what: Stores the given value in the first empty of four slots, fills that slot from a newly created object, and returns the slot's object.
+// tool: GPT-6 Astra for fyreic
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    void sub_004BF5B0(int);
+    int sub_00528420(int, int);
+};
+
+static int DAT_007CB5F4;
+extern "C" int __cdecl sub_0043CE20(int, int);
+extern "C" int __cdecl sub_00443A00(int);
+
+struct Entry
+{
+    int m_Value;
+    int m_Obj;
+};
+
+class Class_00528870
+{
+public:
+    int m_Field00;
+    Entry m_Entries[4];
+    int sub_00528870(int a1);
+};
+
+int Class_00528870::sub_00528870(int a1)
+{
+    int var_esi = 0;
+    int r_eax;
+    do {
+        r_eax = sub_00443A00(m_Entries[var_esi].m_Obj);
+        if (!r_eax) goto L_found;
+        var_esi += 1;
+    } while (var_esi < 4);
+    return 0;
+L_found:
+    if (var_esi < 0) goto L_ret0;
+    m_Entries[var_esi].m_Value = a1;
+    {
+        int mem1 = sub_0043CE20(116, DAT_007CB5F4);
+        r_eax = mem1 ? (((Object*)mem1)->sub_00528420(0, 10)) : 0;
+    }
+    {
+        Entry *slot = &m_Entries[var_esi];
+        ((Object*)&slot->m_Obj)->sub_004BF5B0(r_eax);
+        r_eax = sub_00443A00(slot->m_Obj);
+        ((Object*)r_eax)->vfunc_07();
+        return sub_00443A00(slot->m_Obj);
+    }
+L_ret0:
+    return 0;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00528910 (0x00528910, 73 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -359562,7 +361533,74 @@ void Class_0054BB20::sub_0054BB20()
     m_Field44 = 0;
 }
 
-// [TODO] 0x0054BB40 sub_0054BB40 (138 B)
+// ============================================================================
+// [VERIFIED] sub_0054BB40 = BoatAITask_Enemy::BoatAITask_Enemy (0x0054BB40, 138 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructs a BoatAITask_Enemy.
+// ============================================================================
+// bin: pc
+// va: 0x0054BB40
+// what: Constructs a BoatAITask_Enemy.
+// tool: GPT-6 Astra for fyreic
+
+// sub_0054BB40 (PC 0x0054BB40, 138 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Field38
+{
+    void sub_004BF590(int);
+};
+
+class __declspec(novtable) Class_0054B130
+{
+public:
+    Class_0054B130(int a1, int a2) { sub_0054B0B0(a1, a2); }
+    void sub_0054B0B0(int, int);
+    ~Class_0054B130();
+    virtual void vfunc_00();
+};
+
+class Class_0054BB40 : public Class_0054B130
+{
+public:
+    Class_0054BB40(int a1, int a2);
+    char m_pad04[0x2C];
+    int m_Field30; // +0x30
+    int m_Field34; // +0x34
+    Field38 m_Field38; // +0x38
+    char m_pad39[0x3];
+    volatile int m_Field3C; // +0x3C
+    volatile int m_Field40; // +0x40
+    volatile int m_Field44; // +0x44
+    volatile int m_Field48; // +0x48
+    volatile int m_Field4C; // +0x4C
+    volatile int m_Field50; // +0x50
+    volatile int m_Field54; // +0x54
+    volatile int m_Field58; // +0x58
+    volatile int m_Field5C; // +0x5C
+};
+
+Class_0054BB40::Class_0054BB40(int a1, int a2)
+    : Class_0054B130(a1, a2)
+{
+    int local_C;
+
+    m_Field30 = 0;
+    m_Field34 = 0;
+    m_Field38.sub_004BF590(0);
+    m_Field3C = 0;
+    m_Field40 = 0;
+    m_Field48 = 7;
+    m_Field4C = 0;
+    m_Field50 = 0;
+    m_Field44 = 0;
+    m_Field54 = -1;
+    m_Field58 = 0x4479C000;
+    m_Field5C = 1;
+}
+
 // ============================================================================
 // [VERIFIED] BoatAITask_Enemy::vfunc_00 (0x0054BBD0, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -365941,7 +367979,74 @@ CarAIBehavior* CarAIBehavior::vfunc_01(int a1)
 
 // [TODO] 0x00553450 sub_00553450 (1398 B)
 // [TODO] 0x005539D0 sub_005539D0 (895 B)
-// [TODO] 0x00553D50 sub_00553D50 (148 B)
+// ============================================================================
+// [VERIFIED] sub_00553D50 (0x00553D50, 148 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns a pointer to the shared holder object, building it the first time it is called.
+// ============================================================================
+// bin: pc
+// va: 0x00553D50
+// what: Returns a pointer to the shared holder object, building it the first time it is called.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00553D50 (PC 0x00553D50, 148 bytes)
+
+struct Allocator
+{
+    virtual void vfunc_00();
+    virtual void Release();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void Free(void* ptr);
+};
+
+Allocator* __cdecl sub_006DC470(int);
+
+class Class_004485B0
+{
+public:
+    Class_004485B0(Allocator* heap) : m_Field00(heap) { m_Field00->vfunc_00(); }
+    Class_004485B0(const Class_004485B0& o) : m_Field00(o.m_Field00) { m_Field00->vfunc_00(); }
+    ~Class_004485B0() { m_Field00->Release(); }
+    Allocator* m_Field00;
+};
+
+class Class_005533D0
+{
+public:
+    __forceinline Class_005533D0(const Class_004485B0& alloc) : m_Field0C(alloc)
+    {
+        Init();
+        Clear();
+    }
+    void Init()
+    {
+        m_Field00 = 0;
+        m_Field04 = 0;
+        m_Field08 = 0;
+    }
+    void Clear()
+    {
+        if (m_Field00)
+        {
+            m_Field0C.m_Field00->Free(m_Field00);
+            Init();
+        }
+    }
+    ~Class_005533D0();
+    void* m_Field00;
+    void* m_Field04;
+    void* m_Field08;
+    Class_004485B0 m_Field0C;
+};
+
+Class_005533D0* __cdecl sub_00553D50()
+{
+    static Class_005533D0 s_obj(Class_004485B0(sub_006DC470(0)));
+    return &s_obj;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00553DF0 (0x00553DF0, 79 B)
 // By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
@@ -403715,7 +405820,48 @@ extern "C" void __fastcall sub_00573770(Unk_00573770 *self, int unused, Unk_0057
     self->unk34 = arg3->unk10;
 }
 
-// [TODO] 0x005737D0 sub_005737D0 (150 B)
+// ============================================================================
+// [VERIFIED] sub_005737D0 (0x005737D0, 150 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Scales its normalised direction by the given amount, adds its position, and stores both parts ahead of the object.
+// ============================================================================
+// bin: pc
+// va: 0x005737D0
+// what: Scales its normalised direction by the given amount, adds its position, and stores both parts ahead of the object.
+// tool: GPT-6 Astra for fyreic
+
+// sub_005737D0 (PC 0x005737D0, 150 bytes)
+
+struct Vec3
+{
+    float m_Field00;
+    float m_Field04;
+    float m_Field08;
+    Vec3() {}
+    Vec3(float a, float b, float c) : m_Field00(a), m_Field04(b), m_Field08(c) {}
+    float sub_006605D0();
+    Vec3 operator*(float s) const { return Vec3(m_Field00 * s, m_Field04 * s, m_Field08 * s); }
+    Vec3 operator+(const Vec3& v) const { return Vec3(m_Field00 + v.m_Field00, m_Field04 + v.m_Field04, m_Field08 + v.m_Field08); }
+};
+
+class Class_005737D0
+{
+public:
+    Vec3* sub_005737D0(Vec3* a1, float a2);
+    Vec3 m_Field00;
+    Vec3 m_Field0C;
+};
+
+Vec3* Class_005737D0::sub_005737D0(Vec3* a1, float a2)
+{
+    Vec3 local = m_Field0C;
+
+    local.sub_006605D0();
+    *a1 = m_Field00 + local * a2;
+    *(Vec3*)((char*)a1 + 12) = local;
+    return a1;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00573870 = CharacterObject::CharacterObject (0x00573870, 1059 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -406039,7 +408185,82 @@ int Class_005747B0::sub_005747B0(int a1) {
 }
 
 // [TODO] 0x005747F0 sub_005747F0 (259 B)
-// [TODO] 0x00574900 sub_00574900 (139 B)
+// ============================================================================
+// [VERIFIED] sub_00574900 (0x00574900, 139 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies the selected name into the destination buffer and returns the destination.
+// ============================================================================
+// bin: pc
+// va: 0x00574900
+// what: Copies the selected name into the destination buffer and returns the destination.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00574900 (PC 0x00574900, 139 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+#include <string.h>
+
+struct Object
+{
+    int sub_004182B0(int);
+    int sub_005747F0();
+};
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_00747EB0[];
+extern "C" int __cdecl sub_004A2B50(int, int);
+
+class Class_00574900
+{
+public:
+    int sub_00574900(int a1);
+};
+
+int Class_00574900::sub_00574900(int a1)
+{
+    char local_24[36];
+    int local_28, r_eax, r_ecx, r_edi, r_edx, t4;
+    char c;
+
+    r_ecx = (int)this;
+    r_eax = (int)DAT_00747EB0;
+    r_edx = (int)(&local_24);
+    r_edi = (int)this;
+    r_edx -= (int)DAT_00747EB0;
+    do {
+        c = *(char*)r_eax;
+        *(unsigned char*)(r_edx + r_eax) = (unsigned char)c;
+        r_eax += 1;
+    } while (c);
+    r_eax = *(int*)(r_edi + 428);
+    if (r_eax) {
+        t4 = *(int*)(r_eax + 372);
+        if (!*(int*)(r_eax + 372)) goto L_4E;
+        r_eax = (int)(&local_24);
+        r_ecx = (int)(&local_28);
+        r_eax = sub_004A2B50(t4, ((Object*)r_ecx)->sub_004182B0(r_eax));
+        if ((unsigned char)r_eax) goto L_72;
+    }
+L_4E:
+    r_ecx = r_edi;
+    r_eax = ((Object*)r_ecx)->sub_005747F0();
+    r_ecx = r_eax ? r_eax : (int)DAT_0072FC64;
+    r_edx = (int)(&local_24);
+    do {
+        c = *(char*)r_ecx;
+        *(unsigned char*)r_edx = (unsigned char)c;
+        r_ecx += 1;
+        r_edx += 1;
+    } while (c);
+L_72:
+    r_eax = a1;
+    r_ecx = 9;
+    r_edi = a1;
+    memcpy((void*)a1, &local_24, 36);
+    return r_eax;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00574990 (0x00574990, 52 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -410844,7 +413065,69 @@ int Self::sub_00577650(int delta)
     return m15c - old;
 }
 
-// [TODO] 0x005776B0 sub_005776B0 (152 B)
+// ============================================================================
+// [VERIFIED] sub_005776B0 (0x005776B0, 152 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Clamps one field to the argument value, does a one-time startup call, then calls another method on the same object.
+// ============================================================================
+// bin: pc
+// va: 0x005776B0
+// what: Clamps one field to the argument value, does a one-time startup call, then calls another method on the same object.
+// tool: GPT-6 Astra for fyreic
+
+// sub_005776B0 (PC 0x005776B0, 152 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00747CE8[];
+static int DAT_00825A78;    // file-local: the game's instruction order needs it
+extern "C" unsigned char DAT_00825CA0;
+static unsigned char DAT_00825CA1;    // file-local: the game's instruction order needs it
+extern "C" void __cdecl sub_00491910(int, int);
+extern "C" void __cdecl sub_00491A10(int, int, int);
+extern "C" int __cdecl sub_00491F50(int);
+
+class Class_005776B0
+{
+public:
+    void sub_005776B0(int a1);
+    void sub_00575260();
+    char m_pad00[0x15C];
+    int m_Field15C; // +0x15C
+    int m_Field160; // +0x160
+};
+
+void Class_005776B0::sub_005776B0(int a1)
+{
+    int r_eax;
+
+    r_eax = m_Field160;
+    if (a1 < r_eax) {
+        r_eax = a1;
+    }
+    m_Field15C = r_eax;
+    if (DAT_00825CA1) goto L_62;
+    DAT_00825CA1 = 1;
+    r_eax = sub_00491F50((int)DAT_00747CE8);
+    sub_00491A10((int)DAT_00747CE8, 4, (int)&DAT_00825CA0);
+    if (r_eax) {
+        if (!*(unsigned char*)r_eax) goto L_61;
+        sub_00491910((int)DAT_00747CE8, r_eax);
+    }
+L_61:
+L_62:
+    r_eax = DAT_00825A78;
+    if (r_eax) {
+        if ((int)this != r_eax) goto L_8D;
+        if (m_Field15C > 0) goto L_8D;
+        if (!DAT_00825CA0) goto L_8D;
+        r_eax = m_Field160;
+        m_Field15C = r_eax;
+    }
+L_8D:
+    sub_00575260();
+}
+
 // ============================================================================
 // [VERIFIED] sub_00577750 (0x00577750, 136 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -461778,7 +464061,79 @@ void Class_0059FFF0::sub_0059FFF0()
     m_Field1A4 = true;
 }
 
-// [TODO] 0x005A0050 sub_005A0050 (124 B)
+// ============================================================================
+// [VERIFIED] sub_005A0050 (0x005A0050, 124 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stops this object, releasing one linked object, clearing a flag, and notifying two others.
+// ============================================================================
+// bin: pc
+// va: 0x005A0050
+// what: Stops this object, releasing one linked object, clearing a flag, and notifying two others.
+// tool: GPT-6 Astra for fyreic
+
+// sub_005A0050 (PC 0x005A0050, 124 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00(int);
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(int);
+    void sub_004310C0(int, int, int);
+    void sub_004F1C40(int);
+};
+
+extern "C" char DAT_007396A8[];
+extern "C" char DAT_0074D398[];
+extern "C" int DAT_00822C18;
+extern "C" int __cdecl sub_00430570(void);
+extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
+
+class Class_005A0050
+{
+public:
+    void sub_005A0050();
+    char m_pad00[0x158];
+    int m_Field158; // +0x158
+    int m_Field15C; // +0x15C
+    char m_pad160[0x44];
+    bool m_Field1A4; // +0x1A4
+};
+
+void Class_005A0050::sub_005A0050()
+{
+    int t3, t5;
+
+    sub_004922D0((int)DAT_007396A8, 0, 0, 0, -1);
+    sub_004922D0((int)DAT_0074D398, 0, 0, 0, -1);
+    t3 = m_Field158;
+    if (m_Field158) {
+        ((Object*)t3)->vfunc_00(1);
+        m_Field158 = 0;
+    }
+    t5 = m_Field15C;
+    m_Field1A4 = false;
+    ((Object*)t5)->vfunc_17(0);
+    ((Object*)DAT_00822C18)->sub_004F1C40(0);
+    ((Object*)sub_00430570())->sub_004310C0(155, 0, 0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_005A00D0 (0x005A00D0, 133 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -524864,7 +527219,40 @@ HUDTapePlayer* HUDTapePlayer::vfunc_01(int a1)
     return this;
 }
 
-// [TODO] 0x005CE9F0 sub_005CE9F0 = HUDTimerRestoreData::HUDTimerRestoreData (25 B)
+// ============================================================================
+// [VERIFIED] sub_005CE9F0 = HUDTimerRestoreData::HUDTimerRestoreData (0x005CE9F0, 25 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls sub_005A37D0, stores DAT_0075512C in the field at offset 0 and 0 at offset 8, and returns this.
+// ============================================================================
+// bin: pc
+// va: 0x005CE9F0
+// what: Calls sub_005A37D0, stores DAT_0075512C in the field at offset 0 and 0 at offset 8, and returns this.
+// tool: GPT-6 Astra for fyreic
+
+// sub_005CE9F0 (PC 0x005CE9F0, 25 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_0075512C[];
+extern "C" void __cdecl sub_005A37D0(void);
+
+class Class_005CE9F0
+{
+public:
+    Class_005CE9F0* sub_005CE9F0();
+    int m_Field00; // +0x00
+    char m_pad04[0x4];
+    int m_Field08; // +0x08
+};
+
+Class_005CE9F0* Class_005CE9F0::sub_005CE9F0()
+{
+    sub_005A37D0();
+    m_Field00 = (int)DAT_0075512C;
+    m_Field08 = 0;
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] sub_005CEA10 = HUDTimerRestoreData::~HUDTimerRestoreData (0x005CEA10, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -546286,7 +548674,55 @@ Class_005DAF00* Class_005DAF00::sub_005DAF00(int a1, int a2, int a3, int a4)
     return this;
 }
 
-// [TODO] 0x005DAF60 sub_005DAF60 (41 B)
+// ============================================================================
+// [VERIFIED] sub_005DAF60 (0x005DAF60, 41 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets its first field to the address of DAT_00756DB8, zeroes its other fields up to +40, and returns this.
+// ============================================================================
+// bin: pc
+// va: 0x005DAF60
+// what: Sets its first field to the address of DAT_00756DB8, zeroes its other fields up to +40, and returns this.
+// tool: GPT-6 Astra for fyreic
+
+// sub_005DAF60 (PC 0x005DAF60, 41 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00756DB8[];
+
+class Class_005DAF60
+{
+public:
+    Class_005DAF60* sub_005DAF60();
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    int m_Field14; // +0x14
+    int m_Field18; // +0x18
+    int m_Field1C; // +0x1C
+    int m_Field20; // +0x20
+    int m_Field24; // +0x24
+    int m_Field28; // +0x28
+};
+
+Class_005DAF60* Class_005DAF60::sub_005DAF60()
+{
+    m_Field00 = (int)DAT_00756DB8;
+    m_Field04 = 0;
+    m_Field08 = 0;
+    m_Field0C = 0;
+    m_Field10 = 0;
+    m_Field14 = 0;
+    m_Field18 = 0;
+    m_Field1C = 0;
+    m_Field20 = 0;
+    m_Field24 = 0;
+    m_Field28 = 0;
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] sub_005DAF90 = BehaviourAnimPulse::BehaviourAnimPulse (0x005DAF90, 86 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -568544,7 +570980,68 @@ extern "C" void __fastcall sub_005E8B90(char* value, int unused, int value2, int
 
 // [TODO] 0x005E8C60 EffectsObject::vfunc_04 (285 B)
 // [TODO] 0x005E8D80 EffectsObject::vfunc_09 (962 B)
-// [TODO] 0x005E9150 sub_005E9150 = InstanceObject::InstanceObject (135 B)
+// ============================================================================
+// [VERIFIED] sub_005E9150 = InstanceObject::InstanceObject (0x005E9150, 135 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructs an instance object, clears three fields, sets a word and a flagged field, and registers it through a helper.
+// ============================================================================
+// bin: pc
+// va: 0x005E9150
+// what: Constructs an instance object, clears three fields, sets a word and a flagged field, and registers it through a helper.
+// tool: GPT-6 Astra for fyreic
+
+// sub_005E9150 (PC 0x005E9150, 135 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    int sub_0042A180();
+    void sub_004AF300(int);
+};
+
+extern "C" unsigned short DAT_0073BAA8;
+
+class __declspec(novtable) Class_00445550
+{
+public:
+    Class_00445550(int a1, int a2) { sub_00444D00(a1, a2); }
+    void sub_00444D00(int, int);
+    ~Class_00445550();
+    virtual void vfunc_00();
+};
+
+class Class_005E9150 : public Class_00445550
+{
+public:
+    Class_005E9150(int a1, int a2);
+    char m_pad04[0x1C];
+    int m_Field20; // +0x20
+    int m_Field24; // +0x24
+    int m_Field28; // +0x28
+    unsigned short m_Field2C; // +0x2C
+    char m_pad2E[0x2];
+    int m_Field30; // +0x30
+    unsigned short m_Field34; // +0x34
+};
+
+Class_005E9150::Class_005E9150(int a1, int a2)
+    : Class_00445550(a1, a2)
+{
+    int t1;
+
+    t1 = m_Field30 & -0x1BFC0000;
+    m_Field20 = 0;
+    m_Field24 = 0;
+    m_Field28 = 0;
+    m_Field2C = DAT_0073BAA8;
+    t1 |= 0x4040000;
+    m_Field30 = t1;
+    m_Field34 = 65535;
+    ((Object*)((Object*)t1)->sub_0042A180())->sub_004AF300(0);
+}
+
 // ============================================================================
 // [VERIFIED] InstanceObject::vfunc_00 (0x005E91E0, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -617892,7 +620389,37 @@ bool Class_0060D7F0::sub_0060D7F0()
     return *(bool*)(m_Field150 + 62);
 }
 
-// [TODO] 0x0060D800 sub_0060D800 (103 B)
+// ============================================================================
+// [VERIFIED] sub_0060D800 (0x0060D800, 103 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns a signed random float between -1 and 1 from the generator's two seeds.
+// ============================================================================
+// bin: pc
+// va: 0x0060D800
+// what: Returns a signed random float between -1 and 1 from the generator's two seeds.
+// tool: GPT-6 Astra for fyreic
+
+static inline unsigned int Step(unsigned int& x, unsigned int k) { x = k * (x & 65535) + (x >> 16); return x; }
+
+class Class_0060D800
+{
+public:
+    float sub_0060D800();
+    unsigned int m_Z; // +0x00
+    unsigned int m_W; // +0x04
+};
+
+float Class_0060D800::sub_0060D800()
+{
+    Step(m_Z, 36969);
+    unsigned int w = Step(m_W, 18000);
+    unsigned int raw = (m_Z << 16) + (w & 65535);
+    unsigned int bits = (raw & 0x7FFFFF) | 0x3F800000;
+    float f = *(float*)&bits - 1.0f;
+    *(unsigned int*)&f |= (raw & 0x80000000);
+    return f;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0060D870 = WeaponStateProp::GetAlternateClipAmmoCount (0x0060D870, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -653666,7 +656193,74 @@ void Class_0062B2A0::sub_0062B2A0()
     sub_00619F60();
 }
 
-// [TODO] 0x0062B2B0 VehicleRenderMaskTemplate::vfunc_31 (121 B)
+// ============================================================================
+// [VERIFIED] VehicleRenderMaskTemplate::vfunc_31 (0x0062B2B0, 121 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: When given an object, constructs a new helper object from part of this one and passes it to that object.
+// ============================================================================
+// bin: pc
+// va: 0x0062B2B0
+// what: When given an object, constructs a new helper object from part of this one and passes it to that object.
+// tool: GPT-6 Astra for fyreic
+
+class Class_004DBBF0
+{
+public:
+    Class_004DBBF0(int, int);
+    char m_pad00[16];
+};
+
+struct Object
+{
+    int sub_004D1690();
+    void sub_00636590(Class_004DBBF0*);
+};
+
+class VehicleRenderMaskTemplate
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31(int a1);
+};
+
+void VehicleRenderMaskTemplate::vfunc_31(int a1)
+{
+    if (a1)
+    {
+        ((Object*)a1)->sub_00636590(new Class_004DBBF0((int)this + 36, ((Object*)a1)->sub_004D1690()));
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_0062B330 = VehicleSirenTemplate::~VehicleSirenTemplate (0x0062B330, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -697230,7 +699824,44 @@ Class_00645170::Class_00645170(int a1)
     m_Field08 = new Class_00644F50_and_00645100[a1];
 }
 
-// [TODO] 0x006451F0 sub_006451F0 (39 B)
+// ============================================================================
+// [VERIFIED] sub_006451F0 (0x006451F0, 39 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns zero when its field at +8 is null, otherwise calls sub_0070290D and sub_0043CE70 and returns the second call's result.
+// ============================================================================
+// bin: pc
+// va: 0x006451F0
+// what: Returns zero when its field at +8 is null, otherwise calls sub_0070290D and sub_0043CE70 and returns the second call's result.
+// tool: GPT-6 Astra for fyreic
+
+// sub_006451F0 (PC 0x006451F0, 39 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char sub_00645100[];
+extern "C" int __cdecl sub_0043CE70(int);
+extern "C" void __stdcall sub_0070290D(int, int, int, int);
+
+class Class_006451F0
+{
+public:
+    int sub_006451F0();
+    char m_pad00[0x8];
+    int m_Field08; // +0x08
+};
+
+int Class_006451F0::sub_006451F0()
+{
+    int r_eax;
+
+    r_eax = m_Field08;
+    if (r_eax) {
+        sub_0070290D(r_eax, 20, *(int*)(r_eax + -4), (int)sub_00645100);
+        r_eax = sub_0043CE70(r_eax + -4);
+    }
+    return r_eax;
+}
+
 // [TODO] 0x00645220 sub_00645220 (92 B)
 // ============================================================================
 // [VERIFIED] sub_00645280 (0x00645280, 164 B)
@@ -700379,7 +703010,61 @@ Class_00648760::~Class_00648760()
     sub_00643700((int)DAT_0083087C, (int)DAT_00830880);
 }
 
-// [TODO] 0x006487C0 sub_006487C0 (165 B)
+// ============================================================================
+// [VERIFIED] sub_006487C0 (0x006487C0, 165 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Creates an object and, if its second field is set and the registry has room, stores it at the next registry slot and calls its first virtual function, returning
+// ============================================================================
+// bin: pc
+// va: 0x006487C0
+// what: Creates an object and, if its second field is set and the registry has room, stores it at the next registry slot and calls its first virtual function, returning true; otherwise returns false.
+// tool: GPT-6 Astra for fyreic
+
+// sub_006487C0 (PC 0x006487C0, 165 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+// Note: ecx is not known here (left as 0).
+
+struct Object
+{
+    virtual void vfunc_00();
+};
+
+struct Registry
+{
+    int m_Count;
+    Object* m_Items[128];
+};
+extern "C" Registry DAT_00830000;
+int __cdecl sub_006E97D0(int);
+
+class Class_006E9810
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_00648660 : public Class_006E9810
+{
+public:
+    Class_00648660(int);
+    char m_pad00[0xC];
+};
+
+bool __cdecl sub_006487C0(int a1)
+{
+    Class_00648660* p = new Class_00648660(a1);
+    if (!p) return false;
+    if (!*(int*)((char*)p + 8)) return false;
+    if (DAT_00830000.m_Count >= 128) return false;
+    DAT_00830000.m_Items[DAT_00830000.m_Count] = (Object*)p;
+    DAT_00830000.m_Items[DAT_00830000.m_Count]->vfunc_00();
+    DAT_00830000.m_Count = DAT_00830000.m_Count + 1;
+    return true;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00648870 = fight::AndCondition::~AndCondition (0x00648870, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -701012,9 +703697,174 @@ Class_00648C00::~Class_00648C00()
     m_Field0C->vfunc_01();
 }
 
-// [TODO] 0x00648C60 sub_00648C60 (165 B)
-// [TODO] 0x00648D10 sub_00648D10 (165 B)
-// [TODO] 0x00648DC0 sub_00648DC0 (165 B)
+// ============================================================================
+// [VERIFIED] sub_00648C60 (0x00648C60, 165 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Creates an object and, if its second field is set and the registry has room, stores it at the next registry slot and calls its first virtual function, returning
+// ============================================================================
+// bin: pc
+// va: 0x00648C60
+// what: Creates an object and, if its second field is set and the registry has room, stores it at the next registry slot and calls its first virtual function, returning true; otherwise returns false.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00648C60 (PC 0x00648C60, 165 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+// Note: ecx is not known here (left as 0).
+
+struct Object
+{
+    virtual void vfunc_00();
+};
+
+struct Registry
+{
+    int m_Count;
+    Object* m_Items[128];
+};
+extern "C" Registry DAT_00830000;
+int __cdecl sub_006E97D0(int);
+
+class Class_006E9810
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_00648900 : public Class_006E9810
+{
+public:
+    Class_00648900(int);
+    char m_pad00[0x10];
+};
+
+bool __cdecl sub_00648C60(int a1)
+{
+    Class_00648900* p = new Class_00648900(a1);
+    if (!p) return false;
+    if (!*(int*)((char*)p + 8)) return false;
+    if (DAT_00830000.m_Count >= 128) return false;
+    DAT_00830000.m_Items[DAT_00830000.m_Count] = (Object*)p;
+    DAT_00830000.m_Items[DAT_00830000.m_Count]->vfunc_00();
+    DAT_00830000.m_Count = DAT_00830000.m_Count + 1;
+    return true;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00648D10 (0x00648D10, 165 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Creates an object and, if its second field is set and the registry has room, stores it at the next registry slot and calls its first virtual function, returning
+// ============================================================================
+// Same machine code as sub_00648C60 (PC 0x00648C60), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00648D10
+// what: Creates an object and, if its second field is set and the registry has room, stores it at the next registry slot and calls its first virtual function, returning true; otherwise returns false.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00648D10 (PC 0x00648D10, 165 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+// Note: ecx is not known here (left as 0).
+
+struct Object
+{
+    virtual void vfunc_00();
+};
+
+struct Registry
+{
+    int m_Count;
+    Object* m_Items[128];
+};
+extern "C" Registry DAT_00830000;
+int __cdecl sub_006E97D0(int);
+
+class Class_006E9810
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_00648A20 : public Class_006E9810
+{
+public:
+    Class_00648A20(int);
+    char m_pad00[0x10];
+};
+
+bool __cdecl sub_00648D10(int a1)
+{
+    Class_00648A20* p = new Class_00648A20(a1);
+    if (!p) return false;
+    if (!*(int*)((char*)p + 8)) return false;
+    if (DAT_00830000.m_Count >= 128) return false;
+    DAT_00830000.m_Items[DAT_00830000.m_Count] = (Object*)p;
+    DAT_00830000.m_Items[DAT_00830000.m_Count]->vfunc_00();
+    DAT_00830000.m_Count = DAT_00830000.m_Count + 1;
+    return true;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00648DC0 (0x00648DC0, 165 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00648C60 (PC 0x00648C60), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00648DC0
+// what: Creates an object and, if its second field is set and the registry has room, stores it at the next registry slot and calls its first virtual function, returning true; otherwise returns false.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00648DC0 (PC 0x00648DC0, 165 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+// Note: ecx is not known here (left as 0).
+
+struct Object
+{
+    virtual void vfunc_00();
+};
+
+struct Registry
+{
+    int m_Count;
+    Object* m_Items[128];
+};
+extern "C" Registry DAT_00830000;
+int __cdecl sub_006E97D0(int);
+
+class Class_006E9810
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_00648B40 : public Class_006E9810
+{
+public:
+    Class_00648B40(int);
+    char m_pad00[0x10];
+};
+
+bool __cdecl sub_00648DC0(int a1)
+{
+    Class_00648B40* p = new Class_00648B40(a1);
+    if (!p) return false;
+    if (!*(int*)((char*)p + 8)) return false;
+    if (DAT_00830000.m_Count >= 128) return false;
+    DAT_00830000.m_Items[DAT_00830000.m_Count] = (Object*)p;
+    DAT_00830000.m_Items[DAT_00830000.m_Count]->vfunc_00();
+    DAT_00830000.m_Count = DAT_00830000.m_Count + 1;
+    return true;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00648E70 = fight::FalseCondition::~FalseCondition (0x00648E70, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -701227,7 +704077,62 @@ Class_00648F60::~Class_00648F60()
     m_Field0C->vfunc_01();
 }
 
-// [TODO] 0x00648FC0 sub_00648FC0 (165 B)
+// ============================================================================
+// [VERIFIED] sub_00648FC0 (0x00648FC0, 165 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00648C60 (PC 0x00648C60), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00648FC0
+// what: Creates an object and, if its second field is set and the registry has room, stores it at the next registry slot and calls its first virtual function, returning true; otherwise returns false.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00648FC0 (PC 0x00648FC0, 165 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+// Note: ecx is not known here (left as 0).
+
+struct Object
+{
+    virtual void vfunc_00();
+};
+
+struct Registry
+{
+    int m_Count;
+    Object* m_Items[128];
+};
+extern "C" Registry DAT_00830000;
+int __cdecl sub_006E97D0(int);
+
+class Class_006E9810
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_00648EA0 : public Class_006E9810
+{
+public:
+    Class_00648EA0(int);
+    char m_pad00[0x10];
+};
+
+bool __cdecl sub_00648FC0(int a1)
+{
+    Class_00648EA0* p = new Class_00648EA0(a1);
+    if (!p) return false;
+    if (!*(int*)((char*)p + 8)) return false;
+    if (DAT_00830000.m_Count >= 128) return false;
+    DAT_00830000.m_Items[DAT_00830000.m_Count] = (Object*)p;
+    DAT_00830000.m_Items[DAT_00830000.m_Count]->vfunc_00();
+    DAT_00830000.m_Count = DAT_00830000.m_Count + 1;
+    return true;
+}
+
 // ============================================================================
 // [VERIFIED] ExitConditionTrack::vfunc_24 (0x00649070, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -701743,8 +704648,54 @@ SequenceAction* SequenceAction::vfunc_03(int a1)
 
 }
 
-// [TODO] 0x00649490 sub_00649490 = choreo::VStrPrintf (43 B)
-// [TODO] 0x006494C0 sub_006494C0 = choreo::StrPrintf (43 B)
+// ============================================================================
+// [VERIFIED] sub_00649490 (0x00649490, 43 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls the function pointer in DAT_0072F134 with its four arguments and clears the last byte at its first argument when its second argument is positive.
+// ============================================================================
+// bin: pc
+// va: 0x00649490
+// what: Calls the function pointer in DAT_0072F134 with its four arguments and clears the last byte at its first argument when its second argument is positive.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00649490 (PC 0x00649490, 43 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_0072F134;
+
+void __cdecl sub_00649490(int a1, int a2, int a3, int a4)
+{
+    ((void (__cdecl*)(int, int, int, int))DAT_0072F134)(a1, a2, a3, a4);
+    if (a2 > 0) {
+        *(bool*)(a1 + a2 + -1) = false;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_006494C0 (0x006494C0, 43 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls the function pointer in DAT_0072F134 with its first three arguments and the address of its fourth, then clears the last byte at its first argument when it
+// ============================================================================
+// bin: pc
+// va: 0x006494C0
+// what: Calls the function pointer in DAT_0072F134 with its first three arguments and the address of its fourth, then clears the last byte at its first argument when its second argument is positive.
+// tool: GPT-6 Astra for fyreic
+
+// sub_006494C0 (PC 0x006494C0, 43 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_0072F134;
+
+void __cdecl sub_006494C0(int a1, int a2, int a3, int a4)
+{
+    ((void (__cdecl*)(int, int, int, int))DAT_0072F134)(a1, a2, a3, (int)(&a4));
+    if (a2 > 0) {
+        *(bool*)(a1 + a2 + -1) = false;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_006494F0 (0x006494F0, 33 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -701764,7 +704715,7 @@ int __cdecl sub_006494F0(int a1, int a2, int a3)
     return a1;
 }
 
-// [TODO] 0x00649520 sub_00649520 = choreo::StrCat (75 B)
+// [TODO] 0x00649520 sub_00649520 (75 B)
 // ============================================================================
 // [VERIFIED] sub_00649570 (0x00649570, 86 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -711464,7 +714415,7 @@ bool Obj_00652A00::sub_00652A00(int key, int arg2) {
     return true;
 }
 
-// [TODO] 0x00652A60 sub_00652A60 = pure3d::pddiBaseShader::InstallShader (76 B)
+// [TODO] 0x00652A60 sub_00652A60 (76 B)
 // ============================================================================
 // [VERIFIED] sub_00652AB0 (0x00652AB0, 135 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -711647,7 +714598,42 @@ extern "C" void __cdecl sub_00652BC0()
     }
 }
 
-// [TODO] 0x00652BF0 sub_00652BF0 = pure3d::pddiBaseShader::pddiBaseShader (33 B)
+// ============================================================================
+// [VERIFIED] sub_00652BF0 (0x00652BF0, 33 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Calls sub_0065C9B0, stores the address of DAT_00767D3C in the first field, copies DAT_00830A58 into the field at +0x0C and increments DAT_00830A58, and returns
+// ============================================================================
+// bin: pc
+// va: 0x00652BF0
+// what: Calls sub_0065C9B0, stores the address of DAT_00767D3C in the first field, copies DAT_00830A58 into the field at +0x0C and increments DAT_00830A58, and returns this.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00652BF0 (PC 0x00652BF0, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00767D3C[];
+extern "C" int DAT_00830A58;
+extern "C" void __cdecl sub_0065C9B0(void);
+
+class Class_00652BF0
+{
+public:
+    Class_00652BF0* sub_00652BF0();
+    int m_Field00; // +0x00
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+};
+
+Class_00652BF0* Class_00652BF0::sub_00652BF0()
+{
+    sub_0065C9B0();
+    m_Field00 = (int)DAT_00767D3C;
+    m_Field0C = DAT_00830A58;
+    DAT_00830A58 += 1;
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::pddiBaseShader::vfunc_03 (0x00652C20, 62 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -713980,7 +716966,42 @@ pddiTexture* pddiTexture::vfunc_03(int a1)
 
 }
 
-// [TODO] 0x00655850 sub_00655850 = BitCount (29 B)
+// ============================================================================
+// [VERIFIED] sub_00655850 (0x00655850, 29 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the number of bits set in its unsigned argument.
+// ============================================================================
+// bin: pc
+// va: 0x00655850
+// what: Returns the number of bits set in its unsigned argument.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00655850 (PC 0x00655850, 29 bytes)
+
+static __declspec(noinline) int sub_00655850(unsigned int a1)
+{
+    int r_eax;
+    int r_ecx;
+
+    r_eax = 0;
+    for (r_ecx = 0; r_ecx < 32; r_ecx += 1) {
+        if (a1 & (1 << r_ecx)) {
+            r_eax += 1;
+        }
+    }
+    return r_eax;
+}
+
+struct Caller_00655850
+{
+    int Call(unsigned int a1);
+};
+
+int Caller_00655850::Call(unsigned int a1)
+{
+    return sub_00655850(a1);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00655870 (0x00655870, 228 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -714257,7 +717278,50 @@ void Class_00655AB0::sub_00655AB0() {
     sub_0065C9D0();
 }
 
-// [TODO] 0x00655B20 sub_00655B20 = pure3d::d3dTexture::ChangeForgedTexture (39 B)
+// ============================================================================
+// [VERIFIED] sub_00655B20 (0x00655B20, 39 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls vfunc_01 on its argument when present, calls vfunc_02 on its field at +16 when present, stores the argument in that field, and returns the vfunc_02 result
+// ============================================================================
+// bin: pc
+// va: 0x00655B20
+// what: Calls vfunc_01 on its argument when present, calls vfunc_02 on its field at +16 when present, stores the argument in that field, and returns the vfunc_02 result or zero.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00655B20 (PC 0x00655B20, 39 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void __stdcall vfunc_01();
+    virtual int __stdcall vfunc_02();
+};
+
+class Class_00655B20
+{
+public:
+    int sub_00655B20(int a1);
+    char m_pad00[0x10];
+    int m_Field10; // +0x10
+};
+
+int Class_00655B20::sub_00655B20(int a1)
+{
+    int r_eax;
+
+    if (a1) {
+        ((Object*)a1)->vfunc_01();
+    }
+    r_eax = m_Field10;
+    if (r_eax) {
+        r_eax = ((Object*)r_eax)->vfunc_02();
+    }
+    m_Field10 = a1;
+    return r_eax;
+}
+
 // [TODO] 0x00655B50 sub_00655B50 (747 B)
 // [TODO] 0x00655E40 sub_00655E40 (655 B)
 // ============================================================================
@@ -714815,7 +717879,38 @@ Class_00656B90* Class_00656B90::sub_00656B90()
     return this;
 }
 
-// [TODO] 0x00656BB0 pure3d::d3dVertexProgram::vfunc_00 (10 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dVertexProgram::vfunc_00 (0x00656BB0, 10 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores the first argument into a vertex program object and returns it.
+// ============================================================================
+// bin: pc
+// va: 0x00656BB0
+// what: Stores the first argument into a vertex program object and returns it.
+// tool: GPT-6 Astra for fyreic
+
+// pure3d::d3dVertexProgram::vfunc_00 (PC 0x00656BB0, 10 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+namespace pure3d {
+
+class d3dVertexProgram
+{
+public:
+    virtual int vfunc_00(int a1, int a2);
+    char m_pad04[0x14];
+    int m_Field18; // +0x18
+};
+
+int d3dVertexProgram::vfunc_00(int a1, int a2)
+{
+    m_Field18 = a1;
+    return a1;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_00656BC0 (0x00656BC0, 29 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -714859,7 +717954,36 @@ void Class_00656BC0::sub_00656BC0() {
     m_Field20->vtable->unk08(m_Field20);
 }
 
-// [TODO] 0x00656BE0 sub_00656BE0 = Hash (54 B)
+// ============================================================================
+// [VERIFIED] sub_00656BE0 (0x00656BE0, 54 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Hashes the given string by shifting and adding each signed character, folding the top nibble back when set.
+// ============================================================================
+// bin: pc
+// va: 0x00656BE0
+// what: Hashes the given string by shifting and adding each signed character, folding the top nibble back when set.
+// tool: GPT-6 Astra for fyreic
+
+int __cdecl sub_00656BE0(const char* s)
+{
+    unsigned int h = 0;
+    char c = *s;
+    if (c) {
+        do {
+            h = (h << 4) + c;
+            s++;
+            {
+                unsigned int t = h & 0xF0000000;
+                if (t) {
+                    h ^= (t >> 24) ^ t;
+                }
+            }
+            c = *s;
+        } while (c);
+    }
+    return (int)h;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00656C20 (0x00656C20, 37 B)
 // By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -715286,7 +718410,41 @@ int Class_00657990::sub_00657990()
     return sub_0043CE70(m_Field12C);
 }
 
-// [TODO] 0x006579D0 pure3d::d3dPrimStream::vfunc_00 (37 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimStream::vfunc_00 (0x006579D0, 37 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores three integers at the pointer held in its field at +8 and then calls sub_00657A00.
+// ============================================================================
+// bin: pc
+// va: 0x006579D0
+// what: Stores three integers at the pointer held in its field at +8 and then calls sub_00657A00.
+// tool: GPT-6 Astra for fyreic
+
+// pure3d::d3dPrimStream::vfunc_00 (PC 0x006579D0, 37 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+namespace pure3d {
+
+class d3dPrimStream
+{
+public:
+    virtual void vfunc_00(int a1, int a2, int a3);
+    void sub_00657A00();
+    char m_pad04[0x4];
+    int m_Field08; // +0x08
+};
+
+void d3dPrimStream::vfunc_00(int a1, int a2, int a3)
+{
+    *(int*)m_Field08 = a1;
+    *(int*)(m_Field08 + 4) = a2;
+    *(int*)(m_Field08 + 8) = a3;
+    sub_00657A00();
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_00657A00 (0x00657A00, 124 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -715392,8 +718550,83 @@ int d3dPrimStream::Normal(int arg0, int arg1, int arg2) {
 
 } // namespace pure3d
 
-// [TODO] 0x00657AA0 pure3d::d3dPrimStream::vfunc_04 (17 B)
-// [TODO] 0x00657AC0 pure3d::d3dPrimStream::vfunc_05 (28 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimStream::vfunc_04 (0x00657AA0, 17 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores a value into an array held by this object and returns the array.
+// ============================================================================
+// bin: pc
+// va: 0x00657AA0
+// what: Stores a value into an array held by this object and returns the array.
+// tool: GPT-6 Astra for fyreic
+
+// pure3d::d3dPrimStream::vfunc_04 (PC 0x00657AA0, 17 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+namespace pure3d {
+
+class d3dPrimStream
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual int vfunc_04(int a1, int a2);
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+};
+
+int d3dPrimStream::vfunc_04(int a1, int a2)
+{
+    int t1;
+
+    t1 = m_Field10;
+    *(int*)(m_Field10 + (a2 * 4)) = a1;
+    return t1;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimStream::vfunc_05 (0x00657AC0, 28 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Writes its two float arguments as a pair at the given index and returns that index.
+// ============================================================================
+// bin: pc
+// va: 0x00657AC0
+// what: Writes its two float arguments as a pair at the given index and returns that index.
+// tool: GPT-6 Astra for fyreic
+
+// pure3d::d3dPrimStream::vfunc_05 (PC 0x00657AC0, 28 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+namespace pure3d {
+
+class d3dPrimStream
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual int vfunc_05(float a1, float a2, int a3);
+    char m_pad04[0x10];
+    int m_Field14; // +0x14
+};
+
+int d3dPrimStream::vfunc_05(float a1, float a2, int a3)
+{
+    *(float*)(m_Field14 + (a3 * 8)) = a1;
+    *(float*)(m_Field14 + (a3 * 8) + 4) = a2;
+    return a3;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimStream::vfunc_14 (0x00657AE0, 42 B)
 // By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
@@ -725323,7 +728556,125 @@ int d3dContext::vfunc_81()
 
 }
 
-// [TODO] 0x00659CB0 pure3d::pddiBaseContext::vfunc_82 (42 B)
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_82 (0x00659CB0, 42 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its three arguments at offsets 24, 28 and 32 from the pointer in its field at +348 and returns that pointer.
+// ============================================================================
+// bin: pc
+// va: 0x00659CB0
+// what: Stores its three arguments at offsets 24, 28 and 32 from the pointer in its field at +348 and returns that pointer.
+// tool: GPT-6 Astra for fyreic
+
+// pure3d::pddiBaseContext::vfunc_82 (PC 0x00659CB0, 42 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+namespace pure3d {
+
+class pddiBaseContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual int vfunc_82(int a1, int a2, int a3);
+    char m_pad04[0x158];
+    int m_Field15C; // +0x15C
+};
+
+int pddiBaseContext::vfunc_82(int a1, int a2, int a3)
+{
+    int t1;
+
+    *(int*)(m_Field15C + 24) = a1;
+    *(int*)(m_Field15C + 28) = a2;
+    t1 = m_Field15C;
+    *(int*)(m_Field15C + 32) = a3;
+    return t1;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_83 (0x00659CE0, 48 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -726690,8 +730041,268 @@ int pddiDevice::vfunc_14(int a1)
 
 }
 
-// [TODO] 0x00659EA0 pure3d::pddiBaseContext::vfunc_100 (24 B)
-// [TODO] 0x00659EC0 pure3d::pddiBaseContext::vfunc_101 (14 B)
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_100 (0x00659EA0, 24 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the value at DAT_007F04FC unless the argument is 256, in which case it returns 0.
+// ============================================================================
+// bin: pc
+// va: 0x00659EA0
+// what: Returns the value at DAT_007F04FC unless the argument is 256, in which case it returns 0.
+// tool: GPT-6 Astra for fyreic
+
+// pure3d::pddiBaseContext::vfunc_100 (PC 0x00659EA0, 24 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_007F04FC[];
+
+namespace pure3d {
+
+class pddiBaseContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual int vfunc_100(int a1);
+};
+
+int pddiBaseContext::vfunc_100(int a1)
+{
+    return ((a1 != 256) - 1) & (int)DAT_007F04FC;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_101 (0x00659EC0, 14 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns true when the given value is 256.
+// ============================================================================
+// bin: pc
+// va: 0x00659EC0
+// what: Returns true when the given value is 256.
+// tool: GPT-6 Astra for fyreic
+
+// pure3d::pddiBaseContext::vfunc_101 (PC 0x00659EC0, 14 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+namespace pure3d {
+
+class pddiBaseContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual bool vfunc_101(int a1);
+};
+
+bool pddiBaseContext::vfunc_101(int a1)
+{
+    if (a1 == 256) return true;
+    return false;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_00659ED0 = pure3d::pddiMatrixStack::~pddiMatrixStack (0x00659ED0, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -728548,7 +732159,43 @@ template <> pure3d::pddiStack<pure3d::pddiRenderState>* pure3d::pddiStack<pure3d
     return this;
 }
 
-// [TODO] 0x0065A7A0 sub_0065A7A0 (84 B)
+// ============================================================================
+// [VERIFIED] sub_0065A7A0 (0x0065A7A0, 84 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances to the next slot, copies the previous slot's contents into it, and returns its address.
+// ============================================================================
+// bin: pc
+// va: 0x0065A7A0
+// what: Advances to the next slot, copies the previous slot's contents into it, and returns its address.
+// tool: GPT-6 Astra for fyreic
+
+// sub_0065A7A0 (PC 0x0065A7A0, 84 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_0065A7A0
+{
+public:
+    int sub_0065A7A0();
+    char m_pad00[0x8];
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+};
+
+int Class_0065A7A0::sub_0065A7A0()
+{
+    struct Elem {
+        int f00; unsigned char f04; char pad05[3]; int f08; unsigned char f0C; char pad0D[3]; int f10; unsigned char f14; unsigned char f15; unsigned char f16; unsigned char f17; char pad18[4];
+        Elem& operator=(const Elem& s) { f00 = s.f00; f04 = s.f04; f08 = s.f08; f0C = s.f0C; f10 = s.f10; f14 = s.f14; f15 = s.f15; f16 = s.f16; f17 = s.f17; return *this; }
+    };
+    int t1;
+
+    m_Field08 += 1;
+    t1 = m_Field0C + (((m_Field08 * 8) - m_Field08) * 4);
+    *(Elem*)(t1 + 4) = *(Elem*)(t1 - 24);
+    return t1;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0065A800 (0x0065A800, 131 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -735387,7 +739034,205 @@ bool d3dExtWin32Control::vfunc_13()
 
 }
 
-// [TODO] 0x0065DF20 pure3d::d3dExtWin32Control::vfunc_14 (111 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_14 (0x0065DF20, 111 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls several virtual methods on the object at +0x10 and on another object, with fixed arguments including 1.0f.
+// ============================================================================
+// bin: pc
+// va: 0x0065DF20
+// what: Calls several virtual methods on the object at +0x10 and on another object, with fixed arguments including 1.0f.
+// tool: GPT-6 Astra for fyreic
+
+// pure3d::d3dExtWin32Control::vfunc_14 (PC 0x0065DF20, 111 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Outer;
+
+struct Field10
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72(int);
+    virtual void vfunc_73();
+    virtual void vfunc_74(int);
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78(int);
+    virtual void vfunc_79();
+    virtual void vfunc_80(int);
+    virtual void vfunc_81();
+    virtual void vfunc_82(int, int, int);
+    char m_pad04[0x218];
+    Outer* m_21C;
+};
+
+struct Outer
+{
+    char m_pad00[0x10];
+    struct Object* m_Field10;
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void __stdcall vfunc_43(int, int, int, int, int, int);
+};
+
+namespace pure3d {
+
+class d3dExtWin32Control
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    Field10* GetField10() { return m_Field10; }
+    char m_pad04[0xC];
+    Field10* m_Field10; // +0x10
+};
+
+void d3dExtWin32Control::vfunc_14()
+{
+    Field10* f = GetField10();
+    Object* o = f->m_21C->m_Field10;
+
+    m_Field10->vfunc_72(1);
+    m_Field10->vfunc_74(1);
+    m_Field10->vfunc_80(-1);
+    m_Field10->vfunc_78(-1);
+    m_Field10->vfunc_82(0, 0, 1);
+    o->vfunc_43(0, 0, 4, -1, 0x3F800000, 4);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtWin32Control::vfunc_15 (0x0065DF90, 14 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -740464,7 +744309,39 @@ void sub_00662360(Quaternion* out, const Quaternion& a, const Quaternion& b)
     out->w = w;
 }
 
-// [TODO] 0x00662400 sub_00662400 = math::Quaternion::Normalize (78 B)
+// ============================================================================
+// [VERIFIED] sub_00662400 (0x00662400, 78 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Scales the four components so the vector's length becomes one.
+// ============================================================================
+// bin: pc
+// va: 0x00662400
+// what: Scales the four components so the vector's length becomes one.
+// tool: GPT-6 Astra for fyreic
+
+extern "C" double __cdecl sqrt(double);
+
+class Class_00662400
+{
+public:
+    void sub_00662400();
+
+    float m_Field00; // +0x00
+    float m_Field04; // +0x04
+    float m_Field08; // +0x08
+    float m_Field0C; // +0x0C
+};
+
+void Class_00662400::sub_00662400()
+{
+    float length = (float)sqrt(m_Field00 * m_Field00 + m_Field04 * m_Field04 + m_Field08 * m_Field08 + m_Field0C * m_Field0C);
+    float scale = 1.0f / length;
+    m_Field00 *= scale;
+    m_Field04 *= scale;
+    m_Field08 *= scale;
+    m_Field0C *= scale;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00662450 (0x00662450, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -741901,7 +745778,47 @@ extern "C" bool __cdecl sub_00667FD0(const Capsule*a,const Box*b){
  return sub_00667850(&dir,&extent,&local,a->scale);
 }
 
-// [TODO] 0x00668090 sub_00668090 = math::Vector4::Transform (55 B)
+// ============================================================================
+// [VERIFIED] sub_00668090 (0x00668090, 55 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Fills a four-int local buffer via sub_00661150, copies it into this object's first four fields, and returns the third value.
+// ============================================================================
+// bin: pc
+// va: 0x00668090
+// what: Fills a four-int local buffer via sub_00661150, copies it into this object's first four fields, and returns the third value.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00668090 (PC 0x00668090, 55 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_00661150(int, int);
+};
+
+class Class_00668090
+{
+public:
+    int sub_00668090(int a1);
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+};
+
+int Class_00668090::sub_00668090(int a1)
+{
+    int local_10[4];
+
+    ((Object*)a1)->sub_00661150((int)this, (int)(&local_10[0]));
+    m_Field00 = local_10[0];
+    m_Field04 = local_10[1];
+    m_Field08 = local_10[2];
+    m_Field0C = local_10[3];
+    return local_10[2];
+}
+
 // [TODO] 0x006680D0 sub_006680D0 (99 B)
 // ============================================================================
 // [VERIFIED] sub_00668140 (0x00668140, 56 B)
@@ -742096,8 +746013,59 @@ Class_00668370* Class_00668370::sub_00668370(int a1)
     return this;
 }
 
-// [TODO] 0x00668380 sub_00668380 (18 B)
-// [TODO] 0x006683A0 sub_006683A0 (15 B)
+// ============================================================================
+// [VERIFIED] sub_00668380 (0x00668380, 18 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns whether this object's first field equals the value at the passed pointer.
+// ============================================================================
+// bin: pc
+// va: 0x00668380
+// what: Returns whether this object's first field equals the value at the passed pointer.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00668380 (PC 0x00668380, 18 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_00668380
+{
+public:
+    bool sub_00668380(int a1);
+    int m_Field00; // +0x00
+};
+
+bool Class_00668380::sub_00668380(int a1)
+{
+    return m_Field00 == *(int*)a1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006683A0 (0x006683A0, 15 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns whether the value at this is less than the value at the argument.
+// ============================================================================
+// bin: pc
+// va: 0x006683A0
+// what: Returns whether the value at this is less than the value at the argument.
+// tool: GPT-6 Astra for fyreic
+
+// sub_006683A0 (PC 0x006683A0, 15 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: eax is not known here (left as 0).
+
+class Class_006683A0
+{
+public:
+    int sub_006683A0(unsigned int* a1);
+    unsigned int m_Field00; // +0x00
+};
+
+int Class_006683A0::sub_006683A0(unsigned int* a1)
+{
+    return m_Field00 < *a1;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006683B0 (0x006683B0, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -748779,7 +752747,105 @@ Class_0066CA40 *Class_0066CA40::sub_0066CA40(int arg0) {
     return this;
 }
 
-// [TODO] 0x0066CA80 sub_0066CA80 (123 B)
+// ============================================================================
+// [VERIFIED] sub_0066CA80 = pure3d::CharacterController::CharacterController (0x0066CA80, 123 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Initializes a CharacterController, clearing its fields, setting four of them to 1.0, and initializing the sub-object at +0x84.
+// ============================================================================
+// bin: pc
+// va: 0x0066CA80
+// what: Initializes a CharacterController, clearing its fields, setting four of them to 1.0, and initializing the sub-object at +0x84.
+// tool: GPT-6 Astra for fyreic
+
+// sub_0066CA80 (PC 0x0066CA80, 123 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field84
+{
+    void sub_006608C0();
+};
+
+extern "C" void _ReadWriteBarrier();
+extern "C" char DAT_0076904C[];
+extern "C" void __cdecl sub_006683F0(void);
+
+class Class_0066CA80
+{
+public:
+    Class_0066CA80* sub_0066CA80();
+    volatile int m_Field00; // +0x00
+    char m_pad04[0x8];
+    volatile int m_Field0C; // +0x0C
+    volatile int m_Field10; // +0x10
+    volatile int m_Field14; // +0x14
+    char m_pad18[0x4];
+    volatile int m_Field1C; // +0x1C
+    volatile int m_Field20; // +0x20
+    char m_pad24[0x4];
+    volatile int m_Field28; // +0x28
+    volatile int m_Field2C; // +0x2C
+    volatile int m_Field30; // +0x30
+    volatile int m_Field34; // +0x34
+    volatile int m_Field38; // +0x38
+    volatile int m_Field3C; // +0x3C
+    volatile int m_Field40; // +0x40
+    volatile int m_Field44; // +0x44
+    volatile int m_Field48; // +0x48
+    volatile int m_Field4C; // +0x4C
+    volatile int m_Field50; // +0x50
+    volatile int m_Field54; // +0x54
+    volatile int m_Field58; // +0x58
+    volatile int m_Field5C; // +0x5C
+    volatile int m_Field60; // +0x60
+    volatile int m_Field64; // +0x64
+    volatile int m_Field68; // +0x68
+    volatile int m_Field6C; // +0x6C
+    volatile int m_Field70; // +0x70
+    volatile int m_Field74; // +0x74
+    int m_Field78; // +0x78
+    int m_Field7C; // +0x7C
+    int m_Field80; // +0x80
+    Field84 m_Field84; // +0x84
+};
+
+Class_0066CA80* Class_0066CA80::sub_0066CA80()
+{
+    sub_006683F0();
+    m_Field00 = (int)DAT_0076904C; _ReadWriteBarrier();
+    m_Field0C = 0;
+    m_Field10 = 0;
+    m_Field14 = 0;
+    m_Field1C = 0;
+    m_Field20 = 0;
+    m_Field28 = 0;
+    m_Field34 = 0;
+    m_Field30 = 0;
+    m_Field2C = 0; _ReadWriteBarrier();
+    m_Field38 = 0x3F800000;
+    m_Field48 = 0x3F800000;
+    m_Field44 = 0;
+    m_Field40 = 0;
+    m_Field3C = 0;
+    m_Field58 = 0x3F800000;
+    m_Field54 = 0;
+    m_Field50 = 0;
+    m_Field4C = 0;
+    m_Field68 = 0x3F800000;
+    m_Field64 = 0;
+    m_Field60 = 0;
+    m_Field5C = 0;
+    m_Field74 = 0;
+    m_Field70 = 0;
+    m_Field6C = 0; _ReadWriteBarrier();
+    Field84 *field84 = &m_Field84;
+    m_Field80 = 0;
+    m_Field7C = 0;
+    m_Field78 = 0;
+    field84->sub_006608C0();
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0066CB00 = pure3d::CharacterController::~CharacterController (0x0066CB00, 132 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -752853,7 +756919,69 @@ void Self::sub_00670A70(){
  data=0;sub_00670990();
 }
 
-// [TODO] 0x00670AE0 sub_00670AE0 (145 B)
+// ============================================================================
+// [VERIFIED] sub_00670AE0 = pure3d::Vector2DOFChannel::Vector2DOFChannel (0x00670AE0, 145 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Constructs the object, clears five fields, and allocates an array of eight-byte elements with the default or supplied allocator.
+// ============================================================================
+// bin: pc
+// va: 0x00670AE0
+// what: Constructs the object, clears five fields, and allocates an array of eight-byte elements with the default or supplied allocator.
+// tool: GPT-6 Astra for fyreic
+
+extern "C" char DAT_007692D0[];
+extern "C" char sub_0046D130[];
+extern "C" void* __cdecl OperatorNew(unsigned int);
+extern "C" void __stdcall sub_00401A90(int, int, int, int);
+struct Alloc{int sub_0066DED0(int,int);};
+
+struct Inner
+{
+    int m_Field18;
+    int m_Field1C;
+    int m_Field20;
+    int m_Field24;
+};
+
+class Class_00670AE0
+{
+public:
+    Class_00670AE0* sub_00670AE0(int a1, int a2);
+    void sub_00670410(int, int);
+    int m_Field00; // +0x00
+    char m_pad04[0x8];
+    Alloc* m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    char m_pad14[0x4];
+    Inner m_Inner; // +0x18
+    int m_Field28; // +0x28
+};
+
+Class_00670AE0* Class_00670AE0::sub_00670AE0(int a1, int a2)
+{
+    sub_00670410(a1, a2);
+    m_Field00 = (int)DAT_007692D0;
+    Inner *inner = &m_Inner;
+    inner->m_Field18 = 0;
+    inner->m_Field1C = 0;
+    inner->m_Field20 = 0;
+    inner->m_Field24 = 0;
+    m_Field28 = 0;
+    if (!m_Field0C) {
+        int ebx = m_Field10;
+        int edi = (int)OperatorNew(ebx * 8);
+        if (edi) {
+            sub_00401A90(edi, 8, ebx, (int)sub_0046D130);
+        } else {
+            edi = 0;
+        }
+        m_Field28 = edi;
+    } else {
+        m_Field28 = m_Field0C->sub_0066DED0(m_Field10 * 8, 3);
+    }
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00670B80 = pure3d::Vector2DOFChannel::~Vector2DOFChannel (0x00670B80, 101 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -752880,7 +757008,29 @@ void Self::sub_00670B80(){
  data=0;sub_00670990();
 }
 
-// [TODO] 0x00670BF0 sub_00670BF0 (132 B)
+// ============================================================================
+// [VERIFIED] sub_00670BF0 = pure3d::Vector3DOFChannel::Vector3DOFChannel (0x00670BF0, 132 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Initializes the base buffer, installs its type table, and allocates twelve bytes per element using default or supplied storage.
+// ============================================================================
+// bin: pc
+// va: 0x00670BF0
+// what: Initializes the base buffer, installs its type table, and allocates twelve bytes per element using default or supplied storage.
+// tool: GPT-6 Astra for fyreic
+
+extern "C" char DAT_007692EC[];
+extern "C" void* __cdecl OperatorNew(unsigned);
+inline void* __cdecl operator new[](unsigned n){return OperatorNew(n);}
+struct Class_0046D130{char d[12];Class_0046D130()throw();};
+struct Alloc{void*sub_0066DED0(unsigned,int);};
+struct Class_00670BF0{int m_Field00;char p04[8];Alloc*m_Field0C;int m_Field10;int p14;void*m_Field18;void sub_00670410(int,int);Class_00670BF0*sub_00670BF0(int,int);};
+Class_00670BF0*Class_00670BF0::sub_00670BF0(int a1,int a2){
+ sub_00670410(a1,a2);m_Field00=(int)DAT_007692EC;m_Field18=0;
+ if(!m_Field0C)m_Field18=new Class_0046D130[m_Field10];
+ else m_Field18=m_Field0C->sub_0066DED0(m_Field10*12,3);
+ return this;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00670C80 = pure3d::Vector3DOFChannel::~Vector3DOFChannel (0x00670C80, 101 B)
 // By: xRostro | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -753191,7 +757341,55 @@ void StringChannel::sub_00670FB0()
     m_vt = DAT_0076922C;
 }
 
-// [TODO] 0x00671000 sub_00671000 (110 B)
+// ============================================================================
+// [VERIFIED] sub_00671000 = pure3d::BoolChannel::BoolChannel (0x00671000, 110 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Allocates a buffer with one bit per entry, through the allocator if present or the default allocator otherwise, and clears it to zero.
+// ============================================================================
+// bin: pc
+// va: 0x00671000
+// what: Allocates a buffer with one bit per entry, through the allocator if present or the default allocator otherwise, and clears it to zero.
+// tool: GPT-6 Astra for fyreic
+
+extern "C" char DAT_00769368[];
+extern "C" void* __cdecl sub_0043CE00(unsigned int);
+extern "C" void* __cdecl memset(void* dst, int value, unsigned int size);
+
+struct Alloc
+{
+    void* sub_0066DED0(unsigned int, int);
+};
+
+class Class_00671000
+{
+public:
+    Class_00671000* sub_00671000(int arg0, int arg1);
+    void sub_00670410(int arg0, int arg1);
+    int m_Field00;
+    char m_pad04[0x8];
+    Alloc* m_Field0C;
+    unsigned int m_Field10;
+    char m_pad14[0x4];
+    void* m_Field18;
+};
+
+Class_00671000* Class_00671000::sub_00671000(int arg0, int arg1)
+{
+    unsigned int words;
+
+    sub_00670410(arg0, arg1);
+    words = ((m_Field10 - 1) >> 5) + 1;
+    m_Field00 = (int)DAT_00769368;
+    m_Field18 = 0;
+    if (m_Field0C == 0) {
+        m_Field18 = sub_0043CE00(words * 4);
+    } else {
+        m_Field18 = m_Field0C->sub_0066DED0(words * 4, 3);
+    }
+    memset(m_Field18, 0, words * 4);
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00671070 = pure3d::BoolChannel::~BoolChannel (0x00671070, 128 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -753589,7 +757787,29 @@ bool Obj::sub_0066F060(float time,int*first,int*second){
  }
 }
 
-// [TODO] 0x00671FF0 sub_00671FF0 (128 B)
+// ============================================================================
+// [VERIFIED] sub_00671FF0 = pure3d::CompressedQuaternionChannel<math::CompressedQuaternion6>::CompressedQuaternionChannel (0x00671FF0, 128 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Initializes its base state, installs its type table, and allocates six-byte elements using default or supplied storage.
+// ============================================================================
+// bin: pc
+// va: 0x00671FF0
+// what: Initializes its base state, installs its type table, and allocates six-byte elements using default or supplied storage.
+// tool: GPT-6 Astra for fyreic
+
+extern "C" char DAT_007693C8[];
+extern "C" void* __cdecl OperatorNew(unsigned);
+inline void* __cdecl operator new[](unsigned n){return OperatorNew(n);}
+struct Class_0046D130{char d[6];Class_0046D130()throw();};
+struct Alloc{void*sub_0066DED0(unsigned,int);};
+struct Class_00671FF0{int vt;char p4[8];Alloc*alloc;int n;int p14;void*buf;void sub_00670410(int,int);Class_00671FF0*sub_00671FF0(int,int);};
+Class_00671FF0*Class_00671FF0::sub_00671FF0(int a,int b){
+ sub_00670410(a,b);vt=(int)DAT_007693C8;buf=0;
+ if(!alloc)buf=new Class_0046D130[n];
+ else buf=alloc->sub_0066DED0(n*6,3);
+ return this;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::CompressedQuaternionChannel<math::CompressedQuaternion6>::vfunc_03 (0x00672070, 47 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -753615,7 +757835,49 @@ extern "C" void __fastcall sub_00672070(char* value, int unused, int value2, int
     return;
 }
 
-// [TODO] 0x006720A0 sub_006720A0 (135 B)
+// ============================================================================
+// [VERIFIED] sub_006720A0 (0x006720A0, 135 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Expands three signed shorts into scaled quaternion components and computes the nonnegative fourth component from the remaining squared length.
+// ============================================================================
+// bin: pc
+// va: 0x006720A0
+// what: Expands three signed shorts into scaled quaternion components and computes the nonnegative fourth component from the remaining squared length.
+// tool: GPT-6 Astra for fyreic
+
+extern "C" float DAT_007F24EC;
+extern "C" float DAT_00763FFC;
+extern "C" float DAT_0072F994;
+extern "C" double __cdecl sqrt(double);
+
+struct V4 {
+    float x;
+    float y;
+    float z;
+    float w;
+};
+
+class Class_006720A0 {
+  public:
+    void sub_006720A0(V4 *out);
+    short m_Field00;
+    short m_Field02;
+    short m_Field04;
+};
+
+void Class_006720A0::sub_006720A0(V4 *out) {
+    out->x = ((float)(int)m_Field00) * DAT_007F24EC;
+    out->y = ((float)(int)m_Field02) * DAT_007F24EC;
+    out->z = ((float)(int)m_Field04) * DAT_007F24EC;
+    float t = DAT_00763FFC - (out->x * out->x + out->y * out->y + out->z * out->z);
+    out->w = t;
+    if (t < 0.0f) {
+        out->w = 0.0f;
+    } else {
+        out->w = (float)sqrt(t);
+    }
+}
+
 // [TODO] 0x00672130 pure3d::CompressedQuaternionChannel<math::CompressedQuaternion6>::vfunc_05 (245 B)
 // ============================================================================
 // [VERIFIED] pure3d::QuaternionChannel::vfunc_06 (0x00672230, 37 B)
@@ -758619,8 +762881,70 @@ Sprite* Sprite::vfunc_03(int a1)
 
 } }
 
-// [TODO] 0x006762E0 sub_006762E0 = p3d::UnicodeStrLen (27 B)
-// [TODO] 0x00676300 sub_00676300 = p3d::UnicodeStrCpy (65 B)
+// ============================================================================
+// [VERIFIED] sub_006762E0 (0x006762E0, 27 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the number of wide characters before the first null, or 0 for a null pointer.
+// ============================================================================
+// bin: pc
+// va: 0x006762E0
+// what: Returns the number of wide characters before the first null, or 0 for a null pointer.
+// tool: GPT-6 Astra for fyreic
+
+// sub_006762E0 (PC 0x006762E0, 27 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+int __cdecl sub_006762E0(int a1)
+{
+    int r_eax;
+
+    r_eax = 0;
+    if (a1) {
+        if (!*(unsigned short*)a1) goto L_1A;
+        do {
+            r_eax += 1;
+        } while (*(unsigned short*)(a1 + (r_eax * 2)));
+    }
+L_1A:
+    return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00676300 (0x00676300, 65 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies wide characters from the first string to the second until a null character or the given count is reached, with a negative count meaning no limit.
+// ============================================================================
+// bin: pc
+// va: 0x00676300
+// what: Copies wide characters from the first string to the second until a null character or the given count is reached, with a negative count meaning no limit.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00676300 (PC 0x00676300, 65 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+int __cdecl sub_00676300(unsigned short *a1, unsigned short *a2, int a3)
+{
+    unsigned short *p;
+    unsigned short *d;
+    int i;
+
+    if (a1 && a2) {
+        p = a1;
+        d = a2;
+        i = 0;
+        while (i < a3 || a3 < 0) {
+            *d = *p;
+            if (!*p) break;
+            i++;
+            p++;
+            d++;
+        }
+    }
+    return (int)a2;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00676350 (0x00676350, 71 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -758653,7 +762977,7 @@ int __cdecl sub_00676350(const unsigned short* input, unsigned char* output, int
     return 0;
 }
 
-// [TODO] 0x006763A0 sub_006763A0 = p3d::AsciiToUnicode (72 B)
+// [TODO] 0x006763A0 sub_006763A0 (72 B)
 // ============================================================================
 // [VERIFIED] sub_006763F0 (0x006763F0, 186 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -759054,7 +763378,53 @@ int __cdecl sub_00677DB0()
     return DAT_00831B00 != 0;
 }
 
-// [TODO] 0x00677DC0 sub_00677DC0 (149 B)
+// ============================================================================
+// [VERIFIED] sub_00677DC0 (0x00677DC0, 149 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies two short strings into the next free entry of a global table and counts it.
+// ============================================================================
+// bin: pc
+// va: 0x00677DC0
+// what: Copies two short strings into the next free entry of a global table and counts it.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00677DC0 (PC 0x00677DC0, 149 bytes)
+
+#include <string.h>
+
+struct Entry
+{
+    char m_Field00[64];
+    char m_Field40[64];
+    int m_Field80;
+    char m_pad84[12];
+};
+
+extern "C" Entry* DAT_00831B00;
+extern "C" unsigned int DAT_00831B04;
+extern "C" unsigned int DAT_00831B08;
+
+int __cdecl sub_00677DC0(const char* a1, const char* a2)
+{
+    unsigned int count = DAT_00831B08;
+    Entry* base = DAT_00831B00;
+
+    if (base) {
+        if (count >= DAT_00831B04) goto L_done;
+        if (strlen(a1) < 64) {
+            if (strlen(a2) < 64) {
+                base += count;
+                strcpy(base->m_Field00, a1);
+                strcpy(base->m_Field40, a2);
+                base->m_Field80 = 0;
+                DAT_00831B08 += 1;
+            }
+        }
+    }
+L_done:
+    return (int)count;
+}
+
 // [TODO] 0x00677E60 sub_00677E60 (97 B)
 // ============================================================================
 // [VERIFIED] sub_00677ED0 (0x00677ED0, 36 B)
@@ -762075,7 +766445,52 @@ void Class_0067BDE0::sub_0067BDE0(int a1) {
     }
 }
 
-// [TODO] 0x0067BE40 sub_0067BE40 (112 B)
+// ============================================================================
+// [VERIFIED] sub_0067BE40 (0x0067BE40, 112 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks the indexed entry's fields and returns whether the sum of calls on its slots is greater than zero.
+// ============================================================================
+// bin: pc
+// va: 0x0067BE40
+// what: Checks the indexed entry's fields and returns whether the sum of calls on its slots is greater than zero.
+// tool: GPT-6 Astra for fyreic
+
+// sub_0067BE40 (PC 0x0067BE40, 112 bytes)
+
+struct Object
+{
+    int sub_0067DAE0();
+};
+
+class Class_0067BE40
+{
+public:
+    bool sub_0067BE40(int a1, int a2);
+    char m_pad00[0x10];
+    int m_Field10; // +0x10
+};
+
+bool Class_0067BE40::sub_0067BE40(int a1, int a2)
+{
+    int r_ebx, r_edi, r_esi, t1, t3;
+
+    t1 = m_Field10 + (((a2 + (a2 * 2)) << 4) + a2 + ((a2 + (a2 * 2)) << 4) + a2 + ((a2 + (a2 * 2)) << 4) + a2 + ((a2 + (a2 * 2)) << 4) + a2);
+    if (a2 >= 0 && *(int*)(m_Field10 + (((a2 + (a2 * 2)) << 4) + a2 + ((a2 + (a2 * 2)) << 4) + a2 + ((a2 + (a2 * 2)) << 4) + a2 + ((a2 + (a2 * 2)) << 4) + a2) + 132) && *(int*)t1 == a1) {
+        r_ebx = 0;
+        r_esi = 0;
+        r_edi = ((a2 + (a2 * 2)) << 4) + a2 + ((a2 + (a2 * 2)) << 4) + a2 + ((a2 + (a2 * 2)) << 4) + a2 + ((a2 + (a2 * 2)) << 4) + a2 + 156;
+    L_40:
+        if (*(int*)(r_edi + m_Field10)) {
+            r_ebx += ((Object*)*(int*)(r_edi + m_Field10))->sub_0067DAE0();
+            r_esi += 1;
+            r_edi += 4;
+            if (r_esi < 10) goto L_40;
+        }
+        return r_ebx > 0;
+    }
+    return false;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0067BEB0 (0x0067BEB0, 212 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -762684,7 +767099,77 @@ void Self::sub_0067C550(Obj* p, int a2) {
 
 // [TODO] 0x0067C660 sub_0067C660 (294 B)
 // [TODO] 0x0067C790 sub_0067C790 (463 B)
-// [TODO] 0x0067C960 sub_0067C960 (107 B)
+// ============================================================================
+// [VERIFIED] sub_0067C960 = pure3d::prop::EffectManager::EffectManager (0x0067C960, 107 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Initializes the manager's fields, creates its child object with the given argument, and stores this as the global manager.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0067C960.cpp --va 0x0067C960 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x0067C960
+// what: Initializes the manager's fields, creates its child object with the given argument, and stores this as the global manager.
+// tool: GPT-6 Astra for fyreic
+
+extern "C" void* __cdecl sub_006E97D0(unsigned int);
+extern "C" char DAT_0076990C[];
+extern "C" int DAT_00831B2C;
+extern "C" void __cdecl sub_006683F0(void);
+
+class Class_0067C390
+{
+public:
+    static void* operator new(unsigned int size) { return sub_006E97D0(size); }
+    Class_0067C390(int a1);
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    int m_Field04;
+    int m_Field08;
+    int m_Field0C;
+    int m_Field10;
+};
+
+template <class T> inline void Assign_X(T*& slot, T* p)
+{
+    if (p) {
+        p->vfunc_00();
+    }
+    if (slot) {
+        slot->vfunc_01();
+    }
+    slot = p;
+}
+
+class Class_0067C960
+{
+public:
+    Class_0067C960* sub_0067C960(int a1);
+    int m_Field00; // +0x00
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    unsigned short m_Field14; // +0x14
+    char m_pad16[0x2];
+    Class_0067C390* m_Field18; // +0x18
+    bool m_Field1C; // +0x1C
+};
+
+Class_0067C960* Class_0067C960::sub_0067C960(int a1)
+{
+    sub_006683F0();
+    m_Field00 = (int)DAT_0076990C;
+    m_Field0C = 0;
+    m_Field10 = 0;
+    m_Field14 = 1;
+    m_Field18 = 0;
+    Class_0067C390* p = new Class_0067C390(a1);
+    Assign_X(m_Field18, p);
+    DAT_00831B2C = (int)this;
+    if (p == m_Field18) {
+    }
+    m_Field1C = false;
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::prop::EffectManager::vfunc_03 (0x0067C9D0, 76 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -771601,7 +776086,41 @@ extern "C" int __fastcall sub_00686D10(char* value, int unused, int obj)
 }
 
 // [TODO] 0x00686D50 sub_00686D50 (172 B)
-// [TODO] 0x00686E00 sub_00686E00 (85 B)
+// ============================================================================
+// [VERIFIED] sub_00686E00 (0x00686E00, 85 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns a random integer within the second argument of the first, advancing the stored random seeds.
+// ============================================================================
+// bin: pc
+// va: 0x00686E00
+// what: Returns a random integer within the second argument of the first, advancing the stored random seeds.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00686E00 (PC 0x00686E00, 85 bytes)
+
+class Class_00686E00
+{
+public:
+    int sub_00686E00(int a1, int a2);
+    unsigned int m_Field00;
+    unsigned int m_Field04;
+};
+
+static inline unsigned int Step(unsigned int& s, unsigned int mul)
+{
+    s = mul * (s & 0xFFFF) + (s >> 16);
+    return s;
+}
+
+int Class_00686E00::sub_00686E00(int a1, int a2)
+{
+    Step(m_Field00, 36969);
+    unsigned int w = Step(m_Field04, 18000);
+    unsigned int r = (m_Field00 << 16) + (w & 0xFFFF);
+    unsigned int range = (unsigned int)(a2 + a2 + 1);
+    return (int)(r % range) - a2 + a1;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00686E60 (0x00686E60, 287 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -772725,7 +777244,108 @@ void Light::vfunc_07(int a1)
 
 }
 
-// [TODO] 0x00688BF0 pure3d::Light::vfunc_08 (41 B)
+// ============================================================================
+// [VERIFIED] pure3d::Light::vfunc_08 (0x00688BF0, 41 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns -1 when its field at +36 is -1; otherwise it calls vfunc_46 on DAT_00831684 with that field, clears its bool field, sets the field to -1, and returns th
+// ============================================================================
+// bin: pc
+// va: 0x00688BF0
+// what: Returns -1 when its field at +36 is -1; otherwise it calls vfunc_46 on DAT_00831684 with that field, clears its bool field, sets the field to -1, and returns the call result.
+// tool: GPT-6 Astra for fyreic
+
+// pure3d::Light::vfunc_08 (PC 0x00688BF0, 41 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual int vfunc_46(int, int);
+};
+
+extern "C" int DAT_00831684;
+
+namespace pure3d {
+
+class Light
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual int vfunc_08();
+    char m_pad04[0x8];
+    bool m_Field0C; // +0x0C
+    char m_pad0D[0x17];
+    int m_Field24; // +0x24
+};
+
+int Light::vfunc_08()
+{
+    int r_eax;
+
+    r_eax = m_Field24;
+    if (r_eax != -1) {
+        r_eax = ((Object*)DAT_00831684)->vfunc_46(r_eax, 0);
+        m_Field0C = false;
+        m_Field24 = -1;
+    }
+    return r_eax;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_00688C20 (0x00688C20, 20 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -772922,7 +777542,38 @@ void* Class_00688CB0::sub_00688CB0()
     return &m_Field38;
 }
 
-// [TODO] 0x00688CC0 sub_00688CC0 = pure3d::Light::SetDecayRotationY (21 B)
+// ============================================================================
+// [VERIFIED] sub_00688CC0 (0x00688CC0, 21 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores the sine of the given angle at offset 0x44 and its cosine at offset 0x48.
+// ============================================================================
+// bin: pc
+// va: 0x00688CC0
+// what: Stores the sine of the given angle at offset 0x44 and its cosine at offset 0x48.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00688CC0 (PC 0x00688CC0, 21 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_00688CC0
+{
+public:
+    void sub_00688CC0(float a1);
+    char m_pad00[0x44];
+    float m_Field44; // +0x44
+    float m_Field48; // +0x48
+};
+
+extern "C" double __cdecl sin(double x);
+extern "C" double __cdecl cos(double x);
+
+void Class_00688CC0::sub_00688CC0(float a1)
+{
+    m_Field44 = (float)sin(a1);
+    m_Field48 = (float)cos(a1);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00688CE0 (0x00688CE0, 89 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -775235,7 +779886,42 @@ sub_006DC520(buf);sink->finish();
 extern "C" void wrapper(Stream*s,Header*h,Sink*w){sub_0068A2E0(s,h,w);}
 
 // [TODO] 0x0068A430 pure3d::TargaHandler::vfunc_10 (157 B)
-// [TODO] 0x0068A4D0 sub_0068A4D0 = pddiLockInfo::MakeColour (88 B)
+// ============================================================================
+// [VERIFIED] sub_0068A4D0 (0x0068A4D0, 88 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns a value built by shifting four masked parts of its argument.
+// ============================================================================
+// bin: pc
+// va: 0x0068A4D0
+// what: Returns a value built by shifting four masked parts of its argument.
+// tool: GPT-6 Astra for fyreic
+
+// sub_0068A4D0 (PC 0x0068A4D0, 88 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char sub_00FF0000[];
+
+class Class_0068A4D0
+{
+public:
+    int sub_0068A4D0(int a1);
+    char m_pad00[0x18];
+    int m_Field18; // +0x18
+    int m_Field1C; // +0x1C
+    int m_Field20; // +0x20
+    int m_Field24; // +0x24
+    int m_Field28; // +0x28
+    int m_Field2C; // +0x2C
+    int m_Field30; // +0x30
+    int m_Field34; // +0x34
+};
+
+int Class_0068A4D0::sub_0068A4D0(int a1)
+{
+    return ((((unsigned int)(a1 & 255)) >> m_Field30) << m_Field20) | ((((unsigned int)(a1 & 0xFF0000)) >> m_Field28) << m_Field18) | ((((unsigned int)(a1 & -0x1000000)) >> m_Field34) << m_Field24) | ((((unsigned int)(a1 & 65280)) >> m_Field2C) << m_Field1C);
+}
+
 // ============================================================================
 // [VERIFIED] AddressSpawnObject::vfunc_47 (0x0068A530, 4 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -775783,7 +780469,53 @@ tImageHandler* tImageFactory::sub_0068AF00(const void* what)
     return handler;
 }
 
-// [TODO] 0x0068AF40 sub_0068AF40 = tImageFactory::FindHandler (63 B)
+// ============================================================================
+// [VERIFIED] sub_0068AF40 (0x0068AF40, 63 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Looks through the image handlers for the first one whose ninth check accepts the argument; none gives null.
+// ============================================================================
+// bin: pc
+// va: 0x0068AF40
+// what: Looks through the image handlers for the first one whose ninth check accepts the argument; none gives null.
+// tool: GPT-6 Astra for fyreic
+
+class tImageHandler
+{
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual bool v09(const void* what);
+};
+
+class tImageFactory
+{
+public:
+    tImageHandler* sub_0068AF40(const void* what);
+    int nHandlers;
+    tImageHandler* handlers[16];
+};
+
+tImageHandler* tImageFactory::sub_0068AF40(const void* what)
+{
+    tImageHandler* handler = 0;
+    for (int i = 0; i < nHandlers; i++)
+    {
+        if (handlers[i]->v09(what))
+        {
+            handler = handlers[i];
+            break;
+        }
+    }
+    return handler;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::TargaHandler::vfunc_04 (0x0068AF80, 553 B)
 // By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
@@ -776264,7 +780996,67 @@ void Class_0068B460::sub_0068B460(int arg0, int arg1, int arg2) {
     }
 }
 
-// [TODO] 0x0068B510 sub_0068B510 (109 B)
+// ============================================================================
+// [VERIFIED] sub_0068B510 (0x0068B510, 109 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Fills a local record and passes it to a virtual function on the object returned by sub_0068AF40.
+// ============================================================================
+// bin: pc
+// va: 0x0068B510
+// what: Fills a local record and passes it to a virtual function on the object returned by sub_0068AF40.
+// tool: GPT-6 Astra for fyreic
+
+// sub_0068B510 (PC 0x0068B510, 109 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10(int, int);
+};
+
+extern "C" char DAT_0076A32C[];
+
+class Class_0068B510
+{
+public:
+    void sub_0068B510(int a1, int a2, int a3, int a4);
+    int sub_0068AF40(int);
+};
+
+void Class_0068B510::sub_0068B510(int a1, int a2, int a3, int a4)
+{
+    int local_34[13], t1;
+
+    t1 = sub_0068AF40(a3);
+    if (t1) {
+        local_34[2] = 0;
+        local_34[3] = 0;
+        local_34[4] = 0;
+        local_34[5] = 0;
+        local_34[6] = 0;
+        local_34[9] = 0;
+        local_34[10] = 0;
+        local_34[11] = 0;
+        local_34[12] = 0;
+        local_34[1] = a2;
+        local_34[0] = (int)DAT_0076A32C;
+        local_34[8] = 8;
+        local_34[7] = a4;
+        ((Object*)t1)->vfunc_10(a1, (int)(&local_34[0]));
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_0068B580 = pure3d::ImageHandler::ImageHandler (0x0068B580, 52 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -777107,7 +781899,44 @@ int Class_0068BD20::sub_0068BD20(int a1, int a2)
     return *(unsigned char*)((m_Field0C * a2) + m_Field20 + a1);
 }
 
-// [TODO] 0x0068BD40 pure3d::Image8::vfunc_08 (52 B)
+// ============================================================================
+// [VERIFIED] pure3d::Image8::vfunc_08 (0x0068BD40, 52 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Resizes the image to the given width and height and copies the given pixels into its buffer.
+// ============================================================================
+// bin: pc
+// va: 0x0068BD40
+// what: Resizes the image to the given width and height and copies the given pixels into its buffer.
+// tool: GPT-6 Astra for fyreic
+
+extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int size);
+
+namespace pure3d {
+
+class Image8
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07(int width, int height);
+    virtual void vfunc_08(int width, int height, const void* pixels);
+    char m_pad04[0x1C];
+    int* m_Field20; // +0x20
+};
+
+void Image8::vfunc_08(int width, int height, const void* pixels)
+{
+    vfunc_07(width, height);
+    memcpy(m_Field20, pixels, width * height);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::Image8::vfunc_07 (0x0068BD80, 49 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -777258,7 +782087,62 @@ void* CharacterAnimationLayer::vfunc_12()
 
 }
 
-// [TODO] 0x0068BEB0 pure3d::Image8::vfunc_18 (44 B)
+// ============================================================================
+// [VERIFIED] pure3d::Image8::vfunc_18 (0x0068BEB0, 44 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Zeroes its 1024-byte buffer at +40 when its second argument is not 256, then copies that many dwords from its first argument into the buffer.
+// ============================================================================
+// bin: pc
+// va: 0x0068BEB0
+// what: Zeroes its 1024-byte buffer at +40 when its second argument is not 256, then copies that many dwords from its first argument into the buffer.
+// tool: GPT-6 Astra for fyreic
+
+// pure3d::Image8::vfunc_18 (PC 0x0068BEB0, 44 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: esi is not known here (left as 0).
+
+#define _DLL
+#include <string.h>
+
+namespace pure3d {
+
+class Image8
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18(int a1, int a2);
+    char m_pad04[0x24];
+    int m_Field28; // +0x28
+};
+
+void Image8::vfunc_18(int a1, int a2)
+{
+    if (a2 != 256) {
+        memset(&m_Field28, 0, 1024);
+    }
+    memcpy(&m_Field28, (void*)a1, a2 * 4);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::Image8::vfunc_17 (0x0068BEE0, 15 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -777346,7 +782230,55 @@ int Image8::vfunc_19(int a1)
 
 }
 
-// [TODO] 0x0068BF00 pure3d::Image8::vfunc_13 (49 B)
+// ============================================================================
+// [VERIFIED] pure3d::Image8::vfunc_13 (0x0068BF00, 49 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Fills every pixel of this 8-bit image with the given value.
+// ============================================================================
+// bin: pc
+// va: 0x0068BF00
+// what: Fills every pixel of this 8-bit image with the given value.
+// tool: GPT-6 Astra for fyreic
+
+// pure3d::Image8::vfunc_13 (PC 0x0068BF00, 49 bytes)
+
+#include <string.h>
+
+struct BParam { unsigned char val; char pad[3]; };
+
+namespace pure3d {
+
+class Image8
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13(int a1);
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    char m_pad14[0xC];
+    int* m_Field20; // +0x20
+};
+
+void Image8::vfunc_13(int a1)
+{
+    memset(m_Field20, a1, m_Field10 * m_Field0C);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_0068BF40 = pure3d::Image32::Image32 (0x0068BF40, 52 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -777397,7 +782329,44 @@ Class_0068BF40* Class_0068BF40::sub_0068BF40()
     return this;
 }
 
-// [TODO] 0x0068BF80 pure3d::Image32::vfunc_08 (56 B)
+// ============================================================================
+// [VERIFIED] pure3d::Image32::vfunc_08 (0x0068BF80, 56 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Resizes the image to the given width and height and copies the given 32-bit pixels into its buffer.
+// ============================================================================
+// bin: pc
+// va: 0x0068BF80
+// what: Resizes the image to the given width and height and copies the given 32-bit pixels into its buffer.
+// tool: GPT-6 Astra for fyreic
+
+extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int size);
+
+namespace pure3d {
+
+class Image32
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07(int width, int height);
+    virtual void vfunc_08(int width, int height, const void* pixels);
+    char m_pad04[0x1C];
+    int* m_Field20; // +0x20
+};
+
+void Image32::vfunc_08(int width, int height, const void* pixels)
+{
+    vfunc_07(width, height);
+    memcpy(m_Field20, pixels, width * height * 4);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::Image32::vfunc_07 (0x0068BFC0, 53 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -777483,7 +782452,68 @@ void Class_0068C100::sub_0068C100(int a1, int a2, int a3)
     m_Field20[m_Field0C * a2 + a1] = a3;
 }
 
-// [TODO] 0x0068C120 pure3d::Image32::vfunc_13 (46 B)
+// ============================================================================
+// [VERIFIED] pure3d::Image32::vfunc_13 (0x0068C120, 46 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Fills the integers at its field at +32 with its argument, repeated its field at +16 times its field at +12 times, and returns the pointer past the last entry.
+// ============================================================================
+// bin: pc
+// va: 0x0068C120
+// what: Fills the integers at its field at +32 with its argument, repeated its field at +16 times its field at +12 times, and returns the pointer past the last entry.
+// tool: GPT-6 Astra for fyreic
+
+// pure3d::Image32::vfunc_13 (PC 0x0068C120, 46 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+namespace pure3d {
+
+class Image32
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual int vfunc_13(int a1);
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    char m_pad14[0xC];
+    int m_Field20; // +0x20
+};
+
+int Image32::vfunc_13(int a1)
+{
+    int r_eax, r_edx, r_esi, t3;
+
+    r_eax = m_Field20;
+    r_esi = m_Field10;
+    r_esi *= m_Field0C;
+    r_edx = 0;
+    if (r_esi > 0) {
+        r_esi = a1;
+        do {
+            *(int*)r_eax = r_esi;
+            t3 = m_Field10 * m_Field0C;
+            r_edx += 1;
+            r_eax += 4;
+        } while (r_edx < t3);
+    }
+    return r_eax;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_0068C150 (0x0068C150, 56 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -789502,7 +794532,54 @@ int BillboardObjectLoader::vfunc_06(int a1, int a2, int a3, int a4)
 
 }
 
-// [TODO] 0x00699450 pure3d::ImageFont::vfunc_15 (18 B)
+// ============================================================================
+// [VERIFIED] pure3d::ImageFont::vfunc_15 (0x00699450, 18 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores the argument in this font object when it is above zero, otherwise stores zero.
+// ============================================================================
+// bin: pc
+// va: 0x00699450
+// what: Stores the argument in this font object when it is above zero, otherwise stores zero.
+// tool: GPT-6 Astra for fyreic
+
+// pure3d::ImageFont::vfunc_15 (PC 0x00699450, 18 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: edx is not known here (left as 0).
+
+namespace pure3d {
+
+class ImageFont
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual int vfunc_15(unsigned int a1);
+    char m_pad04[0x18];
+    int m_Field1C; // +0x1C
+};
+
+int ImageFont::vfunc_15(unsigned int a1)
+{
+    m_Field1C = a1 & ((a1 > 0) ? -1 : 0);
+    return a1;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::ImageFont::vfunc_16 (0x00699470, 12 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -792941,7 +798018,69 @@ int StateProp::vfunc_13()
 }
 }
 
-// [TODO] 0x0069CF70 pure3d::prop::StateProp::vfunc_12 (23 B)
+// ============================================================================
+// [VERIFIED] pure3d::prop::StateProp::vfunc_12 (0x0069CF70, 23 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Forwards the integer argument to the object at offset 0x98, if that object is present.
+// ============================================================================
+// bin: pc
+// va: 0x0069CF70
+// what: Forwards the integer argument to the object at offset 0x98, if that object is present.
+// tool: GPT-6 Astra for fyreic
+
+// pure3d::prop::StateProp::vfunc_12 (PC 0x0069CF70, 23 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field98
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12(int);
+};
+
+namespace pure3d { namespace prop {
+
+class StateProp
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12(int a1);
+    char m_pad04[0x94];
+    Field98* m_Field98; // +0x98
+};
+
+void StateProp::vfunc_12(int a1)
+{
+    if (m_Field98) {
+        m_Field98->vfunc_12(a1);
+        return;
+    }
+}
+
+} }
+
 // ============================================================================
 // [VERIFIED] pure3d::prop::StateProp::vfunc_10 (0x0069CF90, 219 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -809100,7 +814239,61 @@ extern "C" void __cdecl sub_006AA850(int, int, Unk_006AA850_6* arg2,
 }
 
 // [TODO] 0x006AA940 sub_006AA940 (158 B)
-// [TODO] 0x006AA9E0 sub_006AA9E0 (158 B)
+// ============================================================================
+// [VERIFIED] sub_006AA9E0 (0x006AA9E0, 158 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates the stored random seeds and, when a float difference exceeds a threshold, writes a remainder byte into the third argument.
+// ============================================================================
+// bin: pc
+// va: 0x006AA9E0
+// what: Updates the stored random seeds and, when a float difference exceeds a threshold, writes a remainder byte into the third argument.
+// tool: GPT-6 Astra for fyreic
+
+// sub_006AA9E0 (PC 0x006AA9E0, 158 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: eax is not known here (left as 0).
+// Note: edx is not known here (left as 0).
+
+struct Object
+{
+    void sub_006604D0(int);
+};
+
+
+
+extern "C" int DAT_00859CE0;
+extern "C" unsigned short DAT_00859CE2;
+extern "C" int DAT_00859CE4;
+extern "C" unsigned short DAT_00859CE6;
+extern "C" unsigned char DAT_00859CE8;
+
+void __cdecl sub_006AA9E0(int a1, int a2, int a3)
+{
+    int r_eax, t2, t3;
+
+    if (!(DAT_00859CE8 & 1)) {
+        *(int*)&DAT_00859CE8 |= 1;
+        ((Object*)(int)&DAT_00859CE0)->sub_006604D0(0);
+    }
+    int a2obj = a2;
+    t2 = *(int*)(a2obj + 440);
+    if ((*(float*)(a3 + 60) - *(float*)(a3 + 64)) > *(float*)(t2 + 12)) {
+        *(int*)(a3 + 64) = *(int*)(a3 + 60);
+        unsigned int bound = *(unsigned int*)(t2 + 8) - 1;
+        unsigned int nextA = ((DAT_00859CE0 & 65535) * 36969) + DAT_00859CE2;
+        unsigned int nextB = DAT_00859CE4;
+        nextB &= 65535;
+        nextB = nextB * 18000;
+        nextB += DAT_00859CE6;
+        DAT_00859CE4 = (int)nextB;
+        DAT_00859CE0 = (int)nextA;
+        unsigned int combined = (nextB & 65535) + (nextA << 16);
+        *(unsigned char*)(a3 + 37) = (unsigned char)(combined % (bound + 1));
+        (void)(combined / (bound + 1));
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_006AAA80 (0x006AAA80, 62 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -809187,8 +814380,107 @@ extern "C" void __cdecl sub_006AAB00(int unused, unsigned char* a, Outer_006AAB0
 
 // [TODO] 0x006AAB20 sub_006AAB20 (64 B)
 // [TODO] 0x006AAB60 sub_006AAB60 (68 B)
-// [TODO] 0x006AABB0 sub_006AABB0 (84 B)
-// [TODO] 0x006AAC10 sub_006AAC10 (151 B)
+// ============================================================================
+// [VERIFIED] sub_006AABB0 (0x006AABB0, 84 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Looks up a value in two tables, runs it through two calls, stores the result, and returns it.
+// ============================================================================
+// bin: pc
+// va: 0x006AABB0
+// what: Looks up a value in two tables, runs it through two calls, stores the result, and returns it.
+// tool: GPT-6 Astra for fyreic
+
+// sub_006AABB0 (PC 0x006AABB0, 84 bytes)
+
+extern "C" char sub_00FFFFFF[];
+extern "C" int __cdecl sub_006A7EE0(int, int, char);
+extern "C" int __cdecl sub_006A7FA0(int, int, char);
+
+int __cdecl sub_006AABB0(int a1, int a2, int a3, int a4)
+{
+    int inner, tabI, tabB, value;
+    int *p4, *t2;
+
+    inner = *(int*)(a3 + 440);
+    tabI = *(int*)(inner + 36);
+    tabB = *(int*)(inner + 40);
+    value = (*(int*)(tabI + a2 * 4) & (int)sub_00FFFFFF) | ((*(char*)(tabB + a2)) << 24);
+    p4 = (int*)a4;
+    t2 = (int*)sub_006A7EE0((int)(&a3), value, *(char*)((char*)p4 + 74));
+    value = *t2;
+    value = sub_006A7FA0((int)(&a3), value, *(char*)((char*)p4 + 36));
+    value = *(int*)value;
+    *(int*)((char*)p4 + 24) = value;
+    return value;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006AAC10 (0x006AAC10, 151 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Interpolates two curves and updates four stored values using time and stored factors.
+// ============================================================================
+// bin: pc
+// va: 0x006AAC10
+// what: Interpolates two curves and updates four stored values using time and stored factors.
+// tool: GPT-6 Astra for fyreic
+
+// sub_006AAC10 (PC 0x006AAC10, 151 bytes)
+
+__forceinline float lerp(float a, float b, float t) { return a + (b - a) * t; }
+extern "C" float DAT_007F4AEC;
+
+struct Rec
+{
+    char pad0[0x14];
+    float* volatile m14;
+    char pad18[8];
+    float* volatile m20;
+};
+
+struct Other
+{
+    float f0;
+    float f4;
+    float f8;
+    char pad0c[0x20];
+    float f2c;
+    float f30;
+    float f34;
+    char pad38[0x0c];
+    float f44;
+    short s48;
+};
+
+struct Obj
+{
+    char pad0[0x138];
+    char pad138[0x68];
+    float f1a0;
+    char pad2[0x4];
+    float f1a8;
+    char pad3[0x0c];
+    Rec* m1b8;
+};
+
+extern "C" void __cdecl sub_006AAC10(float f1, int idx, float f3, Obj* obj, Other* o)
+{
+    Rec* rec = obj->m1b8;
+    float A = obj->f1a8;
+    float* first = rec->m14;
+    float B = lerp(first[idx], first[idx + 1], f3);
+    float* second = rec->m20;
+    float C = lerp(second[idx], second[idx + 1], f3);
+    float D = C * (float)o->s48;
+    float V = D * obj->f1a0 * DAT_007F4AEC * f1 + o->f44;
+    o->f44 = V;
+    float s0 = B * o->f2c * A * f1 + o->f0;
+    o->f0 = s0;
+    float s2 = (B * o->f30 + o->f44) * A * f1 + o->f4;
+    o->f4 = s2;
+    float s3 = (A * (B * o->f34)) * f1 + o->f8;
+    o->f8 = s3;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006AACB0 (0x006AACB0, 93 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -811833,7 +817125,39 @@ Class_006AE5C0* Class_006AE5C0::sub_006AE5C0()
     return this;
 }
 
-// [TODO] 0x006AE5E0 sub_006AE5E0 (39 B)
+// ============================================================================
+// [VERIFIED] sub_006AE5E0 (0x006AE5E0, 39 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies four unsigned short values from its argument into its first four short fields and returns this.
+// ============================================================================
+// bin: pc
+// va: 0x006AE5E0
+// what: Copies four unsigned short values from its argument into its first four short fields and returns this.
+// tool: GPT-6 Astra for fyreic
+
+// sub_006AE5E0 (PC 0x006AE5E0, 39 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_006AE5E0
+{
+public:
+    Class_006AE5E0* sub_006AE5E0(int a1);
+    unsigned short m_Field00; // +0x00
+    unsigned short m_Field02; // +0x02
+    unsigned short m_Field04; // +0x04
+    unsigned short m_Field06; // +0x06
+};
+
+Class_006AE5E0* Class_006AE5E0::sub_006AE5E0(int a1)
+{
+    m_Field00 = *(unsigned short*)a1;
+    m_Field02 = *(unsigned short*)(a1 + 2);
+    m_Field04 = *(unsigned short*)(a1 + 4);
+    m_Field06 = *(unsigned short*)(a1 + 6);
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006AE610 (0x006AE610, 64 B)
 // By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -823408,9 +828732,96 @@ extern "C" void __cdecl sub_006DBEA0(void)
     return;
 }
 
-// [TODO] 0x006DBED0 sub_006DBED0 = radTimeInitialize (54 B)
-// [TODO] 0x006DBF10 sub_006DBF10 = radTimeGetSeconds (46 B)
-// [TODO] 0x006DBF40 sub_006DBF40 = radTimeGetDate (68 B)
+// ============================================================================
+// [VERIFIED] sub_006DBED0 (0x006DBED0, 54 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Increments a counter global, and on the first increment reads a timer value and stores its two words into globals.
+// ============================================================================
+// bin: pc
+// va: 0x006DBED0
+// what: Increments a counter global, and on the first increment reads a timer value and stores its two words into globals.
+// tool: GPT-6 Astra for fyreic
+
+// sub_006DBED0 (PC 0x006DBED0, 54 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_0072F0DC;
+extern "C" int DAT_00859E20;
+extern "C" int DAT_00859E28;
+extern "C" int DAT_00859E2C;
+
+int __cdecl sub_006DBED0(void)
+{
+    int local_8[2], r_eax;
+
+    r_eax = DAT_00859E20;
+    r_eax += 1;
+    DAT_00859E20 = r_eax;
+    if (r_eax == 1) {
+        r_eax = (int)(&local_8[0]);
+        r_eax = ((int (__stdcall*)(int))DAT_0072F0DC)(r_eax);
+        DAT_00859E28 = local_8[0];
+        DAT_00859E2C = local_8[1];
+    }
+    return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006DBF10 (0x006DBF10, 46 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Reads a timer value into a local buffer and passes it with two globals to sub_00702C40.
+// ============================================================================
+// bin: pc
+// va: 0x006DBF10
+// what: Reads a timer value into a local buffer and passes it with two globals to sub_00702C40.
+// tool: GPT-6 Astra for fyreic
+
+// sub_006DBF10 (PC 0x006DBF10, 46 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_0072F0E0;
+extern "C" int DAT_00859E28;
+extern "C" int DAT_00859E2C;
+extern "C" void __stdcall sub_00702C40(int, int, int, int);
+
+void __cdecl sub_006DBF10(void)
+{
+    int local_8[2];
+
+    ((void (__stdcall*)(int))DAT_0072F0E0)((int)(&local_8[0]));
+    sub_00702C40(local_8[0], local_8[1], DAT_00859E28, DAT_00859E2C);
+}
+
+// ============================================================================
+// [VERIFIED] sub_006DBF40 (0x006DBF40, 68 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies the current local year, month, day, hour, minute and second as packed bytes into the given buffer and returns it.
+// ============================================================================
+// bin: pc
+// va: 0x006DBF40
+// what: Copies the current local year, month, day, hour, minute and second as packed bytes into the given buffer and returns it.
+// tool: GPT-6 Astra for fyreic
+
+extern "C" __declspec(dllimport) void __stdcall GetLocalTime(void*);
+
+struct SysTime { unsigned short wYear, wMonth, wDayOfWeek, wDay, wHour, wMinute, wSecond, wMilliseconds; };
+struct Dest { unsigned short m_Year; unsigned char m_Month, m_Day, m_Hour, m_Minute, m_Second; };
+
+Dest* __cdecl sub_006DBF40(Dest* a1)
+{
+    SysTime t;
+    GetLocalTime(&t);
+    a1->m_Year = t.wYear;
+    a1->m_Month = (unsigned char)t.wMonth;
+    a1->m_Day = (unsigned char)t.wDay;
+    a1->m_Hour = (unsigned char)t.wHour;
+    a1->m_Minute = (unsigned char)t.wMinute;
+    a1->m_Second = (unsigned char)t.wSecond;
+    return a1;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006DBF90 (0x006DBF90, 99 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -823730,7 +829141,7 @@ void Class_006DC230::sub_006DC230()
     sub_006DC190();
 }
 
-// [TODO] 0x006DC240 sub_006DC240 = radCRCInit (171 B)
+// [TODO] 0x006DC240 sub_006DC240 (171 B)
 // ============================================================================
 // [VERIFIED] sub_006DC2F0 (0x006DC2F0, 88 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 4 external relocation(s) unchecked
@@ -826124,9 +831535,152 @@ ControllerInputPointDirectInput::ControllerInputPointDirectInput(int a1, const C
 
 }
 
-// [TODO] 0x006DD1C0 core::ControllerInputPointDirectInput::vfunc_11 (17 B)
-// [TODO] 0x006DD1E0 core::ControllerInputPointDirectInput::vfunc_12 (29 B)
-// [TODO] 0x006DD200 core::ControllerInputPointDirectInput::vfunc_06 (64 B)
+// ============================================================================
+// [VERIFIED] core::ControllerInputPointDirectInput::vfunc_11 (0x006DD1C0, 17 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores two values into this input object and returns the first.
+// ============================================================================
+// bin: pc
+// va: 0x006DD1C0
+// what: Stores two values into this input object and returns the first.
+// tool: GPT-6 Astra for fyreic
+
+// core::ControllerInputPointDirectInput::vfunc_11 (PC 0x006DD1C0, 17 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+namespace core {
+
+class ControllerInputPointDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual int vfunc_11(int a1, int a2);
+    char m_pad04[0x20];
+    int m_Field24; // +0x24
+    int m_Field28; // +0x28
+};
+
+int ControllerInputPointDirectInput::vfunc_11(int a1, int a2)
+{
+    m_Field24 = a1;
+    m_Field28 = a2;
+    return a1;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerInputPointDirectInput::vfunc_12 (0x006DD1E0, 29 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Copies the values at +36 and +40 into the supplied pointers when they are non-null and returns its second argument.
+// ============================================================================
+// bin: pc
+// va: 0x006DD1E0
+// what: Copies the values at +36 and +40 into the supplied pointers when they are non-null and returns its second argument.
+// tool: GPT-6 Astra for fyreic
+
+// core::ControllerInputPointDirectInput::vfunc_12 (PC 0x006DD1E0, 29 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+namespace core {
+
+class ControllerInputPointDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual int vfunc_12(int a1, int a2);
+};
+
+int ControllerInputPointDirectInput::vfunc_12(int a1, int a2)
+{
+    int r_eax, r_ecx;
+
+    r_ecx = (int)this;
+    r_eax = a1;
+    if (a1) {
+        *(int*)r_eax = *(int*)(r_ecx + 36);
+    }
+    r_eax = a2;
+    if (a2) {
+        r_ecx = *(int*)(r_ecx + 40);
+        *(int*)r_eax = r_ecx;
+    }
+    return r_eax;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerInputPointDirectInput::vfunc_06 (0x006DD200, 64 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Clamps the input value to the field at +0x20, clearing it below the lower limit and setting it to 1.0 above the upper limit.
+// ============================================================================
+// bin: pc
+// va: 0x006DD200
+// what: Clamps the input value to the field at +0x20, clearing it below the lower limit and setting it to 1.0 above the upper limit.
+// tool: GPT-6 Astra for fyreic
+
+// core::ControllerInputPointDirectInput::vfunc_06 (PC 0x006DD200, 64 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" float DAT_0072F994;
+extern "C" float DAT_00763FFC;
+
+namespace core {
+
+class ControllerInputPointDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(float a1);
+    char m_pad04[0x1C];
+    int m_Field20; // +0x20
+};
+
+void ControllerInputPointDirectInput::vfunc_06(float a1)
+{
+    if (a1 < DAT_0072F994) {
+        m_Field20 = 0;
+        return;
+    }
+    if (a1 > DAT_00763FFC) {
+        m_Field20 = 0x3F800000;
+        return;
+    }
+    *(float*)((char*)this + 0x20) = a1;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] core::ControllerInputPointDirectInput::vfunc_15 (0x006DD240, 140 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
@@ -826675,7 +832229,54 @@ const char* ControllerInputPointDirectInput::GetType()
 
 }
 
-// [TODO] 0x006DD5E0 core::ControllerInputPointDirectInput::vfunc_14 (31 B)
+// ============================================================================
+// [VERIFIED] core::ControllerInputPointDirectInput::vfunc_14 (0x006DD5E0, 31 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores the first argument at +0x10 and the float returned by sub_006DD2D0(0, second argument) at +0x14.
+// ============================================================================
+// bin: pc
+// va: 0x006DD5E0
+// what: Stores the first argument at +0x10 and the float returned by sub_006DD2D0(0, second argument) at +0x14.
+// tool: GPT-6 Astra for fyreic
+
+// core::ControllerInputPointDirectInput::vfunc_14 (PC 0x006DD5E0, 31 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+namespace core {
+
+class ControllerInputPointDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14(int a1, int a2);
+    float sub_006DD2D0(int, int);
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+    float m_Field14; // +0x14
+};
+
+void ControllerInputPointDirectInput::vfunc_14(int a1, int a2)
+{
+    m_Field10 = a1;
+    m_Field14 = sub_006DD2D0(0, a2);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] core::ControllerInputPointDirectInput::vfunc_00 (0x006DD600, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -827509,7 +833110,51 @@ public:
 ControllerDirectInput::ControllerDirectInput() {}                  // building one is what makes the compiler write its tables and the thunk
 }
 
-// [TODO] 0x006DDFE0 core::ControllerDirectInput::vfunc_04 (22 B)
+// ============================================================================
+// [VERIFIED] core::ControllerDirectInput::vfunc_04 (0x006DDFE0, 22 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns true when the virtual call on the object at offset 0x25C, passed this plus 0x1C, returns zero.
+// ============================================================================
+// bin: pc
+// va: 0x006DDFE0
+// what: Returns true when the virtual call on the object at offset 0x25C, passed this plus 0x1C, returns zero.
+// tool: GPT-6 Astra for fyreic
+
+// core::ControllerDirectInput::vfunc_04 (PC 0x006DDFE0, 22 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field25C
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual int __stdcall vfunc_05(int);
+};
+
+namespace core {
+
+class ControllerDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual bool vfunc_04();
+    char m_pad04[0x258];
+    Field25C* m_Field25C; // +0x25C
+};
+
+bool ControllerDirectInput::vfunc_04()
+{
+    return m_Field25C->vfunc_05((int)this + 28) == 0 ? true : false;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] core::ControllerDirectInput::vfunc_07 (0x006DE000, 21 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -828861,7 +834506,28 @@ void* __cdecl sub_006DEC00(void)
     return DAT_007718F0;
 }
 
-// [TODO] 0x006DEC10 sub_006DEC10 = rAssertThreadProc (26 B)
+// ============================================================================
+// [VERIFIED] sub_006DEC10 (0x006DEC10, 26 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Passes its argument to the function stored at DAT_0072F298, with 0, DAT_007718F8 and 0x12032.
+// ============================================================================
+// bin: pc
+// va: 0x006DEC10
+// what: Passes its argument to the function stored at DAT_0072F298, with 0, DAT_007718F8 and 0x12032.
+// tool: GPT-6 Astra for fyreic
+
+// sub_006DEC10 (PC 0x006DEC10, 26 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_0072F298;
+extern "C" char DAT_007718F8[];
+
+void __stdcall sub_006DEC10(int a1)
+{
+    ((void (__stdcall*)(int, int, int, int))DAT_0072F298)(0, a1, (int)DAT_007718F8, 0x12032);
+}
+
 // [TODO] 0x006DEC30 sub_006DEC30 (84 B)
 // ============================================================================
 // [VERIFIED] sub_006DEC90 (0x006DEC90, 24 B)
@@ -830369,7 +836035,30 @@ extern "C" int __cdecl sub_006DF6B0(int obj, int unused, int obj2, int unused2, 
     return obj;
 }
 
-// [TODO] 0x006DF6E0 sub_006DF6E0 = radMemorySpaceCopyAsync (36 B)
+// ============================================================================
+// [VERIFIED] sub_006DF6E0 (0x006DF6E0, 36 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Copies the given number of bytes from its third argument to its first argument and returns the address of DAT_007F5ADC.
+// ============================================================================
+// bin: pc
+// va: 0x006DF6E0
+// what: Copies the given number of bytes from its third argument to its first argument and returns the address of DAT_007F5ADC.
+// tool: GPT-6 Astra for fyreic
+
+// sub_006DF6E0 (PC 0x006DF6E0, 36 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+#include <string.h>
+
+extern "C" char DAT_007F5ADC[];
+
+void* __cdecl sub_006DF6E0(int a1, int a2, int a3, int a4, int a5)
+{
+    memcpy((void*)a1, (void*)a3, (unsigned int)a5);
+    return DAT_007F5ADC;
+}
+
 // ============================================================================
 // [VERIFIED] core::MemorySpaceAsyncRequest_Copy::vfunc_01 (0x006DF710, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -831434,7 +837123,60 @@ void String::vfunc_06(int arg0) {
 
 } // namespace core
 
-// [TODO] 0x006E0210 core::String::vfunc_09 (54 B)
+// ============================================================================
+// [VERIFIED] core::String::vfunc_09 (0x006E0210, 54 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: If the destination is non-null and the length is positive, calls an imported function with the destination, the field at +0x10 and the length, or writes a zero
+// ============================================================================
+// bin: pc
+// va: 0x006E0210
+// what: If the destination is non-null and the length is positive, calls an imported function with the destination, the field at +0x10 and the length, or writes a zero byte to the destination when the sign bit of the field at +0x14 is set.
+// tool: GPT-6 Astra for fyreic
+
+// core::String::vfunc_09 (PC 0x006E0210, 54 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_0072F204;
+
+namespace core {
+
+class String
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09(int a1, int a2);
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+    int m_Field14; // +0x14
+};
+
+void String::vfunc_09(int a1, int a2)
+{
+    int r_eax;
+
+    r_eax = a1;
+    if (a1) {
+        if ((unsigned int)a2 > (unsigned int)0) {
+            if (!(((unsigned char)(((unsigned int)m_Field14) >> 31)) & 1)) {
+                ((void (__cdecl*)(int, int, int))DAT_0072F204)(a1, m_Field10, a2);
+                return;
+            }
+            *(bool*)r_eax = false;
+        }
+    }
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] core::String::vfunc_08 (0x006E0250, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -831477,7 +837219,60 @@ int String::vfunc_08()
 
 }
 
-// [TODO] 0x006E0270 core::String::vfunc_10 (31 B)
+// ============================================================================
+// [VERIFIED] core::String::vfunc_10 (0x006E0270, 31 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns 0 when the top bit of the field at +0x14 is set, otherwise the length of the string pointed to by the field at +0x10.
+// ============================================================================
+// bin: pc
+// va: 0x006E0270
+// what: Returns 0 when the top bit of the field at +0x14 is set, otherwise the length of the string pointed to by the field at +0x10.
+// tool: GPT-6 Astra for fyreic
+
+// core::String::vfunc_10 (PC 0x006E0270, 31 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+#include <string.h>
+
+namespace core {
+
+class String
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual int vfunc_10();
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+    int m_Field14; // +0x14
+};
+
+int String::vfunc_10()
+{
+    unsigned int r_eax, r_edx;
+    bool t3;
+
+    r_eax = m_Field14;
+    r_eax >>= 31;
+    if (!(((unsigned char)r_eax) & 1)) {
+        r_eax = strlen((const char*)(m_Field10));
+        return r_eax;
+    }
+    r_eax = 0;
+    return r_eax;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] core::String::vfunc_18 (0x006E0290, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -832038,7 +837833,43 @@ public:
 String::String() {}                  // building one is what makes the compiler write its tables and the thunk
 }
 
-// [TODO] 0x006E05D0 sub_006E05D0 = radStringCreate (47 B)
+// ============================================================================
+// [VERIFIED] sub_006E05D0 (0x006E05D0, 47 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores the second argument globally, allocates 24 bytes, and stores and returns the result of calling sub_006DFFC0 on it, or zero if allocation fails.
+// ============================================================================
+// bin: pc
+// va: 0x006E05D0
+// what: Stores the second argument globally, allocates 24 bytes, and stores and returns the result of calling sub_006DFFC0 on it, or zero if allocation fails.
+// tool: GPT-6 Astra for fyreic
+
+// sub_006E05D0 (PC 0x006E05D0, 47 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_006DFFC0();
+};
+
+extern "C" int DAT_007F5A70;
+extern "C" int __cdecl sub_006DC390(int, int);
+
+int __cdecl sub_006E05D0(int a1, int a2)
+{
+    int t1, t2;
+
+    DAT_007F5A70 = a2;
+    t1 = sub_006DC390(a2, 24);
+    if (t1) {
+        t2 = ((Object*)t1)->sub_006DFFC0();
+    } else {
+        t2 = 0;
+    }
+    *(int*)a1 = t2;
+    return t2;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006E0600 (0x006E0600, 116 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -847218,7 +853049,34 @@ Root::Root(core::Drive*a,Owner*b) {
  drive->sub_006E6370(r,owner,0);
 }
 
-// [TODO] 0x006E5F60 sub_006E5F60 = PlatformDrivesGetDefaultDrive (66 B)
+// ============================================================================
+// [VERIFIED] sub_006E5F60 (0x006E5F60, 66 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls three function pointers in sequence with a 256-byte local buffer, then clears the byte at a1+2.
+// ============================================================================
+// bin: pc
+// va: 0x006E5F60
+// what: Calls three function pointers in sequence with a 256-byte local buffer, then clears the byte at a1+2.
+// tool: GPT-6 Astra for fyreic
+
+// sub_006E5F60 (PC 0x006E5F60, 66 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_0072F0F4;
+extern "C" int DAT_0072F204;
+extern "C" int DAT_0072F238;
+
+void __cdecl sub_006E5F60(int a1)
+{
+    char local_104[260];
+
+    ((void (__stdcall*)(int, int))DAT_0072F0F4)(256, (int)(&local_104));
+    ((void (__cdecl*)(int, int, int))DAT_0072F204)(a1, (int)(&local_104), 2);
+    *(bool*)(a1 + 2) = false;
+    ((void (__cdecl*)(int))DAT_0072F238)(a1);
+}
+
 // ============================================================================
 // [VERIFIED] sub_006E5FB0 (0x006E5FB0, 67 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -849657,7 +855515,56 @@ core::Drive* core::Drive::vfunc_03(unsigned int flags)
 }
 
 // [TODO] 0x006E6590 core::Drive::vfunc_04 (257 B)
-// [TODO] 0x006E66A0 sub_006E66A0 (103 B)
+// ============================================================================
+// [VERIFIED] sub_006E66A0 (0x006E66A0, 103 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Binary-searches sorted records by key and returns the matching record, or null.
+// ============================================================================
+// bin: pc
+// va: 0x006E66A0
+// what: Binary-searches sorted records by key and returns the matching record, or null.
+// tool: GPT-6 Astra for fyreic
+
+struct Entry{unsigned key;int a4,a8,aC,a10;};
+struct Inner{char pad[44];int a2c,a30;};
+struct Manager{Inner* sub_006E6420();};
+struct Output{void sub_006E7390(int,int,int,int,int,int,int,int);};
+struct Key{unsigned value;Key(unsigned x):value(x){}};
+static __declspec(noinline) void* sub_006E66A0(unsigned count,char*base,Key key,unsigned stride){
+unsigned low=0,high=count-1;
+if(count<1)return 0;
+while(low<=high){
+unsigned mid=(high>>1)+(low>>1);
+if((low&1)&&(high&1))++mid;
+char*p=base+mid*stride;
+unsigned v=*(unsigned*)p;
+if(v==key.value)return p;
+if(v<key.value)low=mid+1;
+else{if(!mid)break;high=mid-1;}
+}
+return 0;
+}
+extern "C" void* search_entries(unsigned n,char*p,unsigned k,unsigned stride){return sub_006E66A0(n,p,Key(k),stride);}
+struct Root{
+char pad[24];Manager*m18;int f1c,state;char gap24[33];bool packed;char gap46[18];int f58;unsigned count;char*base;
+bool sub_006E6D90(unsigned,Output*);
+};
+bool Root::sub_006E6D90(unsigned key,Output*out){
+if(state==1){
+unsigned stride=12;if(!packed)stride=20;
+Entry*p=(Entry*)sub_006E66A0(count,base,Key(key),stride);
+if(p){
+int n=p->a8;int off=0;
+if(!packed){off=p->a10;n=p->aC;}
+Inner*i=m18->sub_006E6420();
+out->sub_006E7390(f1c,p->a4,n,p->a8,off,i->a2c,i->a30,f58);
+return true;
+}
+return false;
+}
+return false;
+}
+
 // ============================================================================
 // [VERIFIED] core::CementLibrary::vfunc_00 (0x006E6710, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -853008,7 +858915,87 @@ void Class_006E81C0::sub_006E81C0(bool a1)
     sub_006DF0D0((int)this + 172);
 }
 
-// [TODO] 0x006E81E0 sub_006E81E0 (154 B)
+// ============================================================================
+// [VERIFIED] sub_006E81E0 (0x006E81E0, 154 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Calls methods on a sub-object, decrements a counter when it is set, or else scans three slots, unlinks the chosen entry, and returns it.
+// ============================================================================
+// bin: pc
+// va: 0x006E81E0
+// what: Calls methods on a sub-object, decrements a counter when it is set, or else scans three slots, unlinks the chosen entry, and returns it.
+// tool: GPT-6 Astra for fyreic
+
+// sub_006E81E0 (PC 0x006E81E0, 154 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+class Class_006E81E0
+{
+public:
+    int sub_006E81E0(int a1);
+    char m_pad00[0xC];
+    Object m_Sub0C; // +0x0C
+    char m_pad10[0x50];
+    int m_Field60; // +0x60
+    char m_pad64[0x20];
+    int m_Field84; // +0x84
+    char m_pad88[0x20];
+    int m_FieldA8; // +0xA8
+    char m_padAC[0xC];
+    int m_FieldB8; // +0xB8
+};
+
+int Class_006E81E0::sub_006E81E0(int a1)
+{
+    int r_eax, r_ebx, r_ecx, r_edi, r_edx;
+
+    r_edi = 0;
+    m_Sub0C.vfunc_00();
+    r_eax = m_FieldA8;
+    if ((unsigned int)r_eax > (unsigned int)0) {
+        r_eax += -1;
+        m_FieldA8 = r_eax;
+        m_Sub0C.vfunc_01();
+        r_eax = 0;
+        return r_eax;
+    }
+    r_eax = 0;
+    r_ecx = (int)(&m_Field60);
+    r_edx = (int)(&m_Field84);
+    do {
+        if ((unsigned int)*(unsigned short*)r_edx <= (unsigned int)0) {
+            if (*(int*)r_ecx) goto L_5B;
+        }
+        r_eax += 1;
+        r_ecx += 4;
+        r_edx += 16;
+    } while ((unsigned int)r_eax < (unsigned int)3);
+    goto L_85;
+L_5B:
+    r_edi = *(int*)((int)this + (r_eax * 4) + 96);
+    if (r_edi == *(int*)((int)this + (r_eax * 4) + 108)) {
+        *(int*)((int)this + (r_eax * 4) + 108) = 0;
+    }
+    r_ecx = *(int*)(r_edi + 4);
+    *(int*)((int)this + (r_eax * 4) + 96) = r_ecx;
+    r_ecx = a1;
+    *(int*)(r_edi + 4) = 0;
+    if (a1) {
+        *(int*)r_ecx = r_eax;
+    }
+L_85:
+    m_FieldB8 = r_edi;
+    m_Sub0C.vfunc_01();
+    r_eax = r_edi;
+    return r_eax;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006E8280 (0x006E8280, 62 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -853987,7 +859974,70 @@ void Tree::sub_006E8E90(Node*n,Compare compare,Node*p){
 }
 
 // [TODO] 0x006E9040 sub_006E9040 (172 B)
-// [TODO] 0x006E90F0 sub_006E90F0 (105 B)
+// ============================================================================
+// [VERIFIED] sub_006E90F0 (0x006E90F0, 105 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Walks its tree calling the given function on each node, then resets the tree to empty and returns 0.
+// ============================================================================
+// bin: pc
+// va: 0x006E90F0
+// what: Walks its tree calling the given function on each node, then resets the tree to empty and returns 0.
+// tool: GPT-6 Astra for fyreic
+
+struct Node_006E90F0
+{
+    Node_006E90F0* m_Left;
+    Node_006E90F0* m_Right;
+    Node_006E90F0* m_Next;
+};
+
+class Class_006E90F0
+{
+public:
+    int sub_006E90F0(int a1, int a2);
+    Node_006E90F0* m_Field00; // +0x00
+    Node_006E90F0 m_Sentinel; // +0x04
+    bool m_Field10; // +0x10
+    char m_pad11[0x3];
+    int m_Field14; // +0x14
+};
+
+int Class_006E90F0::sub_006E90F0(int a1, int a2)
+{
+    Node_006E90F0 *sent, *cur, *node;
+    int arg;
+
+    sent = &m_Sentinel;
+    cur = m_Field00;
+    if (cur != sent) {
+        arg = a2;
+        for (;;) {
+            while (cur->m_Left != sent)
+                cur = cur->m_Left;
+            if (cur->m_Right != sent) {
+                cur = cur->m_Right;
+                continue;
+            }
+            node = cur;
+            cur = cur->m_Next;
+            if (cur->m_Left != sent) {
+                cur->m_Left = sent;
+            } else {
+                cur->m_Right = sent;
+            }
+            ((void (__cdecl*)(int, int))a1)((int)node, arg);
+            if (cur == sent) break;
+        }
+    }
+    m_Field00 = sent;
+    m_Sentinel.m_Right = sent;
+    m_Sentinel.m_Next = sent;
+    m_Sentinel.m_Left = sent;
+    m_Field10 = false;
+    m_Field14 = 0;
+    return 0;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006E9160 (0x006E9160, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -854480,7 +860530,58 @@ void Class_006E9660::sub_006E9660() {
     sub_006DC520(p2);
 }
 
-// [TODO] 0x006E9750 sub_006E9750 (98 B)
+// ============================================================================
+// [VERIFIED] sub_006E9750 (0x006E9750, 98 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Counts how many entries equal the given value, clearing each match, and returns that count.
+// ============================================================================
+// bin: pc
+// va: 0x006E9750
+// what: Counts how many entries equal the given value, clearing each match, and returns that count.
+// tool: GPT-6 Astra for fyreic
+
+// sub_006E9750 (PC 0x006E9750, 98 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_006E9660(void);
+
+class Class_006E9750
+{
+public:
+    int sub_006E9750(int a1);
+};
+
+int Class_006E9750::sub_006E9750(int a1)
+{
+    int r_ecx, t1;
+    int r_esi = 0;
+    int r_eax = 0;
+    unsigned short t3;
+
+    r_ecx = (int)this;
+    while ((unsigned int)r_eax < (unsigned int)*(unsigned short*)(r_ecx + 12)) {
+        t1 = *(int*)r_ecx + (r_eax * 4);
+        if (*(int*)(*(int*)r_ecx + (r_eax * 4)) == a1) {
+            *(int*)t1 = r_ecx + 8;
+            *(int*)(*(int*)(r_ecx + 4) + (r_eax * 4)) = 0;
+            *(unsigned short*)(r_ecx + 16) += 1;
+            r_esi += 1;
+            *(unsigned short*)(r_ecx + 14) += 65535;
+        }
+        t3 = *(unsigned short*)(r_ecx + 12);
+        r_eax += 1;
+    }
+    if (*(unsigned char*)(r_ecx + 22) & 1) {
+        r_eax = *(unsigned short*)(r_ecx + 16);
+        if ((unsigned int)((unsigned short)r_eax) <= (unsigned int)*(unsigned short*)(r_ecx + 18)) goto L_5C;
+        sub_006E9660();
+    }
+L_5C:
+    r_eax = r_esi;
+    return r_eax;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006E97C0 (0x006E97C0, 5 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -856168,7 +862269,83 @@ void Self::sub_006EAA20(unsigned char* a1, unsigned int count, unsigned int size
   }
 }
 
-// [TODO] 0x006EAA70 sub_006EAA70 (108 B)
+// ============================================================================
+// [VERIFIED] sub_006EAA70 (0x006EAA70, 108 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets the stream's fields from the given arguments, calls the first argument's first virtual function, and stores it.
+// ============================================================================
+// bin: pc
+// va: 0x006EAA70
+// what: Sets the stream's fields from the given arguments, calls the first argument's first virtual function, and stores it.
+// tool: GPT-6 Astra for fyreic
+
+// sub_006EAA70 (PC 0x006EAA70, 108 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+};
+
+extern "C" char DAT_0077240C[];
+
+class Class_006EAA70
+{
+public:
+    Class_006EAA70* sub_006EAA70(int a1, int a2, int a3, int a4);
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    bool m_Field0C; // +0x0C
+    bool m_Field0D; // +0x0D
+    bool m_Field0E; // +0x0E
+    bool m_Field0F; // +0x0F
+    bool m_Field10; // +0x10
+    char m_pad11[0x3];
+    int m_Field14; // +0x14
+    int m_Field18; // +0x18
+    int m_Field1C; // +0x1C
+    int m_Field20; // +0x20
+    int m_Field24; // +0x24
+    int m_Field28; // +0x28
+    int m_Field2C; // +0x2C
+    int m_Field30; // +0x30
+    int m_Field34; // +0x34
+    int m_Field38; // +0x38
+    int m_Field3C; // +0x3C
+    int m_Field40; // +0x40
+};
+
+Class_006EAA70* Class_006EAA70::sub_006EAA70(int a1, int a2, int a3, int a4)
+{
+    m_Field0D = false;
+    m_Field04 = 0;
+    m_Field00 = (int)DAT_0077240C;
+    m_Field08 = 0;
+    m_Field0C = false;
+    m_Field0F = false;
+    m_Field10 = false;
+    m_Field14 = 0;
+    m_Field18 = 0;
+    m_Field1C = 0;
+    m_Field20 = 0;
+    m_Field24 = 0;
+    m_Field28 = 0;
+    m_Field2C = 0;
+    m_Field30 = 0;
+    m_Field34 = 0;
+    m_Field38 = 0;
+    m_Field3C = 0;
+    m_Field40 = 0;
+    m_Field0E = a3 == 1;
+    m_Field0D = !a4;
+    ((Object*)a1)->vfunc_00();
+    m_Field08 = a1;
+    m_Field10 = true;
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006EAAE0 (0x006EAAE0, 43 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -857607,7 +863784,47 @@ void Class_006EB6F0::sub_006EB6F0(int arg0, int arg1, int arg2, int arg3) {
     m_Field00 = arg0;
 }
 
-// [TODO] 0x006EB750 sub_006EB750 (68 B)
+// ============================================================================
+// [VERIFIED] sub_006EB750 (0x006EB750, 68 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Decrements the short count before this object, or if it is 1 and this is not the global object, hands a small record and this-8 to a helper.
+// ============================================================================
+// bin: pc
+// va: 0x006EB750
+// what: Decrements the short count before this object, or if it is 1 and this is not the global object, hands a small record and this-8 to a helper.
+// tool: GPT-6 Astra for fyreic
+
+extern "C" int DAT_007F6398;
+extern "C" void __cdecl sub_006EE890(int, int);
+
+class Class_006EB750
+{
+public:
+    void sub_006EB750();
+};
+
+void Class_006EB750::sub_006EB750()
+{
+    int local_8[2], r_ecx;
+    unsigned short t1;
+
+    r_ecx = (int)this;
+    if (*(unsigned short*)(r_ecx + -4) == 1) {
+        if ((int)this == DAT_007F6398) goto L_40;
+        t1 = *(unsigned short*)(r_ecx + -2);
+        int arg2 = r_ecx + -8;
+        r_ecx = (int)(&local_8[0]);
+        local_8[0] = t1 + 9;
+        local_8[1] = 4;
+        sub_006EE890(r_ecx, arg2);
+        return;
+    }
+    unsigned short* ref = (unsigned short*)(r_ecx - 4);
+    *ref += 65535;
+L_40:
+    ;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006EB7A0 (0x006EB7A0, 83 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -866034,7 +872251,35 @@ void Class_006F1070::sub_006F1070(int a1)
     }
 }
 
-// [TODO] 0x006F10A0 sub_006F10A0 (86 B)
+// ============================================================================
+// [VERIFIED] sub_006F10A0 (0x006F10A0, 86 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Removes every object from its two lists and calls a method on each.
+// ============================================================================
+// bin: pc
+// va: 0x006F10A0
+// what: Removes every object from its two lists and calls a method on each.
+// tool: GPT-6 Astra for fyreic
+
+struct Object { virtual void vfunc_00(int); };
+struct Arg { int ptr; };
+struct List { int head; __forceinline Object* first() { return head ? (Object*)(head - 4) : 0; } int sub_006F1600(Arg); };
+
+class Class_006F10A0
+{
+public:
+    void sub_006F10A0();
+    List m_List00;
+    int m_pad04;
+    List m_List08;
+};
+
+void Class_006F10A0::sub_006F10A0()
+{
+    while (Object *p = m_List08.first()) { Arg a = { (int)p + 4 }; m_List08.sub_006F1600(a); p->vfunc_00(1); }
+    while (Object *p = m_List00.first()) { Arg a = { (int)p + 4 }; m_List00.sub_006F1600(a); p->vfunc_00(1); }
+}
+
 // [TODO] 0x006F1100 sub_006F1100 (371 B)
 // [TODO] 0x006F1280 sub_006F1280 (185 B)
 // ============================================================================
@@ -866148,7 +872393,32 @@ extern "C" unsigned int __cdecl sub_006F1410(unsigned int* p, unsigned int n) {
     return n / (a * DAT_007f6bd0[b].v);
 }
 
-// [TODO] 0x006F1440 sub_006F1440 (70 B)
+// ============================================================================
+// [VERIFIED] sub_006F1440 (0x006F1440, 70 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Applies a ratio selected by packed indices using separate quotient and remainder calculations.
+// ============================================================================
+// bin: pc
+// va: 0x006F1440
+// what: Applies a ratio selected by packed indices using separate quotient and remainder calculations.
+// tool: GPT-6 Astra for fyreic
+
+struct Row { unsigned int m_W; unsigned int m_D; unsigned int m_Pad[4]; };
+extern "C" Row DAT_007F6BCC[];
+
+extern "C" int __cdecl sub_006F1440(unsigned int* p, unsigned int value)
+{
+    unsigned int v = *p;
+    unsigned int lo = v & 15;
+    unsigned int idx = (v >> 4) & 31;
+    unsigned int w = DAT_007F6BCC[lo].m_W;
+    unsigned int d = idx * DAT_007F6BCC[lo].m_D;
+    unsigned int q1 = value / w;
+    unsigned int r1 = value % w;
+    unsigned int q2 = (r1 * d) / w;
+    return (int)(q1 * d + q2);
+}
+
 // ============================================================================
 // [VERIFIED] sub_006F1490 (0x006F1490, 71 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -867621,7 +873891,63 @@ extern "C" P96* __cdecl sub_006F2AF0(P96* p) {
     return p;
 }
 
-// [TODO] 0x006F2B30 sub_006F2B30 (151 B)
+// ============================================================================
+// [VERIFIED] sub_006F2B30 (0x006F2B30, 151 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Drops a trailing slash from the first string, then appends the second string to it.
+// ============================================================================
+// bin: pc
+// va: 0x006F2B30
+// what: Drops a trailing slash from the first string, then appends the second string to it.
+// tool: GPT-6 Astra for fyreic
+
+// sub_006F2B30 (PC 0x006F2B30, 151 bytes)
+
+extern "C" char DAT_0077239C[];
+
+struct Object
+{
+    int sub_006EB620();
+    char* sub_006EB940();
+    void sub_006EB6E0(int);
+    char* sub_006EB6D0();
+    int sub_006EB7A0(int, int);
+    void sub_006EBAE0(int);
+    void sub_006EBBD0();
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+};
+
+int __cdecl sub_006F2B30(Object* a1, Object* a2)
+{
+    int len = a1->sub_006EB620();
+
+    if ((unsigned int)len > 0) {
+        char* s = a1->sub_006EB940();
+        char c = s[len - 1];
+        if (c == '\\' || c == '/') {
+            s[len - 1] = 0;
+            len -= 1;
+            a1->sub_006EB6E0(len);
+        }
+    }
+    if ((unsigned int)a2->sub_006EB620() > 0) {
+        char c = a1->sub_006EB6D0()[0];
+        if (c != '\\') {
+            if (c != '/') {
+                if ((unsigned int)a1->sub_006EB620() > 0) {
+                    Object local;
+                    a1->sub_006EBAE0(local.sub_006EB7A0((int)DAT_0077239C, 0));
+                    local.sub_006EBBD0();
+                }
+            }
+        }
+        a1->sub_006EBAE0((int)a2);
+    }
+    return (int)a1;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006F2BD0 (0x006F2BD0, 37 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -871507,7 +877833,54 @@ void Class_006F59B0::sub_006F59B0()
     m_Field14.sub_006EBBD0();
 }
 
-// [TODO] 0x006F59E0 sub_006F59E0 (119 B)
+// ============================================================================
+// [VERIFIED] sub_006F59E0 (0x006F59E0, 119 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the object found for the given id, or 0 if the lookup fails.
+// ============================================================================
+// bin: pc
+// va: 0x006F59E0
+// what: Returns the object found for the given id, or 0 if the lookup fails.
+// tool: GPT-6 Astra for fyreic
+
+struct Object
+{
+    virtual bool vfunc_00(int);
+    virtual int vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(int);
+    void sub_006EB6A0();
+    void sub_006EBBD0();
+    int sub_006F5860(int);
+};
+
+extern "C" Object DAT_0085D4D8;
+extern "C" int __cdecl sub_006ECC20(int, int);
+
+int __cdecl sub_006F59E0(int a1)
+{
+    char local[12];
+    Object *p;
+    int esi;
+
+    ((Object*)local)->sub_006EB6A0();
+    if (!((unsigned char)sub_006ECC20(a1, (int)local))) goto fail;
+    p = (Object*)DAT_0085D4D8.sub_006F5860((int)local);
+    if (!p) goto fail;
+    esi = p->vfunc_01();
+    if (!((Object*)esi)->vfunc_00(a1))
+    {
+        ((Object*)esi)->vfunc_04(1);
+        esi = 0;
+    }
+    ((Object*)local)->sub_006EBBD0();
+    return esi;
+fail:
+    ((Object*)local)->sub_006EBBD0();
+    return 0;
+}
+
 // ============================================================================
 // [VERIFIED] audio::SeqEventContainer::vfunc_00 (0x006F5A60, 90 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -874030,7 +880403,55 @@ void SeqEventChannelSends::vfunc_02(int a1)
 
 }
 
-// [TODO] 0x006F72D0 audio::SeqActionChannelSends::vfunc_06 (43 B)
+// ============================================================================
+// [VERIFIED] audio::SeqActionChannelSends::vfunc_06 (0x006F72D0, 43 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Passes its field at +4 plus 264 to sub_006F1070 on the object linked from its argument, stores its field at +4 plus 8 at offset 80 of the result, and returns th
+// ============================================================================
+// bin: pc
+// va: 0x006F72D0
+// what: Passes its field at +4 plus 264 to sub_006F1070 on the object linked from its argument, stores its field at +4 plus 8 at offset 80 of the result, and returns that result.
+// tool: GPT-6 Astra for fyreic
+
+// audio::SeqActionChannelSends::vfunc_06 (PC 0x006F72D0, 43 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_006F1070(int);
+};
+
+namespace audio {
+
+class SeqActionChannelSends
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual int vfunc_06(int a1);
+    int m_Field04; // +0x04
+};
+
+int SeqActionChannelSends::vfunc_06(int a1)
+{
+    int t0;
+    Object* t1;
+    int t2;
+
+    t0 = m_Field04 + 264;
+    t1 = (Object*)*(int*)(*(int*)(*(int*)(a1 + 20) + 36) + 52);
+    t2 = t1->sub_006F1070(t0);
+    *(int*)(t2 + 80) = m_Field04 + 8;
+    return t2;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] audio::SeqEventType<audio::SeqEventChannelSends>::vfunc_01 (0x006F7300, 27 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -880933,7 +887354,67 @@ int SeqEventLogicRepeat::vfunc_01(int arg0) {
 
 } // namespace audio
 
-// [TODO] 0x006FA950 audio::SeqEventLogicRepeat::vfunc_00 (153 B)
+// ============================================================================
+// [VERIFIED] audio::SeqEventLogicRepeat::vfunc_00 (0x006FA950, 153 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Passes the object's two byte fields through a series of checks and writes the resulting values back to the fields.
+// ============================================================================
+// bin: pc
+// va: 0x006FA950
+// what: Passes the object's two byte fields through a series of checks and writes the resulting values back to the fields.
+// tool: GPT-6 Astra for fyreic
+
+// audio::SeqEventLogicRepeat::vfunc_00 (PC 0x006FA950, 153 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    bool sub_006F5740(int);
+    bool sub_006F5A60(int);
+};
+
+extern "C" bool __cdecl sub_006F33D0(int, int);
+
+namespace audio {
+
+class SeqEventLogicRepeat
+{
+public:
+    virtual bool vfunc_00(int a1);
+    char m_pad04[0xC];
+    unsigned char m_Field10; // +0x10
+    unsigned char m_Field11; // +0x11
+};
+
+bool SeqEventLogicRepeat::vfunc_00(int a1)
+{
+    int local_4, local_8, r_ecx;
+    unsigned char t2;
+
+    r_ecx = (int)this;
+    r_ecx = (unsigned char)m_Field10;
+    if (m_Field10 == 255) {
+        r_ecx |= -1;
+    }
+    t2 = m_Field11;
+    local_8 = r_ecx;
+    r_ecx = (unsigned char)t2;
+    if (m_Field11 == 255) {
+        r_ecx |= -1;
+    }
+    local_4 = r_ecx;
+    r_ecx = (int)this;
+    {
+        bool ok = ((Object*)r_ecx)->sub_006F5740(a1) && ((Object*)r_ecx)->sub_006F5A60(a1) && sub_006F33D0(a1, (int)(&local_8)) && sub_006F33D0(a1, (int)(&local_4));
+        m_Field10 = (unsigned char)local_8;
+        m_Field11 = (unsigned char)local_4;
+        return ok;
+    }
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_006FA9F0 (0x006FA9F0, 116 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -885938,7 +892419,39 @@ void Obj::sub_007007A0(Node* x) {
     x->f2(this, 1);
 }
 
-// [TODO] 0x007007D0 sub_007007D0 (86 B)
+// ============================================================================
+// [VERIFIED] sub_007007D0 (0x007007D0, 86 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Removes every object from its two lists and calls a method on each.
+// ============================================================================
+// bin: pc
+// va: 0x007007D0
+// what: Removes every object from its two lists and calls a method on each.
+// tool: GPT-6 Astra for fyreic
+
+// sub_007007D0 (PC 0x007007D0, 86 bytes)
+
+struct Object { virtual void vfunc_00(int); virtual void vfunc_01(int); };
+struct Arg { int ptr; };
+struct List4 { int head; __forceinline Object* first() { return head ? (Object*)(head - 4) : 0; } int sub_006F1600(Arg); };
+struct List8 { int head; __forceinline Object* first() { return head ? (Object*)(head - 8) : 0; } int sub_006F1600(Arg); };
+
+class Class_007007D0
+{
+public:
+    void sub_007007D0();
+    char m_pad00[0x18];
+    List8 m_List18;
+    char m_pad1C[0x8];
+    List4 m_List24;
+};
+
+void Class_007007D0::sub_007007D0()
+{
+    while (Object *p = m_List24.first()) { Arg a = { (int)p + 4 }; m_List24.sub_006F1600(a); p->vfunc_01(1); }
+    while (Object *p = m_List18.first()) { Arg a = { (int)p + 8 }; m_List18.sub_006F1600(a); p->vfunc_00(1); }
+}
+
 // [TODO] 0x00700830 sub_00700830 (608 B)
 // ============================================================================
 // [VERIFIED] sub_00700A90 (0x00700A90, 53 B)
@@ -886735,7 +893248,34 @@ void Obj::sub_00701160(Hdr* h)
     }
 }
 
-// [TODO] 0x007011F0 sub_007011F0 (34 B)
+// ============================================================================
+// [VERIFIED] sub_007011F0 (0x007011F0, 34 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls the function pointer at DAT_0072F2F8 with sub_00700FA0 and sub_00700FC0, stores its argument to DAT_0085D5A4, then calls sub_007026D0 with that argument.
+// ============================================================================
+// bin: pc
+// va: 0x007011F0
+// what: Calls the function pointer at DAT_0072F2F8 with sub_00700FA0 and sub_00700FC0, stores its argument to DAT_0085D5A4, then calls sub_007026D0 with that argument.
+// tool: GPT-6 Astra for fyreic
+
+// sub_007011F0 (PC 0x007011F0, 34 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_0072F2F8;
+extern "C" int DAT_0085D5A4;
+extern "C" char sub_00700FA0[];
+extern "C" char sub_00700FC0[];
+extern "C" void __cdecl sub_007026D0(int);
+
+void __cdecl sub_007011F0(int a1)
+{
+    ((void (__stdcall*)(int, int))DAT_0072F2F8)((int)sub_00700FA0, (int)sub_00700FC0);
+    DAT_0085D5A4 = a1;
+    a1 = a1;
+    sub_007026D0(a1);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00701220 (0x00701220, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -888259,7 +894799,35 @@ void Class_00702742::sub_00702742()
     ((void (__cdecl*)(void))DAT_0072F330)();
 }
 
-// [TODO] 0x00702748 sub_00702748 (38 B)
+// ============================================================================
+// [VERIFIED] sub_00702748 (0x00702748, 38 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Jumps through the function pointer in DAT_0072F168 when DAT_0085D7A8 is -1, otherwise calls sub_00702E06 with its argument, the address of DAT_0085D7A8 and DAT_
+// ============================================================================
+// bin: pc
+// va: 0x00702748
+// what: Jumps through the function pointer in DAT_0072F168 when DAT_0085D7A8 is -1, otherwise calls sub_00702E06 with its argument, the address of DAT_0085D7A8 and DAT_0085D7A4.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00702748 (PC 0x00702748, 38 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_0072F168;
+extern "C" char DAT_0085D7A4[];
+extern "C" int DAT_0085D7A8;
+void __cdecl sub_00702E06(int, int, int);
+
+#pragma optimize("s", on)
+void __cdecl sub_00702748(int a1)
+{
+    if (DAT_0085D7A8 == -1) {
+        ((void (__cdecl*)(void))DAT_0072F168)();
+    } else {
+        sub_00702E06(a1, (int)&DAT_0085D7A8, (int)DAT_0085D7A4);
+    }
+}
+
 // [TODO] 0x0070276E sub_0070276E (18 B)
 // [TODO] 0x00702780 type_info::vfunc_00 (75 B)
 // ============================================================================
@@ -888807,7 +895375,67 @@ pddiDevice* pddiDevice::vfunc_03(int a1)
 
 }
 
-// [TODO] 0x00702F70 sub_00702F70 (107 B)
+// ============================================================================
+// [VERIFIED] sub_00702F70 = pure3d::d3dDevice::~d3dDevice (0x00702F70, 107 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Calls sub_0043CE70 for each entry in its list, then clears the list fields.
+// ============================================================================
+// bin: pc
+// va: 0x00702F70
+// what: Calls sub_0043CE70 for each entry in its list, then clears the list fields.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00702F70 (PC 0x00702F70, 107 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void __stdcall vfunc_02();
+};
+
+extern "C" char DAT_007747AC[];
+extern "C" char DAT_007747EC[];
+static int DAT_0085D5C0;    // file-local: the game's instruction order needs it
+extern "C" void __cdecl sub_0043CE70(int);
+
+class Class_00702F70
+{
+public:
+    void sub_00702F70();
+    void sub_0065C9D0();
+    int m_Field00; // +0x00
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+    int m_Field14; // +0x14
+    int m_Field18; // +0x18
+};
+
+void Class_00702F70::sub_00702F70()
+{
+    int r_ebx, r_edi, t5;
+
+    r_edi = 0;
+    m_Field00 = (int)DAT_007747EC;
+    if (m_Field10 > 0) {
+        r_ebx = 0;
+        do {
+            sub_0043CE70(*(int*)(m_Field14 + r_ebx + 280));
+            r_edi += 1;
+            r_ebx += 284;
+        } while (r_edi < m_Field10);
+    }
+    sub_0043CE70(m_Field14);
+    t5 = m_Field18;
+    m_Field14 = 0;
+    ((Object*)t5)->vfunc_02();
+    m_Field00 = (int)DAT_007747AC;
+    DAT_0085D5C0 = 0;
+    sub_0065C9D0();
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dDevice::vfunc_05 (0x00702FE0, 63 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -889682,7 +896310,71 @@ int d3dPrimBuffer::vfunc_07()
 
 }
 
-// [TODO] 0x00703B10 pure3d::d3dPrimBuffer::vfunc_08 (27 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimBuffer::vfunc_08 (0x00703B10, 27 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Clears its flag at +0x35, calls vfunc_12 on the object at +0x2C, and stores its argument at +0x24.
+// ============================================================================
+// bin: pc
+// va: 0x00703B10
+// what: Clears its flag at +0x35, calls vfunc_12 on the object at +0x2C, and stores its argument at +0x24.
+// tool: GPT-6 Astra for fyreic
+
+// pure3d::d3dPrimBuffer::vfunc_08 (PC 0x00703B10, 27 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void __stdcall vfunc_12();
+};
+
+namespace pure3d {
+
+class d3dPrimBuffer
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08(int a1);
+    char m_pad04[0x20];
+    int m_Field24; // +0x24
+    char m_pad28[0x4];
+    int m_Field2C; // +0x2C
+    char m_pad30[0x5];
+    bool m_Field35; // +0x35
+};
+
+void d3dPrimBuffer::vfunc_08(int a1)
+{
+    int t1;
+
+    t1 = m_Field2C;
+    m_Field35 = false;
+    ((Object*)t1)->vfunc_12();
+    m_Field24 = a1;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimBuffer::vfunc_10 (0x00703B30, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -890991,20 +897683,459 @@ void Class_00704470::sub_00704470(Unk_00704470 *arg0, Unk_00704470 *arg1, Unk_00
     sub_007037B0();
 }
 
-// [TODO] 0x007044D0 sub_007044D0 (33 B)
-// [TODO] 0x00704500 sub_00704500 (33 B)
-// [TODO] 0x00704530 sub_00704530 (33 B)
-// [TODO] 0x00704560 sub_00704560 (33 B)
-// [TODO] 0x00704590 sub_00704590 (33 B)
-// [TODO] 0x007045C0 sub_007045C0 (33 B)
-// [TODO] 0x007045F0 sub_007045F0 (33 B)
-// [TODO] 0x00704620 sub_00704620 (33 B)
-// [TODO] 0x00704650 sub_00704650 (33 B)
-// [TODO] 0x00704680 sub_00704680 (33 B)
-// [TODO] 0x007046B0 sub_007046B0 (33 B)
-// [TODO] 0x007046E0 sub_007046E0 (33 B)
-// [TODO] 0x00704710 sub_00704710 (33 B)
-// [TODO] 0x00704740 sub_00704740 (33 B)
+// ============================================================================
+// [VERIFIED] sub_007044D0 (0x007044D0, 33 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Allocates 128 bytes through sub_0043CE00, calls sub_007048E0 on it with the argument and returns the result, or returns 0 if allocation fails.
+// ============================================================================
+// bin: pc
+// va: 0x007044D0
+// what: Allocates 128 bytes through sub_0043CE00, calls sub_007048E0 on it with the argument and returns the result, or returns 0 if allocation fails.
+// tool: GPT-6 Astra for fyreic
+
+// sub_007044D0 (PC 0x007044D0, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_007048E0(int);
+};
+
+extern "C" int __cdecl sub_0043CE00(int);
+
+int __cdecl sub_007044D0(int a1)
+{
+    int t1;
+
+    t1 = sub_0043CE00(128);
+    if (t1) {
+        return ((Object*)t1)->sub_007048E0(a1);
+    }
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00704500 (0x00704500, 33 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Allocates 156 bytes through sub_0043CE00, calls sub_0065BD30 on it with the argument and returns the result, or returns 0 if allocation fails.
+// ============================================================================
+// bin: pc
+// va: 0x00704500
+// what: Allocates 156 bytes through sub_0043CE00, calls sub_0065BD30 on it with the argument and returns the result, or returns 0 if allocation fails.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00704500 (PC 0x00704500, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_0065BD30(int);
+};
+
+extern "C" int __cdecl sub_0043CE00(int);
+
+int __cdecl sub_00704500(int a1)
+{
+    int t1;
+
+    t1 = sub_0043CE00(156);
+    if (t1) {
+        return ((Object*)t1)->sub_0065BD30(a1);
+    }
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00704530 (0x00704530, 33 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Allocates 152 bytes through sub_0043CE00, calls sub_00704BE0 on it with the argument and returns the result, or returns 0 if allocation fails.
+// ============================================================================
+// bin: pc
+// va: 0x00704530
+// what: Allocates 152 bytes through sub_0043CE00, calls sub_00704BE0 on it with the argument and returns the result, or returns 0 if allocation fails.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00704530 (PC 0x00704530, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_00704BE0(int);
+};
+
+extern "C" int __cdecl sub_0043CE00(int);
+
+int __cdecl sub_00704530(int a1)
+{
+    int t1;
+
+    t1 = sub_0043CE00(152);
+    if (t1) {
+        return ((Object*)t1)->sub_00704BE0(a1);
+    }
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00704560 (0x00704560, 33 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Allocates 164 bytes through sub_0043CE00, calls sub_007050F0 on it with the argument and returns the result, or returns 0 if allocation fails.
+// ============================================================================
+// bin: pc
+// va: 0x00704560
+// what: Allocates 164 bytes through sub_0043CE00, calls sub_007050F0 on it with the argument and returns the result, or returns 0 if allocation fails.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00704560 (PC 0x00704560, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_007050F0(int);
+};
+
+extern "C" int __cdecl sub_0043CE00(int);
+
+int __cdecl sub_00704560(int a1)
+{
+    int t1;
+
+    t1 = sub_0043CE00(164);
+    if (t1) {
+        return ((Object*)t1)->sub_007050F0(a1);
+    }
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00704590 (0x00704590, 33 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Allocates 160 bytes through sub_0043CE00, calls sub_00705B10 on it with the argument and returns the result, or returns 0 if allocation fails.
+// ============================================================================
+// bin: pc
+// va: 0x00704590
+// what: Allocates 160 bytes through sub_0043CE00, calls sub_00705B10 on it with the argument and returns the result, or returns 0 if allocation fails.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00704590 (PC 0x00704590, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_00705B10(int);
+};
+
+extern "C" int __cdecl sub_0043CE00(int);
+
+int __cdecl sub_00704590(int a1)
+{
+    int t1;
+
+    t1 = sub_0043CE00(160);
+    if (t1) {
+        return ((Object*)t1)->sub_00705B10(a1);
+    }
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_007045C0 (0x007045C0, 33 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00704530 (PC 0x00704530), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x007045C0
+// what: Allocates 152 bytes through sub_0043CE00, calls sub_0065AF30 on it with the argument and returns the result, or returns 0 if allocation fails.
+// tool: GPT-6 Astra for fyreic
+
+// sub_007045C0 (PC 0x007045C0, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_0065AF30(int);
+};
+
+extern "C" int __cdecl sub_0043CE00(int);
+
+int __cdecl sub_007045C0(int a1)
+{
+    int t1;
+
+    t1 = sub_0043CE00(152);
+    if (t1) {
+        return ((Object*)t1)->sub_0065AF30(a1);
+    }
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_007045F0 (0x007045F0, 33 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Allocates 196 bytes through sub_0043CE00, calls sub_00706AE0 on it with the argument and returns the result, or returns 0 if allocation fails.
+// ============================================================================
+// bin: pc
+// va: 0x007045F0
+// what: Allocates 196 bytes through sub_0043CE00, calls sub_00706AE0 on it with the argument and returns the result, or returns 0 if allocation fails.
+// tool: GPT-6 Astra for fyreic
+
+// sub_007045F0 (PC 0x007045F0, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_00706AE0(int);
+};
+
+extern "C" int __cdecl sub_0043CE00(int);
+
+int __cdecl sub_007045F0(int a1)
+{
+    int t1;
+
+    t1 = sub_0043CE00(196);
+    if (t1) {
+        return ((Object*)t1)->sub_00706AE0(a1);
+    }
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00704620 (0x00704620, 33 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Allocates 136 bytes through sub_0043CE00, calls sub_007078E0 on it with the argument and returns the result, or returns 0 if allocation fails.
+// ============================================================================
+// bin: pc
+// va: 0x00704620
+// what: Allocates 136 bytes through sub_0043CE00, calls sub_007078E0 on it with the argument and returns the result, or returns 0 if allocation fails.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00704620 (PC 0x00704620, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_007078E0(int);
+};
+
+extern "C" int __cdecl sub_0043CE00(int);
+
+int __cdecl sub_00704620(int a1)
+{
+    int t1;
+
+    t1 = sub_0043CE00(136);
+    if (t1) {
+        return ((Object*)t1)->sub_007078E0(a1);
+    }
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00704650 (0x00704650, 33 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00704530 (PC 0x00704530), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00704650
+// what: Allocates 152 bytes through sub_0043CE00, calls sub_0065FD50 on it with the argument and returns the result, or returns 0 if allocation fails.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00704650 (PC 0x00704650, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_0065FD50(int);
+};
+
+extern "C" int __cdecl sub_0043CE00(int);
+
+int __cdecl sub_00704650(int a1)
+{
+    int t1;
+
+    t1 = sub_0043CE00(152);
+    if (t1) {
+        return ((Object*)t1)->sub_0065FD50(a1);
+    }
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00704680 (0x00704680, 33 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Allocates 268 bytes through sub_0043CE00, calls sub_007087B0 on it with the argument and returns the result, or returns 0 if allocation fails.
+// ============================================================================
+// bin: pc
+// va: 0x00704680
+// what: Allocates 268 bytes through sub_0043CE00, calls sub_007087B0 on it with the argument and returns the result, or returns 0 if allocation fails.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00704680 (PC 0x00704680, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_007087B0(int);
+};
+
+extern "C" int __cdecl sub_0043CE00(int);
+
+int __cdecl sub_00704680(int a1)
+{
+    int t1;
+
+    t1 = sub_0043CE00(268);
+    if (t1) {
+        return ((Object*)t1)->sub_007087B0(a1);
+    }
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_007046B0 (0x007046B0, 33 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the result of calling sub_00709030 on the object from sub_0043CE00(132), or 0 if there is no such object.
+// ============================================================================
+// bin: pc
+// va: 0x007046B0
+// what: Returns the result of calling sub_00709030 on the object from sub_0043CE00(132), or 0 if there is no such object.
+// tool: GPT-6 Astra for fyreic
+
+// sub_007046B0 (PC 0x007046B0, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_00709030(int);
+};
+
+extern "C" int __cdecl sub_0043CE00(int);
+
+int __cdecl sub_007046B0(int a1)
+{
+    int t1;
+
+    t1 = sub_0043CE00(132);
+    if (t1) {
+        return ((Object*)t1)->sub_00709030(a1);
+    }
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_007046E0 (0x007046E0, 33 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_007046B0 (PC 0x007046B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x007046E0
+// what: Returns the result of calling sub_00709110 on the object from sub_0043CE00(132), or 0 if there is no such object.
+// tool: GPT-6 Astra for fyreic
+
+// sub_007046E0 (PC 0x007046E0, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_00709110(int);
+};
+
+extern "C" int __cdecl sub_0043CE00(int);
+
+int __cdecl sub_007046E0(int a1)
+{
+    int t1;
+
+    t1 = sub_0043CE00(132);
+    if (t1) {
+        return ((Object*)t1)->sub_00709110(a1);
+    }
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00704710 (0x00704710, 33 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00704500 (PC 0x00704500), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00704710
+// what: Allocates 156 bytes through sub_0043CE00, calls sub_00709350 on it with the argument and returns the result, or returns 0 if allocation fails.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00704710 (PC 0x00704710, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_00709350(int);
+};
+
+extern "C" int __cdecl sub_0043CE00(int);
+
+int __cdecl sub_00704710(int a1)
+{
+    int t1;
+
+    t1 = sub_0043CE00(156);
+    if (t1) {
+        return ((Object*)t1)->sub_00709350(a1);
+    }
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00704740 (0x00704740, 33 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_007046B0 (PC 0x007046B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00704740
+// what: Returns the result of calling sub_007099B0 on the object from sub_0043CE00(132), or 0 if there is no such object.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00704740 (PC 0x00704740, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_007099B0(int);
+};
+
+extern "C" int __cdecl sub_0043CE00(int);
+
+int __cdecl sub_00704740(int a1)
+{
+    int t1;
+
+    t1 = sub_0043CE00(132);
+    if (t1) {
+        return ((Object*)t1)->sub_007099B0(a1);
+    }
+    return 0;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00704770 (0x00704770, 346 B)
 // By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
@@ -911309,7 +918440,50 @@ void __cdecl sub_0071E090(void)
     sub_0070276E(sub_0072CCE0);
 }
 
-// [TODO] 0x0071E0C0 sub_0071E0C0 (103 B)
+// ============================================================================
+// [VERIFIED] sub_0071E0C0 (0x0071E0C0, 103 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Builds a keyed object, registers it with a shared object, then destroys it and passes a fixed address onward.
+// ============================================================================
+// bin: pc
+// va: 0x0071E0C0
+// what: Builds a keyed object, registers it with a shared object, then destroys it and passes a fixed address onward.
+// tool: GPT-6 Astra for fyreic
+
+// sub_0071E0C0 (PC 0x0071E0C0, 103 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_006EB9B0(int);
+};
+
+class Class_00427200
+{
+public:
+    Class_00427200(int a1, int a2) { sub_006EB7A0(a1, a2); }
+    void sub_006EB7A0(int, int);
+    ~Class_00427200() { sub_006EBBD0(); }
+    void sub_006EBBD0();
+    char m_pad00[0xC];
+};
+
+extern "C" char DAT_0073AFF0[];
+extern "C" Object DAT_0081CD30;
+extern "C" char sub_0072CD00[];
+void __cdecl sub_0070276E(int);
+
+void __cdecl sub_0071E0C0(void)
+{
+    {
+        Class_00427200 local_18((int)DAT_0073AFF0, 0);
+        DAT_0081CD30.sub_006EB9B0((int)(&local_18));
+    }
+    sub_0070276E((int)sub_0072CD00);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071E130 (0x0071E130, 103 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -911339,7 +918513,51 @@ void sub_0071E130() {
  DAT_0081CD3C=sub_006DC190(value,0);
 }
 
-// [TODO] 0x0071E1A0 sub_0071E1A0 (103 B)
+// ============================================================================
+// [VERIFIED] sub_0071E1A0 (0x0071E1A0, 103 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071E0C0 (PC 0x0071E0C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x0071E1A0
+// what: Builds a keyed object, registers it with a shared object, then destroys it and passes a fixed address onward.
+// tool: GPT-6 Astra for fyreic
+
+// sub_0071E1A0 (PC 0x0071E1A0, 103 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_006EB9B0(int);
+};
+
+class Class_00427200
+{
+public:
+    Class_00427200(int a1, int a2) { sub_006EB7A0(a1, a2); }
+    void sub_006EB7A0(int, int);
+    ~Class_00427200() { sub_006EBBD0(); }
+    void sub_006EBBD0();
+    char m_pad00[0xC];
+};
+
+extern "C" char DAT_00732D68[];
+extern "C" Object DAT_0081CD40;
+extern "C" char sub_0072CD10[];
+void __cdecl sub_0070276E(int);
+
+void __cdecl sub_0071E1A0(void)
+{
+    {
+        Class_00427200 local_18((int)DAT_00732D68, 0);
+        DAT_0081CD40.sub_006EB9B0((int)(&local_18));
+    }
+    sub_0070276E((int)sub_0072CD10);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071E210 (0x0071E210, 22 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -935152,7 +942370,51 @@ void __cdecl sub_00725FE0(void)
     sub_0070276E(sub_0072DD50);
 }
 
-// [TODO] 0x00726010 sub_00726010 (103 B)
+// ============================================================================
+// [VERIFIED] sub_00726010 (0x00726010, 103 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071E0C0 (PC 0x0071E0C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00726010
+// what: Builds a keyed object, registers it with a shared object, then destroys it and passes a fixed address onward.
+// tool: GPT-6 Astra for fyreic
+
+// sub_00726010 (PC 0x00726010, 103 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_006EB9B0(int);
+};
+
+class Class_00427200
+{
+public:
+    Class_00427200(int a1, int a2) { sub_006EB7A0(a1, a2); }
+    void sub_006EB7A0(int, int);
+    ~Class_00427200() { sub_006EBBD0(); }
+    void sub_006EBBD0();
+    char m_pad00[0xC];
+};
+
+extern "C" char DAT_00732D68[];
+extern "C" Object DAT_0082B480;
+extern "C" char sub_0072DD60[];
+void __cdecl sub_0070276E(int);
+
+void __cdecl sub_00726010(void)
+{
+    {
+        Class_00427200 local_18((int)DAT_00732D68, 0);
+        DAT_0082B480.sub_006EB9B0((int)(&local_18));
+    }
+    sub_0070276E((int)sub_0072DD60);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00726080 (0x00726080, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4

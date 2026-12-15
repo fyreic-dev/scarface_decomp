@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CharacterRenderable.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CharacterRenderable.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 7 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -229,6 +227,71 @@ void CharacterRenderable::vfunc_12(const Mat4x4* mat) {
     m_mat = *mat;
     m_flags |= 0x200;
 }
+}
+
+// ============================================================================
+// [VERIFIED] renderer::CharacterRenderable::vfunc_08 (0x00473C20, 92 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets a flag bit from its argument and calls a function on every element it holds.
+// ============================================================================
+// bin: pc
+// va: 0x00473C20
+// what: Sets a flag bit from its argument and calls a function on every element it holds.
+// tool: GPT-6 Astra for fyreic
+
+struct Object
+{
+    int sub_00458EC0(int);
+};
+
+struct Byte80
+{
+    unsigned char m_Low : 4;
+    unsigned char m_Flag : 1;
+    unsigned char m_High : 3;
+};
+
+namespace renderer {
+
+class CharacterRenderable
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08(int a1);
+    char m_pad04[0x54];
+    int m_Field58; // +0x58
+    int m_Field5C; // +0x5C
+    char m_pad60[0x20];
+    Byte80 m_Field80; // +0x80
+};
+
+void CharacterRenderable::vfunc_08(int a1)
+{
+    int count;
+    int offset;
+    int remaining;
+
+    int* p58 = &m_Field58;
+    m_Field80.m_Flag = a1;
+    count = (p58[1] - p58[0]) / 48;
+    if (count > 0) {
+        offset = 0;
+        remaining = count;
+        do {
+            ((Object*)(p58[0] + offset + 12))->sub_00458EC0(a1);
+            offset += 48;
+            remaining -= 1;
+        } while (remaining);
+    }
+}
+
 }
 
 // ============================================================================
