@@ -1,0 +1,301 @@
+addr	size	matched	total	class	first_diff	class_beyond_frame	flags	subclass	detail
+0x004012A0	35	7	35	float	+0x0	float	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		fld dword ptr [ecx + 8] ; mov eax, dword ptr [esp + 8] ; fsub dword ptr [eax + 8] | -
+0x00404240	379	36	379	frame	+0x0	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame against none	mov ecx, dword ptr [esp + 8] ; sub esp, 0x18 | sub esp, 0xc
+0x004058C0	682	27	682	missing	+0x8	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		mov ebx, dword ptr [eax + 0x58] | -
+0x00405EA0	170	5	170	frame	+0x0	float	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	slot offsets	sub esp, 0x20 | push ecx
+0x00406ED0	828	36	828	frame	+0x0	frame	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x60 ; push ebp ; mov ebp, dword ptr [esp + 0x70] | sub esp, 0x18 ; mov eax, dword ptr [esp + 0x24] ; fld dword ptr [esp + 0x1c]
+0x00407EA0	506	434	506	frame	+0x9	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	saved registers	- | push edi
+0x0040D400	619	0	619	compile		compile	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		line 86 : error C2440: '=' : cannot convert from 'Class_0040D3E0' to 'int'
+0x0040E590	689	268	689	frame	+0x1D	register	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	saved registers	- | push ebp
+0x00414E10	20	20	20	matched		matched	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		
+0x00418320	201	122	201	missing	+0x79	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		mov ecx, edi ; cmp byte ptr [ecx + 0x1c], bl | cmp byte ptr [edi + 0x1c], bl
+0x004190F0	282	40	282	missing	+0x19	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		cmp dword ptr [esi + 0x1c], 0 | mov eax, dword ptr [esi + 0x1c] ; test eax, eax
+0x00419210	346	38	346	structural	+0x18	structural	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		mov eax, dword ptr [esi + 8] ; mov edi, eax | mov edi, dword ptr [esi + 8] ; mov eax, dword ptr [edi] ; mov ecx, edi
+0x00419800	829	104	829	frame	+0x0	float	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x1c | sub esp, 0x20
+0x00419D40	444	67	444	frame	+0x15	structural	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x10 | sub esp, 0xc
+0x004203B0	202	46	202	frame	+0x16	register	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	saved registers	push ebx | -
+0x00420C60	73	39	73	float	+0x4	float	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		- | fld dword ptr [ecx + 0xc] ; fld dword ptr [ecx + 8] ; fsub dword ptr [eax + 8]
+0x00421040	387	12	387	frame	+0x0	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x1c | sub esp, 0x18
+0x00421310	435	68	435	frame	+0x18	other	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	saved registers	- | push ebx
+0x00421940	286	46	286	eh	+0x2	other	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	both framed, table differs	+0x3: the exception frame differs: 2 unwind state(s), 0 try block(s) here; the original (0x007A5F84) has 3 and 0
+0x00422320	202	5	202	eh	+0x0	eh	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	push -1 ; push 0x70afe8 ; mov eax, dword ptr fs:[0] | push ecx
+0x00425070	222	2	222	eh	+0x0	eh	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	push -1 ; push 0x70afe8 ; mov eax, dword ptr fs:[0] | push ecx
+0x0042A600	584	14	584	frame	+0x0	frame	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x14 ; push ebp | sub esp, 0x20 ; fld dword ptr [esp + 0x24] ; push ebx
+0x00433EB0	185	35	185	other	+0x0	register	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	constant	mov eax, dword ptr [ecx + 0x5c] ; sub esp, 0x24 ; test eax, eax | mov ecx, dword ptr [ecx + 0x5c] ; sub esp, 0x18 ; test ecx, ecx
+0x00434000	273	5	273	eh	+0x0	eh	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	push -1 ; push 0x70b588 ; mov eax, dword ptr fs:[0] | sub esp, 0x10 ; push ebx
+0x00437120	915	107	915	frame	+0x3	frame	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	saved registers	push ebp ; mov ebp, ecx ; cmp dword ptr [ebp + 0x44], 0x80000000 | push ebx ; push esi ; mov esi, ecx
+0x00437550	35	35	35	matched		matched	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		
+0x00438DC0	351	5	351	frame	+0x1	other	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	saved registers	- | push edi
+0x0043B3C0	564	47	564	missing	+0x0	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		- | mov eax, dword ptr [esp + 4]
+0x0043B9F0	299	29	299	frame	+0x0	other	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame against none	- | push ecx
+0x0043C9F0	281	17	281	structural	+0x0	structural	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		xor eax, eax ; mov dword ptr [0x80ecd0], eax ; mov dword ptr [0x80ecd4], eax | mov edx, dword ptr [esp + 4]
+0x0043CB70	186	21	186	missing	+0x14	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		- | sub esi, 4
+0x0043D4F0	343	3	343	eh	+0x0	eh	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	mov eax, dword ptr fs:[0] ; push -1 ; push 0x70b998 | mov eax, dword ptr [esp + 4] ; sub esp, 0x2c
+0x004401C0	771	0	771	compile		compile	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		line 117 : error C2039: 'sub_00440E10' : is not a member of 'Object'
+0x00448020	57	5	57	missing	+0x0	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		cmp dword ptr [ecx + 0x28], 0 | mov edx, dword ptr [ecx + 0x28] ; xor eax, eax ; cmp edx, eax
+0x00448D70	343	21	343	frame	+0x0	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	slot offsets	mov eax, dword ptr [esp + 4] ; push ebp | mov eax, dword ptr [esp + 0x14] ; push ebx
+0x0044AA80	169	3	169	frame	+0x0	frame	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	slot offsets	sub esp, 8 | push ecx ; push ebx ; movzx ebx, word ptr [ecx]
+0x0044AC50	302	45	302	missing	+0x9	frame	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		push esi ; lea edx, [esp + 0x28] ; push edx | -
+0x0044AD80	360	2	360	frame	+0x0	order	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	aligned frame	push ebp ; mov ebp, esp ; and esp, 0xfffffff8 | -
+0x0044B3A0	691	8	691	frame	+0x0	frame	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x8c ; push edi ; mov edi, ecx | sub esp, 8 ; push esi ; mov esi, ecx
+0x0044E9D0	284	71	284	frame	+0x4	frame	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame against none	sub esp, 0x38 ; push ebx ; xor bl, bl | mov eax, 0 ; push esi ; lea ebx, [ebx]
+0x0044F7D0	271	26	271	frame	+0x0	float	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x40 | sub esp, 0x18 ; fld dword ptr [esp + 0x1c]
+0x0044FEA0	740	98	740	frame	+0x0	structural	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0xb4 | sub esp, 0xac
+0x00450190	776	0	776	compile		compile	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		line 129 : error C2362: initialization of 'local_E4' is skipped by 'goto L_2E0'
+0x004504A0	765	0	765	compile		compile	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		line 73 : error C2362: initialization of 'local_54' is skipped by 'goto L_129'
+0x004555B0	2344	46	2344	eh	+0x0	eh	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	mov eax, dword ptr fs:[0] ; push -1 ; push 0x70c41e | sub esp, 0xdc
+0x00458210	200	162	200	missing	+0x1C	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		mov dword ptr [esi], 0x7376e8 | push 0x150 ; mov dword ptr [esi], 0
+0x00458390	422	90	422	float	+0xF	float	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		- | mov eax, dword ptr [esp + 8]
+0x00459060	47	9	47	register	+0x4	register	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		mov eax, dword ptr [eax] ; mov eax, dword ptr [eax + 0x58] | mov ecx, dword ptr [eax] ; mov eax, dword ptr [ecx + 0x58]
+0x0045BCE0	592	63	592	frame	+0x0	register	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x28 ; push ebp ; mov ebp, ecx | sub esp, 0x1c ; push ebx ; mov ebx, ecx
+0x0045CE00	424	138	424	frame	+0x0	float	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x10 | sub esp, 0xc
+0x0045D3B0	1504	136	1504	missing	+0x1F	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		mov bl, al ; lea eax, [esi + 0x90] | lea ecx, [esi + 0x90]
+0x00460600	426	27	426	eh	+0x2	order	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	both framed, table differs	+0x3: the exception frame differs: 1 unwind state(s), 0 try block(s) here; the original (0x007A7838) has 7 and 0
+0x00460830	208	8	208	frame	+0x0	float	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame against none	sub esp, 0x18 | -
+0x00461E60	56	45	56	missing	+0x1F	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		- | mov dword ptr [esp + 4], edx
+0x004648D0	495	283	495	order	+0x5	order	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		mov edx, 0x80 | -
+0x004653C0	215	49	215	frame	+0x0	structural	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 8 ; mov eax, dword ptr [esp + 0xc] | sub esp, 0xc ; mov eax, dword ptr [esp + 0x10]
+0x0046A5D0	327	8	327	frame	+0x0	frame	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame against none	sub esp, 0xc ; mov eax, dword ptr [esp + 0x14] ; mov ecx, dword ptr [esp + 0x18] | movzx eax, byte ptr [esp + 0xc] ; fld dword ptr [esp + 0x10] ; movzx ecx, byte ptr [esp + 8]
+0x0046B300	363	16	363	frame	+0x0	structural	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame against none	sub esp, 0xc | -
+0x0046C650	514	30	514	eh	+0x0	eh	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	push -1 ; push 0x70cda8 ; mov eax, dword ptr fs:[0] | sub esp, 0x10
+0x0046CAD0	831	16	831	eh	+0x0	eh	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	push -1 ; push 0x70cdce ; mov eax, dword ptr fs:[0] | sub esp, 0x18
+0x0046D1F0	419	34	419	float	+0x0	float	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		mov edx, dword ptr [esp + 4] | mov eax, dword ptr [esp + 4] ; mov edx, dword ptr [esp + 8] ; fnstcw word ptr [esp + 8]
+0x0046D4E0	386	65	386	eh	+0x0	eh	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	push -1 ; push 0x70ce08 ; mov eax, dword ptr fs:[0] | -
+0x0046DF90	401	16	401	frame	+0x0	frame	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x40 | sub esp, 0x24
+0x004704C0	138	56	138	frame	+0x16	register	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	saved registers	push ebp | push ebx
+0x00470820	217	27	217	eh	+0x2	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	both framed, table differs	+0x3: the exception frame differs: 1 unwind state(s), 0 try block(s) here; the original (0x007A824C) has 2 and 0
+0x00471C10	298	20	298	frame	+0x0	frame	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x1c ; push ebx ; mov ebx, dword ptr [esp + 0x24] | sub esp, 8 ; fld dword ptr [esp + 0xc]
+0x00473C20	92	2	92	frame	+0x0	frame	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	saved registers	push ebx ; mov ebx, dword ptr [esp + 8] ; mov al, bl | mov eax, dword ptr [ecx + 0x80] ; xor edx, edx ; mov dl, byte ptr [esp + 4]
+0x004740F0	1352	15	1352	frame	+0x0	other	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x9c ; push ebx ; push ebp | sub esp, 0x60
+0x00474EC0	768	89	768	eh	+0x0	eh	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	push -1 ; push 0x70d1f8 ; mov eax, dword ptr fs:[0] | sub esp, 0x20
+0x004751C0	1440	22	1440	frame	+0x0	frame	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0xd0 | sub esp, 0x28 ; push esi ; mov esi, ecx
+0x004765F0	331	20	331	frame	+0x3	float	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	slot offsets	mov eax, dword ptr [esp + 0x20] | mov eax, dword ptr [esp + 0x1c]
+0x00478070	225	109	225	order	+0x66	order	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		lea ecx, [esp + 0x10] ; mov dword ptr [esp + 0x1c], 0xffffffff ; call 0xfffc46c0 | -
+0x00478D00	465	143	465	frame	+0xC	frame	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	saved registers	push ebp | mov ebx, dword ptr [eax + 0xe4]
+0x00479E00	883	49	883	eh	+0x0	eh	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	push -1 ; push 0x70d46b ; mov eax, dword ptr fs:[0] | sub esp, 0x364
+0x0047B4E0	210	33	210	eh	+0x2	order	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	both framed, table differs	+0x3: the exception frame differs: 1 unwind state(s), 0 try block(s) here; the original (0x007A8858) has 2 and 0
+0x0047CCD0	207	0	207	frame	+0x0	frame	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame against none	push ecx ; push ebx ; push edi | mov eax, dword ptr [esp + 4] ; push eax
+0x0047D350	1121	122	1121	eh	+0x2	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	both framed, table differs	+0x3: the exception frame differs: 4 unwind state(s), 0 try block(s) here; the original (0x007A8984) has 7 and 0
+0x004859A0	180	3	180	eh	+0x0	eh	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	push -1 ; push 0x70dbab ; mov eax, dword ptr fs:[0] | -
+0x00488410	20	20	20	matched		matched	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		
+0x00488590	627	20	627	frame	+0x3	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	aligned frame	and esp, 0xfffffff8 ; sub esp, 0x204 | -
+0x0048F5D0	604	54	604	other	+0x0	other	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	width	mov eax, dword ptr [esp + 4] | movzx eax, byte ptr [esp + 4]
+0x00490390	686	104	686	frame	+0x0	other	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	slot offsets	sub esp, 0x44 | push ecx
+0x00495210	587	5	587	frame	+0x0	frame	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame against none	sub esp, 0x90 ; push ebx | -
+0x00496490	225	20	225	missing	+0x0	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		- | mov eax, dword ptr [esp + 4] ; mov ecx, dword ptr [eax]
+0x00496940	188	30	188	structural	+0xA	structural	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		mov al, 1 ; lea esp, [esp] | mov eax, 1 ; nop
+0x004983D0	18	0	18	missing	+0x0	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		pop edi ; pop esi | -
+0x004984F0	18	0	18	missing	+0x0	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		pop edi ; pop esi | -
+0x0049AA10	411	13	411	eh	+0x0	eh	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	push -1 ; push 0x70df28 ; mov eax, dword ptr fs:[0] | sub esp, 0x10
+0x0049B960	125	14	125	register	+0x0	register	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		mov ecx, dword ptr [esp + 4] ; mov ecx, dword ptr [ecx + 8] | mov eax, dword ptr [esp + 4] ; mov ecx, dword ptr [eax + 8]
+0x0049BA80	131	35	131	eh	+0x2	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	both framed, table differs	+0x3: the exception frame differs: 1 unwind state(s), 0 try block(s) here; the original (0x007A9470) has 4 and 0
+0x0049BBA0	144	41	144	eh	+0x2	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	both framed, table differs	+0x3: the exception frame differs: 1 unwind state(s), 0 try block(s) here; the original (0x007A94AC) has 4 and 0
+0x0049C050	884	185	884	frame	+0x5	other	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x1c | sub esp, 0x20
+0x0049C3D0	149	107	149	eh	+0x6C	eh	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	both framed, set-up differs	mov eax, esi | -
+0x0049C570	163	3	163	eh	+0x0	eh	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	push -1 ; push 0x70e0eb ; mov eax, dword ptr fs:[0] | sub esp, 8
+0x0049CD90	409	13	409	eh	+0x0	eh	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	mov eax, dword ptr fs:[0] ; push -1 ; push 0x70e1a8 | mov eax, dword ptr [esp + 4] ; sub esp, 0x30
+0x0049D1E0	1155	69	1155	eh	+0x2	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	both framed, table differs	+0x3: the exception frame differs: 6 unwind state(s), 0 try block(s) here; the original (0x007A9684) has 7 and 0
+0x0049D780	141	23	141	structural	+0x0	structural	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		- | push edi ; mov edi, ecx ; mov al, byte ptr [edi + 0x87]
+0x0049E650	239	11	239	float	+0xA	float	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		- | xor eax, eax
+0x0049F880	749	45	749	float	+0x0	float	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		fld dword ptr [esp + 4] ; fcom dword ptr [0x72f994] ; fnstsw ax | mov eax, dword ptr [esp + 0xc] ; cmp eax, 1
+0x004A0B50	811	114	811	frame	+0x0	float	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame against none	sub esp, 0x1c | mov eax, dword ptr [esp + 4] ; fld dword ptr [eax + 8] ; sub esp, 0xc
+0x004A0E80	549	67	549	frame	+0x0	float	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x10 | sub esp, 0x18
+0x004A1720	79	14	79	structural	+0xD	structural	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		jmp 0x3b | mov eax, dword ptr [eax + 0x2c] ; mov cl, byte ptr [eax + 0x74] ; and cl, 0xf
+0x004A1B60	126	51	126	missing	+0x2C	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		mov ecx, eax | -
+0x004A2B80	159	43	159	missing	+0x19	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		- | push edi ; xor edi, edi
+0x004A3300	156	15	156	eh	+0x0	eh	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	both framed, set-up differs	- | mov eax, dword ptr fs:[0]
+0x004A4210	538	30	538	eh	+0x0	eh	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	mov eax, dword ptr fs:[0] ; push -1 ; push 0x70e6aa | mov eax, dword ptr [esp + 4]
+0x004A4CF0	271	43	271	other	+0x1E	other	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	width	mov al, byte ptr [esi + 0x35] | movzx eax, byte ptr [esi + 0x35]
+0x004A4E90	240	32	240	eh	+0x2	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	both framed, table differs	+0x3: the exception frame differs: 1 unwind state(s), 0 try block(s) here; the original (0x007A9B8C) has 4 and 0
+0x004A5E40	860	41	860	frame	+0x0	float	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x10 | sub esp, 0x14 ; push ebx
+0x004A61E0	119	27	119	missing	+0x5	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		- | mov ecx, dword ptr [esp + 0xc] ; mov edx, dword ptr [esi + 0x74]
+0x004A6880	612	18	612	frame	+0x0	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x114 ; mov eax, dword ptr [esp + 0x118] | sub esp, 0x14 ; mov eax, dword ptr [esp + 0x18]
+0x004A74C0	278	10	278	frame	+0x3	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	aligned frame	and esp, 0xfffffff8 ; sub esp, 0x14 | -
+0x004A75E0	318	12	318	frame	+0x3	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	aligned frame	and esp, 0xfffffff8 ; sub esp, 0x14 ; push ebx | -
+0x004A7AF0	135	1	135	frame	+0x0	frame	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	saved registers	push ebx ; push esi ; push edi | mov eax, ecx ; xor ecx, ecx ; mov dword ptr [eax], ecx
+0x004A84E0	242	20	242	missing	+0x2	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		- | mov ebx, dword ptr [esp + 0xc] ; mov eax, dword ptr [ebx]
+0x004A8730	371	3	371	frame	+0x0	structural	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame against none	sub esp, 0xc ; mov eax, dword ptr [esp + 0x10] | mov eax, dword ptr [esp + 4]
+0x004AC0A0	16	16	16	matched		matched	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		
+0x004AE010	205	32	205	missing	+0x16	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		- | mov ecx, dword ptr [ecx + edx*4] ; test ecx, ecx
+0x004AE9E0	886	78	886	frame	+0x15	other	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x58 | sub esp, 0x5c ; push ebx
+0x004AF800	297	5	297	frame	+0x0	frame	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	slot offsets	sub esp, 0x18 | push ecx ; mov ecx, dword ptr [esp + 8] ; mov eax, dword ptr [ecx]
+0x004B1890	134	4	134	frame	+0x0	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame against none	sub esp, 0x10 ; mov eax, dword ptr [esp + 0x14] | mov eax, dword ptr [esp + 4]
+0x004B1DD0	212	2	212	frame	+0x0	frame	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	slot offsets	sub esp, 0x10 ; push ebp ; mov ebp, dword ptr [esp + 0x18] | push ecx ; mov eax, dword ptr [esp + 8]
+0x004B2C60	534	16	534	frame	+0x0	frame	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame against none	movsx eax, word ptr [esp + 8] ; sub esp, 0x1c | push ecx
+0x004B3A90	917	102	917	frame	+0x0	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x64 | sub esp, 0x58
+0x004B4560	125	47	125	structural	+0xD	structural	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		mov ecx, dword ptr [ecx + 0xc] ; mov eax, dword ptr [ecx + 4] ; sub eax, dword ptr [ecx] | mov eax, dword ptr [ecx + 0xc] ; mov ecx, dword ptr [eax] ; mov eax, dword ptr [eax + 4]
+0x004B7FB0	232	16	232	missing	+0x0	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		mov eax, dword ptr [esp + 8] | -
+0x004BB2C0	346	1	346	eh	+0x0	eh	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	mov eax, dword ptr fs:[0] ; push -1 ; push 0x70f5e8 | sub esp, 0xc
+0x004BB420	206	7	206	eh	+0x0	eh	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	push -1 ; push 0x70f61e ; mov eax, dword ptr fs:[0] | -
+0x004BC5E0	344	15	344	switch	+0xA	other	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		push edi | -
+0x004BD820	454	0	454	compile		compile	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		line 53 : error C2512: 'Class_0050C7C0' : no appropriate default constructor available
+0x004BDFE0	125	1	125	eh	+0x0	eh	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	push -1 ; push 0x70f80b ; mov eax, dword ptr fs:[0] | mov eax, dword ptr [esp + 4]
+0x004BEA90	108	97	108	order	+0x26	order	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		- | mov dword ptr [ebx + 0x74], ecx ; push eax ; mov ecx, ebx
+0x004BFAE0	124	16	124	structural	+0x3	structural	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		lea eax, [esp] | lea eax, [esp + 0xc]
+0x004BFCD0	113	11	113	frame	+0x0	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x18 ; lea eax, [esp + 0xc] | sub esp, 0xc ; lea eax, [esp] ; push esi
+0x004C0880	328	22	328	frame	+0x4	float	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame against none	sub esp, 8 | -
+0x004C3770	201	26	201	missing	+0xF	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		xor edx, edx ; cmp dword ptr [esi + 0xc], edx | mov eax, dword ptr [esi + 0xc] ; xor ecx, ecx ; test eax, eax
+0x004C4310	668	46	668	frame	+0x0	float	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x34 | sub esp, 0x28
+0x004C5590	499	60	499	float	+0x0	float	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		fld dword ptr [ecx] ; fmul dword ptr [0x72f3c8] | fld dword ptr [0] ; fmul dword ptr [ecx]
+0x004C8120	890	99	890	float	+0x3C	float	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		fld dword ptr [eax + 0x18] | mov ecx, dword ptr [eax + 0x18]
+0x004C84A0	413	26	413	float	+0x0	float	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		mov eax, dword ptr [esp + 4] ; fld dword ptr [eax + 0xc] ; sub esp, 0x10 | fld dword ptr [esp + 4] ; sub esp, 0xc ; fadd dword ptr [0x481dd810]
+0x004C8DD0	310	63	310	frame	+0x0	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame against none	sub esp, 0xc | -
+0x004CB9E0	858	29	858	eh	+0x0	eh	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	mov eax, dword ptr fs:[0] ; push -1 ; push 0x70fa4d | mov al, byte ptr [0] ; sub esp, 0x1c ; test al, 1
+0x004CDFB0	491	8	491	missing	+0x0	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		- | mov eax, dword ptr [0]
+0x004CE940	165	9	165	float	+0x1	float	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		fld dword ptr [esp + 0x18] ; fsub dword ptr [ecx + 4] ; fld st(0) | fld dword ptr [0] ; push esi ; mov esi, ecx
+0x004CF9B0	476	165	476	float	+0x0	float	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		fld dword ptr [0x72f994] | fld dword ptr [esp + 8]
+0x004D1710	309	61	309	missing	+0x4	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		- | mov esi, ecx ; mov eax, dword ptr [esi + 0xc] ; test eax, eax
+0x004D3D40	356	31	356	frame	+0x0	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x88 | sub esp, 0x2c
+0x004D63C0	506	48	506	frame	+0x0	float	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0xc | sub esp, 8
+0x004D7AB0	338	8	338	eh	+0x0	eh	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	mov eax, dword ptr fs:[0] ; push -1 ; push 0x70fc1b | push ecx ; push ebx ; push esi
+0x004DA5F0	305	0	305	compile		compile	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		line 90 : error C2440: '=' : cannot convert from 'Field34 *' to 'int'
+0x004DC570	464	47	464	missing	+0x1F	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		- | push ebx ; mov ebx, dword ptr [esp + 0x4c]
+0x004DF050	503	7	503	eh	+0x0	eh	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	push -1 ; push 0x70fe38 ; mov eax, dword ptr fs:[0] | -
+0x004DF5B0	375	25	375	frame	+0x4	register	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	saved registers	push ebp | -
+0x004E1290	395	0	395	compile		compile	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		line 143 : error C2512: 'Class_004D6DD0' : no appropriate default constructor available
+0x004E6FC0	122	22	122	float	+0x9	float	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		fsub dword ptr [eax + 0x1b8] ; fstp dword ptr [esp] | fsub dword ptr [0x1b8] ; fstp dword ptr [esp + 8]
+0x004E7CA0	19	19	19	matched		matched	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		
+0x004EA600	439	23	439	frame	+0x0	frame	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	slot offsets	push ecx ; fld dword ptr [0x732b88] | sub esp, 8 ; fld dword ptr [esp + 0xc]
+0x004EBDD0	873	15	873	frame	+0x0	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x120 | sub esp, 0x50 ; mov eax, dword ptr [esp + 0x54]
+0x004ED030	301	32	301	register	+0xA	register	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		push ebp ; mov ebp, ecx | push edi ; mov edi, ecx
+0x004ED880	1197	37	1197	frame	+0x0	structural	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x54 | sub esp, 0x34
+0x004F2820	340	192	340	other	+0xBF	other	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	width	cmp word ptr [esi + 0x60], -1 | cmp dword ptr [esi + 0x60], -1
+0x004F7290	129	66	129	frame	+0x0	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	saved registers	push ebx | -
+0x004F7780	124	7	124	eh	+0x0	eh	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	push -1 ; push 0x7103d8 ; mov eax, dword ptr fs:[0] | xor eax, eax
+0x004F7BA0	91	7	91	eh	+0x7	eh	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	mov eax, dword ptr fs:[0] ; push -1 ; push 0x71041d | -
+0x004FA690	142	41	142	eh	+0x2	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	both framed, table differs	+0x3: the exception frame differs: 1 unwind state(s), 0 try block(s) here; the original (0x007ABB84) has 2 and 0
+0x004FD1E0	904	110	904	frame	+0x0	register	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x80 ; mov eax, dword ptr [ecx + 0x84] | sub esp, 0x70 ; mov ecx, dword ptr [ecx + 0x84]
+0x00501FE0	259	223	259	structural	+0xDE	structural	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		push eax | mov edi, eax
+0x005032E0	1433	50	1433	frame	+0x0	structural	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x50 | sub esp, 0x28
+0x00503880	657	36	657	frame	+0x0	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x58 | sub esp, 0x2c
+0x00506AC0	485	293	485	register	+0x111	register	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		mov edx, dword ptr [ebx + 0x84] | mov ebx, dword ptr [ebx + 0x84]
+0x00508740	471	40	471	eh	+0x2	structural	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	both framed, table differs	+0x3: the exception frame differs: 1 unwind state(s), 0 try block(s) here; the original (0x007ABED4) has 12 and 0
+0x0050A3E0	3900	132	3900	eh	+0x0	eh	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	push -1 ; mov eax, dword ptr fs:[0] ; push 0x710c83 | mov al, byte ptr [0] ; sub esp, 0x54 ; test al, 1
+0x0050BCF0	1172	44	1172	frame	+0x0	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x3c | sub esp, 0x40
+0x0050C430	152	4	152	frame	+0x0	order	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x28 | sub esp, 0x18
+0x0050C8D0	367	9	367	frame	+0x0	frame	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame against none	push ecx | mov al, byte ptr [esp + 0x20]
+0x0050CFB0	136	23	136	float	+0x0	float	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		cmp byte ptr [ecx + 0x30], 0 ; mov eax, dword ptr [esp + 4] ; fld dword ptr [eax + 0x90] | fld dword ptr [esp + 4] ; push esi ; fadd dword ptr [0x9080d904]
+0x0050F580	553	39	553	frame	+0x18	frame	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	saved registers	push ebx ; push ebp ; mov ebx, 1 | test byte ptr [0], 1
+0x0050FA70	671	143	671	frame	+0x15	register	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x24 | sub esp, 0x30
+0x00516670	420	41	420	frame	+0x1	register	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	saved registers	push ebp | -
+0x00519AD0	122	24	122	frame	+0x1	other	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	saved registers	push ebx ; push ebp | -
+0x00519B50	154	22	154	structural	+0x12	structural	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		add eax, 1 | inc eax
+0x0051AE00	360	29	360	frame	+0x5	structural	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	saved registers	- | push esi
+0x0051B080	515	33	515	other	+0x1	other	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	constant	mov edx, dword ptr [esp + 0xc] | mov eax, dword ptr [ecx + 8]
+0x005209A0	487	215	487	frame	+0x0	other	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x68 | sub esp, 0x64
+0x0052C9B0	124	12	124	eh	+0x0	eh	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	both framed, set-up differs	- | mov eax, dword ptr fs:[0]
+0x0052D2E0	124	14	124	eh	+0x0	eh	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	both framed, set-up differs	- | mov eax, dword ptr fs:[0]
+0x005318F0	287	54	287	frame	+0x0	frame	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0xc ; push ebp ; mov ebp, dword ptr [ecx + 4] | sub esp, 8 ; mov eax, dword ptr [ecx + 4]
+0x00532130	287	136	287	frame	+0x15	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x18 | sub esp, 0x10
+0x00533850	272	2	272	eh	+0x0	eh	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	push -1 ; push 0x712c30 ; mov eax, dword ptr fs:[0] | sub esp, 0x3c
+0x00533B50	328	0	328	compile		compile	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		line 130 : error C2679: binary '=' : no operator found which takes a right-hand operand of type 'int' (or there is no acceptable conversion)
+0x00533CA0	301	8	301	eh	+0x0	eh	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	mov eax, dword ptr fs:[0] ; push -1 ; push 0x712c8a | -
+0x00536690	665	16	665	eh	+0x0	eh	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	mov eax, dword ptr fs:[0] ; push -1 ; push 0x713138 | sub esp, 0x54
+0x0053BC20	315	9	315	register	+0x0	register	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		mov edx, dword ptr [0x824c88] | mov eax, dword ptr [0]
+0x0053CC70	291	8	291	order	+0x3	order	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		- | push 0 ; push 0 ; push 0
+0x005418A0	332	23	332	frame	+0x0	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x14 | sub esp, 0x1c
+0x005487D0	240	95	240	frame	+0x0	float	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x18 | sub esp, 0xc
+0x0054C900	1102	38	1102	float	+0x0	float	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		- | sub esp, 0x10 ; fld dword ptr [esp + 0x14] ; push ebx
+0x0054E240	640	51	640	frame	+0x0	frame	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x58 ; push esi ; mov esi, ecx | sub esp, 0x4c ; push ebx ; mov ebx, ecx
+0x0054F390	911	68	911	frame	+0x0	frame	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x64 ; push ebp ; mov ebp, dword ptr [esp + 0x6c] | sub esp, 0x4c ; fld dword ptr [esp + 0x50]
+0x00550E10	1369	0	1369	compile		compile	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		line 296 : error C2362: initialization of 'local_B0' is skipped by 'goto L_4D3'
+0x00552CA0	1826	78	1826	frame	+0x0	float	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0xdc ; push ebx ; push ebp | sub esp, 0xac
+0x00554BC0	548	78	548	structural	+0x26	structural	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		add eax, -1 | sub eax, 1
+0x00556440	561	65	561	frame	+0x0	float	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x40 ; push ebp | sub esp, 0x14 ; push ebx
+0x005591A0	355	19	355	frame	+0x0	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x2c ; mov dword ptr [esp], ecx ; mov ecx, dword ptr [0x822bc4] | sub esp, 0x24 ; mov eax, dword ptr [0]
+0x0055A7B0	109	8	109	other	+0x4	other	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	constant	mov edx, dword ptr [esp + 8] | mov edx, dword ptr [ecx + 0x14]
+0x0055AC10	303	27	303	frame	+0x0	float	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x10 ; mov eax, dword ptr [esp + 0x1c] ; mov edx, dword ptr [esp + 0x20] | sub esp, 8 ; fld dword ptr [esp + 0x14] ; push esi
+0x0055B390	428	37	428	frame	+0x0	structural	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x1c | sub esp, 0xc
+0x0055B710	388	10	388	eh	+0x0	eh	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	push -1 ; push 0x713b7c ; mov eax, dword ptr fs:[0] | sub esp, 0x114
+0x0055C4A0	2073	116	2073	frame	+0x0	other	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x40 | sub esp, 0x38
+0x0055D840	393	8	393	float	+0x0	float	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		mov eax, dword ptr [esp + 0xc] ; sub esp, 0x20 ; push ebx | fld dword ptr [esp + 0xc] ; sub esp, 0x1c
+0x0055F100	394	21	394	eh	+0x0	eh	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	push -1 ; push 0x713e18 ; mov eax, dword ptr fs:[0] | mov eax, dword ptr [esp + 4]
+0x00561C20	274	56	274	frame	+0x0	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame against none	mov ecx, dword ptr [0x825200] ; sub esp, 0x30 | sub esp, 8 ; push ebx ; mov ebx, dword ptr [esp + 0x30]
+0x00562930	294	48	294	frame	+0x3	register	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	saved registers	- | push ebx
+0x0056A010	709	43	709	frame	+0x0	other	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x2c | sub esp, 0x28
+0x0056C750	296	43	296	structural	+0x27	structural	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		je 0xc7 | jne 0x5c ; mov cl, byte ptr [0] ; mov eax, 4
+0x0056C9A0	896	27	896	eh	+0x0	eh	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	push -1 ; push 0x7140ea ; mov eax, dword ptr fs:[0] | sub esp, 0x24
+0x0056CF20	1173	149	1173	frame	+0x0	structural	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x70 | sub esp, 0x48
+0x0056D5D0	1024	44	1024	eh	+0x0	eh	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	mov eax, dword ptr fs:[0] ; push -1 ; push 0x71411a | -
+0x0056E750	591	11	591	eh	+0x0	eh	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	push -1 ; push 0x7141fa ; mov eax, dword ptr fs:[0] | sub esp, 0xc
+0x005700F0	210	34	210	frame	+0x15	other	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x74 | sub esp, 0x40 ; push ebx
+0x00570250	199	57	199	frame	+0x0	register	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x18 | sub esp, 0x14
+0x00570BE0	448	19	448	missing	+0x0	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		- | mov edx, dword ptr [esp + 4]
+0x005737D0	150	17	150	frame	+0x0	structural	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x24 | sub esp, 0xc ; push ebx
+0x00574CB0	949	70	949	frame	+0x0	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x50 | sub esp, 0x54
+0x00575800	233	8	233	eh	+0x0	eh	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	mov eax, dword ptr fs:[0] ; push -1 ; push 0x7145fd | -
+0x00578410	576	156	576	frame	+0x15	register	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x38 | sub esp, 0x20
+0x0057CFF0	456	65	456	frame	+0x0	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x30 | sub esp, 0x28
+0x00580C70	884	0	884	compile		compile	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		line 20 : error C2535: 'void Class_005E1BB0::sub_00668440(int)' : member function already defined or declared
+0x00582360	318	186	318	other	+0x32	other	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	width	movzx eax, byte ptr [esi + 0x10] | mov al, byte ptr [esi + 0x10]
+0x00587F80	215	5	215	eh	+0x0	eh	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	push -1 ; push 0x715278 ; mov eax, dword ptr fs:[0] | sub esp, 0x24
+0x0058AF10	220	77	220	float	+0x46	float	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		fld dword ptr [0x7495f0] | mov ecx, dword ptr [esp + 8] ; mov dword ptr [esi + 0x3c], 0x40a00000 ; mov edx, dword ptr [esi + 0x3c]
+0x0058EF70	354	67	354	frame	+0x0	structural	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x15c | sub esp, 0x154
+0x005912D0	144	115	144	register	+0x1E	register	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		push edi | push esi
+0x00592090	373	181	373	frame	+0x0	other	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	slot offsets	push ecx ; mov eax, dword ptr [esp + 0xc] | mov eax, dword ptr [esp + 8] ; sub esp, 8
+0x005930E0	295	88	295	structural	+0x33	structural	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		jne 0x3b ; xor al, al ; pop esi | je 0x116 ; mov edx, dword ptr [eax + 0x1ac] ; mov dword ptr [esi + 0xc], edx
+0x0059CFD0	803	0	803	compile		compile	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		line 448 : error C2362: initialization of 'local_a1' is skipped by 'goto L_2FE'
+0x0059D5E0	770	386	770	frame	+0x0	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x10 | sub esp, 0xc
+0x0059EC10	294	6	294	frame	+0x0	frame	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame against none	sub esp, 0xc ; push esi ; mov esi, ecx | push ebx ; push edi ; push 0
+0x005A0050	124	124	124	matched		matched	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		
+0x005A0630	282	78	282	structural	+0x20	structural	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		mov eax, dword ptr [0x7d3ed4] ; mov edx, dword ptr [ecx] ; push ebx | movzx edx, byte ptr [0] ; mov eax, dword ptr [ecx] ; push edx
+0x005A0750	273	73	273	structural	+0x20	structural	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		mov eax, dword ptr [0x7d3edc] ; mov edx, dword ptr [ecx] ; push ebx | movzx edx, byte ptr [0] ; mov eax, dword ptr [ecx] ; push edx
+0x005A41E0	263	239	263	structural	+0x2D	structural	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		- | mov edx, dword ptr [esi] ; mov ecx, esi ; call dword ptr [edx + 0x9c]
+0x005AA1DE	334	15	334	structural	+0x0	structural	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		add esp, 0xc ; test eax, eax ; je 0x1f | -
+0x005AAB50	337	23	337	frame	+0x0	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x30 ; push ebx ; push ebp | sub esp, 0x28
+0x005AF2C0	999	75	999	frame	+0x0	frame	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x50 ; push esi ; xor esi, esi | sub esp, 0x44 ; mov eax, dword ptr [0] ; push ebx
+0x005B08F0	163	17	163	frame	+0x3	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	saved registers	push ebx ; push ebp | -
+0x005BC000	686	65	686	frame	+0x0	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame against none	push ecx | -
+0x005BEFD0	618	79	618	missing	+0x2F	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		lea ecx, [esi + 0x7c] | -
+0x005C4740	331	23	331	missing	+0xE	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		mov dword ptr [esp + 8], eax ; mov dword ptr [esp + 4], ecx | mov dword ptr [esp + 4], eax
+0x005C54F0	178	46	178	missing	+0x2	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		- | mov esi, ecx ; mov ebp, dword ptr [esi + 8]
+0x005C7A40	799	21	799	structural	+0xA	structural	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		- | push ebx ; mov ebx, ecx ; ja 0xc5
+0x005C8800	381	282	381	missing	+0xA5	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		mov eax, dword ptr [esp + 0x20] | -
+0x005C9F20	579	24	579	frame	+0x0	other	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	slot offsets	sub esp, 8 | push ecx
+0x005D5070	424	5	424	structural	+0x0	structural	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		mov eax, dword ptr [esp + 4] ; add eax, -0x2b ; cmp eax, 0xb3 | mov ecx, dword ptr [esp + 4] ; cmp ecx, 0xb3 ; lea eax, [ecx - 0x2b]
+0x005D7D30	114	91	114	structural	+0x42	structural	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		test ah, 1 ; jne 0x6c | test ah, 5 ; jnp 0x69
+0x005DA1C0	295	232	295	frame	+0x9	order	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	slot offsets	mov dword ptr [esp + 0x28], ecx ; mov dword ptr [esp + 0x1c], ebp | mov dword ptr [esp + 0x30], ecx ; mov dword ptr [esp + 0x10], ebp
+0x005DAF60	41	41	41	matched		matched	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		
+0x005DB840	896	43	896	frame	+0x0	frame	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x30 ; push ebx ; mov ebx, ecx | sub esp, 0x34 ; push ebp ; mov ebp, ecx
+0x005DCD70	284	11	284	missing	+0x4	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		add eax, -2 | -
+0x005DE430	226	29	226	frame	+0x15	structural	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	slot offsets	sub esp, 0x40 | push ecx
+0x005E0360	520	225	520	structural	+0x1E	structural	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		push 0x7d7f28 ; push 0x7b8c70 | push eax ; call 0x24 ; push 0
+0x005E3450	80	9	80	structural	+0x8	structural	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		jmp 0x18 ; dec ebp ; popal | -
+0x005E3DF0	763	40	763	frame	+0x4	register	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame against none	sub esp, 0x10 ; push esi | push edi
+0x005E5B90	377	40	377	frame	+0x0	other	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x90 | sub esp, 0x8c
+0x005E8C60	285	266	285	register	+0xA	register	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		mov esi, ecx | mov edi, ecx
+0x005EE6F0	338	0	338	compile		compile	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		line 31 : error C2535: 'void Class_00427200::sub_0043FEE0(int)' : member function already defined or declared
+0x005F1A80	205	5	205	frame	+0x0	frame	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame against none	sub esp, 0x28 | mov eax, dword ptr [esp + 4] ; test eax, eax ; push ebx
+0x005F8010	1087	182	1087	other	+0xA1	other	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	callee or address	cmp byte ptr [0x82ba84], 0 | cmp byte ptr [0], 0
+0x005F8760	1462	58	1462	frame	+0x0	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0xe8 ; mov edx, dword ptr [esp + 0xf0] ; push ebx | sub esp, 0xa8 ; mov eax, dword ptr [esp + 0xb0]
+0x005FA260	359	32	359	frame	+0x0	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 8 | sub esp, 0xc
+0x005FA9B0	271	41	271	register	+0x7	register	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		mov ebx, dword ptr [edi + 0xb0] ; sub ebx, dword ptr [edi + 0xac] | mov ebp, dword ptr [edi + 0xb0] ; sub ebp, dword ptr [edi + 0xac]
+0x005FBF50	1828	129	1828	eh	+0x0	eh	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	push -1 ; push 0x717748 ; mov eax, dword ptr fs:[0] | sub esp, 0xec
+0x005FCBD0	227	22	227	structural	+0x10	structural	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		mov bl, 1 | mov byte ptr [esp + 0x1b], 1
+0x005FEC50	424	58	424	missing	+0x0	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		- | mov eax, dword ptr [esp + 8]
+0x006027F0	105	12	105	structural	+0xB	structural	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		jne 0x30 ; xor esi, esi ; nop | je 0x46
+0x00604640	296	86	296	frame	+0x6	frame	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	saved registers	xor ebx, ebx ; mov esi, ecx ; mov eax, 0x3e8 | push edi ; mov edi, ecx ; mov eax, dword ptr [edi + 0x30]
+0x00605B30	489	146	489	structural	+0x38	structural	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		add ecx, ecx ; add edx, edx | shl ecx, 1 ; shl edx, 1
+0x00606D60	257	49	257	missing	+0x1E	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		lea ecx, [esi + 0xa8] | -
+0x00606EA0	527	71	527	frame	+0x3	register	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	saved registers	push ebx | push ebp
+0x0060AF10	305	26	305	frame	+0x3	frame	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	saved registers	cmp byte ptr [esp + 0x10], 0 | push ebx ; xor ebx, ebx ; cmp byte ptr [esp + 0x14], bl
+0x0060E390	452	78	452	frame	+0x0	structural	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0xac | sub esp, 0xa8
+0x0060EB80	1646	53	1646	eh	+0x0	eh	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	game has a frame, rebuild none	push -1 ; mov eax, dword ptr fs:[0] ; push 0x717fed | push ecx ; fld dword ptr [esp + 0xc]
+0x0060FD30	931	49	931	frame	+0x0	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x88 | sub esp, 0x68 ; push ebx
+0x00611420	338	236	338	order	+0x66	order	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		- | mov ecx, dword ptr [esp + 0x10]
+0x0062C920	482	33	482	frame	+0x0	frame	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x98 ; push ebp ; mov ebp, ecx | sub esp, 0x50 ; push edi ; mov edi, ecx
+0x00632090	171	140	171	structural	+0x35	structural	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		mov dword ptr [esi], 0x763904 | push 0 ; push 0 ; mov dword ptr [esp + 0x18], eax
+0x00632CF0	580	31	580	frame	+0x0	structural	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x48 | sub esp, 0x18
+0x00632F70	578	49	578	frame	+0x0	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x50 | sub esp, 0x3c ; movzx eax, byte ptr [esp + 0x48] ; push ebx
+0x00637FD0	282	222	282	order	+0xB9	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		lea ecx, [esp + 8] ; mov byte ptr [esp + 0x18], 0 ; call 0xffde8b00 | -
+0x00638790	432	55	432	frame	+0x0	frame	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x64 ; push ebx | sub esp, 0x54 ; mov eax, dword ptr [esp + 0x58] ; mov edx, dword ptr [esp + 0x58]
+0x00639040	223	33	223	frame	+0x0	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	slot offsets	mov eax, dword ptr [esp + 8] | mov eax, dword ptr [esp + 0xc]
+0x00639B20	368	35	368	frame	+0x2	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	saved registers	- | push ebp
+0x0063E7C0	191	3	191	frame	+0x0	other	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4	frame against none	sub esp, 0x3c ; mov eax, dword ptr [esp + 0x40] ; mov edx, dword ptr [eax*4 + 0x82ed58] | mov eax, dword ptr [esp + 4] ; mov edx, dword ptr [eax*4]
+0x0063ED20	66	13	66	missing	+0x0	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		mov al, byte ptr [0x82f4cc] ; test al, 0x10 | test byte ptr [0], 0x10
+0x006442D0	409	44	409	missing	+0x1	missing	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4		- | mov eax, dword ptr [esp + 0xc] ; test eax, eax
+0x00649520	75	21	75	missing	+0x0	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		mov eax, dword ptr [esp + 4] ; mov ecx, eax | mov edx, dword ptr [esp + 4]
+0x0064AC70	1340	1266	1340	frame	+0x0	order	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x28 | sub esp, 0x10
+0x0064C8C0	1234	89	1234	frame	+0x0	frame	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0x40 | sub esp, 0x44
+0x0064F940	156	45	156	missing	+0x14	missing	/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4		add dword ptr [esi + 0x214], 1 | mov edx, dword ptr [esi + 0x214] ; inc edx
+0x0064FA20	1249	53	1249	frame	+0x0	other	/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4	frame size	sub esp, 0xa0 | sub esp, 0x58
