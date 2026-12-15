@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtStaticShadowGen.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtStaticShadowGen.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 7 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -530,6 +528,257 @@ Class_0065D0B0* Class_0065D0B0::sub_0065D0B0(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtStaticShadowGen::vfunc_08 (0x0065D0F0, 1499 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies render surfaces and composites a screen-sized textured quad through several blend passes, then restores rendering state.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0065D0F0.cpp --va 0x0065D0F0 --bin pc --match sub_0065D0F0@Class_0065D0F0
+// bin: pc
+// what: Copies render surfaces and composites a screen-sized textured quad through several blend passes, then restores rendering state.
+// va: 0x0065D0F0
+// tool: gemini-4 (high effort)
+// how: read
+
+extern "C" int __cdecl sub_005E1BB0(int hr);
+extern "C" float DAT_007F0A6C;
+extern "C" int DAT_007F0ADC;
+extern "C" int DAT_007F0AE0;
+
+struct ID3DResource {
+    virtual int __stdcall v00();
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual int __stdcall v0c();
+    virtual int __stdcall v10();
+    virtual int __stdcall v14();
+    virtual int __stdcall v18();
+    virtual int __stdcall v1c();
+    virtual int __stdcall v20();
+    virtual int __stdcall v24();
+    virtual int __stdcall v28();
+    virtual int __stdcall v2c();
+    virtual int __stdcall v30();
+    virtual int __stdcall v34();
+    virtual int __stdcall v38();
+    virtual int __stdcall v3c();
+    virtual int __stdcall v40();
+    virtual int __stdcall v44();
+    virtual int __stdcall GetSurfaceLevel(int level, void** ppSurface);
+};
+
+struct ID3DDevice {
+    virtual int __stdcall v00(); virtual int __stdcall v04(); virtual int __stdcall v08(); virtual int __stdcall v0c();
+    virtual int __stdcall v10(); virtual int __stdcall v14(); virtual int __stdcall v18(); virtual int __stdcall v1c();
+    virtual int __stdcall v20(); virtual int __stdcall v24(); virtual int __stdcall v28(); virtual int __stdcall v2c();
+    virtual int __stdcall v30(); virtual int __stdcall v34(); virtual int __stdcall v38(); virtual int __stdcall v3c();
+    virtual int __stdcall v40(); virtual int __stdcall v44(); virtual int __stdcall v48(); virtual int __stdcall v4c();
+    virtual int __stdcall v50(); virtual int __stdcall v54(); virtual int __stdcall v58(); virtual int __stdcall v5c();
+    virtual int __stdcall v60(); virtual int __stdcall v64(); virtual int __stdcall v68(); virtual int __stdcall v6c();
+    virtual int __stdcall v70(); virtual int __stdcall v74(); virtual int __stdcall v78(); virtual int __stdcall v7c();
+    virtual int __stdcall v80(); virtual int __stdcall v84();
+    virtual int __stdcall StretchRect(void*, int, void*, int, int); // 0x88
+    virtual int __stdcall v8c(); virtual int __stdcall v90();
+    virtual int __stdcall SetRenderTarget(int, void*); // 0x94
+    virtual int __stdcall v98(); virtual int __stdcall v9c();
+    virtual int __stdcall va0(); virtual int __stdcall va4(); virtual int __stdcall va8(); virtual int __stdcall vac();
+    virtual int __stdcall vb0(); virtual int __stdcall vb4(); virtual int __stdcall vb8(); virtual int __stdcall vbc();
+    virtual int __stdcall vc0(); virtual int __stdcall vc4(); virtual int __stdcall vc8(); virtual int __stdcall vcc();
+    virtual int __stdcall vd0(); virtual int __stdcall vd4(); virtual int __stdcall vd8(); virtual int __stdcall vdc();
+    virtual int __stdcall ve0();
+    virtual int __stdcall SetRenderState(int, int); // 0xe4
+    virtual int __stdcall ve8(); virtual int __stdcall vec();
+    virtual int __stdcall vf0(); virtual int __stdcall vf4(); virtual int __stdcall vf8(); virtual int __stdcall vfc();
+    virtual int __stdcall v100();
+    virtual int __stdcall SetTexture(int, void*); // 0x104
+    virtual int __stdcall v108();
+    virtual int __stdcall SetTextureStageState(int, int, int); // 0x10c
+    virtual int __stdcall v110();
+    virtual int __stdcall SetSamplerState(int, int, int); // 0x114
+    virtual int __stdcall v118(); virtual int __stdcall v11c();
+    virtual int __stdcall v120(); virtual int __stdcall v124(); virtual int __stdcall v128(); virtual int __stdcall v12c();
+    virtual int __stdcall v130(); virtual int __stdcall v134(); virtual int __stdcall v138(); virtual int __stdcall v13c();
+    virtual int __stdcall v140(); virtual int __stdcall v144(); virtual int __stdcall v148();
+    virtual int __stdcall DrawPrimitiveUP(int, int, const void*, int); // 0x14c
+    virtual int __stdcall v150(); virtual int __stdcall v154(); virtual int __stdcall v158(); virtual int __stdcall v15c();
+    virtual int __stdcall v160();
+    virtual int __stdcall SetFVF(int); // 0x164
+    virtual int __stdcall v168(); virtual int __stdcall v16c();
+    virtual int __stdcall SetVertexShader(int); // 0x170
+    virtual int __stdcall v174(); virtual int __stdcall v178(); virtual int __stdcall v17c();
+    virtual int __stdcall v180(); virtual int __stdcall v184(); virtual int __stdcall v188(); virtual int __stdcall v18c();
+    virtual int __stdcall v190(); virtual int __stdcall v194(); virtual int __stdcall v198(); virtual int __stdcall v19c();
+    virtual int __stdcall v1a0(); virtual int __stdcall v1a4(); virtual int __stdcall v1a8();
+    virtual int __stdcall SetPixelShader(int); // 0x1ac
+};
+
+struct Obj21C {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0c();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1c();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2c();
+    virtual void v30();
+    virtual int GetHeight();
+    virtual int GetWidth();
+
+    ID3DDevice* f04_pad[3];
+    ID3DDevice* dev;
+};
+
+struct Obj158 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c();
+    virtual void v60(); virtual void v64();
+    virtual void v68(int);
+    virtual void v6c(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7c();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8c();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9c();
+    virtual void va0(); virtual void va4(); virtual void va8(); virtual void vac();
+    virtual void vb0(); virtual void vb4(); virtual void vb8(); virtual void vbc();
+    virtual void vc0(); virtual void vc4(); virtual void vc8(); virtual void vcc();
+    virtual void vd0(); virtual void vd4(); virtual void vd8(); virtual void vdc();
+    virtual void ve0(); virtual void ve4(); virtual void ve8(); virtual void vec();
+    virtual void vf0(); virtual void vf4(); virtual void vf8(); virtual void vfc();
+    virtual void v100(int, int, int, int);
+    virtual void v104();
+    virtual void v108(int);
+    virtual void v10c();
+    virtual void v110();
+    virtual void v114();
+    virtual void v118(int);
+
+    char pad04[0x218];
+    Obj21C* f21c;
+};
+
+struct Vec4 {
+    float x, y, z, w;
+    Vec4() {}
+    Vec4(float _x, float _y, float _z, float _w) : x(_x), y(_y), z(_z), w(_w) {}
+};
+
+struct Vertex {
+    Vec4 pos;
+    float u, v;
+};
+
+struct Class_0065D0F0 {
+    void sub_0065CA20();
+    void sub_0065CCB0();
+    void sub_0065D0F0();
+
+    char pad00[0x20];
+    ID3DResource* f20;
+    char pad24[4];
+    ID3DResource* f28;
+    ID3DResource* f2c;
+    char pad30[0x128];
+    Obj158* f158;
+};
+
+void Class_0065D0F0::sub_0065D0F0() {
+    ID3DDevice* dev = f158->f21c->dev;
+    sub_0065CA20();
+    Vertex verts[4];
+    void* pSurf = 0;
+    if (f20) {
+        f20->GetSurfaceLevel(0, &pSurf);
+        sub_005E1BB0(dev->StretchRect(f2c, 0, pSurf, 0, 2));
+        ((ID3DResource*)pSurf)->Release();
+
+        verts[0].pos = Vec4(-0.5f, -0.5f, 1.0f, 1.0f);
+        verts[1].pos = Vec4((float)f158->f21c->GetWidth() - 0.5f, -0.5f, 1.0f, 1.0f);
+        verts[2].pos = Vec4(-0.5f, (float)f158->f21c->GetHeight() - 0.5f, 1.0f, 1.0f);
+        Obj21C* p21c = f158->f21c;
+        verts[3].pos = Vec4((float)p21c->GetWidth() - 0.5f, (float)p21c->GetHeight() - 0.5f, 1.0f, 1.0f);
+
+        verts[0].u = 0.0f; verts[0].v = 0.0f;
+        verts[1].u = 1.0f; verts[1].v = 0.0f;
+        verts[2].u = 0.0f; verts[2].v = 1.0f;
+        verts[3].u = 1.0f; verts[3].v = 1.0f;
+
+        dev->SetRenderState(0x16, 1);
+        dev->SetRenderState(7, 0);
+        dev->SetRenderState(0xf, 0);
+        dev->SetRenderState(0x1b, 1);
+        dev->SetRenderState(0xab, 1);
+        dev->SetRenderState(0x13, 1);
+        dev->SetRenderState(0x14, 5);
+        dev->SetTexture(0, f20);
+        dev->SetTextureStageState(0, 1, 2);
+        dev->SetTextureStageState(0, 2, 2);
+        dev->SetTextureStageState(0, 4, 2);
+        dev->SetTextureStageState(0, 5, 2);
+        dev->SetSamplerState(0, 1, 3);
+        dev->SetSamplerState(0, 2, 3);
+        dev->SetTextureStageState(0, 0xb, 0);
+        dev->SetTextureStageState(1, 1, 1);
+        dev->SetTextureStageState(1, 4, 1);
+        dev->SetSamplerState(0, 6, DAT_007F0AE0);
+        dev->SetSamplerState(0, 5, DAT_007F0ADC);
+        dev->SetTexture(1, 0);
+        dev->SetTexture(2, 0);
+        dev->SetTexture(3, 0);
+        dev->SetVertexShader(0);
+        dev->SetFVF(0x104);
+        dev->SetPixelShader(0);
+        f158->v68(2);
+        dev->DrawPrimitiveUP(5, 2, verts, 0x18);
+        f158->v100(1, 1, 1, 0);
+        dev->SetRenderTarget(0, f2c);
+        f2c->Release();
+
+        f20->GetSurfaceLevel(0, &pSurf);
+        sub_005E1BB0(dev->StretchRect(f28, 0, pSurf, 0, 2));
+        ((ID3DResource*)pSurf)->Release();
+
+        unsigned int tfactor = (unsigned int)(int)(DAT_007F0A6C * 255.0f) << 24;
+        dev->SetRenderState(0xab, 1);
+        dev->SetRenderState(0x13, 1);
+        dev->SetRenderState(0x14, 6);
+        dev->SetRenderState(0xf, 1);
+        dev->SetRenderState(0x19, 5);
+        dev->SetRenderState(0x18, 0);
+        dev->SetRenderState(0x3c, tfactor);
+        dev->SetTextureStageState(0, 4, 4);
+        dev->SetTextureStageState(0, 5, 2);
+        dev->SetTextureStageState(0, 6, 3);
+        dev->SetSamplerState(0, 6, 2);
+        dev->SetSamplerState(0, 5, 2);
+        dev->SetTexture(0, f20);
+        dev->DrawPrimitiveUP(5, 2, verts, 0x18);
+        f158->v100(0, 0, 0, 1);
+        dev->SetRenderState(0xab, 3);
+        dev->SetRenderState(0x13, 2);
+        dev->SetRenderState(0x14, 2);
+        dev->SetTextureStageState(0, 4, 2);
+        dev->SetTextureStageState(0, 5, 2);
+        dev->DrawPrimitiveUP(5, 2, verts, 0x18);
+        sub_0065CCB0();
+        dev->SetTexture(0, 0);
+        f158->v100(1, 1, 1, 1);
+        f158->v68(0);
+        f158->v108(1);
+        f158->v118(1);
+    }
+}
+
+extern "C" void __fastcall sub_0065D0F0(Class_0065D0F0* self) {
+    self->sub_0065D0F0();
 }
 
 // ============================================================================

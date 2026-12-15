@@ -128,3 +128,67 @@ def test_import_goes_through_the_portals_route_and_comments_with_the_fingerprint
 def test_the_report_says_when_the_portal_turned_the_file_down():
     assert II.report({"error": "Only maintainers can import submissions."}, {"matches": 3}).startswith(
         "The file could not be imported: Only maintainers")
+
+
+class _Reply:
+    def __init__(self, data=b"[]"):
+        self.data = data
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+    def read(self, n):
+        return self.data[:n]
+
+
+def test_the_token_goes_to_githubs_api_only_and_a_stale_one_is_dropped(monkeypatch):
+    import urllib.error
+    monkeypatch.setattr(II, "github_token", lambda: "tok")
+    seen = []
+
+    def urlopen(req, timeout):
+        auth = req.headers.get("Authorization")
+        seen.append((req.full_url, auth))
+        if auth and "stale" in req.full_url:
+            raise urllib.error.HTTPError(req.full_url, 401, "Bad credentials", {}, None)
+        return _Reply()
+    monkeypatch.setattr(II.urllib.request, "urlopen", urlopen)
+    II._get(URL)
+    II._get("https://api.github.com/repos/x/y/issues")
+    assert II._get("https://api.github.com/stale") == b"[]"
+    assert seen == [(URL, None), ("https://api.github.com/repos/x/y/issues", "Bearer tok"),
+                    ("https://api.github.com/stale", "Bearer tok"), ("https://api.github.com/stale", None)]
+
+
+def test_the_token_comes_from_the_environment_or_the_gh_sign_in(monkeypatch):
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    monkeypatch.setenv("GH_TOKEN", "from-env")
+    assert II.github_token() == "from-env"
+    monkeypatch.delenv("GH_TOKEN")
+    monkeypatch.setattr(II, "_TOKEN", {"value": None, "at": 0.0})
+    monkeypatch.setattr(II.shutil, "which", lambda name: "/usr/bin/gh")
+    ran = []
+    monkeypatch.setattr(II.subprocess, "run", lambda cmd, **kw: ran.append(cmd) or
+                        type("P", (), {"returncode": 0, "stdout": "gho_abc\n"})())
+    assert II.github_token() == "gho_abc" and II.github_token() == "gho_abc" and len(ran) == 1   # asked once
+    assert ran[0][1:] == ["auth", "token"]
+    monkeypatch.setattr(II, "_TOKEN", {"value": None, "at": 0.0})
+    monkeypatch.setattr(II.shutil, "which", lambda name: None)
+    assert II.github_token() == ""
+
+
+def test_comment_and_close_are_signed_in_writes(monkeypatch):
+    sent = []
+
+    def urlopen(req, timeout):
+        sent.append((req.get_method(), req.full_url, req.headers.get("Authorization"), json.loads(req.data)))
+        return _Reply(b"{}")
+    monkeypatch.setattr(II.urllib.request, "urlopen", urlopen)
+    II.post_comment("o/r", 401, "hello", "tok")
+    II.close_issue("o/r", 401, "tok")
+    assert sent == [("POST", "https://api.github.com/repos/o/r/issues/401/comments", "Bearer tok", {"body": "hello"}),
+                    ("PATCH", "https://api.github.com/repos/o/r/issues/401", "Bearer tok",
+                     {"state": "closed", "state_reason": "completed"})]

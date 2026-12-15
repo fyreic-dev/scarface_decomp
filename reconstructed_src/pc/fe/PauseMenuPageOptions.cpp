@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageOptions.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageOptions.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -360,5 +358,87 @@ void PauseMenuPageOptions::vfunc_62()
         m_Field68->sub_005C5320();
         sub_004A4500((int)DAT_0074C92C);
     }
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageOptions::vfunc_44 (0x005E44C0, 508 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Initializes shared settings and builds a ten-row pause-menu list with data entries and a linked selection counter.
+// ============================================================================
+// bin: pc
+// va: 0x005E44C0
+// what: Initializes shared settings and builds a ten-row pause-menu list with data entries and a linked selection counter.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" {
+ void* sub_0043CC30(const char*);
+ void* sub_0043CE20(unsigned,void*);
+ const char* sub_004C0D70(const char*,...);
+ const char* sub_00438F20(const char*);
+ __declspec(dllimport) int __cdecl atoi(const char*);
+ extern char DAT_007393E4[],DAT_00758F50[],DAT_00758F38[],DAT_00758F18[],DAT_00758EF8[],DAT_00758EDC[],DAT_00758EC0[],DAT_00758EA8[],DAT_00758E94[],DAT_00758E74[],DAT_00758E58[];
+}
+namespace Con{const char* evaluate(const char*,int,int,int,int);}
+struct Gen;
+struct Entry {void sub_005C4980();};
+struct List {
+ void sub_005C50B0(Gen*);
+ Entry* sub_0058E810(const char*);
+ void sub_005C5ED0();
+};
+struct Gen {
+ char pad[0x14];List list;
+ Gen* sub_005C60A0(void*);
+ Gen* sub_005E4330(const char*,const char*,const char*,const char*,const char*);
+ Gen* sub_005E1ED0(int);
+ Gen* sub_005C4710();
+ void sub_005C51E0(Gen*);
+ void sub_005C5320();
+ Gen* sub_005DBF70(int,int);
+ void sub_005C4CE0(const char*,const char*,Gen*);
+};
+struct PauseMenuPage {
+ char pad[0x68];Gen*f68;Gen*f6c;
+ bool ActivateElement(int);
+ bool sub_005E44C0(int);
+};
+bool PauseMenuPage::sub_005E44C0(int a){
+ if(ActivateElement(a))return true;
+ void*pool=sub_0043CC30(DAT_007393E4);
+ Gen*p=(Gen*)sub_0043CE20(0x44,pool);
+ Gen*r;
+ if(p)r=p->sub_005C60A0(pool);else r=0;
+ f68=r;
+ List* list=&r->list;
+ Con::evaluate(DAT_00758F50,0,0,0,-1);
+ int count=atoi(Con::evaluate(DAT_00758F38,0,0,0,-1));
+ for(int i=1,n=10;n;--n,++i){
+ Gen*p=(Gen*)sub_0043CE20(0x44,pool);
+ Gen*r;
+ if(p)r=p->sub_005E4330(
+ sub_00438F20(sub_004C0D70(DAT_00758EA8,i)),
+ sub_00438F20(sub_004C0D70(DAT_00758EC0,i)),
+ sub_00438F20(sub_004C0D70(DAT_00758EDC,i)),
+ sub_00438F20(sub_004C0D70(DAT_00758EF8,i)),
+ sub_00438F20(sub_004C0D70(DAT_00758F18,i)));
+ else r=0;
+ list->sub_005C50B0(r);
+ }
+ for(int i=0;i<count;++i){
+ Gen*p=(Gen*)sub_0043CE20(0xc,pool);
+ Gen*r;
+ if(p)r=p->sub_005E1ED0(i);else r=0;
+ f68->sub_005C51E0(r);
+ }
+ list->sub_0058E810(sub_00438F20(DAT_00758E94))->sub_005C4980();
+ list->sub_005C5ED0();
+ f68->sub_005C5320();
+ Gen*q=(Gen*)sub_0043CE20(0x28,pool);
+ Gen*other;
+ if(q)other=q->sub_005C4710();else other=0;
+ f6c=other;
+ f6c->sub_005C4CE0(sub_00438F20(DAT_00758E58),sub_00438F20(DAT_00758E74),f68->sub_005DBF70(10,0));
+ return false;
 }
 

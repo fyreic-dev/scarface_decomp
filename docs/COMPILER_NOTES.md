@@ -2449,6 +2449,15 @@ cases 1 to 4 is the same bytes as `if (x > 0 && x <= 4)` (compiled both ways: id
 `python portal/scripts/listing.py work/pc_XXXXXXXX.cpp` prints the compiler's own listing for the target
 function: each line of your C++ above the instructions it became, with a `*` where the game's byte differs.
 
+The starter (`agent.py packet`, `disasm_synth.synthesize_cpp`) writes three of the forms above by itself
+(15 December 2026): a `bool result` local for a bool function whose register exit is `mov al,bl` beside
+constant exits; `memset` / `memcpy` for `rep stosd` / `rep movsd` with a constant count (with the
+`stosw` / `stosb` tail); and the `/G7` control-word dance as one `(int)` conversion into a named local.
+First starter only, 150 matched PC functions below 0x00650000: 7,372 to 7,628 bytes in place, 44 to 48
+exact, none worse. All 178 matched functions with a `rep stosd`/`rep movsd`: 0 to 37 exact. Tried and
+dropped (made the sample worse): every global file-local in the first starter (that stays a later
+reading), and an early `return` in place of a `goto` to a shared `return` (the goto keeps the one exit).
+
 ### The permuter
 
 `python portal/scripts/permute.py work/pc_XXXXXXXX.cpp` tries small rewrites of a near miss and keeps whatever

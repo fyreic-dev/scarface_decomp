@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GenericWeaponHUD.cpp (12 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GenericWeaponHUD.cpp (13 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12 of 14 functions matched (85.71%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 13 of 14 functions matched (92.86%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -264,6 +264,55 @@ bool Obj_5A3AF0::SetState(bool on, bool arg2, int c)
         return false;
     }
     return true;
+}
+
+// ============================================================================
+// [VERIFIED] GenericWeaponHUD::vfunc_44 (0x005BAA00, 703 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Activates a HUD element, builds two groups of five menu entries and related controls, applies display settings, and refreshes the menu.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005BAA00.cpp --va 0x005BAA00 --bin pc --match sub_005BAA00@Obj
+// bin: pc
+// what: Activates a HUD element, builds two groups of five menu entries and related controls, applies display settings, and refreshes the menu.
+// va: 0x005BAA00
+// tool: gpt-6-astra
+// how: read
+
+extern "C" {void*sub_0043CE20(unsigned,int);int sub_00431600();int sub_0043CC30(const char*);const char*sub_004C0D70(const char*,...);void*sub_00438F20(const char*);extern const char DAT_0073DBBC[],DAT_00751D60[],DAT_0072F918[],DAT_00751D4C[],DAT_00751D38[],DAT_00751D24[],DAT_00751D10[],DAT_00751CF8[],DAT_00751CE0[],DAT_00751CC8[],DAT_00751CB0[],DAT_00751C98[],DAT_00751C84[],DAT_00751C70[];}
+namespace Con{void evaluate(const char*,int,int,int,int);}
+inline void*operator new(unsigned n,int pool){return sub_0043CE20(n,pool);}
+struct Class_005B9980{char pad[0x9c];Class_005B9980(int,void*,void*,void*,void*,void*,void*,void*,void*,void*,int);};
+struct List{char pad[0x28];void sub_005C50B0(Class_005B9980*);void sub_005C5ED0();};
+struct Class_005C60A0{char pad[0x14];List list;bool enabled;char gap[7];Class_005C60A0(int);void sub_005C5320();void*sub_005DBF70(int,int);};
+struct Class_005C4710{char pad[0x28];Class_005C4710();void sub_005C4CE0(void*,void*,void*);};
+struct Class_005C45F0{char pad[0x3e];bool active;char gap[0xd];Class_005C45F0();void sub_005C4670(int,int,int);void sub_005C4700(void*);};
+struct Widget{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void enable(bool);};
+struct HUDElement2{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual void v44();virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual void v57();virtual void v58();virtual void v59();virtual void v60();virtual void group(int);char pad[0x5c];unsigned char flags;char gap[3];int color[4];Widget*widget;char pad78[0x44];bool ActivateElement(int);};
+struct Obj:HUDElement2{Class_005C60A0*buttons[2];Class_005C4710*components[2];Class_005C45F0*special;char gapd0[0x14];int time;bool sub_005BAA00(int);void sub_005B96A0();};
+bool Obj::sub_005BAA00(int a){
+ if(HUDElement2::ActivateElement(a))return true;
+ Con::evaluate(DAT_0073DBBC,0,0,0,-1);Con::evaluate(DAT_00751D60,0,0,0,-1);
+ time=sub_00431600();int pool=sub_0043CC30(DAT_0072F918);
+ for(int i=0;i<2;++i){
+ buttons[i]=new(pool) Class_005C60A0(pool);buttons[i]->enabled=false;List*list=&buttons[i]->list;
+ for(int j=1;j-1<5;++j){
+ list->sub_005C50B0(new(pool) Class_005B9980(0,
+ sub_00438F20(sub_004C0D70(DAT_00751C98,i,j)),
+ sub_00438F20(sub_004C0D70(DAT_00751CB0,i,j)),
+ sub_00438F20(sub_004C0D70(DAT_00751CC8,i,j)),
+ sub_00438F20(sub_004C0D70(DAT_00751CE0,i,j)),
+ sub_00438F20(sub_004C0D70(DAT_00751CF8,i,j)),
+ sub_00438F20(sub_004C0D70(DAT_00751D10,i,j-1)),
+ sub_00438F20(sub_004C0D70(DAT_00751D24,i,j-1)),
+ sub_00438F20(sub_004C0D70(DAT_00751D38,i,j-1)),
+ sub_00438F20(sub_004C0D70(DAT_00751D4C,i,j)),j-1));
+ }
+ group(i);list->sub_005C5ED0();buttons[i]->sub_005C5320();
+ components[i]=new(pool) Class_005C4710();
+ components[i]->sub_005C4CE0(sub_00438F20(sub_004C0D70(DAT_00751C70,i)),sub_00438F20(sub_004C0D70(DAT_00751C84,i)),buttons[i]->sub_005DBF70(5,1));
+ }
+ flags|=1;widget->enable(false);
+ special=new(pool) Class_005C45F0();special->sub_005C4670(1,0,1);special->active=false;special->sub_005C4700(color);sub_005B96A0();return false;
 }
 
 // ============================================================================

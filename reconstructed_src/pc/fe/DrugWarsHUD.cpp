@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/DrugWarsHUD.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/DrugWarsHUD.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 10 functions matched (90.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 10 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -173,6 +171,96 @@ bool DrugWarsHUD::DeactivateElement(int a1)
     Con::evaluate("DrugWarsHUD_SetActionMap( false );", 0, 0, 0, -1);
     DAT_00827514->m_Field164 = false;
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] DrugWarsHUD::vfunc_44 (0x005B4500, 702 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Creates a four-item interface group, two buttons, and an action panel, initializes the controls, and updates shared interface flags.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005B4500.cpp --va 0x005B4500 --bin pc --match sub_005B4500@Obj
+// bin: pc
+// what: Creates a four-item interface group, two buttons, and an action panel, initializes the controls, and updates shared interface flags.
+// va: 0x005B4500
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" {
+void* sub_0043CC30(const char*);
+void* sub_0043CE20(unsigned,void*);
+const char* sub_004C0D70(const char*,...);
+const char* sub_00438F20(const char*);
+extern const char* DAT_007D4514;
+extern const char* DAT_007D4504;
+extern char DAT_0072FC64[],DAT_00750C3C[],DAT_00750C28[],DAT_00750C14[],DAT_00750C04[],DAT_00750BF0[],DAT_00750BD8[],DAT_00750BC0[],DAT_00750BA0[];
+extern char*DAT_00827508;extern char*DAT_00827514;
+}
+namespace Con{const char*evaluate(const char*,int,int,int,int);}
+struct Window{Window*sub_0043BC60(const char*,const char*,int,int,int,int,int);};
+struct Gen;
+struct Entry{void sub_005C4980();};
+struct List{
+ virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6(int);
+ void sub_005C50B0(Gen*);Entry*sub_0058E810(const char*);void sub_005C5ED0();
+};
+struct Gen{
+ char pad[20];List list;
+ Gen*sub_005C60A0(void*);
+ Gen*sub_005B0EA0(const char*,const char*,const char*,const char*,const char*);
+ Gen*sub_005B1210(int,int);
+ void sub_005C51E0(Gen*);void sub_005C5320();void select(){list.v6(0);}
+};
+struct Button {
+ virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4(float);virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11(int,int,int);virtual void v12(const char*,const char*);virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17(bool);
+ Button*sub_005A24A0();void sub_005A2750(int,int,int);
+};
+struct Panel {Panel*sub_005C45F0();void sub_005C4670(int,int,int);void sub_005C4700(void*);};
+struct HUDElement2 {char pad[0x5c];bool ActivateElement(int);};
+struct Obj:HUDElement2{
+ Window*f5c;char p60[8];int f68;Gen*f6c;char p70[8];Panel*f78;char p7c[28];Button*buttons[2];char pa0[8];Button*fa8;
+ void sub_005B2A30();void sub_005B0AF0();bool sub_005B4500(int);
+};
+bool Obj::sub_005B4500(int a){
+ DAT_00827508[0x59]|=0x20;
+ if(ActivateElement(a))return true;
+ void*pool=sub_0043CC30(DAT_007D4514);
+ Window*w=(Window*)sub_0043CE20(0x270,pool);
+ if(w)w=w->sub_0043BC60(DAT_0072FC64,DAT_007D4504,6,0,0,1,0);else w=0;
+ f5c=w;
+ Gen*p=(Gen*)sub_0043CE20(0x44,pool);
+ Gen*r;if(p)r=p->sub_005C60A0(pool);else r=0;
+ f6c=r;List*list=&r->list;
+ for(int i=1;i-1<4;++i){
+  if(list){
+   Gen*p=(Gen*)sub_0043CE20(0x68,pool);Gen*r;
+   if(p)r=p->sub_005B0EA0(sub_00438F20(sub_004C0D70(DAT_00750C28,i)),sub_00438F20(sub_004C0D70(DAT_00750C04,i)),sub_004C0D70(DAT_00750C14,i),sub_004C0D70(DAT_00750C28,i),sub_00438F20(sub_004C0D70(DAT_00750C3C,i)));else r=0;
+   list->sub_005C50B0(r);
+  }
+  Gen*q=(Gen*)sub_0043CE20(0x10,pool);Gen*v;
+  if(q)v=q->sub_005B1210(i-1,-1);else v=0;
+  f6c->sub_005C51E0(v);
+ }
+ List*list2=&f6c->list;
+ list2->sub_0058E810(sub_00438F20(DAT_00750BF0))->sub_005C4980();
+ list->sub_005C5ED0();f6c->sub_005C5320();f6c->select();
+ int i=1;
+ Button**entry=buttons;
+ for(int n=2;n;--n,++entry,++i){
+  Button*&slot=*entry;
+  Button*q=(Button*)sub_0043CE20(0x2c,pool);Button*v;
+  if(q)v=q->sub_005A24A0();else v=0;
+  slot=v;
+  slot->v12(sub_004C0D70(DAT_00750BC0,i),sub_004C0D70(DAT_00750BD8,i));
+  slot->v11(50,0,0);slot->sub_005A2750(20,20,20);
+ }
+ buttons[0]->v4(1.5f);buttons[0]->v4(1.4f);
+ sub_005B2A30();sub_005B0AF0();
+ if(fa8)fa8->v17(true);
+ Con::evaluate(DAT_00750BA0,0,0,0,-1);
+ Panel*q=(Panel*)sub_0043CE20(0x4c,pool);Panel*v;
+ if(q)v=q->sub_005C45F0();else v=0;
+ f78=v;v->sub_005C4670(1,0,0);f78->sub_005C4700(&f68);
+ DAT_00827514[0x164]=1;return false;
 }
 
 // ============================================================================

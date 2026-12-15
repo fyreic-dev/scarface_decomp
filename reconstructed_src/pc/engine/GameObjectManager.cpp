@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GameObjectManager.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GameObjectManager.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -83,6 +81,82 @@ int Class_004F03E0::sub_004F03E0(int a1, int a2)
         return 4;
     }
     return 1;
+}
+
+// ============================================================================
+// [VERIFIED] GameObjectManager::vfunc_02 (0x004F0450, 344 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Dispatches one of two handlers to selected member lists and performs related updates according to the mode and phase.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004F0450.cpp --va 0x004F0450 --bin pc --match sub_004F0450@Class_004F0450
+// bin: pc
+// what: Dispatches one of two handlers to selected member lists and performs related updates according to the mode and phase.
+// va: 0x004F0450
+// tool: claude-haiku
+// how: read
+
+struct V3 {
+    int x;
+    int y;
+    int z;
+};
+
+extern "C" V3 * __cdecl sub_005601F0(void);
+extern "C" void __cdecl sub_0059C1C0(V3);
+extern "C" void __cdecl sub_0057C0F0(int);
+void __cdecl sub_005E1BB0(...);
+
+struct Scope {
+    int pad;
+    Scope() { sub_005E1BB0(4); }
+    ~Scope() { sub_005E1BB0(); }
+};
+
+class Class_004F0450 {
+  public:
+    void sub_004F0450(int a1, int a2, int a3);
+    void sub_004EFA10(int);
+    void sub_004EFA70(int);
+    void sub_004F02D0(int, int, int);
+    void sub_004F0310(int, int, int);
+    void sub_004F0350(int);
+    char m_pad00[0xC];
+    int m_Field0C;
+    int m_Field10;
+    int m_Field14;
+    int m_Field18;
+    int m_Field1C;
+    int m_Field20;
+    int m_Field24;
+    int m_Field28;
+    int m_Field2C;
+    int m_Field30;
+    int m_Field34;
+};
+
+void Class_004F0450::sub_004F0450(int a1, int a2, int a3) {
+    Scope scope;
+    if (a2 == 128) {
+        sub_004F02D0(a1, m_Field34, 0);
+        sub_004F02D0(a1, m_Field30, 0);
+    } else if (a3 == 1) {
+        sub_004F02D0(a1, m_Field20, 0);
+        sub_004F02D0(a1, m_Field0C, 0);
+        sub_004F02D0(a1, m_Field10, 0);
+        sub_004EFA10(a1);
+        V3 v = *sub_005601F0();
+        sub_0059C1C0(v);
+        sub_004F0350(a1);
+        sub_004F02D0(a1, m_Field18, 0);
+        sub_004F02D0(a1, m_Field1C, 0);
+        sub_004F02D0(a1, m_Field28, 0);
+        sub_0057C0F0(a1);
+    } else if (a3 == 2) {
+        sub_004F0310(a1, m_Field20, 0);
+        sub_004F0310(a1, m_Field2C, 0);
+        sub_004EFA70(a1);
+        sub_004F0310(a1, m_Field1C, 0);
+    }
 }
 
 // ============================================================================

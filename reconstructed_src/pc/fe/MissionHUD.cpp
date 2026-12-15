@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/MissionHUD.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/MissionHUD.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 7 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -199,6 +197,88 @@ void MissionHUD::vfunc_04(int a1)
     m_Field70->vfunc_17(0);
     a1 = 0;
     m_Field74->vfunc_17(a1);
+}
+
+// ============================================================================
+// [VERIFIED] MissionHUD::vfunc_54 (0x005B0090, 808 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances a timed interface sequence that resolves labels, fades widgets in, waits, fades them out, and evaluates completion commands.
+// ============================================================================
+// bin: pc
+// va: 0x005B0090
+// what: Advances a timed interface sequence that resolves labels, fades widgets in, waits, fades them out, and evaluates completion commands.
+// tool: gpt-6.1-sol
+// how: read
+
+namespace Con{const char* __cdecl evaluate(const char*,int,int,int,int);}
+extern "C" bool IsNonEmptyNonExcludedName(const char*);
+extern "C" char DAT_0074FD1C[],DAT_007FCBC8[],DAT_0073E07C[],DAT_007352C0[],DAT_0074FCFC[];
+extern "C" unsigned char DAT_00827BF4;
+extern "C" float DAT_0073EAE0,DAT_0073837C,DAT_00763FFC;
+extern "C" char* sub_00676350(const char*,char*,unsigned);
+extern "C" bool sub_00677C70(char*,int,int);
+extern "C" int sub_00437550(float);
+extern "C" const char* sub_004C0D70(const char*,const char*);
+#define V(n) virtual void v##n();
+struct Widget{V(0)V(1)V(2)V(3)V(4)V(5)V(6)V(7)V(8)V(9)V(10)V(11)V(12)V(13)V(14)V(15)V(16)
+ virtual void v17(int);
+ V(18)V(19)V(20)V(21)V(22)V(23)V(24)V(25)V(26)V(27)V(28)V(29)V(30)V(31)
+ virtual void v32(int);V(33)V(34)V(35)V(36)
+ virtual void v37(bool*);V(38)
+ virtual void v39(const char*,int,int);V(40)V(41)
+ virtual const char*v42();
+};
+struct Time{int a,b;float dt;};
+struct Update{virtual void update(Time*);};
+struct Self{
+ char p0[0x50];float timer;char p1[0x60-0x54];unsigned flags;
+ Widget*a,*b,*c,*d,*e;int state;float clock;Update* update;int delay,outDur,inDur;
+ void sub_005B0090(Time*);
+};
+void Self::sub_005B0090(Time*t){
+ if(!(flags&1))return;
+ timer+=t->dt;
+ clock+=t->dt;
+ if((clock>=DAT_0073EAE0) && !DAT_00827BF4)clock=0;
+ if(update)update->update(t);
+ if(state==3){state=2;timer=0;a->v32(255);return;}
+ if(state==2){
+  bool first,second=false;d->v37(&first);e->v37(&second);
+  if(!first||!second){
+   if(!IsNonEmptyNonExcludedName(Con::evaluate(DAT_0074FD1C,0,0,0,-1)))return;
+   sub_00676350(d->v42(),DAT_007FCBC8,512);
+   if(sub_00677C70(DAT_007FCBC8,91,93)){d->v39(DAT_007FCBC8,0,0);d->v17(1);}
+   sub_00676350(e->v42(),DAT_007FCBC8,512);
+   if(sub_00677C70(DAT_007FCBC8,91,93)){e->v39(DAT_007FCBC8,0,0);e->v17(1);}
+  }
+  state=1;return;
+ }
+ if(state==1){
+  float duration=(float)inDur;
+  if(duration<=timer){state=0;timer=0;b->v32(255);c->v32(255);return;}
+  Widget*w=b;
+  int v=sub_00437550(((double)timer/duration)*DAT_0073837C);
+  w->v32(v);c->v32(v);return;
+ }
+ if(state==0){
+  if(delay>0){
+   if(!((float)delay<=timer))return;
+   state=4;
+  }
+  timer=0;return;
+ }
+ if(state==4){
+  Con::evaluate(DAT_0073E07C,0,0,0,-1);
+  float duration=(float)outDur;
+  if(duration<=timer){
+   state=5;timer=0;b->v32(0);a->v32(0);c->v32(0);
+   Con::evaluate(sub_004C0D70(DAT_0074FCFC,DAT_007352C0),0,0,0,-1);
+   return;
+  }
+  float ratio=timer/duration;
+  if(DAT_00827BF4){Widget*w=c;w->v32(sub_00437550((DAT_00763FFC-ratio)*DAT_0073837C));}
+  Widget*w=b;int v=sub_00437550((DAT_00763FFC-ratio)*DAT_0073837C);w->v32(v);a->v32(v);
+ }
 }
 
 // ============================================================================

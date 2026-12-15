@@ -169,6 +169,49 @@ def auth(body):
 
 
 IMPORT: dict = {"running": False}
+# Submissions waiting in the GitHub issues (the real portal reads them with portal/scripts/import_issues.py)
+GH_IMPORT: dict = {"running": False}
+
+
+def gh_issues() -> list:
+    return [{"number": 400 + i, "title": f"Submission: 3 new matches from Alice{i}", "user": f"Alice{i}",
+             "url": f"https://github.com/example-org/scarface_decomp/issues/{400 + i}", "files": 1}
+            for i in range(int(CONFIG.get("gh_waiting") or 0))]
+
+
+def gh_submissions() -> dict:
+    """What GET /api/github-submissions says: the waiting issues, and the import's progress. An import shows as
+    running for one poll, then finishes: each issue imported, commented on and closed with a GitHub sign-in,
+    or its comment given to paste without one."""
+    if GH_IMPORT.get("running"):
+        if GH_IMPORT.get("polls", 0) > 0:
+            GH_IMPORT.update(running=False, phase="", issues_done=GH_IMPORT["issues_total"])
+            CONFIG["gh_waiting"] = 0
+        else:
+            GH_IMPORT["polls"] = 1
+    off = CONFIG.get("gh_waiting") is None
+    return {"ok": True, "available": not off, "waiting": len(gh_issues()), "issues": gh_issues(), "checked": 1.0,
+            "checking": False, "can_comment": bool(CONFIG.get("gh_token")), "off": False,
+            "repo": "example-org/scarface_decomp", "import": dict(GH_IMPORT)}
+
+
+def gh_start_import(user: str) -> dict:
+    token = bool(CONFIG.get("gh_token"))
+    results = []
+    for i in gh_issues():
+        f = {"name": "scarface-submission.json", "status": "imported", "submitted_by": i["user"], "matches": 3,
+             "added": 2, "already": 0, "failed": 1}
+        body = f"Imported with `portal/scripts/import_issues.py`\n\n<!-- import_issues.py sha256={'0' * 64} -->"
+        if token:
+            f["commented"] = True
+        else:
+            f["comment"] = body
+        results.append(dict(i, files=[f], closed=token, close_error=""))
+    GH_IMPORT.clear()
+    GH_IMPORT.update(running=True, by=user, phase="Compiling 3 functions from Alice0 (#400)", issues_total=len(results),
+                     issues_done=0, issue=400, added=2 * len(results), results=results, error="", can_comment=token,
+                     file={"done": 1, "total": 3, "added": 1, "already": 0}, polls=0)
+    return {"ok": True, "started": True}
 
 # Game files (sounds, textures, models, videos): a fake run that takes about two seconds
 GF_KINDS = [{"id": "sounds", "label": "Sounds"}, {"id": "videos", "label": "Videos"},
@@ -400,6 +443,11 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(dict(update_info(), ok=True))
             if u.path == "/api/import-status":
                 return self._json(IMPORT)
+            if u.path == "/api/github-submissions":
+                if CONFIG.get("gh_waiting") is None:          # an older portal, or GitHub not answering
+                    return self._json({"ok": True, "available": False, "waiting": 0, "issues": [], "checked": 1.0,
+                                       "import": {"running": False}})
+                return self._json(gh_submissions())
             if u.path == "/api/game-files":
                 return self._json({"ok": True, "versions": GF_VERSIONS, "folder": "extracted/game_files",
                                    "free": 128 * 2**30, "summary": GF["summary"], "copy": GF["copy"],
@@ -623,6 +671,9 @@ class Handler(BaseHTTPRequestHandler):
                 CONFIG["cant_show"] = bool(body.get("cant_show"))
                 CONFIG["porting"] = int(body.get("porting") or 0)
                 CONFIG["update"] = str(body.get("update") or "current")      # current, behind or restart
+                CONFIG["gh_waiting"] = body.get("gh_waiting")       # None: GitHub not answering
+                CONFIG["gh_token"] = bool(body.get("gh_token"))
+                GH_IMPORT.clear(); GH_IMPORT.update(running=False)
                 CONFIG["gf_missing"] = bool(body.get("gf_missing"))
                 CONFIG["gf_interrupted"] = bool(body.get("gf_interrupted"))
                 DELAYS.update(body.get("delays", {}))
@@ -882,6 +933,14 @@ class Handler(BaseHTTPRequestHandler):
             IMPORT.update(running=False, total=len(entries), done=len(entries), added=max(0, len(entries) - 1),
                           already=0, failed=[{"symbol": "core::Bad", "reason": "4 of 12 bytes match"}] if entries else [], error="")
             return self._json({"ok": True, "started": True, "total": len(entries)})
+        if u.path == "/api/github-import":
+            user, err = auth(body)
+            if err or user != "Founder":
+                return self._json({"ok": False, "error": err or "Only maintainers can import submissions."}, 403)
+            with LOCK:
+                if GH_IMPORT.get("running"):
+                    return self._json({"ok": False, "error": "A submission is already being imported."}, 409)
+                return self._json(gh_start_import(user))
         if u.path == "/api/git-sync":
             user, err = auth(body)
             return self._json({"ok": not err, "message": "Pushed 0 files.", "error": err})

@@ -24,6 +24,9 @@ os.environ["SCARFACE_CLAIMS_URL"] = "off"
 # off in tests: their fixtures use every build. Tests of the archive, or of files made from the committed
 # registry, turn it on with the `archive_on` fixture.
 os.environ["SCARFACE_ARCHIVE"] = "off"
+# Test portals never ask GitHub for the submissions waiting in its issues (decomp_portal_server.github_import):
+# tests of it stand GitHub in themselves.
+os.environ["SCARFACE_GITHUB_ISSUES"] = "off"
 
 
 @pytest.fixture

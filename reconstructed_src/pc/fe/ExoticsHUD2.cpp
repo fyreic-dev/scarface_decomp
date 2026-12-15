@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ExoticsHUD2.cpp (25 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ExoticsHUD2.cpp (26 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 25 of 29 functions matched (86.21%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 26 of 29 functions matched (89.66%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -446,6 +446,143 @@ ExoticsHUD2* ExoticsHUD2::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] ExoticsHUD2::vfunc_44 (0x0059F760, 896 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Builds an eight-item interface with counters, labels, and action controls, refreshes its display, and initializes its state.
+// ============================================================================
+// bin: pc
+// va: 0x0059F760
+// what: Builds an eight-item interface with counters, labels, and action controls, refreshes its display, and initializes its state.
+// tool: gpt-6.1-sol
+// how: read
+
+typedef unsigned char U8;
+struct Control{
+virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4(int);
+virtual void v5();
+virtual void v6();
+virtual void v7(const char*,const char*,const char*);
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17(int);
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual void v24();
+virtual void v25();
+virtual void v26();
+virtual void v27();
+virtual void v28();
+virtual void v29();
+virtual void v30();
+virtual void v31();
+virtual void v32();
+virtual void v33();
+virtual void v34();
+virtual void v35();
+virtual void v36();
+virtual void v37();
+virtual void v38();
+virtual void v39(const char*,int,int);
+};
+struct Fader{void sub_005C4980(Control*);};
+struct Collection{void sub_005C50B0(void*);Fader*sub_0058E810();void sub_005C5ED0();};
+struct Group{char pad[0x14];Collection items;Group*sub_005C60A0(int);void sub_005C5320();int sub_005DBF70();};
+struct Config{Config*sub_0043BC60(const char*,const char*,int,int,int,int,int);};
+struct Child{Child*sub_0059E910(Control*,Control*,int,Control*,int);};
+struct Counter{Counter*sub_005C4710();void sub_005C4CE0(Control*,Control*,int,int,int);};
+struct Action{Action*sub_005C45F0();void sub_005C4670(bool,bool,bool);void sub_005C4700(int*);};
+struct Value{int sub_00430580();void sub_004310C0(int);};
+struct Label:Control{Label*sub_005A6CE0();};
+namespace Con{const char* __cdecl evaluate(const char*,bool,const char*,const char*,int);}
+extern "C"{
+int sub_0043CC30(const char*);void*sub_0043CE20(unsigned,int);
+void*sub_0049BE20(const char*);void sub_0049BF00(void*,int,unsigned,int,bool);
+const char*sub_00491A70(const char*,...);const char*sub_004C0D70(const char*,...);
+Control*sub_00438F20(const char*);
+__declspec(dllimport)int __cdecl atoi(const char*);
+int sub_00431600();Value* __stdcall sub_00430570(int,int);
+const char*sub_00437A40(int,const char*,const char*);
+extern char DAT_0072F904[];
+extern char DAT_0073E070[];
+extern char DAT_0074CF70[];
+extern char DAT_0074CE3C[];
+extern char DAT_0073DCB4[];
+extern char DAT_0072FC64[];
+extern char DAT_0074D0A8[];
+extern char DAT_0074D098[];
+extern char DAT_0074D08C[];
+extern char DAT_0074D080[];
+extern char DAT_0074D070[];
+extern char DAT_0074D060[];
+extern char DAT_0074C928[];
+extern char DAT_0074D050[];
+extern char DAT_0074D044[];
+extern char DAT_0074CF2C[];
+extern char DAT_0074D028[];
+}
+struct HUD{
+char p0[0x5c];Config* cfg;char p60[4];int f64;Group*group;Counter*counter;Action*action;
+char p74[0xa8-0x74];Control* cA8;Control*cAC;Control*cB0;Label* cB4;Label*cB8;
+char pBC[5];U8 state;
+U8 sub_005A3D20(int);void sub_0059EC10(int);void sub_0059E840();void sub_0059EE90();
+U8 sub_0059F760(int a);
+};
+U8 HUD::sub_0059F760(int a){
+ if(sub_005A3D20(a))return 1;
+ a=sub_0043CC30(DAT_0072F904);
+ sub_0049BF00(sub_0049BE20(DAT_0073E070),500,0,3,0);
+ int n=atoi(Con::evaluate(DAT_0074CF70,0,0,0,-1));
+ int max=0;
+ for(int i=0;i<n;++i){int v=atoi(sub_00491A70(DAT_0074CE3C,i));if(max<v)max=v;}
+ Config*cf=(Config*)sub_0043CE20(0x270,a);
+ cfg=cf?cf->sub_0043BC60(DAT_0072FC64,DAT_0073DCB4,max,1,0,1,0):0;
+ Group*g=(Group*)sub_0043CE20(0x44,a);
+ group=g?g->sub_005C60A0(a):0;
+ Collection*items=&group->items;
+ for(int j=1;j-1<8;++j){
+ Child*ch=(Child*)sub_0043CE20(0x44,a);
+ Child*result=ch?ch->sub_0059E910(sub_00438F20(sub_004C0D70(DAT_0074D08C,j)),sub_00438F20(sub_004C0D70(DAT_0074D098,j)),0,sub_00438F20(sub_004C0D70(DAT_0074D0A8,j)),j-1):0;
+ items->sub_005C50B0(result);
+ }
+ items->sub_0058E810()->sub_005C4980(sub_00438F20(DAT_0074D080));
+ sub_0059EC10(-1);items->sub_005C5ED0();group->sub_005C5320();
+ Counter*co=(Counter*)sub_0043CE20(0x28,a);counter=co?co->sub_005C4710():0;
+ counter->sub_005C4CE0(sub_00438F20(DAT_0074D060),sub_00438F20(DAT_0074D070),group->sub_005DBF70(),8,0);
+ Label*l=(Label*)sub_0043CE20(0x60,a);cB4=l?l->sub_005A6CE0():0;
+ cB4->v7(DAT_0074D050,DAT_0074C928,DAT_0072FC64);cB4->v4(sub_00431600());
+ l=(Label*)sub_0043CE20(0x60,a);cB8=l?l->sub_005A6CE0():0;
+ cB8->v7(DAT_0074D044,DAT_0072FC64,DAT_0072FC64);
+ int sum=0;for(int k=0;k<3;++k)sum+=sub_00430570(0x57,k)->sub_00430580();
+ cB8->v4(sum);
+ if(cA8)cA8->v17(0);
+ state=0;sub_0059E840();sub_0059EE90();
+ if(cAC)cAC->v17(0);
+ if(cB0)cB0->v39(sub_00437A40(100,DAT_0074CF2C,DAT_0072FC64),0,1);
+ Con::evaluate(DAT_0074D028,0,0,0,-1);
+ Action*ac=(Action*)sub_0043CE20(0x4c,a);action=ac?ac->sub_005C45F0():0;
+ action->sub_005C4670(1,1,0);action->sub_005C4700(&f64);
+ if(cA8)cA8->v17(0);
+ state=0;
+ sub_00430570(0x9a,0)->sub_004310C0(0);
+ return 0;
 }
 
 // ============================================================================

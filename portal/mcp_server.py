@@ -177,6 +177,23 @@ def _diff(rows: List[dict], cap: int) -> List[str]:
     return out
 
 
+FLAGS_NOTE = ("On PC the portal always tries both /G6 and /G7 (it stops early only when /G6 matches) and keeps the "
+              "better, so adding /G7 yourself changes nothing. A '// verify:' line's --flags is honoured: it replaces the "
+              "function's own flags, and /G7 is still tried when they say /G6 (so /G7 there only stops /G6 being tried).")
+
+
+def _flags(r: dict) -> dict:
+    """Which flag set gave this result, the sets the portal tried, and one line on how the choice is made."""
+    if not r.get("flags"):
+        return {}
+    out = {"flags": r["flags"]}
+    tried = [f for f in r.get("flags_tried") or [] if isinstance(f, str)]
+    if len(tried) > 1:
+        out["flags_tried"] = tried
+    out["flags_note"] = FLAGS_NOTE
+    return out
+
+
 def t_compile(a: dict) -> dict:
     tool = (a.get("tool_used") or os.environ.get("SCARFACE_TOOL") or "an AI agent through portal/mcp_server.py")[:120]
     body = dict(creds(), id=str(a["id"]), cpp_code=str(a["cpp"]), tool_used=tool)
@@ -190,6 +207,7 @@ def t_compile(a: dict) -> dict:
     total = r.get("total_bytes")
     out = {"compiled": True, "matched_bytes": r.get("matched_bytes"), "total_bytes": total,
            "result": "MATCH" if r.get("verified") or r.get("is_exact") else "not yet"}
+    out.update(_flags(r))
     if out["result"] == "MATCH":
         out["recorded"] = bool(r.get("verified"))
         out["next"] = ("Matched and recorded under the person's name on this computer. Tell them; they send it to "
@@ -245,7 +263,8 @@ TOOLS: List[Dict[str, Any]] = [
      "inputSchema": {"type": "object", "required": ["id"], "properties": {"id": {"type": "string"}}}},
     {"name": "compile", "fn": t_compile,
      "description": "Compile C++ for a claimed function with the game's compiler and compare it with the game's bytes. Says "
-                    "MATCH, or lists the differing bytes. A match is recorded under the person's name on this computer.",
+                    "MATCH, or lists the differing bytes, and which compiler flags gave the result (/G6 and /G7 are both "
+                    "always tried). A match is recorded under the person's name on this computer.",
      "inputSchema": {"type": "object", "required": ["id", "cpp"], "properties": {
          "id": {"type": "string"}, "cpp": {"type": "string", "description": "the whole C++ file"},
          "what": {"type": "string", "description": "optional: what the function does, one plain sentence"},

@@ -345,9 +345,18 @@ def test_unreachable_github_is_offline_not_an_error(pair):
 # The launcher's command
 # --------------------------------------------------------------------------- #
 
-def run_script(folder, *args):
+def free_port():
+    import socket
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+def run_script(folder, *args, port=None):
+    import os
+    env = dict(os.environ, SCARFACE_PORT=str(port or free_port()))     # no portal running, unless a test says so
     return subprocess.run([sys.executable, str(conftest.PORTAL / "scripts" / "update_portal.py"), "--root",
-                           str(folder), *args], capture_output=True, text=True)
+                           str(folder), *args], capture_output=True, text=True, env=env)
 
 
 @needs_git
@@ -448,3 +457,268 @@ def test_submit_after_the_portal_itself_changed_asks_for_a_restart(S, pair, monk
 def test_the_page_has_the_update_pill_and_button():
     html = (conftest.PORTAL / "website_kit" / "index.html").read_text(encoding="utf-8")
     assert 'id="update-pill"' in html and "function runUpdate" in html and "'/api/update'" in html
+
+
+# --------------------------------------------------------------------------- #
+# An update that fails partway (#422): nothing saved here may go missing
+# --------------------------------------------------------------------------- #
+
+class Locked:
+    """Files another program holds open, as Windows refuses them while the portal has them open: writing one,
+    or renaming or deleting onto it, fails (Errno 22 / 13). `times`: refusals before the lock clears (None:
+    never). Only this process is affected: git, run as its own program, still sees the files."""
+
+    def __init__(self, monkeypatch, folder, *names, times=None, reads=False):
+        import io
+        import os
+        self.names = {os.path.normcase(os.path.realpath(folder / n)) for n in names}
+        self.left, self.refused = times, 0
+        real_open, real_replace, real_unlink = io.open, os.replace, os.unlink
+
+        def fake_open(file, mode="r", *a, **k):
+            if (reads or any(c in mode for c in "wa+x")) and self.hit(file):
+                raise OSError(22, "Invalid argument", str(file))
+            return real_open(file, mode, *a, **k)
+
+        def fake_replace(src, dst, *a, **k):
+            if self.hit(dst):
+                raise PermissionError(13, "Access is denied", str(dst))
+            return real_replace(src, dst, *a, **k)
+
+        def fake_unlink(path, *a, **k):
+            if self.hit(path):
+                raise PermissionError(13, "Access is denied", str(path))
+            return real_unlink(path, *a, **k)
+
+        monkeypatch.setattr(io, "open", fake_open)
+        monkeypatch.setattr(os, "replace", fake_replace)
+        monkeypatch.setattr(os, "unlink", fake_unlink)
+
+    def hit(self, file) -> bool:
+        import os
+        if isinstance(file, int) or os.path.normcase(os.path.realpath(file)) not in self.names:
+            return False
+        if self.left is not None:
+            if self.left <= 0:
+                return False
+            self.left -= 1
+        self.refused += 1
+        return True
+
+    def clear(self):
+        self.left = 0
+
+
+@pytest.fixture()
+def quick(monkeypatch):
+    monkeypatch.setattr(SU, "RESTORE_WAIT", 0.0, raising=False)
+    monkeypatch.setattr(SU, "LOCK_WAIT", 0.0, raising=False)
+
+
+def unsent_work(me, up, n=32):
+    """The contributor's 32 matches not on GitHub yet (as in #422), the generated files the portal wrote from
+    them, and a GitHub that moved on, also writing docs/functions.json (identical here: a "same" file, which an
+    update restores before the registry)."""
+    reg = read(me, REG)
+    for i in range(n):
+        reg["entries"][f"pc:0x{0x100 + i:x}"] = entry(hex(0x100 + i), "xRostro")
+    write(me, REG, reg)
+    write(me, "reconstructed_src/pc/A.cpp", "// 1 match + 32 mine\n")
+    write(me, AUDIT, [{"time": "2026-12-14 23:40:00", "action": "VERIFIED", "symbol": "mine"}] + read(me, AUDIT))
+    write(me, "docs/functions.json", '{"shared": 1}\n')
+    write(up, "docs/functions.json", '{"shared": 1}\n')
+    maintainer_adds_a_match(up)
+    return {k for k in reg["entries"] if k != "pc:0x1"}
+
+
+def failing_merge(monkeypatch, then=None):
+    """`git merge --ff-only` fails (git wrote ORIG_HEAD and stopped on a file it couldn't replace)."""
+    real = SU._git
+
+    def fake(base, *args, **kw):
+        if args and args[0] == "merge":
+            if then:
+                then()
+            return 128, "error: unable to unlink old 'docs/functions.json': Invalid argument"
+        return real(base, *args, **kw)
+    monkeypatch.setattr(SU, "_git", fake)
+    return real
+
+
+@needs_git
+def test_issue_422_a_locked_file_during_put_back_does_not_lose_the_registry(pair, monkeypatch, quick):
+    hub, up, me = pair
+    mine = unsent_work(me, up)
+    before = git(me, "rev-parse", "HEAD")
+    locks = []
+    failing_merge(monkeypatch, then=lambda: locks.append(Locked(monkeypatch, me, "docs/functions.json")))
+    res = SU.update(me)                                   # must not raise
+    assert not res["ok"] and not res["updated"]
+    assert mine <= set(read(me, REG)["entries"])          # every unsent match is back
+    assert read(me, AUDIT)[0]["symbol"] == "mine"
+    assert (me / "reconstructed_src/pc/A.cpp").read_text() == "// 1 match + 32 mine\n"
+    assert git(me, "rev-parse", "HEAD") == before
+    # the file it couldn't put back is named, with where its copy is
+    assert "docs/functions.json" in res["message"] and res["backup"] and res["backup"] in res["message"]
+    assert res["failed"] == ["docs/functions.json"]
+    # once the portal lets go, the next update finishes putting it back, then updates
+    locks[0].clear()
+    monkeypatch.undo()
+    res = SU.update(me)
+    assert res["ok"] and res["updated"], res
+    assert mine | {"pc:0x3"} <= set(read(me, REG)["entries"])
+
+
+@needs_git
+def test_the_registry_is_put_back_first_and_retried_while_locked(pair, monkeypatch, quick):
+    hub, up, me = pair
+    mine = unsent_work(me, up)
+    order = []
+    real_write = getattr(SU, "_write_file", None)
+    assert real_write is not None
+
+    def spy(path, data, *a, **k):
+        order.append(str(path).replace("\\", "/").split(str(me).replace("\\", "/") + "/")[-1])
+        return real_write(path, data, *a, **k)
+    monkeypatch.setattr(SU, "_write_file", spy)
+    locks = []
+    failing_merge(monkeypatch, then=lambda: locks.append(Locked(monkeypatch, me, REG, "docs/functions.json", times=6)))
+    res = SU.update(me)
+    assert order[0] == REG
+    assert locks[0].refused == 6 and res["failed"] == []
+    assert mine <= set(read(me, REG)["entries"])
+    assert "everything is as it was" in res["message"]
+
+
+@needs_git
+def test_a_registry_that_cannot_be_put_back_is_said_loudly_and_restored_later(pair, monkeypatch, quick):
+    hub, up, me = pair
+    mine = unsent_work(me, up)
+    locks = []
+    failing_merge(monkeypatch, then=lambda: locks.append(Locked(monkeypatch, me, REG)))
+    res = SU.update(me)
+    assert not res["ok"] and REG in res["failed"]
+    assert "32 of your matches" in res["message"] and res["backup"] in res["message"]
+    assert not (mine & set(read(me, REG)["entries"]))    # really missing on disk for now ...
+    from pathlib import Path
+    assert mine <= set(json.loads((Path(res["backup"]) / REG).read_text())["entries"])   # ... and safe here
+    monkeypatch.undo()                                    # the portal closed
+    assert SU.finish_pending(me)["done"] == [REG]
+    assert mine <= set(read(me, REG)["entries"])
+
+
+@needs_git
+def test_a_restore_left_pending_merges_with_matches_recorded_since(pair, monkeypatch, quick):
+    hub, up, me = pair
+    mine = unsent_work(me, up)
+    failing_merge(monkeypatch, then=lambda: Locked(monkeypatch, me, REG))
+    SU.update(me)
+    monkeypatch.undo()
+    reg = read(me, REG)                                   # the portal ran meanwhile and saved another match
+    reg["entries"]["pc:0x999"] = entry("0x999", "xRostro")
+    write(me, REG, reg)
+    SU.finish_pending(me)
+    assert mine | {"pc:0x999"} <= set(read(me, REG)["entries"])
+
+
+@needs_git
+def test_merged_registry_that_cannot_be_written_after_the_merge_is_kept(pair, monkeypatch, quick):
+    hub, up, me = pair
+    mine = unsent_work(me, up)
+    real = SU._git
+
+    def merge_then_lock(base, *args, **kw):
+        out = real(base, *args, **kw)
+        if args and args[0] == "merge":
+            Locked(monkeypatch, me, REG)                      # the portal opened the registry just then
+        return out
+    monkeypatch.setattr(SU, "_git", merge_then_lock)
+    res = SU.update(me)
+    assert res["updated"] and not res["ok"] and res["failed"] == [REG]
+    assert "32 of your matches" in res["message"]
+    pend = res["pending"][REG]
+    assert mine | {"pc:0x3"} <= set(json.loads(open(pend, encoding="utf-8").read())["entries"])
+    monkeypatch.undo()
+    assert SU.update(me)["ok"]                            # finishes the restore first
+    assert mine | {"pc:0x3"} <= set(read(me, REG)["entries"])
+
+
+@needs_git
+def test_files_held_open_skip_the_update_and_change_nothing(pair, monkeypatch, quick):
+    hub, up, me = pair
+    mine = unsent_work(me, up)
+    before = git(me, "rev-parse", "HEAD")
+    Locked(monkeypatch, me, "reconstructed_src/pc/A.cpp")
+    res = SU.update(me)
+    assert not res["ok"] and not res["updated"] and "reconstructed_src/pc/A.cpp" in res["message"]
+    assert "Nothing was changed" in res["message"]
+    assert git(me, "rev-parse", "HEAD") == before and mine <= set(read(me, REG)["entries"])
+    assert not (me / "portal/private/update_backups").exists()
+
+
+@needs_git
+def test_files_held_open_for_a_moment_are_waited_for(pair, monkeypatch, quick):
+    hub, up, me = pair
+    mine = unsent_work(me, up)
+    Locked(monkeypatch, me, "docs/functions.json", times=3)
+    res = SU.update(me)
+    assert res["ok"] and res["updated"], res
+    assert mine | {"pc:0x3"} <= set(read(me, REG)["entries"])
+
+
+@needs_git
+def test_a_merge_that_would_drop_unsent_matches_is_refused(pair, monkeypatch):
+    hub, up, me = pair
+    mine = unsent_work(me, up)
+    before = git(me, "rev-parse", "HEAD")
+
+    def lossy(b, o, t, c):
+        out = SU.merge_registry(b, o, t, c)
+        out["entries"].pop(sorted(mine)[0])
+        return out
+    monkeypatch.setitem(SU.MERGERS, REG, (dict, lossy))
+    res = SU.update(me)
+    assert not res["ok"] and not res["updated"] and "1 of your matches" in res["message"]
+    assert git(me, "rev-parse", "HEAD") == before and mine <= set(read(me, REG)["entries"])
+
+
+@needs_git
+def test_an_error_while_files_are_set_aside_puts_them_back(pair, monkeypatch, quick):
+    hub, up, me = pair
+    mine = unsent_work(me, up)
+    real = SU._git
+
+    def boom(base, *args, **kw):
+        if args and args[0] == "merge":
+            raise OSError(22, "Invalid argument")
+        return real(base, *args, **kw)
+    monkeypatch.setattr(SU, "_git", boom)
+    res = SU.update(me)
+    assert not res["ok"] and mine <= set(read(me, REG)["entries"])
+
+
+@needs_git
+def test_update_script_will_not_update_under_a_running_portal(pair):
+    import socket
+    hub, up, me = pair
+    maintainer_adds_a_match(up)
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        s.listen()
+        p = run_script(me, port=s.getsockname()[1])
+        assert p.returncode == 1 and "portal is running" in p.stdout, p.stdout + p.stderr
+        p = run_script(me, "--startup", port=s.getsockname()[1])
+        assert p.returncode == 0 and "portal is running" in p.stdout
+    assert "pc:0x3" not in read(me, REG)["entries"]
+
+
+def test_portal_works_from_the_merged_registry_it_could_not_write(S, monkeypatch, tmp_path):
+    copy = tmp_path / "merged.json"
+    copy.write_text(json.dumps({"schema": "s", "entries": {"pc:0x2": entry("0x2", "me"), "pc:0x3": entry("0x3")}}))
+    saved = []
+    monkeypatch.setattr(S, "REGISTRY", {"entries": {"pc:0x3": entry("0x3")}})        # GitHub's, as read from disk
+    monkeypatch.setattr(S, "save_registry", lambda: saved.append(set(S.REGISTRY["entries"])))
+    monkeypatch.setattr(SU, "finish_pending", lambda *a, **k: {"done": [], "failed": [], "message": ""})
+    assert not S.use_pending_registry({"pending": {}})
+    assert S.use_pending_registry({"pending": {REG: str(copy)}})
+    assert {"pc:0x2", "pc:0x3"} <= set(S.REGISTRY["entries"]) and saved == [{"pc:0x2", "pc:0x3"}]

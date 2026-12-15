@@ -68,6 +68,7 @@ import game_assets as GA  # noqa: E402
 import web_security as WS  # noqa: E402
 sys.path.insert(0, str(PORTAL_DIR / "scripts"))
 import extract_scripts as ES  # noqa: E402
+import import_issues as II  # noqa: E402
 import registry_outputs as RO  # noqa: E402
 from registry_outputs import replace_file, temporary_for, write_outputs  # noqa: E402
 from sf_binaries import BinaryImage  # noqa: E402
@@ -1646,11 +1647,13 @@ def run_verify(t: dict, cpp_code: str, object_b64: str = "", slug: str = "") -> 
         return {"ok": False, "compiler_unavailable": True,
                 "compiler_error": f"binaries/{BINARIES[t['bin']].name} is missing, so there is nothing to compare against."}
     best: Optional[dict] = None
+    tried: List[str] = []
     for flags in flag_options(t):
         res = MV.verify_submission(cpp_code, tb, flags, t.get("match_substr", ""), fn_va=t["fva_int"],
                                    image=image_for(t["bin"]), include_dirs=[INCLUDE_DIR, RECON_DIR],
                                    known_names=known_names(t["bin"]))
         res["flags"] = flags
+        tried.append(flags)
         if not res.get("ok"):
             # A compile error or policy rejection does not depend on the flag set.
             return best or res
@@ -1661,6 +1664,7 @@ def run_verify(t: dict, cpp_code: str, object_b64: str = "", slug: str = "") -> 
             best = res
         if res["verified"]:
             break
+    best["flags_tried"] = tried                 # every flag set compiled, so a reply can say which one won
     return best
 
 
@@ -2785,7 +2789,7 @@ def _update_checker() -> None:
 
 def update_busy() -> str:
     """Background work that is writing the registry: an update waits until it has finished."""
-    if IMPORT_STATUS.get("running"):
+    if IMPORT_STATUS.get("running") or GH_IMPORT.get("running"):
         return "a submission is being imported"
     if EASY.get("running") or PS2EASY.get("running"):
         return "the easy pass is running"
@@ -2805,6 +2809,9 @@ def apply_update(base: Path = BASE_DIR) -> dict:
     with UPDATE_LOCK:
         if UPDATE["running"]:
             return {"ok": False, "updated": False, "message": "An update is already running."}
+        if GH_IMPORT.get("running"):            # started since update_busy() looked (start_github_import)
+            return {"ok": False, "updated": False, "message": "Not now: a submission is being imported. Update "
+                                                              "when it has finished."}
         UPDATE["running"] = True
     res: dict = {"ok": False, "updated": False, "message": ""}
     try:
@@ -2816,6 +2823,7 @@ def apply_update(base: Path = BASE_DIR) -> dict:
             res = SU.update(BASE_DIR, PRIVATE_DIR / "update_backups")
             if res.get("updated"):
                 load_registry()
+                use_pending_registry(res)
                 load_tasks()
                 if res.get("portal_changed"):
                     # this process still runs the old code: the generated files are written by the new one
@@ -2838,6 +2846,43 @@ def apply_update(base: Path = BASE_DIR) -> dict:
             check_for_update(fetch=False)
         except Exception:  # noqa: BLE001
             pass
+
+
+def use_pending_registry(res: dict) -> bool:
+    """The update moved the folder forward but couldn't write the merged registry (another program had it open,
+    #422): the file on disk is GitHub's, without the matches saved here. Work from the merged copy instead, so
+    nothing goes missing in the portal, and write it as soon as the file can be written."""
+    global REGISTRY
+    copy = (res.get("pending") or {}).get(SU.REGISTRY)
+    if not copy:
+        return False
+    try:
+        live = json.loads(Path(copy).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        print(f"[!] The merged registry {copy} couldn't be read: {e}")
+        return False
+    reg = dict(live)
+    entries = dict(RS.read_archive(REGISTRY_JSON) or {})
+    entries.update(live.get("entries") or {})
+    reg["entries"] = entries
+    REGISTRY = reg
+    try:
+        save_registry()
+        SU.finish_pending(BASE_DIR, PRIVATE_DIR / "update_backups")
+    except Exception as e:  # noqa: BLE001 - written with the next match, or by the next start
+        print(f"[!] The merged registry couldn't be written yet ({e}); it is kept in memory and in {copy}.")
+    return True
+
+
+def finish_pending_restore() -> None:
+    """Before the registry is read: put in place what an earlier update couldn't (portal/tools/self_update.py)."""
+    try:
+        res = SU.finish_pending(BASE_DIR, PRIVATE_DIR / "update_backups")
+    except Exception as e:  # noqa: BLE001
+        print(f"[!] Couldn't finish an earlier update's restore: {e}")
+        return
+    if res.get("message"):
+        print(("[!] " if res.get("failed") else "[*] ") + res["message"])
 
 
 def regenerate_after_update() -> None:
@@ -3118,6 +3163,184 @@ def import_submission(bundle: dict, importer: str) -> dict:
         st["error"] = f"{type(ex).__name__}: {ex}"
     finally:
         st["running"] = False
+    return st
+
+
+# =========================================================================== #
+# Submissions waiting on GitHub (portal/scripts/import_issues.py, from the dashboard)
+# =========================================================================== #
+# Contributors attach their submission file to a GitHub issue titled "Submission: ...". A maintainer's dashboard
+# shows how many are waiting and imports them all with one button: the same import as Import a submission (every
+# function compiled again, only exact matches kept), then, with a GitHub sign-in on this computer (gh auth login,
+# or GITHUB_TOKEN), a comment on each issue saying what was added, and the issue closed. Without one the page shows
+# the comment to paste. Reading the issues needs no sign-in. GitHub not answering only hides the count.
+
+GH_CHECK_SECONDS = max(60, int(float(os.environ.get("SCARFACE_ISSUE_CHECK_MINUTES", "10")) * 60))
+GH_WATCH_LOCK = threading.Lock()
+GH_WATCH: Dict[str, object] = {"available": False, "waiting": 0, "issues": [], "checked": 0.0, "checking": False,
+                               "can_comment": False}
+_GH_WATCHER: List[threading.Thread] = []
+GH_IMPORT: Dict[str, object] = {"running": False}
+
+
+def github_issues_off() -> bool:
+    return os.environ.get("SCARFACE_GITHUB_ISSUES", "").strip().lower() in ("0", "off", "no")
+
+
+def github_repo() -> str:
+    """owner/name of this checkout's GitHub repository (the one Submit your work points people to)."""
+    m = re.match(r"^https://github\.com/([\w.-]+/[\w.-]+)$", REPO_URL)
+    return m.group(1) if m else II.REPO
+
+
+def github_submissions() -> dict:
+    with GH_WATCH_LOCK:
+        return {k: (list(v) if isinstance(v, list) else v) for k, v in GH_WATCH.items()}
+
+
+def check_github_submissions() -> dict:
+    """Ask GitHub which submission issues are waiting. Anything going wrong hides the count (available False)."""
+    with GH_WATCH_LOCK:
+        GH_WATCH["checking"] = True
+    try:
+        issues = II.waiting(github_repo())
+        found = {"available": True, "waiting": len(issues), "issues": issues[:50]}
+    except Exception as e:  # noqa: BLE001 - offline, rate-limited, GitHub down: say nothing on the page
+        print(f"[!] Couldn't read the submission issues on GitHub: {type(e).__name__}: {e}")
+        found = {"available": False, "waiting": 0, "issues": []}
+    try:
+        can = bool(II.github_token())
+    except Exception:  # noqa: BLE001
+        can = False
+    with GH_WATCH_LOCK:
+        GH_WATCH.update(found, checked=time.time(), checking=False, can_comment=can)
+    return github_submissions()
+
+
+def _github_watcher() -> None:
+    while True:
+        if not GH_IMPORT.get("running"):
+            check_github_submissions()
+        time.sleep(GH_CHECK_SECONDS)
+
+
+def watch_github_submissions() -> None:
+    """Start checking (now, then every GH_CHECK_SECONDS). Started by the first maintainer's page that asks, so a
+    portal nobody imports with never asks GitHub."""
+    if github_issues_off():
+        return
+    with GH_WATCH_LOCK:
+        if _GH_WATCHER:
+            return
+        th = threading.Thread(target=_github_watcher, name="issue-check", daemon=True)
+        _GH_WATCHER.append(th)
+    th.start()
+
+
+def github_import_status() -> dict:
+    st = {k: (list(v) if isinstance(v, list) else v) for k, v in GH_IMPORT.items()}
+    if st.get("running") and IMPORT_STATUS.get("running"):
+        st["file"] = {k: IMPORT_STATUS.get(k, 0) for k in ("done", "total", "added", "already")}
+    return st
+
+
+def _github_import_fresh(user: str) -> dict:
+    return {"running": True, "by": user, "phase": "Reading the issues on GitHub", "issues_total": 0, "issues_done": 0,
+            "issue": 0, "added": 0, "results": [], "error": "", "can_comment": False, "started": time.time()}
+
+
+def start_github_import(user: str) -> dict:
+    """Start importing every waiting submission issue, as `user` (a maintainer, already checked)."""
+    with UPDATE_LOCK:                   # apply_update checks GH_IMPORT under the same lock: never both at once
+        if UPDATE["running"]:
+            return {"ok": False, "error": "The portal is updating from GitHub. Import when the update has finished."}
+        if GH_IMPORT.get("running") or IMPORT_STATUS.get("running"):
+            return {"ok": False, "error": "A submission is already being imported."}
+        GH_IMPORT.clear()
+        GH_IMPORT.update(_github_import_fresh(user))
+    threading.Thread(target=github_import, args=(user,), name="issue-import", daemon=True).start()
+    return {"ok": True, "started": True}
+
+
+def _needs_compiler(bundle: dict) -> bool:
+    return any(isinstance(bundle.get(k), dict) and bundle.get(k) for k in ("entries", "revisions"))
+
+
+def github_import(user: str) -> dict:
+    """Import the files attached to every open submission issue (import_issues.py's reading of GitHub, this
+    portal's import_submission), then comment on each issue and close it, or keep the comment for the page.
+    A file already reported on (its fingerprint is in a comment) is skipped. Progress is in GH_IMPORT."""
+    st = GH_IMPORT
+    if "results" not in st:             # called directly (not through start_github_import)
+        st.update(_github_import_fresh(user))
+    repo = github_repo()
+    try:
+        token = II.github_token()
+        st["can_comment"] = bool(token)
+        issues = [i for i in II.submission_issues(repo) if II.attachments(i.get("body") or "")]
+        st["issues_total"] = len(issues)
+        for i, issue in enumerate(issues):
+            n = int(issue["number"])
+            res: Dict[str, object] = {"number": n, "title": str(issue.get("title") or "")[:200],
+                                      "user": str((issue.get("user") or {}).get("login") or "?")[:64],
+                                      "url": str(issue.get("html_url") or f"https://github.com/{repo}/issues/{n}"),
+                                      "files": [], "closed": False, "close_error": ""}
+            st["results"].append(res)
+            st.update(issue=n, issues_done=i, phase=f"Downloading the files of #{n}")
+            finished = True             # every file of the issue is imported and reported on
+            imported = False
+            for row in II.files_in(repo, issue):
+                f: Dict[str, object] = {"name": row["name"], "status": row["status"], "why": str(row["why"])[:300]}
+                res["files"].append(f)
+                if row["status"] == "done":
+                    continue
+                if row["status"] != "new":
+                    finished = False
+                    continue
+                bundle = row["bundle"]
+                if _needs_compiler(bundle) and not MV.find_msvc71_bin():
+                    f.update(status="error", why=NO_COMPILER_HELP.split("\n")[0])
+                    finished = False
+                    continue
+                info = II.summary(bundle, REGISTRY.get("entries", {}))
+                st["phase"] = f"Compiling {info['matches']:,} functions from {info['submitted_by']} (#{n})"
+                out = dict(import_submission(bundle, user))
+                if out.get("error"):
+                    f.update(status="error", why=str(out["error"])[:300])
+                    finished = False
+                    continue
+                imported = True
+                f.update(status="imported", submitted_by=info["submitted_by"], matches=info["matches"],
+                         added=int(out.get("added") or 0), already=int(out.get("already") or 0),
+                         failed=len(out.get("failed") or []), described=int(out.get("described") or 0),
+                         named=int(out.get("named") or 0), revised=int(out.get("revised") or 0))
+                st["added"] = int(st.get("added") or 0) + int(f["added"])
+                body = II.comment_body(out, info, row["sha"])
+                if token:
+                    try:
+                        II.post_comment(repo, n, body, token)
+                        f["commented"] = True
+                        continue
+                    except (OSError, ValueError) as e:
+                        f["comment_error"] = f"GitHub didn't take the comment: {e}"
+                f["comment"] = body     # for the maintainer to paste
+                finished = False
+            if token and finished and imported:
+                try:
+                    II.close_issue(repo, n, token)
+                    res["closed"] = True
+                except (OSError, ValueError) as e:
+                    res["close_error"] = f"GitHub didn't close it: {e}"
+        st.update(issues_done=len(issues), issue=0)
+    except Exception as e:  # noqa: BLE001 - say it on the page instead of losing the thread
+        st["error"] = f"{type(e).__name__}: {e}"
+    finally:
+        st.update(running=False, phase="", finished=time.time())
+        if not github_issues_off():
+            try:
+                check_github_submissions()
+            except Exception:  # noqa: BLE001
+                pass
     return st
 
 
@@ -3857,6 +4080,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(decompme_prepare(t))
             except (ValueError, RuntimeError) as e:
                 return self._json({"ok": False, "error": str(e)}, 400)
+        if u.path == "/api/github-submissions":   # the dashboard of a signed-in maintainer asks
+            watch_github_submissions()
+            return self._json(dict(github_submissions(), ok=True, off=github_issues_off(), repo=github_repo(),
+                                   **{"import": github_import_status()}))
         if u.path == "/api/import-status":
             return self._json(dict(IMPORT_STATUS, failed=list(IMPORT_STATUS.get("failed", []))[:200]))
         if u.path == "/api/names-queue":
@@ -3965,6 +4192,7 @@ class Handler(BaseHTTPRequestHandler):
             "/api/verify": self.post_verify, "/api/fast-synthesize": self.post_synth, "/api/ai-proxy": self.post_ai,
             "/api/git-sync": self.post_git, "/api/upload-script": self.post_upload,
             "/api/submit": self.post_submit, "/api/import-submission": self.post_import,
+            "/api/github-import": self.post_github_import,
             "/api/update": self.post_update,
             "/api/decompme": self.post_decompme, "/api/easy-pass": self.post_easy_pass, "/api/ps2-easy-pass": self.post_ps2_easy_pass, "/api/ps2-probe": self.post_ps2_probe, "/api/name": self.post_name,
             "/api/game-files/start": self.post_game_files_start, "/api/game-files/stop": self.post_game_files_stop,
@@ -4757,13 +4985,27 @@ class Handler(BaseHTTPRequestHandler):
                                                       for k in ("entries", "revisions"))
         if to_compile and not MV.find_msvc71_bin():
             return self._json({"ok": False, "error": NO_COMPILER_HELP})
-        if IMPORT_STATUS.get("running"):
+        if IMPORT_STATUS.get("running") or GH_IMPORT.get("running"):
             return self._json({"ok": False, "error": "A submission is already being imported."}, 409)
+        if UPDATE.get("running"):
+            return self._json({"ok": False, "error": "The portal is updating from GitHub. Import when the update "
+                                                     "has finished."}, 409)
         n = len(bundle.get("entries") or {}) if isinstance(bundle, dict) and isinstance(bundle.get("entries"), dict) else 0
         IMPORT_STATUS.clear()
         IMPORT_STATUS.update(running=True, total=n, done=0, added=0, already=0, failed=[], error="")
         threading.Thread(target=import_submission, args=(bundle, user), name="import", daemon=True).start()
         self._json({"ok": True, "started": True, "total": n})
+
+    def post_github_import(self, body):
+        """Import every submission waiting in the GitHub issues (maintainers; the signed-in page sends the
+        handle and PIN it already has, so nothing is typed again)."""
+        user = self._auth(body)
+        if not user:
+            return
+        if user not in MAINTAINERS:
+            return self._json({"ok": False, "error": "Only maintainers can import submissions."}, 403)
+        res = start_github_import(user)
+        self._json(res, 200 if res.get("ok") else 409)
 
     def post_upload(self, body):
         from cso_dso_dtr_decompiler import verify_and_decompile_cso_dso, verify_and_decompile_dtr
@@ -4793,6 +5035,7 @@ def main() -> None:
     except ImportError:
         sys.exit("Capstone is required (function sizes, disassembly, address checks): pip install -r portal/requirements.txt")
     _migrate_legacy_auth()
+    finish_pending_restore()
     load_registry()
     GA.move_made(BASE_DIR / "binaries")
     if not GF.startup(BASE_DIR / "binaries"):

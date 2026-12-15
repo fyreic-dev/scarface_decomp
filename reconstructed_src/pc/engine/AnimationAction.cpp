@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AnimationAction.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AnimationAction.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 7 functions matched (42.86%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -41,6 +41,78 @@ public:
 bool AnimationAction::vfunc_11()
 {
     return m_Field28;
+}
+
+// ============================================================================
+// [VERIFIED] AnimationAction::vfunc_10 (0x00415340, 108 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Limits the supplied value, sends it to two linked objects, and stores the result.
+// ============================================================================
+// bin: pc
+// va: 0x00415340
+// what: Limits the supplied value, sends it to two linked objects, and stores the result.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" float DAT_00763ffc;
+extern "C" float DAT_0072f994;
+
+class Obj {
+public:
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+    virtual void s10();
+    virtual void s11();
+    virtual Obj* s12();
+    virtual void s13();
+    virtual void s14(int v);
+};
+
+class Foo {
+public:
+    void fn(float x);
+};
+
+struct Unk_00415340_1C {
+    char pad_00[0xc];  /* off 0x0 */
+    float unkC;        /* off 0xc */
+};
+
+struct Unk_00415340 {
+    char pad_00[0x1c]; /* off 0x0 */
+    void *field_1C;    /* off 0x1c */
+    void *field_20;    /* off 0x20 */
+    void *field_24;    /* off 0x24 */
+    char pad_28[0x10]; /* off 0x28 */
+    float unk38;       /* off 0x38 */
+};
+
+void Foo::fn(float x)
+{
+    Unk_00415340 *self = (Unk_00415340 *)this;
+    Unk_00415340_1C *p = (Unk_00415340_1C *)self->field_1C;
+    float v = p->unkC - DAT_00763ffc;
+    if (x < DAT_0072f994)
+        x = v;
+    else if (x > v)
+        x = v;
+    else *(volatile int*)&x=*(int*)&x;
+    Obj* a = (Obj *)self->field_24;
+    Obj* r = a->s12();
+    int xb = *(int*)&x;
+    r->s14(xb);
+    Obj* b = (Obj *)self->field_20;
+    r = b->s12();
+    r->s14(xb);
+    self->unk38 = x;
 }
 
 // ============================================================================

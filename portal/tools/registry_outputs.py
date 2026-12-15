@@ -875,6 +875,57 @@ def known_from_files(recon_dir: Path) -> Dict[str, Dict[int, dict]]:
     return out
 
 
+_LINE_BREAKS = "\n\r\x0b\x0c\x1c\x1d\x1e\x85\u2028\u2029"        # where str.splitlines() breaks a line
+_BREAK_RE = re.compile("[%s]" % re.escape(_LINE_BREAKS))
+
+
+def _line_start(text: str, pos: int) -> int:
+    """Where the line holding text[pos] starts, as str.splitlines() cuts it."""
+    width = 4096
+    while True:
+        lo = max(0, pos - width)
+        last = None
+        for last in _BREAK_RE.finditer(text, lo, pos):
+            pass
+        if last is not None:
+            return last.end()
+        if lo == 0:
+            return 0
+        width *= 4
+
+
+def known_one(recon_dir: Path, b: str, va: int) -> Optional[dict]:
+    """known_from_files(recon_dir)[b].get(va) without parsing every line: a check needs one function, and
+    reading the whole list took most of a second. The same line wins (the last one for the address)."""
+    info = BIN_INFO.get(b)
+    path = recon_dir / info[0] if info else None
+    if path is None or not path.exists():
+        return None
+    text = path.read_text(encoding="utf-8", errors="replace")
+    if FULL_LISTING not in text[:600]:
+        return None
+    starts = []
+    for m in re.finditer("%08X" % va, text, re.I):          # every line that spells the address
+        s = _line_start(text, m.start())
+        if not starts or starts[-1] != s:
+            starts.append(s)
+    found = None
+    for s in starts:
+        e = _BREAK_RE.search(text, s)
+        line = text[s:e.start() if e else len(text)]
+        t = _TODO_RE.match(line)
+        if t:
+            got, sym, size = int(t.group(1), 16), t.group(2), int(t.group(3))
+        else:
+            d = _DONE_RE.match(line)
+            if not d:
+                continue
+            got, sym, size = int(d.group(2), 16), d.group(1), int(d.group(3))
+        if got == va:
+            found = {"bin": b, "fva_int": va, "symbol": sym, "size": size}
+    return found
+
+
 def write_outputs(registry: dict, recon_dir: Path, queue: Optional[list] = None,
                   known_from: Optional[Path] = None) -> List[str]:
     """(Re)write all generated files. Returns the relative paths written. `queue`: every function of the game

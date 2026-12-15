@@ -604,6 +604,8 @@ class Cast(E):
         return self.typ
 
     def r(self, cx):
+        if self.typ == "bool" and isinstance(self.a, Var) and self.a.typ == "bool":
+            return self.a.r(cx)                      # a bool result register read as a byte: the bool itself
         return f"({ctype(self.typ)}){par(cx, self.a)}"
 
     def kids(self):
@@ -841,6 +843,16 @@ class SComment(S):
         self.text = text
 
 
+class SFill(S):
+    """`rep stosd` / `rep movsd` with a constant count: `memset(dst, byte, n)` or `memcpy(dst, src, n)`, which
+    is what the compiler expands to these (docs/COMPILER_NOTES.md, "Block copies and fills")."""
+    def __init__(self, dst: E, src: E, n: int, fill: bool):
+        self.dst, self.src, self.n, self.fill = dst, src, n, fill
+
+    def exprs(self):
+        return [self.dst, self.src]
+
+
 class SCtor(S):
     """A local object with a destructor comes to life here: `ScopedHeap local_10(6);`."""
     def __init__(self, obj: dict, name: str, args: List[E]):
@@ -1073,6 +1085,46 @@ def eh_class(game: str, ctor: Optional[int], dtor: int, real: bool = False) -> T
         # the other reading: the constructor is called as a real function, so the class is named for both
         return [], f"Class_{ctor:08X}_and_{dtor:08X}", True, aka
     return [], f"Class_{dtor:08X}", False, aka
+
+
+def mark_ftol(insns: List[Insn]) -> int:
+    """Marks (x.skip) the control-word dance `/G7` writes round an inline float-to-int conversion:
+        fnstcw [a]; movzx r, word ptr [a]; or rh, 0xC; mov [b], r; fldcw [b]; fistp [c]; .. fldcw [a]
+    leaving the `fistp` (a store of `(int)x`) and what reads its slot afterwards. Read that way the
+    conversion becomes a named local, which is the spelling that gives the inline form rather than a
+    call to `_ftol2` (docs/COMPILER_NOTES.md, "Float to int"). Returns how many dances were marked."""
+    done = 0
+    for i, x in enumerate(insns):
+        if x.mn != "fnstcw":
+            continue
+        part: List[Insn] = [x]
+        reg = None
+        loads = fistp = 0
+        for y in insns[i + 1:i + 16]:
+            if y.mn == "movzx" and reg is None and len(y.ops) == 2 and isinstance(y.ops[0], Reg) \
+                    and isinstance(y.ops[1], Mem) and y.ops[1].size == 2:
+                reg = y.ops[0].parent
+                part.append(y)
+            elif y.mn == "or" and reg and len(y.ops) == 2 and isinstance(y.ops[0], Reg) \
+                    and y.ops[0].parent == reg and y.ops[0].high and isinstance(y.ops[1], Imm) and y.ops[1].value == 0xC:
+                part.append(y)
+            elif y.mn == "mov" and reg and len(y.ops) == 2 and isinstance(y.ops[0], Mem) and isinstance(y.ops[1], Reg) \
+                    and y.ops[1].name == reg and len(part) == 3:
+                part.append(y)
+            elif y.mn == "fldcw":
+                part.append(y)
+                loads += 1
+                if loads == 2:
+                    break
+            elif y.mn in ("fistp", "fist") and loads == 1:
+                fistp += 1
+            elif y.mn in ("call", "ret", "jmp") or y.mn in JCC or y.mn == "fnstcw":
+                break
+        if len(part) == 6 and loads == 2 and fistp == 1:
+            for y in part:
+                y.skip = True
+            done += 1
+    return done
 
 
 def _is_fs0(o) -> bool:
@@ -1569,6 +1621,40 @@ class Lifter:
                 dead = True
 
     # ---- register helpers ----
+    def do_fill(self, x: Insn) -> bool:
+        """`mov ecx, N; rep stosd` (eax a constant) or `mov ecx, N; rep movsd`, with the `stosw` / `stosb`
+        (`movsw` / `movsb`) tail that follows: one memset / memcpy of the whole size."""
+        fill = x.mn == "rep stosd"
+        cnt = self.get_reg(Reg("ecx"))
+        if not isinstance(cnt, Num) or cnt.v <= 0:
+            return False
+        val = self.get_reg(Reg("eax")) if fill else self.get_reg(Reg("esi"))
+        if fill and isinstance(val, Bin) and val.op == "|" and isinstance(val.b, Num) and val.b.v & 0xFFFFFFFF == 0xFFFFFFFF:
+            val = Num(-1)                        # `or eax, -1`: the compiler's way of loading -1
+        if fill and not isinstance(val, Num):
+            return False
+        dst = self.get_reg(Reg("edi"))
+        if isinstance(dst, Unknown) or isinstance(val, Unknown):
+            return False
+        n = 4 * cnt.v
+        k = self.insns.index(x) + 1
+        for tail, size in (("stosw" if fill else "movsw", 2), ("stosb" if fill else "movsb", 1)):
+            if k < len(self.insns) and self.insns[k].mn == tail:
+                self.insns[k].skip = True
+                n += size
+                k += 1
+        if fill:
+            v = val.v & 0xFFFFFFFF
+            if v != (v & 0xFF) * 0x01010101:
+                return False                     # not one byte spread over the dword: no memset gives it
+            val = Num(v & 0xFF)
+        self.stmts.append(SFill(dst, val, n, fill))
+        self.uses_string_h = True
+        for r in ("ecx", "edi") + (() if fill else ("esi",)):
+            if r not in self.vars:
+                self.reg[r] = None
+        return True
+
     def set_reg(self, r: str, val: E) -> None:
         if r == "esp":
             return
@@ -1835,6 +1921,8 @@ class Lifter:
         mn, ops = x.mn, x.ops
         if getattr(x, "skip", False):
             return True
+        if mn in ("rep stosd", "rep movsd"):
+            return self.do_fill(x)
         if not x.ok:
             return False
         if mn in ("nop", "int3", "align", "fnop"):
@@ -3630,6 +3718,12 @@ class Renderer:
                 for st in calls:
                     st.rhs.d.value.callee.ret_hint = "bool"
                 return "bool", False
+        flag_regs = bool_result_registers(lf, vals) if lf.ret_width == 1 and ones else {}
+        if flag_regs:
+            # `mov al, bl` beside `xor al, al` / `mov al, 1` exits: a `bool result` local kept in a
+            # callee-saved register (docs/COMPILER_NOTES.md, "Which exits return `mov al,bl`")
+            lf.bool_regs = flag_regs
+            return "bool", False
         if lf.ret_width == 4 and vals and all(isinstance(v, Cmp) for v in vals):
             for v in vals:                                       # xor eax, eax; setcc al: an int, 0 or 1
                 v.explicit = True
@@ -3643,6 +3737,52 @@ class Renderer:
         if ts and ts <= {"float"}:
             return "float", False
         return "int", False
+
+
+def bool_result_registers(lf, vals) -> Dict[str, str]:
+    """The callee-saved registers (as `r_ebx` names) that a bool function returns through `mov al, bl`, when
+    every value the register is given is 0 or 1 (or a comparison) and every other returned value is a 0/1
+    constant: the game's `bool result = false; .. result = true; .. return result;`. Empty when that is not so.
+    Each register maps to the name it is written under (`result` when there is one); its uses are renamed and
+    retyped bool here."""
+    def reg_of(v):
+        if isinstance(v, Cast) and v.typ in ("uchar", "char", "bool"):
+            v = v.a
+        return v.name if isinstance(v, Var) else None
+    regs = {reg_of(v) for v in vals if not isinstance(v, Num)}
+    if not regs or None in regs or not regs <= {"r_ebx", "r_esi", "r_edi", "r_ebp"}:
+        return {}
+    sets: Dict[str, List[S]] = {r: [] for r in regs}
+
+    def find(ss):
+        for st in ss:
+            if isinstance(st, SAssign) and isinstance(st.lhs, Var) and st.lhs.name in sets:
+                sets[st.lhs.name].append(st)
+            if isinstance(st, SBlock):
+                find(st.body)
+                find(st.other)
+    find(lf.stmts)
+    for ss in sets.values():
+        if not ss or any(st.op != "=" or not (isinstance(st.rhs, Num) and st.rhs.v in (0, 1) or isinstance(st.rhs, Cmp))
+                         for st in ss):
+            return {}
+
+    names = {r: ("result" if len(regs) == 1 else r) for r in regs}
+
+    def retype(ss):
+        for st in ss:
+            for e0 in st.exprs():
+                for e in walk(e0):
+                    if isinstance(e, Var) and e.name in regs:
+                        e.typ = "bool"
+                        e.name = names[e.name]
+                    if isinstance(e, Cast) and e.typ in ("uchar", "char") and reg_of(e) in regs:
+                        e.typ = "bool"
+            if isinstance(st, SBlock):
+                retype(st.body)
+                retype(st.other)
+    retype(lf.stmts)
+    return names
 
 
 def result_width(insns) -> int:
@@ -3957,6 +4097,7 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
     insns = parse_disasm(disasm)
     insns = jump_tables(insns, target, va)
     attach_relocs(insns, target, va, relocs)
+    mark_ftol(insns)
     lf = Lifter(symbol, va, target, insns)
     lf.flip_value = flip_value
     lf.pass_this = pass_this
@@ -3978,6 +4119,8 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
         lf.has_value = False
         lf.thiscall = lf.is_method
     text = render(lf, symbol, va_label, len(target))
+    if getattr(lf, "uses_string_h", False) and "#include <string.h>" not in text:
+        text = with_include(text, "#include <string.h>")
     if any(o.get("kind") == "static" for o in (lf.eh or {}).get("objects") or []):
         text = static_locals(text, lf.game)
     return frame_pointer(target, string_calls(new_expressions(zero_constants(erase_loops(text)))))
@@ -3995,13 +4138,16 @@ def zero_constants(cpp: str) -> str:
         if not one:
             continue
         cpp = cpp[:one.start()] + cpp[one.end():]
-        cpp = re.sub(r"^([ \t]*int [^;\n]*)\b%s\b(, )?" % r, lambda m: m.group(1) if m.group(2) else
+        cpp = re.sub(r"^([ \t]*%s [^;\n]*)\b%s\b(, )?" % (_DECL_TYPE, r), lambda m: m.group(1) if m.group(2) else
                      m.group(1).rstrip(", "), cpp, count=1, flags=re.M)
         cpp = re.sub(r"\(+\s*(?:unsigned\s+)?(?:char|short|int)\s*\)\s*%s\b\)?" % r,
                      lambda m: "0" if m.group(0).count("(") == m.group(0).count(")") else "0)", cpp)
         cpp = re.sub(r"\b%s\b" % r, "0", cpp)
-        cpp = re.sub(r"^[ \t]*int\s*;\n\n?", "", cpp, flags=re.M)
+        cpp = re.sub(r"^[ \t]*%s\s*;\n\n?" % _DECL_TYPE, "", cpp, flags=re.M)
     return cpp
+
+
+_DECL_TYPE = r"(?:unsigned (?:char|short)|int|bool)"   # the types the starter declares register variables with
 
 
 _ERASE = re.compile(
@@ -4143,14 +4289,19 @@ _STRCPY = re.compile(
     r"[ \t]*(?P=S) \+= 1;\n[ \t]*(?P=D) \+= 1;\n[ \t]*\} while \((?P=T)\);\n")
 
 
+def with_include(cpp: str, line: str) -> str:
+    """cpp with an #include line put after its leading comment block."""
+    return line + "\n\n" + cpp if not cpp.startswith("//") else re.sub(
+        r"\A((?://[^\n]*\n)+\n?)", lambda m: m.group(1) + line + "\n\n", cpp, count=1)
+
+
 def string_calls(cpp: str) -> str:
     """The compiler's own strlen / strcpy loops (it expands the <string.h> functions itself): written as the
     calls, they compile to the same loops; written as loops, to other code (0x0048AAE0)."""
     out = _STRLEN.sub(lambda m: f"{m['i']}{m['P']} = strlen((const char*)({m['S']}));\n", cpp)
     out = _STRCPY.sub(lambda m: f"{m['i']}strcpy((char*){m['D']}, (const char*){m['S']});\n", out)
     if out != cpp and "#include <string.h>" not in out:
-        out = "#include <string.h>\n\n" + out if not out.startswith("//") else re.sub(
-            r"\A((?://[^\n]*\n)+\n?)", lambda m: m.group(1) + "#include <string.h>\n\n", out, count=1)
+        out = with_include(out, "#include <string.h>")
     return out
 
 
@@ -4740,6 +4891,9 @@ def render_body(lf: Lifter, stmts: List[S], rt: str) -> List[str]:
         if r == "eax" and getattr(lf, "eax_bool", False):
             add_decl("bool", "r_eax")
             continue
+        if "r_" + r in getattr(lf, "bool_regs", {}):
+            add_decl("bool", lf.bool_regs["r_" + r])
+            continue
         add_decl({2: "ushort", 1: "uchar"}.get(narrow.get(r, 4), "int"), "r_" + r)
 
     def collect_defs(ss):
@@ -4818,6 +4972,14 @@ def render_body(lf: Lifter, stmts: List[S], rt: str) -> List[str]:
                     lines.append(f"{ind}return {conv(lf, v, rt)};")
             elif isinstance(s, SComment):
                 lines.append(f"{ind}// {s.text}")
+            elif isinstance(s, SFill):
+                def pointer(e):                  # a value typed float elsewhere still converts
+                    return f"(void*)(int){par(lf, e)}" if e.t(lf) in ("float", "double") else conv(lf, e, "ptr:void")
+                if s.fill:
+                    v = s.src.v & 0xFF
+                    lines.append(f"{ind}memset({pointer(s.dst)}, {'-1' if v == 0xFF else hexnum(v)}, {s.n});")
+                else:
+                    lines.append(f"{ind}memcpy({pointer(s.dst)}, {pointer(s.src)}, {s.n});")
             elif isinstance(s, SCase):
                 if s.values is None:
                     lines.append(f"{ind[:-4]}default:")

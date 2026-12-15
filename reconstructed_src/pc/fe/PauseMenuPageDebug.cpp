@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageDebug.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageDebug.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -294,5 +292,79 @@ void PauseMenuPageDebug::vfunc_62()
         m_Field68->sub_005C5320();
         return;
     }
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageDebug::vfunc_44 (0x005E3080, 444 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Builds an eight-row pause-menu list with data entries and a counter linked to its selection.
+// ============================================================================
+// bin: pc
+// va: 0x005E3080
+// what: Builds an eight-row pause-menu list with data entries and a counter linked to its selection.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" char DAT_007393E4[],DAT_00758570[],DAT_00758558[],DAT_00758540[],DAT_00758528[],DAT_00758510[],DAT_007584F4[],DAT_007584DC[];
+extern "C" void* __cdecl sub_0043CC30(const char*);
+extern "C" void* __cdecl sub_0043CE20(unsigned,void*);
+extern "C" const char* __cdecl sub_004C0D70(const char*,...);
+extern "C" const char* __cdecl sub_00438F20(const char*);
+extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+namespace Con { const char* __cdecl evaluate(const char*,bool,bool,bool,int); }
+struct Class_005E2FD0 {
+ Class_005E2FD0* Constructor(const char*,const char*,const char*);
+ Class_005E2FD0* sub_005E1ED0(int);
+ Class_005E2FD0* sub_005C4710();
+ void sub_005C4980();
+ void sub_005C4CE0(const char*,const char*,Class_005E2FD0*);
+};
+typedef Class_005E2FD0 Item;
+struct Items {
+ void sub_005C50B0(Item*);
+ Item* sub_0058E810(const char*);
+ void sub_005C5ED0();
+};
+struct Menu {
+ char pad[20]; Items items;
+ Menu* sub_005C60A0(void*);
+ void sub_005C51E0(Item*);
+ void sub_005C5320();
+ Item* sub_005DBF70(int,int);
+};
+struct PauseMenuPage { bool ActivateElement(int); };
+struct Page:PauseMenuPage {
+ char pad[104];Menu* menu;Item* item;
+ bool sub_005E3080(int);
+};
+bool Page::sub_005E3080(int a) {
+ if(PauseMenuPage::ActivateElement(a)) return true;
+ void* heap=sub_0043CC30(DAT_007393E4);
+ Menu* m=(Menu*)sub_0043CE20(68,heap);
+ if(m) m=m->sub_005C60A0(heap); else m=0;
+ menu=m;
+ Items* items=&m->items;
+ int count=atoi(Con::evaluate(DAT_00758570,0,0,0,-1));
+ int i=1,remaining=8;
+ do {
+ Item* row=(Item*)sub_0043CE20(68,heap);
+ if(row) row=row->Constructor(sub_00438F20(sub_004C0D70(DAT_00758528,i)),sub_00438F20(sub_004C0D70(DAT_00758540,i)),sub_00438F20(sub_004C0D70(DAT_00758558,i)));
+ else row=0;
+ items->sub_005C50B0(row);
+ ++i;
+ }while(--remaining);
+ for(int j=0;j<count;++j) {
+ Item* x=(Item*)sub_0043CE20(12,heap);
+ if(x)x=x->sub_005E1ED0(j);else x=0;
+ menu->sub_005C51E0(x);
+ }
+ items->sub_0058E810(sub_00438F20(DAT_00758510))->sub_005C4980();
+ items->sub_005C5ED0();
+ menu->sub_005C5320();
+ Item* x=(Item*)sub_0043CE20(40,heap);
+ if(x)x=x->sub_005C4710();else x=0;
+ item=x;
+ item->sub_005C4CE0(sub_00438F20(DAT_007584DC),sub_00438F20(DAT_007584F4),menu->sub_005DBF70(8,0));
+ return false;
 }
 

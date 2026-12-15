@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ViceCopHUD.cpp (12 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ViceCopHUD.cpp (13 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12 of 13 functions matched (92.31%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 13 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -207,6 +205,157 @@ void ViceCopHUD::vfunc_01() {
         obj = (Object *)((Unk_005B1460 *)this)->unk18;
         obj->vfunc_03(0, (int)DAT_0074FDA4);
     }
+}
+
+// ============================================================================
+// [VERIFIED] ViceCopHUD::vfunc_44 (0x005B4AF0, 803 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Creates a two-item interface with paired value bindings, initializes its count display and action panel, and applies mode-specific controls.
+// ============================================================================
+// bin: pc
+// va: 0x005B4AF0
+// what: Creates a two-item interface with paired value bindings, initializes its count display and action panel, and applies mode-specific controls.
+// tool: gpt-6-astra
+// how: read
+
+struct Widget;
+struct Button;
+struct Binding;
+struct List {
+ void sub_005C50B0(Button*);
+ Widget* sub_0058E810(Widget*);
+ void sub_005C5ED0();
+};
+struct Group {
+ char pad[20];List list;char p15[0x27];bool flag;
+ Group* sub_005C60A0(int);
+ void sub_005C51E0(Binding*);
+ void sub_005C5320();
+};
+struct Button {Button* sub_005B37C0(Widget*,Widget*,Widget*,const char*,Widget*,Widget*,Widget*);};
+struct Binding {Binding* sub_005B16D0(void*,void*);};
+struct Menu {Menu* sub_005C45F0();void sub_005C4670(int,bool,int);void sub_005C4700(int*);};
+struct Token {void* sub_00430580();};
+struct Widget {
+virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17(int);
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual void v24();
+virtual void v25();
+virtual void v26();
+virtual void v27();
+virtual void v28();
+virtual void v29();
+virtual void v30();
+virtual void v31();
+virtual void v32();
+virtual void v33();
+virtual void v34();
+virtual void v35();
+virtual void v36();
+virtual void v37();
+virtual void v38();
+virtual void v39(const char*,int,int);
+void sub_005C4980();
+};
+extern "C" {
+extern char* DAT_00827508;extern char* DAT_00827514;extern int DAT_007D4514;
+int sub_0043CC30(int);
+void* sub_0043CE20(int,int);
+const char* sub_004C0D70(const char*,...);
+Widget* sub_00438F20(const char*);
+Token* __stdcall sub_00430570(int,int);
+unsigned sub_00431600();
+const char* sub_00437A40(unsigned,const char*,const char*);
+void sub_00491A70(const char*,const char*);
+extern const char DAT_00750D54[],DAT_00750D44[],DAT_00750D34[],DAT_00750D20[],DAT_00750D10[],DAT_00750CFC[],DAT_00750CE8[],DAT_00750CD8[],DAT_0072FC64[],DAT_0074C928[],DAT_0073BB10[],DAT_007352C0[],DAT_00750CB0[],DAT_00750C98[],DAT_00750C84[],DAT_00750C78[];
+}
+struct HUDElement2 {bool ActivateElement(int);};
+struct Unk_005B4AF0 {
+ char pad_00[0x68];   /* off 0x0 */
+ int unk68;           /* off 0x68 */
+ Widget* unk6C;       /* off 0x6C */
+ char pad_70[4];      /* off 0x70 */
+ unsigned unk74;      /* off 0x74 */
+ unsigned unk78;      /* off 0x78 */
+ bool unk7C;          /* off 0x7C */
+ char pad_7D[3];      /* off 0x7D */
+ Group* unk80;        /* off 0x80 */
+ Menu* unk84;         /* off 0x84 */
+ bool sub_005B4AF0(int);
+};
+bool Unk_005B4AF0::sub_005B4AF0(int arg0) {
+ if(!unk7C)DAT_00827508[0x59]|=0x20;
+ if(((HUDElement2*)this)->ActivateElement(arg0))return true;
+ int pool=sub_0043CC30(DAT_007D4514);
+ Group* p=(Group*)sub_0043CE20(0x44,pool);
+ unk80=p?p->sub_005C60A0(pool):0;
+ unk80->flag=false;
+ List* list=&unk80->list;
+ int index=1;
+ for(int n=2;n;--n,++index) {
+  if(list) {
+   Button* b=(Button*)sub_0043CE20(0x50,pool);
+   Button* result;
+   if(b) result=b->sub_005B37C0(
+    sub_00438F20(sub_004C0D70(DAT_00750CE8,index)),
+    sub_00438F20(sub_004C0D70(DAT_00750CFC,index)),
+    sub_00438F20(sub_004C0D70(DAT_00750D10,index)),
+    sub_004C0D70(DAT_00750D20,index),
+    sub_00438F20(sub_004C0D70(DAT_00750D34,index)),
+    sub_00438F20(sub_004C0D70(DAT_00750D44,index)),
+    sub_00438F20(sub_004C0D70(DAT_00750D54,index)));
+   else result=0;
+   list->sub_005C50B0(result);
+  }
+ }
+ void* value20=sub_00430570(0x20,0)->sub_00430580();
+ void* value22=sub_00430570(0x22,0)->sub_00430580();
+ void* value21=sub_00430570(0x21,0)->sub_00430580();
+ void* value23=sub_00430570(0x23,0)->sub_00430580();
+ Binding* bind=(Binding*)sub_0043CE20(0x18,pool);
+ unk80->sub_005C51E0(bind?bind->sub_005B16D0(value20,value21):0);
+ bind=(Binding*)sub_0043CE20(0x18,pool);
+ unk80->sub_005C51E0(bind?bind->sub_005B16D0(value22,value23):0);
+ List* list2=&unk80->list;
+ list2->sub_0058E810(sub_00438F20(DAT_00750CD8))->sub_005C4980();
+ list->sub_005C5ED0();
+ unk80->sub_005C5320();
+ unsigned now=sub_00431600();
+ unk74=now;unk78=now;
+ if(unk6C)unk6C->v39(sub_00437A40(now,DAT_0074C928,DAT_0072FC64),0,1);
+ unk80->sub_005C5320();
+ sub_00491A70(DAT_00750CB0,unk7C?DAT_0073BB10:DAT_007352C0);
+ Menu* menu=(Menu*)sub_0043CE20(0x4c,pool);
+ unk84=menu?menu->sub_005C45F0():0;
+ unk84->sub_005C4670(1,unk7C!=0,0);
+ unk84->sub_005C4700(&unk68);
+ Widget* widget0=sub_00438F20(DAT_00750C98);
+ Widget* widget1=sub_00438F20(DAT_00750C84);
+ if(unk7C){widget0->v17(0);widget1->v39(DAT_00750C78,0,0);}
+ DAT_00827514[0x164]=1;
+ return false;
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageHome.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageHome.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -152,5 +152,52 @@ extern "C" void __fastcall sub_005E34A0(char* value, int unused)
     ((C_004310c0*)(int)sub_00430570(209, value2, 0))->sub_004310C0();
     ((C_005e3370*)(int)value)->sub_005E3370();
     return;
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageHome::vfunc_44 (0x005E3610, 739 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Activates a pause-menu page, builds and filters its entries, updates labels and controls, restores the selection, and refreshes the page.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005E3610.cpp --va 0x005E3610 --bin pc --match sub_005E3610@Obj
+// bin: pc
+// what: Activates a pause-menu page, builds and filters its entries, updates labels and controls, restores the selection, and refreshes the page.
+// va: 0x005E3610
+// tool: gpt-6-astra
+// how: read
+
+struct Widget{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void enable(bool);virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void text(const char*,int,int);};
+struct Class_005E34D0{char p[0x38];Class_005E34D0(Widget*,Widget*);};
+struct Class_005E3430{char p[12];Class_005E3430(int);};
+struct Button{void sub_005C4980();};
+struct List{char p[0x14];int selected;char tail[0x10];void sub_005C50B0(Class_005E34D0*);Button*sub_0058E810(Widget*);void sub_005C5ED0();};
+struct Selected{int a,b,id;};
+struct GroupView{virtual void v0();virtual void v1();virtual void v2();virtual void move(int,const char*);virtual void v4();virtual void v5();virtual void v6();virtual Selected*selected();};
+struct Class_005C60A0{char p[0x14];List list;char pad[8];Class_005C60A0(int);void sub_005C51E0(Class_005E3430*);void sub_005C5320();__forceinline int selectedId(){return list.selected;}};
+struct Command{void sub_004310C0();};
+extern "C" {int sub_0043CC30(const char*);Widget*sub_00438F20(const char*);const char*sub_004C0D70(const char*,...);void*sub_0043CE20(unsigned,int);bool IsNonEmptyNonExcludedName(const char*);Command*__stdcall sub_00430570(int,int,int);extern bool DAT_00822C02;extern char DAT_007393E4[],DAT_007587F0[],DAT_007587DC[],DAT_007587C8[],DAT_007587B4[],DAT_007587A0[],DAT_0075878C[],DAT_00758778[],DAT_00758768[],DAT_00758758[],DAT_00758744[],DAT_00758734[],DAT_00758720[],DAT_00758588[];}
+namespace Con{const char*evaluate(const char*,int,int,int,int);}
+inline void*operator new(unsigned n,int pool){return sub_0043CE20(n,pool);}
+struct PauseMenuPage{char p[0x68];bool ActivateElement(int);};
+struct Obj:PauseMenuPage{Class_005C60A0*group;char pad[0x10];int selection;Widget*a,*b,*c,*d;bool sub_005E3610(int);void sub_005E3370();};
+bool Obj::sub_005E3610(int arg){
+ if(PauseMenuPage::ActivateElement(arg))return true;
+ int pool=sub_0043CC30(DAT_007393E4);
+ d=sub_00438F20(DAT_007587F0);d->enable(true);
+ a=sub_00438F20(DAT_007587DC);a->enable(false);
+ b=sub_00438F20(DAT_007587C8);b->enable(false);
+ c=sub_00438F20(DAT_007587B4);c->enable(false);
+ group=new(pool)Class_005C60A0(pool);List*list=&group->list;
+ int excluded=0;if(!IsNonEmptyNonExcludedName(Con::evaluate(DAT_007587A0,0,0,0,-1)))excluded=1;
+ for(int i=0;i<8;i++){int j=i+1;Widget*label=sub_00438F20(sub_004C0D70(DAT_0075878C,j));list->sub_005C50B0(new(pool)Class_005E34D0(sub_00438F20(sub_004C0D70(DAT_00758778,j)),label));
+ if(DAT_00822C02&&label){if(i==0)label->text(DAT_00758768,0,0);else if(i==1)label->text(DAT_00758758,0,0);}
+ }
+ short hidden=(short)excluded;
+ for(int i=0;i<8-hidden;i++){if(!DAT_00822C02||i==3||i==4)group->sub_005C51E0(new(pool)Class_005E3430(i));}
+ if(hidden>0&&!DAT_00822C02){group->sub_005C51E0(new(pool)Class_005E3430(10));Widget*w=sub_00438F20(DAT_00758744);if(w)w->text(DAT_00758734,0,0);}
+ list->sub_0058E810(sub_00438F20(DAT_00758720))->sub_005C4980();list->sub_005C5ED0();group->sub_005C5320();
+ if(!selection)sub_00430570(0xd1,group->selectedId(),0)->sub_004310C0();
+ Selected*s=((GroupView*)group)->selected();while(s){if(s->id==selection)break;((GroupView*)group)->move(1,DAT_00758588);s=((GroupView*)group)->selected();}
+ sub_005E3370();return false;
 }
 

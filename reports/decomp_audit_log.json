@@ -1,5 +1,53 @@
 [
   {
+    "time": "2026-12-15 00:19:52",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "120 function(s) submitted by Dnb4ever",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
+    "time": "2026-12-15 00:16:25",
+    "user": "dnb4ever",
+    "action": "VERIFIED",
+    "symbol": "1 look-alike(s) of sub_00475760",
+    "va": "PC 0x00475760",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-15 00:16:21",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "6 function(s) submitted by xRostro",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
+    "time": "2026-12-14 22:46:27",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "27 function(s) submitted by xRostro",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
+    "time": "2026-12-14 22:44:33",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "267 function(s) submitted by Dnb4ever",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
+    "time": "2026-12-14 22:42:25",
+    "user": "dnb4ever",
+    "action": "VERIFIED",
+    "symbol": "1 look-alike(s) of sub_006AD170",
+    "va": "PC 0x006AD170",
+    "bytes": "same code, own addresses"
+  },
+  {
     "time": "2026-12-14 21:47:47",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1950,53 +1998,5 @@
     "symbol": "AIActionTreeCreatingTask::vfunc_32",
     "va": "PC 0x0050F140",
     "bytes": "82/82 B"
-  },
-  {
-    "time": "2026-12-14 17:25:14",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0050DED0",
-    "va": "PC 0x0050DED0",
-    "bytes": "160/160 B"
-  },
-  {
-    "time": "2026-12-14 17:25:12",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0050B7E0",
-    "va": "PC 0x0050B7E0",
-    "bytes": "125/125 B"
-  },
-  {
-    "time": "2026-12-14 17:25:10",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00509F40",
-    "va": "PC 0x00509F40",
-    "bytes": "117/117 B"
-  },
-  {
-    "time": "2026-12-14 17:25:09",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_004FF860",
-    "va": "PC 0x004FF860",
-    "bytes": "64/64 B"
-  },
-  {
-    "time": "2026-12-14 17:25:08",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_004FE970",
-    "va": "PC 0x004FE970",
-    "bytes": "105/105 B"
-  },
-  {
-    "time": "2026-12-14 17:25:07",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "CheckOutToeToHead::vfunc_07",
-    "va": "PC 0x004F8BE0",
-    "bytes": "186/186 B"
   }
 ]
