@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AnimationLoaderObject.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AnimationLoaderObject.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -59,6 +57,93 @@ AnimationLoaderObject* AnimationLoaderObject::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] AnimationLoaderObject::vfunc_04 (0x0056DAD0, 245 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Initializes the object, creates a tracked resource slot and callback, submits its numbered text properties, and releases the resource.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0056DAD0.cpp --va 0x0056DAD0 --bin pc --match sub_0056DAD0@Obj
+// bin: pc
+// what: Initializes the object, creates a tracked resource slot and callback, submits its numbered text properties, and releases the resource.
+// va: 0x0056DAD0
+// tool: gemini-4 (high effort)
+// how: read
+
+struct Obj;
+
+struct Pool {
+    int m_00;
+    Obj** cur;
+    Obj** end;
+    void Push(Obj* o);
+};
+
+struct Mgr2 {
+    int m_00;
+    int sub_004F1D90();
+};
+
+struct Obj {
+    char pad_00[0x20];
+    unsigned short m_20;
+    char pad_22[2];
+    char m_24;
+    void sub_004444D0(int a);
+    char* sub_00444310(char* buf, int n);
+    void sub_0056DAD0(int arg);
+};
+
+inline void Pool::Push(Obj* o) {
+    Obj** old = cur;
+    if (old < end) {
+        cur = old + 1;
+        if (old) *old = o;
+    }
+}
+
+extern "C" Mgr2* DAT_00822c18;
+extern "C" Pool* DAT_0082591c;
+extern "C" int DAT_007cf2a8;
+extern "C" int DAT_007cf2ac;
+extern "C" char DAT_007361c0;
+extern "C" char DAT_00747740;
+extern "C" char DAT_007fcdc8;
+extern "C" int (*DAT_0072f200)(char*, const char*, int);
+extern "C" int sub_0047E700(int);
+extern "C" int sub_0047F040(int, const char*, int);
+extern "C" int sub_004B4400();
+extern "C" unsigned short sub_0047FCE0(int, int, int);
+extern "C" void sub_0047F3C0(unsigned short, void*, int);
+extern "C" void sub_0047FD90(unsigned short, char*);
+extern "C" void sub_004801D0(unsigned short);
+extern "C" void sub_0056DA30();
+
+void Obj::sub_0056DAD0(int arg) {
+    this->sub_004444D0(arg);
+    int v = DAT_00822c18->sub_004F1D90();
+    if (sub_0047E700(v) == 0) {
+        sub_0047F040(v, &DAT_007361c0, 0x80);
+    }
+    int r = sub_004B4400();
+    unsigned short w = sub_0047FCE0(DAT_007cf2a8, DAT_007cf2ac, r);
+    sub_0047F3C0(w, (void*)sub_0056DA30, 0);
+    this->m_20 = w;
+    DAT_0082591c->Push(this);
+    int (*fmt)(char*, const char*, int) = DAT_0072f200;
+    int i = 0;
+    char* buf = &DAT_007fcdc8;
+    fmt(buf, &DAT_00747740, i);
+    char* p = this->sub_00444310(buf, i);
+    while (p && *p) {
+        sub_0047FD90(w, p);
+        i++;
+        fmt(buf, &DAT_00747740, i);
+        p = this->sub_00444310(buf, 0);
+    }
+    this->m_24 = 0;
+    sub_004801D0(w);
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_BumpReflex.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_BumpReflex.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -152,6 +152,52 @@ public:
 void AITask_BumpReflex::vfunc_47()
 {
     sub_0052FCC0();
+}
+
+// ============================================================================
+// [VERIFIED] AITask_BumpReflex::vfunc_48 (0x0052FE20, 317 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Builds a named stimulus action combined with a condition wait, delay, and follow-up stimulus, then submits the composed action.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0052FE20.cpp --va 0x0052FE20 --bin pc --match sub_0052FE20@Self
+// bin: pc
+// what: Builds a named stimulus action combined with a condition wait, delay, and follow-up stimulus, then submits the composed action.
+// va: 0x0052FE20
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" char DAT_00743064[],DAT_00743054[];
+struct Class_006EBBD0{char data[12];~Class_006EBBD0();};
+typedef Class_006EBBD0 Str;
+struct Root{Str first;int c;Str second;char pad[12];int flag;};
+extern "C" Root sub_0049BB10(const char*) throw(...);
+struct Ctx{char p[16];int f10;};
+struct Part{int sub_0050C210();int sub_0050C1F0(int);};
+struct H{int v;H(){}H(const H&h):v(h.v){}~H(){}};
+struct Owner{
+ int sub_0052B210(Root*,const char*,int,int);int sub_00529EB0();int sub_00529590(int,int);
+ int sub_0052A840(H);int sub_00529BE0(int);int sub_00529C70(int,int);int sub_00529600(int,int,int);int sub_005296A0(int,int,int);int sub_00529F10(int,float,int);
+};
+extern "C" H sub_0052E8D0(Ctx*,int,float);
+extern "C" float sub_005709E0();
+struct Self{
+ char pad[0x5c];Part part; Ctx* sub_0050D6B0();int sub_0052FE20(Owner*);int compute(Owner*,int);
+};
+__forceinline int Self::compute(Owner*owner,int r){
+ int a=owner->sub_0052A840(sub_0052E8D0(sub_0050D6B0(),part.sub_0050C210(),0.15f));
+ int b=owner->sub_00529BE0(200);
+ int c=sub_0050D6B0()->f10;
+ int d=owner->sub_00529C70(c,part.sub_0050C1F0(23));
+ int e=owner->sub_00529600(a,b,d);
+ return owner->sub_005296A0(r,e,2);
+}
+int Self::sub_0052FE20(Owner*owner){
+ Part*p=&part;
+ Root name=sub_0049BB10(DAT_00743064);
+ name.flag=1;
+ int n=owner->sub_0052B210(&name,DAT_00743054,100,1);
+ int r=owner->sub_00529590(n,owner->sub_00529EB0());
+ return owner->sub_00529F10(p->sub_0050C210(),sub_005709E0(),compute(owner,r));
 }
 
 // ============================================================================
