@@ -1,0 +1,326 @@
+{
+ "schema": "scarface_descriptions_v1",
+ "by": "GPT-6 Astra for fyreic",
+ "descriptions": {
+  "pc:0x0058D010": {
+   "what": "Looks up the given handle and its stored handle, passes one to the other, clears two settings on it and sets a third, and returns true.",
+   "how": "read"
+  },
+  "pc:0x00496680": {
+   "what": "Registers the script types for numbers, text, booleans and 2D/3D points with their get and set handlers.",
+   "how": "read"
+  },
+  "pc:0x0057CAB0": {
+   "what": "If this character is flagged, checks whether its stored value is in a sorted list and logs its other stored value either way.",
+   "how": "read"
+  },
+  "pc:0x00492210": {
+   "what": "Queues a command in the named or global namespace with a packed value, the command name and its arguments.",
+   "how": "read"
+  },
+  "pc:0x00526E00": {
+   "what": "Registers script methods for pose animation control and for an AI task's weight and execution.",
+   "how": "read"
+  },
+  "pc:0x00492150": {
+   "what": "Queues a command in the named or global namespace, packing two values with the command name and its arguments.",
+   "how": "read"
+  },
+  "pc:0x0056B420": {
+   "what": "Attaches the NIS camera to an object using the position, values and flag parsed from the script arguments.",
+   "how": "read"
+  },
+  "pc:0x004C00C0": {
+   "what": "Registers the script vector functions for distance, dot product, normalizing, length, adding, subtracting and scaling.",
+   "how": "read"
+  },
+  "pc:0x0043AB50": {
+   "what": "Links the FEObject class into the script namespaces and registers the textbible-key check as a script function.",
+   "how": "read"
+  },
+  "pc:0x005A38A0": {
+   "what": "Runs the base game-over HUD handling and, when its flag is set, stores a looked-up text index for itself and registers itself in the text pool.",
+   "how": "read"
+  },
+  "pc:0x004F52C0": {
+   "what": "Registers the script functions that query and switch traffic, spawn objects, templates and mission/event loading.",
+   "how": "read"
+  },
+  "pc:0x0056B3B0": {
+   "what": "Sets the NIS camera's target object from the position, values and flag parsed from the script arguments.",
+   "how": "read"
+  },
+  "pc:0x006319C0": {
+   "what": "Registers a trigger volume's persisted fields and its script methods for enabling and checking whether the trigger is enabled.",
+   "how": "read"
+  },
+  "pc:0x006F8560": {
+   "what": "Reads a play-track sequence event's values and track name from the audio data, returning whether the read succeeded.",
+   "how": "read"
+  },
+  "pc:0x0058E6B0": {
+   "what": "Updates a global value from its handled object, processes that object, applies the given target and updates a linked sub-object.",
+   "how": "read"
+  },
+  "pc:0x006F81B0": {
+   "what": "Reads a stop-track sequence event's values and track name from the audio data, returning whether the read succeeded.",
+   "how": "read"
+  },
+  "pc:0x0057D4D0": {
+   "what": "Initialises the decision tree from its first argument, sets two registers and enables capabilities 1 and 4 to 10.",
+   "how": "read"
+  },
+  "pc:0x004923F0": {
+   "what": "Looks up a script command by name in its namespace and executes it with the given arguments, returning empty text if not found.",
+   "how": "read"
+  },
+  "pc:0x005DFC60": {
+   "what": "Registers the mission script fields for state, title, description, music sequence and tape-player missions, plus its two methods.",
+   "how": "read"
+  },
+  "pc:0x00589D10": {
+   "what": "Registers script methods for initializing the object and for when it is killed.",
+   "how": "read"
+  },
+  "pc:0x00443E90": {
+   "what": "Creates a 16-byte object, a 6000-slot table and two memory pools if they are not already created, and returns true.",
+   "how": "read"
+  },
+  "pc:0x0058A110": {
+   "what": "Registers the script fields for maximum follow distance, standard react distance and intimidated duration, plus Initialize and OnKilled.",
+   "how": "read"
+  },
+  "pc:0x005F0350": {
+   "what": "Registers the Poi script class with its type, max distance, provoke and charm counts and provoke and charm names.",
+   "how": "read"
+  },
+  "pc:0x006363A0": {
+   "what": "Registers the OnStateCreated script method for wheeled vehicles and for characters.",
+   "how": "read"
+  },
+  "pc:0x005D9730": {
+   "what": "Shows a contextual action dialog with the script text, optional button, name and number, and returns its identifier.",
+   "how": "read"
+  },
+  "pc:0x00527210": {
+   "what": "Registers the script methods that set an activity's interact method and its initial fight node and animation state.",
+   "how": "read"
+  },
+  "pc:0x006021C0": {
+   "what": "Registers the cop spawn script methods that set visibility level, heat level and the visibility-heat spawn count.",
+   "how": "read"
+  },
+  "pc:0x005CC170": {
+   "what": "Creates a HUD screen-effects object when its first argument is set and frees it when clear, unless the base handling already succeeded.",
+   "how": "read"
+  },
+  "pc:0x00589FB0": {
+   "what": "Registers the script Initialize, Terminate, OnKilled and command-sequence methods and the follow-Tony-distance setter.",
+   "how": "read"
+  },
+  "pc:0x00589E30": {
+   "what": "Registers the script Initialize, Terminate, state-created/destroyed and OnKilled methods, plus creating the criminal-deal Defcon module.",
+   "how": "read"
+  },
+  "pc:0x0041FD00": {
+   "what": "Registers the script functions for setting collision surface types and adding collision behaviour groups and the world.",
+   "how": "read"
+  },
+  "pc:0x005B23E0": {
+   "what": "When the checked conditions and map activation allow it, clears a map flag, marks this object ready and opens a system dialog.",
+   "how": "read"
+  },
+  "pc:0x0072B5F0": {
+   "what": "Initialises the shader chunk table mapping PSCE, BLMD, ATST and ACMP keys to their setter functions.",
+   "how": "read"
+  },
+  "pc:0x0059C710": {
+   "what": "Registers the script fire methods and functions for starting and stopping fire, setting its source, and the fire-object pool.",
+   "how": "read"
+  },
+  "pc:0x005272D0": {
+   "what": "Registers the attract-point group methods that set key activation on the nearest of the type and desire-suppression time ranges.",
+   "how": "read"
+  },
+  "pc:0x0042AFE0": {
+   "what": "Passes two values from its linked objects and a position-based pointer to its collision configuration routine.",
+   "how": "read"
+  },
+  "pc:0x0063B6A0": {
+   "what": "Runs the base driving-rewards handling and clamps or rescales its stored reward values.",
+   "how": "read"
+  },
+  "pc:0x00416E30": {
+   "what": "Depending on its mode, stores the active object's state handle or a looked-up object and reports success for that mode.",
+   "how": "read"
+  },
+  "pc:0x0072B690": {
+   "what": "Initialises the vehicle shader chunk table mapping PSSZ, PSSA, PSSB, PSCA, PSCB, PSCC and PSCS keys to their setters.",
+   "how": "read"
+  },
+  "pc:0x004F2760": {
+   "what": "When its two checked values match, runs a console command, makes two game-heap calls, sets state 2 and may update a level flag.",
+   "how": "read"
+  },
+  "pc:0x004679C0": {
+   "what": "Skips the remaining chunks in the current stream entry and clears its flag when finished.",
+   "how": "read"
+  },
+  "pc:0x005FDEA0": {
+   "what": "Removes its matching entry from the shared spawn-object list and deletes that entry object.",
+   "how": "read"
+  },
+  "pc:0x005D0E80": {
+   "what": "Script command that advances the business HUD counter for mode 2 or 3 and runs its update.",
+   "how": "read"
+  },
+  "pc:0x006F7F40": {
+   "what": "Destroys the audio sequence expression event and frees it when the delete flag is set.",
+   "how": "read"
+  },
+  "pc:0x005E4D80": {
+   "what": "On the rewards page, state 1 runs the base page action and state 2 stores the selection, switches controls, and plays a sound.",
+   "how": "read"
+  },
+  "pc:0x006F7D90": {
+   "what": "Destroys the wait-for-beat sequence event and frees it when the delete flag is set.",
+   "how": "read"
+  },
+  "pc:0x0042B030": {
+   "what": "Links the two objects found on the collision object and applies the scaled distance response between them, returning false.",
+   "how": "read"
+  },
+  "pc:0x0053DA10": {
+   "what": "Appends a new item for the current group, recording it as the group's first item when it is the first, if enabled and space remains.",
+   "how": "read"
+  },
+  "pc:0x00672740": {
+   "what": "Destroys the compressed quaternion rotation channel and frees it when the delete flag is set.",
+   "how": "read"
+  },
+  "pc:0x005D9540": {
+   "what": "Script command that passes an optional flag to hide the subtitle overlay and reset its slots.",
+   "how": "read"
+  },
+  "pc:0x005B8040": {
+   "what": "Deactivates the mansion HUD element, clearing its linked controls and effect, unless the base element is still active.",
+   "how": "read"
+  },
+  "pc:0x004B9980": {
+   "what": "Runs the base step, then allocates and initializes the file bank's item and stores it.",
+   "how": "read"
+  },
+  "pc:0x00493960": {
+   "what": "Script command that returns the first string with the word at the given index replaced by the third argument.",
+   "how": "read"
+  },
+  "pc:0x0068C6C0": {
+   "what": "Destroys the pure3d image, freeing its held object, and frees the object itself when requested.",
+   "how": "read"
+  },
+  "pc:0x006F7480": {
+   "what": "Reads a sequence condition event from the stream, including its container items and condition string, returning success.",
+   "how": "read"
+  },
+  "pc:0x00608A10": {
+   "what": "Script command that sets whether the state prop object has highest priority for the culler, on by default.",
+   "how": "read"
+  },
+  "pc:0x006F7940": {
+   "what": "Destroys the audio sequence wait event and frees it when the delete flag is set.",
+   "how": "read"
+  },
+  "pc:0x006F6970": {
+   "what": "Destroys the nested-track sequence event and frees it when the delete flag is set.",
+   "how": "read"
+  },
+  "pc:0x0061CBF0": {
+   "what": "Runs the vehicle physics template step, then updates the helicopter's scaled physics values and angle settings.",
+   "how": "read"
+  },
+  "pc:0x00632830": {
+   "what": "Runs the active vehicle update, then updates the airplane's sub-object and forwards its data to the related object.",
+   "how": "read"
+  },
+  "pc:0x005554E0": {
+   "what": "Sets the looked-up traffic car's mode to 2, sets a flag, resets two fields, and updates its stored value.",
+   "how": "read"
+  },
+  "pc:0x005C07F0": {
+   "what": "Script command that toggles the mission HUD widget and its effect according to its flag argument.",
+   "how": "read"
+  },
+  "pc:0x0066F030": {
+   "what": "Destroys the animation group, emptying its channels, and frees it when the delete flag is set.",
+   "how": "read"
+  },
+  "pc:0x00672770": {
+   "what": "Destroys the compressed quaternion 3 rotation channel and frees it when the delete flag is set.",
+   "how": "read"
+  },
+  "pc:0x0067C060": {
+   "what": "Switches to this object's heap, clears matching entries in its manager, then restores the previous heap.",
+   "how": "read"
+  },
+  "pc:0x0049A3A0": {
+   "what": "Script command that sets or clears the point-of-interest conversation-complete status bit from its arguments.",
+   "how": "read"
+  },
+  "pc:0x00437880": {
+   "what": "Script command that turns slow-motion updating on or off from its text argument.",
+   "how": "read"
+  },
+  "pc:0x00491A30": {
+   "what": "Adds a typed function registration to the global namespace using the given arguments.",
+   "how": "read"
+  },
+  "pc:0x00563FF0": {
+   "what": "While rage is on, shakes the character camera by adding a random full-strength horizontal and vertical offset.",
+   "how": "read"
+  },
+  "pc:0x00564150": {
+   "what": "On entering or leaving sniping it turns the camera by the sniper offset, and while sniping with a still stick it adds a small random aim drift.",
+   "how": "read"
+  },
+  "pc:0x004F40B0": {
+   "what": "Script command that restarts the opening sequence transition according to its flag argument.",
+   "how": "read"
+  },
+  "pc:0x006FACD0": {
+   "what": "Reads an or-logic sequence event from the stream, including its value and container items, returning success.",
+   "how": "read"
+  },
+  "pc:0x005C2540": {
+   "what": "Saves the distance bubble's four values into a new restore record and hands it to the HUD manager.",
+   "how": "read"
+  },
+  "pc:0x0053DAE0": {
+   "what": "Allocates the next slot object for the current entry, recording it as that entry's first slot when needed.",
+   "how": "read"
+  },
+  "pc:0x005D37E0": {
+   "what": "Script command that, by its flag, activates and resets the shared menu modes or selects the shutdown path.",
+   "how": "read"
+  },
+  "pc:0x006726E0": {
+   "what": "Destroys the compressed quaternion 8 rotation channel and frees it when the delete flag is set.",
+   "how": "read"
+  },
+  "pc:0x00672710": {
+   "what": "Destroys the compressed quaternion 6 rotation channel and frees it when the delete flag is set.",
+   "how": "read"
+  },
+  "pc:0x00675240": {
+   "what": "Destroys the frontend pure3d object, cleaning up its polygon, and frees it when requested.",
+   "how": "read"
+  },
+  "pc:0x00635270": {
+   "what": "Script command that sets whether NPCs can steal the vehicle object from its flag argument.",
+   "how": "read"
+  },
+  "pc:0x0068C9C0": {
+   "what": "Destroys the image loader, deleting its texture loader if present, and frees it when requested.",
+   "how": "read"
+  }
+ }
+}
