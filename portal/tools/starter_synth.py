@@ -781,6 +781,68 @@ class NewExpr(Call):
     atomic = False
 
 
+class DynCast(E):
+    """`dynamic_cast<Target*>(src)`: the compiler's call to ___RTDynamicCast (0x007027CC) with the
+    cast's own pushes, which only comes out in the game's order when the source object is a named
+    local of its own statement before the cast (issue #435 section 3.4)."""
+    impure = True
+    atomic = True
+
+    def __init__(self, src: E, source: str, target: str):
+        self.src, self.source, self.target = src, source, target
+
+    def t(self, cx):
+        return "ptr:" + self.target
+
+    def r(self, cx):
+        return f"dynamic_cast<{self.target}*>({conv(cx, self.src, 'ptr:' + self.source)})"
+
+    def kids(self):
+        return (self.src,)
+
+
+def _rtti_class(game: str, desc_va: Optional[int]) -> Optional[str]:
+    """The qualified class name (`audio::SeqEvent`) a type descriptor at desc_va names, read from
+    the descriptor's decorated name at desc_va+8 in the game file (`.?AVSeqEvent@audio@@`, or
+    `.?AU` for a struct): the scopes after the first `@` are the namespaces, last one outermost.
+    None when the name cannot be read or is a template (its mangling this cannot write safely)."""
+    if game != "pc" or desc_va is None:
+        return None
+    raw = game_bytes(game, desc_va + 8, 256)
+    if not raw:
+        return None
+    text = raw.split(b"\x00")[0].decode("ascii", "replace")
+    if not (text.startswith(".?AV") or text.startswith(".?AU")) or not text.endswith("@@"):
+        return None
+    body = text[4:-2]
+    if "$" in body or "<" in body:
+        return None
+    parts = body.split("@")
+    if not parts or not all(_ID.match(p) for p in parts):
+        return None
+    if any(p in ("class", "struct", "union", "enum", "int", "void", "char", "bool", "float",
+                 "double", "long", "short", "unsigned", "signed", "const") for p in parts):
+        return None
+    return "::".join(reversed(parts))
+
+
+def _descriptor_va(e: E) -> Optional[int]:
+    """The address a pushed type-descriptor argument names (DAT_XXXXXXXX, or the bare immediate),
+    unwrapping a cast or a temporary that holds it."""
+    while isinstance(e, Cast):
+        e = e.a
+    if isinstance(e, Temp) and not e.d.inline:
+        return _descriptor_va(e.d.value)
+    sym = getattr(e, "sym", None)
+    if isinstance(sym, str):
+        m = re.fullmatch(r"DAT_([0-9A-Fa-f]{8})", sym)
+        if m:
+            return int(m.group(1), 16)
+    if isinstance(e, Num):
+        return e.v & 0xFFFFFFFF
+    return None
+
+
 # --------------------------------------------------------------------------- #
 # Statements
 # --------------------------------------------------------------------------- #
@@ -1290,6 +1352,7 @@ class Lifter:
         self.base_vt_inline = False             # a destructor that ends by storing the base's vtable
         self.sub_calls = 0                      # constructor / destructor calls of bases and members so far
         self.ctor_members: Set[int] = set()     # members read as constructed in the initializer list
+        self.dyn_types: Dict[str, Optional[str]] = {}   # dynamic_cast classes: qualified name -> its base, or None
 
     # ---- bookkeeping used while rendering ----
     def note(self, text: str) -> None:
@@ -2962,6 +3025,86 @@ class Lifter:
         at = self.index.get(x.off, 0)
         return any(k < at for k in self.ecx_explicit_at)
 
+    def _known_zero(self, e: E) -> bool:
+        """True when e is provably the constant 0 here: a literal 0, or a register variable whose last
+        assignment in straight-line code was `r_x = 0` (the `push eax` of a cast whose vfdelta and
+        isReference arguments the compiler knew were 0, 0x0049B960)."""
+        while isinstance(e, Cast):
+            e = e.a
+        if isinstance(e, Num):
+            return e.v == 0
+        if isinstance(e, Temp):
+            return self._known_zero(e.d.value)
+        if isinstance(e, Var):
+            for st in reversed(self.stmts):
+                if isinstance(st, (SLabel, SBlock, SGoto, SRet)):
+                    return False
+                if isinstance(st, SAssign) and isinstance(st.lhs, Var) and st.lhs.name == e.name:
+                    return st.op == "=" and self._known_zero(st.rhs)
+            return False
+        return False
+
+    def _fresh_found(self) -> str:
+        used = set(self.locals) | {s.name for s in self.stmts if isinstance(s, SDef)} \
+            | {"r_" + r for r in self.vars} | {f"a{k}" for k in self.arg_types} | set(self.globals)
+        name, n = "found", 2
+        while name in used:
+            name, n = f"found{n}", n + 1
+        return name
+
+    def _dyn_cast(self, args: List[E]) -> Optional[DynCast]:
+        """A call to ___RTDynamicCast (0x007027CC) as `dynamic_cast<Target*>(source)`, or None to leave
+        the raw call: the five arguments are (ptr, vfdelta 0, source descriptor, target descriptor,
+        isReference 0), the class names read from the descriptors the pushes name. The source object
+        is made a named local of its own statement before the cast (the look-up that produced it
+        keeps its own statement too), which is what makes the compiler push the cast's arguments
+        after the look-up, as the game does, instead of before it (issue #435 section 3.4)."""
+        if getattr(self, "game", "") != "pc" or len(args) != 5:
+            return None
+        # vfdelta and isReference are the compiler's own constants: a literal (0, or a constant
+        # adjustment), a provable 0, or a register reused for its constant 0 (`push eax` after the
+        # loop guard left eax 0, 0x0049B960). A reference cast pushes a literal 1 instead.
+        def const_slot(e: E) -> bool:
+            while isinstance(e, Cast):
+                e = e.a
+            return isinstance(e, Var) or self._known_zero(e)
+
+        if not const_slot(args[4]):
+            return None                          # a reference cast (isReference 1) is a different shape
+        if not const_slot(args[1]) and not isinstance(args[1], Num):
+            return None
+        source = _rtti_class("pc", _descriptor_va(args[2]))
+        target = _rtti_class("pc", _descriptor_va(args[3]))
+        if source is None or target is None or source == target:
+            return None
+        own = "::".join(self.names["ns"] + [self.names["cls"]]) if self.is_method and self.names["cls"] else ""
+        if own and (source == own or target == own):
+            return None                          # the function's own class is declared elsewhere, without this base
+        for q in (source, target):
+            leaf = q.split("::")[-1]
+            if leaf in self.structs or leaf in self.eh_types \
+                    or re.fullmatch(r"Object\d*|Field[0-9A-F]{2}", leaf):
+                return None                      # already declared another way (or a name the lifter itself
+                                                 # invents for a helper struct): a second declaration would not compile
+        if target in self.dyn_types and self.dyn_types[target] != source:
+            return None                          # one target class, one base to declare it by
+        if self.dyn_types.get(source) == target:
+            return None                          # a cycle: A cast to B and B cast to A in one function
+        src = args[0]
+        if isinstance(src, Temp):
+            src.d.keep = True                    # its own statement, before the cast: not inlined into it
+            if isinstance(src.d.value, Call):
+                src.d.name = self._fresh_found()
+        elif isinstance(src, (Var, Arg, This, Local, FieldAddr, GlobAddr)):
+            pass                                 # already a named value of its own statement
+        else:
+            src = self.define(src)               # a loaded element, a sum: give it its own statement first
+            src.d.keep = True
+            src.d.name = self._fresh_found()
+        self.dyn_types.setdefault(source, None)
+        self.dyn_types.setdefault(target, source)
+        return DynCast(src, source, target)
+
     def do_call(self, x: Insn, tail: bool = False) -> bool:
         op = x.ops[0] if x.ops else None
         shape = callee_shape(getattr(self, "game", ""), x.ext) if getattr(self, "use_shapes", False) and x.ext else None
@@ -2973,6 +3116,10 @@ class Lifter:
             caller_pops = False
         else:
             args, caller_pops = self.args_for_call(x)
+        expr: Optional[E] = None
+        if not tail and x.ext and isinstance(op, Imm) \
+                and (x.ext == "sub_007027CC" or x.ext.lstrip("_") == "RTDynamicCast"):
+            expr = self._dyn_cast(args)          # section 3.4: a dynamic_cast, not a raw call
         convn = "cdecl" if caller_pops or not args else "stdcall"
         if shape and not shape["member"] and tail:
             convn = shape["conv"]
@@ -2993,15 +3140,15 @@ class Lifter:
         if self.cdtor and method_obj is None and not self.ecx_set and not caller_pops and x.ext \
                 and isinstance(self.reg.get("ecx"), This):
             method_obj = This()         # ecx is still `this`: the base class's constructor or destructor
-        if self.cdtor and x.ext and isinstance(op, Imm) and not tail and method_obj is not None \
+        if expr is None and self.cdtor and x.ext and isinstance(op, Imm) and not tail and method_obj is not None \
                 and self.cdtor_call(x, method_obj, args):
             return True
-        if x.ext and isinstance(op, Imm) and method_obj is not None and self.eh_local_name(method_obj) and not tail:
+        if expr is None and x.ext and isinstance(op, Imm) and method_obj is not None and self.eh_local_name(method_obj) and not tail:
             done = self.eh_local_call(x, method_obj, args)
             if done is not None:
                 return done
             eh_owner = self.eh_local[self.eh_local_name(method_obj)].get("type")
-        if x.ext and isinstance(op, Imm):
+        if expr is None and x.ext and isinstance(op, Imm):
             if method_obj is not None and eh_owner:
                 call = Call(self.callee(x.ext, "method", eh_owner), method_obj, args)
             elif method_obj is not None:
@@ -3073,13 +3220,14 @@ class Lifter:
             c = Callee("fptr", "fptr")
             c.conv = convn
             call = Call(c, None, args, self.get_reg(op))
-        if call is None:
+        if call is None and expr is None:
             return False
-        call.callee.note_args([a.t(self) if a.t(self) in ("float", "double") else
-                               (self.narrow_push[id(a)][1] if id(a) in self.narrow_push else "int") for a in args])
+        if call is not None:
+            call.callee.note_args([a.t(self) if a.t(self) in ("float", "double") else
+                                   (self.narrow_push[id(a)][1] if id(a) in self.narrow_push else "int") for a in args])
         self.flush()
         self.calls_made += 1
-        d = self.define(call).d
+        d = self.define(expr if expr is not None else call).d
         self.last_call = d
         self.ecx_set = False
         for r in ("ecx", "edx"):
@@ -4783,6 +4931,7 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
     for name in sorted((n for n in lf.eh_types if not lf.eh_types[n].get("guard")),
                        key=lambda n: (bool(lf.eh_types[n].get("inner")), n)):
         out += eh_class_decl(lf, name, lf.eh_types[name]) + [""]
+    out += dyn_cast_decls(lf)
     # extern "C" globals and functions
     ext: List[str] = []
     for sym in sorted(lf.globals):
@@ -5198,6 +5347,41 @@ def struct_decl(lf: Lifter, name: str, st: dict) -> List[str]:
         lines += st["methods"][mname].decls()
     lines.append("};")
     return lines
+
+
+def dyn_cast_decls(lf: Lifter) -> List[str]:
+    """The classes a dynamic_cast needs, from the type descriptors its pushes named: the source class
+    with a vtable (a virtual destructor is enough) and each target declared from it, as in the matched
+    casts (`class TapeTrack : public ScriptObject`); bases first, each in its own namespace."""
+    types = getattr(lf, "dyn_types", {}) or {}
+    out: List[str] = []
+    done: Set[str] = set()
+    pending = list(types.items())
+    while pending:
+        progressed = False
+        for q, base in list(pending):
+            if base is not None and base in types and base not in done:
+                continue
+            parts = q.split("::")
+            ns, leaf = parts[:-1], parts[-1]
+            if base is not None and base in types:
+                bparts = base.split("::")
+                spec = bparts[-1] if bparts[:-1] == ns else base
+                header = f"class {leaf} : public {spec}"
+                body = ["{", "};"]
+            else:
+                header = f"class {leaf}"
+                body = ["{", "public:", f"    virtual ~{leaf}();", "};"]
+            lines = [header] + body
+            if ns:
+                lines = [" ".join(f"namespace {p} {{" for p in ns)] + lines + [" ".join("}" for _ in ns)]
+            out += lines + [""]
+            done.add(q)
+            pending.remove((q, base))
+            progressed = True
+        if not progressed:                     # unreachable: _dyn_cast refuses a cycle
+            break
+    return out
 
 
 def render_body(lf: Lifter, stmts: List[S], rt: str) -> List[str]:
