@@ -6,6 +6,7 @@ No browser, no AI key and no PIN: it reads the same files the portal does and ch
     python portal/agent.py next --bin pc --max-size 40      functions still open, smallest first
     python portal/agent.py packet pc 0x006B7390             everything known about one, and a starter file
     python portal/agent.py check work/pc_006B7390.cpp       compile it and compare with the original bytes
+    python portal/agent.py check-many work/pc_006B7390*.cpp  several at once (variants): same verdicts, faster
     python portal/agent.py keep work/pc_006B7390.cpp        an exact match goes to reports/to_submit/
 
 The project works on the PC game only for now: the Xbox, prototype and PS2 matches are archived
@@ -25,6 +26,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import random
 import re
 import shutil
@@ -73,9 +75,9 @@ def key_of(b: str, va: int) -> str:
 
 
 def find(b: str, va: int) -> dict:
-    for t in functions():
-        if t["bin"] == b and t["fva_int"] == va:
-            return t
+    t = _known_function(b, va)
+    if t is not None:
+        return t
     e = registry().get(key_of(b, va))
     if e and e.get("size"):                  # matched already, so no longer in the queue of open work
         return {"bin": b, "fva_int": va, "va": f"0x{va:08X}", "size": int(e["size"]), "symbol": e.get("symbol", ""),
@@ -83,12 +85,55 @@ def find(b: str, va: int) -> dict:
     sys.exit(f"{key_of(b, va)} is not a function the project knows of. `next` lists the ones that are open.")
 
 
+_MEMO: dict = {}
+
+
+def _stamp(*paths: Path) -> tuple:
+    out = []
+    for p in paths:
+        try:
+            st = p.stat()
+            out.append((str(p), st.st_mtime_ns, st.st_size))
+        except OSError:
+            out.append((str(p), None, None))
+    return tuple(out)
+
+
+def _memo(key: tuple, make):
+    """One value per key for the life of the process (the key carries the files' stamps, so an edited file
+    is read again). A permuter run checks thousands of times against the same function list and game file."""
+    if key not in _MEMO:
+        _MEMO[key] = make()
+    return _MEMO[key]
+
+
+def _known_function(b: str, va: int) -> Optional[dict]:
+    """The first entry of functions() for (b, va), without reading the whole list on every check."""
+    if QUEUE.exists():
+        def index():
+            idx = {}
+            for t in functions():
+                idx.setdefault((t["bin"], t["fva_int"]), t)
+            return idx
+        return _memo(("queue",) + _stamp(QUEUE), index).get((b, va))
+    if b not in BINARIES or b not in RO.BIN_INFO:
+        return None
+    recon = ROOT / "reconstructed_src"
+    return _memo(("listed", b, va) + _stamp(recon / RO.BIN_INFO[b][0]), lambda: RO.known_one(recon, b, va))
+
+
 def image(b: str):
-    from sf_binaries import BinaryImage
-    from game_files import refusal
     path = BINARIES[b]
     if not path.exists():
         sys.exit(f"binaries/{path.name} is missing: this needs your own copy of the game (binaries/README.md).")
+    key = ("image", b, os.environ.get("SCARFACE_PC_OFFICIAL_ONLY", ""))
+    return _memo(key + _stamp(path, path.with_name("Scarface_unprotected.exe")), lambda: _image(b))
+
+
+def _image(b: str):
+    from sf_binaries import BinaryImage
+    from game_files import refusal
+    path = BINARIES[b]
     problem = refusal(path)
     if problem:
         sys.exit(problem)
@@ -101,7 +146,8 @@ def flags_for(t: dict, target=None) -> list:
 
 
 def known_names(b: str) -> dict:
-    return NAMES.addresses(NAMES.load(ROOT / "reports" / "names.json"), b)
+    path = ROOT / "reports" / "names.json"
+    return _memo(("names", b) + _stamp(path), lambda: NAMES.addresses(NAMES.load(path), b))
 
 
 def codegen_hints(b: str, tb: bytes) -> list:
@@ -653,9 +699,26 @@ def check(path: Path, match: str = "", flags: str = "") -> tuple:
     """(verified, result, task, text) for a work file. verified: exact bytes, every address checked, real C++."""
     import msvc_verify as MV
     text = path.read_text(encoding="utf-8")
+    b, va, t, img, tb, pick, sets = _prepare(str(path), text, match, flags)
+    best = None
+    for flags in sets:
+        r = MV.verify_submission(text, tb, flags, pick, fn_va=va, image=img, include_dirs=INCLUDE_DIRS,
+                                 known_names=known_names(b))
+        r["flags"] = flags
+        best = _better(best, r)
+        if r.get("ok") and r.get("is_exact"):
+            break
+    return _verdict(best), best, t, text
+
+
+INCLUDE_DIRS = [ROOT / "reconstructed_src" / "include", ROOT / "reconstructed_src"]
+
+
+def _prepare(name: str, text: str, match: str, flags: str) -> tuple:
+    import msvc_verify as MV
     h = header(text)
     if h.get("bin") not in BINARIES or not re.fullmatch(r"0x[0-9A-Fa-f]{8}", h.get("va", "")):
-        sys.exit(f"{path}: it needs '// bin: xb|pc|proto' and '// va: 0x........' lines at the top (`packet` writes them).")
+        sys.exit(f"{name}: it needs '// bin: xb|pc|proto' and '// va: 0x........' lines at the top (`packet` writes them).")
     b, va = h["bin"], int(h["va"], 16)
     t = find(b, va)
     if not MV.find_msvc71_bin():
@@ -663,19 +726,67 @@ def check(path: Path, match: str = "", flags: str = "") -> tuple:
     img = image(b)
     tb = img.read(va, int(t["size"]))
     pick, fixed = selection(t, text, match, flags)
-    best = None
-    for flags in fixed or flags_for(t, tb):
-        r = MV.verify_submission(text, tb, flags, pick, fn_va=va, image=img,
-                                 include_dirs=[ROOT / "reconstructed_src" / "include", ROOT / "reconstructed_src"],
-                                 known_names=known_names(b))
-        r["flags"] = flags
-        if best is None or (r.get("ok") and r.get("matched_bytes", 0) > best.get("matched_bytes", -1)):
-            best = r
-        if r.get("ok") and r.get("is_exact"):
-            break
-    ok = bool(best.get("ok") and best.get("is_exact") and not best.get("hardcoded_addresses")
-              and not best.get("reloc_unverified"))
-    return ok, best, t, text
+    return b, va, t, img, tb, pick, fixed or flags_for(t, tb)
+
+
+def _better(best, r: dict) -> dict:
+    """The result a check keeps over its flag sets: the first, or a later one that compiles with more bytes."""
+    if best is None or (r.get("ok") and r.get("matched_bytes", 0) > best.get("matched_bytes", -1)):
+        return r
+    return best
+
+
+def _verdict(best: dict) -> bool:
+    return bool(best.get("ok") and best.get("is_exact") and not best.get("hardcoded_addresses")
+                and not best.get("reloc_unverified"))
+
+
+def check_many(items, match: str = "", flags: str = "", jobs: int = 2) -> list:
+    """check() for many work files or texts at once: one result per item, each the very one check() gives,
+    but the sources of one flag set go through the compiler together (msvc_verify.compile_many), so cl.exe
+    starts twice per flag set and not twice per source. An item is a Path or (name, text). An item check()
+    would stop on (no '// bin:' line, an unknown address, flags not allowed) gets (False, {"ok": False,
+    "error": the message}, None, text)."""
+    import msvc_verify as MV
+    out: list = [None] * len(items)
+    live = []                                  # [index, text, b, va, t, img, tb, pick, sets, best]
+    for i, it in enumerate(items):
+        name, text = (str(it), Path(it).read_text(encoding="utf-8")) if isinstance(it, (str, Path)) else it
+        try:
+            live.append([i, text, *_prepare(name, text, match, flags), None])
+        except SystemExit as e:
+            out[i] = (False, {"ok": False, "error": str(e.code)}, None, text)
+    step = 0
+    while live:
+        # every item still open at this step of its own flag list, grouped by those flags
+        groups: dict = {}
+        for row in live:
+            groups.setdefault(row[8][step], []).append(row)
+        for fl, rows in groups.items():
+            codes = [row[1] for row in rows]
+            crs = MV.compile_many(codes, fl, include_dirs=INCLUDE_DIRS, jobs=jobs) \
+                if "/GL" not in fl.split() else [None] * len(rows)
+            for row, cr in zip(rows, crs):
+                _i, text, b, va, _t, img, tb, pick = row[:8]
+                if cr is None:
+                    r = MV.verify_submission(text, tb, fl, pick, fn_va=va, image=img, include_dirs=INCLUDE_DIRS,
+                                             known_names=known_names(b))
+                else:
+                    lost = MV._lost(tb, va, img)
+                    r = dict(lost) if lost else MV._verify_compiled(cr, tb, pick, va, img, None, known_names(b))
+                r["flags"] = fl
+                row[9] = _better(row[9], r)
+                row.append(bool(r.get("ok") and r.get("is_exact")))
+        step += 1
+        still = []
+        for row in live:
+            exact = row.pop()
+            if exact or step >= len(row[8]):
+                out[row[0]] = (_verdict(row[9]), row[9], row[4], row[1])
+            else:
+                still.append(row)
+        live = still
+    return out
 
 
 def report(r: dict) -> None:
@@ -698,6 +809,10 @@ def report(r: dict) -> None:
 
 def cmd_check(args) -> int:
     ok, r, _t, text = check(Path(args.file), args.match, args.flags)
+    return _say(ok, r, text)
+
+
+def _say(ok: bool, r: dict, text: str) -> int:
     report(r)
     if ok:
         g = READ.grade(text)
@@ -708,6 +823,21 @@ def cmd_check(args) -> int:
         print("The bytes match, but it is not accepted yet: an address is hard-coded or could not be checked. "
               "Use sub_XXXXXXXX / DAT_XXXXXXXX names (or a name from reports/names.json) for what it calls and reads.")
     return 1
+
+
+def cmd_check_many(args) -> int:
+    """Several work files (variants of one function, or different ones) checked together: the same verdicts
+    as `check` on each, with far fewer compiler starts."""
+    files = [Path(f) for f in args.files]
+    worst = 0
+    for f, (ok, r, _t, text) in zip(files, check_many(files, args.match, args.flags, jobs=args.jobs)):
+        print(f"== {f}")
+        if r.get("error"):
+            print(r["error"])
+            worst = 1
+            continue
+        worst = max(worst, _say(ok, r, text))
+    return worst
 
 
 def cmd_keep(args) -> int:
@@ -785,6 +915,13 @@ def main(argv=None) -> int:
         p.add_argument("--flags", default="", help="the function's own flags, fewer of them, /arch:SSE or /TC (a C library) "
                        "(e.g. a unit built without /EHsc)")
         p.set_defaults(fn=fn)
+    p = sub.add_parser("check-many", help="check several work files at once (variants of one function): the same "
+                       "verdicts as check, with far fewer compiler starts")
+    p.add_argument("files", nargs="+")
+    p.add_argument("--match", default="", help="as for check, for every file")
+    p.add_argument("--flags", default="", help="as for check, for every file")
+    p.add_argument("--jobs", type=int, default=2, help="compilers run at once (default 2)")
+    p.set_defaults(fn=cmd_check_many)
     args = ap.parse_args(argv)
     return args.fn(args)
 
