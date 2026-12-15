@@ -192,16 +192,24 @@ def synthesize_all(symbol: str, va: str, target: bytes, disasm: List[str], reloc
 _DATA_DECL = re.compile(r'^extern "C" ([A-Za-z_][\w \*]*?)\s*\b(DAT_[0-9A-Fa-f]{8})\s*;[ \t]*$', re.M)
 
 
+_SCALAR_WORDS = {"int", "unsigned", "signed", "char", "short", "long", "bool", "float", "double", "const", "volatile",
+                 "__int64"}
+
+
 def file_local_data(code: str) -> str:
     """The same code with its address-named globals declared `static` instead of `extern "C"`, or "" when
     there is nothing to change. The compiler orders the instructions round a global differently when the
     global belongs to this file alone (docs/COMPILER_NOTES.md, "A store to a global holds later reads back,
     unless the global is file-local"), and some functions only match that way. Arrays, and a global whose
-    address the code takes, are left alone: the change has no effect there. The checker ties a static
-    DAT_ name to its address exactly as it ties an extern one."""
+    address the code takes, are left alone: the change has no effect there. So is an object of a class type
+    (`Object DAT_..`): declared static it would be constructed in this file, a second function in the object.
+    The checker ties a static DAT_ name to its address exactly as it ties an extern one."""
     def one(m):
         if "&" + m.group(2) in code:
             return m.group(0)
+        words = m.group(1).replace("*", " ").split()
+        if "*" not in m.group(1) and not set(words) <= _SCALAR_WORDS:
+            return m.group(0)        # an object: a static one gets a constructor call of its own in the file
         return f"static {m.group(1)} {m.group(2)};    // file-local: the game's instruction order needs it"
     changed = _DATA_DECL.sub(one, code)
     return changed if changed != code else ""
