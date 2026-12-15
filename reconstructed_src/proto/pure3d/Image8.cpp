@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, pure3d/Image8.cpp (12 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, pure3d/Image8.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12 of 14 functions matched (85.71%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 14 functions matched (64.29%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -185,50 +185,6 @@ int Image8::vfunc_22(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] pure3d::Image8::vfunc_08 (0x0021C740, 52 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
-// ============================================================================
-// Same machine code as pure3d::Image8::vfunc_08 (PC 0x0068BD40), which was matched first;
-// its addresses and names were swapped for this function's.
-// verify: python portal/verify.py reports/to_submit/pc_0021C740.cpp --va 0x0021C740 --bin pc --match '?SetImage@'
-// bin: pc
-// va: 0x0021C740
-// what: Sets the image's size (its virtual function 7) and copies width times height bytes of pixels into it (+0x20).
-// tool: claude-fable-5-2
-
-// pure3d::Image8::vfunc_08 (PC 0x0021C740, 52 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void SetImage(int, int, unsigned char*)`). Member names are stand-ins read from this function's own instructions.
-
-#include <string.h>
-
-namespace pure3d {
-
-class Image8
-{
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07(int, int);
-    virtual void SetImage(int width, int height, unsigned char* pixels);
-    char m_pad04[0x1C];
-    unsigned char* m_Field20; // +0x20  the pixels
-};
-
-void Image8::SetImage(int width, int height, unsigned char* pixels)
-{
-    vfunc_07(width, height);
-    memcpy(m_Field20, pixels, width * height);
-}
-
-}
-
-// ============================================================================
 // [VERIFIED] pure3d::Image8::vfunc_07 (0x0021C780, 49 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
 // What it does: Sets an 8-bit image's width and height and replaces its pixel buffer with a new one of one byte per pixel.
@@ -336,63 +292,6 @@ void* Image8::vfunc_20()
 }
 
 // ============================================================================
-// [VERIFIED] pure3d::Image8::vfunc_18 (0x0021C8C0, 44 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
-// ============================================================================
-// Same machine code as pure3d::Image8::vfunc_18 (PC 0x0068BEB0), which was matched first;
-// its addresses and names were swapped for this function's.
-// verify: python portal/verify.py reports/to_submit/pc_0021C8C0.cpp --va 0x0021C8C0 --bin pc --match '?SetPalette@'
-// bin: pc
-// va: 0x0021C8C0
-// what: Copies the given number of colours into the image's 256-colour palette (+0x28), clearing the palette first unless all 256 are given.
-// tool: claude-fable-5-2
-
-// pure3d::Image8::vfunc_18 (PC 0x0021C8C0, 44 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void SetPalette(unsigned int*, int)`). Member names are stand-ins read from this function's own instructions.
-// Note: esi is not known here (left as 0).
-
-#include <string.h>
-
-namespace pure3d {
-
-class Image8
-{
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17();
-    virtual void SetPalette(unsigned int* colours, int count);
-    char m_pad04[0x24];
-    unsigned int m_Field28[256]; // +0x28  the palette
-};
-
-void Image8::SetPalette(unsigned int* colours, int count)
-{
-    if (count != 256) {
-        memset(m_Field28, 0, sizeof(m_Field28));
-    }
-    memcpy(m_Field28, colours, count * 4);
-}
-
-}
-
-// ============================================================================
 // [VERIFIED] pure3d::Image8::vfunc_17 (0x0021C8F0, 15 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -471,58 +370,6 @@ public:
 int Image8::vfunc_19(int a1)
 {
     return *(int*)((int)this + (a1 * 4) + 40);
-}
-
-}
-
-// ============================================================================
-// [VERIFIED] pure3d::Image8::vfunc_13 (0x0021C910, 49 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
-// ============================================================================
-// Same machine code as pure3d::Image8::vfunc_13 (PC 0x0068BF00), which was matched first;
-// its addresses and names were swapped for this function's.
-// verify: python portal/verify.py reports/to_submit/pc_0021C910.cpp --va 0x0021C910 --bin pc --match '?Clear@'
-// bin: pc
-// va: 0x0021C910
-// what: Fills the image's pixels (+0x20, width +0x0C times height +0x10 bytes) with one palette index.
-// tool: claude-fable-5-2
-
-// pure3d::Image8::vfunc_13 (PC 0x0021C910, 49 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void Clear(unsigned int)`). Member names are stand-ins read from this function's own instructions.
-// Note: ebx is not known here (left as 0).
-
-#include <string.h>
-
-namespace pure3d {
-
-class Image8
-{
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void Clear(unsigned int colour);
-    char m_pad04[0x8];
-    int m_Field0C; // +0x0C
-    int m_Field10; // +0x10
-    char m_pad14[0xC];
-    unsigned char* m_Field20; // +0x20  the pixels
-};
-
-void Image8::Clear(unsigned int colour)
-{
-    memset(m_Field20, colour, m_Field10 * m_Field0C);
 }
 
 }

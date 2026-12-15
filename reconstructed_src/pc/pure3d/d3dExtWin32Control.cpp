@@ -2687,7 +2687,7 @@ void State::sub_0065F0A0() {
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtWin32Control::vfunc_21 (0x0065F190, 493 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Configures render flags and uploads five four-component parameters using global vectors, weighted color brightness, and a transformed origin.
 // ============================================================================
 // bin: pc
@@ -2709,7 +2709,7 @@ struct Unk_0065F190_2 {
  float unk0C; /* off 0xC */
 };
 typedef Unk_0065F190 Vec4;
-namespace math { struct Matrix { void Transform(const Vec4&,Vec4*); }; }
+namespace math { struct Matrix { void sub_00661150(const Vec4&,Vec4*); }; }
 struct Obj;
 struct VT { void* p[94]; void (__stdcall *set)(Obj*,int,const Vec4*,int); };
 struct Obj { VT*vt; };
@@ -2751,7 +2751,7 @@ void Self::sub_0065F190(){
  origin.unk08=0;
  origin.unk0C=1;
  Unk_0065F190 out;
- entity->get()->Transform(origin,&out);
+ entity->get()->sub_00661150(origin,&out);
  obj->vt->set(obj,0x48,&out,1);
  Unk_0065F190 d;
  d.unk00=3600.0f;

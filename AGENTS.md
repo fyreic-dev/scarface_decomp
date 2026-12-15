@@ -20,7 +20,8 @@ A person can start you with one sentence: **"Read AGENTS.md in this repository a
      a reading session's spec from leaked material. A fact from a spec counts only where Scarface's own
      code agrees with it. When the person asks for a reading session, you may start one: hand it the
      folder and the spec rules, and take back only the spec.
-   - **The 2003 Hit & Run reference pack** (since 2 December 2026) is one such spec. It is a letter and
+   - **The 2003 Hit & Run reference pack is withdrawn** (15 December 2026): don't use a name, class shape or
+     fact from it, and nothing marked `hnr-src-2003`. What follows is the record. It was one such spec. It is a letter and
      lookup tables (method names, class layouts, chunk field lists; no source code) written by a
      clean-room reader from the leaked 2003 development files of *The Simpsons: Hit & Run*. It reaches you
      through the Mailroom and is never kept in this repository. You may read it. A name or fact from the

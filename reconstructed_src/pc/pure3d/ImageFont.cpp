@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ImageFont.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ImageFont.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -46,54 +46,6 @@ public:
 int ImageFont::vfunc_14()
 {
     return m_Field1C;
-}
-
-}
-
-// ============================================================================
-// [VERIFIED] pure3d::ImageFont::vfunc_15 (0x00699450, 18 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Sets the font's line spacing (+0x1C); nothing below zero is kept.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00699450.cpp --va 0x00699450 --bin pc --match '?SetLineSpacing@'
-// bin: pc
-// va: 0x00699450
-// what: Sets the font's line spacing (+0x1C); nothing below zero is kept.
-// tool: claude-fable-5-2
-
-// pure3d::ImageFont::vfunc_15 (PC 0x00699450, 18 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void SetLineSpacing(unsigned int)`). Member names are stand-ins read from this function's own instructions.
-// Note: edx is not known here (left as 0).
-
-namespace pure3d {
-
-class ImageFont
-{
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void SetLineSpacing(unsigned int spacing);
-    char m_pad04[0x18];
-    unsigned int m_Field1C; // +0x1C
-};
-
-void ImageFont::SetLineSpacing(unsigned int spacing)
-{
-    m_Field1C = spacing > 0 ? spacing : 0;
 }
 
 }

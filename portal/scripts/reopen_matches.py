@@ -26,15 +26,27 @@ REOPENED = ROOT / "reports" / "reopened_matches.json"
 KEPT = ("size", "symbol", "verified_by", "verified_at", "tool_used", "flags")
 
 
+def withdraws(row: dict, entry: dict) -> bool:
+    """Whether a listed row takes this registry entry out. A row of kind "cleanroom" withdrew code that held
+    names from the 2003 Hit & Run reference pack (docs/CLEAN_ROOM.md): the function itself is a real one, and
+    a fresh match of it, recorded after the row's withdrawn_at, stays."""
+    if row.get("kind") != "cleanroom":
+        return True
+    return str(entry.get("verified_at") or "") < str(row.get("withdrawn_at") or "9999")
+
+
 def apply(registry: dict, reopened: dict) -> list:
     """Remove every listed match from registry["entries"], copying who/when/what into its row. Returns the keys
     removed this time."""
     removed = []
     entries = registry.get("entries", {})
     for row in reopened.get("matches", []):
-        e = entries.pop(row["key"], None)
+        e = entries.get(row["key"])
         if e is None:
             continue
+        if not withdraws(row, e):
+            continue
+        entries.pop(row["key"])
         row.setdefault("was", {k: e[k] for k in KEPT if k in e})    # keep the first record if it came back
         removed.append(row["key"])
     return removed

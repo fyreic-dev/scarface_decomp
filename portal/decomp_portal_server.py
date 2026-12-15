@@ -643,6 +643,8 @@ def never_queued() -> set:
     for r in (read_json(REPORTS_DIR / "reopened_matches.json", {}) or {}).get("matches", []):
         if lifted and isinstance(r, dict) and r.get("kind") == "protection":
             continue
+        if isinstance(r, dict) and r.get("kind") == "cleanroom":   # withdrawn for its names, to be matched again
+            continue
         if isinstance(r, dict) and r.get("key"):
             out.add(r["key"])
     return out

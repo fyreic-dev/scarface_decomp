@@ -263,7 +263,7 @@ void CarAITask_TrafficCop::vfunc_31() {
 
 // ============================================================================
 // [VERIFIED] CarAITask_TrafficCop::vfunc_33 (0x00555870, 1159 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Updates linked actors and control strength from motion, proximity, and state checks, selecting the nearer attachment when required.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00555870.cpp --va 0x00555870 --bin pc --match sub_00555870@Self
@@ -273,7 +273,7 @@ void CarAITask_TrafficCop::vfunc_31() {
 // tool: gpt-6.1-sol
 // how: read
 
-namespace math {struct Vector {float x,y,z;void set(float a,float b,float c){x=a;y=b;z=c;} float sub_006605D0();float MagnitudeSqr();Vector operator-(const Vector& b)const {Vector r;r.z=z-b.z;r.y=y-b.y;r.x=x-b.x;return r;}};}
+namespace math {struct Vector {float x,y,z;void set(float a,float b,float c){x=a;y=b;z=c;} float sub_006605D0();float sub_00401880();Vector operator-(const Vector& b)const {Vector r;r.z=z-b.z;r.y=y-b.y;r.x=x-b.x;return r;}};}
 using math::Vector;
 struct Object;struct Data;struct Actor;
 struct Control {char pad[0x4c];float value;void sub_005020F0(int,int);};
@@ -351,8 +351,8 @@ void Self::sub_00555870(Tick* tick){
  velocity=actor->pos;
  b.x=delta.x-velocity.x;b.y=delta.y-velocity.y;b.z=delta.z-velocity.z;c.x=a.x-velocity.x;c.y=a.y-velocity.y;c.z=a.z-velocity.z;
  int choice=0;
- float dist=b.MagnitudeSqr();
- if(c.MagnitudeSqr()<dist)choice=1;
+ float dist=b.sub_00401880();
+ if(c.sub_00401880()<dist)choice=1;
  if(obj->type>=4)choice=1-choice;
  obj->select.sub_00584840(choice);
  ctl->value=value;

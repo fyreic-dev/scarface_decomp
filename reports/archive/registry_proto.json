@@ -123318,22 +123318,6 @@
    "code": "// sub_001FCEA0 (Proto 0x001FCEA0, 33 bytes)\n// Starter code written from the disassembly. Names and types are guesses; rename and\n// retype them as you work it out. Calls and globals already use their real addresses.\n\nextern \"C\" char DAT_00380D04[];\nextern \"C\" void __cdecl sub_001FCE70(int, int, int, int);\n\nint __cdecl sub_001FCEA0(int a1, int a2, int a3)\n{\n    sub_001FCE70(a1, a2, (int)DAT_00380D04, a3);\n    return a1;\n}",
    "note": ""
   },
-  "proto:0x001FCED0": {
-   "bin": "proto",
-   "va": "0x001FCED0",
-   "size": 75,
-   "symbol": "sub_001FCED0",
-   "match": "sub_001FCED0",
-   "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4",
-   "source": "portal",
-   "verified_by": "RRutherrfordd (Founder)",
-   "tool_used": "claude-opus-5-5",
-   "verified_at": "2026-12-04 16:46:03",
-   "compiler": "13.10.3052",
-   "code": "// Same machine code as sub_00649520 (PC 0x00649520), which was matched first;\n// its addresses and names were swapped for this function's.\n// verify: python portal/verify.py reports/to_submit/pc_001FCED0.cpp --va 0x001FCED0 --bin pc\n// bin: pc\n// va: 0x001FCED0\n// what: Appends a string to a buffer of the given size, stopping when it is full, and terminates it; returns the buffer.\n// unit: the 2003 engine's choreo library; /G6 (the /G7 row gives other bytes)\n// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler\n// tool: claude-opus-5-5\n\n// hnr-src-2003: the 2003 engine declares this function as `char * __cdecl choreo::StrCat(char *, int, char const *)`.\n\n#include <string.h>\n\nnamespace choreo {\nchar* StrCat(char* destination, int size, const char* source)\n{\n    int length = strlen(destination);\n    char* end = destination + length;\n    while (*source != 0 && length < size)\n    {\n        *end++ = *source++;\n        length++;\n    }\n    if (size > 0)\n    {\n        *end = 0;\n    }\n    return destination;\n}\n}",
-   "note": "",
-   "ported_from": "pc_00649520"
-  },
   "proto:0x001FCF20": {
    "bin": "proto",
    "va": "0x001FCF20",
@@ -124421,22 +124405,6 @@
    "compiler": "13.10.3052",
    "code": "// bin: proto\n// va: 0x00200260\n// what: \n// tool: the portal's starter code (no AI)\n\n// sub_00200260 (Proto 0x00200260, 16 bytes)\n// Starter code written from the disassembly. Names and types are guesses; rename and\n// retype them as you work it out. Calls and globals already use their real addresses.\n\nclass Class_00200260\n{\npublic:\n    int sub_00200260(int a1);\n    int m_Field00; // +0x00\n};\n\nint Class_00200260::sub_00200260(int a1)\n{\n    return m_Field00 == *(int*)a1;\n}",
    "note": ""
-  },
-  "proto:0x00200270": {
-   "bin": "proto",
-   "va": "0x00200270",
-   "size": 15,
-   "symbol": "sub_00200270",
-   "match": "sub_00200270",
-   "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4",
-   "source": "portal",
-   "verified_by": "RRutherrfordd (Founder)",
-   "tool_used": "claude-fable-5-2",
-   "verified_at": "2026-12-05 18:53:37",
-   "compiler": "13.10.3052",
-   "code": "// Same machine code as sub_006683A0 (PC 0x006683A0), which was matched first;\n// its addresses and names were swapped for this function's.\n// verify: python portal/verify.py reports/to_submit/pc_00200270.cpp --va 0x00200270 --bin pc --match '??M?$MapElement@'\n// bin: pc\n// va: 0x00200270\n// what: MapElement less-than: orders two map elements by their keys (here pointers).\n// unit: the engine's sim library; the 2003 engine's build of this function has the same bytes\n// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler\n// tool: claude-fable-5-2\n\n// hnr-src-2003: the 2003 engine declares this function as `bool MapElement<sim::CollisionObject*, DynaPhysDSG*>::operator<(const MapElement&) const`.\n\nnamespace sim { class CollisionObject; }\nclass DynaPhysDSG;\n\ntemplate <class K, class V> struct MapElement\n{\n    K first;\n    V second;\n    bool operator<(const MapElement& other) const { return first < other.first; }\n};\n\ntemplate struct MapElement<sim::CollisionObject*, DynaPhysDSG*>;",
-   "note": "",
-   "ported_from": "pc_006683A0"
   },
   "proto:0x00200280": {
    "bin": "proto",
@@ -130048,22 +130016,6 @@
    "code": "// pure3d::Image8::vfunc_22 (Proto 0x0021C720, 24 bytes)\n// Starter code written from the disassembly. Names and types are guesses; rename and\n// retype them as you work it out. Calls and globals already use their real addresses.\n\nnamespace pure3d {\n\nclass Image8\n{\npublic:\n    virtual void vfunc_00();\n    virtual void vfunc_01();\n    virtual void vfunc_02();\n    virtual void vfunc_03();\n    virtual void vfunc_04();\n    virtual void vfunc_05();\n    virtual void vfunc_06();\n    virtual void vfunc_07();\n    virtual void vfunc_08();\n    virtual void vfunc_09();\n    virtual void vfunc_10();\n    virtual void vfunc_11();\n    virtual void vfunc_12();\n    virtual void vfunc_13();\n    virtual void vfunc_14();\n    virtual void vfunc_15();\n    virtual void vfunc_16();\n    virtual void vfunc_17();\n    virtual void vfunc_18();\n    virtual void vfunc_19();\n    virtual void vfunc_20();\n    virtual void vfunc_21();\n    virtual int vfunc_22(int a1, int a2);\n    char m_pad04[0x8];\n    int m_Field0C; // +0x0C\n    char m_pad10[0x10];\n    int m_Field20; // +0x20\n};\n\nint Image8::vfunc_22(int a1, int a2)\n{\n    return *(unsigned char*)((m_Field0C * a2) + m_Field20 + a1);\n}\n\n}",
    "note": ""
   },
-  "proto:0x0021C740": {
-   "bin": "proto",
-   "va": "0x0021C740",
-   "size": 52,
-   "symbol": "pure3d::Image8::vfunc_08",
-   "match": "vfunc_08@Image8@pure3d@@|vfunc_08@Image8@pure3d@",
-   "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4",
-   "source": "portal",
-   "verified_by": "RRutherrfordd (Founder)",
-   "tool_used": "claude-fable-5-2",
-   "verified_at": "2026-12-02 21:43:28",
-   "compiler": "13.10.3052",
-   "code": "// Same machine code as pure3d::Image8::vfunc_08 (PC 0x0068BD40), which was matched first;\n// its addresses and names were swapped for this function's.\n// verify: python portal/verify.py reports/to_submit/pc_0021C740.cpp --va 0x0021C740 --bin pc --match '?SetImage@'\n// bin: pc\n// va: 0x0021C740\n// what: Sets the image's size (its virtual function 7) and copies width times height bytes of pixels into it (+0x20).\n// tool: claude-fable-5-2\n\n// pure3d::Image8::vfunc_08 (PC 0x0021C740, 52 bytes)\n// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the\n// twin class (declared there as `void SetImage(int, int, unsigned char*)`). Member names are stand-ins read from this function's own instructions.\n\n#include <string.h>\n\nnamespace pure3d {\n\nclass Image8\n{\npublic:\n    virtual void vfunc_00();\n    virtual void vfunc_01();\n    virtual void vfunc_02();\n    virtual void vfunc_03();\n    virtual void vfunc_04();\n    virtual void vfunc_05();\n    virtual void vfunc_06();\n    virtual void vfunc_07(int, int);\n    virtual void SetImage(int width, int height, unsigned char* pixels);\n    char m_pad04[0x1C];\n    unsigned char* m_Field20; // +0x20  the pixels\n};\n\nvoid Image8::SetImage(int width, int height, unsigned char* pixels)\n{\n    vfunc_07(width, height);\n    memcpy(m_Field20, pixels, width * height);\n}\n\n}",
-   "note": "",
-   "ported_from": "pc_0068BD40"
-  },
   "proto:0x0021C780": {
    "bin": "proto",
    "va": "0x0021C780",
@@ -130111,22 +130063,6 @@
    "code": "// pure3d::Image8::vfunc_20 (Proto 0x0021C8B0, 4 bytes)\n// Starter code written from the disassembly. Names and types are guesses; rename and\n// retype them as you work it out. Calls and globals already use their real addresses.\n\nnamespace pure3d {\n\nclass Image8\n{\npublic:\n    virtual void vfunc_00();\n    virtual void vfunc_01();\n    virtual void vfunc_02();\n    virtual void vfunc_03();\n    virtual void vfunc_04();\n    virtual void vfunc_05();\n    virtual void vfunc_06();\n    virtual void vfunc_07();\n    virtual void vfunc_08();\n    virtual void vfunc_09();\n    virtual void vfunc_10();\n    virtual void vfunc_11();\n    virtual void vfunc_12();\n    virtual void vfunc_13();\n    virtual void vfunc_14();\n    virtual void vfunc_15();\n    virtual void vfunc_16();\n    virtual void vfunc_17();\n    virtual void vfunc_18();\n    virtual void vfunc_19();\n    virtual void* vfunc_20();\n    char m_pad04[0x24];\n    int m_Field28; // +0x28\n};\n\nvoid* Image8::vfunc_20()\n{\n    return &m_Field28;\n}\n\n}",
    "note": ""
   },
-  "proto:0x0021C8C0": {
-   "bin": "proto",
-   "va": "0x0021C8C0",
-   "size": 44,
-   "symbol": "pure3d::Image8::vfunc_18",
-   "match": "vfunc_18@Image8@pure3d@@|vfunc_18@Image8@pure3d@",
-   "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4",
-   "source": "portal",
-   "verified_by": "RRutherrfordd (Founder)",
-   "tool_used": "claude-fable-5-2",
-   "verified_at": "2026-12-02 21:43:30",
-   "compiler": "13.10.3052",
-   "code": "// Same machine code as pure3d::Image8::vfunc_18 (PC 0x0068BEB0), which was matched first;\n// its addresses and names were swapped for this function's.\n// verify: python portal/verify.py reports/to_submit/pc_0021C8C0.cpp --va 0x0021C8C0 --bin pc --match '?SetPalette@'\n// bin: pc\n// va: 0x0021C8C0\n// what: Copies the given number of colours into the image's 256-colour palette (+0x28), clearing the palette first unless all 256 are given.\n// tool: claude-fable-5-2\n\n// pure3d::Image8::vfunc_18 (PC 0x0021C8C0, 44 bytes)\n// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the\n// twin class (declared there as `void SetPalette(unsigned int*, int)`). Member names are stand-ins read from this function's own instructions.\n// Note: esi is not known here (left as 0).\n\n#include <string.h>\n\nnamespace pure3d {\n\nclass Image8\n{\npublic:\n    virtual void vfunc_00();\n    virtual void vfunc_01();\n    virtual void vfunc_02();\n    virtual void vfunc_03();\n    virtual void vfunc_04();\n    virtual void vfunc_05();\n    virtual void vfunc_06();\n    virtual void vfunc_07();\n    virtual void vfunc_08();\n    virtual void vfunc_09();\n    virtual void vfunc_10();\n    virtual void vfunc_11();\n    virtual void vfunc_12();\n    virtual void vfunc_13();\n    virtual void vfunc_14();\n    virtual void vfunc_15();\n    virtual void vfunc_16();\n    virtual void vfunc_17();\n    virtual void SetPalette(unsigned int* colours, int count);\n    char m_pad04[0x24];\n    unsigned int m_Field28[256]; // +0x28  the palette\n};\n\nvoid Image8::SetPalette(unsigned int* colours, int count)\n{\n    if (count != 256) {\n        memset(m_Field28, 0, sizeof(m_Field28));\n    }\n    memcpy(m_Field28, colours, count * 4);\n}\n\n}",
-   "note": "",
-   "ported_from": "pc_0068BEB0"
-  },
   "proto:0x0021C8F0": {
    "bin": "proto",
    "va": "0x0021C8F0",
@@ -130156,22 +130092,6 @@
    "compiler": "13.10.3052",
    "code": "// pure3d::Image8::vfunc_19 (Proto 0x0021C900, 11 bytes)\n// Starter code written from the disassembly. Names and types are guesses; rename and\n// retype them as you work it out. Calls and globals already use their real addresses.\n\nnamespace pure3d {\n\nclass Image8\n{\npublic:\n    virtual void vfunc_00();\n    virtual void vfunc_01();\n    virtual void vfunc_02();\n    virtual void vfunc_03();\n    virtual void vfunc_04();\n    virtual void vfunc_05();\n    virtual void vfunc_06();\n    virtual void vfunc_07();\n    virtual void vfunc_08();\n    virtual void vfunc_09();\n    virtual void vfunc_10();\n    virtual void vfunc_11();\n    virtual void vfunc_12();\n    virtual void vfunc_13();\n    virtual void vfunc_14();\n    virtual void vfunc_15();\n    virtual void vfunc_16();\n    virtual void vfunc_17();\n    virtual void vfunc_18();\n    virtual int vfunc_19(int a1);\n};\n\nint Image8::vfunc_19(int a1)\n{\n    return *(int*)((int)this + (a1 * 4) + 40);\n}\n\n}",
    "note": ""
-  },
-  "proto:0x0021C910": {
-   "bin": "proto",
-   "va": "0x0021C910",
-   "size": 49,
-   "symbol": "pure3d::Image8::vfunc_13",
-   "match": "vfunc_13@Image8@pure3d@@|vfunc_13@Image8@pure3d@",
-   "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4",
-   "source": "portal",
-   "verified_by": "RRutherrfordd (Founder)",
-   "tool_used": "claude-fable-5-2",
-   "verified_at": "2026-12-02 21:43:33",
-   "compiler": "13.10.3052",
-   "code": "// Same machine code as pure3d::Image8::vfunc_13 (PC 0x0068BF00), which was matched first;\n// its addresses and names were swapped for this function's.\n// verify: python portal/verify.py reports/to_submit/pc_0021C910.cpp --va 0x0021C910 --bin pc --match '?Clear@'\n// bin: pc\n// va: 0x0021C910\n// what: Fills the image's pixels (+0x20, width +0x0C times height +0x10 bytes) with one palette index.\n// tool: claude-fable-5-2\n\n// pure3d::Image8::vfunc_13 (PC 0x0021C910, 49 bytes)\n// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the\n// twin class (declared there as `void Clear(unsigned int)`). Member names are stand-ins read from this function's own instructions.\n// Note: ebx is not known here (left as 0).\n\n#include <string.h>\n\nnamespace pure3d {\n\nclass Image8\n{\npublic:\n    virtual void vfunc_00();\n    virtual void vfunc_01();\n    virtual void vfunc_02();\n    virtual void vfunc_03();\n    virtual void vfunc_04();\n    virtual void vfunc_05();\n    virtual void vfunc_06();\n    virtual void vfunc_07();\n    virtual void vfunc_08();\n    virtual void vfunc_09();\n    virtual void vfunc_10();\n    virtual void vfunc_11();\n    virtual void vfunc_12();\n    virtual void Clear(unsigned int colour);\n    char m_pad04[0x8];\n    int m_Field0C; // +0x0C\n    int m_Field10; // +0x10\n    char m_pad14[0xC];\n    unsigned char* m_Field20; // +0x20  the pixels\n};\n\nvoid Image8::Clear(unsigned int colour)\n{\n    memset(m_Field20, colour, m_Field10 * m_Field0C);\n}\n\n}",
-   "note": "",
-   "ported_from": "pc_0068BF00"
   },
   "proto:0x0021C950": {
    "bin": "proto",
@@ -133124,22 +133044,6 @@
    "compiler": "13.10.3052",
    "code": "// pure3d::BillboardObjectLoader::vfunc_06 (Proto 0x0022EC90, 119 bytes)\n// Starter code written from the disassembly. Names and types are guesses; rename and\n// retype them as you work it out. Calls and globals already use their real addresses.\n\nstruct Field14\n{\n    void sub_0022E570(int, int, int);\n};\n\nstruct Object\n{\n    virtual void vfunc_00();\n    virtual void vfunc_01();\n    virtual void vfunc_02();\n    virtual void vfunc_03();\n    virtual void vfunc_04();\n    virtual void vfunc_05();\n    virtual void vfunc_06();\n    virtual void vfunc_07();\n    virtual void vfunc_08();\n    virtual void vfunc_09();\n    virtual void vfunc_10();\n    virtual void vfunc_11();\n    virtual void vfunc_12();\n    virtual void vfunc_13();\n    virtual void vfunc_14();\n    int sub_001FDD90();\n    void sub_00217060(int);\n};\n\nextern \"C\" char DAT_003B0064[];\nextern \"C\" char sub_00017006[];\nextern \"C\" int __cdecl sub_001FCF20(int);\n\nnamespace pure3d {\n\nclass BillboardObjectLoader\n{\npublic:\n    virtual void vfunc_00();\n    virtual void vfunc_01();\n    virtual void vfunc_02();\n    virtual void vfunc_03();\n    virtual void vfunc_04();\n    virtual void vfunc_05();\n    virtual int vfunc_06(int a1, int a2, int a3, int a4);\n    char m_pad04[0x10];\n    Field14* m_Field14; // +0x14\n};\n\nint BillboardObjectLoader::vfunc_06(int a1, int a2, int a3, int a4)\n{\n    int r_eax, r_esi;\n\n    r_eax = ((Object*)a3)->sub_001FDD90();\n    if (r_eax == (int)sub_00017006) {\n        r_eax = sub_001FCF20(92);\n        r_esi = r_eax;\n        if (r_esi) {\n            ((Object*)r_esi)->sub_00217060(1);\n            *(int*)r_esi = (int)DAT_003B0064;\n            *(bool*)(r_esi + 80) = false;\n            *(int*)(r_esi + 88) = 0x3F800000;\n            *(int*)(r_esi + 84) = 0;\n        } else {\n            r_esi = 0;\n        }\n        r_eax = a4;\n        m_Field14->sub_0022E570(r_esi, a3, a4);\n        ((Object*)r_esi)->vfunc_14();\n        r_eax = a1;\n        *(int*)r_eax = r_esi;\n        *(int*)a2 = *(int*)(r_esi + 8);\n    }\n    return r_eax;\n}\n\n}",
    "note": ""
-  },
-  "proto:0x0022ED10": {
-   "bin": "proto",
-   "va": "0x0022ED10",
-   "size": 18,
-   "symbol": "pure3d::ImageFont::vfunc_15",
-   "match": "vfunc_15@ImageFont@pure3d@@|vfunc_15@ImageFont@pure3d@",
-   "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4",
-   "source": "portal",
-   "verified_by": "RRutherrfordd (Founder)",
-   "tool_used": "claude-fable-5-2",
-   "verified_at": "2026-12-02 21:43:39",
-   "compiler": "13.10.3052",
-   "code": "// Same machine code as pure3d::ImageFont::vfunc_15 (PC 0x00699450), which was matched first;\n// its addresses and names were swapped for this function's.\n// verify: python portal/verify.py reports/to_submit/pc_0022ED10.cpp --va 0x0022ED10 --bin pc --match '?SetLineSpacing@'\n// bin: pc\n// va: 0x0022ED10\n// what: Sets the font's line spacing (+0x1C); nothing below zero is kept.\n// tool: claude-fable-5-2\n\n// pure3d::ImageFont::vfunc_15 (PC 0x0022ED10, 18 bytes)\n// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the\n// twin class (declared there as `void SetLineSpacing(unsigned int)`). Member names are stand-ins read from this function's own instructions.\n// Note: edx is not known here (left as 0).\n\nnamespace pure3d {\n\nclass ImageFont\n{\npublic:\n    virtual void vfunc_00();\n    virtual void vfunc_01();\n    virtual void vfunc_02();\n    virtual void vfunc_03();\n    virtual void vfunc_04();\n    virtual void vfunc_05();\n    virtual void vfunc_06();\n    virtual void vfunc_07();\n    virtual void vfunc_08();\n    virtual void vfunc_09();\n    virtual void vfunc_10();\n    virtual void vfunc_11();\n    virtual void vfunc_12();\n    virtual void vfunc_13();\n    virtual void vfunc_14();\n    virtual void SetLineSpacing(unsigned int spacing);\n    char m_pad04[0x18];\n    unsigned int m_Field1C; // +0x1C\n};\n\nvoid ImageFont::SetLineSpacing(unsigned int spacing)\n{\n    m_Field1C = spacing > 0 ? spacing : 0;\n}\n\n}",
-   "note": "",
-   "ported_from": "pc_00699450"
   },
   "proto:0x0022F480": {
    "bin": "proto",
@@ -137817,22 +137721,6 @@
    "what": "Copies the given number of bytes from one place to another and returns the destination.",
    "what_how": "human"
   },
-  "proto:0x00248E90": {
-   "bin": "proto",
-   "va": "0x00248E90",
-   "size": 36,
-   "symbol": "sub_00248E90",
-   "match": "sub_00248E90",
-   "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4",
-   "source": "portal",
-   "verified_by": "RRutherrfordd (Founder)",
-   "tool_used": "claude-opus-5-5",
-   "verified_at": "2026-12-04 16:46:57",
-   "compiler": "13.10.3052",
-   "code": "// Same machine code as sub_006DF6E0 (PC 0x006DF6E0), which was matched first;\n// its addresses and names were swapped for this function's.\n// verify: python portal/verify.py reports/to_submit/pc_00248E90.cpp --va 0x00248E90 --bin pc\n// bin: pc\n// va: 0x00248E90\n// what: Copies memory at once on PC and returns the one shared, already finished copy request (0x0042C174).\n// unit: the 2003 engine's radcore library\n// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler\n// tool: claude-opus-5-5\n\n// hnr-src-2003: the 2003 engine declares this function as `IRadMemorySpaceCopyRequest * __cdecl radMemorySpaceCopyAsync(void *, radMemorySpace, void const *, radMemorySpace, unsigned int)`.\n\n#include <string.h>\n\nextern \"C\" char DAT_0042C174[];\n\nclass IRadMemorySpaceCopyRequest;\n\nIRadMemorySpaceCopyRequest* radMemorySpaceCopyAsync(void* destination, int destinationSpace, const void* source, int sourceSpace, unsigned int size)\n{\n    memcpy(destination, source, size);\n    return (IRadMemorySpaceCopyRequest*)DAT_0042C174;\n}",
-   "note": "",
-   "ported_from": "pc_006DF6E0"
-  },
   "proto:0x00248EC0": {
    "bin": "proto",
    "va": "0x00248EC0",
@@ -139028,22 +138916,6 @@
    "code": "// sub_0024DF60 (Proto 0x0024DF60, 182 bytes)\n// Starter code written from the disassembly. Names and types are guesses; rename and\n// retype them as you work it out. Calls and globals already use their real addresses.\n\nextern \"C\" char DAT_0048CF50[];\nextern \"C\" int DAT_0048E02C;\nextern \"C\" int __cdecl sub_0024DEF0(int);\nextern \"C\" bool __cdecl sub_0026E8B0(int);\nextern \"C\" void __cdecl sub_0026E9B0(int, int, int, int);\nextern \"C\" void __cdecl sub_002C9710(int, int, int);\n\nbool __cdecl sub_0024DF60(int a1, int a2, int a3)\n{\n    int r_edi, r_esi, t2, t6;\n\n    r_edi = sub_0024DEF0(a2);\n    *(int*)a1 = 0;\n    if (r_edi != -1) {\n        r_esi = r_edi;\n        r_esi = r_esi * 284;\n        r_esi += (int)DAT_0048CF50;\n        t2 = *(int*)(r_esi + 20);\n        if (!*(int*)(r_esi + 20)) goto L_64;\n        *(int*)a1 = t2;\n        return false;\n    }\n    r_esi = DAT_0048E02C;\n    if ((unsigned int)r_esi >= (unsigned int)15) {\n        *(int*)a1 = 0;\n        return true;\n    }\n    r_esi = r_esi * 284;\n    r_esi += (int)DAT_0048CF50;\nL_64:\n    if (sub_0026E8B0(a2)) {\n        sub_0026E9B0(a1, a2, a3, r_esi + 24);\n        if (!*(int*)a1) goto L_AF;\n        if (r_edi == -1) {\n            sub_002C9710(r_esi, a2, 16);\n            t6 = DAT_0048E02C + 1;\n            *(bool*)(r_esi + 16) = false;\n            DAT_0048E02C = t6;\n        }\n        *(int*)(r_esi + 20) = *(int*)a1;\n    }\nL_AF:\n    return true;\n}",
    "note": ""
   },
-  "proto:0x0024E610": {
-   "bin": "proto",
-   "va": "0x0024E610",
-   "size": 55,
-   "symbol": "sub_0024E610",
-   "match": "sub_0024E610",
-   "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4",
-   "source": "portal",
-   "verified_by": "RRutherrfordd (Founder)",
-   "tool_used": "claude-opus-5-5",
-   "verified_at": "2026-12-04 16:46:23",
-   "compiler": "13.10.3052",
-   "code": "// Same machine code as sub_00668090 (PC 0x00668090), which was matched first;\n// its addresses and names were swapped for this function's.\n// verify: python portal/verify.py reports/to_submit/pc_0024E610.cpp --va 0x0024E610 --bin pc\n// bin: pc\n// va: 0x0024E610\n// what: Transforms a four-part vector in place by a matrix, through the matrix helper at 0x00200B40 and a temporary.\n// unit: the 2003 engine's radmath library; same text under both PC rows\n// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler\n// tool: claude-opus-5-5\n\n// hnr-src-2003: the 2003 engine declares this function as `void __thiscall RadicalMathLibrary::Vector4::Transform(RadicalMathLibrary::Matrix const &)`.\n\nnamespace math {\nclass Matrix;\n\nclass Vector4\n{\npublic:\n    float x;\n    float y;\n    float z;\n    float w;\n    void Transform(const Matrix& m);\n};\n\nclass Matrix\n{\npublic:\n    void sub_00200B40(const Vector4& in, Vector4* out) const;\n};\n\nvoid Vector4::Transform(const Matrix& m)\n{\n    Vector4 result;\n    m.sub_00200B40(*this, &result);\n    *this = result;\n}\n}",
-   "note": "",
-   "ported_from": "pc_00668090"
-  },
   "proto:0x0024E650": {
    "bin": "proto",
    "va": "0x0024E650",
@@ -139411,22 +139283,6 @@
    "code": "// pure3d::ShadowMesh::vfunc_32 (Proto 0x0024F050, 15 bytes)\n// Starter code written from the disassembly. Names and types are guesses; rename and\n// retype them as you work it out. Calls and globals already use their real addresses.\n\nnamespace pure3d {\n\nclass ShadowMesh\n{\npublic:\n    virtual void vfunc_00();\n    virtual void vfunc_01();\n    virtual void vfunc_02();\n    virtual void vfunc_03();\n    virtual void vfunc_04();\n    virtual void vfunc_05();\n    virtual void vfunc_06();\n    virtual void vfunc_07();\n    virtual void vfunc_08();\n    virtual void vfunc_09();\n    virtual void vfunc_10();\n    virtual void vfunc_11();\n    virtual void vfunc_12();\n    virtual void vfunc_13();\n    virtual void vfunc_14();\n    virtual void vfunc_15();\n    virtual void vfunc_16();\n    virtual void vfunc_17();\n    virtual void vfunc_18();\n    virtual void vfunc_19();\n    virtual void vfunc_20();\n    virtual void vfunc_21();\n    virtual void vfunc_22();\n    virtual void vfunc_23();\n    virtual void vfunc_24();\n    virtual void vfunc_25();\n    virtual void vfunc_26();\n    virtual void vfunc_27();\n    virtual void vfunc_28();\n    virtual void vfunc_29();\n    virtual void vfunc_30();\n    virtual void vfunc_31();\n    virtual int vfunc_32(int a1);\n    char m_pad04[0x40];\n    int m_Field44; // +0x44\n};\n\nint ShadowMesh::vfunc_32(int a1)\n{\n    int t1;\n\n    t1 = m_Field44;\n    *(int*)(*(int*)m_Field44 + 72) = a1;\n    return t1;\n}\n\n}",
    "note": ""
   },
-  "proto:0x0024F060": {
-   "bin": "proto",
-   "va": "0x0024F060",
-   "size": 10,
-   "symbol": "pure3d::ShadowSkin::vfunc_33",
-   "match": "vfunc_33@ShadowSkin@pure3d@@|vfunc_33@ShadowSkin@pure3d@",
-   "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4",
-   "source": "portal",
-   "verified_by": "RRutherrfordd (Founder)",
-   "tool_used": "claude-fable-5-2",
-   "verified_at": "2026-12-02 21:43:43",
-   "compiler": "13.10.3052",
-   "code": "// Same machine code as pure3d::ShadowSkin::vfunc_12 (PC 0x006A44D0), which was matched first;\n// its addresses and names were swapped for this function's.\n// verify: python portal/verify.py reports/to_submit/pc_0024F060.cpp --va 0x0024F060 --bin pc --match '?SetPose@'\n// bin: pc\n// va: 0x0024F060\n// what: Passes the pose on to the object the pointer at +0x44 points at (0x00215530).\n// tool: claude-fable-5-2\n\n// pure3d::ShadowSkin::SetPose (PC 0x0024F060, 10 bytes)\n// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the\n// twin class (declared there as `void SetPose(pure3d::Pose*)`). The argument and member types below are stand-ins read from\n// this function's own instructions, not that declaration's.\n\nstruct Object\n{\n    void sub_00215530(int);\n};\n\nnamespace pure3d {\n\nclass ShadowSkin\n{\npublic:\n    virtual void vfunc_00();\n    virtual void vfunc_01();\n    virtual void vfunc_02();\n    virtual void vfunc_03();\n    virtual void vfunc_04();\n    virtual void vfunc_05();\n    virtual void vfunc_06();\n    virtual void vfunc_07();\n    virtual void vfunc_08();\n    virtual void vfunc_09();\n    virtual void vfunc_10();\n    virtual void vfunc_11();\n    virtual void SetPose(int a1);\n    char m_pad04[0x40];\n    int m_Field44; // +0x44\n};\n\nvoid ShadowSkin::SetPose(int a1)\n{\n    ((Object*)*(int*)m_Field44)->sub_00215530(a1);\n}\n\n}",
-   "note": "",
-   "ported_from": "pc_006A44D0"
-  },
   "proto:0x0024F070": {
    "bin": "proto",
    "va": "0x0024F070",
@@ -139441,22 +139297,6 @@
    "compiler": "13.10.3052",
    "code": "// pure3d::ShadowMesh::vfunc_28 (Proto 0x0024F070, 10 bytes)\n// Starter code written from the disassembly. Names and types are guesses; rename and\n// retype them as you work it out. Calls and globals already use their real addresses.\n\nstruct Object\n{\n    void sub_001F83B0();\n};\n\nnamespace pure3d {\n\nclass ShadowMesh\n{\npublic:\n    virtual void vfunc_00();\n    virtual void vfunc_01();\n    virtual void vfunc_02();\n    virtual void vfunc_03();\n    virtual void vfunc_04();\n    virtual void vfunc_05();\n    virtual void vfunc_06();\n    virtual void vfunc_07();\n    virtual void vfunc_08();\n    virtual void vfunc_09();\n    virtual void vfunc_10();\n    virtual void vfunc_11();\n    virtual void vfunc_12();\n    virtual void vfunc_13();\n    virtual void vfunc_14();\n    virtual void vfunc_15();\n    virtual void vfunc_16();\n    virtual void vfunc_17();\n    virtual void vfunc_18();\n    virtual void vfunc_19();\n    virtual void vfunc_20();\n    virtual void vfunc_21();\n    virtual void vfunc_22();\n    virtual void vfunc_23();\n    virtual void vfunc_24();\n    virtual void vfunc_25();\n    virtual void vfunc_26();\n    virtual void vfunc_27();\n    virtual void vfunc_28();\n    char m_pad04[0x40];\n    int m_Field44; // +0x44\n};\n\nvoid ShadowMesh::vfunc_28()\n{\n    ((Object*)*(int*)m_Field44)->sub_001F83B0();\n}\n\n}",
    "note": ""
-  },
-  "proto:0x0024F080": {
-   "bin": "proto",
-   "va": "0x0024F080",
-   "size": 10,
-   "symbol": "pure3d::ShadowSkin::vfunc_12",
-   "match": "vfunc_12@ShadowSkin@pure3d@@|vfunc_12@ShadowSkin@pure3d@",
-   "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4",
-   "source": "portal",
-   "verified_by": "RRutherrfordd (Founder)",
-   "tool_used": "claude-fable-5-2",
-   "verified_at": "2026-12-02 21:43:44",
-   "compiler": "13.10.3052",
-   "code": "// Same machine code as pure3d::ShadowSkin::vfunc_12 (PC 0x006A44D0), which was matched first;\n// its addresses and names were swapped for this function's.\n// verify: python portal/verify.py reports/to_submit/pc_0024F080.cpp --va 0x0024F080 --bin pc --match '?SetPose@'\n// bin: pc\n// va: 0x0024F080\n// what: Passes the pose on to the object the pointer at +0x44 points at (0x00214600).\n// tool: claude-fable-5-2\n\n// pure3d::ShadowSkin::SetPose (PC 0x0024F080, 10 bytes)\n// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the\n// twin class (declared there as `void SetPose(pure3d::Pose*)`). The argument and member types below are stand-ins read from\n// this function's own instructions, not that declaration's.\n\nstruct Object\n{\n    void sub_00214600(int);\n};\n\nnamespace pure3d {\n\nclass ShadowSkin\n{\npublic:\n    virtual void vfunc_00();\n    virtual void vfunc_01();\n    virtual void vfunc_02();\n    virtual void vfunc_03();\n    virtual void vfunc_04();\n    virtual void vfunc_05();\n    virtual void vfunc_06();\n    virtual void vfunc_07();\n    virtual void vfunc_08();\n    virtual void vfunc_09();\n    virtual void vfunc_10();\n    virtual void vfunc_11();\n    virtual void SetPose(int a1);\n    char m_pad04[0x40];\n    int m_Field44; // +0x44\n};\n\nvoid ShadowSkin::SetPose(int a1)\n{\n    ((Object*)*(int*)m_Field44)->sub_00214600(a1);\n}\n\n}",
-   "note": "",
-   "ported_from": "pc_006A44D0"
   },
   "proto:0x0024F090": {
    "bin": "proto",
@@ -143987,22 +143827,6 @@
    "compiler": "13.10.3052",
    "code": "// pure3d::pddiBaseContext::vfunc_101 (Proto 0x00262550, 24 bytes)\n// Starter code written from the disassembly. Names and types are guesses; rename and\n// retype them as you work it out. Calls and globals already use their real addresses.\n\nextern \"C\" char DAT_0042FC90[];\n\nnamespace pure3d {\n\nclass pddiBaseContext\n{\npublic:\n    virtual void vfunc_00();\n    virtual void vfunc_01();\n    virtual void vfunc_02();\n    virtual void vfunc_03();\n    virtual void vfunc_04();\n    virtual void vfunc_05();\n    virtual void vfunc_06();\n    virtual void vfunc_07();\n    virtual void vfunc_08();\n    virtual void vfunc_09();\n    virtual void vfunc_10();\n    virtual void vfunc_11();\n    virtual void vfunc_12();\n    virtual void vfunc_13();\n    virtual void vfunc_14();\n    virtual void vfunc_15();\n    virtual void vfunc_16();\n    virtual void vfunc_17();\n    virtual void vfunc_18();\n    virtual void vfunc_19();\n    virtual void vfunc_20();\n    virtual void vfunc_21();\n    virtual void vfunc_22();\n    virtual void vfunc_23();\n    virtual void vfunc_24();\n    virtual void vfunc_25();\n    virtual void vfunc_26();\n    virtual void vfunc_27();\n    virtual void vfunc_28();\n    virtual void vfunc_29();\n    virtual void vfunc_30();\n    virtual void vfunc_31();\n    virtual void vfunc_32();\n    virtual void vfunc_33();\n    virtual void vfunc_34();\n    virtual void vfunc_35();\n    virtual void vfunc_36();\n    virtual void vfunc_37();\n    virtual void vfunc_38();\n    virtual void vfunc_39();\n    virtual void vfunc_40();\n    virtual void vfunc_41();\n    virtual void vfunc_42();\n    virtual void vfunc_43();\n    virtual void vfunc_44();\n    virtual void vfunc_45();\n    virtual void vfunc_46();\n    virtual void vfunc_47();\n    virtual void vfunc_48();\n    virtual void vfunc_49();\n    virtual void vfunc_50();\n    virtual void vfunc_51();\n    virtual void vfunc_52();\n    virtual void vfunc_53();\n    virtual void vfunc_54();\n    virtual void vfunc_55();\n    virtual void vfunc_56();\n    virtual void vfunc_57();\n    virtual void vfunc_58();\n    virtual void vfunc_59();\n    virtual void vfunc_60();\n    virtual void vfunc_61();\n    virtual void vfunc_62();\n    virtual void vfunc_63();\n    virtual void vfunc_64();\n    virtual void vfunc_65();\n    virtual void vfunc_66();\n    virtual void vfunc_67();\n    virtual void vfunc_68();\n    virtual void vfunc_69();\n    virtual void vfunc_70();\n    virtual void vfunc_71();\n    virtual void vfunc_72();\n    virtual void vfunc_73();\n    virtual void vfunc_74();\n    virtual void vfunc_75();\n    virtual void vfunc_76();\n    virtual void vfunc_77();\n    virtual void vfunc_78();\n    virtual void vfunc_79();\n    virtual void vfunc_80();\n    virtual void vfunc_81();\n    virtual void vfunc_82();\n    virtual void vfunc_83();\n    virtual void vfunc_84();\n    virtual void vfunc_85();\n    virtual void vfunc_86();\n    virtual void vfunc_87();\n    virtual void vfunc_88();\n    virtual void vfunc_89();\n    virtual void vfunc_90();\n    virtual void vfunc_91();\n    virtual void vfunc_92();\n    virtual void vfunc_93();\n    virtual void vfunc_94();\n    virtual void vfunc_95();\n    virtual void vfunc_96();\n    virtual void vfunc_97();\n    virtual void vfunc_98();\n    virtual void vfunc_99();\n    virtual void vfunc_100();\n    virtual int vfunc_101(int a1);\n};\n\nint pddiBaseContext::vfunc_101(int a1)\n{\n    return ((a1 != 256) - 1) & (int)DAT_0042FC90;\n}\n\n}",
    "note": ""
-  },
-  "proto:0x00262570": {
-   "bin": "proto",
-   "va": "0x00262570",
-   "size": 14,
-   "symbol": "pure3d::pddiBaseContext::vfunc_102",
-   "match": "vfunc_102@pddiBaseContext@pure3d@@|vfunc_102@pddiBaseContext@pure3d@",
-   "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4",
-   "source": "portal",
-   "verified_by": "RRutherrfordd (Founder)",
-   "tool_used": "claude-opus-5-5",
-   "verified_at": "2026-12-04 16:46:16",
-   "compiler": "13.10.3052",
-   "code": "// Same machine code as pure3d::pddiBaseContext::vfunc_101 (PC 0x00659EC0), which was matched first;\n// its addresses and names were swapped for this function's.\n// verify: python portal/verify.py reports/to_submit/pc_00262570.cpp --va 0x00262570 --bin pc\n// bin: pc\n// va: 0x00262570\n// what: Base context: says whether an extension is supported; only extension 0x100 is.\n// unit: the 2003 engine's pure3d library; /G6 per the pack\n// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler\n// tool: claude-opus-5-5\n\n// hnr-src-2003: the 2003 engine declares this function as `virtual bool __thiscall pddiBaseContext::VerifyExtension(unsigned int)`.\n\nnamespace pure3d {\nclass pddiBaseContext\n{\npublic:\n    virtual bool VerifyExtension(unsigned int extension);\n};\n\nbool pddiBaseContext::VerifyExtension(unsigned int extension)\n{\n    switch (extension)\n    {\n    case 0x100:\n        return true;\n    }\n    return false;\n}\n}",
-   "note": "",
-   "ported_from": "pc_00659EC0"
   },
   "proto:0x00262580": {
    "bin": "proto",
@@ -149041,22 +148865,6 @@
    "what": "Creates a new 144-byte object of one kind from the given argument, or returns null if out of memory.",
    "what_how": "human"
   },
-  "proto:0x002704E0": {
-   "bin": "proto",
-   "va": "0x002704E0",
-   "size": 33,
-   "symbol": "sub_002704E0",
-   "match": "sub_002704E0",
-   "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4",
-   "source": "portal",
-   "verified_by": "RRutherrfordd (Founder)",
-   "tool_used": "claude-opus-5-5",
-   "verified_at": "2026-12-04 16:47:14",
-   "compiler": "13.10.3052",
-   "code": "// Same machine code as sub_00704530 (PC 0x00704530), which was matched first;\n// its addresses and names were swapped for this function's.\n// verify: python portal/verify.py reports/to_submit/pc_002704E0.cpp --va 0x002704E0 --bin pc --match 'sub_002704E0' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'\n// bin: pc\n// va: 0x002704E0\n// what: Shader factory: allocates 0x98 bytes with operator new and builds the shader there with constructor 0x00285AD0 for the context; null if out of memory.\n// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)\n// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler\n// tool: claude-opus-5-5\n\n// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.\n\nextern \"C\" void* __cdecl OperatorNew(unsigned int size);\n\nnamespace pure3d {\nclass pddiRenderContext;\nclass pddiBaseShader;\n\nclass Class_00285AD0\n{\npublic:\n    Class_00285AD0(pddiRenderContext* context);\n    static void* operator new(unsigned int size) { return OperatorNew(size); }\n    char m_Data[0x98];\n};\n}\n\npure3d::pddiBaseShader* sub_002704E0(pure3d::pddiRenderContext* context, const char* name, const char* parameter)\n{\n    return (pure3d::pddiBaseShader*)new pure3d::Class_00285AD0(context);\n}",
-   "note": "",
-   "ported_from": "pc_00704530"
-  },
   "proto:0x00270510": {
    "bin": "proto",
    "va": "0x00270510",
@@ -149073,38 +148881,6 @@
    "note": "",
    "what": "Creates a new 164-byte object of one kind from the given argument, or returns null if out of memory.",
    "what_how": "human"
-  },
-  "proto:0x00270540": {
-   "bin": "proto",
-   "va": "0x00270540",
-   "size": 33,
-   "symbol": "sub_00270540",
-   "match": "sub_00270540",
-   "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4",
-   "source": "portal",
-   "verified_by": "RRutherrfordd (Founder)",
-   "tool_used": "claude-opus-5-5",
-   "verified_at": "2026-12-04 16:47:10",
-   "compiler": "13.10.3052",
-   "code": "// Same machine code as sub_00704500 (PC 0x00704500), which was matched first;\n// its addresses and names were swapped for this function's.\n// verify: python portal/verify.py reports/to_submit/pc_00270540.cpp --va 0x00270540 --bin pc --match 'sub_00270540' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'\n// bin: pc\n// va: 0x00270540\n// what: Shader factory: allocates 0x9C bytes with operator new and builds the shader there with constructor 0x002868A0 for the context; null if out of memory.\n// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)\n// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler\n// tool: claude-opus-5-5\n\n// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.\n\nextern \"C\" void* __cdecl OperatorNew(unsigned int size);\n\nnamespace pure3d {\nclass pddiRenderContext;\nclass pddiBaseShader;\n\nclass Class_002868A0\n{\npublic:\n    Class_002868A0(pddiRenderContext* context);\n    static void* operator new(unsigned int size) { return OperatorNew(size); }\n    char m_Data[0x9C];\n};\n}\n\npure3d::pddiBaseShader* sub_00270540(pure3d::pddiRenderContext* context, const char* name, const char* parameter)\n{\n    return (pure3d::pddiBaseShader*)new pure3d::Class_002868A0(context);\n}",
-   "note": "",
-   "ported_from": "pc_00704500"
-  },
-  "proto:0x00270570": {
-   "bin": "proto",
-   "va": "0x00270570",
-   "size": 33,
-   "symbol": "sub_00270570",
-   "match": "sub_00270570",
-   "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4",
-   "source": "portal",
-   "verified_by": "RRutherrfordd (Founder)",
-   "tool_used": "claude-opus-5-5",
-   "verified_at": "2026-12-04 16:47:15",
-   "compiler": "13.10.3052",
-   "code": "// Same machine code as sub_00704530 (PC 0x00704530), which was matched first;\n// its addresses and names were swapped for this function's.\n// verify: python portal/verify.py reports/to_submit/pc_00270570.cpp --va 0x00270570 --bin pc --match 'sub_00270570' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'\n// bin: pc\n// va: 0x00270570\n// what: Shader factory: allocates 0x98 bytes with operator new and builds the shader there with constructor 0x002634B0 for the context; null if out of memory.\n// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)\n// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler\n// tool: claude-opus-5-5\n\n// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.\n\nextern \"C\" void* __cdecl OperatorNew(unsigned int size);\n\nnamespace pure3d {\nclass pddiRenderContext;\nclass pddiBaseShader;\n\nclass Class_002634B0\n{\npublic:\n    Class_002634B0(pddiRenderContext* context);\n    static void* operator new(unsigned int size) { return OperatorNew(size); }\n    char m_Data[0x98];\n};\n}\n\npure3d::pddiBaseShader* sub_00270570(pure3d::pddiRenderContext* context, const char* name, const char* parameter)\n{\n    return (pure3d::pddiBaseShader*)new pure3d::Class_002634B0(context);\n}",
-   "note": "",
-   "ported_from": "pc_00704530"
   },
   "proto:0x002705A0": {
    "bin": "proto",
@@ -149139,70 +148915,6 @@
    "note": "",
    "what": "Creates a new 184-byte object of one kind from the given argument, or returns null if out of memory.",
    "what_how": "human"
-  },
-  "proto:0x00270600": {
-   "bin": "proto",
-   "va": "0x00270600",
-   "size": 33,
-   "symbol": "sub_00270600",
-   "match": "sub_00270600",
-   "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4",
-   "source": "portal",
-   "verified_by": "RRutherrfordd (Founder)",
-   "tool_used": "claude-opus-5-5",
-   "verified_at": "2026-12-04 16:47:31",
-   "compiler": "13.10.3052",
-   "code": "// Same machine code as sub_007046B0 (PC 0x007046B0), which was matched first;\n// its addresses and names were swapped for this function's.\n// verify: python portal/verify.py reports/to_submit/pc_00270600.cpp --va 0x00270600 --bin pc --match 'sub_00270600' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'\n// bin: pc\n// va: 0x00270600\n// what: Shader factory: allocates 0x84 bytes with operator new and builds the shader there with constructor 0x002875F0 for the context; null if out of memory.\n// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)\n// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler\n// tool: claude-opus-5-5\n\n// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.\n\nextern \"C\" void* __cdecl OperatorNew(unsigned int size);\n\nnamespace pure3d {\nclass pddiRenderContext;\nclass pddiBaseShader;\n\nclass Class_002875F0\n{\npublic:\n    Class_002875F0(pddiRenderContext* context);\n    static void* operator new(unsigned int size) { return OperatorNew(size); }\n    char m_Data[0x84];\n};\n}\n\npure3d::pddiBaseShader* sub_00270600(pure3d::pddiRenderContext* context, const char* name, const char* parameter)\n{\n    return (pure3d::pddiBaseShader*)new pure3d::Class_002875F0(context);\n}",
-   "note": "",
-   "ported_from": "pc_007046B0"
-  },
-  "proto:0x00270630": {
-   "bin": "proto",
-   "va": "0x00270630",
-   "size": 33,
-   "symbol": "sub_00270630",
-   "match": "sub_00270630",
-   "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4",
-   "source": "portal",
-   "verified_by": "RRutherrfordd (Founder)",
-   "tool_used": "claude-opus-5-5",
-   "verified_at": "2026-12-04 16:47:16",
-   "compiler": "13.10.3052",
-   "code": "// Same machine code as sub_00704530 (PC 0x00704530), which was matched first;\n// its addresses and names were swapped for this function's.\n// verify: python portal/verify.py reports/to_submit/pc_00270630.cpp --va 0x00270630 --bin pc --match 'sub_00270630' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'\n// bin: pc\n// va: 0x00270630\n// what: Shader factory: allocates 0x98 bytes with operator new and builds the shader there with constructor 0x002878E0 for the context; null if out of memory.\n// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)\n// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler\n// tool: claude-opus-5-5\n\n// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.\n\nextern \"C\" void* __cdecl OperatorNew(unsigned int size);\n\nnamespace pure3d {\nclass pddiRenderContext;\nclass pddiBaseShader;\n\nclass Class_002878E0\n{\npublic:\n    Class_002878E0(pddiRenderContext* context);\n    static void* operator new(unsigned int size) { return OperatorNew(size); }\n    char m_Data[0x98];\n};\n}\n\npure3d::pddiBaseShader* sub_00270630(pure3d::pddiRenderContext* context, const char* name, const char* parameter)\n{\n    return (pure3d::pddiBaseShader*)new pure3d::Class_002878E0(context);\n}",
-   "note": "",
-   "ported_from": "pc_00704530"
-  },
-  "proto:0x00270660": {
-   "bin": "proto",
-   "va": "0x00270660",
-   "size": 33,
-   "symbol": "sub_00270660",
-   "match": "sub_00270660",
-   "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4",
-   "source": "portal",
-   "verified_by": "RRutherrfordd (Founder)",
-   "tool_used": "claude-opus-5-5",
-   "verified_at": "2026-12-04 16:47:23",
-   "compiler": "13.10.3052",
-   "code": "// Same machine code as sub_00704620 (PC 0x00704620), which was matched first;\n// its addresses and names were swapped for this function's.\n// verify: python portal/verify.py reports/to_submit/pc_00270660.cpp --va 0x00270660 --bin pc --match 'sub_00270660' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'\n// bin: pc\n// va: 0x00270660\n// what: Shader factory: allocates 0x88 bytes with operator new and builds the shader there with constructor 0x00288000 for the context; null if out of memory.\n// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)\n// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler\n// tool: claude-opus-5-5\n\n// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.\n\nextern \"C\" void* __cdecl OperatorNew(unsigned int size);\n\nnamespace pure3d {\nclass pddiRenderContext;\nclass pddiBaseShader;\n\nclass Class_00288000\n{\npublic:\n    Class_00288000(pddiRenderContext* context);\n    static void* operator new(unsigned int size) { return OperatorNew(size); }\n    char m_Data[0x88];\n};\n}\n\npure3d::pddiBaseShader* sub_00270660(pure3d::pddiRenderContext* context, const char* name, const char* parameter)\n{\n    return (pure3d::pddiBaseShader*)new pure3d::Class_00288000(context);\n}",
-   "note": "",
-   "ported_from": "pc_00704620"
-  },
-  "proto:0x00270690": {
-   "bin": "proto",
-   "va": "0x00270690",
-   "size": 33,
-   "symbol": "sub_00270690",
-   "match": "sub_00270690",
-   "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4",
-   "source": "portal",
-   "verified_by": "RRutherrfordd (Founder)",
-   "tool_used": "claude-opus-5-5",
-   "verified_at": "2026-12-04 16:47:32",
-   "compiler": "13.10.3052",
-   "code": "// Same machine code as sub_007046B0 (PC 0x007046B0), which was matched first;\n// its addresses and names were swapped for this function's.\n// verify: python portal/verify.py reports/to_submit/pc_00270690.cpp --va 0x00270690 --bin pc --match 'sub_00270690' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'\n// bin: pc\n// va: 0x00270690\n// what: Shader factory: allocates 0x84 bytes with operator new and builds the shader there with constructor 0x00288540 for the context; null if out of memory.\n// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)\n// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler\n// tool: claude-opus-5-5\n\n// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.\n\nextern \"C\" void* __cdecl OperatorNew(unsigned int size);\n\nnamespace pure3d {\nclass pddiRenderContext;\nclass pddiBaseShader;\n\nclass Class_00288540\n{\npublic:\n    Class_00288540(pddiRenderContext* context);\n    static void* operator new(unsigned int size) { return OperatorNew(size); }\n    char m_Data[0x84];\n};\n}\n\npure3d::pddiBaseShader* sub_00270690(pure3d::pddiRenderContext* context, const char* name, const char* parameter)\n{\n    return (pure3d::pddiBaseShader*)new pure3d::Class_00288540(context);\n}",
-   "note": "",
-   "ported_from": "pc_007046B0"
   },
   "proto:0x002706C0": {
    "bin": "proto",

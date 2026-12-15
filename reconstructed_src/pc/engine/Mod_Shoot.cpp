@@ -79,7 +79,7 @@ int Class_00543140::sub_00543140(int a1, int a2)
 
 // ============================================================================
 // [VERIFIED] AICommandMods::Mod_Shoot::vfunc_02 (0x00544170, 1036 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Maintains an actor's selected target using its current state, view region, nearby candidates, and special fallback targets.
 // ============================================================================
 // bin: pc
@@ -89,7 +89,7 @@ int Class_00543140::sub_00543140(int a1, int a2)
 // how: read
 // verify: python portal/verify.py reports/to_submit/pc_00544170.cpp --va 0x00544170 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 
-namespace math { struct Vector {float x,y,z; Vector sub_004012A0(const Vector&) const;float MagnitudeSqr() const;}; }
+namespace math { struct Vector {float x,y,z; Vector sub_004012A0(const Vector&) const;float sub_00401880() const;}; }
 struct Actor;struct Control;
 struct Actor {char pad[0x64];math::Vector pos;char p70[0x3c];int kind;int mode;
  Control* sub_00574010();bool sub_005729B0();Actor* sub_00575CE0();bool sub_0060E2F0(const math::Vector&);
@@ -122,7 +122,7 @@ bool Self::sub_00544170(int unused,Actor* actor){
  if(a!=actor && a!=target && a->kind!=0 && c->sub_004FF030(a)){
  const math::Vector& position=a->pos;
  if(area->sub_0060E2F0(position)){
- if(origin->sub_004012A0(position).MagnitudeSqr()<DAT_00732B88)found=a;
+ if(origin->sub_004012A0(position).sub_00401880()<DAT_00732B88)found=a;
  break;
  }
  }

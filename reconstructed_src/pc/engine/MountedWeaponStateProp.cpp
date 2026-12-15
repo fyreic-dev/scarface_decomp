@@ -272,7 +272,7 @@ void Class_0060F4F0::sub_0060F4F0(float arg0){
 
 // ============================================================================
 // [VERIFIED] MountedWeaponStateProp::vfunc_71 (0x0060F710, 212 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Returns the stored position or one adjusted using a linked object and transforms.
 // ============================================================================
 // bin: pc
@@ -281,7 +281,7 @@ void Class_0060F4F0::sub_0060F4F0(float arg0){
 // how: read
 // tool: gpt-6.1-sol
 extern "C" float DAT_0073EB58;
-namespace math { struct Matrix { float m[16]; void Identity(); }; }
+namespace math { struct Matrix { float m[16]; void sub_006608C0(); }; }
 struct Vec3 { float x,y,z; void sub_006606D0(math::Matrix*); };
 struct Unk_00443A00 {
  char pad_00[0x64];       /* off 0x0 */
@@ -311,7 +311,7 @@ Vec3 Class_0060F710::sub_0060F710() {
  } else {
   r=sub_0060DDA0();
   math::Matrix m;
-  m.Identity();
+  m.sub_006608C0();
   sub_0060E560(&m);
   r.sub_006606D0(&m);
   r.sub_006606D0((math::Matrix*)unk34);

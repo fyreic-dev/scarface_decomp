@@ -11,7 +11,7 @@
 
 // ============================================================================
 // [VERIFIED] pure3d::frontend::Sprite::vfunc_19 (0x00675970, 95 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Rotates this object's transform about the given axis by an angle in degrees and marks it as updated.
 // ============================================================================
 // bin: pc
@@ -29,7 +29,7 @@ namespace math
     class Matrix
     {
     public:
-        void Identity();
+        void sub_006608C0();
         void sub_006616D0(const Vector3& axis, float angle);
         void sub_006614D0(const Matrix& a, const Matrix& b);
         float m[4][4];
@@ -48,7 +48,7 @@ public:
 void Class_00675970::sub_00675970(float x, float y, float z, float angle)
 {
     math::Matrix mat;
-    mat.Identity();
+    mat.sub_006608C0();
     math::Vector3 axis;
     axis.x = x;
     axis.y = y;

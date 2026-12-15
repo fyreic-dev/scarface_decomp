@@ -11,7 +11,7 @@
 
 // ============================================================================
 // [VERIFIED] pure3d::SpriteLoader::vfunc_10 (0x0068DC50, 544 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Reads texture metadata and format hints, loads image data from named or embedded chunks, assigns the texture name, and returns it.
 // ============================================================================
 // bin: pc
@@ -23,7 +23,7 @@
 struct Stream {void sub_006EB050(void*,int,int,int);};
 struct Chunk {char pad[644];Stream*stream;bool sub_006EB110();int sub_006EB150();void* sub_006EB360();void sub_00438400(void*);void sub_006EB300();};
 struct Texture {virtual void d0();virtual void d1();virtual void d2();virtual void d3();virtual void d4();virtual void d5();virtual void setName(const char*);};
-struct tImageFactory {char pad[140];unsigned flags;void SetTextureHints(int,int,int,int);Texture* sub_0068B2D0(const char*);Texture* sub_0068B3C0(void*,unsigned,unsigned);};
+struct tImageFactory {char pad[140];unsigned flags;void sub_0068AED0(int,int,int,int);Texture* sub_0068B2D0(const char*);Texture* sub_0068B3C0(void*,unsigned,unsigned);};
 struct Obj {char pad[28];tImageFactory*factory;Texture*sub_0068DC50(Chunk*,int);};
 Texture* Obj::sub_0068DC50(Chunk*c,int) {
  Texture*result=0;
@@ -43,10 +43,10 @@ Texture* Obj::sub_0068DC50(Chunk*c,int) {
  c->stream->sub_006EB050(&format,1,4,1);
  factory->flags=flags;
  switch(format) {
- case 11:factory->SetTextureHints(8,0,13,0);break;
- case 12:factory->SetTextureHints(8,0,14,0);break;
- case 14:factory->SetTextureHints(8,0,16,0);break;
- case 15:factory->SetTextureHints(8,0,17,0);break;
+ case 11:factory->sub_0068AED0(8,0,13,0);break;
+ case 12:factory->sub_0068AED0(8,0,14,0);break;
+ case 14:factory->sub_0068AED0(8,0,16,0);break;
+ case 15:factory->sub_0068AED0(8,0,17,0);break;
  }
  if(c->sub_006EB110()) {
  do{

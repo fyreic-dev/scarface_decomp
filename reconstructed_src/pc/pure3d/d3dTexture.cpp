@@ -243,7 +243,7 @@ int d3dTexture::vfunc_08()
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dTexture::vfunc_13 (0x006560E0, 182 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: When unlocked, queries and locks one of two resource types, fills stored lock information, and returns that information buffer.
 // ============================================================================
 // bin: pc
@@ -253,7 +253,7 @@ int d3dTexture::vfunc_08()
 // how: read
 
 extern "C" void __cdecl sub_005E1BB0(int);
-extern "C" void __cdecl FillLockInfo(void*,void*,void*,int);
+extern "C" void __cdecl sub_00656630(void*,void*,void*,int);
 extern "C" void __cdecl sub_006566D0(void*,void*,void*,int);
 struct Com {
 virtual void __stdcall v0();
@@ -286,7 +286,7 @@ void* Obj::sub_006560E0(int x,int) {
   if(a) {
    sub_005E1BB0(a->desc(x,desca));
    sub_005E1BB0(a->lock(x,locka,0,0));
-   FillLockInfo(desca,locka,out,1);
+   sub_00656630(desca,locka,out,1);
   }else if(b){
    sub_005E1BB0(b->desc(x,descb));
    sub_005E1BB0(b->lock(x,lockb,0,0));

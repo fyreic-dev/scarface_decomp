@@ -349,14 +349,14 @@ int MemoryDlAllocator::vfunc_02()
 
 // ============================================================================
 // [VERIFIED] core::MemoryDlAllocator::vfunc_01 (0x006E1DB0, 79 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Probably advances a timed step: when a counter reaches 1, calls a method and frees a memory block if a flag is set.
 // ============================================================================
 // bin: pc
 // va: 0x006E1DB0
 // what: Probably advances a timed step: when a counter reaches 1, calls a method and frees a memory block if a flag is set.
 // tool: claude-haiku
-extern "C" int __cdecl radMemoryRoundUp(int a, int b);
+extern "C" int __cdecl sub_006DEBB0(int a, int b);
 extern "C" void __cdecl sub_006DC430(int a, int b);
 
 struct X {
@@ -386,7 +386,7 @@ void X::sub_006E1DB0() {
       v3(0);
     }
     if (b == 1) {
-      int r = radMemoryRoundUp(0x48, 4);
+      int r = sub_006DEBB0(0x48, 4);
       sub_006DC430(d, s - r);
     }
   } else {

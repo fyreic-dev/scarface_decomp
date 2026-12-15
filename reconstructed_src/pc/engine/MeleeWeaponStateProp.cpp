@@ -2461,7 +2461,7 @@ void WeaponStateProp::sub_0060DC60(bool keepClip)
 
 // ============================================================================
 // [VERIFIED] MeleeWeaponStateProp::vfunc_32 (0x0060F1F0, 454 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Places a weapon by a transform, turned to sit in the hand (and twisted further for the player in rage
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0060F1F0.cpp --va 0x0060F1F0 --bin pc --match 'sub_0060F1F0@'
@@ -2490,9 +2490,9 @@ struct Vector
 };
 struct Matrix
 {
-    void Identity();                                            // 0x006608C0
+    void sub_006608C0();                                            // 0x006608C0
     void sub_006616D0(const Vector& axis, float radians);       // FillRotation (about an axis)
-    void FillRotateZ(float radians);                            // 0x00660A30
+    void sub_00660A30(float radians);                            // 0x00660A30
     void sub_006614D0(const Matrix& a, const Matrix& b);        // this = a x b
     Vector& Row(int i) { return *(Vector*)m[i]; }
     const Vector& Row(int i) const { return *(const Vector*)m[i]; }
@@ -2613,19 +2613,19 @@ void WeaponStateProp::sub_0060F1F0(const math::Matrix& transform)
     if (owner && IsMainCharacter(owner) && sub_005865E0() && !sub_00586600() && !sub_00586620()) {
         math::Vector axis = transform.Row(0);
         math::Vector position = m.Row(3);
-        r.Identity();
+        r.sub_006608C0();
         static float rageTurn = 90.0f;
         r.sub_006616D0(axis, DegreesToRadians(rageTurn));
         m.sub_006614D0(m, r);
         math::Vector axis2 = transform.Row(2);
-        r.Identity();
+        r.sub_006608C0();
         static float rageTilt = -110.0f;
         r.sub_006616D0(axis2, DegreesToRadians(rageTilt));
         m.sub_006614D0(m, r);
         m.Row(3) = position;
     }
-    r.Identity();
-    r.FillRotateZ(DegreesToRadians(-90.0f));
+    r.sub_006608C0();
+    r.sub_00660A30(DegreesToRadians(-90.0f));
     m.sub_006614D0(r, m);
     if (m_Template && m_Template->m_WeaponType == 26) {
         Pose* pose = GetPose();

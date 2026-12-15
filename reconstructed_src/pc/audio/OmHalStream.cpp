@@ -112,7 +112,7 @@ int Class_006EBE00::sub_006EBE00(int a1, int a2, int a3) {
 
 // ============================================================================
 // [VERIFIED] audio::OmHalStream::vfunc_06 (0x006EBEC0, 219 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Copies up to a stored byte limit in chunks through an async memory copy, or via a helper when the source is a sentinel.
 // ============================================================================
 // bin: pc
@@ -124,7 +124,7 @@ extern "C" int DAT_0085CE6C;
 
 extern "C" void* __cdecl sub_006EE870(int* p);
 extern "C" void __cdecl sub_006EE890(int* g, void* p);
-extern "C" void* __cdecl radMemorySpaceCopyAsync(void* dst, void* src, void* ctx, int one, unsigned int size);
+extern "C" void* __cdecl sub_006DF6E0(void* dst, void* src, void* ctx, int one, unsigned int size);
 
 class Async_006EBEC0 {
 public:
@@ -168,7 +168,7 @@ void Obj_006EBEC0::sub_006EBEC0(void* a1, void* a2, int a3)
         do {
             unsigned int chunk = ((unsigned int)a3 <= (unsigned int)DAT_0085CE6C) ? (unsigned int)a3 : (unsigned int)DAT_0085CE6C;
             m_04->sub_006EDDF0(p, chunk, 1);
-            Async_006EBEC0* s = (Async_006EBEC0*)radMemorySpaceCopyAsync(a1, a2, p, 1, chunk);
+            Async_006EBEC0* s = (Async_006EBEC0*)sub_006DF6E0(a1, a2, p, 1, chunk);
             s->v0();
             if (!s->v4()) {
                 do {

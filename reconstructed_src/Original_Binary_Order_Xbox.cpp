@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13,805 of 22,203 functions matched (62.18%). NOT COMPLETE YET.
-// The 8,398 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 13,803 of 22,203 functions matched (62.17%). NOT COMPLETE YET.
+// The 8,400 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -401268,34 +401268,7 @@ extern "C" int __cdecl sub_0028CFC0(int obj, int unused, int obj2, int unused2, 
     return obj;
 }
 
-// ============================================================================
-// [VERIFIED] sub_0028CFF0 (0x0028CFF0, 36 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
-// ============================================================================
-// Same machine code as sub_006DF6E0 (PC 0x006DF6E0), which was matched first;
-// its addresses and names were swapped for this function's.
-// verify: python portal/verify.py reports/to_submit/pc_0028CFF0.cpp --va 0x0028CFF0 --bin pc
-// bin: pc
-// va: 0x0028CFF0
-// what: Copies memory at once on PC and returns the one shared, already finished copy request (0x0045B71C).
-// unit: the 2003 engine's radcore library
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `IRadMemorySpaceCopyRequest * __cdecl radMemorySpaceCopyAsync(void *, radMemorySpace, void const *, radMemorySpace, unsigned int)`.
-
-#include <string.h>
-
-extern "C" char DAT_0045B71C[];
-
-class IRadMemorySpaceCopyRequest;
-
-IRadMemorySpaceCopyRequest* radMemorySpaceCopyAsync(void* destination, int destinationSpace, const void* source, int sourceSpace, unsigned int size)
-{
-    memcpy(destination, source, size);
-    return (IRadMemorySpaceCopyRequest*)DAT_0045B71C;
-}
-
+// [TODO] 0x0028CFF0 sub_0028CFF0 (36 B)
 // ============================================================================
 // [VERIFIED] core::ControllerXBox::vfunc_01 (0x0028D020, 4 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -403411,49 +403384,7 @@ L_AF:
 // [TODO] 0x00291A00 sub_00291A00 (290 B)
 // [TODO] 0x00291B30 sub_00291B30 (42 B)
 // [TODO] 0x00291B60 sub_00291B60 (298 B)
-// ============================================================================
-// [VERIFIED] sub_00291C90 (0x00291C90, 55 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
-// ============================================================================
-// Same machine code as sub_00668090 (PC 0x00668090), which was matched first;
-// its addresses and names were swapped for this function's.
-// verify: python portal/verify.py reports/to_submit/pc_00291C90.cpp --va 0x00291C90 --bin pc
-// bin: pc
-// va: 0x00291C90
-// what: Transforms a four-part vector in place by a matrix, through the matrix helper at 0x00243630 and a temporary.
-// unit: the 2003 engine's radmath library; same text under both PC rows
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `void __thiscall RadicalMathLibrary::Vector4::Transform(RadicalMathLibrary::Matrix const &)`.
-
-namespace math {
-class Matrix;
-
-class Vector4
-{
-public:
-    float x;
-    float y;
-    float z;
-    float w;
-    void Transform(const Matrix& m);
-};
-
-class Matrix
-{
-public:
-    void sub_00243630(const Vector4& in, Vector4* out) const;
-};
-
-void Vector4::Transform(const Matrix& m)
-{
-    Vector4 result;
-    m.sub_00243630(*this, &result);
-    *this = result;
-}
-}
-
+// [TODO] 0x00291C90 sub_00291C90 (55 B)
 // ============================================================================
 // [VERIFIED] pure3d::ParticleController::vfunc_08 (0x00291CD0, 19 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4

@@ -9,7 +9,7 @@
 
 // ============================================================================
 // [VERIFIED] ShaftAndDiscMarker::vfunc_04 (0x005E7530, 316 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Casts downward from the current position, adjusts its height to the hit or zero, and updates linked and local transforms.
 // ============================================================================
 // bin: pc
@@ -20,7 +20,7 @@
 
 extern "C" void* __cdecl memset(void*,int,unsigned);
 struct Vec3 {float x,y,z;};
-namespace math {struct Matrix {float m[16];void Identity();void FillTranslate(Vec3*);};}
+namespace math {struct Matrix {float m[16];void sub_006608C0();void sub_00660C90(Vec3*);};}
 struct Hit {int a,b;Vec3 point;char rest[28];};
 struct V {
 virtual void v0();
@@ -66,7 +66,7 @@ void Obj::sub_005E7530(int a) {
  Frame f;
  sub_005E7300(a);
  sub_005E7100(&f.v);
- f.mat.Identity();
+ f.mat.sub_006608C0();
  int zero=0;
  f.start.x=f.v.x;f.start.y=DAT_007D9A18+f.v.y;f.start.z=f.v.z;
  f.dir.x=0.f;f.dir.y=-1.f;f.dir.z=0.f;
@@ -75,7 +75,7 @@ void Obj::sub_005E7530(int a) {
   else f.v.y=f.hit.point.y;
   f_dc=1;
  }else f_dc=(unsigned char)zero;
- f.mat.FillTranslate(&f.v);
+ f.mat.sub_00660C90(&f.v);
  if(sub_00443A00(f_ac))sub_00443A00(f_ac)->v32(&f.mat);
  v29(&f.v);
  if(f_d8==zero){f_c0=zero;f_bc=zero;f_b8=zero;}

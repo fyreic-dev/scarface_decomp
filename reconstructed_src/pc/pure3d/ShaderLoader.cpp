@@ -9,7 +9,7 @@
 
 // ============================================================================
 // [VERIFIED] pure3d::ShaderLoader::vfunc_06 (0x0067EBD0, 1352 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Loads a shader: its name and kind, then its parameters (textures, switches such as lighting and blend
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0067EBD0.cpp --va 0x0067EBD0 --bin pc --match 'sub_0067EBD0@'
@@ -67,7 +67,7 @@ public:
 extern "C" void* __cdecl OperatorNew_Lib(unsigned int size);
 extern "C" unsigned int __cdecl sub_006DC230(const char* name, int);   // a name's uid
 extern "C" unsigned int __cdecl sub_006683B0(const char* name);        // a name's id
-void* __cdecl radMemoryAlloc(int heap, unsigned int size);
+void* __cdecl sub_006DC390(int heap, unsigned int size);
 void __cdecl FreeMemory(void* memory);
 
 struct Vector
@@ -198,7 +198,7 @@ void ShaderLoader::sub_0067EBD0(Shader** object, unsigned int* uid, ChunkFile* f
             char sourceName[256];
             file->GetString(sourceName);
             unsigned int size = file->GetUInt();
-            char* source = (char*)radMemoryAlloc(1, size + 1);
+            char* source = (char*)sub_006DC390(1, size + 1);
             file->GetData(source, size, 1);
             source[size] = 0;
             memory = Shader::operator new(0x18);

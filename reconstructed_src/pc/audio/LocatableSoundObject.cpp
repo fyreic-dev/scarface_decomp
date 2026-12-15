@@ -218,7 +218,7 @@ extern "C" void __fastcall sub_005EF690(Self* self, void* unused, int arg) {
 
 // ============================================================================
 // [VERIFIED] LocatableSoundObject::vfunc_08 (0x005EF7E0, 740 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Updates linked playback state and maintains nearby candidate slots by comparing each object's distance from the player.
 // ============================================================================
 // bin: pc
@@ -227,7 +227,7 @@ extern "C" void __fastcall sub_005EF690(Self* self, void* unused, int arg) {
 // tool: gpt-6.1-sol
 // how: read
 
-namespace math { struct Vector { float x; float y; float z; float MagnitudeSqr(); }; }
+namespace math { struct Vector { float x; float y; float z; float sub_00401880(); }; }
 
 
 struct Obj {
@@ -308,7 +308,7 @@ void Self::sub_005EF7E0(void* arg) {
             delta.x = vec.x - cur->b4->x;
             delta.y = vec.y - cur->b4->y;
             delta.z = vec.z - cur->b4->z;
-            float magSqr = delta.MagnitudeSqr();
+            float magSqr = delta.sub_00401880();
             if (magSqr>dist2) DAT_0082b49c[idx] = this;
         }
     } else {
@@ -322,7 +322,7 @@ void Self::sub_005EF7E0(void* arg) {
                     delta.x = vec.x - cur->b4->x;
                     delta.y = vec.y - cur->b4->y;
                     delta.z = vec.z - cur->b4->z;
-                    magSqr = delta.MagnitudeSqr();
+                    magSqr = delta.sub_00401880();
                 }
                 if (magSqr>dist2) DAT_0082b4a8 = this;
             }

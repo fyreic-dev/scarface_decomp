@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 21,329 of 23,819 functions matched (89.55%). NOT COMPLETE YET.
-// The 2,490 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 21,232 of 23,819 functions matched (89.14%). NOT COMPLETE YET.
+// The 2,587 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -319,39 +319,7 @@ void Class_00401290::sub_00401290()
     m_Field04 = false;
 }
 
-// ============================================================================
-// [VERIFIED] sub_004012A0 (0x004012A0, 35 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Sound vector: returns this vector minus the given one (the vector from that point to this one).
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_004012A0.cpp --va 0x004012A0 --bin pc --match 'GetVectorFrom'
-// bin: pc
-// va: 0x004012A0
-// what: Sound vector: returns this vector minus the given one (the vector from that point to this one).
-// unit: the 2003 engine's radsound library; same text under both PC rows
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `radSoundVector const __thiscall radSoundVector::GetVectorFrom(radSoundVector const &) const`.
-
-class radSoundVector
-{
-public:
-    float x;
-    float y;
-    float z;
-    radSoundVector() {}
-    radSoundVector(float a, float b, float c) : x(a), y(b), z(c) {}
-    const radSoundVector operator+(const radSoundVector& v) const;
-    const radSoundVector GetVectorFrom(const radSoundVector& v) const;
-    const radSoundVector& operator*=(float s);
-};
-
-const radSoundVector radSoundVector::GetVectorFrom(const radSoundVector& v) const
-{
-    return radSoundVector(x - v.x, y - v.y, z - v.z);
-}
-
+// [TODO] 0x004012A0 sub_004012A0 (35 B)
 // ============================================================================
 // [VERIFIED] sub_004012D0 (0x004012D0, 86 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -675,38 +643,7 @@ extern "C" float* sub_00401530(float* out, float* b, float* a)
     return out;
 }
 
-// ============================================================================
-// [VERIFIED] sub_004015A0 (0x004015A0, 37 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Returns a vector scaled by a number (number on the right).
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_004015A0.cpp --va 0x004015A0 --bin pc --match '??D@YA?AVVector@math@@ABV01@M@Z'
-// bin: pc
-// va: 0x004015A0
-// what: Returns a vector scaled by a number (number on the right).
-// unit: the 2003 engine's pure3d library (an inline of radmath); same text under both PC rows
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `RadicalMathLibrary::Vector __cdecl operator*(RadicalMathLibrary::Vector const &, float)`.
-
-namespace math {
-class Vector
-{
-public:
-    float x;
-    float y;
-    float z;
-    Vector() {}
-    Vector(float a, float b, float c) : x(a), y(b), z(c) {}
-};
-}
-
-math::Vector operator*(const math::Vector& v, float scale)
-{
-    return math::Vector(scale * v.x, scale * v.y, scale * v.z);
-}
-
+// [TODO] 0x004015A0 sub_004015A0 (37 B)
 // ============================================================================
 // [VERIFIED] sub_004015D0 (0x004015D0, 156 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -1070,7 +1007,7 @@ void Class_00401840::sub_00401840(Vec3_00401840 *a, Vec3_00401840 *b)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00401880 = math::Vector::MagnitudeSqr (0x00401880, 31 B)
+// [VERIFIED] sub_00401880 (0x00401880, 31 B)
 // By: lemiur | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00011910 (0x00011910), which was matched first;
@@ -1128,155 +1065,10 @@ void Vector_004018A0::sub_004018A0(const Vector_004018A0& a, const Vector_004018
     z = (b.z - a.z) * t + a.z;
 }
 
-// ============================================================================
-// [VERIFIED] sub_004018E0 (0x004018E0, 35 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Sound vector: returns the sum of this vector and another.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_004018E0.cpp --va 0x004018E0 --bin pc --match '??HradSoundVector'
-// bin: pc
-// va: 0x004018E0
-// what: Sound vector: returns the sum of this vector and another.
-// unit: the 2003 engine's radmusic library; same text under both PC rows
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `radSoundVector const __thiscall radSoundVector::operator+(radSoundVector const &) const`.
-
-class radSoundVector
-{
-public:
-    float x;
-    float y;
-    float z;
-    radSoundVector() {}
-    radSoundVector(float a, float b, float c) : x(a), y(b), z(c) {}
-    const radSoundVector operator+(const radSoundVector& v) const;
-    const radSoundVector GetVectorFrom(const radSoundVector& v) const;
-    const radSoundVector& operator*=(float s);
-};
-
-const radSoundVector radSoundVector::operator+(const radSoundVector& v) const
-{
-    return radSoundVector(v.x + x, v.y + y, v.z + z);
-}
-
-// ============================================================================
-// [VERIFIED] sub_00401910 (0x00401910, 33 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Vector += : adds the other vector to this one, component by component, and returns this.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00401910.cpp --va 0x00401910 --bin pc --match '??YVector@'
-// bin: pc
-// va: 0x00401910
-// what: Vector += : adds the other vector to this one, component by component, and returns this.
-// unit: the engine's radmath library; the 2003 engine's build of this function has the same bytes
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-fable-5-2
-
-// hnr-src-2003: the 2003 engine declares this function as `Vector& RadicalMathLibrary::Vector::operator+=(const Vector&)`.
-
-namespace RadicalMathLibrary
-{
-class Vector
-{
-public:
-    float x, y, z;
-    Vector() {}
-    Vector(float nx, float ny, float nz) : x(nx), y(ny), z(nz) {}
-    Vector& operator+=(const Vector& a);
-    Vector& operator-=(const Vector& a);
-    void CrossProduct(const Vector& a);
-    void CrossProduct(const Vector& a, const Vector& b) { x = a.y * b.z - a.z * b.y; y = a.z * b.x - a.x * b.z; z = a.x * b.y - a.y * b.x; }
-    void Sub(const Vector& a, const Vector& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
-    float MagnitudeSqr() const { return x * x + y * y + z * z; }
-    float DotProduct(const Vector& a) const { return x * a.x + y * a.y + z * a.z; }
-};
-Vector& Vector::operator+=(const Vector& a)
-{
-    x += a.x;
-    y += a.y;
-    z += a.z;
-    return *this;
-}
-}
-
-// ============================================================================
-// [VERIFIED] sub_00401940 (0x00401940, 33 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Vector -= : subtracts the other vector from this one, component by component, and returns this.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00401940.cpp --va 0x00401940 --bin pc --match '??ZVector@'
-// bin: pc
-// va: 0x00401940
-// what: Vector -= : subtracts the other vector from this one, component by component, and returns this.
-// unit: the engine's radmath library; the 2003 engine's build of this function has the same bytes
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-fable-5-2
-
-// hnr-src-2003: the 2003 engine declares this function as `Vector& RadicalMathLibrary::Vector::operator-=(const Vector&)`.
-
-namespace RadicalMathLibrary
-{
-class Vector
-{
-public:
-    float x, y, z;
-    Vector() {}
-    Vector(float nx, float ny, float nz) : x(nx), y(ny), z(nz) {}
-    Vector& operator+=(const Vector& a);
-    Vector& operator-=(const Vector& a);
-    void CrossProduct(const Vector& a);
-    void CrossProduct(const Vector& a, const Vector& b) { x = a.y * b.z - a.z * b.y; y = a.z * b.x - a.x * b.z; z = a.x * b.y - a.y * b.x; }
-    void Sub(const Vector& a, const Vector& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
-    float MagnitudeSqr() const { return x * x + y * y + z * z; }
-    float DotProduct(const Vector& a) const { return x * a.x + y * a.y + z * a.z; }
-};
-Vector& Vector::operator-=(const Vector& a)
-{
-    x -= a.x;
-    y -= a.y;
-    z -= a.z;
-    return *this;
-}
-}
-
-// ============================================================================
-// [VERIFIED] sub_00401970 (0x00401970, 33 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Sound vector: scales it in place by a number and returns it.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00401970.cpp --va 0x00401970 --bin pc --match '??XradSoundVector'
-// bin: pc
-// va: 0x00401970
-// what: Sound vector: scales it in place by a number and returns it.
-// unit: the 2003 engine's radmusic library; same text under both PC rows
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `radSoundVector const & __thiscall radSoundVector::operator*=(float)`.
-
-class radSoundVector
-{
-public:
-    float x;
-    float y;
-    float z;
-    radSoundVector() {}
-    radSoundVector(float a, float b, float c) : x(a), y(b), z(c) {}
-    const radSoundVector operator+(const radSoundVector& v) const;
-    const radSoundVector GetVectorFrom(const radSoundVector& v) const;
-    const radSoundVector& operator*=(float s);
-};
-
-const radSoundVector& radSoundVector::operator*=(float s)
-{
-    x *= s;
-    y *= s;
-    z *= s;
-    return *this;
-}
-
+// [TODO] 0x004018E0 sub_004018E0 (35 B)
+// [TODO] 0x00401910 sub_00401910 (33 B)
+// [TODO] 0x00401940 sub_00401940 (33 B)
+// [TODO] 0x00401970 sub_00401970 (33 B)
 // ============================================================================
 // [VERIFIED] sub_004019A0 (0x004019A0, 22 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -3945,38 +3737,7 @@ int __cdecl sub_00402A40(float a, float b, float distance)
     return 0;
 }
 
-// ============================================================================
-// [VERIFIED] sub_00402A70 (0x00402A70, 37 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Returns a vector scaled by a number (number on the left).
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00402A70.cpp --va 0x00402A70 --bin pc --match '??D@YA?AVVector@math@@MABV01@@Z'
-// bin: pc
-// va: 0x00402A70
-// what: Returns a vector scaled by a number (number on the left).
-// unit: the 2003 engine's radmath library (an inline of radmath); same text under both PC rows
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `RadicalMathLibrary::Vector __cdecl operator*(float, RadicalMathLibrary::Vector const &)`.
-
-namespace math {
-class Vector
-{
-public:
-    float x;
-    float y;
-    float z;
-    Vector() {}
-    Vector(float a, float b, float c) : x(a), y(b), z(c) {}
-};
-}
-
-math::Vector operator*(float scale, const math::Vector& v)
-{
-    return math::Vector(scale * v.x, scale * v.y, scale * v.z);
-}
-
+// [TODO] 0x00402A70 sub_00402A70 (37 B)
 // ============================================================================
 // [VERIFIED] sub_00402AA0 (0x00402AA0, 33 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -7640,7 +7401,7 @@ Class_00409FD0 *Class_00409FD0::sub_00409FD0(int arg0, int arg1) {
 
 // ============================================================================
 // [VERIFIED] sub_0040A010 (0x0040A010, 262 B)
-// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Applies selected quaternion sign changes, axis corrections and an extra rotation to a matrix.
 // ============================================================================
 // bin: pc
@@ -7655,7 +7416,7 @@ extern "C" unsigned char DAT_007FD2C2,DAT_007FD2C1,DAT_007B8F04,DAT_007FD2C0;
 struct Mat;
 struct Q{float x,y,z,w;Q(){}Q(float a,float b,float c,float d):x(a),y(b),z(c),w(d){}void sub_006624B0(Mat*);};
 namespace math{struct Matrix{
- float f[16];void FillRotation(const Q*);void sub_00660E30(const Q*);void sub_006614D0(const Matrix*,const Matrix*);
+ float f[16];void sub_00660960(const Q*);void sub_00660E30(const Q*);void sub_006614D0(const Matrix*,const Matrix*);
 };}
 typedef math::Matrix M;
 struct V{float x,y,z;V(float a,float b,float c):x(a),y(b),z(c){}V cross(const V&b)const{return V(y*b.z-z*b.y,z*b.x-x*b.z,x*b.y-y*b.x);}};
@@ -7680,14 +7441,14 @@ void __stdcall sub_0040A010(M* m)
         q.sub_006624B0((Mat*)m);
         q.y = -q.y;
         q.z = -q.z;
-        m->FillRotation(&q);
+        m->sub_00660960(&q);
     }
     if (DAT_007FD2C1) {
         Q q;
         q.sub_006624B0((Mat*)m);
         q.x = -q.x;
         q.w = -q.w;
-        m->FillRotation(&q);
+        m->sub_00660960(&q);
     }
     if (DAT_007B8F04) {
         Unk_0040A010* ptr = (Unk_0040A010*)m->f;
@@ -7946,7 +7707,7 @@ void Class_0040A330::sub_0040A330(int arg0) {
 
 // ============================================================================
 // [VERIFIED] sub_0040A370 (0x0040A370, 139 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Initializes an object reference and allocates a buffer holder with space for 168 bytes, returning this object.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0040A370.cpp --va 0x0040A370 --bin pc --match sub_0040A370@Class_0040A370
@@ -7957,12 +7718,12 @@ void Class_0040A330::sub_0040A330(int arg0) {
 // how: read
 
 extern "C" int* __cdecl sub_0043CE20(int a1, int a2);
-extern "C" void* __cdecl radMemoryAlloc(int a1, int a2);
+extern "C" void* __cdecl sub_006DC390(int a1, int a2);
 
 struct Block {
  char *begin,*cur,*end; int unused;
  static void* operator new(unsigned n) {return sub_0043CE20(n,1);}
- Block() { char* mem=(char*)radMemoryAlloc(1,0xa8); begin=mem; if(mem){cur=mem;end=mem+0xa8;}else{cur=0;end=0;} }
+ Block() { char* mem=(char*)sub_006DC390(1,0xa8); begin=mem; if(mem){cur=mem;end=mem+0xa8;}else{cur=0;end=0;} }
 };
 
 class Ref_0040A370
@@ -10360,7 +10121,7 @@ void __cdecl sub_0040B3F0(void)
 
 // ============================================================================
 // [VERIFIED] sub_0040B410 (0x0040B410, 101 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Sets the heading from the direction of a vector, then rotates a default offset vector by that heading.
 // ============================================================================
 // bin: pc
@@ -10376,7 +10137,7 @@ struct Vector3
 extern "C" float __cdecl sub_004BED80(float, float);
 extern "C" float __cdecl sub_0040B330(float, float, float);
 extern "C" Vector3 DAT_007C7274;
-namespace choreo { void __cdecl RotateYVector(float, Vector3*); }
+namespace choreo { void __cdecl sub_004BEC90(float, Vector3*); }
 
 class Class_0040B410
 {
@@ -10395,7 +10156,7 @@ void Class_0040B410::sub_0040B410(const Vector3* a1)
     p->x = DAT_007C7274.x;
     p->y = DAT_007C7274.y;
     p->z = DAT_007C7274.z;
-    choreo::RotateYVector(m_Field178, p);
+    choreo::sub_004BEC90(m_Field178, p);
 }
 
 // ============================================================================
@@ -11870,7 +11631,7 @@ void Class_0040D3E0::sub_0040D3E0()
 // [TODO] 0x0040D8E0 sub_0040D8E0 (292 B)
 // ============================================================================
 // [VERIFIED] sub_0040DA10 (0x0040DA10, 466 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: When enabled, tests and adjusts the input direction, updates the stored direction if needed and outputs its negation.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0040DA10.cpp --va 0x0040DA10 --bin pc --match sub_0040DA10@Self
@@ -11886,7 +11647,7 @@ struct Unk_0040DA10_3 {
  volatile float unk00; /* off 0x0 */
 };
 struct Vec{float x,y,z;Vec(){}Vec(float a,float b,float c):x(a),y(b),z(c){}Vec&operator=(const Vec&v){x=v.x;y=v.y;z=v.z;return *this;}Vec operator-()const{return Vec(-x,-y,-z);}void scale(){x=*(volatile float*)&x*DAT_007495E8;y=*(volatile float*)&y*DAT_007495E8;z=*(volatile float*)&z*DAT_007495E8;}};
-namespace choreo{void __cdecl RotateYVector(float,Vec*);}
+namespace choreo{void __cdecl sub_004BEC90(float,Vec*);}
 struct Self{char p0[0x164];int flipped;char p168[0x3c];Vec normal;char p1b0[0x7c];unsigned char flags0,flags1;bool sub_0040B090(const Vec&,const Vec&);bool sub_0040ACD0();void sub_0040D2B0(const Vec&);void sub_0040DA10(int,Vec*,unsigned char*,Vec*);};
 void Self::sub_0040DA10(int unused,Vec*input,unsigned char*changed,Vec*out){
  if(flags0&0x20){
@@ -11906,8 +11667,8 @@ void Self::sub_0040DA10(int unused,Vec*input,unsigned char*changed,Vec*out){
     if(sub_0040ACD0()){a=DAT_007B8FDC;bv.unk00=DAT_007B8FE0;}
     else{a=DAT_007B8FE4;bv.unk00=DAT_007B8FE8;}
     Vec v=*input;
-    if(side)choreo::RotateYVector(a-DAT_0073C524,&v);
-    else choreo::RotateYVector(bv.unk00+DAT_0073C524,&v);
+    if(side)choreo::sub_004BEC90(a-DAT_0073C524,&v);
+    else choreo::sub_004BEC90(bv.unk00+DAT_0073C524,&v);
     sub_0040D2B0(v);
    }
   }
@@ -24523,7 +24284,7 @@ void __cdecl sub_00414120(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004146E0 = math::Vector::Sub (0x004146E0, 35 B)
+// [VERIFIED] sub_004146E0 (0x004146E0, 35 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -25297,42 +25058,7 @@ Class_00414DA0::~Class_00414DA0()
     }
 }
 
-// ============================================================================
-// [VERIFIED] Animation360Action::vfunc_01 (0x00414E10, 20 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: Drops one reference; when none are left the object deletes itself through its virtual destructor.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00414E10.cpp --va 0x00414E10 --bin pc
-// bin: pc
-// va: 0x00414E10
-// what: Drops one reference; when none are left the object deletes itself through its virtual destructor.
-// unit: the 2003 engine's pure3d library
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `virtual void __thiscall pddiObject::Release(void)`.
-
-namespace pure3d {
-class pddiObject
-{
-public:
-    virtual void vfunc_00();
-    virtual void Release();
-    virtual void vfunc_02();
-    virtual ~pddiObject();
-    int m_RefCount; // +0x04
-};
-
-void pddiObject::Release()
-{
-    m_RefCount--;
-    if (m_RefCount < 1)
-    {
-        delete this;
-    }
-}
-}
-
+// [TODO] 0x00414E10 Animation360Action::vfunc_01 (20 B)
 // [TODO] 0x00414E30 Animation360Action::vfunc_07 (307 B)
 // [TODO] 0x00414F70 Animation360Action::vfunc_12 (169 B)
 // ============================================================================
@@ -25774,48 +25500,7 @@ bool AnimationAction::vfunc_11()
     return m_Field28;
 }
 
-// ============================================================================
-// [VERIFIED] sub_00415240 (0x00415240, 76 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: Brings an animation frame number into the clip: wraps it (helper 0x0040B330) when cyclic, else clamps it to the first and last frame.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00415240.cpp --va 0x00415240 --bin pc
-// bin: pc
-// va: 0x00415240
-// what: Brings an animation frame number into the clip: wraps it (helper 0x0040B330) when cyclic, else clamps it to the first and last frame.
-// unit: the 2003 engine's choreo library; /G7 (the /G6 row gives other bytes)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `static float __cdecl choreo::Animation::MakeValidFrame(float, float, float, bool)`.
-
-float __cdecl sub_0040B330(float low, float high, float value);
-
-namespace choreo {
-class Animation
-{
-public:
-    static float MakeValidFrame(float frame, float firstFrame, float lastFrame, bool cyclic);
-};
-
-float Animation::MakeValidFrame(float frame, float firstFrame, float lastFrame, bool cyclic)
-{
-    if (cyclic)
-    {
-        return sub_0040B330(firstFrame, lastFrame, frame);
-    }
-    if (frame < firstFrame)
-    {
-        return firstFrame;
-    }
-    if (frame > lastFrame)
-    {
-        return lastFrame;
-    }
-    return frame;
-}
-}
-
+// [TODO] 0x00415240 sub_00415240 (76 B)
 // ============================================================================
 // [VERIFIED] SubAction::vfunc_03 (0x00415290, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -26315,7 +26000,7 @@ AnimationAction::~AnimationAction()
 
 // ============================================================================
 // [VERIFIED] AnimationAction::vfunc_07 (0x004161E0, 548 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Resolves a resource and owner handle, validates linked state and prepares transforms and flags, returning false when a prerequisite fails.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_004161E0.cpp --va 0x004161E0 --bin pc --match sub_004161E0@Obj
@@ -26326,7 +26011,7 @@ AnimationAction::~AnimationAction()
 // how: read
 
 struct Quat {float x,y,z,w;Quat():x(0),y(0),z(0),w(1){} __forceinline bool isIdentity(){return x==0&&y==0&&z==0&&w==1;}};
-namespace math {struct Matrix {float m[16];void Identity();void FillRotation(const Quat&);void sub_006618C0();};}
+namespace math {struct Matrix {float m[16];void sub_006608C0();void sub_00660960(const Quat&);void sub_006618C0();};}
 struct Source {virtual void dummy0();
 virtual void dummy1();
 virtual void dummy2();
@@ -26391,10 +26076,10 @@ bool Obj::sub_004161E0(int) {
  model->sub_0040AA50();
  if(!state)model->sub_0040AA80();
  if(source->sub_00692850()>DAT_0072F994) {
- matrix.Identity();
+ matrix.sub_006608C0();
  Quat q;
  sub_00415310(0,source->sub_00692850(),q);
- if(!q.isIdentity())matrix.FillRotation(q);
+ if(!q.isIdentity())matrix.sub_00660960(q);
  matrix.sub_006618C0();
  copy=matrix;
  }
@@ -28177,44 +27862,7 @@ void Class_00418F10::sub_00418F10(int a1)
     }
 }
 
-// ============================================================================
-// [VERIFIED] sub_00418F80 (0x00418F80, 85 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Random float in 0..1: steps the two multiply-with-carry seeds (36969, 18000) and puts 23 random bits into the mantissa of 1.0.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00418F80.cpp --va 0x00418F80 --bin pc --match 'Float@Randomizer'
-// bin: pc
-// va: 0x00418F80
-// what: Random float in 0..1: steps the two multiply-with-carry seeds (36969, 18000) and puts 23 random bits into the mantissa of 1.0.
-// unit: the 2003 engine's radmath library; /G6 (the seeds go through a reference pair, so cl reloads them)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `float __thiscall RadicalMathLibrary::Randomizer::Float(void)`.
-
-namespace math {
-inline unsigned int NextRandom(unsigned int& a, unsigned int& b)
-{
-    a = 36969 * (a & 0xFFFF) + (a >> 16);
-    b = 18000 * (b & 0xFFFF) + (b >> 16);
-    return (a << 16) + (b & 0xFFFF);
-}
-
-class Randomizer
-{
-public:
-    unsigned int m_Seed[2]; // +0x00, +0x04
-    float Float();
-    float FloatSigned();
-};
-
-float Randomizer::Float()
-{
-    unsigned int bits = (NextRandom(m_Seed[0], m_Seed[1]) & 0x7FFFFF) | 0x3F800000;
-    return *(float*)&bits - 1.0f;
-}
-}
-
+// [TODO] 0x00418F80 sub_00418F80 (85 B)
 // ============================================================================
 // [VERIFIED] sub_00418FE0 = ExitConditionAction::ExitConditionAction (0x00418FE0, 129 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -30624,46 +30272,7 @@ Class_0041B320* Class_0041B320::sub_0041B320()
     return this;
 }
 
-// ============================================================================
-// [VERIFIED] sub_0041B340 (0x0041B340, 12 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Destructor of a small holder: releases the object it points at, if any.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0041B340.cpp --va 0x0041B340 --bin pc --match '??1ParticleTarget@'
-// bin: pc
-// va: 0x0041B340
-// what: Destructor of a small holder: releases the object it points at, if any.
-// unit: the engine's sim library; the 2003 engine's build of this function has the same bytes
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-fable-5-2
-
-// hnr-src-2003: the 2003 engine declares this function as `sim::FlexibleObject::ParticleTarget::~ParticleTarget()`.
-
-namespace sim
-{
-struct RefCounted
-{
-    virtual void AddRef() = 0;
-    virtual void Release() = 0;
-};
-class FlexibleObject
-{
-public:
-    struct ParticleTarget
-    {
-        ~ParticleTarget();
-        RefCounted* target;
-    };
-};
-FlexibleObject::ParticleTarget::~ParticleTarget()
-{
-    if (target)
-    {
-        target->Release();
-    }
-}
-}
-
+// [TODO] 0x0041B340 sub_0041B340 (12 B)
 // ============================================================================
 // [VERIFIED] sub_0041B350 = TargetAnimationSet::TargetAnimationSet (0x0041B350, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -42083,50 +41692,7 @@ int Class_0041FF30::sub_0041FF30(int arg0, int arg1) {
     return arg0;
 }
 
-// ============================================================================
-// [VERIFIED] sub_0041FF60 (0x0041FF60, 90 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Returns the centre of a box: (high corner + low corner) scaled by 0.5.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0041FF60.cpp --va 0x0041FF60 --bin pc --match 'Mid@Box3D'
-// bin: pc
-// va: 0x0041FF60
-// what: Returns the centre of a box: (high corner + low corner) scaled by 0.5.
-// unit: the 2003 engine's pure3d library (an inline of radmath)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `RadicalMathLibrary::Vector __thiscall RadicalMathLibrary::Box3D::Mid(void) const`.
-
-namespace math {
-class Vector
-{
-public:
-    float x;
-    float y;
-    float z;
-    Vector() {}
-    Vector(float a, float b, float c) : x(a), y(b), z(c) {}
-    Vector operator+(const Vector& v) const { return Vector(x + v.x, y + v.y, z + v.z); }
-    void Scale(float s) { x *= s; y *= s; z *= s; }
-};
-
-class Box3D
-{
-public:
-    Vector low;  // +0x00
-    Vector high; // +0x0C
-    Vector Mid() const;
-};
-
-Vector Box3D::Mid() const
-{
-    Vector mid = high + low;
-    mid.Scale(0.5f);
-    return mid;
-}
-}
-
+// [TODO] 0x0041FF60 sub_0041FF60 (90 B)
 // ============================================================================
 // [VERIFIED] sub_0041FFC0 (0x0041FFC0, 90 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -43468,47 +43034,7 @@ inline bool operator<(const Class_00420B70 &left, const Class_00420B70 &right)
 // std::_Rotate for random-access iterators, instantiated for Class_00420B70.
 template void std::_Rotate<Class_00420B70 *, int, Class_00420B70>(Class_00420B70 *, Class_00420B70 *, Class_00420B70 *, int *, Class_00420B70 *);
 
-// ============================================================================
-// [VERIFIED] sub_00420C60 (0x00420C60, 73 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Sphere contains point: true when the squared distance from the centre is within radius squared.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00420C60.cpp --va 0x00420C60 --bin pc --match '?Contains@Sphere@'
-// bin: pc
-// va: 0x00420C60
-// what: Sphere contains point: true when the squared distance from the centre is within radius squared.
-// unit: the engine's radmath library; the 2003 engine's build of this function has the same bytes
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-fable-5-2
-
-// hnr-src-2003: the 2003 engine declares this function as `bool RadicalMathLibrary::Sphere::Contains(const Vector&) const`.
-
-namespace RadicalMathLibrary
-{
-class Vector
-{
-public:
-    float x, y, z;
-    Vector() {}
-    Vector(float a, float b, float c) : x(a), y(b), z(c) {}
-    float DotProduct(const Vector& a) const { return x * a.x + y * a.y + z * a.z; }
-    void CrossProduct(const Vector& a);
-};
-inline Vector operator-(const Vector& a, const Vector& b) { return Vector(a.x - b.x, a.y - b.y, a.z - b.z); }
-class Sphere
-{
-public:
-    Vector centre;
-    float radius;
-    bool Contains(const Vector& p) const;
-};
-bool Sphere::Contains(const Vector& p) const
-{
-    Vector d = centre - p;
-    return d.DotProduct(d) <= radius * radius;
-}
-}
-
+// [TODO] 0x00420C60 sub_00420C60 (73 B)
 // ============================================================================
 // [VERIFIED] sub_00420CB0 (0x00420CB0, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -49133,7 +48659,7 @@ bool __stdcall sub_0042A2B0(Object* a1)
 
 // ============================================================================
 // [VERIFIED] sub_0042A310 (0x0042A310, 672 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Applies an effect's amount and motion to an actor or its pending state, triggers related effects, and reports whether motion was applied.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0042A310.cpp --va 0x0042A310 --bin pc --match sub_0042A310
@@ -49143,7 +48669,7 @@ bool __stdcall sub_0042A2B0(Object* a1)
 // tool: gpt-6.1-sol
 // how: read
 
-namespace math{struct Vector{float x,y,z;float MagnitudeSqr()const;Vector& operator=(const Vector& b){x=b.x;y=b.y;z=b.z;return *this;}Vector& operator*=(double s){x*=s;y*=s;z*=s;return *this;}float Len2()const{return x*x+y*y+z*z;}};}
+namespace math{struct Vector{float x,y,z;float sub_00401880()const;Vector& operator=(const Vector& b){x=b.x;y=b.y;z=b.z;return *this;}Vector& operator*=(double s){x*=s;y*=s;z*=s;return *this;}float Len2()const{return x*x+y*y+z*z;}};}
 typedef math::Vector V;
 struct Info{char pad[0xf9];unsigned char flags;char padfa[0x76];unsigned bits;};
 extern "C" Info* sub_00443A00(int);
@@ -49181,7 +48707,7 @@ extern "C" bool sub_0042A310(int id,Effect* effect,V* position,const V* directio
   if(actor->body){
    actor->sub_0060A880(amount,effect->type);
    Physics* p=actor->body->sub_004ACDD0()->phys;
-   if(enabled && p && (p->flags&1) && p->velocity.MagnitudeSqr()<DAT_00733108){actor->sub_0060A960(&vec,0);applied=true;}
+   if(enabled && p && (p->flags&1) && p->velocity.sub_00401880()<DAT_00733108){actor->sub_0060A960(&vec,0);applied=true;}
   }else if(pending){
    if(enabled){pending->enable=true;pending->vector=vec;applied=true;}
    pending->value=amount;pending->type=effect->type;
@@ -54776,7 +54302,7 @@ bool __cdecl sub_00430630(int a1)
 
 // ============================================================================
 // [VERIFIED] sub_00430650 (0x00430650, 112 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Inserts a copy at the located position and returns an iterator or an empty iterator.
 // ============================================================================
 // bin: pc
@@ -54787,9 +54313,9 @@ bool __cdecl sub_00430630(int a1)
 // verify: python portal/verify.py reports/to_submit/pc_00430650.cpp --va 0x00430650 --bin pc --match sub_00430650@Root
 extern "C" void sub_00430610();
 extern "C" void sub_004305F0();
-extern "C" void* __cdecl radMemoryAlloc(unsigned,unsigned);
+extern "C" void* __cdecl sub_006DC390(unsigned,unsigned);
 struct Value{int a,b,c;};
-struct Node {int pad[4];Value v;Node(const Value& val):v(val){} static void* operator new(unsigned size){return radMemoryAlloc(7,size);}};
+struct Node {int pad[4];Value v;Node(const Value& val):v(val){} static void* operator new(unsigned size){return sub_006DC390(7,size);}};
 struct Root;
 struct Iter {Node* node;Root*owner;Iter(Node*n,Root*o){owner=o;node=n;}};
 struct Root {
@@ -54807,7 +54333,7 @@ return Iter(n,this);
 
 // ============================================================================
 // [VERIFIED] sub_004306C0 (0x004306C0, 46 B)
-// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Allocates a small node holding two values from the input and adds it to a list.
 // ============================================================================
 // bin: pc
@@ -54817,7 +54343,7 @@ return Iter(n,this);
 // how: read
 // verify: python portal/verify.py reports/to_submit/pc_004306C0.cpp --va 0x004306C0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match sub_004306C0 --size 46
 
-extern "C" int __cdecl radMemoryAlloc(int, int);
+extern "C" int __cdecl sub_006DC390(int, int);
 
 struct Unk_004306C0 {
     char pad_00[0x4]; /* off 0x00 */
@@ -54837,7 +54363,7 @@ class Class_004306C0 {
 };
 
 void Class_004306C0::sub_004306C0(Unk_004306C0_2 *arg0) {
-    Unk_004306C0 *ptr = (Unk_004306C0 *)radMemoryAlloc(1, 12);
+    Unk_004306C0 *ptr = (Unk_004306C0 *)sub_006DC390(1, 12);
     if (ptr) {
         ptr->unk04 = arg0->unk00;
         ptr->unk08 = arg0->unk04;
@@ -54847,7 +54373,7 @@ void Class_004306C0::sub_004306C0(Unk_004306C0_2 *arg0) {
 
 // ============================================================================
 // [VERIFIED] sub_004306F0 (0x004306F0, 69 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Allocates a small record, copies the given vector into it, passes it to a member, and stores it in the output.
 // ============================================================================
 // bin: pc
@@ -54855,7 +54381,7 @@ void Class_004306C0::sub_004306C0(Unk_004306C0_2 *arg0) {
 // what: Allocates a small record, copies the given vector into it, passes it to a member, and stores it in the output.
 // how: read
 // tool: x86-msvc71-q27-auto-r002 (fine-tuned local model)
-extern "C" int __cdecl radMemoryAlloc(int, int);
+extern "C" int __cdecl sub_006DC390(int, int);
 
 struct Vec3 { int x, y, z; };
 
@@ -54873,7 +54399,7 @@ public:
 
 int Class_004306F0::sub_004306F0(int a1, int a2, Vec3* a3)
 {
-    int r = radMemoryAlloc(7, 20);
+    int r = sub_006DC390(7, 20);
     if (r) {
         *(Vec3*)(r + 8) = *a3;
         ((Class_006E8AB0*)this)->sub_006E8AB0(a2, r);
@@ -56110,7 +55636,7 @@ int Class_00431370::sub_00431370(float a1, int a2) {
 }
 
 // ============================================================================
-// [VERIFIED] sub_00431380 = sim::BlockArray::RetrieveBlock (0x00431380, 12 B)
+// [VERIFIED] sub_00431380 (0x00431380, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00431380.cpp --va 0x00431380 --bin pc --match 'sub_00431380'
@@ -57562,7 +57088,7 @@ void Class_004329E0::sub_004329E0(int a1, int a2, int a3)
 
 // ============================================================================
 // [VERIFIED] sub_00432A00 (0x00432A00, 35 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Resizes a block in the indexed array to one more than its current count.
 // ============================================================================
 // bin: pc
@@ -57574,7 +57100,7 @@ namespace sim {
     public:
         int m_Field00;
         int m_Field04;
-        int RetrieveBlock(int);
+        int sub_00431380(int);
         void sub_00431360(int, int);
     };
 }
@@ -57588,13 +57114,13 @@ public:
 
 void Holder::sub_00432A00(int index) {
     sim::BlockArray* arr = &m_Blocks[index];
-    int count = arr->RetrieveBlock(0) + 1;
+    int count = arr->sub_00431380(0) + 1;
     arr->sub_00431360(count, 0);
 }
 
 // ============================================================================
 // [VERIFIED] sub_00432A30 (0x00432A30, 68 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Returns a value from an indexed slot, using one of two lookup methods depending on a flag in the slot.
 // ============================================================================
 // bin: pc
@@ -57604,7 +57130,7 @@ void Holder::sub_00432A00(int index) {
 namespace sim {
 class BlockArray {
 public:
-  int RetrieveBlock(int x);
+  int sub_00431380(int x);
 };
 }
 
@@ -57620,7 +57146,7 @@ struct Arr_00432A30 {
 int Arr_00432A30::sub_00432A30(int idx, int x) {
   char* e = (char*)this + idx * 8;
   if (*(unsigned char*)(e + 8) == 0) {
-    return ((sim::BlockArray*)(e + 4))->RetrieveBlock(x);
+    return ((sim::BlockArray*)(e + 4))->sub_00431380(x);
   }
   float f = ((Sub_00432A30*)(e + 4))->sub_00431390(x);
   return (int)f;
@@ -57628,7 +57154,7 @@ int Arr_00432A30::sub_00432A30(int idx, int x) {
 
 // ============================================================================
 // [VERIFIED] sub_00432A80 (0x00432A80, 44 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Probably returns a stored value from an indexed slot, or updates it when its flag is set.
 // ============================================================================
 // bin: pc
@@ -57641,7 +57167,7 @@ class BlockArray
 {
 public:
     void sub_00431390(int);
-    int RetrieveBlock(int);
+    int sub_00431380(int);
 };
 
 }
@@ -57657,7 +57183,7 @@ float Class_00432A80::sub_00432A80(int a1, int a2)
     if (*((unsigned char*)this + a1 * 8 + 8) == 1) {
         ((sim::BlockArray*)((char*)this + a1 * 8 + 4))->sub_00431390(a2);
     } else {
-        return (float)((sim::BlockArray*)((char*)this + a1 * 8 + 4))->RetrieveBlock(a2);
+        return (float)((sim::BlockArray*)((char*)this + a1 * 8 + 4))->sub_00431380(a2);
     }
 }
 
@@ -59326,7 +58852,7 @@ extern "C" void __fastcall sub_00434170(char* value, int unused)
 
 // ============================================================================
 // [VERIFIED] sub_004341E0 (0x004341E0, 166 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Clears flags and state fields, assigns default values and a generated name key, and initializes the matrix to identity.
 // ============================================================================
 // bin: pc
@@ -59337,7 +58863,7 @@ extern "C" void __fastcall sub_00434170(char* value, int unused)
 // verify: python portal/verify.py reports/to_submit/pc_004341E0.cpp --va 0x004341E0 --bin pc --match '??0T@@QAE@XZ'
 
 extern "C" void _ReadWriteBarrier();
-// sub_004341E0 v1.00 - ctor: byte/int field inits, scoped local (ctor sub_006EBBE0(-1), method sub_006EB6D0, dtor sub_006EBBD0), Matrix::Identity
+// sub_004341E0 v1.00 - ctor: byte/int field inits, scoped local (ctor sub_006EBBE0(-1), method sub_006EB6D0, dtor sub_006EBBD0), Matrix::sub_006608C0
 
 extern "C" {
 extern int DAT_007351AC;
@@ -59348,7 +58874,7 @@ namespace math {
     class Matrix {
     public:
         float m[16];
-        void Identity();
+        void sub_006608C0();
     };
 }
 
@@ -59383,7 +58909,7 @@ T::T() {
         int v=guard.sub_006EB6D0();
         f78 = sub_006DC190(v, 0);
     }
-    matrix.Identity();
+    matrix.sub_006608C0();
 }
 
 // ============================================================================
@@ -64690,26 +64216,7 @@ Class_00437530* Class_00437530::sub_00437530(int a1, int a2, int a3)
     return this;
 }
 
-// ============================================================================
-// [VERIFIED] sub_00437550 (0x00437550, 35 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: Converts a float to an int by truncation (inline x87 conversion).
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00437550.cpp --va 0x00437550 --bin pc
-// bin: pc
-// va: 0x00437550
-// what: Converts a float to an int by truncation (inline x87 conversion).
-// unit: the 2003 engine's radmusic library; /G7 (the /G6 row calls the helper instead)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `int __cdecl radSoundFloatToInt(float)`.
-
-int radSoundFloatToInt(float value)
-{
-    return (int)value;
-}
-
+// [TODO] 0x00437550 sub_00437550 (35 B)
 // [TODO] 0x00437580 sub_00437580 (157 B)
 // [TODO] 0x00437620 sub_00437620 (321 B)
 // ============================================================================
@@ -68417,7 +67924,7 @@ sub_004387E0::sub_004387E0() : m8(0xff000000)
 
 // ============================================================================
 // [VERIFIED] FETextObject::vfunc_39 (0x00438800, 155 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Converts text into a 512-unit Unicode buffer with an optional fallback, then passes it to the text setter when allowed.
 // ============================================================================
 // bin: pc
@@ -68431,7 +67938,7 @@ extern "C" bool __cdecl sub_00438DB0(const char *, unsigned short *, int);
 extern "C" char DAT_0072FC64[];
 
 namespace p3d {
-int __cdecl AsciiToUnicode(const char *, unsigned short *, int);
+int __cdecl sub_006763A0(const char *, unsigned short *, int);
 }
 
 class Class_004384D0 {
@@ -68469,10 +67976,10 @@ void Class_00438800::sub_00438800(const char *text, int unused, bool flag) {
     f.len = strlen(text);
     if (f.len) {
         if (!sub_00438DB0(text, f.buf, 0x200) && !flag) {
-            p3d::AsciiToUnicode((const char *)DAT_0072FC64, f.buf, 0x200);
+            p3d::sub_006763A0((const char *)DAT_0072FC64, f.buf, 0x200);
         }
     } else {
-        p3d::AsciiToUnicode(text, f.buf, 0x200);
+        p3d::sub_006763A0(text, f.buf, 0x200);
     }
     ((Class_004384D0 *)this)->sub_004384D0(f.buf, flag);
 }
@@ -74628,7 +74135,7 @@ template <> void ConcreteClassRep<Graph>::vfunc_02()
 
 // ============================================================================
 // [VERIFIED] sub_0043C100 (0x0043C100, 73 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Reserves an aligned block from a running budget, returning its start or zero if it would exceed the limit.
 // ============================================================================
 // bin: pc
@@ -74636,7 +74143,7 @@ template <> void ConcreteClassRep<Graph>::vfunc_02()
 // what: Reserves an aligned block from a running budget, returning its start or zero if it would exceed the limit.
 // tool: glm
 // sub_0043C100 draft v1.00
-extern "C" unsigned int __cdecl radMemoryRoundUp(unsigned int, unsigned int);
+extern "C" unsigned int __cdecl sub_006DEBB0(unsigned int, unsigned int);
 
 struct T3C100 {
     unsigned int m0;
@@ -74651,7 +74158,7 @@ int T3C100::sub_0043C100(unsigned int a1, unsigned int a2, unsigned int a3, unsi
             return 0;
         m0 = a2;
     }
-    unsigned int round = radMemoryRoundUp(a1, a4);
+    unsigned int round = sub_006DEBB0(a1, a4);
     unsigned int cur = m0;
     unsigned int sum = round + cur;
     if (sum - a2 > a3)
@@ -75049,7 +74556,7 @@ void GameMemorySegmentCollection::vfunc_05(void* address)
 
 // ============================================================================
 // [VERIFIED] GameMemorySegmentCollection::vfunc_06 (0x0043C350, 107 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Checks whether an address lies within the element storage following the aligned metadata area of an allocated block.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0043C350.cpp --va 0x0043C350 --bin pc --match sub_0043C350@C
@@ -75059,17 +74566,17 @@ void GameMemorySegmentCollection::vfunc_05(void* address)
 // tool: gpt-6.1-sol
 // how: read
 
-extern "C" unsigned __cdecl radMemoryRoundUp(unsigned,unsigned);
+extern "C" unsigned __cdecl sub_006DEBB0(unsigned,unsigned);
 struct C{
 char pad[16];unsigned base,count,stride,align;
-__forceinline unsigned begin(){unsigned b=base; return b+radMemoryRoundUp(count*8,align);}
+__forceinline unsigned begin(){unsigned b=base; return b+sub_006DEBB0(count*8,align);}
 bool sub_0043C350(unsigned a);
 };
 bool C::sub_0043C350(unsigned a){
 if(!base)return false;
 if(a>=begin()){
 unsigned b=base;
-unsigned r=radMemoryRoundUp(count*8,align);
+unsigned r=sub_006DEBB0(count*8,align);
 if(a<b+r+stride*count)return true;
 }
 return false;
@@ -75233,7 +74740,7 @@ int GameMemorySegmentCollection::vfunc_14() {
 
 // ============================================================================
 // [VERIFIED] GameMemorySegmentCollection::vfunc_15 (0x0043C4E0, 45 B)
-// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Computes the total byte size for this object's entries, rounding each entry to alignment.
 // ============================================================================
 // bin: pc
@@ -75243,7 +74750,7 @@ int GameMemorySegmentCollection::vfunc_14() {
 // how: read
 // verify: python portal/verify.py reports/to_submit/pc_0043C4E0.cpp --va 0x0043C4E0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match 'vfunc_15@GameMemorySegmentCollection@@|vfunc_15@GameMemorySegmentCollection@' --size 45
 
-extern "C" int __cdecl radMemoryRoundUp(int, int);
+extern "C" int __cdecl sub_006DEBB0(int, int);
 
 class Class_0043C4E0 {
   public:
@@ -75257,7 +74764,7 @@ class Class_0043C4E0 {
 
 int Class_0043C4E0::sub_0043C4E0() {
     int value = m_Field10;
-    int rounded = radMemoryRoundUp(m_Field14 << 3, m_Field1C);
+    int rounded = sub_006DEBB0(m_Field14 << 3, m_Field1C);
     return rounded + (m_Field18 * m_Field14) + value;
 }
 
@@ -82490,7 +81997,7 @@ int Class_00442140::sub_00442140(int arg0) {
 
 // ============================================================================
 // [VERIFIED] GameObject::vfunc_30 (0x00442160, 239 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Builds an orientation from a direction with a forward fallback and an optional extra rotation.
 // ============================================================================
 // bin: pc
@@ -82509,7 +82016,7 @@ struct Vec3 {
 namespace math {
 struct Matrix {
     float m[16];
-    void Identity();
+    void sub_006608C0();
 };
 }
 
@@ -82553,7 +82060,7 @@ void Class_00442160::sub_00442160(float* a1)
         return;
     }
     math::Matrix m;
-    m.Identity();
+    m.sub_006608C0();
     ((Opaque*)((char*)&m))->sub_00660A30(m_Field30);
     m_Field34.sub_006614D0((Vec3*)((char*)&m), &m_Field34);
 }
@@ -97205,44 +96712,7 @@ unsigned char Self::sub_004495E0(U16 i,U16 tag) {
  return 255;
 }
 
-// ============================================================================
-// [VERIFIED] sub_004496F0 (0x004496F0, 47 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Vector / float: multiplies each component by one over the divisor and returns the new vector.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_004496F0.cpp --va 0x004496F0 --bin pc --match '??K'
-// bin: pc
-// va: 0x004496F0
-// what: Vector / float: multiplies each component by one over the divisor and returns the new vector.
-// unit: the engine's radmath library; the 2003 engine's build of this function has the same bytes
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-fable-5-2
-
-// hnr-src-2003: the 2003 engine declares this function as `Vector RadicalMathLibrary::operator/(const Vector&, float)`.
-
-namespace RadicalMathLibrary
-{
-class Vector
-{
-public:
-    float x, y, z;
-    Vector() {}
-    Vector(float nx, float ny, float nz) : x(nx), y(ny), z(nz) {}
-    Vector& operator+=(const Vector& a);
-    Vector& operator-=(const Vector& a);
-    void CrossProduct(const Vector& a);
-    void CrossProduct(const Vector& a, const Vector& b) { x = a.y * b.z - a.z * b.y; y = a.z * b.x - a.x * b.z; z = a.x * b.y - a.y * b.x; }
-    void Sub(const Vector& a, const Vector& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
-    float MagnitudeSqr() const { return x * x + y * y + z * z; }
-    float DotProduct(const Vector& a) const { return x * a.x + y * a.y + z * a.z; }
-};
-Vector operator/(const Vector& a, float b)
-{
-    b = 1.0f / b;
-    return Vector(a.x * b, a.y * b, a.z * b);
-}
-}
-
+// [TODO] 0x004496F0 sub_004496F0 (47 B)
 // ============================================================================
 // [VERIFIED] sub_00449720 (0x00449720, 65 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -98315,7 +97785,7 @@ void Class_0044BE60::sub_0044BE60()
 // [TODO] 0x0044C320 sub_0044C320 (728 B)
 // ============================================================================
 // [VERIFIED] sub_0044C600 (0x0044C600, 679 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Follows links from the input key to find two table entries and tries to connect them in either order.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0044C600.cpp --va 0x0044C600 --bin pc --match sub_0044C600@Root
@@ -98328,7 +97798,7 @@ void Class_0044BE60::sub_0044BE60()
 struct Node {Node* next;Node* previous;short value;short pad;};
 struct Iterator {Node* value;Iterator():value(0){} };
 struct Allocator {virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void* alloc(unsigned);virtual void free(Node*);};
-extern "C" Allocator* radMemoryGetAllocator(int);
+extern "C" Allocator* sub_006DC470(int);
 struct sub_0044BE60 {Node* head;Node* tail;int count;Allocator* allocator;
 void sub_004ACC00();void sub_006E8960();void sub_006E89E0(Node*);void sub_0044B360(Node**,Iterator,const short*);
 sub_0044BE60(Allocator* a){sub_004ACC00();allocator=a;sub_006E8960();}
@@ -98341,7 +97811,7 @@ struct Root {char pad[0x20];Link* links;int unknown;short pad2;unsigned short co
 __forceinline int find(short key){for(int i=0;i<count;++i){if(links[i].first==key || links[i].second==key)return i;}return -1;}
 };
 bool Root::sub_0044C600(const short* input,int a2,int a3) {
- sub_0044BE60 list(radMemoryGetAllocator(12));list.push(*input);
+ sub_0044BE60 list(sub_006DC470(12));list.push(*input);
  short key=*input;
  int first=-1,second=-1,key1=-1,key2=-1;
  int next=sub_0044B660(key,&list);
@@ -99697,7 +99167,7 @@ Class_0044E2E0* Class_0044E2E0::sub_0044E2E0(V3_0044E2E0* a1, V4_0044E2E0* a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0044E320 = math::Vector::CrossProduct (0x0044E320, 55 B)
+// [VERIFIED] sub_0044E320 (0x0044E320, 55 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Replaces a vector with its cross product with another vector.
 // ============================================================================
@@ -100873,7 +100343,7 @@ extern "C" int sub_00451910(int a,int b){int r=0;O*o=sub_0047E700(b);if(o){int h
 
 // ============================================================================
 // [VERIFIED] sub_00451960 = PathManager::PathManagerFlowClient::PathManagerFlowClient (0x00451960, 276 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Initializes global allocation state, creates an 8000-byte buffer, and runs a setup routine for shared storage.
 // ============================================================================
 // bin: pc
@@ -100888,7 +100358,7 @@ extern "C" {
  extern int DAT_0080FC54,DAT_007BF600;
  extern short DAT_007BF608;
  void*sub_0043CE20(unsigned,int) throw(...);
- void*radMemoryAlloc(int,unsigned) throw(...);
+ void*sub_006DC390(int,unsigned) throw(...);
  void sub_006DCA60(void*,int,int,int,int,const char*,int,int) throw(...);
 }
 struct Alloc{int a,b,c,d;};extern "C" Alloc DAT_0080FC44;
@@ -100896,7 +100366,7 @@ struct Manager{void sub_0044F1A0(int);};extern "C" Manager DAT_007BF5FC;
 struct Class_0051EFF0{char*buf,*cur,*end;__forceinline Class_0051EFF0():buf(0),cur(0),end(0){}~Class_0051EFF0();};
 struct Block{Alloc*alloc;Class_0051EFF0 v;char p[20];
  static __forceinline void*operator new(unsigned n,int h){return sub_0043CE20(n,h);}
- __forceinline Block(Alloc*a):alloc(a){v.buf=(char*)radMemoryAlloc(11,8000);if(v.buf){v.cur=v.buf;v.end=v.buf+8000;}else{v.cur=0;v.end=0;}}
+ __forceinline Block(Alloc*a):alloc(a){v.buf=(char*)sub_006DC390(11,8000);if(v.buf){v.cur=v.buf;v.end=v.buf+8000;}else{v.cur=0;v.end=0;}}
 };extern "C" Block*DAT_0080FC5C;
 struct Class_00436590{char*vt;~Class_00436590();};
 struct S:Class_00436590{S();};
@@ -109441,7 +108911,7 @@ void Obj::sub_0045B870(){
 
 // ============================================================================
 // [VERIFIED] sub_0045BB90 (0x0045BB90, 327 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Sets up two transform matrices, runs renderer calls with a state toggle, and repeats the pass when a global flag is set.
 // ============================================================================
 // bin: pc
@@ -109453,8 +108923,8 @@ namespace math {
 struct Vector { float x,y,z; };
 struct Matrix {
  float m[16];
- void Identity();
- void FillTranslate(const Vector&);
+ void sub_006608C0();
+ void sub_00660C90(const Vector&);
 };
 }
 struct Context { bool flag; math::Matrix a,b; };
@@ -109577,11 +109047,11 @@ extern "C" bool DAT_007BFB0B;
 void Object::sub_0045BB90() {
  Context ctx;
  ctx.flag=true;
- ctx.a.Identity();
+ ctx.a.sub_006608C0();
  ctx.a.m[5]=-1.0f;
- ctx.b.Identity();
+ ctx.b.sub_006608C0();
  math::Vector v={0,0,0};
- ctx.b.FillTranslate(v);
+ ctx.b.sub_00660C90(v);
  DAT_00831684->v17(0);
  DAT_00831684->v19(0,&ctx.b);
  ctx.flag=false;
@@ -125919,60 +125389,7 @@ Class_0046D1D0* Class_0046D1D0::sub_0046D1D0()
 }
 
 // [TODO] 0x0046D1F0 sub_0046D1F0 (419 B)
-// ============================================================================
-// [VERIFIED] sub_0046D3A0 = renderer::DecalPrimitive::COceanDecalDrawable::~COceanDecalDrawable (0x0046D3A0, 30 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Decal drawable destructor: puts back its own vtable, then the member at +0x04 (a reference holder) releases the object it holds and clears itself.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0046D3A0.cpp --va 0x0046D3A0 --bin pc --match '??1CDecalDrawable'
-// bin: pc
-// va: 0x0046D3A0
-// what: Decal drawable destructor: puts back its own vtable, then the member at +0x04 (a reference holder) releases the object it holds and clears itself.
-// unit: the game's class renderer::DecalPrimitive::CDecalDrawable (vtable 0x00737C78, its type information); the 2003 twin is Pure3D's tPrimGroupLoader
-// how: written from the PC disassembly with the examiner's probe (empty destructor + by-value holder member whose inline destructor releases), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine has the same bytes as `__thiscall tPrimGroupLoader::~tPrimGroupLoader(void)` (folded twin; the vtable stored here is the game's CDecalDrawable).
-
-namespace renderer {
-namespace DecalPrimitive {
-
-// The object the holder keeps alive; slot 1 of its vtable releases one reference.
-class Held_0046D3A0
-{
-public:
-    virtual void vfunc_00();
-    virtual void Release();
-};
-
-// Radical's reference holder: releases what it holds when it goes away.
-class RefHolder_0046D3A0
-{
-public:
-    Held_0046D3A0* m_Held;
-    ~RefHolder_0046D3A0()
-    {
-        if (m_Held)
-        {
-            m_Held->Release();
-            m_Held = 0;
-        }
-    }
-};
-
-struct CDecalDrawable
-{
-    virtual ~CDecalDrawable();
-    RefHolder_0046D3A0 m_Field04; // +0x04
-};
-
-CDecalDrawable::~CDecalDrawable()
-{
-}
-
-}
-}
-
+// [TODO] 0x0046D3A0 sub_0046D3A0 = renderer::DecalPrimitive::COceanDecalDrawable::~COceanDecalDrawable (30 B)
 // ============================================================================
 // [VERIFIED] sub_0046D3C0 = renderer::DecalPrimitive::CStaticDecalDrawable::CStaticDecalDrawable (0x0046D3C0, 143 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -134327,7 +133744,7 @@ TraceFireRenderable* TraceFireRenderable::vfunc_03(int a1)
 
 // ============================================================================
 // [VERIFIED] renderer::TraceFireRenderable::vfunc_11 (0x00478560, 442 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Draws entries below a float threshold, applying entry and part transforms and setting each material's value before rendering.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00478560.cpp --va 0x00478560 --bin pc --match sub_00478560@Self
@@ -134337,7 +133754,7 @@ TraceFireRenderable* TraceFireRenderable::vfunc_03(int a1)
 // tool: gpt-6.1-sol
 // how: read
 
-namespace math{struct Matrix{float m[16];void Identity();Matrix(){Identity();}};}
+namespace math{struct Matrix{float m[16];void sub_006608C0();Matrix(){sub_006608C0();}};}
 struct Vec3{float x,y,z;};
 struct Render{virtual void p0();virtual void p1();virtual void p2();virtual void p3();virtual void p4();virtual void p5();virtual void p6();virtual void p7();virtual void p8();virtual void p9();virtual void p10();virtual void p11();virtual void p12();virtual void p13();virtual void p14();virtual void p15();virtual void p16();virtual void begin(int);virtual void end(int);virtual void matrix(int,const math::Matrix*);};
 struct Material{virtual void p0();virtual void p1();virtual void p2();virtual void p3();virtual void p4();virtual void p5();virtual void p6();virtual void p7();virtual void render();virtual void q0();virtual void q1();virtual void q2();virtual void q3();virtual void q4();virtual void set(float);};
@@ -134345,8 +133762,8 @@ struct Item{Material*mat;int a,b,c;};
 struct Group{char pad[0x44];Item*begin,*end;};
 struct Record{Group*group;unsigned short index,unused;};
 struct Data{char pad[8];unsigned char count;char p9[15];unsigned char*indices;char p1c[8];Record*records;};
-struct Transform{char pad[0x10];math::Matrix*matrices;};
-struct Model{virtual void p0();virtual void p1();virtual void p2();virtual void p3();virtual void p4();virtual void p5();virtual void p6();virtual void p7();virtual void p8();virtual void p9();virtual void draw(int,int);virtual void p11();virtual void p12();virtual Transform*get();virtual void q0();virtual void q1();virtual void q2();virtual void q3();virtual void set(float);char pad[0x40];Data*data;};
+struct sub_00661150{char pad[0x10];math::Matrix*matrices;};
+struct Model{virtual void p0();virtual void p1();virtual void p2();virtual void p3();virtual void p4();virtual void p5();virtual void p6();virtual void p7();virtual void p8();virtual void p9();virtual void draw(int,int);virtual void p11();virtual void p12();virtual sub_00661150*get();virtual void q0();virtual void q1();virtual void q2();virtual void q3();virtual void set(float);char pad[0x40];Data*data;};
 struct Camera{virtual void p0();virtual void p1();virtual void p2();virtual void p3();virtual void p4();virtual void p5();virtual void p6();virtual void p7();virtual void p8();virtual void p9();virtual void p10();virtual void p11();virtual void p12();virtual void p13();virtual void p14();virtual void p15();virtual void p16();virtual void p17();virtual void p18();virtual void p19();virtual void p20();virtual void p21();virtual void p22();virtual void p23();virtual void get(Vec3*);};
 struct Entry{float value;math::Matrix matrix;int unused;Model*model;Data*getData(){return model->data;}};
 extern "C" Render**DAT_00831688;extern "C" float DAT_00763FFC;
@@ -134360,7 +133777,7 @@ void Self::sub_00478560(){
   if(entries[i].value<DAT_00763FFC){
    (*DAT_00831688)->begin(0);math::Matrix m;m=entries[i].matrix;(*DAT_00831688)->matrix(0,&m);
    float value=entries[i].value;
-   Data*d=entries[i].getData();Transform*t=entries[i].model->get();
+   Data*d=entries[i].getData();sub_00661150*t=entries[i].model->get();
    unsigned short n=d->count;
    if(n>0){unsigned j=0;Unk_00478560_2 *jv=(Unk_00478560_2*)&j;unsigned remaining=n;do{
     Record*r=&d->records[d->indices[jv->unk00]];Group*g=r->group;
@@ -141664,7 +141081,7 @@ extern "C" void __cdecl sub_0047FD90(unsigned short a1, void* a2) {
 
 // ============================================================================
 // [VERIFIED] sub_0047FDF0 = ResourceManager::ResourceList::ResourceList (0x0047FDF0, 291 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Initializes an object with cleared state, a queried byte, an invalid index, and twenty-four default four-byte records.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0047FDF0.cpp --va 0x0047FDF0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_0047FDF0
@@ -141674,7 +141091,7 @@ extern "C" void __cdecl sub_0047FD90(unsigned short a1, void* a2) {
 // tool: gpt-6.1-sol
 // how: read
 
-extern "C" void* radMemoryAlloc(int,unsigned);
+extern "C" void* sub_006DC390(int,unsigned);
 extern "C" void sub_006DC430(int,void*);
 extern "C" char DAT_00738D7C;
 unsigned char sub_004B4410();
@@ -141682,7 +141099,7 @@ struct Pk { short a;unsigned char b,c;Pk():a(-1),b(0){} };
 inline void* operator new(unsigned,void* p){return p;}
 struct Vec {
  Pk* data;Pk* cur;Pk* end;
- Vec(){data=(Pk*)radMemoryAlloc(15,96);if(data){cur=data;end=data+24;}else{cur=0;end=0;}}
+ Vec(){data=(Pk*)sub_006DC390(15,96);if(data){cur=data;end=data+24;}else{cur=0;end=0;}}
  ~Vec(){cur=data;if(data)sub_006DC430(15,data);}
  void push(const Pk& v){if(cur<end){Pk* p=cur++;if(p)new(p) Pk(v);}}
 };
@@ -149791,7 +149208,7 @@ void Class_004849E0::sub_004849E0(bool arg0) {
 
 // ============================================================================
 // [VERIFIED] sub_00484A30 (0x00484A30, 245 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Stamps date and version data, copies an optional name, determines the selected slot's status, and starts a request for that slot.
 // ============================================================================
 // bin: pc
@@ -149839,7 +149256,7 @@ struct Other {
 extern "C" int DAT_007c19bc;
 extern "C" int DAT_007c19b0;
 extern "C" char DAT_00739234[];
-extern "C" void radTimeGetDate(void* p);
+extern "C" void sub_006DBF40(void* p);
 extern "C" __declspec(dllimport) int __cdecl sprintf(char* buf, const char* fmt, ...);
 extern "C" __declspec(dllimport) char* __cdecl strncpy(char* d, const char* s, int n);
 
@@ -149847,7 +149264,7 @@ void Obj::sub_00484A30(Byte a, const char* name) {
     m_60 = 5;
     char buf[0x20];
     m_71 = a.i;
-    radTimeGetDate(m_08);
+    sub_006DBF40(m_08);
     m_04 = DAT_007c19bc;
     if (name) strncpy(m_10, name, 0x20);
     sub_00484730();
@@ -154847,44 +154264,7 @@ void Class_00488400::sub_00488400()
     sub_00491850();
 }
 
-// ============================================================================
-// [VERIFIED] sub_00488410 (0x00488410, 20 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Smart pointer destructor: if it holds an object, clears the pointer and releases the object.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00488410.cpp --va 0x00488410 --bin pc --match '??1?$ref@'
-// bin: pc
-// va: 0x00488410
-// what: Smart pointer destructor: if it holds an object, clears the pointer and releases the object.
-// unit: the engine's radcore library; the 2003 engine's build of this function has the same bytes
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-fable-5-2
-
-// hnr-src-2003: the 2003 engine declares this function as `ref<IRadFile>::~ref()`.
-
-struct IRadFile
-{
-    virtual void AddRef() = 0;
-    virtual void Release() = 0;
-};
-
-template <class T> class ref
-{
-public:
-    ~ref()
-    {
-        if (m_pInterface)
-        {
-            T* p = m_pInterface;
-            m_pInterface = 0;
-            p->Release();
-        }
-    }
-    T* m_pInterface;
-};
-
-template class ref<IRadFile>;
-
+// [TODO] 0x00488410 sub_00488410 (20 B)
 // ============================================================================
 // [VERIFIED] sub_00488430 (0x00488430, 165 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -167766,7 +167146,7 @@ extern "C" Obj_004947E0* __cdecl sub_004947E0(Obj_004947E0* a)
 
 // ============================================================================
 // [VERIFIED] sub_00494800 (0x00494800, 198 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Assigns a script value through a setter or stores it as a resolved reference or copied string.
 // ============================================================================
 // bin: pc
@@ -167800,7 +167180,7 @@ extern "C" Unk_00494800 *DAT_00816680;
 extern "C" int __cdecl sub_00492670(int, int, int, int, int, int);
 extern "C" int __cdecl sub_00499110(int);
 extern "C" int __cdecl sub_006DC190(int, int);
-extern "C" int __cdecl radMemoryAlloc(int, int);
+extern "C" int __cdecl sub_006DC390(int, int);
 extern "C" unsigned strlen(const char *);
 
 class Class_00494800 {
@@ -167841,7 +167221,7 @@ void Class_00494800::sub_00494800(int arg0) {
     value = strlen((char *)arg0);
     value += 12;
     value = (unsigned)value >> 3;
-    value = radMemoryAlloc(value2, (value * 8) - 4);
+    value = sub_006DC390(value2, (value * 8) - 4);
     Unk_00494800_2 *source = (Unk_00494800_2 *)arg0;
     m_Field04 = value;
     Unk_00494800_2 *destination = (Unk_00494800_2 *)value;
@@ -169827,7 +169207,7 @@ Class_00496860* Class_00496860::sub_00496860(int a1)
 
 // ============================================================================
 // [VERIFIED] sub_00496880 (0x00496880, 106 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // ============================================================================
 // bin: pc
 // va: 0x00496880
@@ -169835,7 +169215,7 @@ Class_00496860* Class_00496860::sub_00496860(int a1)
 // how: read
 // verify: python portal/verify.py reports/to_submit/pc_00496880.cpp --va 0x00496880 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_00496880 --size 106
 
-extern "C" int __cdecl radMemoryAlloc(int arg0, int arg1);
+extern "C" int __cdecl sub_006DC390(int arg0, int arg1);
 extern "C" int __cdecl sub_0043CE20(int arg0, int arg1);
 
 struct Unk_00496880_2 {
@@ -169861,7 +169241,7 @@ int Class_00496880::sub_00496880(int arg0) {
         ptr = (Unk_00496880_2 *)sub_0043CE20(12, 1);
         if (ptr) {
             int size = m_Field04;
-            ptr->unk04 = radMemoryAlloc(1, size);
+            ptr->unk04 = sub_006DC390(1, size);
             node = ptr;
         } else {
             node = 0;
@@ -170976,7 +170356,7 @@ extern "C" int __fastcall sub_00498BD0(char* value, int unused, int value2)
 
 // ============================================================================
 // [VERIFIED] sub_00498C00 (0x00498C00, 112 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Allocates an eight-byte-entry table, initializes two indices per entry to 0xFFFF and values to zero, and stores configuration.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00498C00.cpp --va 0x00498C00 --bin pc --match sub_00498C00@Class_00498C00
@@ -170986,7 +170366,7 @@ extern "C" int __fastcall sub_00498BD0(char* value, int unused, int value2)
 // tool: gpt-6.1-sol
 // how: read
 
-extern "C" void* __cdecl radMemoryAlloc(int a1, int a2);
+extern "C" void* __cdecl sub_006DC390(int a1, int a2);
 
 struct Half {unsigned short v; __forceinline void invalidate(){v=0xffff;} };
 struct Entry_00498C00
@@ -171013,7 +170393,7 @@ Class_00498C00* Class_00498C00::sub_00498C00(int a1, int a2, int a3, int a4)
 {
     int i;
 
-    m_Field00 = (Entry_00498C00*)radMemoryAlloc(3, a1 * 8);
+    m_Field00 = (Entry_00498C00*)sub_006DC390(3, a1 * 8);
     m_Field04 = a1;
     m_Field08 = 0;
     for (i = 0; i < (unsigned int)m_Field04; i++) {
@@ -177861,7 +177241,7 @@ CharacterSoundPlayer* CharacterSoundPlayer::vfunc_00(int a1)
 // [TODO] 0x004A2490 sub_004A2490 (744 B)
 // ============================================================================
 // [VERIFIED] sub_004A2780 (0x004A2780, 674 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Checks speed, state, and distance restrictions, replaces any previous entry, and starts the selected channel with the requested key.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_004A2780.cpp --va 0x004A2780 --bin pc --match sub_004A2780@Obj
@@ -177871,7 +177251,7 @@ CharacterSoundPlayer* CharacterSoundPlayer::vfunc_00(int a1)
 // tool: gpt-6.1-sol
 // how: read
 
-namespace math{struct Vector{float x,y,z;float MagnitudeSqr()const;};}
+namespace math{struct Vector{float x,y,z;float sub_00401880()const;};}
 typedef math::Vector V;
 extern "C" bool sub_0049B250(),sub_0049B2A0();
 extern "C" const float DAT_00764000,DAT_0073AF7C,DAT_0073AF80;
@@ -177929,7 +177309,7 @@ bool Obj::sub_004A2780(Arg* arg){
   if(position){
    V current;sub_0049A860(&current);
    V delta;delta.x=current.x-position->x;delta.y=current.y-position->y;delta.z=current.z-position->z;
-   float square=delta.MagnitudeSqr();
+   float square=delta.sub_00401880();
    if(range)radius=range->low+(range->high-range->low)*0.5f;else radius=70.0f;
    if(square>radius*radius)return false;
   }
@@ -185534,34 +184914,7 @@ void Class_004AC070::sub_004AC070()
     }
 }
 
-// ============================================================================
-// [VERIFIED] sub_004AC0A0 = BaseLookUp::BaseLookUp (0x004AC0A0, 16 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Sets up a look-up record with both of its values at 1.0.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_004AC0A0.cpp --va 0x004AC0A0 --bin pc
-// bin: pc
-// va: 0x004AC0A0
-// what: Sets up a look-up record with both of its values at 1.0.
-// unit: the 2003 engine's pure3d library
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `__thiscall BaseLookUp::BaseLookUp(void)`.
-
-class BaseLookUp
-{
-public:
-    float m_Field00;
-    float m_Field04;
-    BaseLookUp();
-};
-
-BaseLookUp::BaseLookUp()
-    : m_Field00(1.0f), m_Field04(1.0f)
-{
-}
-
+// [TODO] 0x004AC0A0 sub_004AC0A0 = BaseLookUp::BaseLookUp (16 B)
 // ============================================================================
 // [VERIFIED] sub_004AC0B0 (0x004AC0B0, 88 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -189836,7 +189189,7 @@ void ColliderTracker_ScriptObjectPointer_GameObject____2_::vfunc_01(int a1, int 
 // [TODO] 0x004AE330 sub_004AE330 (133 B)
 // ============================================================================
 // [VERIFIED] sub_004AE3C0 = StatePropEngine::StatePropEngine (0x004AE3C0, 426 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Builds a state-prop engine from the given vector (kept at +0xAC): its two collider trackers, lists and records set up, its matrix made the identity, its flags s
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_004AE3C0.cpp --va 0x004AE3C0 --bin pc --match '??0StatePropEngine@@QAE@ABUClass_004AE3C0_Vector@@@Z' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
@@ -189882,7 +189235,7 @@ namespace math
 class Matrix
 {
 public:
-    void Identity();
+    void sub_006608C0();
     float m[4][4];
 };
 }
@@ -189986,7 +189339,7 @@ StatePropEngine::StatePropEngine(const Class_004AE3C0_Vector& position)
     m_Flag151_2 = 0;
     m_Flag151_3 = 0;
     m_Flag151_4 = 0;
-    m_Matrix.Identity();
+    m_Matrix.sub_006608C0();
     m_Interface1 = this;
     m_Interface2 = this;
     m_Interface3 = this;
@@ -204570,8 +203923,8 @@ void Class_004BEC30::sub_004BEC30(int arg0) {
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BEC90 = choreo::RotateYVector (0x004BEC90, 82 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// [VERIFIED] sub_004BEC90 (0x004BEC90, 82 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // ============================================================================
 // bin: pc
 // va: 0x004BEC90
@@ -204602,10 +203955,10 @@ struct Vector
 }
 
 namespace choreo {
-void RotateYVector(float angle, math::Vector& v);
+void sub_004BEC90(float angle, math::Vector& v);
 }
 
-void choreo::RotateYVector(float angle, math::Vector& v)
+void choreo::sub_004BEC90(float angle, math::Vector& v)
 {
     float cosine;
     float sine;
@@ -204658,30 +204011,7 @@ float __cdecl sub_004BED80(float x, float b)
     return r;
 }
 
-// ============================================================================
-// [VERIFIED] sub_004BEE00 (0x004BEE00, 31 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Returns the angle from the first to the second, brought into the range -pi..pi by the wrap helper at 0x0040B330.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_004BEE00.cpp --va 0x004BEE00 --bin pc
-// bin: pc
-// va: 0x004BEE00
-// what: Returns the angle from the first to the second, brought into the range -pi..pi by the wrap helper at 0x0040B330.
-// unit: the 2003 engine's choreo library
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `float __cdecl choreo::GetSmallestArc(float, float)`.
-
-float __cdecl sub_0040B330(float low, float high, float value);
-
-namespace choreo {
-float GetSmallestArc(float from, float to)
-{
-    return sub_0040B330(-3.14159265f, 3.14159265f, to - from);
-}
-}
-
+// [TODO] 0x004BEE00 sub_004BEE00 (31 B)
 // ============================================================================
 // [VERIFIED] sub_004BEE20 (0x004BEE20, 43 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -208160,7 +207490,7 @@ Class_004C16D0* Class_004C16D0::sub_004C16D0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004C1700 = math::Sphere::Sphere (0x004C1700, 20 B)
+// [VERIFIED] sub_004C1700 (0x004C1700, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Resets a four-number rotation to "no rotation" (0, 0, 0, 1).
 // ============================================================================
@@ -209904,7 +209234,7 @@ unsigned char Class_004C2970::sub_004C2970()
 
 // ============================================================================
 // [VERIFIED] sub_004C29D0 (0x004C29D0, 298 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // ============================================================================
 // bin: pc
 // va: 0x004C29D0
@@ -209946,7 +209276,7 @@ struct Vector
 class Matrix
 {
 public:
-    void RotateVector(const Vector& in, Vector* out) const;
+    void sub_00661260(const Vector& in, Vector* out) const;
     float m[4][4];
 };
 }
@@ -210008,7 +209338,7 @@ void AirplaneLocomotion::sub_004C29D0(const Class_004C29D0_FrameTime& frameTime)
         local.y *= sine;
         local.z *= sine;
         float speed = spin->m_TurnsPerSecond * 6.2831855f;
-        m_Owner->m_Matrix.RotateVector(local, &offset);
+        m_Owner->m_Matrix.sub_00661260(local, &offset);
         float step = speed * frameTime.m_Seconds;
         if (!(step < 3.1415927f)) {
             step = 3.1415927f;
@@ -211929,7 +211259,7 @@ Class_004C4ED0* Class_004C4ED0::sub_004C4ED0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004C4EF0 = tVertexOffsetExpressionMixer::ExpressionCalcCash::ExpressionCalcCash (0x004C4EF0, 19 B)
+// [VERIFIED] sub_004C4EF0 (0x004C4EF0, 19 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0009E820 (0x0009E820), which was matched first;
@@ -214122,7 +213452,7 @@ void Class_004C6DA0::sub_004C6DA0()
 
 // ============================================================================
 // [VERIFIED] sub_004C6DB0 (0x004C6DB0, 276 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Updates linked state and conditionally initializes or refreshes an embedded transform and float flag from object status.
 // ============================================================================
 // bin: pc
@@ -214134,7 +213464,7 @@ void Class_004C6DA0::sub_004C6DA0()
 namespace math {struct Matrix
 {
     float m[16];
-    void FillTranslate(void* v);
+    void sub_00660C90(void* v);
 };}
 using math::Matrix;
 
@@ -214216,7 +213546,7 @@ void Class_004C6DB0::sub_004C6DB0(int arg)
     }
     if (bl || flag) {
         Matrix mat = DAT_007f1bf0;
-        mat.FillTranslate(&v->unk558);
+        mat.sub_00660C90(&v->unk558);
         b->sub_004DE9B0(&mat);
         if (!bl) {
             b->sub_004DD0B0();
@@ -214469,7 +213799,7 @@ bool BoatLocomotion::vfunc_05(int a1)
 // [TODO] 0x004C71B0 sub_004C71B0 (151 B)
 // ============================================================================
 // [VERIFIED] sub_004C7250 (0x004C7250, 70 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Rotates the input vector and passes it through the camera transform.
 // ============================================================================
 // bin: pc
@@ -214479,12 +213809,12 @@ bool BoatLocomotion::vfunc_05(int a1)
 // tool: gpt-6.1-sol
 // verify: python portal/verify.py reports/to_submit/pc_004C7250.cpp --va 0x004C7250 --bin pc --match sub_004C7250
 struct Vector {float x,y,z;};
-namespace math {class Matrix {public:void RotateVector(const Vector*,Vector*) const;};}
+namespace math {class Matrix {public:void sub_00661260(const Vector*,Vector*) const;};}
 struct M6 {void sub_006CCC30(Vector*,Vector*);};
 struct Camera {char pad[0x94];M6 m;};
 static __declspec(noinline) void sub_004C7250(Camera* camera,math::Matrix* matrix,Vector* in,Vector* out) {
  Vector tmp;tmp.x=0;tmp.y=0;tmp.z=0;
- matrix->RotateVector(in,&tmp);
+ matrix->sub_00661260(in,&tmp);
  camera->m.sub_006CCC30(&tmp,out);
 }
 extern "C" void anchor(Camera*c,math::Matrix*m,Vector*i,Vector*o){sub_004C7250(c,m,i,o);}
@@ -214777,37 +214107,7 @@ void Self::sub_004C7940(Entity*entity,int arg){
 // [TODO] 0x004C84A0 BoatLocomotion::vfunc_09 (413 B)
 // [TODO] 0x004C8640 sub_004C8640 (1921 B)
 // [TODO] 0x004C8DD0 BoatLocomotion::vfunc_01 (310 B)
-// ============================================================================
-// [VERIFIED] sub_004C8F10 = math::Vector2::Clear (0x004C8F10, 14 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Sets both components of a two-component vector to zero.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_004C8F10.cpp --va 0x004C8F10 --bin pc
-// bin: pc
-// va: 0x004C8F10
-// what: Sets both components of a two-component vector to zero.
-// unit: the 2003 engine's pure3d library (inline of radmath); same text under both PC rows
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `void __thiscall RadicalMathLibrary::Vector2::Clear(void)`.
-
-namespace math {
-class Vector2
-{
-public:
-    float x;
-    float y;
-    void Clear();
-};
-
-void Vector2::Clear()
-{
-    x = 0.0f;
-    y = 0.0f;
-}
-}
-
+// [TODO] 0x004C8F10 sub_004C8F10 = math::Vector2::Clear (14 B)
 // ============================================================================
 // [VERIFIED] sub_004C8F20 (0x004C8F20, 15 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -218545,7 +217845,7 @@ Class_004CCBC0* Class_004CCBC0::sub_004CCBC0()
 
 // ============================================================================
 // [VERIFIED] sub_004CCBF0 (0x004CCBF0, 168 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Probably builds a translated matrix from an input record and stores a returned handle, reporting success when valid.
 // ============================================================================
 // bin: pc
@@ -218557,7 +217857,7 @@ extern "C" int __cdecl sub_00462830(int, int, int, int, int, int);
 
 namespace math {
 struct Matrix {
-    void FillTranslate(int);
+    void sub_00660C90(int);
 };
 }
 
@@ -218604,7 +217904,7 @@ bool Cls::sub_004CCBF0(A1* a1, Obj2* a2, A3* a3, int a4) {
         Local loc;
         loc.sub_00425E30(0, 0, (int)a2);
         a3->f4 = a2->sub_00689710(a3->f0, a3->f8, 16);
-        m_f8.FillTranslate((int)a3);
+        m_f8.sub_00660C90((int)a3);
         v.x = 0;
         v.y = 1.0f;
         v.z = 0;
@@ -221327,7 +220627,7 @@ O*O::sub_004CF510(){f10=1.0f;f14=1.0f;a=0;b=0;c=0;d=0;e=0;f=0;g=0;h=0;f0=20.0f;f
 // [TODO] 0x004CF580 sub_004CF580 (397 B)
 // ============================================================================
 // [VERIFIED] sub_004CF710 (0x004CF710, 382 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Initializes two animation segments, their transforms, and the surrounding timing and blend parameters before refreshing state.
 // ============================================================================
 // bin: pc
@@ -221343,10 +220643,10 @@ namespace math {
 struct Vec3 { float x; float y; float z; Vec3():x(0),y(0),z(0){} };
 struct Matrix {
     float m[16];
-    void Identity();
-    Matrix(){Identity();}
+    void sub_006608C0();
+    Matrix(){sub_006608C0();}
     void sub_00660970(float s);
-    void FillTranslate(Vec3* v);
+    void sub_00660C90(Vec3* v);
 };
 }
 
@@ -221364,7 +220664,7 @@ struct Seg {
  float a0,a4,a8,a12; math::Vec3 t; math::Matrix m;
  Seg():a0(0),a4(1),a8(1),a12(0) {
         m.sub_00660970(*(volatile float*)&a12 * DAT_0072F3C8);
-        m.FillTranslate(&t);
+        m.sub_00660C90(&t);
 }
 };
 struct Anim:Head {Seg segs[2]; float tail[34]; Anim(); void sub_004CDFB0();};
@@ -224926,7 +224226,7 @@ void Obj::sub_004D10E0(int handle,unsigned char*enabled,unsigned char old,int in
 
 // ============================================================================
 // [VERIFIED] sub_004D11E0 (0x004D11E0, 291 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Updates a handle's enabled state, creates or removes an auxiliary handle on transitions, and sends both the selected matrix.
 // ============================================================================
 // bin: pc
@@ -224937,7 +224237,7 @@ void Obj::sub_004D10E0(int handle,unsigned char*enabled,unsigned char old,int in
 
 namespace math { struct Matrix {
     float m[16];
-    void Identity();
+    void sub_006608C0();
 }; }
 using math::Matrix;
 
@@ -224969,7 +224269,7 @@ L2B:
     if (*a3 != a4) {
         sub_00462170(a1, *a3);
         if (*a3) {
-            M.Identity();
+            M.sub_006608C0();
             if (*a6 != 0x186a0) {
                 sub_004639A0(*a6);
                 *a6 = 0x186a0;
@@ -235239,7 +234539,7 @@ Class_004DEDB0::Class_004DEDB0(int x,int y,Fn f):Pair(x,y),m(),cb(f),z(0){int r=
 // [TODO] 0x004DEE20 sub_004DEE20 (188 B)
 // ============================================================================
 // [VERIFIED] sub_004DEEE0 (0x004DEEE0, 257 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Builds a transform matrix from an entry's stored position and direction vectors, returning false when no entry exists.
 // ============================================================================
 // bin: pc
@@ -235253,8 +234553,8 @@ namespace math {
 struct Matrix
 {
     float m[16];
-    void Identity();
-    void FillTranslate(float* p);
+    void sub_006608C0();
+    void sub_00660C90(float* p);
     void sub_00660D10(float* a, float* b);
     void sub_006614D0(Matrix* a, int b);
 };
@@ -235279,7 +234579,7 @@ bool Class_004DEEE0::sub_004DEEE0(int a1, math::Matrix* a2)
     if (m_n >= 0) {
         char* edi = m_base;
         if (edi != 0) {
-            a2->Identity();
+            a2->sub_006608C0();
             float* ebx = (float*)(edi + m_n * 28 + 16);
             if (!(DAT_00822988 & 1)) {
                 DAT_00822988 |= 1;
@@ -235302,7 +234602,7 @@ bool Class_004DEEE0::sub_004DEEE0(int a1, math::Matrix* a2)
                 }
             }
             DAT_00822948.sub_00660D10(p, v);
-            DAT_00822948.FillTranslate(ebx);
+            DAT_00822948.sub_00660C90(ebx);
             a2->sub_006614D0(&DAT_00822948, a1);
             result = true;
         }
@@ -239166,7 +238466,7 @@ void Class_004E4E70::sub_004E4E70() {
 }
 
 // ============================================================================
-// [VERIFIED] sub_004E4FA0 = sim::SkeletonInfo::JointInfo::JointInfo (0x004E4FA0, 25 B)
+// [VERIFIED] sub_004E4FA0 (0x004E4FA0, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000C0CF0 (0x000C0CF0), which was matched first;
@@ -242568,39 +241868,7 @@ int __cdecl sub_004E7C90(void)
     return DAT_00822ACC;
 }
 
-// ============================================================================
-// [VERIFIED] sub_004E7CA0 (0x004E7CA0, 19 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: Profiler: keeps the allocator for profile samples, unless one is already set.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_004E7CA0.cpp --va 0x004E7CA0 --bin pc
-// bin: pc
-// va: 0x004E7CA0
-// what: Profiler: keeps the allocator for profile samples, unless one is already set.
-// unit: the 2003 engine's radcore library
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `static void __cdecl radProfileSample::SetProfileSampleMemoryAllocator(IRadMemoryAllocator *)`.
-
-extern "C" void* DAT_00822ACC;
-
-class IRadMemoryAllocator;
-
-class radProfileSample
-{
-public:
-    static void SetProfileSampleMemoryAllocator(IRadMemoryAllocator* allocator);
-};
-
-void radProfileSample::SetProfileSampleMemoryAllocator(IRadMemoryAllocator* allocator)
-{
-    if (DAT_00822ACC == 0)
-    {
-        DAT_00822ACC = allocator;
-    }
-}
-
+// [TODO] 0x004E7CA0 sub_004E7CA0 (19 B)
 // ============================================================================
 // [VERIFIED] WeaponStreamingClient::vfunc_04 (0x004E7CC0, 155 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -285244,7 +284512,7 @@ void Class_00516480::sub_00516480(int arg0)
 
 // ============================================================================
 // [VERIFIED] sub_00516540 (0x00516540, 293 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Probably sets a flag when the entity is far enough from a segment between two probe points, once two checks pass.
 // ============================================================================
 // bin: pc
@@ -285252,7 +284520,7 @@ void Class_00516480::sub_00516480(int arg0)
 // what: Probably sets a flag when the entity is far enough from a segment between two probe points, once two checks pass.
 // how: read
 // tool: gpt-6.1-sol
-namespace math {struct Vector {float x,y,z; float MagnitudeSqr() const; __forceinline Vector operator-(const Vector& b) const {Vector r; r.x=x-b.x;r.y=y-b.y;r.z=z-b.z;return r;} }; }
+namespace math {struct Vector {float x,y,z; float sub_00401880() const; __forceinline Vector operator-(const Vector& b) const {Vector r; r.x=x-b.x;r.y=y-b.y;r.z=z-b.z;return r;} }; }
 struct Entity {char pad[0x64];math::Vector position;};
 struct Other {void sub_006383E0(Entity*); char* sub_00636650(); void sub_006381D0(math::Vector*,int);};
 extern "C" Entity* __cdecl sub_00443A00(int);
@@ -285273,8 +284541,8 @@ origin=e->position;
 math::Vector d0;
 d0.x=p0.x-origin.x;d0.y=p0.y-origin.y;d0.z=p0.z-origin.z;
 p0.x=p1.x-origin.x;p0.y=p1.y-origin.y;p0.z=p1.z-origin.z;
-float sq=d0.MagnitudeSqr();
-if(p0.MagnitudeSqr()+DAT_007644EC<sq) c=true;
+float sq=d0.sub_00401880();
+if(p0.sub_00401880()+DAT_007644EC<sq) c=true;
 }
 }
 }
@@ -286322,7 +285590,7 @@ int Class_00517CC0::sub_00517CC0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00517CD0 = pure3d::d3dShader::SetFilterMode (0x00517CD0, 10 B)
+// [VERIFIED] sub_00517CD0 (0x00517CD0, 10 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00191D50 (Proto 0x00191D50), which was matched first;
@@ -286346,7 +285614,7 @@ int Class_00517CD0::sub_00517CD0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00517CE0 = pure3d::d3dShader::SetShadeMode (0x00517CE0, 10 B)
+// [VERIFIED] sub_00517CE0 (0x00517CE0, 10 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00296450 (Proto 0x00296450), which was matched first;
@@ -314087,7 +313355,7 @@ void Class_0052BFD0::sub_0052BFD0()
 
 // ============================================================================
 // [VERIFIED] sub_0052BFE0 (0x0052BFE0, 83 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Acquires the selected allocator, allocates 4096 bytes and initializes the buffer's begin, current and end pointers.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0052BFE0.cpp --va 0x0052BFE0 --bin pc --match sub_0052BFE0@Obj_0052BFE0
@@ -314099,7 +313367,7 @@ void Class_0052BFD0::sub_0052BFD0()
 
 #define VV(n) virtual void v##n() {}
 
-extern "C" void* radMemoryGetAllocator(int a);
+extern "C" void* sub_006DC470(int a);
 
 struct Alloc_0052BFE0 {
     VV(0) VV(1) VV(2) VV(3)
@@ -314117,7 +313385,7 @@ public:
 };
 
 void Obj_0052BFE0::sub_0052BFE0(int a1) {
-    mc=(Alloc_0052BFE0*)radMemoryGetAllocator(a1);
+    mc=(Alloc_0052BFE0*)sub_006DC470(a1);
     char* p=mc->v4(0x1000);
     m0 = p;
     if (p != 0) {
@@ -337007,7 +336275,7 @@ extern "C" int __fastcall sub_0053AF60(int *arr, int unused, int idx, int value2
 
 // ============================================================================
 // [VERIFIED] sub_0053AFD0 (0x0053AFD0, 139 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Reallocates an integer buffer to the requested capacity, preserves the fitting prefix and releases the old allocation.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0053AFD0.cpp --va 0x0053AFD0 --bin pc --match sub_0053AFD0@Class_0053AFD0
@@ -337017,7 +336285,7 @@ extern "C" int __fastcall sub_0053AF60(int *arr, int unused, int idx, int value2
 // tool: gpt-6.1-sol
 // how: read
 
-extern "C" void* __cdecl radMemoryAlloc(int,unsigned);
+extern "C" void* __cdecl sub_006DC390(int,unsigned);
 extern "C" void __cdecl sub_006DC430(int,void*);
 inline void* operator new(unsigned,void* p) {return p;}
 struct Class_0053AFD0 {
@@ -337030,7 +336298,7 @@ int size=end-begin;
 if(n!=capacity) {
  int count=n;
  if(n>=size)count=size;
- int* data=(int*)radMemoryAlloc(10,n*4);
+ int* data=(int*)sub_006DC390(10,n*4);
  if(!data){count=0;n=0;}
  else {
   int i=0;
@@ -351672,7 +350940,7 @@ bool Class_00543F40::sub_00543F40(int a1, int a2)
 // [TODO] 0x00543F80 AICommandMods::Mod_CanUse50Cal::vfunc_02 (495 B)
 // ============================================================================
 // [VERIFIED] AICommandMods::Mod_Shoot::vfunc_02 (0x00544170, 1036 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Maintains an actor's selected target using its current state, view region, nearby candidates, and special fallback targets.
 // ============================================================================
 // bin: pc
@@ -351682,7 +350950,7 @@ bool Class_00543F40::sub_00543F40(int a1, int a2)
 // how: read
 // verify: python portal/verify.py reports/to_submit/pc_00544170.cpp --va 0x00544170 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 
-namespace math { struct Vector {float x,y,z; Vector sub_004012A0(const Vector&) const;float MagnitudeSqr() const;}; }
+namespace math { struct Vector {float x,y,z; Vector sub_004012A0(const Vector&) const;float sub_00401880() const;}; }
 struct Actor;struct Control;
 struct Actor {char pad[0x64];math::Vector pos;char p70[0x3c];int kind;int mode;
  Control* sub_00574010();bool sub_005729B0();Actor* sub_00575CE0();bool sub_0060E2F0(const math::Vector&);
@@ -351715,7 +350983,7 @@ bool Self::sub_00544170(int unused,Actor* actor){
  if(a!=actor && a!=target && a->kind!=0 && c->sub_004FF030(a)){
  const math::Vector& position=a->pos;
  if(area->sub_0060E2F0(position)){
- if(origin->sub_004012A0(position).MagnitudeSqr()<DAT_00732B88)found=a;
+ if(origin->sub_004012A0(position).sub_00401880()<DAT_00732B88)found=a;
  break;
  }
  }
@@ -359736,7 +359004,7 @@ void BoatAIBehaviour::sub_0054ADF0(float step)
 
 // ============================================================================
 // [VERIFIED] BoatAIBehaviour::vfunc_30 (0x0054AE90, 532 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Updates boat AI timers and state, applies temporary oscillating steering when active, or dispatches the current behaviour update.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0054AE90.cpp --va 0x0054AE90 --bin pc --match sub_0054AE90@Unk_0054AE90
@@ -359746,7 +359014,7 @@ void BoatAIBehaviour::sub_0054ADF0(float step)
 // tool: gpt-6.1-sol
 // how: read
 
-namespace math { struct Vector2 { void Clear(); }; }
+namespace math { struct Vector2 { void sub_004C8F10(); }; }
 struct Vec {
  float sub_006605D0();
  float x,y,z;
@@ -359786,7 +359054,7 @@ extern Timer* DAT_0080AC04;
 double __cdecl sin(double);
 }
 bool Unk_0054AE90::sub_0054AE90(Arg* a) { Unk_0054AE90* s=this;
- ((math::Vector2*)(s->unk3C+0x18))->Clear();
+ ((math::Vector2*)(s->unk3C+0x18))->sub_004C8F10();
  double dt=a->dt; dt+=s->unk48; s->unk48=(float)dt; s->unk54+=a->dt;
  if(s->unk38->sub_006365F0()<=DAT_0072F994) {
   if(s->field_44!=7) {
@@ -365374,7 +364642,7 @@ void CarAIBehavior::sub_005503E0()
 // [TODO] 0x005504A0 sub_005504A0 (364 B)
 // ============================================================================
 // [VERIFIED] sub_00550610 = CarAIBehavior::CarAIBehavior (0x00550610, 681 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // ============================================================================
 // bin: pc
 // va: 0x00550610
@@ -365394,7 +364662,7 @@ struct Vector
 };
 }
 
-void* __cdecl radMemoryAlloc(int allocator, unsigned int size);
+void* __cdecl sub_006DC390(int allocator, unsigned int size);
 void __cdecl sub_006DC430(int allocator, void* pointer);         // free from a numbered allocator
 void __cdecl OperatorDelete(void* pointer) throw();
 unsigned __int64 __cdecl sub_004216C0(const char* group);       // the bit mask of a behaviour-type group
@@ -365461,7 +364729,7 @@ public:
     }
     void Reserve(unsigned int count)
     {
-        m_Begin = (T*)radMemoryAlloc(9, count * sizeof(T));
+        m_Begin = (T*)sub_006DC390(9, count * sizeof(T));
         if (m_Begin) {
             m_End = m_Begin;
             m_CapacityEnd = m_Begin + count;
@@ -366676,7 +365944,7 @@ CarAIBehavior* CarAIBehavior::vfunc_01(int a1)
 // [TODO] 0x00553D50 sub_00553D50 (148 B)
 // ============================================================================
 // [VERIFIED] sub_00553DF0 (0x00553DF0, 79 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Acquires the selected allocator for a shared buffer holder, allocates sixteen bytes and initializes its buffer pointers.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00553DF0.cpp --va 0x00553DF0 --bin pc --match sub_00553DF0
@@ -366689,9 +365957,9 @@ CarAIBehavior* CarAIBehavior::vfunc_01(int a1)
 struct Alloc {virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual char* v4(int);};
 struct Ref {Alloc*ptr;Ref& operator=(Alloc*p){p->v0();ptr->v1();ptr=p;return*this;}Alloc* operator->()const{return ptr;}};
 struct Holder {char*begin,*end,*cap;Ref allocator;};
-extern "C" {Holder* __cdecl sub_00553D50();Alloc* __cdecl radMemoryGetAllocator(int);}
+extern "C" {Holder* __cdecl sub_00553D50();Alloc* __cdecl sub_006DC470(int);}
 void __cdecl sub_00553DF0(int n){
- Holder*h=sub_00553D50();h->allocator=radMemoryGetAllocator(n);
+ Holder*h=sub_00553D50();h->allocator=sub_006DC470(n);
  char*p=h->allocator->v4(16);h->begin=p;
  if(p){h->end=p;h->cap=p+16;}else{h->end=0;h->cap=0;}
 }
@@ -368863,7 +368131,7 @@ void CarAITask_TrafficCop::vfunc_31() {
 // [TODO] 0x005556A0 sub_005556A0 (454 B)
 // ============================================================================
 // [VERIFIED] CarAITask_TrafficCop::vfunc_33 (0x00555870, 1159 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Updates linked actors and control strength from motion, proximity, and state checks, selecting the nearer attachment when required.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00555870.cpp --va 0x00555870 --bin pc --match sub_00555870@Self
@@ -368873,7 +368141,7 @@ void CarAITask_TrafficCop::vfunc_31() {
 // tool: gpt-6.1-sol
 // how: read
 
-namespace math {struct Vector {float x,y,z;void set(float a,float b,float c){x=a;y=b;z=c;} float sub_006605D0();float MagnitudeSqr();Vector operator-(const Vector& b)const {Vector r;r.z=z-b.z;r.y=y-b.y;r.x=x-b.x;return r;}};}
+namespace math {struct Vector {float x,y,z;void set(float a,float b,float c){x=a;y=b;z=c;} float sub_006605D0();float sub_00401880();Vector operator-(const Vector& b)const {Vector r;r.z=z-b.z;r.y=y-b.y;r.x=x-b.x;return r;}};}
 using math::Vector;
 struct Object;struct Data;struct Actor;
 struct Control {char pad[0x4c];float value;void sub_005020F0(int,int);};
@@ -368951,8 +368219,8 @@ void Self::sub_00555870(Tick* tick){
  velocity=actor->pos;
  b.x=delta.x-velocity.x;b.y=delta.y-velocity.y;b.z=delta.z-velocity.z;c.x=a.x-velocity.x;c.y=a.y-velocity.y;c.z=a.z-velocity.z;
  int choice=0;
- float dist=b.MagnitudeSqr();
- if(c.MagnitudeSqr()<dist)choice=1;
+ float dist=b.sub_00401880();
+ if(c.sub_00401880()<dist)choice=1;
  if(obj->type>=4)choice=1-choice;
  obj->select.sub_00584840(choice);
  ctl->value=value;
@@ -380950,7 +380218,7 @@ DramaticCamera* DramaticCamera::vfunc_01(int a1)
 // [TODO] 0x00562AC0 sub_00562AC0 (1263 B)
 // ============================================================================
 // [VERIFIED] sub_00562FB0 (0x00562FB0, 600 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Selects an entry for the supplied actor, configures transforms and playback values, releases candidate references, and reports success.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00562FB0.cpp --va 0x00562FB0 --bin pc --match sub_00562FB0@Obj
@@ -380970,8 +380238,8 @@ extern "C" float DAT_0072f3c8;
 namespace math {
 struct Matrix {
     float m[16];
-    void RotateVector(Vec3* out, Vec3* in);
-    void Identity();
+    void sub_00661260(Vec3* out, Vec3* in);
+    void sub_006608C0();
     void sub_006609D0(float k);
 };
 }
@@ -381047,7 +380315,7 @@ bool Obj::sub_00562FB0(Arg1* a1, Vec3 dir, bool flag, int a6, float a7, int a8, 
     if (a1) {
         m11c = a1->m34;
         Vec3* src = &v110;
-        m11c.RotateVector(&dir, src);
+        m11c.sub_00661260(&dir, src);
         m11c.m[12] += src->x;
         m11c.m[13] = src->y + m11c.m[13];
         m11c.m[14] = src->z + m11c.m[14];
@@ -381067,7 +380335,7 @@ bool Obj::sub_00562FB0(Arg1* a1, Vec3 dir, bool flag, int a6, float a7, int a8, 
             f0f4 = a6;
             f0fc = a8;
             float t = ents[idx].f;
-            m15c.Identity();
+            m15c.sub_006608C0();
             if (t != DAT_0072f994) {
                 if (t == DAT_00746b3c || t == DAT_00747178) {
                     m15c.m[10] = -1.0f;
@@ -384029,7 +383297,7 @@ void GenericCharacterCamera::sub_005649E0(Class_00563500& request, CharacterObje
 
 // ============================================================================
 // [VERIFIED] sub_00564A60 (0x00564A60, 220 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // ============================================================================
 // bin: pc
 // va: 0x00564A60
@@ -384171,7 +383439,7 @@ template <class T> inline T Clamp(T value, const T& low, const T& high)
 namespace math {
 struct Matrix
 {
-    void Identity();
+    void sub_006608C0();
     float m[4][4];
     const Vector& Row(int i) const { return *(const Vector*)m[i]; }
 };
@@ -384206,7 +383474,7 @@ math::Vector GenericCharacterCamera::sub_00564A60(CharacterObject* character)
     Class_00564A60_Gun* gun = character->sub_00575CE0();
     if (gun) {
         math::Matrix matrix;
-        matrix.Identity();
+        matrix.sub_006608C0();
         gun->sub_0060F630(&matrix);
         result = matrix.Row(3);
         result += matrix.Row(2) * DAT_007CE7B8;
@@ -389288,7 +388556,7 @@ bool NISCamera::vfunc_41()
 // [TODO] 0x00568B30 sub_00568B30 (408 B)
 // ============================================================================
 // [VERIFIED] sub_00568CD0 (0x00568CD0, 260 B)
-// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Updates an available object's transform and stores an option on success.
 // ============================================================================
 // bin: pc
@@ -389298,7 +388566,7 @@ bool NISCamera::vfunc_41()
 // how: read
 // verify: python portal/verify.py reports/to_submit/pc_00568CD0.cpp --va 0x00568CD0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_00568CD0 --size 260
 
-namespace math { struct Matrix { float m[16];void Identity();void sub_006609D0(float); }; }
+namespace math { struct Matrix { float m[16];void sub_006608C0();void sub_006609D0(float); }; }
 extern "C" float DAT_0072F994;
 extern "C" float DAT_00746B3C;
 extern "C" float DAT_00747178;
@@ -389331,7 +388599,7 @@ bool Self_568CD0::sub_00568CD0(float a1, float a2, int a3, float a4, unsigned ch
     if (obj != 0 && this->m_208 != 0) {
       if (a1 != DAT_0072F994 || a2 != DAT_0072F994) obj->v16(a1, a2);
       this->m_204->v10(a3);
-      this->m_214.Identity();
+      this->m_214.sub_006608C0();
       if (a4 != DAT_0072F994) {
         if (a4 == DAT_00746B3C || a4 == DAT_00747178) {
           this->m_214.m[10] = -1.0f;
@@ -389821,7 +389089,7 @@ bool Class_00569630::sub_00569630(int arg0, int arg1, int arg2, int arg3, bool a
 
 // ============================================================================
 // [VERIFIED] sub_005696B0 (0x005696B0, 245 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Updates two endpoints and builds a translated orientation matrix, or derives the second endpoint from a stored direction and offset.
 // ============================================================================
 // bin: pc
@@ -389836,8 +389104,8 @@ extern "C" float DAT_007CE858;
 
 namespace math {
 struct Matrix {
-    void Identity();
-    void FillTranslate(float*);
+    void sub_006608C0();
+    void sub_00660C90(float*);
     void sub_00660D10(float*, float*);
 };
 }
@@ -389870,7 +389138,7 @@ void Class_005696B0::sub_005696B0(int a1)
     float v[3];
     if (m_54) {
         this->sub_00569190((int)(m58), a1);
-        ((math::Matrix*)m58)->FillTranslate(&m_1C);
+        ((math::Matrix*)m58)->sub_00660C90(&m_1C);
         float tmp0 = DAT_007CE87C * m_78;
         ((volatile float*)v)[1] = DAT_007CE87C * m_7C;
         ((volatile float*)v)[2] = DAT_007CE87C * m_80;
@@ -389890,9 +389158,9 @@ void Class_005696B0::sub_005696B0(int a1)
     v[0] = m_44 - ptr[0];
     v[1] = m_48 - ptr[1];
     v[2] = m_4C - ptr[2];
-    ((math::Matrix*)m58)->Identity();
+    ((math::Matrix*)m58)->sub_006608C0();
     ((math::Matrix*)m58)->sub_00660D10(v, &DAT_007CE858);
-    ((math::Matrix*)m58)->FillTranslate(ptr);
+    ((math::Matrix*)m58)->sub_00660C90(ptr);
 }
 
 // ============================================================================
@@ -398399,7 +397667,7 @@ int Class_00571640::sub_00571640()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00571650 = pure3d::Image8::SetUsedColours (0x00571650, 13 B)
+// [VERIFIED] sub_00571650 (0x00571650, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00163330 (0x00163330), which was matched first;
@@ -423214,7 +422482,7 @@ void Class_00587160::sub_00587160()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587170 = sim::FlexJointModifier::SetRestMethod (0x00587170, 13 B)
+// [VERIFIED] sub_00587170 (0x00587170, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores one number in an object.
 // ============================================================================
@@ -436422,7 +435690,7 @@ template <> void content::LoadInventory::DynamicCaster<pure3d::VertexOffsetExpre
 
 // ============================================================================
 // [VERIFIED] sub_00590270 (0x00590270, 339 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Builds an orientation matrix and applies the transform to a model when available.
 // ============================================================================
 // bin: pc
@@ -436434,7 +435702,7 @@ template <> void content::LoadInventory::DynamicCaster<pure3d::VertexOffsetExpre
 namespace math {
 struct Vector3 { float x,y,z; Vector3(float a,float b,float c):x(a),y(b),z(c){} Vector3& operator=(const Vector3& v){x=v.x;y=v.y;z=v.z;return *this;} };
 struct Matrix {
- float m[16]; void Identity(); void FillTranslate(void* p);
+ float m[16]; void sub_006608C0(); void sub_00660C90(void* p);
  void sub_00660D10(unsigned int, const Vector3&);
 
 };
@@ -436521,9 +435789,9 @@ struct Unk_00590270 {
 };
 extern "C" unsigned char __cdecl sub_00590270(unsigned int a1, void* a2, unsigned int a3, unsigned int a4) {
     math::Matrix matrix; Unk_00590270_2* model;
-    matrix.Identity();
+    matrix.sub_006608C0();
     matrix.sub_00660D10(a3,math::Vector3(0.0f,1.0f,0.0f));
-    matrix.FillTranslate(a2);
+    matrix.sub_00660C90(a2);
     void* value=((Singleton*)DAT_0080ECF4)->sub_0043E020();
     sub_006614D0(&matrix,value);
     unsigned int id=*(unsigned int*)a1;
@@ -437156,7 +436424,7 @@ NISRenderableAnimationAction* NISRenderableAnimationAction::vfunc_03(int a1)
 
 // ============================================================================
 // [VERIFIED] sub_00590E50 = NISVehicleAnimationAction::NISVehicleAnimationAction (0x00590E50, 115 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Constructs an action with an optional counted reference and an identity matrix.
 // ============================================================================
 // bin: pc
@@ -437167,7 +436435,7 @@ NISRenderableAnimationAction* NISRenderableAnimationAction::vfunc_03(int a1)
 // verify: python portal/verify.py x --match "??0Class_00590E50@"
 extern "C" int DAT_00749FFC[], DAT_0074A244[], DAT_0074A234[];
 struct FightAction { FightAction(); ~FightAction(); char data[8]; };
-namespace math {struct Matrix{float m[16];void Identity();};}
+namespace math {struct Matrix{float m[16];void sub_006608C0();};}
 struct Ref {virtual void add();};
 struct Interface {void*vt; Interface(){vt=DAT_00749FFC;}};
 struct Class_00590E50 : FightAction, Interface {
@@ -437180,7 +436448,7 @@ Class_00590E50::Class_00590E50(Ref*p,void*) {
  vt=DAT_0074A234;
  obj=0; x=0; y=0; z=0;
  if(p){obj=p;p->add();}
- matrix.Identity();
+ matrix.sub_006608C0();
 }
 
 // ============================================================================
@@ -452664,7 +451932,7 @@ NISCharacterPositionTrack::~NISCharacterPositionTrack()
 
 // ============================================================================
 // [VERIFIED] NISCharacterPositionTrack::vfunc_20 (0x00599030, 111 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Rotates a negative-Z direction by the stored angle in radians, applies an orientation transform using the saved position and returns zero.
 // ============================================================================
 // bin: pc
@@ -452676,7 +451944,7 @@ NISCharacterPositionTrack::~NISCharacterPositionTrack()
 struct Vec { float x, y, z; };
 
 namespace choreo {
-    void __cdecl RotateYVector(float angle, Vec* v);
+    void __cdecl sub_004BEC90(float angle, Vec* v);
 }
 
 extern "C" void __cdecl sub_00590270(void* a, void* b, void* c, int d);
@@ -452695,7 +451963,7 @@ int Self::sub_00599030(int unused)
     Vec tmp = m18;
     float angle = m24 * 0.017453292f;
     Vec dir = { 0.0f, 0.0f, -1.0f };
-    choreo::RotateYVector(angle, &dir);
+    choreo::sub_004BEC90(angle, &dir);
     sub_00590270((char*)this + 0x14, &tmp, &dir, m28);
     return 0;
 }
@@ -466303,7 +465571,7 @@ int Class_005A2DD0::sub_005A2DD0() {
 
 // ============================================================================
 // [VERIFIED] sub_005A2DF0 = GenericTextScroller::GenericTextScroller (0x005A2DF0, 218 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Makes a text scroller: three arrays of 20 in the front-end heap and zeroed positions.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_005A2DF0.cpp --va 0x005A2DF0 --bin pc --match '??0GenericTextScroller@@'
@@ -466313,7 +465581,7 @@ int Class_005A2DD0::sub_005A2DD0() {
 // how: clean room, written from docs/cleanroom/SPEC-075-hud-trackable-and-text-scroller-constructors.md section 2
 // tool: claude-opus-5-5
 
-void* __cdecl radMemoryAlloc(int heap, unsigned int size);
+void* __cdecl sub_006DC390(int heap, unsigned int size);
 void __cdecl sub_006DC430(int heap, void* block);      // the allocator's free
 
 // The engine's dynamic array with the front-end heap (7), named for its destructor's address.
@@ -466322,7 +465590,7 @@ class Class_005A2DD0
 public:
     Class_005A2DD0(unsigned int capacity)
     {
-        m_Begin = (int*)radMemoryAlloc(7, capacity * sizeof(int));
+        m_Begin = (int*)sub_006DC390(7, capacity * sizeof(int));
         if (m_Begin) {
             m_End = m_Begin;
             m_Capacity = m_Begin + capacity;
@@ -471584,7 +470852,7 @@ void Class_005A6470::sub_005A6470(bool a1) {
 
 // ============================================================================
 // [VERIFIED] sub_005A6560 = HUDManager2::HUDManager2 (0x005A6560, 285 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Makes the HUD manager: its four element arrays, the modal state and the flags.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_005A6560.cpp --va 0x005A6560 --bin pc --match '??0HUDManager2@@'
@@ -471594,7 +470862,7 @@ void Class_005A6470::sub_005A6470(bool a1) {
 // how: clean room, written from docs/cleanroom/SPEC-070-hud-manager-and-health-meter-constructors-and-destructors.md section 1
 // tool: claude-opus-5-5
 
-void* __cdecl radMemoryAlloc(int heap, unsigned int size);
+void* __cdecl sub_006DC390(int heap, unsigned int size);
 void __cdecl sub_006DC430(int heap, void* block);      // the allocator's free
 
 // The engine's dynamic array with the front-end heap (7), named for its destructor's address.
@@ -471603,7 +470871,7 @@ class Class_005A2DD0
 public:
     Class_005A2DD0(unsigned int capacity)
     {
-        m_Begin = (int*)radMemoryAlloc(7, capacity * sizeof(int));
+        m_Begin = (int*)sub_006DC390(7, capacity * sizeof(int));
         if (m_Begin) {
             m_End = m_Begin;
             m_Capacity = m_Begin + capacity;
@@ -478442,7 +477710,7 @@ extern "C" bool __cdecl sub_005AEF60(int value)
 
 // ============================================================================
 // [VERIFIED] sub_005AEFC0 (0x005AEFC0, 290 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Clears pending display entries, lazily creates a 150-pointer buffer and widget, and repopulates entries from resolved list objects.
 // ============================================================================
 // bin: pc
@@ -478453,7 +477721,7 @@ extern "C" bool __cdecl sub_005AEF60(int value)
 
 extern "C" void __cdecl sub_005AEB10(void);
 extern "C" void* __cdecl sub_005AEA20(void);
-extern "C" void* __cdecl radMemoryAlloc(int size, int align);
+extern "C" void* __cdecl sub_006DC390(int size, int align);
 extern "C" void* __cdecl sub_00438F20(void* name);
 extern "C" void __cdecl sub_005AEB90(void* self, int a, int b, bool c, bool d, int e);
 extern "C" int __cdecl sub_007027CC(void* obj, int a, void* b, void* c, int d);
@@ -478527,7 +477795,7 @@ extern "C" void __cdecl sub_005AEFC0(void)
     if (DAT_00827bcc == 0)
     {
         Con::evaluate(&DAT_0074f8f0, 0, 0, 0, -1);
-        char* mem = (char*)radMemoryAlloc(0x16, 0x258);
+        char* mem = (char*)sub_006DC390(0x16, 0x258);
         DAT_00827bd8 = mem;
         if (mem)
         {
@@ -487720,7 +486988,7 @@ void ViceCopHUD::vfunc_03()
 // [TODO] 0x005B4E40 sub_005B4E40 (644 B)
 // ============================================================================
 // [VERIFIED] sub_005B50D0 (0x005B50D0, 249 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Allocates a record buffer on demand and appends entries while space remains.
 // ============================================================================
 // bin: pc
@@ -487736,7 +487004,7 @@ struct Obj {
 };
 
 extern "C" int __cdecl sub_0043CE20(int, int);
-extern "C" void* __cdecl radMemoryAlloc(int, unsigned int);
+extern "C" void* __cdecl sub_006DC390(int, unsigned int);
 
 class Class_005B50D0 {
 public:
@@ -487750,7 +487018,7 @@ void Class_005B50D0::sub_005B50D0(int a1, int a2, int a3, V3 v, V3 a7, V3 a10, V
     if (m_Field68 == 0) {
         int esi = sub_0043CE20(16, 22);
         if (esi) {
-            int eax = (int)radMemoryAlloc(22, 2900);
+            int eax = (int)sub_006DC390(22, 2900);
             *(int*)esi = eax;
             if (eax) {
                 *(int*)(esi + 4) = eax;
@@ -511761,7 +511029,7 @@ void GenericMenuClient::vfunc_03(bool arg0, int arg1) {
 
 // ============================================================================
 // [VERIFIED] sub_005C5FA0 = GenericMenu::GenericMenu (0x005C5FA0, 84 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Allocates a 128-byte buffer on heap seven and initializes its bounds and flags.
 // ============================================================================
 // bin: pc
@@ -511770,7 +511038,7 @@ void GenericMenuClient::vfunc_03(bool arg0, int arg1) {
 // how: read
 // tool: gpt-6-luna
 extern "C" char DAT_00753CA0[];
-extern "C" int __cdecl radMemoryAlloc(int, int);
+extern "C" int __cdecl sub_006DC390(int, int);
 class Class_005C5FA0 {
   public:
     int sub_005C5FA0();
@@ -511785,7 +511053,7 @@ class Class_005C5FA0 {
 int Class_005C5FA0::sub_005C5FA0() {
     unsigned value;
     m_Field00 = (int)DAT_00753CA0;
-    value = radMemoryAlloc(7, 128);
+    value = sub_006DC390(7, 128);
     m_Field04 = value;
     if (value) {
         m_Field08 = value;
@@ -525596,41 +524864,7 @@ HUDTapePlayer* HUDTapePlayer::vfunc_01(int a1)
     return this;
 }
 
-// ============================================================================
-// [VERIFIED] sub_005CE9F0 = HUDTimerRestoreData::HUDTimerRestoreData (0x005CE9F0, 25 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: HUD timer restore data constructor: base part (0x005A37D0), its vtable, and the member at +0x08 zeroed.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005CE9F0.cpp --va 0x005CE9F0 --bin pc --match '??0HUDTimerRestoreData'
-// bin: pc
-// va: 0x005CE9F0
-// what: HUD timer restore data constructor: base part (0x005A37D0), its vtable, and the member at +0x08 zeroed.
-// unit: the game's class HUDTimerRestoreData (vtable 0x0075512C, its type information)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `__thiscall tGeometryOffset::tGeometryOffset(void) (folded twin: same bytes; the vtable stored here is the game's HUDTimerRestoreData)`.
-
-class Class_005A37D0
-{
-public:
-    Class_005A37D0();
-    virtual void vfunc_00();
-    int m_Field04; // +0x04
-};
-
-class HUDTimerRestoreData : public Class_005A37D0
-{
-public:
-    HUDTimerRestoreData();
-    int m_Field08; // +0x08
-};
-
-HUDTimerRestoreData::HUDTimerRestoreData()
-    : m_Field08(0)
-{
-}
-
+// [TODO] 0x005CE9F0 sub_005CE9F0 = HUDTimerRestoreData::HUDTimerRestoreData (25 B)
 // ============================================================================
 // [VERIFIED] sub_005CEA10 = HUDTimerRestoreData::~HUDTimerRestoreData (0x005CEA10, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -543063,7 +542297,7 @@ void Obj::sub_005D7EA0(const char*name){
 
 // ============================================================================
 // [VERIFIED] sub_005D8170 = HUDCallout2::HUDCallout2 (0x005D8170, 167 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Constructs the object, allocates an 80-byte buffer, fills twenty values with minus one, clears state, and stores itself globally.
 // ============================================================================
 // bin: pc
@@ -543075,7 +542309,7 @@ void Obj::sub_005D7EA0(const char*name){
 
 extern "C" char DAT_007567F4[];
 extern "C" void* DAT_00829E88;
-void* __cdecl radMemoryAlloc(int,unsigned);
+void* __cdecl sub_006DC390(int,unsigned);
 extern "C" void* __cdecl memset(void*,int,unsigned);
 struct Base {
  char pad[0x64];
@@ -543096,7 +542330,7 @@ struct Class_005A2DD0 {
  __forceinline Class_005A2DD0() :begin(0),end(0),limit(0){}
  ~Class_005A2DD0();
  __forceinline void reserve() {
-  begin=(char*)radMemoryAlloc(7,80);
+  begin=(char*)sub_006DC390(7,80);
   if(begin){end=begin;limit=begin+80;}else{end=0;limit=0;}
  }
 };
@@ -547052,44 +546286,7 @@ Class_005DAF00* Class_005DAF00::sub_005DAF00(int a1, int a2, int a3, int a4)
     return this;
 }
 
-// ============================================================================
-// [VERIFIED] sub_005DAF60 (0x005DAF60, 41 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Sets up a BehaviourAnimPulse: its vtable and ten zeroed members +0x04..+0x28.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005DAF60.cpp --va 0x005DAF60 --bin pc
-// bin: pc
-// va: 0x005DAF60
-// what: Sets up a BehaviourAnimPulse: its vtable and ten zeroed members +0x04..+0x28.
-// unit: the game's class BehaviourAnimPulse (vtable 0x00756DB8, its type information)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `__thiscall sim::SimpleFilter3D::SimpleFilter3D(void) (same bytes; the vtable stored here is the game's BehaviourAnimPulse)`.
-
-class BehaviourAnimPulse
-{
-public:
-    BehaviourAnimPulse();
-    virtual void vfunc_00();
-    int m_Field04;
-    int m_Field08;
-    int m_Field0C;
-    int m_Field10;
-    int m_Field14;
-    int m_Field18;
-    int m_Field1C;
-    int m_Field20;
-    int m_Field24;
-    int m_Field28;
-};
-
-BehaviourAnimPulse::BehaviourAnimPulse()
-    : m_Field04(0), m_Field08(0), m_Field0C(0), m_Field10(0), m_Field14(0),
-      m_Field18(0), m_Field1C(0), m_Field20(0), m_Field24(0), m_Field28(0)
-{
-}
-
+// [TODO] 0x005DAF60 sub_005DAF60 (41 B)
 // ============================================================================
 // [VERIFIED] sub_005DAF90 = BehaviourAnimPulse::BehaviourAnimPulse (0x005DAF90, 86 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -548621,7 +547818,7 @@ if((unsigned)(end-begin)<limit){_ReadWriteBarrier();int*p=end;if(p<cap){end=p+1;
 // [TODO] 0x005DC0F0 sub_005DC0F0 (232 B)
 // ============================================================================
 // [VERIFIED] sub_005DC1E0 (0x005DC1E0, 420 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Shuffles a 52-entry table by swapping each entry with a random index using a time-seeded generator.
 // ============================================================================
 // bin: pc
@@ -548630,7 +547827,7 @@ if((unsigned)(end-begin)<limit){_ReadWriteBarrier();int*p=end;if(p<cap){end=p+1;
 // tool: claude-opus
 // how: read
 
-extern "C" unsigned int radTimeGetSeconds(void);
+extern "C" unsigned int sub_006DBF10(void);
 
 class RS {
   public:
@@ -548656,7 +547853,7 @@ class Shuffler {
 
 void Shuffler::sub_005DC1E0() {
     RS r;
-    r.sub_006604D0(radTimeGetSeconds());
+    r.sub_006604D0(sub_006DBF10());
     for (unsigned int i = 0; i < 52; i += 4) {
         MWC_SWAP(i);
         MWC_SWAP(i + 1);
@@ -567732,7 +566929,7 @@ float __cdecl sub_005E7170()
 // [TODO] 0x005E7300 PoiMarkerObject::vfunc_04 (283 B)
 // ============================================================================
 // [VERIFIED] PoiMarkerObject::vfunc_09 (0x005E7420, 263 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Deletes itself if a required handle expires, otherwise updates linked visibility and applies an offset position and translation matrix.
 // ============================================================================
 // bin: pc
@@ -567743,7 +566940,7 @@ float __cdecl sub_005E7170()
 
 extern "C" void __fastcall sub_00444DE0(void*);
 struct Vec { float x,y,z; };
-namespace math { struct Matrix { float f[16]; void sub_006608C0(); void FillTranslate(const Vec&); }; }
+namespace math { struct Matrix { float f[16]; void sub_006608C0(); void sub_00660C90(const Vec&); }; }
 
 struct Unk_005E7420 {
 virtual void v0();
@@ -567808,14 +567005,14 @@ extern "C" void __fastcall sub_005E7420(Unk_005E7420* self, void*, int unused) {
  ((Helper*)self)->sub_005E7100(&v);
  m.sub_006608C0();
  v.x += self->unkb8; v.y += self->unkbc; v.z += self->unkc0;
- m.FillTranslate(v);
+ m.sub_00660C90(v);
  if (sub_00443A00(self->unkac)) sub_00443A00(self->unkac)->v32(m);
  self->v29(v);
 }
 
 // ============================================================================
 // [VERIFIED] ShaftAndDiscMarker::vfunc_04 (0x005E7530, 316 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Casts downward from the current position, adjusts its height to the hit or zero, and updates linked and local transforms.
 // ============================================================================
 // bin: pc
@@ -567826,7 +567023,7 @@ extern "C" void __fastcall sub_005E7420(Unk_005E7420* self, void*, int unused) {
 
 extern "C" void* __cdecl memset(void*,int,unsigned);
 struct Vec3 {float x,y,z;};
-namespace math {struct Matrix {float m[16];void Identity();void FillTranslate(Vec3*);};}
+namespace math {struct Matrix {float m[16];void sub_006608C0();void sub_00660C90(Vec3*);};}
 struct Hit {int a,b;Vec3 point;char rest[28];};
 struct V {
 virtual void v0();
@@ -567872,7 +567069,7 @@ void Obj::sub_005E7530(int a) {
  Frame f;
  sub_005E7300(a);
  sub_005E7100(&f.v);
- f.mat.Identity();
+ f.mat.sub_006608C0();
  int zero=0;
  f.start.x=f.v.x;f.start.y=DAT_007D9A18+f.v.y;f.start.z=f.v.z;
  f.dir.x=0.f;f.dir.y=-1.f;f.dir.z=0.f;
@@ -567881,7 +567078,7 @@ void Obj::sub_005E7530(int a) {
   else f.v.y=f.hit.point.y;
   f_dc=1;
  }else f_dc=(unsigned char)zero;
- f.mat.FillTranslate(&f.v);
+ f.mat.sub_00660C90(&f.v);
  if(sub_00443A00(f_ac))sub_00443A00(f_ac)->v32(&f.mat);
  v29(&f.v);
  if(f_d8==zero){f_c0=zero;f_bc=zero;f_b8=zero;}
@@ -568061,7 +567258,7 @@ void* PoiMarkerObject::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] sub_005E7910 = PoiMarkerManager::PoiMarkerManager (0x005E7910, 121 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Allocates 120 bytes on heap nine and initializes the bounds of an empty buffer.
 // ============================================================================
 // bin: pc
@@ -568070,10 +567267,10 @@ void* PoiMarkerObject::vfunc_00()
 // how: read
 // tool: gpt-6.1-sol
 // verify: python portal/verify.py x --match ??0Root@@QAE@XZ
-void* __cdecl radMemoryAlloc(int,unsigned);
+void* __cdecl sub_006DC390(int,unsigned);
 struct Class_00436590{virtual ~Class_00436590();};
 struct Root:Class_00436590{virtual void f(){}char*begin,*end,*cap;Root();};
-Root::Root(){char*p=(char*)radMemoryAlloc(9,120);begin=p;if(p){end=p;cap=p+120;}else{end=0;cap=0;}}
+Root::Root(){char*p=(char*)sub_006DC390(9,120);begin=p;if(p){end=p;cap=p+120;}else{end=0;cap=0;}}
 
 // ============================================================================
 // [VERIFIED] sub_005E7990 = PoiMarkerManager::~PoiMarkerManager (0x005E7990, 168 B)
@@ -569089,7 +568286,7 @@ void __cdecl sub_005E8350(void)
 
 // ============================================================================
 // [VERIFIED] sub_005E8370 (0x005E8370, 121 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Applies the player's horizontal position as a translation to a linked object.
 // ============================================================================
 // bin: pc
@@ -569098,7 +568295,7 @@ void __cdecl sub_005E8350(void)
 // how: read
 // tool: gpt-6.1-sol
 struct Vec {int x,y,z;};
-namespace math {struct Matrix {int d[16];void Identity();void FillTranslate(const Vec*);};}
+namespace math {struct Matrix {int d[16];void sub_006608C0();void sub_00660C90(const Vec*);};}
 struct Obj {char pad[100];Vec pos;};
 struct Result {char pad[132];void* p;};
 extern "C" Obj* DAT_00825A78;
@@ -569107,11 +568304,11 @@ extern "C" void sub_004623D0(void*,const math::Matrix*);
 struct Root {char pad[220];int id;void sub_005E8370(Obj*);};
 void Root::sub_005E8370(Obj* obj) {
  if(DAT_00825A78 && obj==DAT_00825A78) {
-  math::Matrix m;m.Identity();
+  math::Matrix m;m.sub_006608C0();
   Vec v=obj->pos;
   void* p=sub_00443A00(id)->p;
   v.y=0;
-  m.FillTranslate(&v);
+  m.sub_00660C90(&v);
   sub_004623D0(p,&m);
  }
 }
@@ -569216,7 +568413,7 @@ void Class_005E89F0::sub_005E89F0(int arg0) {
 
 // ============================================================================
 // [VERIFIED] sub_005E8A70 (0x005E8A70, 118 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Moves a resolved object to the supplied coordinates and updates its display state.
 // ============================================================================
 // bin: pc
@@ -569227,7 +568424,7 @@ void Class_005E89F0::sub_005E89F0(int arg0) {
 namespace math {
 class Matrix {
 public:
-    void Identity();
+    void sub_006608C0();
     float m[4][4];
 };
 }
@@ -569256,7 +568453,7 @@ void Class_005E8A70::sub_005E8A70(Vector3* a1)
         int esi = *(int*)(sub_00443A00(m_FieldDC) + 0x64);
         if (esi) {
             math::Matrix mtx;
-            mtx.Identity();
+            mtx.sub_006608C0();
             mtx.m[3][0] = a1->x;
             mtx.m[3][1] = a1->y;
             mtx.m[3][2] = a1->z;
@@ -569268,7 +568465,7 @@ void Class_005E8A70::sub_005E8A70(Vector3* a1)
 
 // ============================================================================
 // [VERIFIED] sub_005E8AF0 (0x005E8AF0, 151 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Builds and applies a matrix using an input transform and queried position, then passes the saved context to the resolved object.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_005E8AF0.cpp --va 0x005E8AF0 --bin pc --match sub_005E8AF0@Owner
@@ -569279,7 +568476,7 @@ void Class_005E8A70::sub_005E8A70(Vector3* a1)
 // how: read
 
 struct Vec3{float x,y,z;Vec3&operator=(const Vec3&v){x=v.x;y=v.y;z=v.z;return*this;}};
-namespace math{struct Matrix{float r[12];Vec3 pos;float w;void Identity();void sub_00661800(int);};}
+namespace math{struct Matrix{float r[12];Vec3 pos;float w;void sub_006608C0();void sub_00661800(int);};}
 struct Obj{char pad[0x68];int ptr;};
 struct Other{Vec3*sub_00572480(int);};
 extern "C" Obj*sub_00443A00(void*);
@@ -569289,7 +568486,7 @@ struct Owner{char pad[0xc0];void* f0c0;char pad2[0x18];void*f0dc;void sub_005E8A
 void Owner::sub_005E8AF0(Other*a1,int a2){
  if(sub_00443A00(f0dc)){
  int p=sub_00443A00(f0dc)->ptr;
- if(p){math::Matrix m;m.Identity();m.sub_00661800(a2);
+ if(p){math::Matrix m;m.sub_006608C0();m.sub_00661800(a2);
  Vec3 v=*a1->sub_00572480(13);
  m.pos=v;
  sub_004623D0(p,&m);sub_004624B0(p,0,f0c0);
@@ -569347,67 +568544,7 @@ extern "C" void __fastcall sub_005E8B90(char* value, int unused, int value2, int
 
 // [TODO] 0x005E8C60 EffectsObject::vfunc_04 (285 B)
 // [TODO] 0x005E8D80 EffectsObject::vfunc_09 (962 B)
-// ============================================================================
-// [VERIFIED] sub_005E9150 = InstanceObject::InstanceObject (0x005E9150, 135 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Constructs the vehicle selection HUD with default color and image settings.
-// ============================================================================
-// bin: pc
-// va: 0x005E9150
-// what: Constructs the vehicle selection HUD with default color and image settings.
-// tool: x86-msvc71-q27-auto-r002
-// how: read
-// verify: python portal/verify.py reports/to_submit/pc_005E9150.cpp --va 0x005E9150 --bin pc --match '??0VehicleSelectionHUD@@'
-
-// origin-what: Makes the vehicle-selection HUD: no image, its colour a greyish blue (0x4040000) with the global alpha, and it registers itself with the HUD manager.
-// unit: the game's class VehicleSelectionHUD (vtable 0x00759EEC, its type information)
-// origin-how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// origin-tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `__thiscall VehicleSelectionHUD::VehicleSelectionHUD(int, int)`.
-
-class ScriptObject
-{
-public:
-    ScriptObject(int a1, int a2);   // 0x00444D00
-    virtual ~ScriptObject();        // 0x00445550
-    char m_Pad04[0x1C];
-};
-
-class Class_004AF300
-{
-public:
-    void sub_004AF300(int a1);
-};
-
-extern "C" Class_004AF300* __cdecl sub_0042A180();
-extern "C" unsigned short DAT_0073BAA8;
-
-class VehicleSelectionHUD : public ::ScriptObject
-{
-public:
-    VehicleSelectionHUD(int a1, int a2);
-    int m_Field20;   // +0x20
-    int m_Field24;   // +0x24
-    int m_Field28;   // +0x28
-    unsigned short m_Field2C;   // +0x2C
-    unsigned short m_Field2E;   // +0x2E
-    unsigned int m_Field30;     // +0x30
-    unsigned short m_Field34;   // +0x34
-};
-
-VehicleSelectionHUD::VehicleSelectionHUD(int a1, int a2) : ScriptObject(a1, a2)
-{
-    unsigned int flags = m_Field30 & 0xE4040000;
-    m_Field20 = 0;
-    m_Field24 = 0;
-    m_Field28 = 0;
-    m_Field2C = DAT_0073BAA8;
-    m_Field30 = flags | 0x4040000;
-    m_Field34 = 0xFFFF;
-    sub_0042A180()->sub_004AF300(0);
-}
-
+// [TODO] 0x005E9150 sub_005E9150 = InstanceObject::InstanceObject (135 B)
 // ============================================================================
 // [VERIFIED] InstanceObject::vfunc_00 (0x005E91E0, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -570645,7 +569782,7 @@ int Class_005EA980::sub_005EA980() {
 
 // ============================================================================
 // [VERIFIED] sub_005EA9B0 (0x005EA9B0, 120 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Iterates a resolved resource's pointer hash table, type-checks each entry, and passes matching objects to a handler.
 // ============================================================================
 // bin: pc
@@ -570673,8 +569810,8 @@ public:
     SubObj_005EA9B0 m_04;
     volatile int m_00;
     void* m_08;
-    int PtrNext();
-    int PtrFirst();
+    int sub_006E94F0();
+    int sub_006E9650();
 }; };
 
 struct Unk_005EA9B0
@@ -570692,7 +569829,7 @@ extern "C" void __cdecl sub_005EA9B0(void* arg)
     }
     it.m_04.sub_006E94D0(tbl->unk08);
     it.m_08 = tbl;
-    int p = it.PtrFirst();
+    int p = it.sub_006E9650();
     if (p == 0) {
         return;
     }
@@ -570701,7 +569838,7 @@ extern "C" void __cdecl sub_005EA9B0(void* arg)
         if (r) {
             sub_005E9EC0(arg, r);
         }
-        p = it.PtrNext();
+        p = it.sub_006E94F0();
     } while (p);
 }
 
@@ -571175,7 +570312,7 @@ ParticleEffectObject* ParticleEffectObject::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] sub_005EAD20 = ParticleEffectObject::Start (0x005EAD20, 86 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Builds a translation matrix from this object's position and passes it with the target when a target exists.
 // ============================================================================
 // bin: pc
@@ -571191,8 +570328,8 @@ struct Vector
 
 struct Matrix
 {
-    void Identity();
-    void FillTranslate(const Vector& v);
+    void sub_006608C0();
+    void sub_00660C90(const Vector& v);
     float m[4][4];
 };
 }
@@ -571215,8 +570352,8 @@ void Class_005EAD20::sub_005EAD20()
     {
         math::Vector v = m_Field64;
         math::Matrix matrix;
-        matrix.Identity();
-        matrix.FillTranslate(v);
+        matrix.sub_006608C0();
+        matrix.sub_00660C90(v);
         sub_004623D0((int)m_FieldA8, matrix);
     }
 }
@@ -574571,7 +573708,7 @@ void Class_005ECF00::sub_005ECF00(const Vec3& target)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005ECFA0 = pure3d::BillboardQuad::SetColour (0x005ECFA0, 13 B)
+// [VERIFIED] sub_005ECFA0 (0x005ECFA0, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores one number in an object.
 // ============================================================================
@@ -577458,7 +576595,7 @@ void Class_005EF7B0::sub_005EF7B0(int a1)
 
 // ============================================================================
 // [VERIFIED] LocatableSoundObject::vfunc_08 (0x005EF7E0, 740 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Updates linked playback state and maintains nearby candidate slots by comparing each object's distance from the player.
 // ============================================================================
 // bin: pc
@@ -577467,7 +576604,7 @@ void Class_005EF7B0::sub_005EF7B0(int a1)
 // tool: gpt-6.1-sol
 // how: read
 
-namespace math { struct Vector { float x; float y; float z; float MagnitudeSqr(); }; }
+namespace math { struct Vector { float x; float y; float z; float sub_00401880(); }; }
 
 
 struct Obj {
@@ -577548,7 +576685,7 @@ void Self::sub_005EF7E0(void* arg) {
             delta.x = vec.x - cur->b4->x;
             delta.y = vec.y - cur->b4->y;
             delta.z = vec.z - cur->b4->z;
-            float magSqr = delta.MagnitudeSqr();
+            float magSqr = delta.sub_00401880();
             if (magSqr>dist2) DAT_0082b49c[idx] = this;
         }
     } else {
@@ -577562,7 +576699,7 @@ void Self::sub_005EF7E0(void* arg) {
                     delta.x = vec.x - cur->b4->x;
                     delta.y = vec.y - cur->b4->y;
                     delta.z = vec.z - cur->b4->z;
-                    magSqr = delta.MagnitudeSqr();
+                    magSqr = delta.sub_00401880();
                 }
                 if (magSqr>dist2) DAT_0082b4a8 = this;
             }
@@ -587504,7 +586641,7 @@ int GangNestSpawnObject::vfunc_35() {
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F8F00 = sim::CollisionObject::SetManualUpdate (0x005F8F00, 21 B)
+// [VERIFIED] sub_005F8F00 (0x005F8F00, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Sets one flag bit (bit 3 of the byte at +0x60) from a bool.
 // ============================================================================
@@ -594897,7 +594034,7 @@ void ScatteredEnemyCharacterGeneratorSpawnObject::vfunc_37() {
 
 // ============================================================================
 // [VERIFIED] sub_005FE950 (0x005FE950, 366 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Rotates an offset around the object and submits configured requests at the resulting points, reducing the count for successful requests.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_005FE950.cpp --va 0x005FE950 --bin pc --match sub_005FE950@Thing
@@ -594907,7 +594044,7 @@ void ScatteredEnemyCharacterGeneratorSpawnObject::vfunc_37() {
 // tool: gpt-6.1-sol
 // how: read
 
-namespace math{struct Matrix {float f[16];void Identity();void sub_006609D0(float);};}
+namespace math{struct Matrix {float f[16];void sub_006608C0();void sub_006609D0(float);};}
 struct Vec{float x,y,z;Vec(){}Vec(float a,float b,float c):x(a),y(b),z(c){}void sub_00660720(math::Matrix*);};
 struct Params{int a,b,c,d,e,f;unsigned char g,h;void sub_00604320();};
 struct Thing;
@@ -594925,7 +594062,7 @@ void Thing::sub_005FE950(){
  Vec dir;dir.z=speed;
  Vec forward(0,0,1);
  dir.x=0;dir.y=0;
- math::Matrix mat;mat.Identity();
+ math::Matrix mat;mat.sub_006608C0();
  float angle=DAT_0072F3C8/(float)count;angle*=DAT_00732E14;
  mat.sub_006609D0(angle);
  if(count>0){int n=count;
@@ -612234,7 +611371,7 @@ void Class_00609CD0::sub_00609CD0(bool value)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00609D10 = pure3d::BillboardQuad::SetCutOffMode (0x00609D10, 13 B)
+// [VERIFIED] sub_00609D10 (0x00609D10, 13 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0017A8E0 (Proto 0x0017A8E0), which was matched first;
@@ -612307,7 +611444,7 @@ int __cdecl sub_00609D30(int arg0) {
 }
 
 // ============================================================================
-// [VERIFIED] sub_00609D50 = pure3d::BillboardQuad::SetDistance (0x00609D50, 13 B)
+// [VERIFIED] sub_00609D50 (0x00609D50, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001EF240 (0x001EF240), which was matched first;
@@ -614428,7 +613565,7 @@ void StatePropObject::sub_0060AC80(GameObject* vehicle, Class_0060AC80_Collision
 
 // ============================================================================
 // [VERIFIED] sub_0060ADC0 (0x0060ADC0, 324 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Switches a linked state and creates, updates, or removes a transformed table entry according to the input flag and object status.
 // ============================================================================
 // bin: pc
@@ -614440,7 +613577,7 @@ void StatePropObject::sub_0060AC80(GameObject* vehicle, Class_0060AC80_Collision
 namespace math {
 struct Matrix {
     int d[16];
-    void Identity();
+    void sub_006608C0();
 };
 } // namespace math
 using math::Matrix;
@@ -614513,7 +613650,7 @@ void Unk_0060ADC0::sub_0060ADC0(char flag) {
     if (xf == 0)
         return;
     Matrix m;
-    m.Identity();
+    m.sub_006608C0();
     int a = xf->unk0C, b = xf->unk10, c = xf->unk14;
     m.d[14] = c;
     m.d[13] = b;
@@ -618755,47 +617892,7 @@ bool Class_0060D7F0::sub_0060D7F0()
     return *(bool*)(m_Field150 + 62);
 }
 
-// ============================================================================
-// [VERIFIED] sub_0060D800 (0x0060D800, 103 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Random float in -1..1: like Float, then copies the random top bit in as the sign.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0060D800.cpp --va 0x0060D800 --bin pc --match 'FloatSigned'
-// bin: pc
-// va: 0x0060D800
-// what: Random float in -1..1: like Float, then copies the random top bit in as the sign.
-// unit: the 2003 engine's radmath library
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `float __thiscall RadicalMathLibrary::Randomizer::FloatSigned(void)`.
-
-namespace math {
-inline unsigned int NextRandom(unsigned int& a, unsigned int& b)
-{
-    a = 36969 * (a & 0xFFFF) + (a >> 16);
-    b = 18000 * (b & 0xFFFF) + (b >> 16);
-    return (a << 16) + (b & 0xFFFF);
-}
-
-class Randomizer
-{
-public:
-    unsigned int m_Seed[2]; // +0x00, +0x04
-    float Float();
-    float FloatSigned();
-};
-
-float Randomizer::FloatSigned()
-{
-    unsigned int random = NextRandom(m_Seed[0], m_Seed[1]);
-    unsigned int bits = (random & 0x7FFFFF) | 0x3F800000;
-    float result = *(float*)&bits - 1.0f;
-    *(unsigned int*)&result |= random & 0x80000000;
-    return result;
-}
-}
-
+// [TODO] 0x0060D800 sub_0060D800 (103 B)
 // ============================================================================
 // [VERIFIED] sub_0060D870 = WeaponStateProp::GetAlternateClipAmmoCount (0x0060D870, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -620525,7 +619622,7 @@ bool sub_0060E2F0_Obj::sub_0060E2F0(sub_0060E2F0_Vec3* v)
 // [TODO] 0x0060E390 sub_0060E390 (452 B)
 // ============================================================================
 // [VERIFIED] sub_0060E560 (0x0060E560, 194 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Builds a transform from an animation key's quaternion and translation.
 // ============================================================================
 // bin: pc
@@ -620534,8 +619631,8 @@ bool sub_0060E2F0_Obj::sub_0060E2F0(sub_0060E2F0_Vec3* v)
 // how: read
 // tool: gpt-6.1-sol
 // verify: python portal/verify.py x --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
-namespace math { struct Matrix { void Identity(); void FillTranslate(int v); };
-struct Quaternion { float x, y, z, w; void ConvertToMatrix(Matrix* m); };
+namespace math { struct Matrix { void sub_006608C0(); void sub_00660C90(int v); };
+struct Quaternion { float x, y, z, w; void sub_006626E0(Matrix* m); };
 }
 using math::Matrix; using math::Quaternion;
 struct Anim {
@@ -620578,9 +619675,9 @@ void Outer::sub_0060E560(Matrix* out) {
   else idx=a->sub_00669520(sub_006DC230(DAT_007ddbf4,0));
   if (idx >= a->count) return;
   Quaternion q = a->keys[idx];
-  out->Identity();
-  q.ConvertToMatrix(out);
-  out->FillTranslate(a->f4(idx));
+  out->sub_006608C0();
+  q.sub_006626E0(out);
+  out->sub_00660C90(a->f4(idx));
 }
 
 // ============================================================================
@@ -620997,7 +620094,7 @@ WeaponStateProp::WeaponStateProp(const char* name, int allocator)
 // [TODO] 0x0060EB80 sub_0060EB80 (1646 B)
 // ============================================================================
 // [VERIFIED] MeleeWeaponStateProp::vfunc_32 (0x0060F1F0, 454 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Places a weapon by a transform, turned to sit in the hand (and twisted further for the player in rage
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0060F1F0.cpp --va 0x0060F1F0 --bin pc --match 'sub_0060F1F0@'
@@ -621026,9 +620123,9 @@ struct Vector
 };
 struct Matrix
 {
-    void Identity();                                            // 0x006608C0
+    void sub_006608C0();                                            // 0x006608C0
     void sub_006616D0(const Vector& axis, float radians);       // FillRotation (about an axis)
-    void FillRotateZ(float radians);                            // 0x00660A30
+    void sub_00660A30(float radians);                            // 0x00660A30
     void sub_006614D0(const Matrix& a, const Matrix& b);        // this = a x b
     Vector& Row(int i) { return *(Vector*)m[i]; }
     const Vector& Row(int i) const { return *(const Vector*)m[i]; }
@@ -621149,19 +620246,19 @@ void WeaponStateProp::sub_0060F1F0(const math::Matrix& transform)
     if (owner && IsMainCharacter(owner) && sub_005865E0() && !sub_00586600() && !sub_00586620()) {
         math::Vector axis = transform.Row(0);
         math::Vector position = m.Row(3);
-        r.Identity();
+        r.sub_006608C0();
         static float rageTurn = 90.0f;
         r.sub_006616D0(axis, DegreesToRadians(rageTurn));
         m.sub_006614D0(m, r);
         math::Vector axis2 = transform.Row(2);
-        r.Identity();
+        r.sub_006608C0();
         static float rageTilt = -110.0f;
         r.sub_006616D0(axis2, DegreesToRadians(rageTilt));
         m.sub_006614D0(m, r);
         m.Row(3) = position;
     }
-    r.Identity();
-    r.FillRotateZ(DegreesToRadians(-90.0f));
+    r.sub_006608C0();
+    r.sub_00660A30(DegreesToRadians(-90.0f));
     m.sub_006614D0(r, m);
     if (m_Template && m_Template->m_WeaponType == 26) {
         Pose* pose = GetPose();
@@ -621610,7 +620707,7 @@ void Class_0060F680::sub_0060F680()
 
 // ============================================================================
 // [VERIFIED] MountedWeaponStateProp::vfunc_71 (0x0060F710, 212 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Returns the stored position or one adjusted using a linked object and transforms.
 // ============================================================================
 // bin: pc
@@ -621619,7 +620716,7 @@ void Class_0060F680::sub_0060F680()
 // how: read
 // tool: gpt-6.1-sol
 extern "C" float DAT_0073EB58;
-namespace math { struct Matrix { float m[16]; void Identity(); }; }
+namespace math { struct Matrix { float m[16]; void sub_006608C0(); }; }
 struct Vec3 { float x,y,z; void sub_006606D0(math::Matrix*); };
 struct Unk_00443A00 {
  char pad_00[0x64];       /* off 0x0 */
@@ -621649,7 +620746,7 @@ Vec3 Class_0060F710::sub_0060F710() {
  } else {
   r=sub_0060DDA0();
   math::Matrix m;
-  m.Identity();
+  m.sub_006608C0();
   sub_0060E560(&m);
   r.sub_006606D0(&m);
   r.sub_006606D0((math::Matrix*)unk34);
@@ -621832,7 +620929,7 @@ math::Vector WeaponStateProp::sub_0060FA90() const
 
 // ============================================================================
 // [VERIFIED] sub_0060FB50 (0x0060FB50, 108 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Multiplies two matrices together and returns the third row as a 3D vector.
 // ============================================================================
 // bin: pc
@@ -621851,7 +620948,7 @@ public:
 class Matrix {
 public:
     float m[4][4];
-    void Identity();
+    void sub_006608C0();
     void sub_006614D0(const Matrix& a, const Matrix& b);
 };
 }
@@ -621866,7 +620963,7 @@ public:
 
 math::Vector3 TargetClass::sub_0060FB50() {
     math::Matrix m1;
-    m1.Identity();
+    m1.sub_006608C0();
     math::Matrix m3;
     sub_0060E560(&m3);
     math::Matrix m2 = m_Mat;
@@ -625468,7 +624565,7 @@ extern "C" void __fastcall sub_00613D10(void* self, void* unused, void* a)
 // [TODO] 0x00613F20 sub_00613F20 (422 B)
 // ============================================================================
 // [VERIFIED] sub_006140D0 (0x006140D0, 572 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Transforms a linked object's bounds, finds the horizontal and vertical extremes of its corners, and updates four corner markers.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_006140D0.cpp --va 0x006140D0 --bin pc --match sub_006140D0@Self
@@ -625486,7 +624583,7 @@ struct Arg {Obj* sub_00636740();};
 struct VBase {virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual int v15();};
 struct Manager {VBase* sub_006024A0();};
 extern "C" Manager* sub_0055F0D0();
-namespace math {struct Matrix {float m[16]; void sub_00661650(Matrix*,int); void sub_006610F0(Vec3*,Vec3*); void RotateVector(Vec3*,Vec3*); void convert(Matrix* dst,int v) {*dst=*this;dst->sub_00661650(dst,v);}};}
+namespace math {struct Matrix {float m[16]; void sub_00661650(Matrix*,int); void sub_006610F0(Vec3*,Vec3*); void sub_00661260(Vec3*,Vec3*); void convert(Matrix* dst,int v) {*dst=*this;dst->sub_00661650(dst,v);}};}
 struct Dest {void sub_00613B10(Vec3*);};
 struct Self {void sub_006140D0(Arg*);};
 void Self::sub_006140D0(Arg* arg) {
@@ -625498,9 +624595,9 @@ void Self::sub_006140D0(Arg* arg) {
  int v=sub_0055F0D0()->sub_006024A0()->v15();
  src->convert(&M,v);
  M.sub_006610F0(&input.a,&output.a);
- M.RotateVector(&input.b,&output.b);
- M.RotateVector(&input.c,&output.c);
- M.RotateVector(&input.d,&output.d);
+ M.sub_00661260(&input.b,&output.b);
+ M.sub_00661260(&input.c,&output.c);
+ M.sub_00661260(&input.d,&output.d);
  output.e=input.e;
  for(int i=0;i<8;++i) {
  output.sub_00662EE0(&point,i);
@@ -682353,7 +681450,7 @@ void Class_00638FF0::sub_00638FF0()
 // [TODO] 0x00639120 sub_00639120 (460 B)
 // ============================================================================
 // [VERIFIED] sub_006392F0 (0x006392F0, 647 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Triggers the normal or alternate explosion at the object's transform and creates a surface effect beneath the linked entity.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_006392F0.cpp --va 0x006392F0 --bin pc --match sub_006392F0@Obj
@@ -682364,7 +681461,7 @@ void Class_00638FF0::sub_00638FF0()
 // how: read
 
 struct V{float x,y,z;__forceinline V(){} __forceinline V(float a,float b,float c):x(a),y(b),z(c){}};
-namespace math{struct Matrix{float m[16];void FillTranslate(const V&);void sub_00660D10(const V&,const V&);};}
+namespace math{struct Matrix{float m[16];void sub_00660C90(const V&);void sub_00660D10(const V&,const V&);};}
 struct Component{char pad[0x20];int value;char pad2[0x10];math::Matrix matrix;char pad3[0x19c];V orientation,position;char pad4[0x305];bool alt;void sub_004D19E0(V*,V*);};
 extern "C" void* sub_00443A00(unsigned);
 template<class T> struct Handle{unsigned id;__forceinline T* get()const{return (T*)sub_00443A00(id);} __forceinline operator bool()const{return get()!=0;} __forceinline T* operator->()const{return get();}};
@@ -682394,7 +681491,7 @@ void Obj::sub_006392F0(){
    V point(0,0,0),velocity(0,0,0);comp->sub_004D19E0(&point,&velocity);
    math::Matrix matrix=component.matrix;
    if(alternate){point.y=height;matrix.sub_00660D10(component.position,component.orientation);}
-   matrix.FillTranslate(point);
+   matrix.sub_00660C90(point);
    explosion->Explode(&matrix,component.value,src->value,id,alternate?0:(Entity*)self.get(),alternate?0:&velocity);
   }
   if(self.get()){
@@ -688560,7 +687657,7 @@ AddressManager* AddressManager::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] sub_0063D250 (0x0063D250, 191 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Decodes three packed five-bit angles, scales them, builds a rotation matrix and returns its third basis vector.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0063D250.cpp --va 0x0063D250 --bin pc --match sub_0063D250
@@ -688586,14 +687683,14 @@ struct Unk_0063D250_2{
  volatile float unk04; /* off 0x4 */
  volatile float unk08; /* off 0x8 */
 };
-namespace math{struct Matrix{float m[16];void Identity();void sub_00660A90(float,float,float);};}
+namespace math{struct Matrix{float m[16];void sub_006608C0();void sub_00660A90(float,float,float);};}
 Vec __stdcall sub_0063D250(Unk_0063D250*in){
  int a = (int)((in->unk04>>19)&31);
  int b = (int)((in->unk04>>24)&31);
  int c = (int)(in->unk08&31);
  Vec v((float)a,(float)b,(float)c);
  v.scale(DAT_0082ED50);
- math::Matrix mat;mat.Identity();
+ math::Matrix mat;mat.sub_006608C0();
  Unk_0063D250_2 *vv = (Unk_0063D250_2 *)&v;
  mat.sub_00660A90(vv->unk00*DAT_00737E08,vv->unk04*DAT_00737E08,vv->unk08*DAT_0072F3C8);
  return Vec(mat.m[8],mat.m[9],mat.m[10]);
@@ -692923,7 +692020,7 @@ void __cdecl MGM_SetIgnoreNPCModifier(int a1, int argc, const char** argv)
 
 // ============================================================================
 // [VERIFIED] sub_006425E0 = Script::MGM_RotationToDirection (0x006425E0, 110 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Converts three script angles to a rotation matrix and formats its third axis as text.
 // ============================================================================
 // bin: pc
@@ -692935,7 +692032,7 @@ extern "C" float DAT_0072F3C8,DAT_00737E08;
 extern "C" char DAT_007FCDC8[];
 extern "C" void __cdecl sub_004C11A0(float*,const char*);
 extern "C" void __cdecl sub_004C12D0(char*,const float*);
-namespace math {struct Matrix {float m[16];void Identity();void sub_00660A90(float,float,float);};}
+namespace math {struct Matrix {float m[16];void sub_006608C0();void sub_00660A90(float,float,float);};}
 struct Unk_006425E0 {
     volatile float unk00[3]; /* off 0x0 */
 };
@@ -692943,7 +692040,7 @@ char* __cdecl sub_006425E0(void*o,int argc,const char**argv) {
     Unk_006425E0 v;
     sub_004C11A0((float*)v.unk00,argv[1]);
     math::Matrix r;
-    r.Identity();
+    r.sub_006608C0();
     r.sub_00660A90(v.unk00[0]*DAT_00737E08,v.unk00[1]*DAT_00737E08,v.unk00[2]*DAT_0072F3C8);
     sub_004C12D0(DAT_007FCDC8,&r.m[8]);
     return DAT_007FCDC8;
@@ -694551,7 +693648,7 @@ bool UpperBodyAnimStateCondition::vfunc_10(int arg0) {
 
 // ============================================================================
 // [VERIFIED] fight::Param::vfunc_11 (0x006434A0, 175 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Checks the reader's name against the expected ID before loading the named record.
 // ============================================================================
 // bin: pc
@@ -694566,7 +693663,7 @@ namespace choreo {struct ScriptReader{
  virtual bool ready();virtual const char* name();virtual void v6();
  virtual void start(const char*);virtual void end();virtual void v9();virtual void v10();
  virtual void read(int,char*,int,int);
- bool HandleError();
+ bool sub_00646620();
 };}
 struct Obj{
  virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();
@@ -694581,7 +693678,7 @@ bool Obj::sub_006434A0(choreo::ScriptReader* r){
  r->start(n);
  __declspec(align(8)) char buffer[256]="";
  r->read(DAT_007EB870,buffer,256,0);
- setName(buffer);read(r);r->end();return r->HandleError();
+ setName(buffer);read(r);r->end();return r->sub_00646620();
 }
 
 // ============================================================================
@@ -694769,7 +693866,7 @@ void Class_006435D0::sub_006435D0()
 
 // ============================================================================
 // [VERIFIED] UpperBodyAnimStateCondition::vfunc_11 (0x006435E0, 117 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Validates a record ID, opens the appropriate section and reads its contents.
 // ============================================================================
 // bin: pc
@@ -694797,7 +693894,7 @@ public:
   virtual void v0c() = 0;
   virtual void v0d() = 0;
   virtual bool v0e() = 0;
-  void HandleError();
+  void sub_00646620();
 };
 }
 
@@ -694830,7 +693927,7 @@ bool Self::sub_006435E0(choreo::ScriptReader* r) {
   }
   this->s0c(r);
   r->v08();
-  r->HandleError();
+  r->sub_00646620();
 }
 
 // ============================================================================
@@ -695037,7 +694134,7 @@ Class_00643770* Class_00643770::sub_00643770(int a1)
 
 // ============================================================================
 // [VERIFIED] fight::ParamIntConstRange<NISFadeTrack>::vfunc_04 (0x00643790, 79 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Reads a float and applies its integer value at the supplied index if no error occurred.
 // ============================================================================
 // bin: pc
@@ -695048,11 +694145,11 @@ Class_00643770* Class_00643770::sub_00643770(int a1)
 // verify: python portal/verify.py x --match sub_00643790
 namespace choreo{struct ScriptReader{
 virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10(int,float*,int);
-char pad[12];bool error;void HandleError();
+char pad[12];bool error;void sub_00646620();
 };}
 struct O{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5(int,int);int f4;void sub_00643790(int,choreo::ScriptReader*);};
 void O::sub_00643790(int index,choreo::ScriptReader* reader){
-float f=0;reader->v10(f4,&f,0);if(!reader->error)v5(index,(int)f);reader->HandleError();
+float f=0;reader->v10(f4,&f,0);if(!reader->error)v5(index,(int)f);reader->sub_00646620();
 }
 
 // ============================================================================
@@ -695170,7 +694267,7 @@ Class_00643850* Class_00643850::sub_00643850(int a1)
 
 // ============================================================================
 // [VERIFIED] fight::ParamString<UpperBodyAnimStateCondition>::vfunc_04 (0x00643870, 103 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Fills a zeroed 1024-byte buffer from a script reader, passes it to a virtual handler if no error, then reports it.
 // ============================================================================
 // bin: pc
@@ -695178,7 +694275,7 @@ Class_00643850* Class_00643850::sub_00643850(int a1)
 // what: Fills a zeroed 1024-byte buffer from a script reader, passes it to a virtual handler if no error, then reports it.
 // how: read
 // tool: glm
-// sub_00643870 v1.00 - thiscall method: 0x400 aligned zeroed buffer, two vcalls, HandleError
+// sub_00643870 v1.00 - thiscall method: 0x400 aligned zeroed buffer, two vcalls, sub_00646620
 namespace choreo {
     class ScriptReader {
     public:
@@ -695196,7 +694293,7 @@ namespace choreo {
         virtual void vfunc_11(int a, char* b, int c, int d);
         char pad[0x0c];
         char b10;          // 0x10
-        void HandleError();
+        void sub_00646620();
     };
 }
 
@@ -695218,7 +694315,7 @@ void T::sub_00643870(int a1, choreo::ScriptReader* a2) {
     if (!a2->b10) {
         vfunc_05(a1, buf);
     }
-    a2->HandleError();
+    a2->sub_00646620();
 }
 
 // ============================================================================
@@ -695339,7 +694436,7 @@ Class_00643A60* Class_00643A60::sub_00643A60(int a1)
 
 // ============================================================================
 // [VERIFIED] fight::ParamVector<AnimationRetargetingTrack>::vfunc_04 (0x00643A80, 269 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Reads a named three-component vector from a script, reporting errors for a missing name, then passes it to the handler.
 // ============================================================================
 // bin: pc
@@ -695350,23 +694447,23 @@ Class_00643A60* Class_00643A60::sub_00643A60(int a1)
 // verify: python portal/verify.py reports/to_submit/pc_00643A80.cpp --va 0x00643A80 --bin pc --match 'sub_00643A80@Owner'
 namespace choreo {struct ScriptReader {
 virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual bool v4();virtual const char* v5();virtual const char* v6();virtual void v7(const char*);virtual void v8();virtual void v9();virtual void v10(const char*,float*,int);virtual void v11();virtual void v12();virtual void v13();virtual bool v14();
-bool sub_00647DD0(const char*);__forceinline bool lookup(const char* n){return sub_00647DD0(n);}void HandleError();
+bool sub_00647DD0(const char*);__forceinline bool lookup(const char* n){return sub_00647DD0(n);}void sub_00646620();
 };}
 extern "C" char DAT_007662F4[],DAT_007662CC[],DAT_007662A4[],DAT_00751A48[],DAT_007662A0[],DAT_0076629C[];
 extern "C" void __cdecl sub_006465A0(choreo::ScriptReader*,const char*,...);
 struct Vec {float x,y,z;};
 struct Owner {virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5(void*,const Vec*);const char* name;void sub_00643A80(void*,choreo::ScriptReader*);};
 void Owner::sub_00643A80(void* object,choreo::ScriptReader* s) {
-if(!s->v4()){sub_006465A0(s,DAT_007662F4,name);s->HandleError();return;}
+if(!s->v4()){sub_006465A0(s,DAT_007662F4,name);s->sub_00646620();return;}
 if(!s->lookup(name)) {
 bool string=s->v14();const char* n=name;
 if(string)sub_006465A0(s,DAT_007662CC,s->v6(),n);
 else sub_006465A0(s,DAT_007662A4,s->v5(),n);
-s->v9();s->HandleError();return;
+s->v9();s->sub_00646620();return;
 }
 s->v7(name);Vec v={0,0,0};
 s->v10(DAT_00751A48,&v.x,0);s->v10(DAT_007662A0,&v.y,0);s->v10(DAT_0076629C,&v.z,0);
-s->v8();v5(object,&v);s->HandleError();
+s->v8();v5(object,&v);s->sub_00646620();
 }
 
 // ============================================================================
@@ -695707,7 +694804,7 @@ ParamValue* ParamValue::vfunc_00(int a1)
 
 // ============================================================================
 // [VERIFIED] fight::ParamBool<AnimationTrack>::vfunc_04 (0x00643D10, 116 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Reads a scalar parameter and, when no read error is flagged, forwards whether its magnitude exceeds the tolerance, then handles errors.
 // ============================================================================
 // bin: pc
@@ -695734,7 +694831,7 @@ namespace choreo {
         virtual void vfunc_10(int a, float* b, int c);
         char pad[0x0c];
         char b10;
-        void HandleError();
+        void sub_00646620();
     };
 }
 
@@ -695759,7 +694856,7 @@ void T::sub_00643D10(int a1, choreo::ScriptReader* a2) {
         int le = (v <= DAT_0076615C) ? 1 : 0;
         vfunc_05(a1, (unsigned char)le == 0);
     }
-    a2->HandleError();
+    a2->sub_00646620();
 }
 
 // ============================================================================
@@ -696691,7 +695788,7 @@ Class_00644250::~Class_00644250()
 // [TODO] 0x006442D0 sub_006442D0 (409 B)
 // ============================================================================
 // [VERIFIED] fight::Node::vfunc_13 (0x00644470, 544 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Parses one of four declaration types, stores its name and capacities, clears prior entries, reads nested declarations, and handles errors.
 // ============================================================================
 // bin: pc
@@ -696708,7 +695805,7 @@ struct ScriptReader {
     virtual void f8(); virtual void f9(); virtual void f10();
     virtual void f11(unsigned, void*, unsigned, unsigned);
     virtual void f12(int, float*, unsigned);
-    void HandleError();
+    void sub_00646620();
     bool sub_00647E00(int v);
 };
 }
@@ -696792,7 +695889,7 @@ bool Outer::sub_00644470(choreo::ScriptReader* esi) {
     this->sub_006442D0(esi, -1);
     this->sub_00645A20(esi, -1);
     esi->f8();
-    esi->HandleError();
+    esi->sub_00646620();
 }
 
 // ============================================================================
@@ -697000,7 +696097,7 @@ extern "C" unsigned char __fastcall sub_00644710(void *self, void *dummy, int a1
 // [TODO] 0x006447C0 sub_006447C0 (292 B)
 // ============================================================================
 // [VERIFIED] sub_006448F0 (0x006448F0, 143 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Parses a matching named block, grows its integer buffer by the requested amount, reads entries, and returns the reader's error result.
 // ============================================================================
 // bin: pc
@@ -697029,7 +696126,7 @@ public:
     virtual void v10();
     virtual void v12(int a, float* b, int c);
     bool sub_00647DD0(int a);
-    bool HandleError();
+    bool sub_00646620();
 };
 
 }
@@ -697058,7 +696155,7 @@ bool Thing::sub_006448F0(int a, ScriptReader* obj)
     sub_00643E60((int)local + base);
     sub_006447C0(obj, -1);
     obj->v8();
-    return obj->HandleError();
+    return obj->sub_00646620();
 }
 
 // ============================================================================
@@ -698133,49 +697230,7 @@ Class_00645170::Class_00645170(int a1)
     m_Field08 = new Class_00644F50_and_00645100[a1];
 }
 
-// ============================================================================
-// [VERIFIED] sub_006451F0 (0x006451F0, 39 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Array destructor: runs the destructor of every 20-byte element (0x00645100) and frees the block.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006451F0.cpp --va 0x006451F0 --bin pc --match '??1?$TArray@'
-// bin: pc
-// va: 0x006451F0
-// what: Array destructor: runs the destructor of every 20-byte element (0x00645100) and frees the block.
-// unit: the engine's sim library; the 2003 engine's build of this function has the same bytes; the element class is named for its destructor's address
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-fable-5-2
-
-// hnr-src-2003: the 2003 engine declares this function as `sim::TArray<sim::CollisionObjectPair>::~TArray()`.
-
-void OperatorDelete(void* object);
-
-namespace sim
-{
-struct Class_00645100
-{
-    ~Class_00645100();
-    void operator delete[](void* object) { OperatorDelete(object); }
-    int words[5];
-};
-
-template <class T> class TArray
-{
-public:
-    ~TArray();
-    int mSize;
-    int mCapacity;
-    T* mArray;
-};
-
-template <class T> TArray<T>::~TArray()
-{
-    delete[] mArray;
-}
-
-template TArray<Class_00645100>::~TArray();
-}
-
+// [TODO] 0x006451F0 sub_006451F0 (39 B)
 // [TODO] 0x00645220 sub_00645220 (92 B)
 // ============================================================================
 // [VERIFIED] sub_00645280 (0x00645280, 164 B)
@@ -699457,7 +698512,7 @@ Class_00645DA0::~Class_00645DA0()
 
 // [TODO] 0x00645DF0 sub_00645DF0 (1853 B)
 // ============================================================================
-// [VERIFIED] sub_00646530 = choreo::ScriptReader::NextToken (0x00646530, 39 B)
+// [VERIFIED] sub_00646530 (0x00646530, 39 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001F9A80 (Proto 0x001F9A80), which was matched first;
@@ -699486,7 +698541,7 @@ void Class_00646530::sub_00646530()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00646560 = choreo::ScriptReader::SetErrorString (0x00646560, 49 B)
+// [VERIFIED] sub_00646560 (0x00646560, 49 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -699587,7 +698642,7 @@ void __cdecl sub_006465E0(int a1, int a2, int a3, int a4)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00646620 = choreo::ScriptReader::HandleError (0x00646620, 67 B)
+// [VERIFIED] sub_00646620 (0x00646620, 67 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -699706,7 +698761,7 @@ int Class_00646760::sub_00646760(const char* name)
 
 // ============================================================================
 // [VERIFIED] sub_006467D0 (0x006467D0, 845 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Parses a qualified script value into the string or numeric table, checking type conflicts, capacity, and the terminating separator.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_006467D0.cpp --va 0x006467D0 --bin pc --match sub_006467D0@ScriptReader
@@ -699719,19 +698774,19 @@ int Class_00646760::sub_00646760(const char* name)
 extern "C" unsigned strlen(const char*);
 extern "C" __declspec(dllimport) double __cdecl atof(const char*);
 extern "C" char DAT_00733980[],DAT_00766A24[],DAT_007669FC[],DAT_007669B0[],DAT_00766984[],DAT_0076695C[],DAT_00766930[];
-namespace choreo {void StrSet(char*,unsigned,const char*);void StrCat(char*,unsigned,const char*);
+namespace choreo {void sub_006494F0(char*,unsigned,const char*);void sub_00649520(char*,unsigned,const char*);
 struct Number {int line;char name[256];float value;int pos;};
 struct String {int line;char name[256];char value[256];int pos;};
 struct ScriptReader {
  int pad[2];void*source;int position;bool done;char pad11[0x107];int token;char text[256];int line;char prefix[256];int pad320;
  int numberCount,numberCapacity;Number numbers[1];
  int stringCount,stringCapacity;String strings[1];
- static int LoadToken(void*,int*,char*,unsigned);
- void NextToken();void SetErrorString(const char*);
+ static int sub_00645DF0(void*,int*,char*,unsigned);
+ void sub_00646530();void sub_00646560(const char*);
  int sub_006466F0(const char*);
  int sub_00646760(const char*);
  void sub_006467D0();
- void read(){token=LoadToken(source,&position,text,256);}
+ void read(){token=sub_00645DF0(source,&position,text,256);}
 };}
 extern "C" void sub_006465A0(choreo::ScriptReader*,const char*,...);
 void choreo::ScriptReader::sub_006467D0() {
@@ -699739,16 +698794,16 @@ void choreo::ScriptReader::sub_006467D0() {
  read();
  if(token!=2){sub_006465A0(this,DAT_00766A24,text);read();return;}
  char name[256];
- StrSet(name,256,prefix);
+ sub_006494F0(name,256,prefix);
  unsigned len=strlen(name);
- if(len)StrCat(name,256,DAT_00733980);
- StrCat(name,256,text);
+ if(len)sub_00649520(name,256,DAT_00733980);
+ sub_00649520(name,256,text);
  read();
  while(token==8){
   read();
   if(token!=2){sub_006465A0(this,DAT_00766A24,text);read();return;}
-  StrCat(name,256,DAT_00733980);
-  StrCat(name,256,text);
+  sub_00649520(name,256,DAT_00733980);
+  sub_00649520(name,256,text);
   read();
  }
  switch(token){
@@ -699758,12 +698813,12 @@ void choreo::ScriptReader::sub_006467D0() {
   i=sub_00646760(name);
   if(i<0){
    i=stringCount;
-   if(i>=1){SetErrorString(DAT_00766984);return;}
+   if(i>=1){sub_00646560(DAT_00766984);return;}
    ++stringCount;
    if(stringCapacity<stringCount)stringCapacity=stringCount;
   }
   String&entry=strings[i];
-  entry.line=line;StrSet(entry.name,256,name);StrSet(entry.value,256,text);entry.pos=position;
+  entry.line=line;sub_006494F0(entry.name,256,name);sub_006494F0(entry.value,256,text);entry.pos=position;
   break;
  }
  case 3:{
@@ -699772,19 +698827,19 @@ void choreo::ScriptReader::sub_006467D0() {
   i=sub_006466F0(name);
   if(i<0){
    i=numberCount;
-   if(i>=1){SetErrorString(DAT_0076695C);return;}
+   if(i>=1){sub_00646560(DAT_0076695C);return;}
    ++numberCount;
    if(numberCapacity<numberCount)numberCapacity=numberCount;
   }
   Number&entry=numbers[i];
-  entry.line=line;StrSet(entry.name,256,name);entry.value=(float)atof(text);entry.pos=position;
+  entry.line=line;sub_006494F0(entry.name,256,name);entry.value=(float)atof(text);entry.pos=position;
   break;
  }
- default:sub_006465A0(this,DAT_007669FC,text);NextToken();return;
+ default:sub_006465A0(this,DAT_007669FC,text);sub_00646530();return;
  }
- NextToken();
+ sub_00646530();
  if(token!=9)sub_006465A0(this,DAT_00766930,text);
- NextToken();
+ sub_00646530();
 }
 
 // ============================================================================
@@ -699886,7 +698941,7 @@ int Class_00646CA0::sub_00646CA0(int a1) {
 
 // ============================================================================
 // [VERIFIED] sub_00646D30 (0x00646D30, 237 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Parses a previously unset named string value, records its source line, and requires a terminating token, reporting syntax errors.
 // ============================================================================
 // bin: pc
@@ -699899,7 +698954,7 @@ extern "C" char DAT_00766A50[], DAT_00766AC8[], DAT_00766AF0[];
 extern "C" void sub_006465A0(void*, const char*, ...);
 
 namespace choreo {
-void __cdecl StrSet(char*, int, const char*);
+void __cdecl sub_006494F0(char*, int, const char*);
 struct Entry {
     char name[256];
     char* dest;
@@ -699919,8 +698974,8 @@ struct ScriptReader {
     char pad3[0x4A5C - 0x21C];
     Entry entries[64];
     int sub_00646CA0(const char*);
-    static int __cdecl LoadToken(const char*, int*, char*, int);
-    void NextToken();
+    static int __cdecl sub_00645DF0(const char*, int*, char*, int);
+    void sub_00646530();
     bool sub_00646D30();
 };
 }
@@ -699933,27 +698988,27 @@ bool choreo::ScriptReader::sub_00646D30() {
         sub_006465A0(this, DAT_00766AF0, entries[i].name, entries[i].dest);
         return false;
     }
-    type = LoadToken(text, &line, token, 256);
+    type = sub_00645DF0(text, &line, token, 256);
     if (type != 4) {
         sub_006465A0(this, DAT_00766AC8, token);
-        NextToken();
+        sub_00646530();
         return false;
     }
-    StrSet(entries[i].dest, entries[i].capacity, token);
+    sub_006494F0(entries[i].dest, entries[i].capacity, token);
     if (entries[i].line) *entries[i].line = line;
     entries[i].set = true;
-    NextToken();
+    sub_00646530();
     if (type != 9) {
         sub_006465A0(this, DAT_00766A50, token);
-        NextToken();
+        sub_00646530();
         return false;
     }
-    NextToken();
+    sub_00646530();
     return true;
 }
 
 // ============================================================================
-// [VERIFIED] sub_00646E20 = choreo::ScriptReader::LoadUntilStruct (0x00646E20, 316 B)
+// [VERIFIED] sub_00646E20 (0x00646E20, 316 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Parses a choreography script block and reports unexpected input.
 // ============================================================================
@@ -700136,7 +699191,7 @@ int ScriptReader::vfunc_06() {
 
 // ============================================================================
 // [VERIFIED] fight::ScriptReader::vfunc_07 (0x00646FE0, 358 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Enters the named script structure, updates its nesting path, and checks for an existing record, or reports a mismatch and advances the token.
 // ============================================================================
 // bin: pc
@@ -700157,13 +699212,13 @@ struct ScriptReader {
     int m21c;
     char m220[0x100];
     unsigned char m320;
-    void LoadUntilStruct();
+    void sub_00646E20();
 void sub_00646FE0(const char*);
 int sub_00646760(char*);
 int sub_006466F0(char*);
-    static int LoadToken(void* a, void* b, char* c, int d);
+    static int sub_00645DF0(void* a, void* b, char* c, int d);
 };
-void StrCat(char* dst, int n, const char* src);
+void sub_00649520(char* dst, int n, const char* src);
 }
 extern "C" char DAT_00733980[];
 extern "C" char DAT_00766B54[];
@@ -700178,17 +699233,17 @@ extern "C" unsigned __cdecl strlen(const char*);
 void choreo::ScriptReader::sub_00646FE0(const char*arg){
 ScriptReader*self=this;
     using namespace choreo;
-    self->LoadUntilStruct();
+    self->sub_00646E20();
     if (self->m10) return;
     if(self->m118!=2 || strcmp(self->m11c,arg)!=0)goto L110;
     self->m21c++;
     {
         register char* d = self->m220;
         unsigned len=strlen(d);
-        if (len) StrCat(d, 0x100, DAT_00733980);
-        StrCat(d,0x100,arg);
+        if (len) sub_00649520(d, 0x100, DAT_00733980);
+        sub_00649520(d,0x100,arg);
         self->m320 = 0;
-        self->m118 = ScriptReader::LoadToken(self->m8, &self->mC, self->m11c, 0x100);
+        self->m118 = ScriptReader::sub_00645DF0(self->m8, &self->mC, self->m11c, 0x100);
         void* u;
         int idx = self->sub_00646760(d);
         if (idx >= 0) {
@@ -700204,7 +699259,7 @@ ScriptReader*self=this;
     }
 L110:
     sub_006465A0(self, DAT_007662A4, self->m11c, arg);
-    self->m118 = ScriptReader::LoadToken(self->m8, &self->mC, self->m11c, 0x100);
+    self->m118 = ScriptReader::sub_00645DF0(self->m8, &self->mC, self->m11c, 0x100);
 }
 
 // [TODO] 0x00647150 fight::ScriptReader::vfunc_08 (632 B)
@@ -700251,7 +699306,7 @@ void ScriptReader::vfunc_09()
 // [TODO] 0x006473F0 fight::ScriptReader::vfunc_10 (750 B)
 // ============================================================================
 // [VERIFIED] fight::ScriptReader::vfunc_11 (0x006476E0, 737 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Registers a named string destination, copies a matching script value into it, and records its line or reports a parse error.
 // ============================================================================
 // bin: pc
@@ -700266,13 +699321,13 @@ int __cdecl strcmp(const char*,const char*);
 extern char DAT_00733980[],DAT_00766CE0[],DAT_00766CB8[],DAT_00766C7C[],DAT_00766AC8[],DAT_00766A50[],DAT_007662A4[];
 }
 namespace choreo {
-void __cdecl StrSet(char*,int,const char*);
-void __cdecl StrCat(char*,int,const char*);
+void __cdecl sub_006494F0(char*,int,const char*);
+void __cdecl sub_00649520(char*,int,const char*);
 struct Record{int scope;char name[256];char*dest;int capacity;int*line;bool found;char pad[3];};
 struct ScriptReader{
  char pad0[0xc];int line;bool done;char pad11[0x107];int token;char text[256];int scope;char prefix[256];bool context;char pad321[0x4a50-0x321];int count,max;Record records[64];
  int sub_00646760(const char*);int sub_006466F0(const char*);
- void SetErrorString(const char*);void NextToken();
+ void sub_00646560(const char*);void sub_00646530();
  void sub_006476E0(const char*,char*,int,int*);
 };
 }
@@ -700281,45 +699336,45 @@ extern "C" void __cdecl sub_006465A0(choreo::ScriptReader*,const char*,...);
 void choreo::ScriptReader::sub_006476E0(const char*name,char*dest,int capacity,int*lineOut){
  struct Work{unsigned length;char path[256];}w;
  if(done)return;
- StrSet(w.path,256,prefix);
+ sub_006494F0(w.path,256,prefix);
  w.length=strlen(w.path);
- if(w.length)StrCat(w.path,256,DAT_00733980);
- StrCat(w.path,256,name);
+ if(w.length)sub_00649520(w.path,256,DAT_00733980);
+ sub_00649520(w.path,256,name);
  int index=sub_00646760(w.path);
  if(index>=0){unsigned id=*(unsigned*)((char*)this+0x644+index*0x208);sub_006465E0(this,id,DAT_00766CE0,w.path);return;}
  index=sub_006466F0(w.path);
  if(index>=0){unsigned id=*(unsigned*)((char*)this+0x434+index*0x10c);sub_006465E0(this,id,DAT_00766CE0,w.path);return;}
- if(count>=64){SetErrorString(DAT_00766CB8);return;}
+ if(count>=64){sub_00646560(DAT_00766CB8);return;}
  Record*r=&records[count];
  r->scope=scope;
- StrSet(r->name,256,name);
+ sub_006494F0(r->name,256,name);
  r->dest=dest;r->capacity=capacity;r->line=lineOut;r->found=false;
  int oldMax=max;
  ++count;if(oldMax<count)max=count;
  if(!context){
  if(token==4){
- StrSet(dest,capacity,text);
+ sub_006494F0(dest,capacity,text);
  if(r->line)*r->line=line;
- r->found=true;NextToken();return;
+ r->found=true;sub_00646530();return;
  }
- if(token!=5){sub_006465A0(this,DAT_00766C7C,text);NextToken();return;}
- NextToken();context=true;
+ if(token!=5){sub_006465A0(this,DAT_00766C7C,text);sub_00646530();return;}
+ sub_00646530();context=true;
  }
  if(token==2&&strcmp(text,name)==0){
- NextToken();
- if(token!=4){sub_006465A0(this,DAT_00766AC8,text);NextToken();return;}
- StrSet(dest,capacity,text);
+ sub_00646530();
+ if(token!=4){sub_006465A0(this,DAT_00766AC8,text);sub_00646530();return;}
+ sub_006494F0(dest,capacity,text);
  if(r->line)*r->line=line;
- r->found=true;NextToken();
+ r->found=true;sub_00646530();
  if(token!=9)sub_006465A0(this,DAT_00766A50,text);
- NextToken();return;
+ sub_00646530();return;
  }
  sub_006465A0(this,DAT_007662A4,text,name);
 }
 
 // ============================================================================
 // [VERIFIED] fight::ScriptReader::vfunc_12 (0x006479D0, 487 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Queues a scoped float reference, resolves existing or numeric values when possible, and records an error beyond 64 pending requests.
 // ============================================================================
 // bin: pc
@@ -700332,27 +699387,27 @@ extern "C" char DAT_00766D4C[],DAT_00733980[],DAT_00766D24[];
 extern "C" unsigned __cdecl strlen(const char*);
 extern "C" __declspec(dllimport) double __cdecl atof(const char*);
 namespace choreo{
- void StrSet(char*,unsigned,const char*);void StrCat(char*,unsigned,const char*);
+ void sub_006494F0(char*,unsigned,const char*);void sub_00649520(char*,unsigned,const char*);
  struct Request{int scope;char name[256];float*out;int*line;bool ready;char pad[3];};
  struct ScriptReader{
   char p0[12];int line;bool failed;char error[256];char p111[3];int errorLine,type;char token[256];int scope;char prefix[256];bool quoted;char p321[0x327];int count,max;Request requests[64];
   void sub_006479D0(const char*,float*,int*);
-  int sub_00646760(const char*);int sub_006466F0(const char*);void NextToken();
+  int sub_00646760(const char*);int sub_006466F0(const char*);void sub_00646530();
  };
 }
 extern "C" void sub_006465E0(choreo::ScriptReader*,int,const char*,...);
 void choreo::ScriptReader::sub_006479D0(const char*name,float*out,int*outLine){
  struct Loc{unsigned len;char text[256];}q;
  if(failed)return;
- if(count>=64){StrSet(error,256,DAT_00766D4C);failed=true;errorLine=line;return;}
+ if(count>=64){sub_006494F0(error,256,DAT_00766D4C);failed=true;errorLine=line;return;}
  Request*r=&requests[count];
- r->scope=scope;StrSet(r->name,256,name);
+ r->scope=scope;sub_006494F0(r->name,256,name);
  r->out=out;r->line=outLine;r->ready=false;
  ++count;if(max<count)max=count;
- StrSet(q.text,256,prefix);
+ sub_006494F0(q.text,256,prefix);
  q.len=strlen(q.text);
- if(q.len)StrCat(q.text,256,DAT_00733980);
- StrCat(q.text,256,name);
+ if(q.len)sub_00649520(q.text,256,DAT_00733980);
+ sub_00649520(q.text,256,name);
  int i=sub_00646760(q.text);
  if(i>=0){sub_006465E0(this,*(int*)((char*)this+i*0x208+0x644),DAT_00766D24,q.text);return;}
  i=sub_006466F0(q.text);
@@ -700363,7 +699418,7 @@ void choreo::ScriptReader::sub_006479D0(const char*name,float*out,int*outLine){
  if(!quoted&&type==3){
   *r->out=(float)atof(token);
   if(r->line)*r->line=line;
-  r->ready=true;NextToken();
+  r->ready=true;sub_00646530();
  }
 }
 
@@ -700459,7 +699514,7 @@ Root::~Root(){if(f28!=-1)sub_006DC450(f28,f10);f10=0;}
 // [TODO] 0x00647E90 sub_00647E90 (95 B)
 // ============================================================================
 // [VERIFIED] sub_00647EF0 = fight::ScriptReader::ScriptReader (0x00647EF0, 208 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Initializes script-reader state, retains the input stream, and optionally reads the first token into its buffer.
 // ============================================================================
 // bin: pc
@@ -700471,7 +699526,7 @@ Root::~Root(){if(f28!=-1)sub_006DC450(f28,f10);f10=0;}
 
 struct Object { virtual void v0(); };
 extern "C" char DAT_00766844[];
-namespace choreo { struct ScriptReader { static int __cdecl LoadToken(Object*,int*,char*,int); }; }
+namespace choreo { struct ScriptReader { static int __cdecl sub_00645DF0(Object*,int*,char*,int); }; }
 struct Class_0043D6E0 {
  void* vt; int refs;
  Class_0043D6E0(){refs=0;}
@@ -700501,7 +699556,7 @@ Class_00647EF0::Class_00647EF0(Object* a,int b,bool load) {
  i324=0;i328=0;i438=0;i43c=0;i648=0;i64c=0;i4a50=0;i4a54=0;
  stream=a; stream->v0();
  b11=0;b220=0;
- if(load)i118=choreo::ScriptReader::LoadToken(stream,&c,data,256);
+ if(load)i118=choreo::ScriptReader::sub_00645DF0(stream,&c,data,256);
 }
 
 // ============================================================================
@@ -700626,7 +699681,7 @@ bool BufferFileReader::vfunc_07() {
 // [TODO] 0x00648030 fight::BufferFileReader::vfunc_09 (239 B)
 // ============================================================================
 // [VERIFIED] sub_00648120 (0x00648120, 182 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Retains a source object and allocates aligned storage before initializing the reader.
 // ============================================================================
 // bin: pc
@@ -700636,7 +699691,7 @@ bool BufferFileReader::vfunc_07() {
 // tool: gpt-6.1-sol
 // verify: python portal/verify.py x --match "??0Root@@QAE@PAUSrc@@I@Z"
 struct Src {virtual void addref();virtual void release();virtual void f2();virtual void f3();virtual void f4();virtual void f5();virtual void f6();virtual void f7();virtual void f8();virtual void f9();virtual void f10();virtual void f11();virtual void f12();virtual void f13();virtual void f14();virtual void f15();virtual int f16();virtual unsigned f17();virtual void f18();virtual void f19();virtual void f20();virtual void f21();virtual void f22();virtual void f23();virtual void f24();virtual int f25();};
-extern "C" unsigned radMemoryRoundUp(unsigned,unsigned);
+extern "C" unsigned sub_006DEBB0(unsigned,unsigned);
 extern "C" void* sub_006DC3E0(int,unsigned,unsigned);
 struct Ptr {Src*p;Ptr(Src*q):p(q){if(p)p->addref();}~Ptr(){Src*q=p;if(q){p=0;q->release();}}};
 struct Base {virtual ~Base(){} int f4;Base():f4(0){}};
@@ -700644,7 +699699,7 @@ struct Root:Base {Ptr ptr;int fc;void*f10;unsigned f14;int f18,f1c,f20,f24,f28;
  Root(Src*,unsigned);virtual ~Root();void sub_00647E90();
 };
 Root::Root(Src*s,unsigned align):ptr(s),fc(0),f10(0),f14(0),f18(0),f1c(0),f20(0),f28(1) {
- unsigned rounded=radMemoryRoundUp(align,ptr.p->f17());
+ unsigned rounded=sub_006DEBB0(align,ptr.p->f17());
  f10=sub_006DC3E0(f28,rounded,16);f14=rounded;
  f24=ptr.p->f16();fc=ptr.p->f25();sub_00647E90();
 }
@@ -700840,7 +699895,7 @@ bool Class_00648340::sub_00648340(int a1, int a2)
 
 // ============================================================================
 // [VERIFIED] fight::Bank::vfunc_13 (0x006483A0, 260 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Parses a named declaration, grows its buffer, clears and reads an optional nested list, and returns the reader's error result.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_006483A0.cpp --va 0x006483A0 --bin pc --match sub_006483A0@Obj
@@ -700852,7 +699907,7 @@ bool Class_00648340::sub_00648340(int a1, int a2)
 
 namespace choreo{struct ScriptReader{
 virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual bool valid();virtual void v5();virtual void v6();virtual void begin(int);virtual void end();virtual void v9();virtual void v10();virtual void readString(int,char*,int,int);virtual void readFloat(int,float*,int);
-bool sub_00647E00(int);bool HandleError();
+bool sub_00647E00(int);bool sub_00646620();
 };}
 extern "C" int DAT_00830868,DAT_0083086c,DAT_007eba78,DAT_007eba7c,DAT_007eba80,DAT_007eba84;
 struct List{char pad[12];void sub_00643EC0();void sub_006448F0(int,choreo::ScriptReader*);};
@@ -700876,7 +699931,7 @@ list.sub_00643EC0();
 if(r->valid()&&r->sub_00647E00(DAT_0083086c))list.sub_006448F0(DAT_007eba80,r);
 sub_00645A20(r,-1);
 r->end();
-return r->HandleError();
+return r->sub_00646620();
 }
 
 // ============================================================================
@@ -702688,80 +701743,10 @@ SequenceAction* SequenceAction::vfunc_03(int a1)
 
 }
 
+// [TODO] 0x00649490 sub_00649490 = choreo::VStrPrintf (43 B)
+// [TODO] 0x006494C0 sub_006494C0 = choreo::StrPrintf (43 B)
 // ============================================================================
-// [VERIFIED] sub_00649490 = choreo::VStrPrintf (0x00649490, 43 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Formats text into a buffer from an argument list and always ends it with a zero.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00649490.cpp --va 0x00649490 --bin pc --match '?VStrPrintf@'
-// bin: pc
-// va: 0x00649490
-// what: Formats text into a buffer from an argument list and always ends it with a zero.
-// unit: the engine's choreo library; the 2003 engine's build of this function has the same bytes
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-fable-5-2
-
-// hnr-src-2003: the 2003 engine declares this function as `int choreo::VStrPrintf(char*, int, const char*, char*)`.
-
-#define _DLL
-#include <stdio.h>
-#include <stdarg.h>
-
-namespace choreo
-{
-int VStrPrintf(char* buffer, int size, const char* format, va_list args)
-{
-    int result = _vsnprintf(buffer, size, format, args);
-    if (size > 0)
-    {
-        buffer[size - 1] = 0;
-    }
-    return result;
-}
-}
-
-// ============================================================================
-// [VERIFIED] sub_006494C0 = choreo::StrPrintf (0x006494C0, 43 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: printf into a buffer of a given size; always ends the text with a zero.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006494C0.cpp --va 0x006494C0 --bin pc --match '?StrPrintf@'
-// bin: pc
-// va: 0x006494C0
-// what: printf into a buffer of a given size; always ends the text with a zero.
-// unit: the engine's choreo library; the 2003 engine's build of this function has the same bytes
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-fable-5-2
-
-// hnr-src-2003: the 2003 engine declares this function as `int choreo::StrPrintf(char*, int, const char*, ...)`.
-
-#define _DLL
-#include <stdio.h>
-#include <stdarg.h>
-
-namespace choreo
-{
-inline int VStrPrintf(char* buffer, int size, const char* format, va_list args)
-{
-    int result = _vsnprintf(buffer, size, format, args);
-    if (size > 0)
-    {
-        buffer[size - 1] = 0;
-    }
-    return result;
-}
-int StrPrintf(char* buffer, int size, const char* format, ...)
-{
-    va_list args;
-    va_start(args, format);
-    int result = VStrPrintf(buffer, size, format, args);
-    va_end(args);
-    return result;
-}
-}
-
-// ============================================================================
-// [VERIFIED] sub_006494F0 = choreo::StrSet (0x006494F0, 33 B)
+// [VERIFIED] sub_006494F0 (0x006494F0, 33 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001FCEA0 (Proto 0x001FCEA0), which was matched first;
@@ -702779,41 +701764,7 @@ int __cdecl sub_006494F0(int a1, int a2, int a3)
     return a1;
 }
 
-// ============================================================================
-// [VERIFIED] sub_00649520 = choreo::StrCat (0x00649520, 75 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Appends a string to a buffer of the given size, stopping when it is full, and terminates it; returns the buffer.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00649520.cpp --va 0x00649520 --bin pc
-// bin: pc
-// va: 0x00649520
-// what: Appends a string to a buffer of the given size, stopping when it is full, and terminates it; returns the buffer.
-// unit: the 2003 engine's choreo library; /G6 (the /G7 row gives other bytes)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `char * __cdecl choreo::StrCat(char *, int, char const *)`.
-
-#include <string.h>
-
-namespace choreo {
-char* StrCat(char* destination, int size, const char* source)
-{
-    int length = strlen(destination);
-    char* end = destination + length;
-    while (*source != 0 && length < size)
-    {
-        *end++ = *source++;
-        length++;
-    }
-    if (size > 0)
-    {
-        *end = 0;
-    }
-    return destination;
-}
-}
-
+// [TODO] 0x00649520 sub_00649520 = choreo::StrCat (75 B)
 // ============================================================================
 // [VERIFIED] sub_00649570 (0x00649570, 86 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -708259,7 +707210,7 @@ void pure3d::d3dContext::sub_0064BAB0(unsigned int value)
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_82 (0x0064BAE0, 108 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Sets the stencil operation, then sends three stencil render states taken from a lookup table to the graphics device.
 // ============================================================================
 // bin: pc
@@ -708271,7 +707222,7 @@ extern "C" unsigned long DAT_007EBEE8[];
 namespace pure3d {
 class pddiBaseContext {
 public:
-    void SetStencilOp(int a, int b, int c);
+    void sub_00659CB0(int a, int b, int c);
 };
 }
 
@@ -708295,7 +707246,7 @@ public:
 
 void Class_0064BAE0::sub_0064BAE0(int a1, int a2, int a3)
 {
-    ((pure3d::pddiBaseContext*)this)->SetStencilOp(a1, a2, a3);
+    ((pure3d::pddiBaseContext*)this)->sub_00659CB0(a1, a2, a3);
     m_Dev230->SetRenderState(0x35, DAT_007EBEE8[a1]);
     m_Dev230->SetRenderState(0x36, DAT_007EBEE8[a2]);
     m_Dev230->SetRenderState(0x37, DAT_007EBEE8[a3]);
@@ -708940,7 +707891,7 @@ void CS::sub_0064BD40(int* out,int key) {
 // [TODO] 0x0064BE30 pure3d::d3dContext::vfunc_100 (284 B)
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_101 (0x0064BF50, 72 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // ============================================================================
 // bin: pc
 // va: 0x0064BF50
@@ -708948,7 +707899,7 @@ void CS::sub_0064BD40(int* out,int key) {
 // what: (0x101..0x103, 0x106, 0x200200, 0x200400, 0x500001, 0x500004); the base context answers the rest.
 // tool: Claude Fable 5.2
 
-// pure3d::d3dContext::VerifyExtension (PC 0x0064BF50, 72 bytes)
+// sub_0064BF50 (PC 0x0064BF50, 72 bytes)
 namespace pure3d {
 
 class pddiBaseContext
@@ -711799,7 +710750,7 @@ d3dContext* d3dContext::vfunc_03(int a1)
 
 // [TODO] 0x00651BE0 pure3d::d3dExtFramebufferEffects::vfunc_17 (2258 B)
 // ============================================================================
-// [VERIFIED] sub_006524C0 = pure3d::d3dShader::EnableAlphaTest (0x006524C0, 14 B)
+// [VERIFIED] sub_006524C0 (0x006524C0, 14 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Stores in the byte at +0x28 whether its argument differs from 0.
 // ============================================================================
@@ -711824,8 +710775,8 @@ void Class_006524C0::sub_006524C0(int value)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006524D0 = pure3d::d3dShader::SetUVMode (0x006524D0, 15 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// [VERIFIED] sub_006524D0 (0x006524D0, 15 B)
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Turns a texture coordinate mode flag on the shader on when the mode is nonzero, otherwise off.
 // ============================================================================
 // bin: pc
@@ -711835,16 +710786,16 @@ void Class_006524C0::sub_006524C0(int value)
 namespace pure3d {
     class d3dShader {
     public:
-        void SetUVMode(int mode);
+        void sub_006524D0(int mode);
     };
 }
 
-void pure3d::d3dShader::SetUVMode(int mode) {
+void pure3d::d3dShader::sub_006524D0(int mode) {
     *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x40) = (mode != 0) ? 1 : 0;
 }
 
 // ============================================================================
-// [VERIFIED] sub_006524E0 = pure3d::d3dShader::SetTwoSided (0x006524E0, 14 B)
+// [VERIFIED] sub_006524E0 (0x006524E0, 14 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Stores in the byte at +0x7C whether its argument differs from 0.
 // ============================================================================
@@ -712058,7 +711009,7 @@ sub_006525C0();
 }
 
 // ============================================================================
-// [VERIFIED] sub_006526F0 = pure3d::d3dShader::EnableLighting (0x006526F0, 19 B)
+// [VERIFIED] sub_006526F0 (0x006526F0, 19 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Stores a true or false flag on a physics joint and refreshes its physics properties.
 // ============================================================================
@@ -712083,7 +711034,7 @@ void sim::PhysicsJoint::sub_006526F0(int flag)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00652710 = pure3d::d3dShader::SetAmbient (0x00652710, 15 B)
+// [VERIFIED] sub_00652710 (0x00652710, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores its argument at +0x6C, then calls 0x006525C0.
 // ============================================================================
@@ -712111,7 +711062,7 @@ void Class_00652710::sub_00652710(int value)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00652720 = pure3d::d3dShader::SetDiffuse (0x00652720, 15 B)
+// [VERIFIED] sub_00652720 (0x00652720, 15 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0025D980 (Proto 0x0025D980), which was matched first;
@@ -712137,7 +711088,7 @@ void Class_00652720::sub_00652720(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00652730 = pure3d::d3dShader::SetSpecular (0x00652730, 15 B)
+// [VERIFIED] sub_00652730 (0x00652730, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores its argument at +0x68, then calls 0x006525C0.
 // ============================================================================
@@ -712165,7 +711116,7 @@ void Class_00652730::sub_00652730(int value)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00652740 = pure3d::d3dShader::SetEmissive (0x00652740, 15 B)
+// [VERIFIED] sub_00652740 (0x00652740, 15 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0025D9A0 (Proto 0x0025D9A0), which was matched first;
@@ -712513,54 +711464,9 @@ bool Obj_00652A00::sub_00652A00(int key, int arg2) {
     return true;
 }
 
+// [TODO] 0x00652A60 sub_00652A60 = pure3d::pddiBaseShader::InstallShader (76 B)
 // ============================================================================
-// [VERIFIED] sub_00652A60 = pure3d::pddiBaseShader::InstallShader (0x00652A60, 76 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: Adds a shader to the table of installable shaders: its name, the function that makes it, one more string.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00652A60.cpp --va 0x00652A60 --bin pc --match '?InstallShader@' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
-// bin: pc
-// va: 0x00652A60
-// what: Adds a shader to the table of installable shaders: its name, the function that makes it, one more string.
-// unit: the engine's pure3d library; the 2003 engine's build of this function has the same bytes
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-fable-5-2
-
-// hnr-src-2003: the 2003 engine declares this function as `static void pddiBaseShader::InstallShader(const char*, pddiBaseShader* (*)(pddiRenderContext*, const char*, const char*), const char*)`.
-
-#define _DLL
-#include <string.h>
-
-class pddiRenderContext;
-class pddiBaseShader;
-typedef pddiBaseShader* (*pddiShaderAllocProc)(pddiRenderContext*, const char*, const char*);
-
-struct ShaderEntry
-{
-    char name[64];
-    pddiShaderAllocProc allocate;
-    const char* aux;
-};
-
-extern int shaderCount;
-extern ShaderEntry DAT_00830A68[];
-
-class pddiBaseShader
-{
-public:
-    static void InstallShader(const char* name, pddiShaderAllocProc allocate, const char* aux);
-};
-
-void pddiBaseShader::InstallShader(const char* name, pddiShaderAllocProc allocate, const char* aux)
-{
-    strcpy(DAT_00830A68[shaderCount].name, name);
-    DAT_00830A68[shaderCount].allocate = allocate;
-    DAT_00830A68[shaderCount].aux = aux;
-    shaderCount++;
-}
-
-// ============================================================================
-// [VERIFIED] sub_00652AB0 = pure3d::pddiBaseShader::AllocateShader (0x00652AB0, 135 B)
+// [VERIFIED] sub_00652AB0 (0x00652AB0, 135 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Dispatches by a matching name, substituting a nonzero table argument when present, or calls the first handler as a fallback.
 // ============================================================================
@@ -712741,46 +711647,7 @@ extern "C" void __cdecl sub_00652BC0()
     }
 }
 
-// ============================================================================
-// [VERIFIED] sub_00652BF0 = pure3d::pddiBaseShader::pddiBaseShader (0x00652BF0, 33 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: Shader base set-up: base object first, then a serial number taken from the global shader counter at +0x0C.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00652BF0.cpp --va 0x00652BF0 --bin pc
-// bin: pc
-// va: 0x00652BF0
-// what: Shader base set-up: base object first, then a serial number taken from the global shader counter at +0x0C.
-// unit: the 2003 engine's pure3d library
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `__thiscall pddiBaseShader::pddiBaseShader(void)`.
-
-extern "C" int DAT_00830A58;
-
-namespace pure3d {
-class pddiObject
-{
-public:
-    pddiObject();
-    virtual void vfunc_00();
-};
-
-class pddiBaseShader : public pddiObject
-{
-public:
-    pddiBaseShader();
-    char m_pad04[0x8];
-    int m_Field0C; // +0x0C
-};
-
-pddiBaseShader::pddiBaseShader()
-{
-    m_Field0C = DAT_00830A58;
-    DAT_00830A58++;
-}
-}
-
+// [TODO] 0x00652BF0 sub_00652BF0 = pure3d::pddiBaseShader::pddiBaseShader (33 B)
 // ============================================================================
 // [VERIFIED] pure3d::pddiBaseShader::vfunc_03 (0x00652C20, 62 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -712862,7 +711729,7 @@ pddiDisplay* pddiDisplay::vfunc_03(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00652C90 = DisplayBitDepth (0x00652C90, 100 B)
+// [VERIFIED] sub_00652C90 (0x00652C90, 100 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns the bit depth for supported format codes as 32, sixteen or eight, or zero for unsupported codes.
 // ============================================================================
@@ -714310,7 +713177,7 @@ extern "C" bool __fastcall sub_006540E0(void *self, int unused, int n) {
 
 // ============================================================================
 // [VERIFIED] sub_00654130 = pure3d::d3dDisplay::d3dDisplay (0x00654130, 454 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Initializes a graphics object with 640 by 480 display defaults, stores the device arguments, and queries device information.
 // ============================================================================
 // bin: pc
@@ -714320,11 +713187,11 @@ extern "C" bool __fastcall sub_006540E0(void *self, int unused, int n) {
 // how: read
 // verify: python portal/verify.py reports/to_submit/pc_00654130.cpp --va 0x00654130 --bin pc --match '??0Obj@@QAE@PAHPAX@Z'
 
-namespace pure3d { struct pddiObject { pddiObject(); }; }
+namespace pure3d { struct Class_0065C9B0 { Class_0065C9B0(); }; }
 extern "C" int DAT_00767E44;
 struct Byte {volatile unsigned char v; Byte& operator=(int x){v=(unsigned char)x;return *this;}};
 struct Word {volatile int v; Word& operator=(int x){v=x;return *this;}};
-struct Obj : pure3d::pddiObject {
+struct Obj : pure3d::Class_0065C9B0 {
  char data[0x234];
  int sub_00653560(void*);
  Obj(int*, void*);
@@ -715113,48 +713980,7 @@ pddiTexture* pddiTexture::vfunc_03(int a1)
 
 }
 
-// ============================================================================
-// [VERIFIED] sub_00655850 = BitCount (0x00655850, 29 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: Counts the bits set in a 32-bit mask.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00655850.cpp --va 0x00655850 --bin pc --match '?BitCount@' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
-// bin: pc
-// va: 0x00655850
-// what: Counts the bits set in a 32-bit mask.
-// unit: the engine's pure3d library; the 2003 engine's build of this function has the same bytes; file-local, so the compiler passes its argument in a register and needs a caller to keep it
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-fable-5-2
-
-// hnr-src-2003: the 2003 engine declares this function as `int BitCount(unsigned int)`.
-
-static int BitCount(unsigned int mask)
-{
-    int count = 0;
-    for (int i = 0; i < 32; i++)
-    {
-        if (mask & (1 << i))
-        {
-            count++;
-        }
-    }
-    return count;
-}
-
-// The game's caller is the function that fills in a locked surface's pixel format (0x00656350).
-struct ChannelBits
-{
-    int red, green, blue, alpha;
-};
-
-void CountChannelBits(unsigned int redMask, unsigned int greenMask, unsigned int blueMask, unsigned int alphaMask, ChannelBits* bits)
-{
-    bits->red = BitCount(redMask);
-    bits->green = BitCount(greenMask);
-    bits->blue = BitCount(blueMask);
-    bits->alpha = BitCount(alphaMask);
-}
-
+// [TODO] 0x00655850 sub_00655850 = BitCount (29 B)
 // ============================================================================
 // [VERIFIED] sub_00655870 (0x00655870, 228 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -715185,7 +714011,7 @@ extern "C" int test(int type,int bits,int kind,Object* obj){return sub_00655870(
 
 // ============================================================================
 // [VERIFIED] sub_00655960 = pure3d::d3dTexture::d3dTexture (0x00655960, 267 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Constructs a graphics object, stores two inputs, retains the reference, clears state fields, and sets default flags and a mask of 15.
 // ============================================================================
 // bin: pc
@@ -715195,17 +714021,17 @@ extern "C" int test(int type,int bits,int kind,Object* obj){return sub_00655870(
 // how: read
 // verify: python portal/verify.py reports/to_submit/pc_00655960.cpp --va 0x00655960 --bin pc --match '??0Class_00655960@@QAE@PAXPAURef@@@Z'
 
-namespace pure3d {struct pddiObject {void* volatile vt;int p4,p8;pddiObject();};}
+namespace pure3d {struct Class_0065C9B0 {void* volatile vt;int p4,p8;Class_0065C9B0();};}
 struct Ref {virtual void v0();virtual void __stdcall v1();};
 extern "C" char DAT_00767FE4[];
-struct Class_00655960:pure3d::pddiObject{
+struct Class_00655960:pure3d::Class_0065C9B0{
  void* volatile aC;Ref* volatile b10;volatile int f14,f18;char gap[0x54];
  volatile int f70,f74,f78,f7c,f80;volatile char f84,p85[3];
  volatile int f88,f8c,f90,f94,f98,f9c,fa0,fa4,fa8,fac,fb0,fb4,fb8,fbc,fc0,pC4;
  volatile int fc8,fcc,fd0,fd4,fd8,fdc,fe0,fe4,fe8;volatile char fec,fed,fee,fef;volatile int pF0,ff4,ff8;
  Class_00655960(void* volatile,Ref*);
 };
-Class_00655960::Class_00655960(void* volatile a,Ref*b):pure3d::pddiObject(){
+Class_00655960::Class_00655960(void* volatile a,Ref*b):pure3d::Class_0065C9B0(){
  void* cached=a;
  vt=DAT_00767FE4;
  f70=0;f74=0;f78=0;f7c=0;f80=0;f84=0;
@@ -715431,51 +714257,7 @@ void Class_00655AB0::sub_00655AB0() {
     sub_0065C9D0();
 }
 
-// ============================================================================
-// [VERIFIED] sub_00655B20 = pure3d::d3dTexture::ChangeForgedTexture (0x00655B20, 39 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Replaces the Direct3D texture held at +0x10: takes a reference on the new one (COM slot 1), releases the old one (slot 2), keeps the new one.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00655B20.cpp --va 0x00655B20 --bin pc
-// bin: pc
-// va: 0x00655B20
-// what: Replaces the Direct3D texture held at +0x10: takes a reference on the new one (COM slot 1), releases the old one (slot 2), keeps the new one.
-// unit: the 2003 engine's pure3d library
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `void __thiscall d3dTexture::ChangeForgedTexture(IDirect3DTexture8 *)`.
-
-namespace pure3d {
-struct Class_00655B20_Texture
-{
-    virtual long __stdcall vfunc_00() = 0;
-    virtual unsigned long __stdcall vfunc_01() = 0;
-    virtual unsigned long __stdcall vfunc_02() = 0;
-};
-
-class d3dTexture
-{
-public:
-    void ChangeForgedTexture(Class_00655B20_Texture* texture);
-    char m_pad00[0x10];
-    Class_00655B20_Texture* m_Field10; // +0x10
-};
-
-void d3dTexture::ChangeForgedTexture(Class_00655B20_Texture* texture)
-{
-    if (texture != 0)
-    {
-        texture->vfunc_01();
-    }
-    if (m_Field10 != 0)
-    {
-        m_Field10->vfunc_02();
-    }
-    m_Field10 = texture;
-}
-}
-
+// [TODO] 0x00655B20 sub_00655B20 = pure3d::d3dTexture::ChangeForgedTexture (39 B)
 // [TODO] 0x00655B50 sub_00655B50 (747 B)
 // [TODO] 0x00655E40 sub_00655E40 (655 B)
 // ============================================================================
@@ -715509,7 +714291,7 @@ int AreFeetOnGround::vfunc_08(int a1)
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dTexture::vfunc_13 (0x006560E0, 182 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: When unlocked, queries and locks one of two resource types, fills stored lock information, and returns that information buffer.
 // ============================================================================
 // bin: pc
@@ -715519,7 +714301,7 @@ int AreFeetOnGround::vfunc_08(int a1)
 // how: read
 
 extern "C" void __cdecl sub_005E1BB0(int);
-extern "C" void __cdecl FillLockInfo(void*,void*,void*,int);
+extern "C" void __cdecl sub_00656630(void*,void*,void*,int);
 extern "C" void __cdecl sub_006566D0(void*,void*,void*,int);
 struct Com {
 virtual void __stdcall v0();
@@ -715552,7 +714334,7 @@ void* Obj::sub_006560E0(int x,int) {
   if(a) {
    sub_005E1BB0(a->desc(x,desca));
    sub_005E1BB0(a->lock(x,locka,0,0));
-   FillLockInfo(desca,locka,out,1);
+   sub_00656630(desca,locka,out,1);
   }else if(b){
    sub_005E1BB0(b->desc(x,descb));
    sub_005E1BB0(b->lock(x,lockb,0,0));
@@ -716033,40 +714815,7 @@ Class_00656B90* Class_00656B90::sub_00656B90()
     return this;
 }
 
-// ============================================================================
-// [VERIFIED] pure3d::d3dVertexProgram::vfunc_00 (0x00656BB0, 10 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Keeps its first argument (the context, by the 2003 declaration) at +0x18.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00656BB0.cpp --va 0x00656BB0 --bin pc --match '?Setup@'
-// bin: pc
-// va: 0x00656BB0
-// what: Keeps its first argument (the context, by the 2003 declaration) at +0x18.
-// tool: the portal's starter code, named by claude-fable-5-2
-
-// pure3d::d3dVertexProgram::Setup (PC 0x00656BB0, 10 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void Setup(pure3d::d3dContext*, pure3d::d3dShader*)`). The argument and member types below are stand-ins read from
-// this function's own instructions, not that declaration's.
-
-namespace pure3d {
-
-class d3dVertexProgram
-{
-public:
-    virtual int Setup(int a1, int a2);
-    char m_pad04[0x14];
-    int m_Field18; // +0x18
-};
-
-int d3dVertexProgram::Setup(int a1, int a2)
-{
-    m_Field18 = a1;
-    return a1;
-}
-
-}
-
+// [TODO] 0x00656BB0 pure3d::d3dVertexProgram::vfunc_00 (10 B)
 // ============================================================================
 // [VERIFIED] sub_00656BC0 (0x00656BC0, 29 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -716110,37 +714859,7 @@ void Class_00656BC0::sub_00656BC0() {
     m_Field20->vtable->unk08(m_Field20);
 }
 
-// ============================================================================
-// [VERIFIED] sub_00656BE0 = Hash (0x00656BE0, 54 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: Hashes a vertex shader name: shift-and-add over its characters, folding the top four bits back in.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00656BE0.cpp --va 0x00656BE0 --bin pc
-// bin: pc
-// va: 0x00656BE0
-// what: Hashes a vertex shader name: shift-and-add over its characters, folding the top four bits back in.
-// unit: the 2003 engine's pure3d library; /G7 (the /G6 row gives other bytes)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `unsigned long __cdecl Hash(char const *)`.
-
-unsigned long Hash(const char* text)
-{
-    unsigned long hash = 0;
-    while (*text != 0)
-    {
-        hash = (hash << 4) + *text++;
-        unsigned long high = hash & 0xF0000000;
-        if (high != 0)
-        {
-            hash ^= high >> 24;
-            hash ^= high;
-        }
-    }
-    return hash;
-}
-
+// [TODO] 0x00656BE0 sub_00656BE0 = Hash (54 B)
 // ============================================================================
 // [VERIFIED] sub_00656C20 (0x00656C20, 37 B)
 // By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -716241,7 +714960,7 @@ void Class_00657270::sub_00657270()
 
 // ============================================================================
 // [VERIFIED] sub_006572A0 (0x006572A0, 1667 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Initializes twenty-four arrays of thirty-two records and registers a default group plus nineteen named configuration groups.
 // ============================================================================
 // bin: pc
@@ -716250,7 +714969,7 @@ void Class_00657270::sub_00657270()
 // tool: claude-haiku
 // how: read
 
-extern "C" unsigned int __cdecl Hash(const char *s);
+extern "C" unsigned int __cdecl sub_00656BE0(const char *s);
 extern "C" void __stdcall sub_00401A90(void *p, int a, int b, void *c);
 extern "C" void sub_00656B90();
 extern "C" char DAT_0072fc64, DAT_0076818c, DAT_0076817c, DAT_0076816c, DAT_00768160, DAT_0076814c, DAT_0076813c;
@@ -716292,7 +715011,7 @@ struct Class_006572A0 {
 #define GRP(S, C)                                                                                                      \
     {                                                                                                                  \
         int n = self->unk04;                                                                                           \
-        unsigned h = Hash(S);                                                                                          \
+        unsigned h = sub_00656BE0(S);                                                                                          \
         recs[n].unk08 = h;                                                                                             \
         recs[self->unk04].unk0c = (int)(C);                                                                            \
         recs[self->unk04].unk10 = 0;                                                                                   \
@@ -716310,7 +715029,7 @@ Class_006572A0 *Class_006572A0::sub_006572A0(int arg) {
     int z = 0;
     self->unk00 = arg;
     self->unk04 = z;
-    self->unk08 = Hash(&DAT_0072fc64);
+    self->unk08 = sub_00656BE0(&DAT_0072fc64);
     {
         int n = ((Unk_006572A0_Cnt *)this)->unk04;
         recs[n].unk0c = z;
@@ -716567,45 +715286,9 @@ int Class_00657990::sub_00657990()
     return sub_0043CE70(m_Field12C);
 }
 
+// [TODO] 0x006579D0 pure3d::d3dPrimStream::vfunc_00 (37 B)
 // ============================================================================
-// [VERIFIED] pure3d::d3dPrimStream::vfunc_00 (0x006579D0, 37 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Writes a position's three numbers where the stream's position pointer (+0x08) points, then calls the stream's own function 0x00657A00.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006579D0.cpp --va 0x006579D0 --bin pc --match '?Coord@'
-// bin: pc
-// va: 0x006579D0
-// what: Writes a position's three numbers where the stream's position pointer (+0x08) points, then calls the stream's own function 0x00657A00.
-// tool: claude-fable-5-2
-
-// pure3d::d3dPrimStream::Coord (PC 0x006579D0, 37 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void Coord(float, float, float)`). The argument and member types below are stand-ins read from
-// this function's own instructions, not that declaration's.
-
-namespace pure3d {
-
-class d3dPrimStream
-{
-public:
-    virtual void Coord(int a1, int a2, int a3);
-    void sub_00657A00();
-    char m_pad04[0x4];
-    int m_Field08; // +0x08
-};
-
-void d3dPrimStream::Coord(int a1, int a2, int a3)
-{
-    *(int*)m_Field08 = a1;
-    *(int*)(m_Field08 + 4) = a2;
-    *(int*)(m_Field08 + 8) = a3;
-    sub_00657A00();
-}
-
-}
-
-// ============================================================================
-// [VERIFIED] sub_00657A00 = pure3d::d3dBasePrimStream::NextVertex (0x00657A00, 124 B)
+// [VERIFIED] sub_00657A00 (0x00657A00, 124 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Advances a playback counter; at the end it copies the recent samples and signals completion, else moves pointers.
 // ============================================================================
@@ -716709,92 +715392,11 @@ int d3dPrimStream::Normal(int arg0, int arg1, int arg2) {
 
 } // namespace pure3d
 
-// ============================================================================
-// [VERIFIED] pure3d::d3dPrimStream::vfunc_04 (0x00657AA0, 17 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Writes a colour into the numbered slot of the stream's colour array (+0x10).
-// ============================================================================
-// bin: pc
-// va: 0x00657AA0
-// what: Writes a colour into the numbered slot of the stream's colour array (+0x10).
-// tool: claude-haiku
-// how: read
-// verify: python portal/verify.py reports/to_submit/pc_00657AA0.cpp --va 0x00657AA0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match '?Colour@' --size 17
-
-// origin-what: Writes a colour into the numbered slot of the stream's colour array (+0x10).
-// origin-tool: the portal's starter code, named by claude-fable-5-2
-
-// pure3d::d3dPrimStream::Colour (PC 0x00657AA0, 17 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void Colour(pddiColour, int)`). The argument and member types below are stand-ins read from
-// this function's own instructions, not that declaration's.
-
-namespace pure3d {
-
-class d3dPrimStream {
-  public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual int Colour(int a1, int a2);
-    char m_pad04[0xC];
-    int m_Field10; // +0x10
-};
-
-int d3dPrimStream::Colour(int arg0, int arg1) {
-    int result;
-
-    result = m_Field10;
-    *(int *)(m_Field10 + (arg1 * 4)) = arg0;
-    return result;
-}
-
-} // namespace pure3d
-
-// ============================================================================
-// [VERIFIED] pure3d::d3dPrimStream::vfunc_05 (0x00657AC0, 28 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Writes a pair of texture coordinates into the numbered slot of the stream's UV array (+0x14).
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00657AC0.cpp --va 0x00657AC0 --bin pc --match '?UV@'
-// bin: pc
-// va: 0x00657AC0
-// what: Writes a pair of texture coordinates into the numbered slot of the stream's UV array (+0x14).
-// tool: the portal's starter code, named by claude-fable-5-2
-
-// pure3d::d3dPrimStream::UV (PC 0x00657AC0, 28 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void UV(float, float, int)`). The argument and member types below are stand-ins read from
-// this function's own instructions, not that declaration's.
-
-namespace pure3d {
-
-class d3dPrimStream
-{
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual int UV(float a1, float a2, int a3);
-    char m_pad04[0x10];
-    int m_Field14; // +0x14
-};
-
-int d3dPrimStream::UV(float a1, float a2, int a3)
-{
-    *(float*)(m_Field14 + (a3 * 8)) = a1;
-    *(float*)(m_Field14 + (a3 * 8) + 4) = a2;
-    return a3;
-}
-
-}
-
+// [TODO] 0x00657AA0 pure3d::d3dPrimStream::vfunc_04 (17 B)
+// [TODO] 0x00657AC0 pure3d::d3dPrimStream::vfunc_05 (28 B)
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimStream::vfunc_14 (0x00657AE0, 42 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Copies a three-value vertex into a buffer, writes a second value, and advances the primitive stream to the next vertex.
 // ============================================================================
 // bin: pc
@@ -716806,7 +715408,7 @@ namespace pure3d {
 class d3dBasePrimStream
 {
 public:
-    void NextVertex();
+    void sub_00657A00();
 };
 
 }
@@ -716829,12 +715431,12 @@ void Class_00657AE0::sub_00657AE0(int a1, int a2)
     dst[1] = src[1];
     dst[2] = src[2];
     *m_Field10 = a2;
-    ((pure3d::d3dBasePrimStream*)this)->NextVertex();
+    ((pure3d::d3dBasePrimStream*)this)->sub_00657A00();
 }
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimStream::vfunc_13 (0x00657B10, 56 B)
-// By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Copies two three-value vertices into two buffers and advances the primitive stream to the next vertex.
 // ============================================================================
 // bin: pc
@@ -716854,7 +715456,7 @@ struct Unk_00657B10 {
 
 class d3dBasePrimStream {
   public:
-    void NextVertex();
+    void sub_00657A00();
 };
 
 class Class_00657B10 {
@@ -716879,14 +715481,14 @@ void Class_00657B10::sub_00657B10(int arg0, int arg1) {
     dst1->unk04 = src1->unk04;
     dst1->unk08 = src1->unk08;
 
-    ((d3dBasePrimStream *)this)->NextVertex();
+    ((d3dBasePrimStream *)this)->sub_00657A00();
 }
 
 } // namespace pure3d
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimStream::vfunc_12 (0x00657B50, 50 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // ============================================================================
 // bin: pc
 // va: 0x00657B50
@@ -716912,7 +715514,7 @@ class d3dPrimStream
 public:
     void vfunc_12(const Vector* position, const Vector2* uv);
     void vfunc_11(const Vector* position, unsigned int colour, const Vector2* uv);
-    void sub_00657A00();     // d3dBasePrimStream::NextVertex
+    void sub_00657A00();     // d3dBasePrimStream::sub_00657A00
     char m_pad00[0x8];
     Vector* m_Position;      // +0x08: where the vertex being written keeps each part
     int m_Field0C;
@@ -716931,7 +715533,7 @@ void d3dPrimStream::vfunc_12(const Vector* position, const Vector2* uv)
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimStream::vfunc_11 (0x00657B90, 59 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // ============================================================================
 // bin: pc
 // va: 0x00657B90
@@ -716957,7 +715559,7 @@ class d3dPrimStream
 public:
     void vfunc_12(const Vector* position, const Vector2* uv);
     void vfunc_11(const Vector* position, unsigned int colour, const Vector2* uv);
-    void sub_00657A00();     // d3dBasePrimStream::NextVertex
+    void sub_00657A00();     // d3dBasePrimStream::sub_00657A00
     char m_pad00[0x8];
     Vector* m_Position;      // +0x08: where the vertex being written keeps each part
     int m_Field0C;
@@ -716977,7 +715579,7 @@ void d3dPrimStream::vfunc_11(const Vector* position, unsigned int colour, const 
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimStream::vfunc_10 (0x00657BD0, 73 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Writes two vertex positions and a texture coordinate into the primitive stream, then advances to the next vertex.
 // ============================================================================
 // bin: pc
@@ -716991,7 +715593,7 @@ struct Vec2 { int u, v; };
 namespace pure3d {
     class d3dBasePrimStream {
     public:
-        void NextVertex();
+        void sub_00657A00();
         void sub_00657BD0(Vec3* v1, Vec3* v2, Vec2* v3);
         char m_pad00[0x8];
         Vec3* m_Field08; // +0x08
@@ -717012,7 +715614,7 @@ void pure3d::d3dBasePrimStream::sub_00657BD0(Vec3* v1, Vec3* v2, Vec2* v3)
     ptr2->y = v2->y;
     ptr2->z = v2->z;
     *m_Field14 = *v3;
-    NextVertex();
+    sub_00657A00();
 }
 
 // [TODO] 0x00657C20 sub_00657C20 (271 B)
@@ -719793,7 +718395,7 @@ extern "C" int __fastcall sub_00658F70(unsigned char* self, int unused, int idx,
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_112 (0x00658FD0, 136 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Builds a scaled identity matrix, multiplies it into a table slot, then calls a virtual notification hook.
 // ============================================================================
 // bin: pc
@@ -719808,7 +718410,7 @@ namespace math {
     class Matrix {
     public:
         float m[16];
-        void Identity();
+        void sub_006608C0();
     };
 }
 
@@ -719848,7 +718450,7 @@ public:
 
 void T::sub_00658FD0(int a1, float a2, float a3, float a4) {
     math::Matrix A;
-    A.Identity();
+    A.sub_006608C0();
     A.m[0] = a2;
     A.m[5] = a3;
     A.m[10] = a4;
@@ -726721,136 +725323,7 @@ int d3dContext::vfunc_81()
 
 }
 
-// ============================================================================
-// [VERIFIED] pure3d::pddiBaseContext::vfunc_82 (0x00659CB0, 42 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Stores the three stencil operations in the context's state block (+0x15C: +0x18, +0x1C, +0x20).
-// ============================================================================
-// bin: pc
-// va: 0x00659CB0
-// what: Stores the three stencil operations in the context's state block (+0x15C: +0x18, +0x1C, +0x20).
-// tool: claude-haiku
-// how: read
-// verify: python portal/verify.py reports/to_submit/pc_00659CB0.cpp --va 0x00659CB0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match '?SetStencilOp@' --size 42
-
-// origin-what: Stores the three stencil operations in the context's state block (+0x15C: +0x18, +0x1C, +0x20).
-// origin-tool: the portal's starter code, named by claude-fable-5-2
-
-// pure3d::pddiBaseContext::SetStencilOp (PC 0x00659CB0, 42 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void SetStencilOp(pddiStencilOp, pddiStencilOp, pddiStencilOp)`). The argument and member types below are stand-ins read from
-// this function's own instructions, not that declaration's.
-
-namespace pure3d {
-
-struct Unk_00659CB0 {
-    char pad_00[0x18]; /* off 0x0 */
-    int unk18;         /* off 0x18 */
-    int unk1C;         /* off 0x1C */
-    int unk20;         /* off 0x20 */
-};
-
-class pddiBaseContext {
-  public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17();
-    virtual void vfunc_18();
-    virtual void vfunc_19();
-    virtual void vfunc_20();
-    virtual void vfunc_21();
-    virtual void vfunc_22();
-    virtual void vfunc_23();
-    virtual void vfunc_24();
-    virtual void vfunc_25();
-    virtual void vfunc_26();
-    virtual void vfunc_27();
-    virtual void vfunc_28();
-    virtual void vfunc_29();
-    virtual void vfunc_30();
-    virtual void vfunc_31();
-    virtual void vfunc_32();
-    virtual void vfunc_33();
-    virtual void vfunc_34();
-    virtual void vfunc_35();
-    virtual void vfunc_36();
-    virtual void vfunc_37();
-    virtual void vfunc_38();
-    virtual void vfunc_39();
-    virtual void vfunc_40();
-    virtual void vfunc_41();
-    virtual void vfunc_42();
-    virtual void vfunc_43();
-    virtual void vfunc_44();
-    virtual void vfunc_45();
-    virtual void vfunc_46();
-    virtual void vfunc_47();
-    virtual void vfunc_48();
-    virtual void vfunc_49();
-    virtual void vfunc_50();
-    virtual void vfunc_51();
-    virtual void vfunc_52();
-    virtual void vfunc_53();
-    virtual void vfunc_54();
-    virtual void vfunc_55();
-    virtual void vfunc_56();
-    virtual void vfunc_57();
-    virtual void vfunc_58();
-    virtual void vfunc_59();
-    virtual void vfunc_60();
-    virtual void vfunc_61();
-    virtual void vfunc_62();
-    virtual void vfunc_63();
-    virtual void vfunc_64();
-    virtual void vfunc_65();
-    virtual void vfunc_66();
-    virtual void vfunc_67();
-    virtual void vfunc_68();
-    virtual void vfunc_69();
-    virtual void vfunc_70();
-    virtual void vfunc_71();
-    virtual void vfunc_72();
-    virtual void vfunc_73();
-    virtual void vfunc_74();
-    virtual void vfunc_75();
-    virtual void vfunc_76();
-    virtual void vfunc_77();
-    virtual void vfunc_78();
-    virtual void vfunc_79();
-    virtual void vfunc_80();
-    virtual void vfunc_81();
-    virtual int SetStencilOp(int a1, int a2, int a3);
-    char m_pad04[0x158];
-    int m_Field15C; // +0x15C
-};
-
-int pddiBaseContext::SetStencilOp(int arg0, int arg1, int arg2) {
-    int result;
-
-    ((Unk_00659CB0 *)m_Field15C)->unk18 = arg0;
-    ((Unk_00659CB0 *)m_Field15C)->unk1C = arg1;
-    result = m_Field15C;
-    ((Unk_00659CB0 *)m_Field15C)->unk20 = arg2;
-    return result;
-}
-
-} // namespace pure3d
-
+// [TODO] 0x00659CB0 pure3d::pddiBaseContext::vfunc_82 (42 B)
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_83 (0x00659CE0, 48 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -728113,7 +726586,7 @@ bool d3dContext::vfunc_97()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00659E50 = pddiMemRegAlloc (0x00659E50, 25 B)
+// [VERIFIED] sub_00659E50 (0x00659E50, 25 B)
 // By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -728144,7 +726617,7 @@ void __cdecl sub_00659E50(int a1, int a2) {
 }
 
 // ============================================================================
-// [VERIFIED] sub_00659E70 = pddiMemRegFree (0x00659E70, 21 B)
+// [VERIFIED] sub_00659E70 (0x00659E70, 21 B)
 // By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -728217,75 +726690,8 @@ int pddiDevice::vfunc_14(int a1)
 
 }
 
-// ============================================================================
-// [VERIFIED] pure3d::pddiBaseContext::vfunc_100 (0x00659EA0, 24 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: Base context: returns the one extension object it has (the global at 0x007F04FC) for extension 0x100, else null.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00659EA0.cpp --va 0x00659EA0 --bin pc
-// bin: pc
-// va: 0x00659EA0
-// what: Base context: returns the one extension object it has (the global at 0x007F04FC) for extension 0x100, else null.
-// unit: the 2003 engine's pure3d library
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `virtual pddiExtension * __thiscall pddiBaseContext::GetExtension(unsigned int)`.
-
-extern "C" char DAT_007F04FC[];
-
-namespace pure3d {
-class pddiExtension;
-class pddiBaseContext
-{
-public:
-    virtual pddiExtension* GetExtension(unsigned int extension);
-};
-
-pddiExtension* pddiBaseContext::GetExtension(unsigned int extension)
-{
-    switch (extension)
-    {
-    case 0x100:
-        return (pddiExtension*)DAT_007F04FC;
-    }
-    return 0;
-}
-}
-
-// ============================================================================
-// [VERIFIED] pure3d::pddiBaseContext::vfunc_101 (0x00659EC0, 14 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Base context: says whether an extension is supported; only extension 0x100 is.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00659EC0.cpp --va 0x00659EC0 --bin pc
-// bin: pc
-// va: 0x00659EC0
-// what: Base context: says whether an extension is supported; only extension 0x100 is.
-// unit: the 2003 engine's pure3d library; /G6 per the pack
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `virtual bool __thiscall pddiBaseContext::VerifyExtension(unsigned int)`.
-
-namespace pure3d {
-class pddiBaseContext
-{
-public:
-    virtual bool VerifyExtension(unsigned int extension);
-};
-
-bool pddiBaseContext::VerifyExtension(unsigned int extension)
-{
-    switch (extension)
-    {
-    case 0x100:
-        return true;
-    }
-    return false;
-}
-}
-
+// [TODO] 0x00659EA0 pure3d::pddiBaseContext::vfunc_100 (24 B)
+// [TODO] 0x00659EC0 pure3d::pddiBaseContext::vfunc_101 (14 B)
 // ============================================================================
 // [VERIFIED] sub_00659ED0 = pure3d::pddiMatrixStack::~pddiMatrixStack (0x00659ED0, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -729861,7 +728267,7 @@ pddiBaseContext* pddiBaseContext::vfunc_03(int a1)
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_121 (0x0065A430, 515 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Allocates five matrix arrays containing 32, 2, 2, 2, and 2 elements and initializes every matrix to identity.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0065A430.cpp --va 0x0065A430 --bin pc --match sub_0065A430@Self
@@ -729877,7 +728283,7 @@ extern "C" char DAT_00768638;
 
 namespace math {
 struct Matrix {
-  void Identity();
+  void sub_006608C0();
 };
 }
 
@@ -729898,7 +728304,7 @@ __forceinline Arr* MakeArr(int count, unsigned size) {
     p->count = count;
     p->vt = (void*)&DAT_00768638;
     for (int i = 0, off = 0; i < p->count; ++i, off += 0x40)
-      ((math::Matrix*)((char*)p->data + off))->Identity();
+      ((math::Matrix*)((char*)p->data + off))->sub_006608C0();
     r = p;
   } else {
     r = 0;
@@ -730142,53 +728548,7 @@ template <> pure3d::pddiStack<pure3d::pddiRenderState>* pure3d::pddiStack<pure3d
     return this;
 }
 
-// ============================================================================
-// [VERIFIED] sub_0065A7A0 (0x0065A7A0, 84 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: State stack push: moves the top up one and copies the old top state into the new slot.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0065A7A0.cpp --va 0x0065A7A0 --bin pc --match '?Push@?$pddiStack@' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
-// bin: pc
-// va: 0x0065A7A0
-// what: State stack push: moves the top up one and copies the old top state into the new slot.
-// unit: the engine's pure3d library; the 2003 engine's build of this function has the same bytes
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-fable-5-2
-
-// hnr-src-2003: the 2003 engine declares this function as `void pddiStack<pddiRenderState>::Push()`.
-
-struct pddiRenderState
-{
-    virtual ~pddiRenderState();
-    int cullMode;
-    bool alphaTest;
-    int compareMode;
-    bool zWrite;
-    int zCompare;
-    bool flagA;
-    bool flagB;
-    bool flagC;
-    bool flagD;
-};
-
-template <class T> class pddiStack
-{
-public:
-    virtual ~pddiStack();
-    void Push();
-    int size;
-    int top;
-    T* stack;
-};
-
-template <class T> void pddiStack<T>::Push()
-{
-    top++;
-    stack[top] = stack[top - 1];
-}
-
-template void pddiStack<pddiRenderState>::Push();
-
+// [TODO] 0x0065A7A0 sub_0065A7A0 (84 B)
 // ============================================================================
 // [VERIFIED] sub_0065A800 (0x0065A800, 131 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -730627,7 +728987,7 @@ extern "C" int __fastcall sub_0065AA00(char *value, int unused) {
 // [TODO] 0x0065AB20 pure3d::d3dContext::vfunc_98 (409 B)
 // ============================================================================
 // [VERIFIED] sub_0065ACC0 = pure3d::pddiBaseContext::pddiBaseContext (0x0065ACC0, 298 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Constructs a graphics context, holds two references, initializes matrices and resource pools, clears state, and creates its helper object.
 // ============================================================================
 // bin: pc
@@ -730640,15 +729000,15 @@ extern "C" int __fastcall sub_0065AA00(char *value, int unused) {
 extern "C" void* __cdecl memcpy(void*,const void*,unsigned);
 extern "C" void* __cdecl memset(void*,int,unsigned);
 extern "C" char DAT_007683FC[];
-namespace pure3d {struct pddiObject{char p[12];pddiObject();};}
-namespace math{struct Matrix{float data[16];void Identity();};}
+namespace pure3d {struct Class_0065C9B0{char p[12];Class_0065C9B0();};}
+namespace math{struct Matrix{float data[16];void sub_006608C0();};}
 extern "C" math::Matrix DAT_007F1BF0;
 struct Ref{virtual void add();};
 struct Obj;
 struct Class_006ECD80{int p;Class_006ECD80(Obj*) throw();};
 extern "C" void* OperatorNew(unsigned);
 inline void* operator new(unsigned n){return OperatorNew(n);}
-struct Obj:pure3d::pddiObject{
+struct Obj:pure3d::Class_0065C9B0{
  math::Matrix a,b;char p8c[0x40];math::Matrix c;int p10c;Ref* first,*second;
  int array[18];char p160[0x30];int f190,f194;char p198[0x38];int f1d0[12];Class_006ECD80* cell;unsigned char f204,f205;short p206;int f208;unsigned char f20c,f20d;short p20e;int f210;
  void sub_0065A430();void sub_0065AA00();void sub_00658C80();Obj(Ref*,Ref*);
@@ -730663,7 +729023,7 @@ Obj::Obj(Ref*x,Ref*y){
  cell=new Class_006ECD80(this);
  f190=0;f194=0;
  f1d0[0]=0;f1d0[1]=0;f1d0[2]=0;f1d0[3]=0;f1d0[4]=0;f1d0[5]=0;f1d0[6]=0;f1d0[7]=0;f1d0[8]=0;f1d0[9]=0;f1d0[10]=0;f1d0[11]=0;
- sub_00658C80();f208=0;c.Identity();
+ sub_00658C80();f208=0;c.sub_006608C0();
 }
 
 // ============================================================================
@@ -730698,7 +729058,7 @@ int d3dFBEffectsShader::vfunc_04()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0065AE00 = choreo::Transition::SetMaxCurrentAcceleration (0x0065AE00, 13 B)
+// [VERIFIED] sub_0065AE00 (0x0065AE00, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000B8760 (0x000B8760), which was matched first;
@@ -730722,7 +729082,7 @@ int Class_0065AE00::sub_0065AE00(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0065AE10 = choreo::Transition::SetMinDesiredVelocity (0x0065AE10, 13 B)
+// [VERIFIED] sub_0065AE10 (0x0065AE10, 13 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000F78E0 (Proto 0x000F78E0), which was matched first;
@@ -732340,7 +730700,7 @@ int __cdecl sub_0065B660(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0065B670 = pure3d::d3dLayeredShader::SetTexBlendMode (0x0065B670, 17 B)
+// [VERIFIED] sub_0065B670 (0x0065B670, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Stores in the byte at +0x91 whether its argument differs from 0.
 // ============================================================================
@@ -732365,7 +730725,7 @@ void Class_0065B670::sub_0065B670(int value)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0065B690 = pure3d::d3dLayeredShader::EnableCBV2Layers (0x0065B690, 17 B)
+// [VERIFIED] sub_0065B690 (0x0065B690, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Stores in the byte at +0x92 whether its argument differs from 0.
 // ============================================================================
@@ -733409,7 +731769,7 @@ d3dSimpleShader* d3dSimpleShader::vfunc_03(int a1)
 // [TODO] 0x0065BE70 pure3d::d3dSimpleShader::vfunc_15 (1295 B)
 // [TODO] 0x0065C380 pure3d::d3dSimpleShader::vfunc_25 (1575 B)
 // ============================================================================
-// [VERIFIED] sub_0065C9B0 = pure3d::pddiObject::pddiObject (0x0065C9B0, 23 B)
+// [VERIFIED] sub_0065C9B0 (0x0065C9B0, 23 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00264470 (Proto 0x00264470), which was matched first;
@@ -739756,7 +738116,7 @@ void State::sub_0065F0A0() {
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtWin32Control::vfunc_21 (0x0065F190, 493 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Configures render flags and uploads five four-component parameters using global vectors, weighted color brightness, and a transformed origin.
 // ============================================================================
 // bin: pc
@@ -739778,7 +738138,7 @@ struct Unk_0065F190_2 {
  float unk0C; /* off 0xC */
 };
 typedef Unk_0065F190 Vec4;
-namespace math { struct Matrix { void Transform(const Vec4&,Vec4*); }; }
+namespace math { struct Matrix { void sub_00661150(const Vec4&,Vec4*); }; }
 struct Obj;
 struct VT { void* p[94]; void (__stdcall *set)(Obj*,int,const Vec4*,int); };
 struct Obj { VT*vt; };
@@ -739820,7 +738180,7 @@ void Self::sub_0065F190(){
  origin.unk08=0;
  origin.unk0C=1;
  Unk_0065F190 out;
- entity->get()->Transform(origin,&out);
+ entity->get()->sub_00661150(origin,&out);
  obj->vt->set(obj,0x48,&out,1);
  Unk_0065F190 d;
  d.unk00=3600.0f;
@@ -740537,7 +738897,7 @@ void Class_00660640::sub_00660640()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00660680 = math::Vector::Normalize (0x00660680, 65 B)
+// [VERIFIED] sub_00660680 (0x00660680, 65 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002441B0 (0x002441B0), which was matched first;
@@ -740578,11 +738938,11 @@ void Vector3::SetNormalised(const Vector3& v)
 
 // ============================================================================
 // [VERIFIED] sub_006606D0 (0x006606D0, 48 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // ============================================================================
 // Same machine code as sub_00244200 (0x00244200), which was matched first;
 // its addresses and names were swapped for this function's.
-// bin: xb
+// bin: pc
 // va: 0x006606D0
 // what: Transforms this vector by a matrix as a point (rotation part and translation).
 // tool: Claude (from the bytes)
@@ -740598,7 +738958,7 @@ class Matrix;
 class Vector3
 {
 public:
-    void Transform(const Matrix& matrix);
+    void sub_00661150(const Matrix& matrix);
     float x, y, z;
 };
 
@@ -740610,7 +738970,7 @@ public:
     float m[4][4];
 };
 
-void Vector3::Transform(const Matrix& matrix)
+void Vector3::sub_00661150(const Matrix& matrix)
 {
     Vector3 result;
     matrix.sub_006610F0(*this, result);
@@ -740645,11 +739005,11 @@ void Class_00660700::sub_00660700(int a1, int a2)
 
 // ============================================================================
 // [VERIFIED] sub_00660720 (0x00660720, 48 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // ============================================================================
 // Same machine code as sub_00244200 (0x00244200), which was matched first;
 // its addresses and names were swapped for this function's.
-// bin: xb
+// bin: pc
 // va: 0x00660720
 // what: Transforms this vector by a matrix as a point (rotation part and translation).
 // tool: Claude (from the bytes)
@@ -740665,7 +739025,7 @@ class Matrix;
 class Vector3
 {
 public:
-    void Transform(const Matrix& matrix);
+    void sub_00661150(const Matrix& matrix);
     float x, y, z;
 };
 
@@ -740677,7 +739037,7 @@ public:
     float m[4][4];
 };
 
-void Vector3::Transform(const Matrix& matrix)
+void Vector3::sub_00661150(const Matrix& matrix)
 {
     Vector3 result;
     matrix.sub_00661260(*this, result);
@@ -740807,7 +739167,7 @@ bool Vector3::sub_006607E0() const
 }
 
 // ============================================================================
-// [VERIFIED] sub_00660840 = math::Matrix::Matrix (0x00660840, 116 B)
+// [VERIFIED] sub_00660840 (0x00660840, 116 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00200340 (Proto 0x00200340), which was matched first;
@@ -740860,7 +739220,7 @@ Class_00660840* Class_00660840::sub_00660840(int a1, int a2, int a3, int a4, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_006608C0 = math::Matrix::Identity (0x006608C0, 55 B)
+// [VERIFIED] sub_006608C0 (0x006608C0, 55 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002003C0 (Proto 0x002003C0), which was matched first;
@@ -740954,7 +739314,7 @@ int Class_00660900::sub_00660900()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00660930 = math::Matrix::IdentityTranslation (0x00660930, 12 B)
+// [VERIFIED] sub_00660930 (0x00660930, 12 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00200430 (Proto 0x00200430), which was matched first;
@@ -740982,7 +739342,7 @@ int Class_00660930::sub_00660930()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00660940 = math::Matrix::IdentityProjection (0x00660940, 19 B)
+// [VERIFIED] sub_00660940 (0x00660940, 19 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00200440 (Proto 0x00200440), which was matched first;
@@ -741015,7 +739375,7 @@ int Class_00660940::sub_00660940()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00660960 = math::Matrix::FillRotation (0x00660960, 13 B)
+// [VERIFIED] sub_00660960 (0x00660960, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00242F50 (0x00242F50), which was matched first;
@@ -741042,7 +739402,7 @@ void Class_00660960::sub_00660960(Target_00660960* target)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00660970 = math::Matrix::FillRotateX (0x00660970, 90 B)
+// [VERIFIED] sub_00660970 (0x00660970, 90 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -741092,7 +739452,7 @@ void math::Matrix::sub_00660970(float angle)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006609D0 = math::Matrix::FillRotateY (0x006609D0, 90 B)
+// [VERIFIED] sub_006609D0 (0x006609D0, 90 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -741142,7 +739502,7 @@ void math::Matrix::sub_006609D0(float angle)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00660A30 = math::Matrix::FillRotateZ (0x00660A30, 90 B)
+// [VERIFIED] sub_00660A30 (0x00660A30, 90 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -741192,7 +739552,7 @@ void math::Matrix::sub_00660A30(float angle)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00660A90 = math::Matrix::FillRotateXYZ (0x00660A90, 251 B)
+// [VERIFIED] sub_00660A90 (0x00660A90, 251 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -741310,7 +739670,7 @@ void math::Matrix::sub_00660B90(float a, float b, float c)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00660C90 = math::Matrix::FillTranslate (0x00660C90, 24 B)
+// [VERIFIED] sub_00660C90 (0x00660C90, 24 B)
 // By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -741586,12 +739946,12 @@ void Matrix::TransformPoint(const Vector3& in, Vector3& out) const
 }
 
 // ============================================================================
-// [VERIFIED] sub_00661150 = math::Matrix::Transform (0x00661150, 147 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// [VERIFIED] sub_00661150 (0x00661150, 147 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // ============================================================================
 // Same machine code as sub_00243630 (0x00243630), which was matched first;
 // its addresses and names were swapped for this function's.
-// bin: xb
+// bin: pc
 // va: 0x00661150
 // what: Multiplies a four-number vector by the matrix and writes the result.
 // tool: Claude Opus 5.5 (from the bytes, with the examiner's roles)
@@ -741679,7 +740039,7 @@ void Matrix::sub_006611F0(Vector4& in, Vector4& out) const
 }
 
 // ============================================================================
-// [VERIFIED] sub_00661260 = math::Matrix::RotateVector (0x00661260, 83 B)
+// [VERIFIED] sub_00661260 (0x00661260, 83 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00243740 (0x00243740), which was matched first;
@@ -741833,7 +740193,7 @@ void Matrix::SetProduct(const Matrix& a, const Matrix& b)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006616D0 = math::Matrix::FillRotation (0x006616D0, 296 B)
+// [VERIFIED] sub_006616D0 (0x006616D0, 296 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -742104,44 +740464,7 @@ void sub_00662360(Quaternion* out, const Quaternion& a, const Quaternion& b)
     out->w = w;
 }
 
-// ============================================================================
-// [VERIFIED] sub_00662400 = math::Quaternion::Normalize (0x00662400, 78 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Scales a quaternion to unit length: divides each of its four parts by the root of their sum of squares.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00662400.cpp --va 0x00662400 --bin pc
-// bin: pc
-// va: 0x00662400
-// what: Scales a quaternion to unit length: divides each of its four parts by the root of their sum of squares.
-// unit: the 2003 engine's radmath library; same text under both PC rows
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `void __thiscall RadicalMathLibrary::Quaternion::Normalize(void)`.
-
-#include <math.h>
-
-namespace math {
-class Quaternion
-{
-public:
-    float x;
-    float y;
-    float z;
-    float w;
-    void Normalize();
-};
-
-void Quaternion::Normalize()
-{
-    float scale = 1.0f / (float)sqrt(x * x + y * y + z * z + w * w);
-    x *= scale;
-    y *= scale;
-    z *= scale;
-    w *= scale;
-}
-}
-
+// [TODO] 0x00662400 sub_00662400 = math::Quaternion::Normalize (78 B)
 // ============================================================================
 // [VERIFIED] sub_00662450 (0x00662450, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -743252,8 +741575,8 @@ void Self::sub_00666CA0(int type,const Vector4* a1, const Vector4* a2, const Vec
 }
 
 // ============================================================================
-// [VERIFIED] sub_00666E10 = math::Spline::Evaluate (0x00666E10, 157 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// [VERIFIED] sub_00666E10 (0x00666E10, 157 B)
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Evaluates a cubic curve at a parameter clamped between zero and one.
 // ============================================================================
 // bin: pc
@@ -743269,7 +741592,7 @@ struct Matrix{float m[16];};
 struct Vector4{
  float x,y,z,w;
  Vector4(float a,float b,float c,float d):x(a),y(b),z(c),w(d){}
- void Transform(const Matrix&);
+ void sub_00668090(const Matrix&);
 };
 struct Spline{
  Matrix matrix;mutable Vector4 v;
@@ -743280,7 +741603,7 @@ Vector Spline::sub_00666E10(float parameter)const{
  if(t<DAT_0072F994)t=DAT_0072F994;
  else if(t>DAT_00763FFC)t=DAT_00763FFC;
  v=Vector4(1,t,t*t,t*t*t);
- v.Transform(matrix);
+ v.sub_00668090(matrix);
  return *(Vector*)&v;
 }
 }
@@ -743447,7 +741770,7 @@ int Class_00667060::sub_00667060(int a1) {
 // [TODO] 0x006670A0 sub_006670A0 (147 B)
 // ============================================================================
 // [VERIFIED] sub_00667140 (0x00667140, 99 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Transforms a plane's normal and a point on the plane, then recomputes its signed offset.
 // ============================================================================
 // bin: pc
@@ -743458,10 +741781,10 @@ int Class_00667060::sub_00667060(int a1) {
 
 struct V3 { float x,y,z; };
 struct Plane;
-namespace math { struct Matrix { float m[16]; void RotateVector(Plane*,Plane*); }; }
+namespace math { struct Matrix { float m[16]; void sub_00661260(Plane*,Plane*); }; }
 struct Plane { float x,y,z,w; void sub_00667140(math::Matrix*,Plane*); };
 void Plane::sub_00667140(math::Matrix* m,Plane* p) {
- m->RotateVector(p,this);
+ m->sub_00661260(p,this);
  float s=-p->w;
  V3 v;
  v.x=s*x; v.y=s*y; v.z=s*z;
@@ -743489,7 +741812,7 @@ bool Self::sub_006671B0(float*p,float*q,float*out){float t=(p[2]*z+p[1]*y)+p[0]*
 
 // [TODO] 0x00667240 sub_00667240 (156 B)
 // ============================================================================
-// [VERIFIED] sub_006672E0 = math::Plane::Transform (0x006672E0, 14 B)
+// [VERIFIED] sub_006672E0 (0x006672E0, 14 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00232AA0 (Proto 0x00232AA0), which was matched first;
@@ -743578,48 +741901,7 @@ extern "C" bool __cdecl sub_00667FD0(const Capsule*a,const Box*b){
  return sub_00667850(&dir,&extent,&local,a->scale);
 }
 
-// ============================================================================
-// [VERIFIED] sub_00668090 = math::Vector4::Transform (0x00668090, 55 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Transforms a four-part vector in place by a matrix, through the matrix helper at 0x00661150 and a temporary.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00668090.cpp --va 0x00668090 --bin pc
-// bin: pc
-// va: 0x00668090
-// what: Transforms a four-part vector in place by a matrix, through the matrix helper at 0x00661150 and a temporary.
-// unit: the 2003 engine's radmath library; same text under both PC rows
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `void __thiscall RadicalMathLibrary::Vector4::Transform(RadicalMathLibrary::Matrix const &)`.
-
-namespace math {
-class Matrix;
-
-class Vector4
-{
-public:
-    float x;
-    float y;
-    float z;
-    float w;
-    void Transform(const Matrix& m);
-};
-
-class Matrix
-{
-public:
-    void sub_00661150(const Vector4& in, Vector4* out) const;
-};
-
-void Vector4::Transform(const Matrix& m)
-{
-    Vector4 result;
-    m.sub_00661150(*this, &result);
-    *this = result;
-}
-}
-
+// [TODO] 0x00668090 sub_00668090 = math::Vector4::Transform (55 B)
 // [TODO] 0x006680D0 sub_006680D0 (99 B)
 // ============================================================================
 // [VERIFIED] sub_00668140 (0x00668140, 56 B)
@@ -743710,7 +741992,7 @@ extern "C" bool sub_00668180(void* input,char* out, int cap) {
 
 // ============================================================================
 // [VERIFIED] sub_00668270 (0x00668270, 61 B)
-// By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: NoahBPeterson | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // ============================================================================
 // bin: pc
 // va: 0x00668270
@@ -743729,7 +742011,7 @@ extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
 class Class_00668270 {
   public:
     int sub_00668270();
-    int sub_006E94F0(); // PtrHashTable::RawIterator::PtrNext
+    int sub_006E94F0(); // sub_006E94F0
 };
 
 int Class_00668270::sub_00668270() {
@@ -743742,7 +742024,7 @@ int Class_00668270::sub_00668270() {
 
 // ============================================================================
 // [VERIFIED] sub_006682B0 (0x006682B0, 184 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Iterates type-matching entries in a pointer hash table and extracts each entry's runtime type name into a temporary buffer.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_006682B0.cpp --va 0x006682B0 --bin pc --match sub_006682B0
@@ -743760,15 +742042,15 @@ extern "C" void __cdecl sub_00668180(void* item, char* buffer, int size);
 struct PtrHashTable {struct RawIterator {
     int m_f0,m_f4;
     void sub_006E94D0(int key);
-    void* PtrFirst();
-    void* PtrNext();
+    void* sub_006E9650();
+    void* sub_006E94F0();
 };};
 struct Table:PtrHashTable::RawIterator
 {
     void* m_table;
     void* sub_00668270();
-    __forceinline void* next(){void*p=PtrNext();while(p&&!sub_007027CC(p,0,DAT_007B8D8C,DAT_007B9190,0))p=PtrNext();return p;}
-    __forceinline void* first(){void*p=PtrFirst();if(sub_007027CC(p,0,DAT_007B8D8C,DAT_007B9190,0))return p;return sub_00668270();}
+    __forceinline void* next(){void*p=sub_006E94F0();while(p&&!sub_007027CC(p,0,DAT_007B8D8C,DAT_007B9190,0))p=sub_006E94F0();return p;}
+    __forceinline void* first(){void*p=sub_006E9650();if(sub_007027CC(p,0,DAT_007B8D8C,DAT_007B9190,0))return p;return sub_00668270();}
 };
 
 struct Arg
@@ -743814,55 +742096,8 @@ Class_00668370* Class_00668370::sub_00668370(int a1)
     return this;
 }
 
-// ============================================================================
-// [VERIFIED] sub_00668380 (0x00668380, 18 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: std::map<void*, unsigned> const_iterator ==: true when both point at the same tree node.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00668380.cpp --va 0x00668380 --bin pc --match '??8const_iterator@' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
-// bin: pc
-// va: 0x00668380
-// what: std::map<void*, unsigned> const_iterator ==: true when both point at the same tree node.
-// unit: the engine's radcore (the compiler's own <map>) library; the 2003 engine's build of this function has the same bytes
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-fable-5-2
-
-// hnr-src-2003: the 2003 engine declares this function as `bool std::map<void*, unsigned int>::const_iterator::operator==(const const_iterator&) const`.
-
-#include <map>
-
-typedef std::map<void*, unsigned int> PointerMap;
-
-bool Same(const PointerMap::const_iterator& a, const PointerMap::const_iterator& b);
-bool (PointerMap::const_iterator::*g_Equal)(const PointerMap::const_iterator&) const = &PointerMap::const_iterator::operator==;
-
-// ============================================================================
-// [VERIFIED] sub_006683A0 (0x006683A0, 15 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: MapElement less-than: orders two map elements by their keys (here pointers).
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006683A0.cpp --va 0x006683A0 --bin pc --match '??M?$MapElement@'
-// bin: pc
-// va: 0x006683A0
-// what: MapElement less-than: orders two map elements by their keys (here pointers).
-// unit: the engine's sim library; the 2003 engine's build of this function has the same bytes
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-fable-5-2
-
-// hnr-src-2003: the 2003 engine declares this function as `bool MapElement<sim::CollisionObject*, DynaPhysDSG*>::operator<(const MapElement&) const`.
-
-namespace sim { class CollisionObject; }
-class DynaPhysDSG;
-
-template <class K, class V> struct MapElement
-{
-    K first;
-    V second;
-    bool operator<(const MapElement& other) const { return first < other.first; }
-};
-
-template struct MapElement<sim::CollisionObject*, DynaPhysDSG*>;
-
+// [TODO] 0x00668380 sub_00668380 (18 B)
+// [TODO] 0x006683A0 sub_006683A0 (15 B)
 // ============================================================================
 // [VERIFIED] sub_006683B0 (0x006683B0, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -745006,7 +743241,7 @@ Class_00669680* Class_00669680::sub_00669680() {
 
 // ============================================================================
 // [VERIFIED] sub_00669710 (0x00669710, 72 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: If a dirty flag is set, rebuilds a matrix for each quaternion and marks the result ready.
 // ============================================================================
 // bin: pc
@@ -745016,7 +743251,7 @@ Class_00669680* Class_00669680::sub_00669680() {
 namespace math {
 struct Quaternion
 {
-    void ConvertToMatrix(void* m);
+    void sub_006626E0(void* m);
 };
 }
 
@@ -745041,7 +743276,7 @@ void Class_00669710::sub_00669710(int a1)
         unsigned int i = 0;
         if (m_Count1C > 0) {
             do {
-                ((math::Quaternion*)(m_Quats14 + i * 0x10))->ConvertToMatrix(m_Mats24 + i * 0x40);
+                ((math::Quaternion*)(m_Quats14 + i * 0x10))->sub_006626E0(m_Mats24 + i * 0x40);
                 i++;
             } while (i < m_Count1C);
         }
@@ -749994,7 +748229,7 @@ float __stdcall sub_0066BF20(P_0066BF20* a, float t, P_0066BF20* b) {
 
 // ============================================================================
 // [VERIFIED] sub_0066BF90 = pure3d::HeadTrackingLayer::HeadTrackingLayer (0x0066BF90, 159 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Initializes state and direction defaults, clears counters and flags, installs its type table, and sets its matrix to identity.
 // ============================================================================
 // bin: pc
@@ -750007,7 +748242,7 @@ extern "C" void _ReadWriteBarrier();
 namespace math {
 class Matrix {
   public:
-    void Identity();
+    void sub_006608C0();
 };
 } // namespace math
 
@@ -750099,7 +748334,7 @@ sub_0066BF90::sub_0066BF90() {
     o->unk6C = 0xbf800000;
     o->unk64 = 0;
     o->unk68 = 0;
-    m_c0.Identity();
+    m_c0.sub_006608C0();
 }
 
 // [TODO] 0x0066C030 sub_0066C030 (100 B)
@@ -752163,7 +750398,7 @@ int Class_0066DED0::sub_0066DED0(int arg0, int arg1) {
 }
 
 // ============================================================================
-// [VERIFIED] sub_0066DF10 = pure3d::Expression::GetIndex (0x0066DF10, 13 B)
+// [VERIFIED] sub_0066DF10 (0x0066DF10, 13 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00226D40 (Proto 0x00226D40), which was matched first;
@@ -757673,7 +755908,7 @@ void Class_00673C10::sub_00673C10()
 
 // ============================================================================
 // [VERIFIED] sub_00673C30 (0x00673C30, 68 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00673C30.cpp --va 0x00673C30 --bin pc --match '??0FeHardCodedString'
 // bin: pc
@@ -757687,7 +755922,7 @@ void Class_00673C10::sub_00673C10()
 extern "C" void* __cdecl OperatorNew(unsigned int size);
 
 namespace p3d {
-int AsciiToUnicode(const char* from, unsigned short* to, int count);
+int sub_006763A0(const char* from, unsigned short* to, int count);
 }
 
 namespace pure3d {
@@ -757705,7 +755940,7 @@ FeHardCodedString::FeHardCodedString(const char* text)
 {
     int length = strlen(text);
     m_Text = (unsigned short*)OperatorNew(length * 2 + 2);
-    p3d::AsciiToUnicode(text, m_Text, length + 1);
+    p3d::sub_006763A0(text, m_Text, length + 1);
 }
 
 }
@@ -758679,7 +756914,7 @@ extern "C" void __fastcall sub_00674E00(char* value, int unused, int value2, int
 
 // ============================================================================
 // [VERIFIED] sub_00674E50 (0x00674E50, 81 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Applies a two-dimensional translation to the current matrix and marks it changed.
 // ============================================================================
 // bin: pc
@@ -758687,21 +756922,21 @@ extern "C" void __fastcall sub_00674E00(char* value, int unused, int value2, int
 // what: Applies a two-dimensional translation to the current matrix and marks it changed.
 // how: read
 // tool: gpt-6-luna
-namespace math { struct Vector3 { float x,y,z; }; struct Matrix { void Identity(); void FillTranslate(const Vector3&); float m[4][4]; }; }
+namespace math { struct Vector3 { float x,y,z; }; struct Matrix { void sub_006608C0(); void sub_00660C90(const Vector3&); float m[4][4]; }; }
 struct Field48 { void sub_006614D0(const Field48&, const math::Matrix&); };
 class Class_00674E50 { public: void sub_00674E50(int,int); char pad[0x48]; Field48 m_Field48; char pad2[0x4B]; unsigned char m_Field94; };
 void Class_00674E50::sub_00674E50(int a1,int a2) {
  math::Vector3 v; math::Matrix m;
- m.Identity();
+ m.sub_006608C0();
  v.x=(float)a1; v.z=0.0f; v.y=(float)a2;
- m.FillTranslate(v);
+ m.sub_00660C90(v);
  m_Field48.sub_006614D0(m_Field48,m);
  m_Field94|=8;
 }
 
 // ============================================================================
 // [VERIFIED] sub_00674EB0 (0x00674EB0, 81 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Translates the current matrix along all three axes and marks it changed.
 // ============================================================================
 // bin: pc
@@ -758712,8 +756947,8 @@ void Class_00674E50::sub_00674E50(int a1,int a2) {
 namespace math {
 struct Matrix {
     void sub_006614D0(const Matrix&,const Matrix&);
-    void Identity();
-    void FillTranslate(float* v);
+    void sub_006608C0();
+    void sub_00660C90(float* v);
     float m[4][4];
 };
 }
@@ -758726,11 +756961,11 @@ public:
 void Class_00674EB0::sub_00674EB0(int a1, int a2, int a3) {
     math::Matrix m;
     float v[3];
-    m.Identity();
+    m.sub_006608C0();
     v[0] = (float)a1;
     v[1] = (float)a2;
     v[2] = (float)a3;
-    m.FillTranslate(v);
+    m.sub_00660C90(v);
     field48.sub_006614D0(field48,m);
     field94 |= 8;
 }
@@ -759666,7 +757901,7 @@ void Pure3dObject::vfunc_14()
 
 // ============================================================================
 // [VERIFIED] pure3d::frontend::Sprite::vfunc_19 (0x00675970, 95 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Rotates this object's transform about the given axis by an angle in degrees and marks it as updated.
 // ============================================================================
 // bin: pc
@@ -759684,7 +757919,7 @@ namespace math
     class Matrix
     {
     public:
-        void Identity();
+        void sub_006608C0();
         void sub_006616D0(const Vector3& axis, float angle);
         void sub_006614D0(const Matrix& a, const Matrix& b);
         float m[4][4];
@@ -759703,7 +757938,7 @@ public:
 void Class_00675970::sub_00675970(float x, float y, float z, float angle)
 {
     math::Matrix mat;
-    mat.Identity();
+    mat.sub_006608C0();
     math::Vector3 axis;
     axis.x = x;
     axis.y = y;
@@ -759772,7 +758007,7 @@ void Sprite::vfunc_16()
 
 // ============================================================================
 // [VERIFIED] sub_006759F0 (0x006759F0, 81 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Applies a horizontal and vertical offset to the matrix and sets the dirty bit.
 // ============================================================================
 // bin: pc
@@ -759783,8 +758018,8 @@ void Sprite::vfunc_16()
 namespace math {
 struct Matrix
 {
-    void Identity();
-    void FillTranslate(float* v);
+    void sub_006608C0();
+    void sub_00660C90(float* v);
     float m[4][4];
 };
 }
@@ -759809,11 +758044,11 @@ void Class_006759F0::sub_006759F0(float a1, float a2)
     math::Matrix m;
     float v[3];
 
-    m.Identity();
+    m.sub_006608C0();
     v[0] = a1;
     v[1] = a2;
     v[2] = 0.0f;
-    m.FillTranslate(v);
+    m.sub_00660C90(v);
     m_Field48.sub_006614D0(&m_Field48, &m);
     m_Field8A |= 8;
 }
@@ -760196,7 +758431,7 @@ void Class_00676170::sub_00676170(int a1) {
 
 // ============================================================================
 // [VERIFIED] sub_006761C0 = pure3d::frontend::Sprite::Sprite (0x006761C0, 80 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Initializes an empty element list with an identity transform and supplied dimensions.
 // ============================================================================
 // bin: pc
@@ -760212,7 +758447,7 @@ class Matrix
 {
 public:
     float m[16];
-    void Identity();
+    void sub_006608C0();
 };
 }
 
@@ -760245,7 +758480,7 @@ Class_006761C0* Class_006761C0::sub_006761C0(int a1, int a2, int a3)
     m_Field88 &= 0xE000;
     m_Field8A &= 0xF0;
     m_Field44 = 0;
-    m_Field48.Identity();
+    m_Field48.sub_006608C0();
     sub_00673720(a2, a3);
     return this;
 }
@@ -760384,69 +758619,8 @@ Sprite* Sprite::vfunc_03(int a1)
 
 } }
 
-// ============================================================================
-// [VERIFIED] sub_006762E0 = p3d::UnicodeStrLen (0x006762E0, 27 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: Counts the 16-bit characters of a zero-terminated wide string; 0 for a null pointer.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006762E0.cpp --va 0x006762E0 --bin pc
-// bin: pc
-// va: 0x006762E0
-// what: Counts the 16-bit characters of a zero-terminated wide string; 0 for a null pointer.
-// unit: the 2003 engine's pure3d library
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `int __cdecl p3d::UnicodeStrLen(unsigned short const *)`.
-
-namespace p3d {
-int UnicodeStrLen(const unsigned short* text)
-{
-    int length = 0;
-    if (text != 0)
-    {
-        while (text[length] != 0)
-        {
-            length++;
-        }
-    }
-    return length;
-}
-}
-
-// ============================================================================
-// [VERIFIED] sub_00676300 = p3d::UnicodeStrCpy (0x00676300, 65 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: Copies a zero-terminated wide string, at most the given number of characters (no limit when negative); returns the destination.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00676300.cpp --va 0x00676300 --bin pc
-// bin: pc
-// va: 0x00676300
-// what: Copies a zero-terminated wide string, at most the given number of characters (no limit when negative); returns the destination.
-// unit: the 2003 engine's pure3d library; /G7 (the /G6 row gives other bytes)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `unsigned short * __cdecl p3d::UnicodeStrCpy(unsigned short const *, unsigned short *, int)`.
-
-namespace p3d {
-unsigned short* UnicodeStrCpy(const unsigned short* source, unsigned short* destination, int maxLength)
-{
-    if (source != 0 && destination != 0)
-    {
-        for (int i = 0; i < maxLength || maxLength < 0; i++)
-        {
-            destination[i] = source[i];
-            if (source[i] == 0)
-            {
-                break;
-            }
-        }
-    }
-    return destination;
-}
-}
-
+// [TODO] 0x006762E0 sub_006762E0 = p3d::UnicodeStrLen (27 B)
+// [TODO] 0x00676300 sub_00676300 = p3d::UnicodeStrCpy (65 B)
 // ============================================================================
 // [VERIFIED] sub_00676350 (0x00676350, 71 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -760479,39 +758653,7 @@ int __cdecl sub_00676350(const unsigned short* input, unsigned char* output, int
     return 0;
 }
 
-// ============================================================================
-// [VERIFIED] sub_006763A0 = p3d::AsciiToUnicode (0x006763A0, 72 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: Widens an 8-bit string into a 16-bit one, at most one less than the given room, terminates it and returns the count.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006763A0.cpp --va 0x006763A0 --bin pc
-// bin: pc
-// va: 0x006763A0
-// what: Widens an 8-bit string into a 16-bit one, at most one less than the given room, terminates it and returns the count.
-// unit: the 2003 engine's pure3d library
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `int __cdecl p3d::AsciiToUnicode(char const *, unsigned short *, int)`.
-
-namespace p3d {
-int AsciiToUnicode(const char* ascii, unsigned short* unicode, int maxLength)
-{
-    if (unicode == 0 || ascii == 0)
-    {
-        return 0;
-    }
-    int i = 0;
-    while (ascii[i] != 0 && i < maxLength - 1)
-    {
-        unicode[i] = ascii[i] & 0xFF;
-        i++;
-    }
-    unicode[i] = 0;
-    return i;
-}
-}
-
+// [TODO] 0x006763A0 sub_006763A0 = p3d::AsciiToUnicode (72 B)
 // ============================================================================
 // [VERIFIED] sub_006763F0 (0x006763F0, 186 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -760894,7 +759036,7 @@ unsigned short __cdecl sub_00677DA0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00677DB0 = radDebugWatchEnabled (0x00677DB0, 12 B)
+// [VERIFIED] sub_00677DB0 (0x00677DB0, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Returns 1 when the global at 0x00831B00 is not zero.
 // ============================================================================
@@ -765556,7 +763698,7 @@ int sub_0067D640(int a1)
 
 // ============================================================================
 // [VERIFIED] sub_0067D680 (0x0067D680, 470 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Creates and configures a rendering device and context, stores it in one of four slots, initializes globals for the first, and returns it.
 // ============================================================================
 // bin: pc
@@ -765582,7 +763724,7 @@ struct Device{
  virtual void f0();virtual void f1();virtual void f2();virtual void f3();virtual void f4();virtual void f5(Vec*);virtual void f6();virtual void f7();virtual Renderer* f8(int);virtual void* f9(Renderer*);
 };
 extern "C" int __cdecl sub_007035B0(int,int,Device**);
-namespace tDebug{void __cdecl CapturePDDIMessages(Device*);}
+namespace tDebug{void __cdecl sub_006A42D0(Device*);}
 struct Node{
  char pad[224];int e0,e4,e8;char pad2[12];
  Node* sub_0067E5D0(Device*,Renderer*,void*);
@@ -765607,7 +763749,7 @@ Node* Obj::sub_0067D680(Arg* arg){
  if(code==100) {if(sub_006DED30(DAT_00769A08,DAT_00769A48,123)) { _ReadWriteBarrier(); __debugbreak(); _ReadWriteBarrier(); }}
  else {if(Other::sub_006DED30(DAT_007699D8,DAT_00769A48,127)) __debugbreak();}
  }
- tDebug::CapturePDDIMessages(dev);
+ tDebug::sub_006A42D0(dev);
  Renderer* r=dev->f8(arg->a24);
  r->f5(arg->a20);
  sub_0067D4C0(r,arg);
@@ -766901,7 +765043,7 @@ extern "C" unsigned char __fastcall sub_0067E2F0(char *arg0, int unused, int arg
 
 // ============================================================================
 // [VERIFIED] sub_0067E330 = pure3d::View::View (0x0067E330, 367 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Sets a display record to default values and identity matrices, computes its aspect ratio, and notifies its child if flagged.
 // ============================================================================
 // bin: pc
@@ -766912,7 +765054,7 @@ extern "C" unsigned char __fastcall sub_0067E2F0(char *arg0, int unused, int arg
 extern "C" unsigned char DAT_00769B7C[];
 struct E { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual float ratio(); };
 extern "C" E* DAT_00831680;
-namespace math { struct Matrix { float m[16]; void Identity(); }; }
+namespace math { struct Matrix { float m[16]; void sub_006608C0(); }; }
 struct Child { void sub_0069E910(float); };
 struct Obj { void* v; int f4; float x,y,w,h; Child* child; unsigned bg,fg; float scale; int f28,f2c,f30,f34,f38,f3c; unsigned slots[32]; char fC0; char pad[3]; math::Matrix a,b; float base,aspect; bool mode,update; };
 extern "C" void __fastcall sub_0069E910(void*,int,float);
@@ -766922,7 +765064,7 @@ p->base=DAT_00831680->ratio();
 p->mode=false;p->update=false;p->child=0;p->fg=0xff000000;p->scale=1;p->f28=0;p->bg=0xff101010;
 for(int i=0;i<32;++i) p->slots[i]=0;
 p->f2c=3;p->fC0=0;p->f30=-1;p->f38=0;p->f34=0;p->f3c=0;
-p->a.Identity();p->b.Identity();
+p->a.sub_006608C0();p->b.sub_006608C0();
 if(!p->mode) p->aspect=(p->w-p->x)/(p->h-p->y); else p->aspect=p->base/DAT_00831680->ratio();
 if(p->update && p->child) p->child->sub_0069E910(p->aspect);
 return p;
@@ -767834,7 +765976,7 @@ Class_0067EBB0* Class_0067EBB0::sub_0067EBB0()
 
 // ============================================================================
 // [VERIFIED] pure3d::ShaderLoader::vfunc_06 (0x0067EBD0, 1352 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Loads a shader: its name and kind, then its parameters (textures, switches such as lighting and blend
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0067EBD0.cpp --va 0x0067EBD0 --bin pc --match 'sub_0067EBD0@'
@@ -767892,7 +766034,7 @@ public:
 extern "C" void* __cdecl OperatorNew_Lib(unsigned int size);
 extern "C" unsigned int __cdecl sub_006DC230(const char* name, int);   // a name's uid
 extern "C" unsigned int __cdecl sub_006683B0(const char* name);        // a name's id
-void* __cdecl radMemoryAlloc(int heap, unsigned int size);
+void* __cdecl sub_006DC390(int heap, unsigned int size);
 void __cdecl FreeMemory(void* memory);
 
 struct Vector
@@ -768023,7 +766165,7 @@ void ShaderLoader::sub_0067EBD0(Shader** object, unsigned int* uid, ChunkFile* f
             char sourceName[256];
             file->GetString(sourceName);
             unsigned int size = file->GetUInt();
-            char* source = (char*)radMemoryAlloc(1, size + 1);
+            char* source = (char*)sub_006DC390(1, size + 1);
             file->GetData(source, size, 1);
             source[size] = 0;
             memory = Shader::operator new(0x18);
@@ -769387,7 +767529,7 @@ int CopSpawnObject::vfunc_45()
 
 // ============================================================================
 // [VERIFIED] sub_00680D50 (0x00680D50, 243 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Copies base state, retains two references, allocates matrix storage with a final identity matrix, and duplicates two record arrays.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00680D50.cpp --va 0x00680D50 --bin pc --match sub_00680D50@Obj
@@ -769399,7 +767541,7 @@ int CopSpawnObject::vfunc_45()
 
 extern "C" int DAT_00769d44;
 extern "C" void* __cdecl OperatorNew(unsigned);
-namespace math { struct Matrix { char p[64]; void Identity(); }; }
+namespace math { struct Matrix { char p[64]; void sub_006608C0(); }; }
 struct Ref {
  virtual void Add(); virtual void Release(); int x,y,count;
 };
@@ -769424,7 +767566,7 @@ Obj* Obj::sub_00680D50(const Obj* src) {
  int count=a8c->count;
  int bytes=(count+1)<<6;
  a90=(math::Matrix*)OperatorNew(bytes);
- a90[a8c->count].Identity();
+ a90[a8c->count].sub_006608C0();
  Obj* p=(Obj*)OperatorNew(24);
  Ref* r=p?p->sub_00680610(src->a40):0;
  assign(a40,r);
@@ -770763,7 +768905,7 @@ void Class_00683DC0::sub_00683DC0(int a1)
 
 // ============================================================================
 // [VERIFIED] sub_00683E00 (0x00683E00, 94 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Copies the input vector into two globals, resets a global matrix to identity and passes it to the linked object's virtual method.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00683E00.cpp --va 0x00683E00 --bin pc --match sub_00683E00@Class_00683E00
@@ -770781,7 +768923,7 @@ namespace math {
 class Matrix
 {
 public:
-    void Identity();
+    void sub_006608C0();
 };
 }
 
@@ -770819,7 +768961,7 @@ public:
 void Class_00683E00::sub_00683E00(Vec v)
 {
     DAT_00859B90=v;
-    ((math::Matrix*)DAT_00859B50)->Identity();
+    ((math::Matrix*)DAT_00859B50)->sub_006608C0();
     DAT_00859B80=DAT_00859B90;
     m_Field00->vfunc_19(0, (int)DAT_00859B50);
 }
@@ -773787,7 +771929,7 @@ void Class_00687210::sub_00687210(int arg0) {
 
 // ============================================================================
 // [VERIFIED] sub_00687250 (0x00687250, 532 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Copies object settings and initializes a new identity matrix when needed.
 // ============================================================================
 // bin: pc
@@ -773796,7 +771938,7 @@ void Class_00687210::sub_00687210(int arg0) {
 // how: read
 // tool: claude-haiku
 struct Obj { virtual void s0(); virtual void s1(); };
-namespace math { struct Matrix { void Identity(); }; }
+namespace math { struct Matrix { void sub_006608C0(); }; }
 extern "C" void* __cdecl OperatorNew(unsigned int);
 
 struct M64 { unsigned int v[16]; };
@@ -773857,12 +771999,12 @@ Self* Self::sub_00687250(Self* s) {
     if (t) t->s1();
   }
   *(Obj**)d = esi;
-  ((math::Matrix*)(d + 8))->Identity();
+  ((math::Matrix*)(d + 8))->sub_006608C0();
   *(M64*)(d + 0x48) = *(M64*)(src + 0x48);
   if (DW(src, 0x98)) {
     void* p = OperatorNew(0x40);
     DW(d, 0x98) = (unsigned int)p;
-    ((math::Matrix*)p)->Identity();
+    ((math::Matrix*)p)->sub_006608C0();
   }
   return this;
 }
@@ -774239,7 +772381,7 @@ ParticleEmitter* ParticleEmitter::vfunc_03(int a1)
 
 // ============================================================================
 // [VERIFIED] pure3d::SpriteParticleEmitter::vfunc_18 (0x006885E0, 637 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Advances the transform and blends its rotation and translation changes into the target matrix before updating elapsed state.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_006885E0.cpp --va 0x006885E0 --bin pc --match sub_006885E0@Self
@@ -774251,8 +772393,8 @@ ParticleEmitter* ParticleEmitter::vfunc_03(int a1)
 
 struct Vec {float x,y,z; Vec operator-(const Vec&b)const{Vec r;r.x=x-b.x;r.y=y-b.y;r.z=z-b.z;return r;} Vec operator*(float f)const {Vec r;r.x=x*f;r.y=y*f;r.z=z*f;return r;} };
 namespace math {
-struct Matrix {float f[16];void Identity();void sub_006618C0();void sub_006614D0(const Matrix&,const Matrix&);Vec pos()const{return *(const Vec*)&f[12];} };
-struct Quaternion {float q[4];void sub_006624B0(const Matrix&);void sub_00662AA0(const Quaternion&,const Quaternion&,float);void ConvertToMatrix(Matrix&);};
+struct Matrix {float f[16];void sub_006608C0();void sub_006618C0();void sub_006614D0(const Matrix&,const Matrix&);Vec pos()const{return *(const Vec*)&f[12];} };
+struct Quaternion {float q[4];void sub_006624B0(const Matrix&);void sub_00662AA0(const Quaternion&,const Quaternion&,float);void sub_006626E0(Matrix&);};
 }
 extern "C" float DAT_007F3088;
 extern "C" float sub_00402990(const float&,const float&,const float&);
@@ -774274,15 +772416,15 @@ void Self::sub_006885E0(float a,int b,float c) {
  sub_00688270(a,b);
  if(a-c==0.0f)old=matrix;
  if(count>0 && target) {
- target->Identity();
+ target->sub_006608C0();
  if(rotationWeight>0.0f) {
- math::Matrix&rotation=tmp.rotation;rotation.Identity();
+ math::Matrix&rotation=tmp.rotation;rotation.sub_006608C0();
  math::Quaternion&qOld=tmp.qOld;math::Quaternion&qNew=tmp.qNew;math::Quaternion&qResult=tmp.qResult;
  qOld.sub_006624B0(old);
  qNew.sub_006624B0(matrix);
  tmp.b=weight*rotationWeight;tmp.a=1.0f;tmp.zero=0.0f;
  qResult.sub_00662AA0(qOld,qNew,sub_00402990(tmp.b,tmp.zero,tmp.a));
- qResult.ConvertToMatrix(rotation);
+ qResult.sub_006626E0(rotation);
  math::Matrix*t=target;
  *t=old;
  t->sub_006618C0();
@@ -774583,111 +772725,7 @@ void Light::vfunc_07(int a1)
 
 }
 
-// ============================================================================
-// [VERIFIED] pure3d::Light::vfunc_08 (0x00688BF0, 41 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Frees the light's hardware slot.
-// ============================================================================
-// bin: pc
-// va: 0x00688BF0
-// what: Frees the light's hardware slot.
-// tool: claude-haiku
-// how: read
-// verify: python portal/verify.py reports/to_submit/pc_00688BF0.cpp --va 0x00688BF0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match '?Deactivate@' --size 41
-
-// origin-what: Frees the light's hardware slot.
-// origin-tool: the portal's starter code, named by claude-fable-5-2
-
-// pure3d::Light::Deactivate (PC 0x00688BF0, 41 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void Deactivate()`). The argument and member types below are stand-ins read from
-// this function's own instructions, not that declaration's.
-
-struct Object {
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void Deactivate();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17();
-    virtual void vfunc_18();
-    virtual void vfunc_19();
-    virtual void vfunc_20();
-    virtual void vfunc_21();
-    virtual void vfunc_22();
-    virtual void vfunc_23();
-    virtual void vfunc_24();
-    virtual void vfunc_25();
-    virtual void vfunc_26();
-    virtual void vfunc_27();
-    virtual void vfunc_28();
-    virtual void vfunc_29();
-    virtual void vfunc_30();
-    virtual void vfunc_31();
-    virtual void vfunc_32();
-    virtual void vfunc_33();
-    virtual void vfunc_34();
-    virtual void vfunc_35();
-    virtual void vfunc_36();
-    virtual void vfunc_37();
-    virtual void vfunc_38();
-    virtual void vfunc_39();
-    virtual void vfunc_40();
-    virtual void vfunc_41();
-    virtual void vfunc_42();
-    virtual void vfunc_43();
-    virtual void vfunc_44();
-    virtual void vfunc_45();
-    virtual int vfunc_46(int, int);
-};
-
-extern "C" int DAT_00831684;
-
-namespace pure3d {
-
-class Light {
-  public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual int Deactivate();
-    char m_pad04[0x8];
-    bool m_Field0C; // +0x0C
-    char m_pad0D[0x17];
-    int m_Field24; // +0x24
-};
-
-int Light::Deactivate() {
-    int value;
-
-    value = m_Field24;
-    if (value != -1) {
-        value = ((Object *)DAT_00831684)->vfunc_46(value, 0);
-        m_Field0C = false;
-        m_Field24 = -1;
-    }
-    return value;
-}
-
-} // namespace pure3d
-
+// [TODO] 0x00688BF0 pure3d::Light::vfunc_08 (41 B)
 // ============================================================================
 // [VERIFIED] sub_00688C20 (0x00688C20, 20 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -774884,40 +772922,7 @@ void* Class_00688CB0::sub_00688CB0()
     return &m_Field38;
 }
 
-// ============================================================================
-// [VERIFIED] sub_00688CC0 = pure3d::Light::SetDecayRotationY (0x00688CC0, 21 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Light: stores the sine and cosine of the given decay rotation angle about Y at +0x44 and +0x48.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00688CC0.cpp --va 0x00688CC0 --bin pc
-// bin: pc
-// va: 0x00688CC0
-// what: Light: stores the sine and cosine of the given decay rotation angle about Y at +0x44 and +0x48.
-// unit: the 2003 engine's pure3d library
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `void __thiscall tLight::SetDecayRotationY(float)`.
-
-#include <math.h>
-
-namespace pure3d {
-class Light
-{
-public:
-    char m_pad00[0x44];
-    float m_Field44; // +0x44
-    float m_Field48; // +0x48
-    void SetDecayRotationY(float angle);
-};
-
-void Light::SetDecayRotationY(float angle)
-{
-    m_Field44 = (float)sin(angle);
-    m_Field48 = (float)cos(angle);
-}
-}
-
+// [TODO] 0x00688CC0 sub_00688CC0 = pure3d::Light::SetDecayRotationY (21 B)
 // ============================================================================
 // [VERIFIED] sub_00688CE0 (0x00688CE0, 89 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -777197,7 +775202,7 @@ int Class_0068A1D0::sub_0068A1D0(int value)
 // [TODO] 0x0068A1E0 sub_0068A1E0 (243 B)
 // ============================================================================
 // [VERIFIED] sub_0068A2E0 (0x0068A2E0, 327 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Reads a 24-bit or 32-bit palette, initializes an indexed image sink, streams each pixel row, and frees the row buffer.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0068A2E0.cpp --va 0x0068A2E0 --bin pc --match sub_0068A2E0
@@ -777210,7 +775215,7 @@ int Class_0068A1D0::sub_0068A1D0(int value)
 struct Stream{void sub_006EB050(void*,unsigned,unsigned,int);};
 struct Header{char p0[6];unsigned short count;unsigned char bits;char p9[5];unsigned short width,height;char p12;unsigned char flags;};
 struct Sink{virtual void init(int,int,int,int,const unsigned*,int);virtual void v1();virtual void row(const void*);virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void finish();};
-extern "C" {void*memset(void*,int,unsigned);void*radMemoryAlloc(int,unsigned);void sub_006DC520(void*);}
+extern "C" {void*memset(void*,int,unsigned);void*sub_006DC390(int,unsigned);void sub_006DC520(void*);}
 inline int flip(unsigned char x){x>>=5;x=~x;return x&1;}
 static __declspec(noinline) void sub_0068A2E0(Stream*s,Header*h,Sink*volatile sink){
 unsigned colors[256];
@@ -777223,45 +775228,14 @@ colors[i]=(((0xffffff00|(unsigned)r)<<8)|(unsigned)g)<<8|(unsigned)b;
 }
 }else s->sub_006EB050(colors,n*4,1,1);
 sink->init(h->width,h->height,8,flip(h->flags),colors,1024);
-void*buf=radMemoryAlloc(1,h->width);
+void*buf=sub_006DC390(1,h->width);
 for(int i=0;i<(int)h->height;++i){s->sub_006EB050(buf,h->width,1,1);sink->row(buf);}
 sub_006DC520(buf);sink->finish();
 }
 extern "C" void wrapper(Stream*s,Header*h,Sink*w){sub_0068A2E0(s,h,w);}
 
 // [TODO] 0x0068A430 pure3d::TargaHandler::vfunc_10 (157 B)
-// ============================================================================
-// [VERIFIED] sub_0068A4D0 = pddiLockInfo::MakeColour (0x0068A4D0, 88 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Packs an 8-8-8-8 colour into the locked surface's pixel format with its per-channel shifts.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0068A4D0.cpp --va 0x0068A4D0 --bin pc --match '?MakeColour@'
-// bin: pc
-// va: 0x0068A4D0
-// what: Packs an 8-8-8-8 colour into the locked surface's pixel format with its per-channel shifts.
-// unit: the engine's pure3d library; the 2003 engine's build of this function has the same bytes
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-fable-5-2
-
-// hnr-src-2003: the 2003 engine declares this function as `unsigned int pddiLockInfo::MakeColour(unsigned int)`.
-
-class pddiLockInfo
-{
-public:
-    unsigned int MakeColour(unsigned int colour);
-    int pad[6];
-    int rgbaLShift[4];
-    int rgbaRShift[4];
-};
-
-unsigned int pddiLockInfo::MakeColour(unsigned int colour)
-{
-    return (((colour & 0x00ff0000) >> rgbaRShift[0]) << rgbaLShift[0]) |
-           (((colour & 0x0000ff00) >> rgbaRShift[1]) << rgbaLShift[1]) |
-           (((colour & 0x000000ff) >> rgbaRShift[2]) << rgbaLShift[2]) |
-           (((colour & 0xff000000) >> rgbaRShift[3]) << rgbaLShift[3]);
-}
-
+// [TODO] 0x0068A4D0 sub_0068A4D0 = pddiLockInfo::MakeColour (88 B)
 // ============================================================================
 // [VERIFIED] AddressSpawnObject::vfunc_47 (0x0068A530, 4 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -777595,42 +775569,7 @@ int TextureBuilder::vfunc_10() {
 
 } // namespace pure3d
 
-// ============================================================================
-// [VERIFIED] pure3d::TextureBuilder::vfunc_03 (0x0068ADE0, 40 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: Texture builder: when it has a target (+0x04), copies the given bytes straight into its buffer at +0x14.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0068ADE0.cpp --va 0x0068ADE0 --bin pc
-// bin: pc
-// va: 0x0068ADE0
-// what: Texture builder: when it has a target (+0x04), copies the given bytes straight into its buffer at +0x14.
-// unit: the 2003 engine's pure3d library; /G7 (the /G6 row gives other bytes)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `virtual void __thiscall TextureBuilder::DirectCopy(unsigned char *, int)`.
-
-#include <string.h>
-
-namespace pure3d {
-class TextureBuilder
-{
-public:
-    virtual void DirectCopy(unsigned char* data, int size);
-    int m_Field04;              // +0x04
-    char m_pad08[0xC];
-    unsigned char* m_Field14;   // +0x14
-};
-
-void TextureBuilder::DirectCopy(unsigned char* data, int size)
-{
-    if (m_Field04 != 0)
-    {
-        memcpy(m_Field14, data, size);
-    }
-}
-}
-
+// [TODO] 0x0068ADE0 pure3d::TextureBuilder::vfunc_03 (40 B)
 // ============================================================================
 // [VERIFIED] pure3d::TextureBuilder::vfunc_05 (0x0068AE10, 22 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -777768,7 +775707,7 @@ void Class_0068AE90::sub_0068AE90() {
 }
 
 // ============================================================================
-// [VERIFIED] sub_0068AED0 = tImageFactory::SetTextureHints (0x0068AED0, 43 B)
+// [VERIFIED] sub_0068AED0 (0x0068AED0, 43 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0021B8E0 (Proto 0x0021B8E0), which was matched first;
@@ -777799,13 +775738,13 @@ int Class_0068AED0::sub_0068AED0(int a1, int a2, int a3, int a4)
 
 // ============================================================================
 // [VERIFIED] sub_0068AF00 (0x0068AF00, 63 B)
-// By: xRostro | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: xRostro | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Looks through the image handlers for the first one whose eighth check accepts the argument; none gives 0.
 // ============================================================================
 // bin: pc
 // va: 0x0068AF00
 // what: Looks through the image handlers for the first one whose eighth check accepts the argument; none gives 0.
-// how: same loop as tImageFactory::FindHandler (0x0068AF40), which asks each handler's next virtual function instead
+// how: same loop as sub_0068AF40 (0x0068AF40), which asks each handler's next virtual function instead
 // tool: claude-opus-5-5
 
 class tImageHandler
@@ -777844,61 +775783,10 @@ tImageHandler* tImageFactory::sub_0068AF00(const void* what)
     return handler;
 }
 
-// ============================================================================
-// [VERIFIED] sub_0068AF40 = tImageFactory::FindHandler (0x0068AF40, 63 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: Looks through the image handlers for the first one that accepts the format; none gives 0.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0068AF40.cpp --va 0x0068AF40 --bin pc --match '?FindHandler@' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
-// bin: pc
-// va: 0x0068AF40
-// what: Looks through the image handlers for the first one that accepts the format; none gives 0.
-// unit: the engine's pure3d library; the 2003 engine's build of this function has the same bytes
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-fable-5-2
-
-// hnr-src-2003: the 2003 engine declares this function as `tImageHandler* tImageFactory::FindHandler(tImageHandler::Format)`.
-
-class tImageHandler
-{
-public:
-    enum Format { IMG_UNKNOWN };
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual bool CheckFormat(Format format);
-};
-
-class tImageFactory
-{
-public:
-    tImageHandler* FindHandler(tImageHandler::Format format);
-    int nHandlers;
-    tImageHandler* handlers[16];
-};
-tImageHandler* tImageFactory::FindHandler(tImageHandler::Format format)
-{
-    tImageHandler* handler = 0;
-    for (int i = 0; i < nHandlers; i++)
-    {
-        if (handlers[i]->CheckFormat(format))
-        {
-            handler = handlers[i];
-            break;
-        }
-    }
-    return handler;
-}
-
+// [TODO] 0x0068AF40 sub_0068AF40 = tImageFactory::FindHandler (63 B)
 // ============================================================================
 // [VERIFIED] pure3d::TargaHandler::vfunc_04 (0x0068AF80, 553 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Creates or reuses a stream, loads an asset by type, assigns its name, inserts it into a container, and completes the request.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0068AF80.cpp --va 0x0068AF80 --bin pc --match sub_0068AF80@Obj
@@ -777952,7 +775840,7 @@ virtual void attach(void*);
 struct Filename {char name[256];Asset*stream;int pad;int allocation;};
 struct Container{Container* sub_006E9970(int);void sub_006E9A10(int,Asset*);};
 struct radLoadUpdatableRequest{
- Asset* sub_0041EF40();void SetStream(Asset*);void sub_006EB4B0(Container*);
+ Asset* sub_0041EF40();void sub_006EB4E0(Asset*);void sub_006EB4B0(Container*);
 };
 struct Stream:Asset{Stream* sub_006EAEE0(Filename*,radLoadUpdatableRequest*,int);};
 struct Desc{void* vtable;Asset* result;int a[5];Desc(){vtable=DAT_0076A4B0;result=0;for(int i=0;i<5;i++)a[i]=0;}};
@@ -777969,7 +775857,7 @@ void Obj::sub_0068AF80(Filename* filename,radLoadUpdatableRequest* request){
  if(!stream){
  stream=(Asset*)sub_006E97E0(68,1);
  if(stream)stream=((Stream*)stream)->sub_006EAEE0(filename,request,1);else stream=0;
- request->SetStream(stream);
+ request->sub_006EB4E0(stream);
  }
  filename->stream=stream;stream->add();
  char name[256];
@@ -778237,7 +776125,7 @@ int Class_0068B2D0::sub_0068B2D0(int arg0) {
 
 // ============================================================================
 // [VERIFIED] sub_0068B3C0 (0x0068B3C0, 145 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Finds an image handler, supplies a default parameter block with stored options and returns the produced result, or null if no handler exists.
 // ============================================================================
 // bin: pc
@@ -778268,14 +776156,14 @@ struct Params {
 
 class tImageFactory {
 public:
-    void* FindHandler(int a);
+    void* sub_0068AF40(int a);
     void* sub_0068B3C0(int a1, int a2, int a3);
     char pad0[0x8c];
     int f8c, f90, f94, f98, f9c, fa0;
 };
 
 void* tImageFactory::sub_0068B3C0(int a1, int a2, int a3) {
-    Handler* h = (Handler*)FindHandler(a3);
+    Handler* h = (Handler*)sub_0068AF40(a3);
     if (h == 0) {
         return 0;
     }
@@ -778937,7 +776825,7 @@ extern "C" void __fastcall sub_0068B9C0(void *self, int unused, float *arg0) {
 
 // ============================================================================
 // [VERIFIED] pure3d::PointCamera::vfunc_30 (0x0068BA30, 415 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Rebuilds view and inverse matrices from position, target, up vector, and roll, choosing a fallback up axis and incrementing a version.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0068BA30.cpp --va 0x0068BA30 --bin pc --match sub_0068BA30@Self
@@ -778952,7 +776840,7 @@ Vec3&operator=(const Vec3&v){x=v.x;y=v.y;z=v.z;return*this;}void sub_00660640();
  float dot(const Vec3&b)const{return z*b.z+y*b.y+x*b.x;}};
 namespace math {struct Matrix{
  float m[16];
- void Identity();
+ void sub_006608C0();
  void sub_00660D10(const Vec3&,const Vec3&);
  void sub_00660A30(float);
  void sub_006614D0(const Matrix*,const Matrix*);
@@ -778966,7 +776854,7 @@ struct Self{
 };
 void Self::sub_0068BA30(){
  if(!dirty){
-  math::Matrix a;a.Identity();
+  math::Matrix a;a.sub_006608C0();
   Vec3 v;
   v.x=target.x-pos.x;v.y=target.y-pos.y;v.z=target.z-pos.z;
   v.sub_00660640();
@@ -778982,7 +776870,7 @@ void Self::sub_0068BA30(){
     a.sub_00660D10(v,Vec3(1,DAT_0072F994,DAT_0072F994));
    }
   }else a.sub_00660D10(v,up);
-  math::Matrix b;b.Identity();
+  math::Matrix b;b.sub_006608C0();
   b.sub_00660A30(roll);
   world.sub_006614D0(&b,&a);
   *(Vec3*)&world.m[12]=pos;
@@ -778995,7 +776883,7 @@ void Self::sub_0068BA30(){
 
 // ============================================================================
 // [VERIFIED] sub_0068BBD0 (0x0068BBD0, 191 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Flips a block of rows top to bottom using a temporary buffer, then releases that buffer through a helper.
 // ============================================================================
 // bin: pc
@@ -779003,7 +776891,7 @@ void Self::sub_0068BA30(){
 // what: Flips a block of rows top to bottom using a temporary buffer, then releases that buffer through a helper.
 // how: read
 // tool: claude-haiku
-extern "C" void *__cdecl radMemoryAlloc(int, unsigned int);
+extern "C" void *__cdecl sub_006DC390(int, unsigned int);
 extern "C" int __cdecl sub_006DC520(int);
 extern "C" void *memcpy(void *, const void *, unsigned int);
 
@@ -779020,7 +776908,7 @@ extern "C" int __fastcall sub_0068BBD0(char *self, void *dummy) {
     Unk_0068BBD0 *obj = (Unk_0068BBD0 *)self;
     int s = obj->field_14;
     s >>= 3;
-    char *buf = (char *)radMemoryAlloc(1, obj->field_0C * s);
+    char *buf = (char *)sub_006DC390(1, obj->field_0C * s);
     int rowb = obj->field_0C * s;
     char *base = (char *)obj->field_20;
     char *ptr_last = base + (obj->field_10 - 1) * rowb;
@@ -779219,49 +777107,7 @@ int Class_0068BD20::sub_0068BD20(int a1, int a2)
     return *(unsigned char*)((m_Field0C * a2) + m_Field20 + a1);
 }
 
-// ============================================================================
-// [VERIFIED] pure3d::Image8::vfunc_08 (0x0068BD40, 52 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Sets the image's size (its virtual function 7) and copies width times height bytes of pixels into it (+0x20).
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0068BD40.cpp --va 0x0068BD40 --bin pc --match '?SetImage@'
-// bin: pc
-// va: 0x0068BD40
-// what: Sets the image's size (its virtual function 7) and copies width times height bytes of pixels into it (+0x20).
-// tool: claude-fable-5-2
-
-// pure3d::Image8::vfunc_08 (PC 0x0068BD40, 52 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void SetImage(int, int, unsigned char*)`). Member names are stand-ins read from this function's own instructions.
-
-#include <string.h>
-
-namespace pure3d {
-
-class Image8
-{
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07(int, int);
-    virtual void SetImage(int width, int height, unsigned char* pixels);
-    char m_pad04[0x1C];
-    unsigned char* m_Field20; // +0x20  the pixels
-};
-
-void Image8::SetImage(int width, int height, unsigned char* pixels)
-{
-    vfunc_07(width, height);
-    memcpy(m_Field20, pixels, width * height);
-}
-
-}
-
+// [TODO] 0x0068BD40 pure3d::Image8::vfunc_08 (52 B)
 // ============================================================================
 // [VERIFIED] pure3d::Image8::vfunc_07 (0x0068BD80, 49 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -779412,62 +777258,7 @@ void* CharacterAnimationLayer::vfunc_12()
 
 }
 
-// ============================================================================
-// [VERIFIED] pure3d::Image8::vfunc_18 (0x0068BEB0, 44 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Copies the given number of colours into the image's 256-colour palette (+0x28), clearing the palette first unless all 256 are given.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0068BEB0.cpp --va 0x0068BEB0 --bin pc --match '?SetPalette@'
-// bin: pc
-// va: 0x0068BEB0
-// what: Copies the given number of colours into the image's 256-colour palette (+0x28), clearing the palette first unless all 256 are given.
-// tool: claude-fable-5-2
-
-// pure3d::Image8::vfunc_18 (PC 0x0068BEB0, 44 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void SetPalette(unsigned int*, int)`). Member names are stand-ins read from this function's own instructions.
-// Note: esi is not known here (left as 0).
-
-#include <string.h>
-
-namespace pure3d {
-
-class Image8
-{
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17();
-    virtual void SetPalette(unsigned int* colours, int count);
-    char m_pad04[0x24];
-    unsigned int m_Field28[256]; // +0x28  the palette
-};
-
-void Image8::SetPalette(unsigned int* colours, int count)
-{
-    if (count != 256) {
-        memset(m_Field28, 0, sizeof(m_Field28));
-    }
-    memcpy(m_Field28, colours, count * 4);
-}
-
-}
-
+// [TODO] 0x0068BEB0 pure3d::Image8::vfunc_18 (44 B)
 // ============================================================================
 // [VERIFIED] pure3d::Image8::vfunc_17 (0x0068BEE0, 15 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -779555,57 +777346,7 @@ int Image8::vfunc_19(int a1)
 
 }
 
-// ============================================================================
-// [VERIFIED] pure3d::Image8::vfunc_13 (0x0068BF00, 49 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Fills the image's pixels (+0x20, width +0x0C times height +0x10 bytes) with one palette index.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0068BF00.cpp --va 0x0068BF00 --bin pc --match '?Clear@'
-// bin: pc
-// va: 0x0068BF00
-// what: Fills the image's pixels (+0x20, width +0x0C times height +0x10 bytes) with one palette index.
-// tool: claude-fable-5-2
-
-// pure3d::Image8::vfunc_13 (PC 0x0068BF00, 49 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void Clear(unsigned int)`). Member names are stand-ins read from this function's own instructions.
-// Note: ebx is not known here (left as 0).
-
-#include <string.h>
-
-namespace pure3d {
-
-class Image8
-{
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void Clear(unsigned int colour);
-    char m_pad04[0x8];
-    int m_Field0C; // +0x0C
-    int m_Field10; // +0x10
-    char m_pad14[0xC];
-    unsigned char* m_Field20; // +0x20  the pixels
-};
-
-void Image8::Clear(unsigned int colour)
-{
-    memset(m_Field20, colour, m_Field10 * m_Field0C);
-}
-
-}
-
+// [TODO] 0x0068BF00 pure3d::Image8::vfunc_13 (49 B)
 // ============================================================================
 // [VERIFIED] sub_0068BF40 = pure3d::Image32::Image32 (0x0068BF40, 52 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -779656,49 +777397,7 @@ Class_0068BF40* Class_0068BF40::sub_0068BF40()
     return this;
 }
 
-// ============================================================================
-// [VERIFIED] pure3d::Image32::vfunc_08 (0x0068BF80, 56 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: Sets the image's size (its virtual function 7) and copies width times height four-byte pixels into it (+0x20).
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0068BF80.cpp --va 0x0068BF80 --bin pc --match '?SetImage@'
-// bin: pc
-// va: 0x0068BF80
-// what: Sets the image's size (its virtual function 7) and copies width times height four-byte pixels into it (+0x20).
-// tool: claude-fable-5-2
-
-// pure3d::Image32::vfunc_08 (PC 0x0068BF80, 56 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void SetImage(int, int, unsigned char*)`). Member names are stand-ins read from this function's own instructions.
-
-#include <string.h>
-
-namespace pure3d {
-
-class Image32
-{
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07(int, int);
-    virtual void SetImage(int width, int height, unsigned char* pixels);
-    char m_pad04[0x1C];
-    unsigned char* m_Field20; // +0x20  the pixels
-};
-
-void Image32::SetImage(int width, int height, unsigned char* pixels)
-{
-    vfunc_07(width, height);
-    memcpy(m_Field20, pixels, width * height * 4);
-}
-
-}
-
+// [TODO] 0x0068BF80 pure3d::Image32::vfunc_08 (56 B)
 // ============================================================================
 // [VERIFIED] pure3d::Image32::vfunc_07 (0x0068BFC0, 53 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -779784,65 +777483,9 @@ void Class_0068C100::sub_0068C100(int a1, int a2, int a3)
     m_Field20[m_Field0C * a2 + a1] = a3;
 }
 
+// [TODO] 0x0068C120 pure3d::Image32::vfunc_13 (46 B)
 // ============================================================================
-// [VERIFIED] pure3d::Image32::vfunc_13 (0x0068C120, 46 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: Clears the colour, depth and/or stencil buffers chosen by the mask, using the stored clear values.
-// ============================================================================
-// bin: pc
-// va: 0x0068C120
-// what: Clears the colour, depth and/or stencil buffers chosen by the mask, using the stored clear values.
-// tool: gemini-4 (high effort)
-// how: read
-// verify: python portal/verify.py reports/to_submit/pc_0068C120.cpp --va 0x0068C120 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match '?Clear@' --size 46
-
-// origin-what: Clears the colour, depth and/or stencil buffers chosen by the mask, using the stored clear values.
-// origin-tool: the portal's starter code, named by claude-fable-5-2
-
-// pure3d::Image32::Clear (PC 0x0068C120, 46 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void Clear(unsigned int)`). The argument and member types below are stand-ins read from
-// this function's own instructions, not that declaration's.
-
-namespace pure3d {
-
-class Image32 {
-  public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual int Clear(int a1);
-    char m_pad04[0x8];
-    int m_Field0C; // +0x0C
-    int m_Field10; // +0x10
-    char m_pad14[0xC];
-    int m_Field20; // +0x20
-};
-
-int Image32::Clear(int arg0) {
-    int *ptr = (int *)m_Field20;
-    int i;
-
-    for (i = 0; i < m_Field10 * m_Field0C; i++) {
-        *ptr++ = arg0;
-    }
-    return (int)ptr;
-}
-
-} // namespace pure3d
-
-// ============================================================================
-// [VERIFIED] sub_0068C150 = p3dBlockCopy (0x0068C150, 56 B)
+// [VERIFIED] sub_0068C150 (0x0068C150, 56 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Copies a strided block of memory, then repeats the copy with every pointer and count shifted by one.
 // ============================================================================
@@ -781023,7 +778666,7 @@ void SpriteObject::vfunc_33(int a1)
 // [TODO] 0x0068DA60 pure3d::SpriteLoader::vfunc_09 (490 B)
 // ============================================================================
 // [VERIFIED] pure3d::SpriteLoader::vfunc_10 (0x0068DC50, 544 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Reads texture metadata and format hints, loads image data from named or embedded chunks, assigns the texture name, and returns it.
 // ============================================================================
 // bin: pc
@@ -781035,7 +778678,7 @@ void SpriteObject::vfunc_33(int a1)
 struct Stream {void sub_006EB050(void*,int,int,int);};
 struct Chunk {char pad[644];Stream*stream;bool sub_006EB110();int sub_006EB150();void* sub_006EB360();void sub_00438400(void*);void sub_006EB300();};
 struct Texture {virtual void d0();virtual void d1();virtual void d2();virtual void d3();virtual void d4();virtual void d5();virtual void setName(const char*);};
-struct tImageFactory {char pad[140];unsigned flags;void SetTextureHints(int,int,int,int);Texture* sub_0068B2D0(const char*);Texture* sub_0068B3C0(void*,unsigned,unsigned);};
+struct tImageFactory {char pad[140];unsigned flags;void sub_0068AED0(int,int,int,int);Texture* sub_0068B2D0(const char*);Texture* sub_0068B3C0(void*,unsigned,unsigned);};
 struct Obj {char pad[28];tImageFactory*factory;Texture*sub_0068DC50(Chunk*,int);};
 Texture* Obj::sub_0068DC50(Chunk*c,int) {
  Texture*result=0;
@@ -781055,10 +778698,10 @@ Texture* Obj::sub_0068DC50(Chunk*c,int) {
  c->stream->sub_006EB050(&format,1,4,1);
  factory->flags=flags;
  switch(format) {
- case 11:factory->SetTextureHints(8,0,13,0);break;
- case 12:factory->SetTextureHints(8,0,14,0);break;
- case 14:factory->SetTextureHints(8,0,16,0);break;
- case 15:factory->SetTextureHints(8,0,17,0);break;
+ case 11:factory->sub_0068AED0(8,0,13,0);break;
+ case 12:factory->sub_0068AED0(8,0,14,0);break;
+ case 14:factory->sub_0068AED0(8,0,16,0);break;
+ case 15:factory->sub_0068AED0(8,0,17,0);break;
  }
  if(c->sub_006EB110()) {
  do{
@@ -790607,7 +788250,7 @@ void __cdecl sub_00695D80(float *arg0, int arg1, Unk_00695D80 *arg2, float arg3)
 // [TODO] 0x00695F60 sub_00695F60 (332 B)
 // ============================================================================
 // [VERIFIED] sub_006960B0 (0x006960B0, 209 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Combines a transform with the displacement between two objects and sets its translation.
 // ============================================================================
 // bin: pc
@@ -790617,19 +788260,19 @@ void __cdecl sub_00695D80(float *arg0, int arg1, Unk_00695D80 *arg2, float arg3)
 // tool: gpt-6.1-sol
 // verify: python portal/verify.py reports/to_submit/pc_006960B0.cpp --va 0x006960B0 --bin pc --match sub_006960B0@Root
 struct Vec {float x,y,z;Vec(){}Vec(float a,float b,float c):x(a),y(b),z(c){}Vec operator-(const Vec& b)const{return Vec(x-b.x,y-b.y,z-b.z);}};
-namespace math {struct Matrix {float data[12];Vec pos;float last;void Identity();void FillTranslate(const Vec&);void sub_00661860(const Vec&);void sub_006614D0(const Matrix&,const Matrix&);};}
+namespace math {struct Matrix {float data[12];Vec pos;float last;void sub_006608C0();void sub_00660C90(const Vec&);void sub_00661860(const Vec&);void sub_006614D0(const Matrix&,const Matrix&);};}
 struct Obj{char pad[48];Vec pos;Vec getPos()const{return pos;}};
 struct Root {char pad[60];math::Matrix matrix;void sub_006960B0(int,Obj*,int,Obj*,int);void sub_00695DE0(int,const math::Matrix&,int,Obj*,int);};
 void Root::sub_006960B0(int a,Obj*b,int c,Obj*d,int e){
 Vec p;Vec q;q=d->getPos();p=b->getPos();Vec diff=p-q;
-math::Matrix m;m.Identity();m.sub_00661860(diff);
-math::Matrix n;n.sub_006614D0(matrix,m);n.FillTranslate(p);
+math::Matrix m;m.sub_006608C0();m.sub_00661860(diff);
+math::Matrix n;n.sub_006614D0(matrix,m);n.sub_00660C90(p);
 sub_00695DE0(a,n,c,d,e);
 }
 
 // ============================================================================
 // [VERIFIED] sub_00696190 (0x00696190, 209 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // ============================================================================
 // Same machine code as sub_006960B0 (PC 0x006960B0), which was matched first;
 // its addresses and names were swapped for this function's.
@@ -790640,13 +788283,13 @@ sub_00695DE0(a,n,c,d,e);
 // tool: gpt-6.1-sol
 // verify: python portal/verify.py reports/to_submit/pc_00696190.cpp --va 0x00696190 --bin pc --match sub_00696190@Root
 struct Vec {float x,y,z;Vec(){}Vec(float a,float b,float c):x(a),y(b),z(c){}Vec operator-(const Vec& b)const{return Vec(x-b.x,y-b.y,z-b.z);}};
-namespace math {struct Matrix {float data[12];Vec pos;float last;void Identity();void FillTranslate(const Vec&);void sub_00661800(const Vec&);void sub_006614D0(const Matrix&,const Matrix&);};}
+namespace math {struct Matrix {float data[12];Vec pos;float last;void sub_006608C0();void sub_00660C90(const Vec&);void sub_00661800(const Vec&);void sub_006614D0(const Matrix&,const Matrix&);};}
 struct Obj{char pad[48];Vec pos;Vec getPos()const{return pos;}};
 struct Root {char pad[60];math::Matrix matrix;void sub_00696190(int,Obj*,int,Obj*,int);void sub_00695DE0(int,const math::Matrix&,int,Obj*,int);};
 void Root::sub_00696190(int a,Obj*b,int c,Obj*d,int e){
 Vec p;Vec q;q=d->getPos();p=b->getPos();Vec diff=p-q;
-math::Matrix m;m.Identity();m.sub_00661800(diff);
-math::Matrix n;n.sub_006614D0(matrix,m);n.FillTranslate(p);
+math::Matrix m;m.sub_006608C0();m.sub_00661800(diff);
+math::Matrix n;n.sub_006614D0(matrix,m);n.sub_00660C90(p);
 sub_00695DE0(a,n,c,d,e);
 }
 
@@ -791353,7 +788996,7 @@ BillboardObjectLoader* BillboardObjectLoader::vfunc_03(int flags)
 
 // ============================================================================
 // [VERIFIED] sub_00698830 = pure3d::BillboardQuadGroup::BillboardQuadGroup (0x00698830, 75 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Initializes an identity matrix, unit scale and default flags.
 // ============================================================================
 // bin: pc
@@ -791361,13 +789004,13 @@ BillboardObjectLoader* BillboardObjectLoader::vfunc_03(int flags)
 // what: Initializes an identity matrix, unit scale and default flags.
 // how: read
 // tool: gpt-6.1-sol
-namespace math{struct Matrix{void Identity();};}
+namespace math{struct Matrix{void sub_006608C0();};}
 extern "C" char DAT_0076AFDC[];
 struct Self{
  char*volatile vt;char pad[0x74];volatile float f78;volatile int f7C;volatile unsigned char f80,f81,f82;char gap;volatile int f84,f88;int f8C;volatile int f90;
  void sub_00685F70();Self*sub_00698830();
 };
-Self*Self::sub_00698830(){sub_00685F70();vt=DAT_0076AFDC;f78=1.0f;f7C=0;f80=1;f81=0;f82=0;f84=0;f88=0;f90=0;((math::Matrix*)((char*)this+0x38))->Identity();return this;}
+Self*Self::sub_00698830(){sub_00685F70();vt=DAT_0076AFDC;f78=1.0f;f7C=0;f80=1;f81=0;f82=0;f84=0;f88=0;f90=0;((math::Matrix*)((char*)this+0x38))->sub_006608C0();return this;}
 
 // ============================================================================
 // [VERIFIED] pure3d::BillboardQuadGroup::vfunc_14 (0x00698880, 24 B)
@@ -791655,7 +789298,7 @@ void Self::sub_00698940() {
 
 // ============================================================================
 // [VERIFIED] sub_00698BE0 = pure3d::BillboardCutOffQuadGroup::BillboardCutOffQuadGroup (0x00698BE0, 161 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Initializes a matrix-bearing object and clears its trailing fields.
 // ============================================================================
 // bin: pc
@@ -791665,9 +789308,9 @@ void Self::sub_00698940() {
 // tool: gpt-6.1-sol
 extern "C" void _ReadWriteBarrier();
 // verify: python portal/verify.py x --match ??0Root@@QAE@XZ
-namespace math{struct Matrix{float m[16];void Identity();};}
+namespace math{struct Matrix{float m[16];void sub_006608C0();};}
 struct Class_00685F70{virtual void f();char pad[52];Class_00685F70();};
-struct Mid:Class_00685F70{math::Matrix matrix;float f78;int f7c;char b80,b81,b82,p83;int f84,f88,f8c,f90;virtual void f(){}Mid():f78(1.f),f7c(0),b80(1),b81(0),b82(0),f84(0),f88(0){_ReadWriteBarrier();f90=0;matrix.Identity();}};
+struct Mid:Class_00685F70{math::Matrix matrix;float f78;int f7c;char b80,b81,b82,p83;int f84,f88,f8c,f90;virtual void f(){}Mid():f78(1.f),f7c(0),b80(1),b81(0),b82(0),f84(0),f88(0){_ReadWriteBarrier();f90=0;matrix.sub_006608C0();}};
 struct Root:Mid{int f94,f98,f9c,fa0,fa4,fa8,fac,fb0,fb4,fb8,fbc,fc0,fc4;virtual void f(){}Root();};
 Root::Root():f94(0),f98(0),f9c(0),fa0(0),fa4(0),fa8(0),fac(0),fb0(0),fb4(0),fb8(0),fbc(0),fc0(0),fc4(0){}
 
@@ -791859,54 +789502,7 @@ int BillboardObjectLoader::vfunc_06(int a1, int a2, int a3, int a4)
 
 }
 
-// ============================================================================
-// [VERIFIED] pure3d::ImageFont::vfunc_15 (0x00699450, 18 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Sets the font's line spacing (+0x1C); nothing below zero is kept.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00699450.cpp --va 0x00699450 --bin pc --match '?SetLineSpacing@'
-// bin: pc
-// va: 0x00699450
-// what: Sets the font's line spacing (+0x1C); nothing below zero is kept.
-// tool: claude-fable-5-2
-
-// pure3d::ImageFont::vfunc_15 (PC 0x00699450, 18 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void SetLineSpacing(unsigned int)`). Member names are stand-ins read from this function's own instructions.
-// Note: edx is not known here (left as 0).
-
-namespace pure3d {
-
-class ImageFont
-{
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void SetLineSpacing(unsigned int spacing);
-    char m_pad04[0x18];
-    unsigned int m_Field1C; // +0x1C
-};
-
-void ImageFont::SetLineSpacing(unsigned int spacing)
-{
-    m_Field1C = spacing > 0 ? spacing : 0;
-}
-
-}
-
+// [TODO] 0x00699450 pure3d::ImageFont::vfunc_15 (18 B)
 // ============================================================================
 // [VERIFIED] pure3d::ImageFont::vfunc_16 (0x00699470, 12 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -793654,7 +791250,7 @@ bool Class_0069BD00::sub_0069BD00(int a1, int a2, int a3, int a4, int a5, int a6
 
 // ============================================================================
 // [VERIFIED] sub_0069BD90 (0x0069BD90, 527 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Loads or updates a texture from a referenced file or embedded image chunk and assigns the stored name to the result.
 // ============================================================================
 // bin: pc
@@ -793669,7 +791265,7 @@ struct tImageFactory {
 Tex* sub_0068B2D0(const char*);
 void sub_0068B460(const char*,Tex*,int);
 Tex* sub_0068B3C0(void*,int,int);
-void ParseIntoTexture(void*,Tex*,int,int);
+void sub_0068B510(void*,Tex*,int,int);
 };
 struct Ctx {
 char pad[0x284];Stream* stream;
@@ -793713,7 +791309,7 @@ case 0x19002:
 ctx->stream->sub_006EB050(&tmp,1,4,1);
 void* data=ctx->sub_006EB360();
 if(!result){result=h->sub_0068B3C0(data,tmp,format);ctx->sub_00438400(data);}
-else {h->ParseIntoTexture(data,result,format,flags);ctx->sub_00438400(data);}
+else {h->sub_0068B510(data,result,format,flags);ctx->sub_00438400(data);}
 break;
 }
 }
@@ -795345,71 +792941,7 @@ int StateProp::vfunc_13()
 }
 }
 
-// ============================================================================
-// [VERIFIED] pure3d::prop::StateProp::vfunc_12 (0x0069CF70, 23 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: Passes the pose on to the object at +0x98, when there is one.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_0069CF70.cpp --va 0x0069CF70 --bin pc --match '?SetPose@'
-// bin: pc
-// va: 0x0069CF70
-// what: Passes the pose on to the object at +0x98, when there is one.
-// tool: the portal's starter code, named by claude-fable-5-2
-
-// pure3d::prop::StateProp::SetPose (PC 0x0069CF70, 23 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void SetPose(pure3d::Pose*)`). The argument and member types below are stand-ins read from
-// this function's own instructions, not that declaration's.
-
-struct Field98
-{
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void SetPose(int);
-};
-
-namespace pure3d { namespace prop {
-
-class StateProp
-{
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void SetPose(int a1);
-    char m_pad04[0x94];
-    Field98* m_Field98; // +0x98
-};
-
-void StateProp::SetPose(int a1)
-{
-    if (m_Field98) {
-        m_Field98->SetPose(a1);
-        return;
-    }
-}
-
-} }
-
+// [TODO] 0x0069CF70 pure3d::prop::StateProp::vfunc_12 (23 B)
 // ============================================================================
 // [VERIFIED] pure3d::prop::StateProp::vfunc_10 (0x0069CF90, 219 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -795703,7 +793235,7 @@ L_89:
 // [TODO] 0x0069D1F0 sub_0069D1F0 (850 B)
 // ============================================================================
 // [VERIFIED] sub_0069D550 (0x0069D550, 272 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Builds a transform from a record's translation and scale, mixed with a bone or the owner's matrix, and stores it in the target.
 // ============================================================================
 // bin: pc
@@ -795713,7 +793245,7 @@ L_89:
 // tool: gpt-6.1-sol
 struct Vec {float x,y,z;};
 struct Data { Vec translation; float x,y,z; int pad; int bone; int pad2[2]; int mode; };
-namespace math { struct Matrix {float m[16]; void Identity(); void FillTranslate(const Vec*); void sub_00660A90(float,float,float); void sub_006614D0(const Matrix*,const Matrix*);}; }
+namespace math { struct Matrix {float m[16]; void sub_006608C0(); void sub_00660C90(const Vec*); void sub_00660A90(float,float,float); void sub_006614D0(const Matrix*,const Matrix*);}; }
 struct Skeleton { int pad[4]; math::Matrix* matrices; unsigned sub_00669520(int); };
 struct Renderer { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual Skeleton* get(); };
 struct Owner {char pad[0x44];math::Matrix matrix; char pad2[0x14];Renderer* renderer; void sub_0069D550(Owner*,Data*);};
@@ -795723,7 +793255,7 @@ math::Matrix local;
 math::Matrix result;
 switch(d->mode) {
 case 0: {
-local.Identity();local.FillTranslate(&d->translation);local.sub_00660A90(d->x,d->y,d->z);
+local.sub_006608C0();local.sub_00660C90(&d->translation);local.sub_00660A90(d->x,d->y,d->z);
 int bone=d->bone;
 unsigned index=skel->sub_00669520(bone);
 if(index!=65535) result.sub_006614D0(&local,&skel->matrices[index]);
@@ -795731,10 +793263,10 @@ else result.sub_006614D0(&local,&matrix);
 break;
 }
 case 1: {
-local.Identity();local.FillTranslate(&d->translation);local.sub_00660A90(d->x,d->y,d->z);
+local.sub_006608C0();local.sub_00660C90(&d->translation);local.sub_00660A90(d->x,d->y,d->z);
 result.sub_006614D0(&local,&matrix);break;
 }
-case 2: result.Identity();result.FillTranslate(&d->translation);result.sub_00660A90(d->x,d->y,d->z);break;
+case 2: result.sub_006608C0();result.sub_00660C90(&d->translation);result.sub_00660A90(d->x,d->y,d->z);break;
 }
 dest->matrix=result;
 }
@@ -805838,17 +803370,17 @@ void AdaptPDDI::vfunc_02(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006A42D0 = tDebug::CapturePDDIMessages (0x006A42D0, 44 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// [VERIFIED] sub_006A42D0 (0x006A42D0, 44 B)
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Initializes a global debug capture buffer on first use, then passes it to the given object.
 // ============================================================================
 // bin: pc
 // va: 0x006A42D0
 // what: Initializes a global debug capture buffer on first use, then passes it to the given object.
 // tool: x86-msvc71-r001 (fine-tuned local model)
-// Same machine code as tDebug::CapturePDDIMessages (0x0028D170), which was matched first;
+// Same machine code as sub_006A42D0 (0x0028D170), which was matched first;
 // its addresses and names were swapped for this function's.
-// tDebug::CapturePDDIMessages (0x006A42D0, 44 bytes)
+// sub_006A42D0 (0x006A42D0, 44 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
 
@@ -806309,57 +803841,7 @@ int ShadowMesh::vfunc_31(bool arg0, int arg1) {
 
 } // namespace pure3d
 
-// ============================================================================
-// [VERIFIED] pure3d::ShadowSkin::vfunc_35 (0x006A44A0, 10 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// ============================================================================
-// Same machine code as pure3d::ShadowSkin::vfunc_12 (PC 0x006A44D0), which was matched first;
-// its addresses and names were swapped for this function's.
-// verify: python portal/verify.py reports/to_submit/pc_006A44A0.cpp --va 0x006A44A0 --bin pc --match '?SetPose@'
-// bin: pc
-// va: 0x006A44A0
-// what: Passes the pose on to the object the pointer at +0x44 points at (0x00682050).
-// tool: claude-fable-5-2
-
-// pure3d::ShadowSkin::SetPose (PC 0x006A44A0, 10 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void SetPose(pure3d::Pose*)`). The argument and member types below are stand-ins read from
-// this function's own instructions, not that declaration's.
-
-struct Object
-{
-    void sub_00682050(int);
-};
-
-namespace pure3d {
-
-class ShadowSkin
-{
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void SetPose(int a1);
-    char m_pad04[0x40];
-    int m_Field44; // +0x44
-};
-
-void ShadowSkin::SetPose(int a1)
-{
-    ((Object*)*(int*)m_Field44)->sub_00682050(a1);
-}
-
-}
-
+// [TODO] 0x006A44A0 pure3d::ShadowSkin::vfunc_35 (10 B)
 // ============================================================================
 // [VERIFIED] pure3d::ShadowMesh::vfunc_34 (0x006A44B0, 15 B)
 // By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -806491,56 +803973,7 @@ void ShadowMesh::vfunc_30()
 
 }
 
-// ============================================================================
-// [VERIFIED] pure3d::ShadowSkin::vfunc_12 (0x006A44D0, 10 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Passes the pose on to the object the pointer at +0x44 points at (0x00680F00).
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006A44D0.cpp --va 0x006A44D0 --bin pc --match '?SetPose@'
-// bin: pc
-// va: 0x006A44D0
-// what: Passes the pose on to the object the pointer at +0x44 points at (0x00680F00).
-// tool: claude-fable-5-2
-
-// pure3d::ShadowSkin::SetPose (PC 0x006A44D0, 10 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void SetPose(pure3d::Pose*)`). The argument and member types below are stand-ins read from
-// this function's own instructions, not that declaration's.
-
-struct Object
-{
-    void sub_00680F00(int);
-};
-
-namespace pure3d {
-
-class ShadowSkin
-{
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void SetPose(int a1);
-    char m_pad04[0x40];
-    int m_Field44; // +0x44
-};
-
-void ShadowSkin::SetPose(int a1)
-{
-    ((Object*)*(int*)m_Field44)->sub_00680F00(a1);
-}
-
-}
-
+// [TODO] 0x006A44D0 pure3d::ShadowSkin::vfunc_12 (10 B)
 // ============================================================================
 // [VERIFIED] pure3d::ShadowSkin::vfunc_36 (0x006A44E0, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -807828,7 +805261,7 @@ Class_006A4A80* Class_006A4A80::sub_006A4A80(int a1)
 
 // ============================================================================
 // [VERIFIED] sub_006A4AD0 (0x006A4AD0, 164 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Allocates aligned matrix storage and three byte arrays for the input count, initializes identity matrices, and sets per-entry defaults.
 // ============================================================================
 // bin: pc
@@ -807839,12 +805272,12 @@ Class_006A4A80* Class_006A4A80::sub_006A4A80(int a1)
 
 extern "C" char DAT_0076C064[];
 extern "C" void* __cdecl OperatorNew(unsigned int size);
-extern "C" unsigned int __cdecl radMemoryRoundUp(unsigned int size, unsigned int align);
+extern "C" unsigned int __cdecl sub_006DEBB0(unsigned int size, unsigned int align);
 
 namespace math {
 class Matrix {
 public:
-    void Identity();
+    void sub_006608C0();
     int m[4][4];
 };
 }
@@ -807875,7 +805308,7 @@ Class_006A4AD0* Class_006A4AD0::sub_006A4AD0(int a1)
     m_Field20 = 0;
     m_Field24 = 0;
     m_Field0C = (int)OperatorNew(m_Field1C * 64 + 16);
-    m_Field08 = (int)radMemoryRoundUp((unsigned int)m_Field0C, 16);
+    m_Field08 = (int)sub_006DEBB0((unsigned int)m_Field0C, 16);
     m_Field10 = (int)OperatorNew(m_Field1C);
     m_Field14 = (int)OperatorNew(m_Field1C);
     m_Field18 = (int)OperatorNew(m_Field1C);
@@ -807883,7 +805316,7 @@ Class_006A4AD0* Class_006A4AD0::sub_006A4AD0(int a1)
     if (m_Field1C > 0) {
         int ebp = 0;
         do {
-            ((math::Matrix*)(m_Field08 + ebp))->Identity();
+            ((math::Matrix*)(m_Field08 + ebp))->sub_006608C0();
             *(bool*)(edi + m_Field10) = true;
             *(bool*)(edi + m_Field14) = false;
             *(bool*)(edi + m_Field18) = false;
@@ -808676,7 +806109,7 @@ void Class_006A51D0::sub_006A51D0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006A5250 = pure3d::VertexList::SetOffsetList (0x006A5250, 38 B)
+// [VERIFIED] sub_006A5250 (0x006A5250, 38 B)
 // By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -809903,7 +807336,7 @@ int Class_006A8500::sub_006A8500(int value)
 
 // ============================================================================
 // [VERIFIED] sub_006A8510 (0x006A8510, 150 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Reads PNG rows into a temporary buffer, forwards image information and each row to a receiver, and finishes the image.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_006A8510.cpp --va 0x006A8510 --bin pc --match sub_006A8510
@@ -809918,7 +807351,7 @@ extern "C" int png_get_image_width(int,int);
 extern "C" int png_get_image_height(int,int);
 extern "C" int png_get_rowbytes(int,int);
 extern "C" void png_read_row(int,int,int);
-extern "C" void*radMemoryAlloc(int,int);
+extern "C" void*sub_006DC390(int,int);
 extern "C" void sub_006DC430(int,int);
 struct Cb {
 virtual void info(int,int,int,int,int,int);
@@ -809930,7 +807363,7 @@ volatile int bpp=ct==6 ? 32 : 24;
 int w=png_get_image_width((int)png_ptr,(int)info_ptr);
 long h=png_get_image_height((int)png_ptr,(int)info_ptr);
 cb->info(w,h,bpp,0,0,0);
-unsigned char*buf=(unsigned char*)radMemoryAlloc(1,(png_get_rowbytes((int)png_ptr,(int)info_ptr)));
+unsigned char*buf=(unsigned char*)sub_006DC390(1,(png_get_rowbytes((int)png_ptr,(int)info_ptr)));
 while(h>0) {
 png_read_row((int)png_ptr,(int)buf,0);
 cb->row((int)buf);--h;
@@ -814366,7 +811799,7 @@ Class_006AE590* Class_006AE590::sub_006AE590(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006AE5C0 = tColourOffset::tColourOffset (0x006AE5C0, 20 B)
+// [VERIFIED] sub_006AE5C0 (0x006AE5C0, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_006AE5C0.cpp --va 0x006AE5C0 --bin pc --match 'sub_006AE5C0'
@@ -814400,42 +811833,7 @@ Class_006AE5C0* Class_006AE5C0::sub_006AE5C0()
     return this;
 }
 
-// ============================================================================
-// [VERIFIED] sub_006AE5E0 (0x006AE5E0, 39 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: Colour offset: copies the four 16-bit parts of another one and returns itself.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006AE5E0.cpp --va 0x006AE5E0 --bin pc --match '??4ColourOffset'
-// bin: pc
-// va: 0x006AE5E0
-// what: Colour offset: copies the four 16-bit parts of another one and returns itself.
-// unit: the 2003 engine's pure3d library; /G7 (the /G6 row gives other bytes)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `tColourOffset & __thiscall tColourOffset::operator=(tColourOffset const &)`.
-
-namespace pure3d {
-class ColourOffset
-{
-public:
-    short m_Field00;
-    short m_Field02;
-    short m_Field04;
-    short m_Field06;
-    ColourOffset& operator=(const ColourOffset& other);
-};
-
-ColourOffset& ColourOffset::operator=(const ColourOffset& other)
-{
-    m_Field00 = other.m_Field00;
-    m_Field02 = other.m_Field02;
-    m_Field04 = other.m_Field04;
-    m_Field06 = other.m_Field06;
-    return *this;
-}
-}
-
+// [TODO] 0x006AE5E0 sub_006AE5E0 (39 B)
 // ============================================================================
 // [VERIFIED] sub_006AE610 (0x006AE610, 64 B)
 // By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -819037,7 +816435,7 @@ extern "C" int __fastcall sub_006C62D0(char* value, int unused)
 
 // ============================================================================
 // [VERIFIED] sub_006C6350 (0x006C6350, 191 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Builds a transform from two positions and directions, using their cross product and angle for rotation with a degenerate fallback.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_006C6350.cpp --va 0x006C6350 --bin pc --match sub_006C6350@Class_006C6350
@@ -819050,7 +816448,7 @@ extern "C" int __fastcall sub_006C62D0(char* value, int unused)
 extern "C" double __cdecl acos(double);
 struct Vector3 { float x, y, z; float sub_006605D0(); };
 struct Output { void sub_00660900(); void sub_006616D0(Vector3 *, float); };
-namespace math { class Matrix { public: void IdentityProjection(); }; }
+namespace math { class Matrix { public: void sub_00660940(); }; }
 extern "C" float DAT_0072F994;
 class Class_006C6350 {
 public:
@@ -819066,7 +816464,7 @@ inline void Cross(Vector3& r, const Vector3& u, const Vector3& w) { r.x = w.y*u.
 inline double Dot(const Vector3& u, const Vector3& w) { double wx=w.x;return u.z*w.z + u.y*w.y + u.x*wx; }
 void Class_006C6350::sub_006C6350(Output *out)
 {
-    ((math::Matrix*)out)->IdentityProjection();
+    ((math::Matrix*)out)->sub_00660940();
     Vector3* t = (Vector3*)((char*)out + 0x30);
     t->x = p.x - q.x;
     t->y = p.y - q.y;
@@ -819196,7 +816594,7 @@ void Self::sub_006C6460(Out*o){
 
 // ============================================================================
 // [VERIFIED] sub_006C64F0 (0x006C64F0, 245 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Builds a 4x4 matrix from stored fields with a cross-product row, then multiplies it into the output matrix.
 // ============================================================================
 // bin: pc
@@ -819207,7 +816605,7 @@ void Self::sub_006C6460(Out*o){
 namespace math {
 struct Matrix {
   float m[16];
-  void IdentityProjection();
+  void sub_00660940();
   void sub_00660F70();
   void sub_006614D0(Matrix* a, Matrix* b);
 };
@@ -819224,12 +816622,12 @@ struct Self {
 
 void Self::method(math::Matrix* out) {
   math::Matrix M;
-  M.IdentityProjection();
+  M.sub_00660940();
   M.m[0] = m28;  M.m[1] = m2c;  M.m[2] = m30;
   M.m[4] = m34;  M.m[5] = m38;  M.m[6] = m3c;
   M.m[8] = m40;  M.m[9] = m44;  M.m[10] = m48;
   M.m[12] = m1c; M.m[13] = m20; M.m[14] = m24;
-  out->IdentityProjection();
+  out->sub_00660940();
   out->m[0] = m64; out->m[1] = m68; out->m[2] = m6c;
   out->m[4] = m70; out->m[5] = m74; out->m[6] = m78;
   float x = m78 * m64 - m70 * m6c;
@@ -819423,7 +816821,7 @@ void Box::sub_006C66B0() {
 
 // ============================================================================
 // [VERIFIED] sub_006C6720 (0x006C6720, 196 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Builds the global view matrix from the current view mode, returning it.
 // ============================================================================
 // bin: pc
@@ -819452,7 +816850,7 @@ extern "C" unsigned char DAT_00859D58[];
 struct C_006c6350 { void sub_006C6350(unsigned int); void sub_006C6350(void*); };
 struct C_006c64f0 { void sub_006C64F0(unsigned int); };
 struct C_006c6670 { void sub_006C6670(unsigned int); };
-namespace math {struct Matrix {void Identity();};}
+namespace math {struct Matrix {void sub_006608C0();};}
 
 extern "C" int __fastcall sub_006C6720(char* value, int unused)
 {
@@ -819480,7 +816878,7 @@ extern "C" int __fastcall sub_006C6720(char* value, int unused)
         ((V*)(value-4))->v3(DAT_00859D18);
         return (int)DAT_00859D18;
     }
-    ((math::Matrix*)DAT_00859D18)->Identity();
+    ((math::Matrix*)DAT_00859D18)->sub_006608C0();
     return (int)DAT_00859D18;
 }
 
@@ -819716,7 +817114,7 @@ extern "C" int __fastcall sub_006C68D0(char *value, int unused, int obj) {
 
 // ============================================================================
 // [VERIFIED] sub_006C6950 (0x006C6950, 124 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Transforms a position and two directions, recomputes a cross-product axis, and refreshes the derived bounds.
 // ============================================================================
 // bin: pc
@@ -819732,7 +817130,7 @@ namespace math {class Matrix
 {
 public:
     void sub_006610F0(Vec3_006C6950* a, void* b);
-    void RotateVector(Vec3_006C6950* out, Vec3_006C6950* in);
+    void sub_00661260(Vec3_006C6950* out, Vec3_006C6950* in);
 };
 
 }
@@ -819762,8 +817160,8 @@ public:
 void Obj_006C6950::sub_006C6950(math::Matrix* m)
 {
     m->sub_006610F0(&v58, &s1c);
-    m->RotateVector(&v64, &v28);
-    m->RotateVector(&v70, &v34);
+    m->sub_00661260(&v64, &v28);
+    m->sub_00661260(&v70, &v34);
     volatile Vec3_006C6950& A = v34;
     Vec3_006C6950& B = v28;
     float cy = A.z * B.x - A.x * B.z;
@@ -823185,7 +820583,7 @@ void Cls::sub_006CE3C0(char* a1, int a2, int a3) {
 
 // ============================================================================
 // [VERIFIED] sub_006CE470 = ravenphysics::BroadPhaseDetectorSweepAndPrune::BroadPhaseDetectorSweepAndPrune (0x006CE470, 650 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Allocates arrays and maps for the supplied sizes, creates a shared pool, and assigns that allocator to both maps.
 // ============================================================================
 // bin: pc
@@ -823198,7 +820596,7 @@ void Cls::sub_006CE3C0(char* a1, int a2, int a3) {
 extern "C" char DAT_0077122C[],DAT_00771208[];
 extern "C" void*OperatorNew(unsigned) throw();
 struct Alloc {virtual void AddRef() throw();virtual void Release() throw();};
-extern "C" Alloc*radMemoryGetAllocator(int) throw();
+extern "C" Alloc*sub_006DC470(int) throw();
 extern "C" void sub_006DCA60(Alloc**,unsigned,unsigned,int,int,const char*,int,int) throw();
 struct Ref {Alloc*p;Ref(Alloc*a) throw():p(a){p->AddRef();}Ref(const Ref&r) throw():p(r.p){p->AddRef();}~Ref() throw(){p->Release();}void operator=(Alloc*a) throw(){a->AddRef();p->Release();p=a;}};
 struct Map {char data[24];void sub_006E8DE0() throw();};
@@ -823209,7 +820607,7 @@ __forceinline void init(unsigned n) throw(){if(n){unsigned size=n*sizeof(T);T*p=
 };
 struct Class_006CCF40 {char data[16];Class_006CCF40(unsigned,unsigned) throw();};
 struct Target {void*vt;int x4;Vec<Elem<12> > a,b;Vec<Elem<8> > pair[2];Class_006CCF40 c,d;AllocMap map1,map2;Vec<unsigned> e,f;int xc0;Alloc*pool;Target(unsigned,unsigned,int);};
-Target::Target(unsigned n,unsigned m,int arg):vt(DAT_0077122C),x4(0),c(n,n),d(n,m),map1(radMemoryGetAllocator(0)),map2(radMemoryGetAllocator(0)),xc0(0),pool(0){
+Target::Target(unsigned n,unsigned m,int arg):vt(DAT_0077122C),x4(0),c(n,n),d(n,m),map1(sub_006DC470(0)),map2(sub_006DC470(0)),xc0(0),pool(0){
 a.init(n);b.init(m);e.init(n);f.init(m);
 unsigned total=(n+m)*2;pair[0].init(total);pair[1].init(total);
 sub_006DCA60(&pool,20,n*8,0,arg,DAT_00771208,4,0);
@@ -826010,111 +823408,9 @@ extern "C" void __cdecl sub_006DBEA0(void)
     return;
 }
 
-// ============================================================================
-// [VERIFIED] sub_006DBED0 = radTimeInitialize (0x006DBED0, 54 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: Counts one more user of the time system; the first one stores the performance-counter frequency.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006DBED0.cpp --va 0x006DBED0 --bin pc
-// bin: pc
-// va: 0x006DBED0
-// what: Counts one more user of the time system; the first one stores the performance-counter frequency.
-// unit: the 2003 engine's radcore library; /G7 (the /G6 row gives other bytes)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `void __cdecl radTimeInitialize(void)`.
-
-extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(__int64* count);
-extern "C" __declspec(dllimport) int __stdcall QueryPerformanceFrequency(__int64* frequency);
-extern "C" int DAT_00859E20;
-extern "C" unsigned __int64 DAT_00859E28;
-
-void radTimeInitialize()
-{
-    DAT_00859E20++;
-    if (DAT_00859E20 == 1)
-    {
-        __int64 frequency;
-        QueryPerformanceFrequency(&frequency);
-        DAT_00859E28 = frequency;
-    }
-}
-
-// ============================================================================
-// [VERIFIED] sub_006DBF10 = radTimeGetSeconds (0x006DBF10, 46 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Time: returns the performance counter divided by the stored ticks-per-second, i.e. whole seconds since start-up.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006DBF10.cpp --va 0x006DBF10 --bin pc --match 'radTimeGetSeconds'
-// bin: pc
-// va: 0x006DBF10
-// what: Time: returns the performance counter divided by the stored ticks-per-second, i.e. whole seconds since start-up.
-// unit: not known (not built under the other PC row)
-// how: text from the implementer's round 1248 letter (written from the PC disassembly; name from the 2003 Hit & Run reference pack, hnr-src-2003); filed by the examiner once the 64-bit divide helper had a name
-// tool: claude-opus-5-5
-
-extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(__int64* count);
-extern "C" unsigned __int64 DAT_00859E28;
-
-unsigned int radTimeGetSeconds(void)
-{
-    __int64 count;
-    QueryPerformanceCounter(&count);
-    return (unsigned int)((unsigned __int64)count / DAT_00859E28);
-}
-
-// ============================================================================
-// [VERIFIED] sub_006DBF40 = radTimeGetDate (0x006DBF40, 68 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: Reads the local date and time (GetLocalTime) into the engine's date record: year, month, day, hour, minute, second.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006DBF40.cpp --va 0x006DBF40 --bin pc
-// bin: pc
-// va: 0x006DBF40
-// what: Reads the local date and time (GetLocalTime) into the engine's date record: year, month, day, hour, minute, second.
-// unit: the 2003 engine's radcore library
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `void __cdecl radTimeGetDate(radDate *)`.
-
-struct Class_006DBF40_SystemTime
-{
-    unsigned short m_Year;
-    unsigned short m_Month;
-    unsigned short m_DayOfWeek;
-    unsigned short m_Day;
-    unsigned short m_Hour;
-    unsigned short m_Minute;
-    unsigned short m_Second;
-    unsigned short m_Milliseconds;
-};
-
-extern "C" __declspec(dllimport) void __stdcall GetLocalTime(Class_006DBF40_SystemTime* time);
-
-struct radDate
-{
-    unsigned short m_Year;  // +0x00
-    unsigned char m_Month;  // +0x02
-    unsigned char m_Day;    // +0x03
-    unsigned char m_Hour;   // +0x04
-    unsigned char m_Minute; // +0x05
-    unsigned char m_Second; // +0x06
-};
-
-void radTimeGetDate(radDate* date)
-{
-    Class_006DBF40_SystemTime now;
-    GetLocalTime(&now);
-    date->m_Year = now.m_Year;
-    date->m_Month = (unsigned char)now.m_Month;
-    date->m_Day = (unsigned char)now.m_Day;
-    date->m_Hour = (unsigned char)now.m_Hour;
-    date->m_Minute = (unsigned char)now.m_Minute;
-    date->m_Second = (unsigned char)now.m_Second;
-}
-
+// [TODO] 0x006DBED0 sub_006DBED0 = radTimeInitialize (54 B)
+// [TODO] 0x006DBF10 sub_006DBF10 = radTimeGetSeconds (46 B)
+// [TODO] 0x006DBF40 sub_006DBF40 = radTimeGetDate (68 B)
 // ============================================================================
 // [VERIFIED] sub_006DBF90 (0x006DBF90, 99 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -826434,48 +823730,7 @@ void Class_006DC230::sub_006DC230()
     sub_006DC190();
 }
 
-// ============================================================================
-// [VERIFIED] sub_006DC240 = radCRCInit (0x006DC240, 171 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: Fills the 256-entry CRC-32 table (polynomial 0x04C11DB7, most significant bit first) once.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006DC240.cpp --va 0x006DC240 --bin pc
-// bin: pc
-// va: 0x006DC240
-// what: Fills the 256-entry CRC-32 table (polynomial 0x04C11DB7, most significant bit first) once.
-// unit: the 2003 engine's radcore library; /G7 (the /G6 row gives other bytes)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `void __cdecl radCRCInit(void)`.
-
-extern "C" bool DAT_0085A230;
-extern "C" unsigned int DAT_00859E30[256];
-
-void radCRCInit()
-{
-    if (!DAT_0085A230)
-    {
-        for (unsigned int i = 0; i < 256; i++)
-        {
-            unsigned int crc = i << 24;
-            for (int bit = 0; bit < 8; bit++)
-            {
-                if (crc & 0x80000000)
-                {
-                    crc = (crc << 1) ^ 0x04C11DB7;
-                }
-                else
-                {
-                    crc <<= 1;
-                }
-            }
-            DAT_00859E30[i] = crc;
-        }
-        DAT_0085A230 = true;
-    }
-}
-
+// [TODO] 0x006DC240 sub_006DC240 = radCRCInit (171 B)
 // ============================================================================
 // [VERIFIED] sub_006DC2F0 (0x006DC2F0, 88 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 4 external relocation(s) unchecked
@@ -826594,7 +823849,7 @@ int __cdecl sub_006DC370(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DC390 = radMemoryAlloc (0x006DC390, 65 B)
+// [VERIFIED] sub_006DC390 (0x006DC390, 65 B)
 // By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -826738,7 +823993,7 @@ void __cdecl sub_006DC450(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DC470 = radMemoryGetAllocator (0x006DC470, 14 B)
+// [VERIFIED] sub_006DC470 (0x006DC470, 14 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002019D0 (Proto 0x002019D0), which was matched first;
@@ -826923,7 +824178,7 @@ void __cdecl sub_006DC520(void* p)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DC570 = radMemoryUnregisterAllocator (0x006DC570, 102 B)
+// [VERIFIED] sub_006DC570 (0x006DC570, 102 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Takes a heap id out of the tree of heaps, lets go of its allocator and gives it the default allocator again.
 // ============================================================================
@@ -827821,7 +825076,7 @@ void Class_006DCAC0::sub_006DCAC0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DCAD0 = radFileService (0x006DCAD0, 5 B)
+// [VERIFIED] sub_006DCAD0 (0x006DCAD0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -828869,150 +826124,12 @@ ControllerInputPointDirectInput::ControllerInputPointDirectInput(int a1, const C
 
 }
 
-// ============================================================================
-// [VERIFIED] core::ControllerInputPointDirectInput::vfunc_11 (0x006DD1C0, 17 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: DirectInput input point: stores the range (minimum at +0x24, maximum at +0x28).
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006DD1C0.cpp --va 0x006DD1C0 --bin pc
-// bin: pc
-// va: 0x006DD1C0
-// what: DirectInput input point: stores the range (minimum at +0x24, maximum at +0x28).
-// unit: the 2003 engine's radcore library; same text under both PC rows
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `virtual void __thiscall radControllerInputPointDirectInput::SetRange(float, float)`.
-
-namespace core {
-class ControllerInputPointDirectInput
-{
-public:
-    virtual void SetRange(float minimum, float maximum);
-    virtual void iInitialize(unsigned int index, unsigned int type);
-    float sub_006DD2D0(int a1, unsigned int a2);
-    char m_pad04[0xC];
-    unsigned int m_Field10; // +0x10
-    float m_Field14;        // +0x14
-    char m_pad18[0xC];
-    float m_Field24;        // +0x24
-    float m_Field28;        // +0x28
-};
-
-void ControllerInputPointDirectInput::SetRange(float minimum, float maximum)
-{
-    m_Field24 = minimum;
-    m_Field28 = maximum;
-}
-}
-
-// ============================================================================
-// [VERIFIED] core::ControllerInputPointDirectInput::vfunc_12 (0x006DD1E0, 29 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Writes the input point's range (+0x24 and +0x28) to the two pointers given, each only when it is not null.
-// ============================================================================
-// bin: pc
-// va: 0x006DD1E0
-// what: Writes the input point's range (+0x24 and +0x28) to the two pointers given, each only when it is not null.
-// tool: claude-haiku
-// how: read
-// verify: python portal/verify.py reports/to_submit/pc_006DD1E0.cpp --va 0x006DD1E0 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match '?GetRange@' --size 29
-
-// origin-what: Writes the input point's range (+0x24 and +0x28) to the two pointers given, each only when it is not null.
-// origin-tool: the portal's starter code, named by claude-fable-5-2
-
-// core::ControllerInputPointDirectInput::GetRange (PC 0x006DD1E0, 29 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void GetRange(float*, float*)`). The argument and member types below are stand-ins read from
-// this function's own instructions, not that declaration's.
-
-namespace core {
-
-class ControllerInputPointDirectInput {
-  public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual int GetRange(int a1, int a2);
-};
-
-struct Unk_006DD1E0 {
-    char pad_00[0x24]; /* off 0x0 */
-    int unk24;         /* off 0x24 */
-    int unk28;         /* off 0x28 */
-};
-
-struct Unk_006DD1E0_2 {
-    int unk00; /* off 0x0 */
-};
-
-int ControllerInputPointDirectInput::GetRange(int a1, int a2) {
-    Unk_006DD1E0 *self = (Unk_006DD1E0 *)this;
-
-    if (a1) {
-        ((Unk_006DD1E0_2 *)a1)->unk00 = self->unk24;
-    }
-    if (a2) {
-        ((Unk_006DD1E0_2 *)a2)->unk00 = self->unk28;
-    }
-    return a2;
-}
-
-} // namespace core
-
-// ============================================================================
-// [VERIFIED] core::ControllerInputPointDirectInput::vfunc_06 (0x006DD200, 64 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: DirectInput input point: stores the tolerance at +0x20, clamped to 0..1.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006DD200.cpp --va 0x006DD200 --bin pc
-// bin: pc
-// va: 0x006DD200
-// what: DirectInput input point: stores the tolerance at +0x20, clamped to 0..1.
-// unit: the 2003 engine's radcore library; same text under both PC rows
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `virtual void __thiscall radControllerInputPointDirectInput::SetTolerance(float)`.
-
-namespace core {
-class ControllerInputPointDirectInput
-{
-public:
-    virtual void SetTolerance(float tolerance);
-    char m_pad04[0x1C];
-    float m_Field20; // +0x20
-};
-
-void ControllerInputPointDirectInput::SetTolerance(float tolerance)
-{
-    if (tolerance < 0.0f)
-    {
-        m_Field20 = 0.0f;
-    }
-    else if (tolerance > 1.0f)
-    {
-        m_Field20 = 1.0f;
-    }
-    else
-    {
-        m_Field20 = tolerance;
-    }
-}
-}
-
+// [TODO] 0x006DD1C0 core::ControllerInputPointDirectInput::vfunc_11 (17 B)
+// [TODO] 0x006DD1E0 core::ControllerInputPointDirectInput::vfunc_12 (29 B)
+// [TODO] 0x006DD200 core::ControllerInputPointDirectInput::vfunc_06 (64 B)
 // ============================================================================
 // [VERIFIED] core::ControllerInputPointDirectInput::vfunc_15 (0x006DD240, 140 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // ============================================================================
 // bin: pc
 // va: 0x006DD240
@@ -829036,7 +826153,7 @@ public:
     virtual void vfunc_00();
     virtual void vfunc_01();
     bool ApplyInput(int id, int raw, int time);
-    float CalculateNewValue(float old, int raw);
+    float sub_006DD2D0(float old, int raw);
     char m_pad04[0xC];
     int m_Id;          // +0x10
     float m_Value;     // +0x14
@@ -829055,7 +826172,7 @@ public:
 bool ControllerInputPointDirectInput::ApplyInput(int id, int raw, int time)
 {
     if (id == m_Id) {
-        float value = CalculateNewValue(m_Value, raw);
+        float value = sub_006DD2D0(m_Value, raw);
         if (m_Kind == 1 || value != m_Value) {
             m_Value = value;
             m_Field18 = 0;
@@ -829074,8 +826191,8 @@ bool ControllerInputPointDirectInput::ApplyInput(int id, int raw, int time)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DD2D0 = core::ControllerInputPointDirectInput::CalculateNewValue (0x006DD2D0, 192 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// [VERIFIED] sub_006DD2D0 (0x006DD2D0, 192 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // ============================================================================
 // bin: pc
 // va: 0x006DD2D0
@@ -829084,7 +826201,7 @@ bool ControllerInputPointDirectInput::ApplyInput(int id, int raw, int time)
 // what: (4, 8, 12) is 1 when bit 7 is set; a hat (16) is its angle as 0..1 of a turn, or 1 when centred.
 // tool: Claude Fable 5.2
 
-// core::ControllerInputPointDirectInput::CalculateNewValue (PC 0x006DD2D0, 192 bytes)
+// sub_006DD2D0 (PC 0x006DD2D0, 192 bytes)
 #include <string.h>
 
 // DirectInput's GUID_YAxis {A36D02E1-C9F3-11CF-BFC7-444553540000}.
@@ -829483,7 +826600,7 @@ void* d3dContext::vfunc_113()
 
 // ============================================================================
 // [VERIFIED] core::ControllerInputPointDirectInput::vfunc_05 (0x006DD470, 366 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // ============================================================================
 // bin: pc
 // va: 0x006DD470
@@ -829491,7 +826608,7 @@ void* d3dContext::vfunc_113()
 // what: letter (with another name when the axis is relative, kind 1), a slider, a button or key, a hat.
 // tool: Claude Fable 5.2
 
-// core::ControllerInputPointDirectInput::GetType (PC 0x006DD470, 366 bytes)
+// sub_006DD470 (PC 0x006DD470, 366 bytes)
 #include <string.h>
 
 // DirectInput's object GUIDs ({A36D02E0..F2-C9F3-11CF-BFC7-444553540000} and the ones beside them).
@@ -829558,43 +826675,7 @@ const char* ControllerInputPointDirectInput::GetType()
 
 }
 
-// ============================================================================
-// [VERIFIED] core::ControllerInputPointDirectInput::vfunc_14 (0x006DD5E0, 31 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: DirectInput input point set-up: keeps the first value at +0x10 and stores what helper 0x006DD2D0 returns for (0, second value) at +0x14.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006DD5E0.cpp --va 0x006DD5E0 --bin pc
-// bin: pc
-// va: 0x006DD5E0
-// what: DirectInput input point set-up: keeps the first value at +0x10 and stores what helper 0x006DD2D0 returns for (0, second value) at +0x14.
-// unit: the 2003 engine's radcore library
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `virtual void __thiscall radControllerInputPointDirectInput::iInitialize(unsigned int, unsigned int)`.
-
-namespace core {
-class ControllerInputPointDirectInput
-{
-public:
-    virtual void SetRange(float minimum, float maximum);
-    virtual void iInitialize(unsigned int index, unsigned int type);
-    float sub_006DD2D0(int a1, unsigned int a2);
-    char m_pad04[0xC];
-    unsigned int m_Field10; // +0x10
-    float m_Field14;        // +0x14
-    char m_pad18[0xC];
-    float m_Field24;        // +0x24
-    float m_Field28;        // +0x28
-};
-
-void ControllerInputPointDirectInput::iInitialize(unsigned int index, unsigned int type)
-{
-    m_Field10 = index;
-    m_Field14 = sub_006DD2D0(0, type);
-}
-}
-
+// [TODO] 0x006DD5E0 core::ControllerInputPointDirectInput::vfunc_14 (31 B)
 // ============================================================================
 // [VERIFIED] core::ControllerInputPointDirectInput::vfunc_00 (0x006DD600, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -830428,51 +827509,7 @@ public:
 ControllerDirectInput::ControllerDirectInput() {}                  // building one is what makes the compiler write its tables and the thunk
 }
 
-// ============================================================================
-// [VERIFIED] core::ControllerDirectInput::vfunc_04 (0x006DDFE0, 22 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: DirectInput controller: asks its device (slot 5 of the COM interface at +0x25C) about the buffer at +0x1C; connected when it returns 0.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006DDFE0.cpp --va 0x006DDFE0 --bin pc
-// bin: pc
-// va: 0x006DDFE0
-// what: DirectInput controller: asks its device (slot 5 of the COM interface at +0x25C) about the buffer at +0x1C; connected when it returns 0.
-// unit: the 2003 engine's radcore library; /G7 (the /G6 row gives other bytes)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `virtual bool __thiscall radControllerDirectInput::IsConnected(void)`.
-
-namespace core {
-struct Class_006DDFE0_Device
-{
-    virtual long __stdcall vfunc_00() = 0;
-    virtual long __stdcall vfunc_01() = 0;
-    virtual long __stdcall vfunc_02() = 0;
-    virtual long __stdcall vfunc_03() = 0;
-    virtual long __stdcall vfunc_04() = 0;
-    virtual long __stdcall vfunc_05(void* state) = 0;
-};
-
-class ControllerDirectInput
-{
-public:
-    virtual bool IsConnected();
-    char m_pad04[0x18];
-    char m_Field1C[0x240];          // +0x1C
-    Class_006DDFE0_Device* m_Device; // +0x25C
-};
-
-bool ControllerDirectInput::IsConnected()
-{
-    if (m_Device->vfunc_05(m_Field1C) == 0)
-    {
-        return true;
-    }
-    return false;
-}
-}
-
+// [TODO] 0x006DDFE0 core::ControllerDirectInput::vfunc_04 (22 B)
 // ============================================================================
 // [VERIFIED] core::ControllerDirectInput::vfunc_07 (0x006DE000, 21 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -831439,14 +828476,14 @@ ControllerSystemDirectInput::~ControllerSystemDirectInput()
 
 // ============================================================================
 // [VERIFIED] sub_006DE750 (0x006DE750, 67 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Probably clears a 256-entry table to -1 and creates an object with a fixed-size allocation.
 // ============================================================================
 // bin: pc
 // va: 0x006DE750
 // what: Probably clears a 256-entry table to -1 and creates an object with a fixed-size allocation.
 // tool: claude-haiku
-extern "C" void* __cdecl radMemoryAlloc(void* ctx, unsigned size);
+extern "C" void* __cdecl sub_006DC390(void* ctx, unsigned size);
 extern "C" int DAT_007F5A70;
 extern "C" void* DAT_0085AE84;
 extern "C" unsigned DAT_0085AA78[256];
@@ -831462,14 +828499,14 @@ extern "C" void sub_006DE750(int a1, void* a2, void* a3)
     }
     DAT_0085AE84 = a3;
     DAT_007F5A70 = (int)a2;
-    Obj* p = (Obj*)radMemoryAlloc(a2, 0x34);
+    Obj* p = (Obj*)sub_006DC390(a2, 0x34);
     if (p) {
         p->sub_006DE3C0(a1, a2);
     }
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DE7A0 = radStringMatchesWildCardPattern (0x006DE7A0, 123 B)
+// [VERIFIED] sub_006DE7A0 (0x006DE7A0, 123 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -831764,7 +828801,7 @@ found:
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DEBB0 = radMemoryRoundUp (0x006DEBB0, 35 B)
+// [VERIFIED] sub_006DEBB0 (0x006DEBB0, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00250E80 (0x00250E80), which was matched first;
@@ -831788,7 +828825,7 @@ unsigned int __cdecl sub_006DEBB0(unsigned int value, unsigned int step)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DEBE0 = radMemoryRoundDown (0x006DEBE0, 20 B)
+// [VERIFIED] sub_006DEBE0 (0x006DEBE0, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00250E60 (0x00250E60), which was matched first;
@@ -831824,28 +828861,7 @@ void* __cdecl sub_006DEC00(void)
     return DAT_007718F0;
 }
 
-// ============================================================================
-// [VERIFIED] sub_006DEC10 = rAssertThreadProc (0x006DEC10, 26 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Assertion thread: shows the message in an "Internal Error" box (abort/retry/ignore, warning, topmost) and returns the button.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006DEC10.cpp --va 0x006DEC10 --bin pc
-// bin: pc
-// va: 0x006DEC10
-// what: Assertion thread: shows the message in an "Internal Error" box (abort/retry/ignore, warning, topmost) and returns the button.
-// unit: the 2003 engine's radcore library
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `unsigned long __stdcall rAssertThreadProc(void *)`.
-
-extern "C" __declspec(dllimport) int __stdcall MessageBoxA(void* window, const char* text, const char* caption, unsigned int type);
-
-unsigned long __stdcall rAssertThreadProc(void* message)
-{
-    return MessageBoxA(0, (const char*)message, "Internal Error", 0x12032);
-}
-
+// [TODO] 0x006DEC10 sub_006DEC10 = rAssertThreadProc (26 B)
 // [TODO] 0x006DEC30 sub_006DEC30 (84 B)
 // ============================================================================
 // [VERIFIED] sub_006DEC90 (0x006DEC90, 24 B)
@@ -832069,7 +829085,7 @@ extern "C" void __cdecl sub_006DEF50()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DEFA0 = radThreadSleep (0x006DEFA0, 12 B)
+// [VERIFIED] sub_006DEFA0 (0x006DEFA0, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00283B60 (0x00283B60), which was matched first;
@@ -832185,7 +829201,7 @@ extern "C" void __cdecl sub_006DF010(Class_006DF010_Fiber* fiber)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DF050 = ods::project_destroy (0x006DF050, 12 B)
+// [VERIFIED] sub_006DF050 (0x006DF050, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00283B60 (0x00283B60), which was matched first;
@@ -833353,33 +830369,7 @@ extern "C" int __cdecl sub_006DF6B0(int obj, int unused, int obj2, int unused2, 
     return obj;
 }
 
-// ============================================================================
-// [VERIFIED] sub_006DF6E0 = radMemorySpaceCopyAsync (0x006DF6E0, 36 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Copies memory at once on PC and returns the one shared, already finished copy request (0x007F5ADC).
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006DF6E0.cpp --va 0x006DF6E0 --bin pc
-// bin: pc
-// va: 0x006DF6E0
-// what: Copies memory at once on PC and returns the one shared, already finished copy request (0x007F5ADC).
-// unit: the 2003 engine's radcore library
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `IRadMemorySpaceCopyRequest * __cdecl radMemorySpaceCopyAsync(void *, radMemorySpace, void const *, radMemorySpace, unsigned int)`.
-
-#include <string.h>
-
-extern "C" char DAT_007F5ADC[];
-
-class IRadMemorySpaceCopyRequest;
-
-IRadMemorySpaceCopyRequest* radMemorySpaceCopyAsync(void* destination, int destinationSpace, const void* source, int sourceSpace, unsigned int size)
-{
-    memcpy(destination, source, size);
-    return (IRadMemorySpaceCopyRequest*)DAT_007F5ADC;
-}
-
+// [TODO] 0x006DF6E0 sub_006DF6E0 = radMemorySpaceCopyAsync (36 B)
 // ============================================================================
 // [VERIFIED] core::MemorySpaceAsyncRequest_Copy::vfunc_01 (0x006DF710, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -833725,22 +830715,22 @@ int __cdecl sub_006DF800(void)
 
 // ============================================================================
 // [VERIFIED] sub_006DF820 (0x006DF820, 123 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Probably sets up file system defaults and clears a table, then starts the checksum routine.
 // ============================================================================
 // bin: pc
 // va: 0x006DF820
 // what: Probably sets up file system defaults and clears a table, then starts the checksum routine.
 // tool: claude-haiku
-extern "C" void __cdecl PlatformDrivesGetDefaultDrive(void* p);
+extern "C" void __cdecl sub_006E5F60(void* p);
 extern "C" void __cdecl sub_006E3630(int a, int b);
 extern "C" void __cdecl sub_006E5450(int a, int b);
 extern "C" void __cdecl sub_006E4C80(int a, int b);
 extern "C" void __cdecl sub_005E1BB0(void);
 namespace ods {
-void project_destroy(void* p);
+void sub_006DF050(void* p);
 }
-extern "C" int __cdecl radCRCInit(void);
+extern "C" int __cdecl sub_006DC240(void);
 
 extern "C" char DAT_0085cd1c[];
 extern "C" char DAT_0085cd04[];
@@ -833751,19 +830741,19 @@ extern "C" char DAT_0085af24[];
 
 extern "C" int sub_006DF820(int a1, int a2, int a3, int a4, int a5) {
     DAT_0085cd34 = a3;
-    PlatformDrivesGetDefaultDrive(DAT_0085cd1c);
+    sub_006E5F60(DAT_0085cd1c);
     sub_006E3630(a1, a4);
     sub_006E5450(a5, a4);
     sub_006E4C80(a2, a4);
     sub_005E1BB0();
-    ods::project_destroy(DAT_0085cd04);
+    ods::sub_006DF050(DAT_0085cd04);
     for (unsigned int i = 0; i < 0x1df4; i += 0x11c) {
         *(int*)(DAT_0085af24 + i) = 0;
         *(char*)(DAT_0085af24 + i + 4) = 0;
     }
     DAT_0085cd30 = a4;
     DAT_0085cd2d = 1;
-    return radCRCInit();
+    return sub_006DC240();
 }
 
 // ============================================================================
@@ -834106,7 +831096,7 @@ sub_006E6FB0(out,entry->object,n,a,b,c);sub_006DF070(&DAT_0085CD04);
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DFFC0 = core::String::String (0x006DFFC0, 74 B)
+// [VERIFIED] sub_006DFFC0 (0x006DFFC0, 74 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Resets a global record's fields to starting values, runs a setup routine, and returns this object.
 // ============================================================================
@@ -834178,52 +831168,7 @@ void GameMemorySegmentCollection::vfunc_00()
     m_Field0C += 1;
 }
 
-// ============================================================================
-// [VERIFIED] core::String::vfunc_05 (0x006E0020, 110 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: radString equals text: a null pointer equals only a null string; otherwise compares the characters.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006E0020.cpp --va 0x006E0020 --bin pc --match '?Equals@radString@' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
-// bin: pc
-// va: 0x006E0020
-// what: radString equals text: a null pointer equals only a null string; otherwise compares the characters.
-// unit: the engine's radcore library; the 2003 engine's build of this function has the same bytes
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-fable-5-2
-
-// hnr-src-2003: the 2003 engine declares this function as `virtual bool radString::Equals(const char*)`.
-
-#define _DLL
-#include <string.h>
-
-class radString
-{
-public:
-    virtual void AddRef();
-    virtual void Release();
-    virtual bool Equals(const char* pChars);
-    bool IsNull() const { return m_Null; }
-    int m_Pad[3];
-    char* m_pChars;
-    unsigned int m_Size : 31;
-    unsigned int m_Null : 1;
-};
-bool radString::Equals(const char* pChars)
-{
-    if (pChars != 0)
-    {
-        if (!IsNull())
-        {
-            return strcmp(m_pChars, pChars) == 0;
-        }
-    }
-    else if (IsNull())
-    {
-        return true;
-    }
-    return false;
-}
-
+// [TODO] 0x006E0020 core::String::vfunc_05 (110 B)
 // ============================================================================
 // [VERIFIED] core::String::vfunc_04 (0x006E0090, 36 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -834385,7 +831330,7 @@ void String::vfunc_23(int a1) {
 
 // ============================================================================
 // [VERIFIED] core::String::vfunc_07 (0x006E0140, 160 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Grows a string buffer when needed and copies the input or marks the string null.
 // ============================================================================
 // bin: pc
@@ -834394,7 +831339,7 @@ void String::vfunc_23(int a1) {
 // how: read
 // tool: gpt-6.1-sol
 extern "C" void __cdecl sub_006DC430(int, void*);
-extern "C" void* __cdecl radMemoryAlloc(int,unsigned);
+extern "C" void* __cdecl sub_006DC390(int,unsigned);
 extern "C" unsigned __cdecl strlen(const char*);
 extern "C" char* __cdecl strcpy(char*,const char*);
 struct S {
@@ -834433,10 +831378,10 @@ void S::sub_006E0140(const char* src) {
    size=len;
    if(data) sub_006DC430(allocator,data);
    int alloc=allocator;
-   data=(char*)radMemoryAlloc(alloc,v24());
+   data=(char*)sub_006DC390(alloc,v24());
   } else if(!data) {
    int alloc=allocator;
-   data=(char*)radMemoryAlloc(alloc,v24());
+   data=(char*)sub_006DC390(alloc,v24());
   }
   strcpy(data,src);
   isnull=0;
@@ -834489,52 +831434,7 @@ void String::vfunc_06(int arg0) {
 
 } // namespace core
 
-// ============================================================================
-// [VERIFIED] core::String::vfunc_09 (0x006E0210, 54 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: radString copy-out: copies up to size characters to the buffer; a null string gives an empty one.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006E0210.cpp --va 0x006E0210 --bin pc --match '?GetChars@radString@'
-// bin: pc
-// va: 0x006E0210
-// what: radString copy-out: copies up to size characters to the buffer; a null string gives an empty one.
-// unit: the engine's radcore library; the 2003 engine's build of this function has the same bytes
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-fable-5-2
-
-// hnr-src-2003: the 2003 engine declares this function as `virtual void radString::GetChars(char*, unsigned int) const`.
-
-#define _DLL
-#include <string.h>
-
-class radString
-{
-public:
-    virtual void AddRef();
-    virtual void Release();
-    virtual unsigned int GetLength() const;
-    virtual void GetChars(char* pChars, unsigned int size) const;
-    bool IsNull() const { return m_Null; }
-    int m_Pad[3];
-    char* m_pChars;
-    unsigned int m_Size : 31;
-    unsigned int m_Null : 1;
-};
-void radString::GetChars(char* pChars, unsigned int size) const
-{
-    if (pChars != 0 && size > 0)
-    {
-        if (!IsNull())
-        {
-            strncpy(pChars, m_pChars, size);
-        }
-        else
-        {
-            pChars[0] = 0;
-        }
-    }
-}
-
+// [TODO] 0x006E0210 core::String::vfunc_09 (54 B)
 // ============================================================================
 // [VERIFIED] core::String::vfunc_08 (0x006E0250, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -834577,46 +831477,7 @@ int String::vfunc_08()
 
 }
 
-// ============================================================================
-// [VERIFIED] core::String::vfunc_10 (0x006E0270, 31 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: radString length: 0 for a null string, otherwise the length of its text.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006E0270.cpp --va 0x006E0270 --bin pc --match '?GetLength@radString@' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
-// bin: pc
-// va: 0x006E0270
-// what: radString length: 0 for a null string, otherwise the length of its text.
-// unit: the engine's radcore library; the 2003 engine's build of this function has the same bytes
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-fable-5-2
-
-// hnr-src-2003: the 2003 engine declares this function as `virtual unsigned int radString::GetLength() const`.
-
-#define _DLL
-#include <string.h>
-
-class radString
-{
-public:
-    virtual void AddRef();
-    virtual void Release();
-    virtual unsigned int GetLength() const;
-    virtual void GetChars(char* pChars, unsigned int size) const;
-    bool IsNull() const { return m_Null; }
-    int m_Pad[3];
-    char* m_pChars;
-    unsigned int m_Size : 31;
-    unsigned int m_Null : 1;
-};
-unsigned int radString::GetLength() const
-{
-    if (!IsNull())
-    {
-        return strlen(m_pChars);
-    }
-    return 0;
-}
-
+// [TODO] 0x006E0270 core::String::vfunc_10 (31 B)
 // ============================================================================
 // [VERIFIED] core::String::vfunc_18 (0x006E0290, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -835177,41 +832038,7 @@ public:
 String::String() {}                  // building one is what makes the compiler write its tables and the thunk
 }
 
-// ============================================================================
-// [VERIFIED] sub_006E05D0 = radStringCreate (0x006E05D0, 47 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Creates a string object: remembers the allocator, takes 0x18 bytes from it, builds the object there (0x006DFFC0) and hands it back, or null.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006E05D0.cpp --va 0x006E05D0 --bin pc
-// bin: pc
-// va: 0x006E05D0
-// what: Creates a string object: remembers the allocator, takes 0x18 bytes from it, builds the object there (0x006DFFC0) and hands it back, or null.
-// unit: the 2003 engine's radcore library
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `void __cdecl radStringCreate(IRadString **, int)`.
-
-extern "C" int DAT_007F5A70;
-void* __cdecl sub_006DC390(int allocator, unsigned int size);
-
-namespace core {
-class IString;
-}
-
-class Class_006DFFC0
-{
-public:
-    core::IString* sub_006DFFC0();
-};
-
-void radStringCreate(core::IString** string, int allocator)
-{
-    DAT_007F5A70 = allocator;
-    void* memory = sub_006DC390(allocator, 0x18);
-    *string = memory ? ((Class_006DFFC0*)memory)->sub_006DFFC0() : 0;
-}
-
+// [TODO] 0x006E05D0 sub_006E05D0 = radStringCreate (47 B)
 // ============================================================================
 // [VERIFIED] sub_006E0600 (0x006E0600, 116 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -835736,7 +832563,7 @@ void* core::MemoryDlAllocator::vfunc_07(unsigned int size, unsigned int alignmen
 // [TODO] 0x006E1430 sub_006E1430 (331 B)
 // ============================================================================
 // [VERIFIED] sub_006E1580 (0x006E1580, 244 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // ============================================================================
 // Same machine code as sub_006E32F0 (PC 0x006E32F0), which was matched first;
 // its addresses and names were swapped for this function's.
@@ -835745,25 +832572,25 @@ void* core::MemoryDlAllocator::vfunc_07(unsigned int size, unsigned int alignmen
 // what: Constructs an allocator in caller-provided memory or a newly allocated header.
 // how: read
 // tool: gpt-6.1-sol
-extern "C" unsigned __cdecl radMemoryRoundUp(unsigned,unsigned);
-extern "C" void* __cdecl radMemoryAlloc(int,unsigned);
+extern "C" unsigned __cdecl sub_006DEBB0(unsigned,unsigned);
+extern "C" void* __cdecl sub_006DC390(int,unsigned);
 extern "C" int DAT_007F5A70;
 struct Obj { Obj* sub_006E07C0(bool,int,bool,void*,unsigned,int,int,int,int); };
 extern "C" Obj* __cdecl sub_006E1580(bool a1,int alloc,bool placement,void* memory,unsigned size,int a6,int a7,int a8,int a9) {
  if(placement) {
-  unsigned header=radMemoryRoundUp(72,4);
+  unsigned header=sub_006DEBB0(72,4);
   Obj* p=(Obj*)memory;
   if(p)return p->sub_006E07C0(a1,alloc,1,(char*)p+header,size-header,a6,a7,a8,a9);
   return 0;
  }
  if(a1) {
-  unsigned header=radMemoryRoundUp(72,4);
-  Obj* p=(Obj*)radMemoryAlloc(alloc,size+header);
+  unsigned header=sub_006DEBB0(72,4);
+  Obj* p=(Obj*)sub_006DC390(alloc,size+header);
   if(p)return p->sub_006E07C0(1,alloc,1,(char*)p+header,size,a6,a7,a8,a9);
   return 0;
  }
  DAT_007F5A70=alloc;
- Obj* p=(Obj*)radMemoryAlloc(alloc,72);
+ Obj* p=(Obj*)sub_006DC390(alloc,72);
  if(p)return p->sub_006E07C0(0,alloc,0,memory,size,a6,a7,a8,a9);
  return 0;
 }
@@ -836196,14 +833023,14 @@ MemorySmallDlAllocator::MemorySmallDlAllocator() {}                  // building
 
 // ============================================================================
 // [VERIFIED] core::MemoryDlAllocator::vfunc_01 (0x006E1DB0, 79 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Probably advances a timed step: when a counter reaches 1, calls a method and frees a memory block if a flag is set.
 // ============================================================================
 // bin: pc
 // va: 0x006E1DB0
 // what: Probably advances a timed step: when a counter reaches 1, calls a method and frees a memory block if a flag is set.
 // tool: claude-haiku
-extern "C" int __cdecl radMemoryRoundUp(int a, int b);
+extern "C" int __cdecl sub_006DEBB0(int a, int b);
 extern "C" void __cdecl sub_006DC430(int a, int b);
 
 struct X {
@@ -836233,7 +833060,7 @@ void X::sub_006E1DB0() {
       v3(0);
     }
     if (b == 1) {
-      int r = radMemoryRoundUp(0x48, 4);
+      int r = sub_006DEBB0(0x48, 4);
       sub_006DC430(d, s - r);
     }
   } else {
@@ -836251,7 +833078,7 @@ void X::sub_006E1DB0() {
 // [TODO] 0x006E3100 sub_006E3100 (482 B)
 // ============================================================================
 // [VERIFIED] sub_006E32F0 (0x006E32F0, 244 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Constructs an allocator in caller-provided memory or a newly allocated header.
 // ============================================================================
 // bin: pc
@@ -836259,25 +833086,25 @@ void X::sub_006E1DB0() {
 // what: Constructs an allocator in caller-provided memory or a newly allocated header.
 // how: read
 // tool: gpt-6.1-sol
-extern "C" unsigned __cdecl radMemoryRoundUp(unsigned,unsigned);
-extern "C" void* __cdecl radMemoryAlloc(int,unsigned);
+extern "C" unsigned __cdecl sub_006DEBB0(unsigned,unsigned);
+extern "C" void* __cdecl sub_006DC390(int,unsigned);
 extern "C" int DAT_007F5A70;
 struct Obj { Obj* sub_006E1B90(bool,int,bool,void*,unsigned,int,int,int,int); };
 extern "C" Obj* __cdecl sub_006E32F0(bool a1,int alloc,bool placement,void* memory,unsigned size,int a6,int a7,int a8,int a9) {
  if(placement) {
-  unsigned header=radMemoryRoundUp(72,4);
+  unsigned header=sub_006DEBB0(72,4);
   Obj* p=(Obj*)memory;
   if(p)return p->sub_006E1B90(a1,alloc,1,(char*)p+header,size-header,a6,a7,a8,a9);
   return 0;
  }
  if(a1) {
-  unsigned header=radMemoryRoundUp(72,4);
-  Obj* p=(Obj*)radMemoryAlloc(alloc,size+header);
+  unsigned header=sub_006DEBB0(72,4);
+  Obj* p=(Obj*)sub_006DC390(alloc,size+header);
   if(p)return p->sub_006E1B90(1,alloc,1,(char*)p+header,size,a6,a7,a8,a9);
   return 0;
  }
  DAT_007F5A70=alloc;
- Obj* p=(Obj*)radMemoryAlloc(alloc,72);
+ Obj* p=(Obj*)sub_006DC390(alloc,72);
  if(p)return p->sub_006E1B90(0,alloc,0,memory,size,a6,a7,a8,a9);
  return 0;
 }
@@ -842357,7 +839184,7 @@ Request* Request::vfunc_00(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E43C0 = core::CompletionEventRequest::CompletionEventRequest (0x006E43C0, 59 B)
+// [VERIFIED] sub_006E43C0 (0x006E43C0, 59 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0026CDD0 (Proto 0x0026CDD0), which was matched first;
@@ -850360,7 +847187,7 @@ InstanceDrive* InstanceDrive::vfunc_03(int arg0)
 
 // ============================================================================
 // [VERIFIED] sub_006E5EE0 = core::InstanceDrive::InstanceDrive (0x006E5EE0, 114 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Creates a drive request and queues it with its owner.
 // ============================================================================
 // bin: pc
@@ -850374,7 +847201,7 @@ struct Root;
 struct Request {Request*sub_006E49E0(Root*);};
 extern "C" Request* __cdecl sub_006E3670(unsigned);
 struct Owner {void sub_006DEC00();};
-namespace core {struct Drive {virtual void add();void QueueRequest(Request*,Owner*,int);};}
+namespace core {struct Drive {virtual void add();void sub_006E6370(Request*,Owner*,int);};}
 struct Secondary {void*vt;Secondary(){vt=DAT_00772044;}};
 struct Root {
  void*vt;Secondary sec;int refs;
@@ -850388,38 +847215,10 @@ Root::Root(core::Drive*a,Owner*b) {
  drive->add();
  Request*r=sub_006E3670(12);
  if(r)r=r->sub_006E49E0(this);else r=0;
- drive->QueueRequest(r,owner,0);
+ drive->sub_006E6370(r,owner,0);
 }
 
-// ============================================================================
-// [VERIFIED] sub_006E5F60 = PlatformDrivesGetDefaultDrive (0x006E5F60, 66 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Gives the drive of the current directory as two upper-case characters, such as C:.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006E5F60.cpp --va 0x006E5F60 --bin pc
-// bin: pc
-// va: 0x006E5F60
-// what: Gives the drive of the current directory as two upper-case characters, such as C:.
-// unit: the 2003 engine's radcore library
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `void __cdecl PlatformDrivesGetDefaultDrive(char *)`.
-
-#define _DLL
-#include <string.h>
-
-extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentDirectoryA(unsigned long size, char* buffer);
-
-void PlatformDrivesGetDefaultDrive(char* drive)
-{
-    char directory[260];
-    GetCurrentDirectoryA(0x100, directory);
-    strncpy(drive, directory, 2);
-    drive[2] = 0;
-    _strupr(drive);
-}
-
+// [TODO] 0x006E5F60 sub_006E5F60 = PlatformDrivesGetDefaultDrive (66 B)
 // ============================================================================
 // [VERIFIED] sub_006E5FB0 (0x006E5FB0, 67 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -851095,7 +847894,7 @@ void* Class_006E6110::sub_006E6110()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E6120 = core::Drive::AddCallback (0x006E6120, 57 B)
+// [VERIFIED] sub_006E6120 (0x006E6120, 57 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Appends the given item to the end of a linked list, notifying a helper object before and after.
 // ============================================================================
@@ -852104,7 +848903,7 @@ bool Class_006E6360::sub_006E6360()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E6370 = core::Drive::QueueRequest (0x006E6370, 11 B)
+// [VERIFIED] sub_006E6370 (0x006E6370, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_006E6380 (PC 0x006E6380), which was matched first;
@@ -852137,7 +848936,7 @@ void Class_006E6370::sub_006E6370()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E6380 = core::Drive::CancelRequests (0x006E6380, 11 B)
+// [VERIFIED] sub_006E6380 (0x006E6380, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -853520,7 +850319,7 @@ void Class_006E6A20::sub_006E6A20()
 
 // ============================================================================
 // [VERIFIED] sub_006E6A40 (0x006E6A40, 64 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Probably allocates a buffer on the first call and counts how many times it is called.
 // ============================================================================
 // bin: pc
@@ -853536,13 +850335,13 @@ struct Obj {
   void sub_006E6A40(int a, int b, int c);
 };
 extern "C" int __cdecl sub_006DF960(int c);
-extern "C" int __cdecl radMemoryRoundUp(int n);
+extern "C" int __cdecl sub_006DEBB0(int n);
 extern "C" void* __cdecl sub_006DC3E0(int a, int rnd, int b);
 
 void Obj::sub_006E6A40(int a, int b, int c) {
   if (f34 == 0) {
     f38 = a;
-    f30 = (void*)radMemoryRoundUp(sub_006DF960(c));
+    f30 = (void*)sub_006DEBB0(sub_006DF960(c));
     f2c = sub_006DC3E0(f38, (int)f30, b);
   }
   f34 += 1;
@@ -855164,7 +851963,7 @@ int Win32Drive::vfunc_09() {
 
 // ============================================================================
 // [VERIFIED] core::Win32Drive::vfunc_10 (0x006E7930, 265 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Opens a file with the requested access and reports its size or a translated error.
 // ============================================================================
 // bin: pc
@@ -855177,7 +851976,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetFileSize(void*,unsig
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError();
 namespace core{struct Win32Drive{
  char pad[0xcc];int error;char q[12];int count;char r[0x14];int value;
- int TranslateError(unsigned long);void sub_006E75D0(const char*,char*,int);int sub_006E74F0();int sub_006E7930(const char*,int,unsigned char,void**,unsigned long*);
+ int sub_006E7670(unsigned long);void sub_006E75D0(const char*,char*,int);int sub_006E74F0();int sub_006E7930(const char*,int,unsigned char,void**,unsigned long*);
 };}
 int core::Win32Drive::sub_006E7930(const char*file,int mode,unsigned char flag,void**out,unsigned long*size){
  char buf[257];unsigned long disp;
@@ -855187,7 +851986,7 @@ int core::Win32Drive::sub_006E7930(const char*file,int mode,unsigned char flag,v
  switch(mode){case 0:disp=3;break;case 1:disp=4;break;case 3:disp=2;break;}
  void*h=CreateFileA(buf,access,share,0,disp,0x80,0);*out=h;
  if(h!=(void*)-1){if(count==0)value=sub_006E74F0();++count;*size=GetFileSize(*out,0);error=0;return 1;}
- error=TranslateError(GetLastError());return 0;
+ error=sub_006E7670(GetLastError());return 0;
 }
 
 // ============================================================================
@@ -855296,7 +852095,7 @@ int Class_006E7B70::sub_006E7B70(int a1, int a2, int a3, bool a4) {
 
 // ============================================================================
 // [VERIFIED] core::Win32Drive::vfunc_21 (0x006E7C00, 140 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Advances a valid Windows directory search, translates the result and stores its status, returning whether translation succeeded.
 // ============================================================================
 // bin: pc
@@ -855327,7 +852126,7 @@ class Win32Drive
 {
 public:
     int sub_006E7C00(void* search, int a2);
-    int TranslateDirInfo(int a2, Win32DirEntry* entry, int* a3);
+    int sub_006E7730(int a2, Win32DirEntry* entry, int* a3);
     char m_pad00[0xCC];
     int m_FieldCC; // +0xCC
 };
@@ -855343,11 +852142,11 @@ int Win32Drive::sub_006E7C00(void* search, int a2)
     if (!FindNextFileA(*(void**)search, &entry))
     {
         int lc = -1;
-        m_FieldCC = TranslateDirInfo(a2, &entry, &lc);
+        m_FieldCC = sub_006E7730(a2, &entry, &lc);
     }
     else
     {
-        m_FieldCC = TranslateDirInfo(a2, &entry, (int*)search);
+        m_FieldCC = sub_006E7730(a2, &entry, (int*)search);
     }
     return m_FieldCC == 0;
 }
@@ -856836,7 +853635,7 @@ void List::sub_006E89E0(Node* n) {
 
 // ============================================================================
 // [VERIFIED] sub_006E8A20 (0x006E8A20, 138 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Sorts the linked list by collecting its nodes into an array, sorting them with the given comparer, and relinking them.
 // ============================================================================
 // bin: pc
@@ -856844,7 +853643,7 @@ void List::sub_006E89E0(Node* n) {
 // what: Sorts the linked list by collecting its nodes into an array, sorting them with the given comparer, and relinking them.
 // how: read
 // tool: claude-haiku
-extern "C" void* __cdecl radMemoryAlloc(int, int);
+extern "C" void* __cdecl sub_006DC390(int, int);
 extern "C" void (__cdecl *DAT_0072F1EC)(void*, int, int, int);
 extern "C" void __cdecl sub_006DC430(int, void*);
 
@@ -856864,7 +853663,7 @@ void Class_006E8A20::sub_006E8A20(int arg1)
     if (count < 2) {
         return;
     }
-    Node** arr = (Node**)radMemoryAlloc(1, count * 4);
+    Node** arr = (Node**)sub_006DC390(1, count * 4);
     Node* n = head;
     if (n) {
         Node** p = arr;
@@ -857454,7 +854253,7 @@ Class_006E94D0* Class_006E94D0::sub_006E94D0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E94F0 = PtrHashTable::RawIterator::PtrNext (0x006E94F0, 54 B)
+// [VERIFIED] sub_006E94F0 (0x006E94F0, 54 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -857607,7 +854406,7 @@ Class_006E9550* Class_006E9550::sub_006E9550(int a1, int a2, int a3)
 
 // [TODO] 0x006E95A0 sub_006E95A0 (167 B)
 // ============================================================================
-// [VERIFIED] sub_006E9650 = PtrHashTable::RawIterator::PtrFirst (0x006E9650, 12 B)
+// [VERIFIED] sub_006E9650 (0x006E9650, 12 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001FFB50 (Proto 0x001FFB50), which was matched first;
@@ -857634,7 +854433,7 @@ void Class_006E9650::sub_006E9650()
 
 // ============================================================================
 // [VERIFIED] sub_006E9660 (0x006E9660, 234 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Copies two table arrays, clears their slots and counters, reinserts live entries, and frees the temporary arrays.
 // ============================================================================
 // bin: pc
@@ -857645,7 +854444,7 @@ void Class_006E9650::sub_006E9650()
 
 // sub_006E9660 (234 bytes)
 
-extern "C" void *__cdecl radMemoryAlloc(int, unsigned int);
+extern "C" void *__cdecl sub_006DC390(int, unsigned int);
 extern "C" void __cdecl sub_006DC520(void *);
 extern "C" void *__cdecl memcpy(void *, const void *, unsigned int);
 
@@ -857662,8 +854461,8 @@ class Class_006E9660 {
 };
 
 void Class_006E9660::sub_006E9660() {
-    int *p1 = (int *)radMemoryAlloc(1, field_0C * 4);
-    int *p2 = (int *)radMemoryAlloc(1, field_0C * 4);
+    int *p1 = (int *)sub_006DC390(1, field_0C * 4);
+    int *p2 = (int *)sub_006DC390(1, field_0C * 4);
     memcpy(p1, field_00, field_0C * 4);
     memcpy(p2, field_04, field_0C * 4);
     field_10 = 0;
@@ -857899,7 +854698,7 @@ int Class_006E9850::sub_006E9850(int a1, int a2)
 
 // ============================================================================
 // [VERIFIED] sub_006E98D0 (0x006E98D0, 76 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Sums a value from each entry of a hash table and returns whether the total is within a limit.
 // ============================================================================
 // bin: pc
@@ -857911,8 +854710,8 @@ struct PtrHashTable {
     int v;
     int w;
     void sub_006E94D0(void* table);
-    void* PtrFirst();
-    void* PtrNext();
+    void* sub_006E9650();
+    void* sub_006E94F0();
   };
 };
 
@@ -857934,11 +854733,11 @@ bool Obj::sub_006E98D0() {
   int esi = 0;
   PtrHashTable::RawIterator it;
   it.sub_006E94D0(tbl);
-  Elem* p = (Elem*)it.PtrFirst();
+  Elem* p = (Elem*)it.sub_006E9650();
   if (p) {
     do {
       esi += p->v2();
-      p = (Elem*)it.PtrNext();
+      p = (Elem*)it.sub_006E94F0();
     } while (p);
   }
   return esi <= f10;
@@ -858198,7 +854997,7 @@ LoadInventory* LoadInventory::vfunc_03(int flags)
 
 // ============================================================================
 // [VERIFIED] content::P3DFileHandler::vfunc_04 (0x006E9B40, 809 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Opens or reuses a request stream, loads chunks with registered handlers, collects loaded objects, and notifies the listener.
 // ============================================================================
 // bin: pc
@@ -858216,7 +855015,7 @@ struct Buf:Base{
  Buf* sub_006E9970(int);void sub_006E9830(int);void sub_0067BFD0(void*);void sub_006E9A10(int,Base*);
 };
 struct radLoadUpdatableRequest{
- Stream* sub_0041EF40();void SetStream(Stream*);void sub_006EB5D0(int);int sub_004979D0();void sub_006EB4B0(Buf*);
+ Stream* sub_0041EF40();void sub_006EB4E0(Stream*);void sub_006EB5D0(int);int sub_004979D0();void sub_006EB4B0(Buf*);
 };
 struct Context{char p[256];Stream* stream;void* param104;void* param108;};
 struct Parser{
@@ -858242,10 +855041,10 @@ void Self::sub_006E9B40(Context* ctx,radLoadUpdatableRequest* req){
   own=true;
   Stream* mem=(Stream*)sub_006E97E0(0x44,1);
   if(mem)stream=mem->sub_006EAEE0(ctx,req,1);else stream=0;
-  req->SetStream(stream);
+  req->sub_006EB4E0(stream);
  }
  if(!stream->sub_006EAF50()){
-  if(own)req->SetStream(0);
+  if(own)req->sub_006EB4E0(0);
   req->sub_006EB5D0(5);
   return;
  }
@@ -859141,14 +855940,14 @@ void __cdecl sub_006EA8C0(void) {
 
 // ============================================================================
 // [VERIFIED] sub_006EA8F0 (0x006EA8F0, 118 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Copies a block of memory, waiting on an asynchronous copy job when the mode is not direct.
 // ============================================================================
 // bin: pc
 // va: 0x006EA8F0
 // what: Copies a block of memory, waiting on an asynchronous copy job when the mode is not direct.
 // tool: claude-haiku
-extern "C" void* __cdecl radMemorySpaceCopyAsync(void* dst, int mode, void* src, int one, unsigned int n);
+extern "C" void* __cdecl sub_006DF6E0(void* dst, int mode, void* src, int one, unsigned int n);
 extern "C" void* __cdecl memcpy(void* d, const void* s, unsigned int n);
 extern "C" void* DAT_0085CE58;
 
@@ -859174,7 +855973,7 @@ void __stdcall sub_006EA8F0(void* dst, void* src, unsigned int n, int mode)
         memcpy(dst, src, n);
         return;
     }
-    Obj_006EA8F0* o = (Obj_006EA8F0*)radMemorySpaceCopyAsync(dst, mode, src, 1, n);
+    Obj_006EA8F0* o = (Obj_006EA8F0*)sub_006DF6E0(dst, mode, src, 1, n);
     o->v00();
     while (!o->v04()) {
         ((Gl_006EA8F0*)DAT_0085CE58)->sub_006EA1C0(3);
@@ -859184,7 +855983,7 @@ void __stdcall sub_006EA8F0(void* dst, void* src, unsigned int n, int mode)
 
 // ============================================================================
 // [VERIFIED] sub_006EA970 (0x006EA970, 100 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Requests the next bounded block from a linked object, rounds the final request to alignment, and advances the stored position.
 // ============================================================================
 // bin: pc
@@ -859194,7 +855993,7 @@ void __stdcall sub_006EA8F0(void* dst, void* src, unsigned int n, int mode)
 // how: read
 
 // sub_006EA970 (100 bytes): thiscall, one stack arg (ret 4).
-extern "C" int __cdecl radMemoryRoundUp(int, int);
+extern "C" int __cdecl sub_006DEBB0(int, int);
 
 struct VA_006EA970
 {
@@ -859250,7 +856049,7 @@ void Class_006EA970::sub_006EA970(int a1)
     if (cur < end) {
         if (m_Field1C + size >= end) {
             size=end-cur;
-            ((VA_006EA970*)m_Field08)->v04(a1,radMemoryRoundUp(size,((VA_006EA970*)m_Field08)->v17()),1);
+            ((VA_006EA970*)m_Field08)->v04(a1,sub_006DEBB0(size,((VA_006EA970*)m_Field08)->v17()),1);
             m_Field1C += size;
             m_Field38 = size;
         } else {
@@ -860493,7 +857292,7 @@ void Class_006EB4B0::sub_006EB4B0(int arg0) {
 }
 
 // ============================================================================
-// [VERIFIED] sub_006EB4E0 = radLoadUpdatableRequest::SetStream (0x006EB4E0, 38 B)
+// [VERIFIED] sub_006EB4E0 (0x006EB4E0, 38 B)
 // By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -861525,7 +858324,7 @@ int Class_006EBE00::sub_006EBE00(int a1, int a2, int a3) {
 
 // ============================================================================
 // [VERIFIED] audio::OmHalStream::vfunc_06 (0x006EBEC0, 219 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Copies up to a stored byte limit in chunks through an async memory copy, or via a helper when the source is a sentinel.
 // ============================================================================
 // bin: pc
@@ -861537,7 +858336,7 @@ extern "C" int DAT_0085CE6C;
 
 extern "C" void* __cdecl sub_006EE870(int* p);
 extern "C" void __cdecl sub_006EE890(int* g, void* p);
-extern "C" void* __cdecl radMemorySpaceCopyAsync(void* dst, void* src, void* ctx, int one, unsigned int size);
+extern "C" void* __cdecl sub_006DF6E0(void* dst, void* src, void* ctx, int one, unsigned int size);
 
 class Async_006EBEC0 {
 public:
@@ -861581,7 +858380,7 @@ void Obj_006EBEC0::sub_006EBEC0(void* a1, void* a2, int a3)
         do {
             unsigned int chunk = ((unsigned int)a3 <= (unsigned int)DAT_0085CE6C) ? (unsigned int)a3 : (unsigned int)DAT_0085CE6C;
             m_04->sub_006EDDF0(p, chunk, 1);
-            Async_006EBEC0* s = (Async_006EBEC0*)radMemorySpaceCopyAsync(a1, a2, p, 1, chunk);
+            Async_006EBEC0* s = (Async_006EBEC0*)sub_006DF6E0(a1, a2, p, 1, chunk);
             s->v0();
             if (!s->v4()) {
                 do {
@@ -864437,41 +861236,7 @@ extern "C" void __fastcall sub_006EDDF0(char* self, int edx_unused, int a4, int 
     return;
 }
 
-// ============================================================================
-// [VERIFIED] sub_006EDE10 (0x006EDE10, 91 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
-// What it does: Formats a debug message and passes it with its length to a writer.
-// ============================================================================
-// bin: pc
-// va: 0x006EDE10
-// what: Formats a debug message and passes it with its length to a writer.
-// tool: x86-msvc71-q27-auto-r002
-// how: read
-// verify: python portal/verify.py reports/to_submit/pc_006EDE10.cpp --va 0x006EDE10 --bin pc --match sub_006EDE10
-
-// origin-what: Formats a debug message (0x250 bytes, truncated) and hands it to the debug writer with its length.
-// unit: the 2003 engine's radcore library; /G6 (the /G7 row gives other bytes)
-// origin-how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// origin-tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `void __cdecl radDebugPrint(int, const char *, ...)`.
-
-#include <stdarg.h>
-#include <string.h>
-
-extern "C" __declspec(dllimport) int __cdecl _vsnprintf(char *buffer, int count, const char *format, va_list args);
-
-void radDebugPrint(int arg0, const char *format, ...)
-{
-    char buffer[0x400];
-    va_list args;
-    va_start(args, format);
-    _vsnprintf(buffer, 0x400, format, args);
-    va_end(args);
-    buffer[0x3FF] = 0;
-    ((void (__cdecl *)(int, const char *, unsigned int))((void ***)arg0)[1])(arg0, buffer, strlen(buffer));
-}
-
+// [TODO] 0x006EDE10 sub_006EDE10 (91 B)
 // ============================================================================
 // [VERIFIED] om::ContentStream::vfunc_00 (0x006EDE70, 45 B)
 // By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -871125,7 +867890,7 @@ extern "C" void __cdecl sub_006F2DD0(A_006F2DD0* a, unsigned int* p, unsigned in
 
 // ============================================================================
 // [VERIFIED] sub_006F2E40 = om::SparksHeap::SparksHeap (0x006F2E40, 175 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Sets up allocation callbacks and initializes an aligned buffer and its bounds.
 // ============================================================================
 // bin: pc
@@ -871134,7 +867899,7 @@ extern "C" void __cdecl sub_006F2DD0(A_006F2DD0* a, unsigned int* p, unsigned in
 // how: read
 // tool: gpt-6.1-sol
 // verify: python portal/verify.py x --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
-extern "C" int __cdecl radMemoryAlloc(int a, unsigned int n);
+extern "C" int __cdecl sub_006DC390(int a, unsigned int n);
 extern "C" void __cdecl sub_006FE830(int, int, int, int, int);
 extern "C" int __cdecl sub_006DC3E0(int, int, int);
 extern "C" char DAT_006F2DD0[];
@@ -871178,7 +867943,7 @@ Obj* Obj::sub_006F2E40(int arg1, int arg2, int arg3, int arg4)
     this->z2c = 0;
     this->z30 = 0;
     this->z34 = 0;
-    this->p0c = radMemoryAlloc(arg1, n);
+    this->p0c = sub_006DC390(arg1, n);
     k = (unsigned int)this->a3 / (unsigned int)this->a2;
     if (k > 0) {
         off = 0;
@@ -873831,7 +870596,7 @@ void Self::sub_006F5030(){
 }
 
 // ============================================================================
-// [VERIFIED] sub_006F51D0 = inlRadicalAdpcmDecode (0x006F51D0, 137 B)
+// [VERIFIED] sub_006F51D0 (0x006F51D0, 137 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Adjusts a level and a balance value from a lookup table, clamping each to its range.
 // ============================================================================
@@ -888770,7 +885535,7 @@ int FETextObject::vfunc_46()
 
 // ============================================================================
 // [VERIFIED] sub_00700210 (0x00700210, 223 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Builds format data, uses existing or generated parameters, computes an aligned size and stores the backend result and state.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00700210.cpp --va 0x00700210 --bin pc --match sub_00700210@Obj
@@ -888785,7 +885550,7 @@ extern "C" void __cdecl sub_006EBD20(const unsigned*,Format*);
 extern "C" void __cdecl sub_006EC030(Format*,unsigned*,bool,bool,bool);
 extern "C" unsigned __cdecl sub_006F1560(Format*,unsigned);
 extern "C" unsigned __cdecl sub_006EBD60(const unsigned*,unsigned*);
-extern "C" unsigned __cdecl radMemoryRoundUp(unsigned,unsigned);
+extern "C" unsigned __cdecl sub_006DEBB0(unsigned,unsigned);
 struct Backend;
 struct Face {virtual void* f0(Backend*,const unsigned*,Format*,unsigned*,unsigned,int*);};
 struct Backend {char pad[0x8c];unsigned amount;char pad90[0x24];Face*face;unsigned char flags;};
@@ -888809,7 +885574,7 @@ void Obj::sub_00700210(const unsigned*input) {
    unsigned amount=holder->node->backend->amount;
    unsigned a=sub_006F1560(&format,amount);
    unsigned align=sub_006EBD60(input,&format.value);
-   n=radMemoryRoundUp(a,align);
+   n=sub_006DEBB0(a,align);
  }
  Backend*b=holder->node->backend;
  out=b->face->f0(b,input,&format,ptr,n,&state);
@@ -890509,7 +887274,7 @@ void Class_00701590::sub_00701590()
 
 // ============================================================================
 // [VERIFIED] sub_00701600 (0x00701600, 37 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Allocates a 476-byte block from a heap, initializes it, and returns it, or null on failure.
 // ============================================================================
 // bin: pc
@@ -890517,7 +887282,7 @@ void Class_00701590::sub_00701590()
 // what: Allocates a 476-byte block from a heap, initializes it, and returns it, or null on failure.
 // tool: claude-haiku
 extern "C" void* DAT_007F5A70;
-extern "C" void* __cdecl radMemoryAlloc(void* heap, unsigned int size);
+extern "C" void* __cdecl sub_006DC390(void* heap, unsigned int size);
 
 struct Blk { Blk* sub_00701530(); };
 
@@ -890525,7 +887290,7 @@ extern "C" Blk* __cdecl sub_00701600(void* a)
 {
     Blk* p;
     DAT_007F5A70 = a;
-    p = (Blk*)radMemoryAlloc(a, 0x1dc);
+    p = (Blk*)sub_006DC390(a, 0x1dc);
     if (p != 0) {
         return p->sub_00701530();
     }
@@ -891040,14 +887805,14 @@ extern "C" unsigned int __stdcall sub_00701F00(RingBuffer* buffer, unsigned int 
 // [TODO] 0x00702090 sub_00702090 (247 B)
 // ============================================================================
 // [VERIFIED] sub_00702190 (0x00702190, 46 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Probably services pending file work and returns a status value, unless a first flag is set.
 // ============================================================================
 // bin: pc
 // va: 0x00702190
 // what: Probably services pending file work and returns a status value, unless a first flag is set.
 // tool: claude-haiku
-extern "C" void radFileService(void);
+extern "C" void sub_006DCAD0(void);
 extern "C" void sub_00702090(void);
 
 struct Unk_00702190 {
@@ -891063,7 +887828,7 @@ int __stdcall sub_00702190(Unk_00702190 *arg0) {
     if (arg0->unk24 == 0) {
         sub_00702090();
     } else {
-        radFileService();
+        sub_006DCAD0();
         if (arg0->unk24 == 0) {
             sub_00702090();
         }
@@ -891073,7 +887838,7 @@ int __stdcall sub_00702190(Unk_00702190 *arg0) {
 
 // ============================================================================
 // [VERIFIED] sub_007021C0 (0x007021C0, 35 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Services pending file operations until the state clears and then lowers the busy flag.
 // ============================================================================
 // bin: pc
@@ -891082,9 +887847,9 @@ int __stdcall sub_00702190(Unk_00702190 *arg0) {
 // how: read
 // tool: gpt-6.1-sol
 // verify: python portal/verify.py reports/to_submit/pc_007021C0.cpp --va 0x007021C0 --bin pc --match sub_007021C0
-extern "C" void radFileService();
+extern "C" void sub_006DCAD0();
 struct Obj{char pad[0x24];volatile int state;char p28[0x60];volatile bool flag;};
-static __declspec(noinline) void sub_007021C0(Obj*self){self->flag=true;if(self->state){do{radFileService();}while(self->state);}self->flag=false;}
+static __declspec(noinline) void sub_007021C0(Obj*self){self->flag=true;if(self->state){do{sub_006DCAD0();}while(self->state);}self->flag=false;}
 extern "C" void wrapper(Obj*p){sub_007021C0(p);}
 
 // [TODO] 0x007021F0 sub_007021F0 (649 B)
@@ -891117,14 +887882,14 @@ void Class_00702480::sub_00702480(int a1, int a2)
 // [TODO] 0x007024A0 sub_007024A0 (75 B)
 // ============================================================================
 // [VERIFIED] sub_007024F0 (0x007024F0, 55 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Waits for pending file work to finish, then stops and releases the associated object.
 // ============================================================================
 // bin: pc
 // va: 0x007024F0
 // what: Waits for pending file work to finish, then stops and releases the associated object.
 // tool: claude-haiku
-extern "C" void radFileService(void);
+extern "C" void sub_006DCAD0(void);
 
 struct Unk_007024F0_2 {
     virtual void vfunc_00(void);
@@ -891145,7 +887910,7 @@ void __stdcall sub_007024F0(char *self) {
     Unk_007024F0_2 *obj;
     ptr->unk88 = 1;
     while (ptr->unk24 != 0) {
-        radFileService();
+        sub_006DCAD0();
     }
     ptr->unk88 = 0;
     obj = ptr->unk54;
@@ -891294,7 +888059,7 @@ int BinkCallback::vfunc_00(int arg0) {
 
 // ============================================================================
 // [VERIFIED] sub_007026D0 (0x007026D0, 77 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Probably allocates a 16-byte record and links it into a global list; sets the list head to null if allocation fails.
 // ============================================================================
 // bin: pc
@@ -891307,7 +888072,7 @@ extern "C" char DAT_0073607c[];
 extern "C" char DAT_007722ac[];
 extern "C" char DAT_007743f4[];
 extern "C" char DAT_007743dc[];
-extern "C" void *radMemoryAlloc(void *a, unsigned int size);
+extern "C" void *sub_006DC390(void *a, unsigned int size);
 
 struct Unk_007026D0 {
     void *volatile unk00; /* off 0x0 */
@@ -891318,7 +888083,7 @@ struct Unk_007026D0 {
 
 extern "C" void sub_007026D0(void *a) {
     *(void **)DAT_007f5a70 = a;
-    Unk_007026D0 *p = (Unk_007026D0 *)radMemoryAlloc(a, 0x10);
+    Unk_007026D0 *p = (Unk_007026D0 *)sub_006DC390(a, 0x10);
     Unk_007026D0 *z = 0;
     if (p != z) {
         p->unk00 = (void *)DAT_0073607c;
@@ -892424,7 +889189,7 @@ void d3dDevice::vfunc_12(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00703560 = pure3d::d3dDevice::d3dDevice (0x00703560, 47 B)
+// [VERIFIED] sub_00703560 (0x00703560, 47 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -892572,7 +889337,7 @@ pddiPrimBuffer* pddiPrimBuffer::vfunc_03(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00703640 = VertsToPrims (0x00703640, 72 B)
+// [VERIFIED] sub_00703640 (0x00703640, 72 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Converts a count using the selected rule: divide by three or two, subtract two or one, preserve it, or return zero for unknown selectors.
 // ============================================================================
@@ -892917,75 +889682,7 @@ int d3dPrimBuffer::vfunc_07()
 
 }
 
-// ============================================================================
-// [VERIFIED] pure3d::d3dPrimBuffer::vfunc_08 (0x00703B10, 27 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Clears the locked flag (+0x35), calls function 12 of the Direct3D index buffer at +0x2C (its unlock) and keeps the count given at +0x24.
-// ============================================================================
-// bin: pc
-// va: 0x00703B10
-// what: Clears the locked flag (+0x35), calls function 12 of the Direct3D index buffer at +0x2C (its unlock) and keeps the count given at +0x24.
-// tool: gpt-6.1-sol
-// how: read
-// verify: python portal/verify.py reports/to_submit/pc_00703B10.cpp --va 0x00703B10 --bin pc --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4' --match '?UnlockIndexBuffer@' --size 27
-
-// origin-what: Clears the locked flag (+0x35), calls function 12 of the Direct3D index buffer at +0x2C (its unlock) and keeps the count given at +0x24.
-// origin-tool: claude-fable-5-2
-
-// pure3d::d3dPrimBuffer::UnlockIndexBuffer (PC 0x00703B10, 27 bytes)
-// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
-// twin class (declared there as `void UnlockIndexBuffer(int)`). The argument and member types below are stand-ins read from
-// this function's own instructions, not that declaration's.
-
-// The Direct3D object at +0x2C: a COM interface (its functions take the object on the stack).
-struct Unk_00703B10_2 {
-    virtual int __stdcall vfunc_00();
-    virtual int __stdcall vfunc_01();
-    virtual int __stdcall vfunc_02();
-    virtual int __stdcall vfunc_03();
-    virtual int __stdcall vfunc_04();
-    virtual int __stdcall vfunc_05();
-    virtual int __stdcall vfunc_06();
-    virtual int __stdcall vfunc_07();
-    virtual int __stdcall UnlockIndexBuffer();
-    virtual int __stdcall vfunc_09();
-    virtual int __stdcall vfunc_10();
-    virtual int __stdcall vfunc_11();
-    virtual int __stdcall vfunc_12();
-};
-
-namespace pure3d {
-
-class d3dPrimBuffer {
-  public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void UnlockIndexBuffer(int a1);
-    char m_pad04[0x20];
-    int m_Field24; // +0x24
-    char m_pad28[0x4];
-    int m_Field2C; // +0x2C
-    char m_pad30[0x5];
-    bool m_Field35; // +0x35
-};
-
-void d3dPrimBuffer::UnlockIndexBuffer(int arg0) {
-    int value;
-
-    value = m_Field2C;
-    m_Field35 = false;
-    ((Unk_00703B10_2 *)value)->vfunc_12();
-    m_Field24 = arg0;
-}
-
-} // namespace pure3d
-
+// [TODO] 0x00703B10 pure3d::d3dPrimBuffer::vfunc_08 (27 B)
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimBuffer::vfunc_10 (0x00703B30, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -893093,61 +889790,7 @@ void Obj::sub_00703B80() {
     ((Fn)(*(void***)o)[12])(o);
 }
 
-// ============================================================================
-// [VERIFIED] pure3d::d3dPrimBuffer::vfunc_09 (0x00703BC0, 85 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Copies 16-bit indices into the Direct3D index buffer (lock, copy, unlock) and records how many there are.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00703BC0.cpp --va 0x00703BC0 --bin pc --match '?SetIndices@'
-// bin: pc
-// va: 0x00703BC0
-// what: Copies 16-bit indices into the Direct3D index buffer (lock, copy, unlock) and records how many there are.
-// unit: the engine's pure3d library; the 2003 engine's build of this function has the same bytes
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-fable-5-2
-
-// hnr-src-2003: the 2003 engine declares this function as `virtual void d3dPrimBuffer::SetIndices(unsigned short*, int)`.
-
-#include <string.h>
-
-struct IDirect3DIndexBuffer8
-{
-    virtual long __stdcall QueryInterface(void* riid, void** ppv) = 0;
-    virtual unsigned long __stdcall AddRef() = 0;
-    virtual unsigned long __stdcall Release() = 0;
-    virtual long __stdcall GetDevice(void** device) = 0;
-    virtual long __stdcall SetPrivateData(void* guid, const void* data, unsigned long size, unsigned long flags) = 0;
-    virtual long __stdcall GetPrivateData(void* guid, void* data, unsigned long* size) = 0;
-    virtual long __stdcall FreePrivateData(void* guid) = 0;
-    virtual unsigned long __stdcall SetPriority(unsigned long priority) = 0;
-    virtual unsigned long __stdcall GetPriority() = 0;
-    virtual void __stdcall PreLoad() = 0;
-    virtual int __stdcall GetType() = 0;
-    virtual long __stdcall Lock(unsigned int offset, unsigned int size, unsigned char** data, unsigned long flags) = 0;
-    virtual long __stdcall Unlock() = 0;
-};
-
-void sub_005E1BB0(long result);
-
-class d3dPrimBuffer
-{
-public:
-    virtual void SetIndices(unsigned short* indices, int count);
-    int m_Pad0[8];
-    int indexCount;
-    int m_Pad1;
-    IDirect3DIndexBuffer8* indexBuffer;
-};
-
-void d3dPrimBuffer::SetIndices(unsigned short* indices, int count)
-{
-    unsigned char* data;
-    sub_005E1BB0(indexBuffer->Lock(0, count * 2, &data, 0));
-    memcpy(data, indices, count * 2);
-    indexBuffer->Unlock();
-    indexCount = count;
-}
-
+// [TODO] 0x00703BC0 pure3d::d3dPrimBuffer::vfunc_09 (85 B)
 // ============================================================================
 // [VERIFIED] sub_00703C20 (0x00703C20, 64 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -893180,7 +889823,7 @@ void Obj::sub_00703C20(int* arg) {
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimBuffer::vfunc_15 (0x00703C60, 322 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Sets vertex format and stream state, draws indexed or unindexed primitives and restores any temporarily overridden count.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00703C60.cpp --va 0x00703C60 --bin pc --match sub_00703C60@Self
@@ -893299,7 +889942,7 @@ virtual int __stdcall setIndices(int);
 };
 struct Material{char p[16];int f10;char p14[12];int f20;int sub_00657930();};
 extern "C" unsigned char DAT_00830A28;
-static __declspec(noinline) int VertsToPrims(int type,int count){switch(type){case 1:return count;case 2:return count/2;case 3:return count-1;case 4:return count/3;default:return count-2;}}
+static __declspec(noinline) int sub_00703640(int type,int count){switch(type){case 1:return count;case 2:return count/2;case 3:return count-1;case 4:return count/3;default:return count-2;}}
 struct Self{
  char p[12];Device*device;int primitive,convert,p18,count,p20,indexCount,overrideCount,indices,stream,p34,p38;Material*material;
  void sub_00703C60();
@@ -893317,10 +889960,10 @@ void Self::sub_00703C60(){
  if(indexCount>0){
   device->setIndices(indices);
   setup();
-  device->drawIndexed(primitive,0,0,count,0,VertsToPrims(convert,indexCount));
+  device->drawIndexed(primitive,0,0,count,0,sub_00703640(convert,indexCount));
  }else{
   setup();
-  device->draw(primitive,0,VertsToPrims(convert,count));
+  device->draw(primitive,0,sub_00703640(convert,count));
  }
  if(overrideCount){if(indexCount>0)indexCount=old;else count=old;}
 }
@@ -894348,499 +890991,23 @@ void Class_00704470::sub_00704470(Unk_00704470 *arg0, Unk_00704470 *arg1, Unk_00
     sub_007037B0();
 }
 
+// [TODO] 0x007044D0 sub_007044D0 (33 B)
+// [TODO] 0x00704500 sub_00704500 (33 B)
+// [TODO] 0x00704530 sub_00704530 (33 B)
+// [TODO] 0x00704560 sub_00704560 (33 B)
+// [TODO] 0x00704590 sub_00704590 (33 B)
+// [TODO] 0x007045C0 sub_007045C0 (33 B)
+// [TODO] 0x007045F0 sub_007045F0 (33 B)
+// [TODO] 0x00704620 sub_00704620 (33 B)
+// [TODO] 0x00704650 sub_00704650 (33 B)
+// [TODO] 0x00704680 sub_00704680 (33 B)
+// [TODO] 0x007046B0 sub_007046B0 (33 B)
+// [TODO] 0x007046E0 sub_007046E0 (33 B)
+// [TODO] 0x00704710 sub_00704710 (33 B)
+// [TODO] 0x00704740 sub_00704740 (33 B)
 // ============================================================================
-// [VERIFIED] sub_007044D0 (0x007044D0, 33 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
-// What it does: Shader factory: allocates 0x80 bytes with operator new and builds the shader there with constructor 0x007048E0 for the context; null if out of memory.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_007044D0.cpp --va 0x007044D0 --bin pc --match 'AllocPointSpriteShader' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
-// bin: pc
-// va: 0x007044D0
-// what: Shader factory: allocates 0x80 bytes with operator new and builds the shader there with constructor 0x007048E0 for the context; null if out of memory.
-// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl AllocPointSpriteShader(pddiRenderContext *, char const *, char const *)`.
-
-extern "C" void* __cdecl OperatorNew(unsigned int size);
-
-namespace pure3d {
-class pddiRenderContext;
-class pddiBaseShader;
-
-class Class_007048E0
-{
-public:
-    Class_007048E0(pddiRenderContext* context);
-    static void* operator new(unsigned int size) { return OperatorNew(size); }
-    char m_Data[0x80];
-};
-}
-
-pure3d::pddiBaseShader* AllocPointSpriteShader(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
-{
-    return (pure3d::pddiBaseShader*)new pure3d::Class_007048E0(context);
-}
-
-// ============================================================================
-// [VERIFIED] sub_00704500 (0x00704500, 33 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
-// What it does: Shader factory: allocates 0x9C bytes with operator new and builds the shader there with constructor 0x0065BD30 for the context; null if out of memory.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00704500.cpp --va 0x00704500 --bin pc --match 'sub_00704500' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
-// bin: pc
-// va: 0x00704500
-// what: Shader factory: allocates 0x9C bytes with operator new and builds the shader there with constructor 0x0065BD30 for the context; null if out of memory.
-// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
-
-extern "C" void* __cdecl OperatorNew(unsigned int size);
-
-namespace pure3d {
-class pddiRenderContext;
-class pddiBaseShader;
-
-class Class_0065BD30
-{
-public:
-    Class_0065BD30(pddiRenderContext* context);
-    static void* operator new(unsigned int size) { return OperatorNew(size); }
-    char m_Data[0x9C];
-};
-}
-
-pure3d::pddiBaseShader* sub_00704500(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
-{
-    return (pure3d::pddiBaseShader*)new pure3d::Class_0065BD30(context);
-}
-
-// ============================================================================
-// [VERIFIED] sub_00704530 (0x00704530, 33 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
-// What it does: Shader factory: allocates 0x98 bytes with operator new and builds the shader there with constructor 0x00704BE0 for the context; null if out of memory.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00704530.cpp --va 0x00704530 --bin pc --match 'sub_00704530' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
-// bin: pc
-// va: 0x00704530
-// what: Shader factory: allocates 0x98 bytes with operator new and builds the shader there with constructor 0x00704BE0 for the context; null if out of memory.
-// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
-
-extern "C" void* __cdecl OperatorNew(unsigned int size);
-
-namespace pure3d {
-class pddiRenderContext;
-class pddiBaseShader;
-
-class Class_00704BE0
-{
-public:
-    Class_00704BE0(pddiRenderContext* context);
-    static void* operator new(unsigned int size) { return OperatorNew(size); }
-    char m_Data[0x98];
-};
-}
-
-pure3d::pddiBaseShader* sub_00704530(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
-{
-    return (pure3d::pddiBaseShader*)new pure3d::Class_00704BE0(context);
-}
-
-// ============================================================================
-// [VERIFIED] sub_00704560 (0x00704560, 33 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
-// What it does: Shader factory: allocates 0xA4 bytes with operator new and builds the shader there with constructor 0x007050F0 for the context; null if out of memory.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00704560.cpp --va 0x00704560 --bin pc --match 'AllocProjectedTextureShader' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
-// bin: pc
-// va: 0x00704560
-// what: Shader factory: allocates 0xA4 bytes with operator new and builds the shader there with constructor 0x007050F0 for the context; null if out of memory.
-// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl AllocProjectedTextureShader(pddiRenderContext *, char const *, char const *)`.
-
-extern "C" void* __cdecl OperatorNew(unsigned int size);
-
-namespace pure3d {
-class pddiRenderContext;
-class pddiBaseShader;
-
-class Class_007050F0
-{
-public:
-    Class_007050F0(pddiRenderContext* context);
-    static void* operator new(unsigned int size) { return OperatorNew(size); }
-    char m_Data[0xA4];
-};
-}
-
-pure3d::pddiBaseShader* AllocProjectedTextureShader(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
-{
-    return (pure3d::pddiBaseShader*)new pure3d::Class_007050F0(context);
-}
-
-// ============================================================================
-// [VERIFIED] sub_00704590 (0x00704590, 33 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
-// What it does: Shader factory: allocates 0xA0 bytes with operator new and builds the shader there with constructor 0x00705B10 for the context; null if out of memory.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00704590.cpp --va 0x00704590 --bin pc --match 'sub_00704590' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
-// bin: pc
-// va: 0x00704590
-// what: Shader factory: allocates 0xA0 bytes with operator new and builds the shader there with constructor 0x00705B10 for the context; null if out of memory.
-// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
-
-extern "C" void* __cdecl OperatorNew(unsigned int size);
-
-namespace pure3d {
-class pddiRenderContext;
-class pddiBaseShader;
-
-class Class_00705B10
-{
-public:
-    Class_00705B10(pddiRenderContext* context);
-    static void* operator new(unsigned int size) { return OperatorNew(size); }
-    char m_Data[0xA0];
-};
-}
-
-pure3d::pddiBaseShader* sub_00704590(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
-{
-    return (pure3d::pddiBaseShader*)new pure3d::Class_00705B10(context);
-}
-
-// ============================================================================
-// [VERIFIED] sub_007045C0 (0x007045C0, 33 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
-// What it does: Shader factory: allocates 0x98 bytes with operator new and builds the shader there with constructor 0x0065AF30 for the context; null if out of memory.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_007045C0.cpp --va 0x007045C0 --bin pc --match 'sub_007045C0' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
-// bin: pc
-// va: 0x007045C0
-// what: Shader factory: allocates 0x98 bytes with operator new and builds the shader there with constructor 0x0065AF30 for the context; null if out of memory.
-// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
-
-extern "C" void* __cdecl OperatorNew(unsigned int size);
-
-namespace pure3d {
-class pddiRenderContext;
-class pddiBaseShader;
-
-class Class_0065AF30
-{
-public:
-    Class_0065AF30(pddiRenderContext* context);
-    static void* operator new(unsigned int size) { return OperatorNew(size); }
-    char m_Data[0x98];
-};
-}
-
-pure3d::pddiBaseShader* sub_007045C0(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
-{
-    return (pure3d::pddiBaseShader*)new pure3d::Class_0065AF30(context);
-}
-
-// ============================================================================
-// [VERIFIED] sub_007045F0 (0x007045F0, 33 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
-// What it does: Shader factory: allocates 0xC4 bytes with operator new and builds the shader there with constructor 0x00706AE0 for the context; null if out of memory.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_007045F0.cpp --va 0x007045F0 --bin pc --match 'sub_007045F0' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
-// bin: pc
-// va: 0x007045F0
-// what: Shader factory: allocates 0xC4 bytes with operator new and builds the shader there with constructor 0x00706AE0 for the context; null if out of memory.
-// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
-
-extern "C" void* __cdecl OperatorNew(unsigned int size);
-
-namespace pure3d {
-class pddiRenderContext;
-class pddiBaseShader;
-
-class Class_00706AE0
-{
-public:
-    Class_00706AE0(pddiRenderContext* context);
-    static void* operator new(unsigned int size) { return OperatorNew(size); }
-    char m_Data[0xC4];
-};
-}
-
-pure3d::pddiBaseShader* sub_007045F0(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
-{
-    return (pure3d::pddiBaseShader*)new pure3d::Class_00706AE0(context);
-}
-
-// ============================================================================
-// [VERIFIED] sub_00704620 (0x00704620, 33 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
-// What it does: Shader factory: allocates 0x88 bytes with operator new and builds the shader there with constructor 0x007078E0 for the context; null if out of memory.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00704620.cpp --va 0x00704620 --bin pc --match 'sub_00704620' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
-// bin: pc
-// va: 0x00704620
-// what: Shader factory: allocates 0x88 bytes with operator new and builds the shader there with constructor 0x007078E0 for the context; null if out of memory.
-// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
-
-extern "C" void* __cdecl OperatorNew(unsigned int size);
-
-namespace pure3d {
-class pddiRenderContext;
-class pddiBaseShader;
-
-class Class_007078E0
-{
-public:
-    Class_007078E0(pddiRenderContext* context);
-    static void* operator new(unsigned int size) { return OperatorNew(size); }
-    char m_Data[0x88];
-};
-}
-
-pure3d::pddiBaseShader* sub_00704620(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
-{
-    return (pure3d::pddiBaseShader*)new pure3d::Class_007078E0(context);
-}
-
-// ============================================================================
-// [VERIFIED] sub_00704650 (0x00704650, 33 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
-// What it does: Shader factory: allocates 0x98 bytes with operator new and builds the shader there with constructor 0x0065FD50 for the context; null if out of memory.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00704650.cpp --va 0x00704650 --bin pc --match 'sub_00704650' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
-// bin: pc
-// va: 0x00704650
-// what: Shader factory: allocates 0x98 bytes with operator new and builds the shader there with constructor 0x0065FD50 for the context; null if out of memory.
-// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
-
-extern "C" void* __cdecl OperatorNew(unsigned int size);
-
-namespace pure3d {
-class pddiRenderContext;
-class pddiBaseShader;
-
-class Class_0065FD50
-{
-public:
-    Class_0065FD50(pddiRenderContext* context);
-    static void* operator new(unsigned int size) { return OperatorNew(size); }
-    char m_Data[0x98];
-};
-}
-
-pure3d::pddiBaseShader* sub_00704650(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
-{
-    return (pure3d::pddiBaseShader*)new pure3d::Class_0065FD50(context);
-}
-
-// ============================================================================
-// [VERIFIED] sub_00704680 (0x00704680, 33 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
-// What it does: Shader factory: allocates 0x10C bytes with operator new and builds the shader there with constructor 0x007087B0 for the context; null if out of memory.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00704680.cpp --va 0x00704680 --bin pc --match 'sub_00704680' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
-// bin: pc
-// va: 0x00704680
-// what: Shader factory: allocates 0x10C bytes with operator new and builds the shader there with constructor 0x007087B0 for the context; null if out of memory.
-// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
-
-extern "C" void* __cdecl OperatorNew(unsigned int size);
-
-namespace pure3d {
-class pddiRenderContext;
-class pddiBaseShader;
-
-class Class_007087B0
-{
-public:
-    Class_007087B0(pddiRenderContext* context);
-    static void* operator new(unsigned int size) { return OperatorNew(size); }
-    char m_Data[0x10C];
-};
-}
-
-pure3d::pddiBaseShader* sub_00704680(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
-{
-    return (pure3d::pddiBaseShader*)new pure3d::Class_007087B0(context);
-}
-
-// ============================================================================
-// [VERIFIED] sub_007046B0 (0x007046B0, 33 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
-// What it does: Shader factory: allocates 0x84 bytes with operator new and builds the shader there with constructor 0x00709030 for the context; null if out of memory.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_007046B0.cpp --va 0x007046B0 --bin pc --match 'sub_007046B0' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
-// bin: pc
-// va: 0x007046B0
-// what: Shader factory: allocates 0x84 bytes with operator new and builds the shader there with constructor 0x00709030 for the context; null if out of memory.
-// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
-
-extern "C" void* __cdecl OperatorNew(unsigned int size);
-
-namespace pure3d {
-class pddiRenderContext;
-class pddiBaseShader;
-
-class Class_00709030
-{
-public:
-    Class_00709030(pddiRenderContext* context);
-    static void* operator new(unsigned int size) { return OperatorNew(size); }
-    char m_Data[0x84];
-};
-}
-
-pure3d::pddiBaseShader* sub_007046B0(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
-{
-    return (pure3d::pddiBaseShader*)new pure3d::Class_00709030(context);
-}
-
-// ============================================================================
-// [VERIFIED] sub_007046E0 (0x007046E0, 33 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
-// What it does: Shader factory: allocates 0x84 bytes with operator new and builds the shader there with constructor 0x00709110 for the context; null if out of memory.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_007046E0.cpp --va 0x007046E0 --bin pc --match 'sub_007046E0' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
-// bin: pc
-// va: 0x007046E0
-// what: Shader factory: allocates 0x84 bytes with operator new and builds the shader there with constructor 0x00709110 for the context; null if out of memory.
-// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
-
-extern "C" void* __cdecl OperatorNew(unsigned int size);
-
-namespace pure3d {
-class pddiRenderContext;
-class pddiBaseShader;
-
-class Class_00709110
-{
-public:
-    Class_00709110(pddiRenderContext* context);
-    static void* operator new(unsigned int size) { return OperatorNew(size); }
-    char m_Data[0x84];
-};
-}
-
-pure3d::pddiBaseShader* sub_007046E0(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
-{
-    return (pure3d::pddiBaseShader*)new pure3d::Class_00709110(context);
-}
-
-// ============================================================================
-// [VERIFIED] sub_00704710 (0x00704710, 33 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
-// What it does: Shader factory: allocates 0x9C bytes with operator new and builds the shader there with constructor 0x00709350 for the context; null if out of memory.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00704710.cpp --va 0x00704710 --bin pc --match 'sub_00704710' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
-// bin: pc
-// va: 0x00704710
-// what: Shader factory: allocates 0x9C bytes with operator new and builds the shader there with constructor 0x00709350 for the context; null if out of memory.
-// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
-
-extern "C" void* __cdecl OperatorNew(unsigned int size);
-
-namespace pure3d {
-class pddiRenderContext;
-class pddiBaseShader;
-
-class Class_00709350
-{
-public:
-    Class_00709350(pddiRenderContext* context);
-    static void* operator new(unsigned int size) { return OperatorNew(size); }
-    char m_Data[0x9C];
-};
-}
-
-pure3d::pddiBaseShader* sub_00704710(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
-{
-    return (pure3d::pddiBaseShader*)new pure3d::Class_00709350(context);
-}
-
-// ============================================================================
-// [VERIFIED] sub_00704740 (0x00704740, 33 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
-// What it does: Shader factory: allocates 0x84 bytes with operator new and builds the shader there with constructor 0x007099B0 for the context; null if out of memory.
-// ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00704740.cpp --va 0x00704740 --bin pc --match 'sub_00704740' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
-// bin: pc
-// va: 0x00704740
-// what: Shader factory: allocates 0x84 bytes with operator new and builds the shader there with constructor 0x007099B0 for the context; null if out of memory.
-// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
-// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
-// tool: claude-opus-5-5
-
-// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
-
-extern "C" void* __cdecl OperatorNew(unsigned int size);
-
-namespace pure3d {
-class pddiRenderContext;
-class pddiBaseShader;
-
-class Class_007099B0
-{
-public:
-    Class_007099B0(pddiRenderContext* context);
-    static void* operator new(unsigned int size) { return OperatorNew(size); }
-    char m_Data[0x84];
-};
-}
-
-pure3d::pddiBaseShader* sub_00704740(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
-{
-    return (pure3d::pddiBaseShader*)new pure3d::Class_007099B0(context);
-}
-
-// ============================================================================
-// [VERIFIED] sub_00704770 = d3dShaderSetup (0x00704770, 346 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// [VERIFIED] sub_00704770 (0x00704770, 346 B)
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Registers seventeen shader factories, selecting the first factory from the queried device capabilities.
 // ============================================================================
 // bin: pc
@@ -894849,7 +891016,7 @@ pure3d::pddiBaseShader* sub_00704740(pure3d::pddiRenderContext* context, const c
 // tool: gpt-6.1-sol
 // how: read
 
-namespace pure3d {struct pddiBaseShader {static void __cdecl InstallShader(void*,void*,int);};}
+namespace pure3d {struct pddiBaseShader {static void __cdecl sub_00652A60(void*,void*,int);};}
 using pure3d::pddiBaseShader;
 
 extern "C" void sub_00704500();
@@ -894889,24 +891056,24 @@ extern "C" void sub_00704770(void* obj) {
     unsigned int buf[76];
     void** vt = *(void***)obj;
     ((void (__stdcall*)(void*, int, int, void*))vt[14])(obj, 0, 1, buf);
-    if (buf[38] > 2u) pddiBaseShader::InstallShader(DAT_00745df8, (void*)sub_00704530, 0);
-    else pddiBaseShader::InstallShader(DAT_00745df8, (void*)sub_00704500, 0);
-    pddiBaseShader::InstallShader(DAT_0076b074, (void*)sub_007044D0, 0);
-    pddiBaseShader::InstallShader(DAT_00767724, (void*)sub_00704500, 0);
-    pddiBaseShader::InstallShader(DAT_007376f4, (void*)sub_007045F0, 0);
-    pddiBaseShader::InstallShader(DAT_00774964, (void*)sub_00704560, 0);
-    pddiBaseShader::InstallShader(DAT_00769bd0, (void*)sub_00704590, 0);
-    pddiBaseShader::InstallShader(DAT_00768670, (void*)sub_007045C0, 0);
-    pddiBaseShader::InstallShader(DAT_0072f5b0, (void*)sub_007046B0, 0);
-    pddiBaseShader::InstallShader(DAT_00769c24, (void*)sub_00704710, 0);
-    pddiBaseShader::InstallShader(DAT_00769c1c, (void*)sub_00704500, 0);
-    pddiBaseShader::InstallShader(DAT_00769c10, (void*)sub_00704500, 0);
-    pddiBaseShader::InstallShader(DAT_00769bf8, (void*)sub_00704500, 0);
-    pddiBaseShader::InstallShader(DAT_0073e280, (void*)sub_00704620, 0);
-    pddiBaseShader::InstallShader(DAT_007680e8, (void*)sub_00704650, 0);
-    pddiBaseShader::InstallShader(DAT_007331b0, (void*)sub_00704680, 0);
-    pddiBaseShader::InstallShader(DAT_00769c04, (void*)sub_007046E0, 0);
-    pddiBaseShader::InstallShader(DAT_007680bc, (void*)sub_00704740, 0);
+    if (buf[38] > 2u) pddiBaseShader::sub_00652A60(DAT_00745df8, (void*)sub_00704530, 0);
+    else pddiBaseShader::sub_00652A60(DAT_00745df8, (void*)sub_00704500, 0);
+    pddiBaseShader::sub_00652A60(DAT_0076b074, (void*)sub_007044D0, 0);
+    pddiBaseShader::sub_00652A60(DAT_00767724, (void*)sub_00704500, 0);
+    pddiBaseShader::sub_00652A60(DAT_007376f4, (void*)sub_007045F0, 0);
+    pddiBaseShader::sub_00652A60(DAT_00774964, (void*)sub_00704560, 0);
+    pddiBaseShader::sub_00652A60(DAT_00769bd0, (void*)sub_00704590, 0);
+    pddiBaseShader::sub_00652A60(DAT_00768670, (void*)sub_007045C0, 0);
+    pddiBaseShader::sub_00652A60(DAT_0072f5b0, (void*)sub_007046B0, 0);
+    pddiBaseShader::sub_00652A60(DAT_00769c24, (void*)sub_00704710, 0);
+    pddiBaseShader::sub_00652A60(DAT_00769c1c, (void*)sub_00704500, 0);
+    pddiBaseShader::sub_00652A60(DAT_00769c10, (void*)sub_00704500, 0);
+    pddiBaseShader::sub_00652A60(DAT_00769bf8, (void*)sub_00704500, 0);
+    pddiBaseShader::sub_00652A60(DAT_0073e280, (void*)sub_00704620, 0);
+    pddiBaseShader::sub_00652A60(DAT_007680e8, (void*)sub_00704650, 0);
+    pddiBaseShader::sub_00652A60(DAT_007331b0, (void*)sub_00704680, 0);
+    pddiBaseShader::sub_00652A60(DAT_00769c04, (void*)sub_007046E0, 0);
+    pddiBaseShader::sub_00652A60(DAT_007680bc, (void*)sub_00704740, 0);
 }
 
 // ============================================================================
@@ -895554,7 +891721,7 @@ void Obj90::sub_00705090() {
 }
 
 // ============================================================================
-// [VERIFIED] sub_007050D0 = DebugConsole::SetPointerInputCallback (0x007050D0, 13 B)
+// [VERIFIED] sub_007050D0 (0x007050D0, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores its argument in the 4-byte member at +0x9C.
 // ============================================================================
@@ -895579,7 +891746,7 @@ void Class_007050D0::sub_007050D0(int value)
 }
 
 // ============================================================================
-// [VERIFIED] sub_007050E0 = DebugConsole::SetKeyboardInputCallback (0x007050E0, 13 B)
+// [VERIFIED] sub_007050E0 (0x007050E0, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores its argument in the 4-byte member at +0xA0.
 // ============================================================================
@@ -896001,7 +892168,7 @@ extern "C" void __fastcall sub_00705440(char* value, int unused, int obj)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00705470 = pure3d::d3dSimpleShader::SetMultiCBVBlendMode (0x00705470, 17 B)
+// [VERIFIED] sub_00705470 (0x00705470, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Stores in the byte at +0x94 whether its argument differs from 0.
 // ============================================================================
@@ -896026,7 +892193,7 @@ void Class_00705470::sub_00705470(int value)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00705490 = pure3d::d3dSimpleShader::SetMultiCBVBlendSetA (0x00705490, 17 B)
+// [VERIFIED] sub_00705490 (0x00705490, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Stores in the byte at +0x95 whether its argument differs from 0.
 // ============================================================================
@@ -897095,7 +893262,7 @@ d3dSpecularShader* d3dSpecularShader::vfunc_03(int a1)
 // [TODO] 0x00706BE0 pure3d::d3dSpecularShader::vfunc_15 (683 B)
 // ============================================================================
 // [VERIFIED] sub_00706E90 (0x00706E90, 1067 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Uploads combined matrices, depth and blend parameters, lighting values, and transformed position constants to the shader.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00706E90.cpp --va 0x00706E90 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_00706E90@Self
@@ -897107,7 +893274,7 @@ d3dSpecularShader* d3dSpecularShader::vfunc_03(int a1)
 
 namespace math {
 struct Vector4 {float x,y,z,w;void set(float a,float b,float c,float d){x=a;y=b;z=c;w=d;}Vector4(){}Vector4(float a,float b,float c,float d):x(a),y(b),z(c),w(d){}};
-struct Matrix{float m[16];void sub_006614D0(const Matrix&,const Matrix&);void sub_00661650(const Matrix&,const Matrix&);void sub_00660F00();void sub_006618C0();void Transform(const Vector4*,Vector4*);};
+struct Matrix{float m[16];void sub_006614D0(const Matrix&,const Matrix&);void sub_00661650(const Matrix&,const Matrix&);void sub_00660F00();void sub_006618C0();void sub_00661150(const Vector4*,Vector4*);};
 }
 extern "C" {
 extern float DAT_0073EDF0,DAT_007359B0,DAT_007FC020;
@@ -897389,7 +893556,7 @@ void Self::sub_00706E90(){
  f.unk11C=f.unkDC;
  f.unk38.set(0,0,0,1);
  f.unk11C.sub_006618C0();
- f.unk11C.Transform(&f.unk38,&f.unk8C);
+ f.unk11C.sub_00661150(&f.unk38,&f.unk8C);
  d->set(72,&f.unk8C,1);
  d->set(50,&f.unk7C,1);
  f.unk28.set(6400.f,.00015625f,.3f,.0001f);d->set(74,&f.unk28,1);
@@ -900810,7 +896977,7 @@ int d3dVertexFadeShader::vfunc_24() {
 
 // ============================================================================
 // [VERIFIED] sub_007094D0 (0x007094D0, 1239 B)
-// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // What it does: Transforms four selected light directions into object space and uploads their colors with material and shared lighting constants.
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_007094D0.cpp --va 0x007094D0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_007094D0@T
@@ -900821,7 +896988,7 @@ int d3dVertexFadeShader::vfunc_24() {
 // how: read
 
 struct V {float x,y,z;V(){}V(float a,float b,float c):x(a),y(b),z(c){}};
-namespace math {struct Matrix {float m[16];void sub_006618C0();void RotateVector(const V*,V*);};}
+namespace math {struct Matrix {float m[16];void sub_006618C0();void sub_00661260(const V*,V*);};}
 struct Light {int type;float diffuse[4];float specular[4];float ambient[4];V position;V direction;float range,falloff,att0,att1,att2,theta,phi;};
 struct Device;
 struct VT {void*pad0[52];int(__stdcall*GetLight)(Device*,unsigned,Light*);void*padD4[41];int(__stdcall*SetConst)(Device*,unsigned,const void*,unsigned);};
@@ -900975,10 +897142,10 @@ void T::sub_007094D0(){
  V v2=l2.direction;
  V v3=l3.direction;
  V out0,out1,out2,out3;
- m.RotateVector(&v0,&out0);m.RotateVector(&v1,&out1);m.RotateVector(&v2,&out2);m.RotateVector(&v3,&out3);
+ m.sub_00661260(&v0,&out0);m.sub_00661260(&v1,&out1);m.sub_00661260(&v2,&out2);m.sub_00661260(&v3,&out3);
  V global(DAT_007EC4F0.x,DAT_007EC4F0.y,DAT_007EC4F0.z);
  global.x*=DAT_007495E8;global.y*=DAT_007495E8;global.z*=DAT_007495E8;
- V rotated;m.RotateVector(&global,&rotated);
+ V rotated;m.sub_00661260(&global,&rotated);
  int color=DAT_00830A50;
  int grey=(((color>>8)&255)*149>>8)+((color&255)*29>>8)+(DAT_00830A52*76>>8);
  float factor=(float)grey*DAT_007359B0*DAT_007EC4BC;
@@ -901001,7 +897168,7 @@ void T::sub_007094D0(){
 
 // ============================================================================
 // [VERIFIED] sub_007099B0 = pure3d::d3dVertexFadeShader::d3dVertexFadeShader (0x007099B0, 63 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | Names from the withdrawn 2003 Hit & Run reference pack replaced by address names on 2026-12-15 (docs/CLEAN_ROOM.md).
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_007099B0.cpp --va 0x007099B0 --bin pc --match '??0d3dVertexFadeShader'
 // bin: pc
@@ -901026,8 +897193,8 @@ class Class_006524F0
 public:
     Class_006524F0(void* context);
     virtual void vfunc_00();
-    void sub_00652720(pddiColour colour);    // pure3d::d3dShader::SetDiffuse
-    void sub_00652740(pddiColour colour);    // pure3d::d3dShader::SetEmissive
+    void sub_00652720(pddiColour colour);    // sub_00652720
+    void sub_00652740(pddiColour colour);    // sub_00652740
     char m_pad04[0x44];
     bool m_Field48;          // +0x48
     char m_pad49[0x37];
