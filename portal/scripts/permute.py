@@ -38,6 +38,15 @@ function under test (the one --match names, else sub_<the address>, else the las
     inline bool helper, the work done on success after it: `if (!Buy(n)) return false; Fill(..); return true;`
     (14 December 2026; values are weighed before the helper's bool is threaded away, so ESI/EDI/EBX change)
 
+With --doctor (15 December 2026) the diff doctor (portal/scripts/doctor.py) reads the byte diff first, names the
+shapes docs/COMPILER_NOTES.md has a fix for (a bool kept in BL, exits in another order, a run of 0/-1 stores,
+_ftol2 against fistp, a global read moved, a load hoisted above a store, a vector search, two registers
+swapped, constants folded, setcc against jumps), tries the moves that write each fix (DOCTOR_REWRITES below:
+one result local, an || chain split, a store run as a member struct / memset / loop, a conversion in a named
+local, a member reference, a vector member, an inline getter, a split product, two arms storing, ...) and goes
+one step further from the closest results, then walks with half its picks among those moves. --seconds stops
+a run after that long.
+
 A try is kept when it scores at least as well: first the bytes that match in place, then how alike the two
 byte strings are overall (so an instruction added or removed still counts as progress), then the size.
 Nothing checks that a rewrite means the same thing: only a byte-for-byte MATCH counts, and that is the
@@ -1584,7 +1593,10 @@ def r_data_linkage(code, masked, rng):
     chosen = [m] if rng.random() < 0.5 else [x for x, st in ds if st == was_static]
     new = code
     for x in sorted(chosen, key=lambda x: -x.start()):
-        new = new[:x.start(2)] + ('extern "C" ' if was_static else "static ") + new[x.end(2):]
+        rest = new[x.end(2):]
+        if not was_static:                      # a static const without an initialiser does not compile
+            rest = re.sub(r"^const\s+|(?<=\w)\s+const(?=\s)", "", rest, count=1)
+        new = new[:x.start(2)] + ('extern "C" ' if was_static else "static ") + rest
     return new
 
 
@@ -1838,6 +1850,1156 @@ def r_bool_helper(code, masked, rng):
     return new[:pos] + helper + new[pos:]
 
 
+# ---------------------------------------------------------------- moves for the diff doctor (15 December 2026)
+# Each writes one documented fix of docs/COMPILER_NOTES.md. portal/scripts/doctor.py reads the byte diff,
+# names the shape, and the permuter (--doctor) tries these first. They are in DOCTOR_REWRITES, not in the
+# plain random pool.
+
+_FN_LEAD = re.compile(r"\b(?:virtual|inline|__forceinline|__inline|static|extern|explicit|friend|__cdecl|__stdcall|"
+                      r"__fastcall|__thiscall)\b|__declspec\s*\([^()]*\)")
+
+
+def return_type(masked: str, fn: Func) -> str:
+    t = _FN_LEAD.sub(" ", masked[fn.head_start:fn.name_start])
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def _has_return(masked: str, st: Stmt) -> bool:
+    return bool(re.search(r"\breturn\b", masked[st.s:st.e]))
+
+
+def _is_return(masked: str, st: Stmt) -> bool:
+    return st.kind == "simple" and st.word == "return"
+
+
+def _always_returns(masked: str, st: Stmt) -> bool:
+    if _is_return(masked, st):
+        return True
+    if st.kind == "block":
+        return bool(st.subs) and any(_always_returns(masked, x) for x in st.subs)
+    if st.kind == "ctl" and st.word == "if" and len(st.subs) == 2:
+        return _always_returns(masked, st.subs[0]) and _always_returns(masked, st.subs[1])
+    return False
+
+
+def _body_list(st: Stmt) -> list:
+    return st.subs if st.kind == "block" else [st]
+
+
+def _ret_expr(code: str, masked: str, st: Stmt) -> str:
+    m = re.match(r"return\b\s*(.*?)\s*;$", masked[st.s:st.e], re.S)
+    if not m or not m.group(1).strip():
+        raise ValueError("a bare return")
+    return code[st.s + m.start(1):st.s + m.end(1)].strip()
+
+
+def _to_result(code: str, masked: str, stmts: list, res: str) -> str:
+    """The statements, in tail position (what follows them is the function's one 'return res;'), with every
+    'return x;' written as 'res = x;' and the code after an early return moved into an else."""
+    out = []
+    for k, st in enumerate(stmts):
+        last = k == len(stmts) - 1
+        if not _has_return(masked, st):
+            out.append(code[st.s:st.e])
+            continue
+        if _is_return(masked, st):
+            e = _ret_expr(code, masked, st)
+            out.append("" if e == res else f"{res} = {e};")
+            break
+        if st.kind == "block":
+            out.append("{ " + _to_result(code, masked, st.subs, res) + " }")
+            if not last and not _always_returns(masked, st):
+                raise ValueError("a block that returns on some paths only")
+            if not last:
+                break
+            continue
+        if st.kind == "ctl" and st.word == "if":
+            head = code[st.s:st.subs[0].s].rstrip()
+            then_, else_ = st.subs[0], (st.subs[1] if len(st.subs) > 1 else None)
+            rest = stmts[k + 1:]
+            arm = lambda lst: "{ " + _to_result(code, masked, lst, res) + " }"
+            if last:
+                out.append(head + " " + arm(_body_list(then_)) + (" else " + arm(_body_list(else_)) if else_ else ""))
+                continue
+            tr = _always_returns(masked, then_)
+            er = else_ is not None and _always_returns(masked, else_)
+            if else_ is None and tr:
+                out.append(head + " " + arm(_body_list(then_)) + " else " + arm(rest))
+            elif else_ is not None and tr:
+                out.append(head + " " + arm(_body_list(then_)) + " else " + arm(_body_list(else_) + rest))
+            elif else_ is not None and er:
+                out.append(head + " " + arm(_body_list(then_) + rest) + " else " + arm(_body_list(else_)))
+            else:
+                raise ValueError("a return the rest of the function does not follow")
+            break
+        raise ValueError("a return inside a loop or switch")
+    return "\n".join(x for x in out if x)
+
+
+@safe
+def r_result_local(code, masked, rng):
+    """Early returns  ->  one result local, every arm assigns it, one 'return result;' at the end.
+
+        bool result = true; if (a) return m_x; if (b) { if (t) return t->f(); } ... return result;
+    ->  bool result = true; if (a) { result = m_x; } else { if (b) { if (t) { result = t->f(); } } ... } return result;
+
+    The local stays in BL (`mov bl,1` .. `mov al,bl`) only on the paths where its value comes from more than
+    one place; an early return folds it to a constant (docs/COMPILER_NOTES.md, "Which exits return `mov al,bl`
+    and which return a constant": 0x0056C900 96 to 106 of 106, 0x00534A50 92 to 113 of 113)."""
+    fn = pick_function(code, masked, rng)
+    rt = return_type(masked, fn)
+    if not rt or rt == "void" or "&" in rt:
+        return None
+    root = body_of(masked, fn)
+    st = root.subs
+    if len(re.findall(r"\breturn\b", masked[fn.body_open:fn.body_close])) < 2 or not st or not _is_return(masked, st[-1]):
+        return None
+    last = _ret_expr(code, masked, st[-1])
+    decls = {d.name: d for d in _top_decls(masked, st)}
+    if re.fullmatch(r"[A-Za-z_]\w*", last) and last in decls and decls[last].init is not None:
+        res = last
+        new = _to_result(code, masked, st[:-1], res) + f"\nreturn {res};"
+    else:
+        res = "result" if not re.search(r"\bresult\b", masked) else fresh_name(code, "result")
+        if is_literal(masked[st[-1].s:st[-1].e].replace("return", "", 1).rstrip(";"), last) and rng.random() < 0.8:
+            new = f"{rt} {res} = {last};\n" + _to_result(code, masked, st[:-1], res) + f"\nreturn {res};"
+        else:
+            new = f"{rt} {res};\n" + _to_result(code, masked, st, res) + f"\nreturn {res};"
+    return code[:fn.body_open + 1] + "\n" + new + "\n" + code[fn.body_close:]
+
+
+def _paren(c: str) -> str:
+    c = c.strip()
+    return c if re.fullmatch(r"!?[\w.\->\[\]()]*", c) and c.count("(") == c.count(")") and not re.search(r"\s", c) \
+        else f"({c})"
+
+
+def _cond_of(code: str, masked: str, st: Stmt) -> str:
+    p = masked.index("(", st.s)
+    return code[p + 1:match_close(masked, p)].strip()
+
+
+@safe
+def r_result_and_chain(code, masked, rng):
+    """bool r = false; if (a) { if (b) { if (c) { r = true; X } } }  ->  bool r = a && b && c; if (r) { X }
+
+    Testing the local itself gives the false paths their own `xor al,al` exits before the `push ebx`, and the
+    true path keeps the bool in BL (0x00534FD0, 16 to 118 of 118)."""
+    fn = pick_function(code, masked, rng)
+    root = body_of(masked, fn)
+    for blk in blocks_of(root):
+        st = blk.subs
+        for k, s in enumerate(st[:-1]):
+            if s.kind != "simple":
+                continue
+            ds = parse_decl(masked, s.s, s.e)
+            if len(ds) != 1 or ds[0].init is None or code[ds[0].init[0]:ds[0].init[1]].strip() not in ("false", "0"):
+                continue
+            r = ds[0].name
+            nxt = st[k + 1]
+            conds, cur = [], nxt
+            while cur.kind == "ctl" and cur.word == "if" and len(cur.subs) == 1:
+                conds.append(_cond_of(code, masked, cur))
+                body = _body_list(cur.subs[0])
+                if len(body) == 1 and body[0].kind == "ctl" and body[0].word == "if" and len(body[0].subs) == 1:
+                    cur = body[0]
+                    continue
+                first = body[0] if body else None
+                if not first or not re.fullmatch(r"%s\s*=\s*(?:true|1)\s*;" % re.escape(r), masked[first.s:first.e].strip()):
+                    conds = []
+                    break
+                rest = "\n".join(code[x.s:x.e] for x in body[1:])
+                chain = " && ".join(_paren(c) for c in conds)
+                if len(conds) < 2:
+                    return None
+                repl = (code[s.s:ds[0].init[0]] + chain + code[ds[0].init[1]:s.e] + "\n"
+                        + f"if ({r}) {{\n{rest}\n}}")
+                return code[:s.s] + repl + code[nxt.e:]
+    return None
+
+
+@safe
+def r_early_return(code, masked, rng):
+    """T r = K; .. r = x; .. return r;  ->  each assignment in tail position becomes 'return x;'.
+    The other way from r_result_local: constant exits of their own where the game has them."""
+    fn = pick_function(code, masked, rng)
+    root = body_of(masked, fn)
+    st = root.subs
+    if not st or not _is_return(masked, st[-1]):
+        return None
+    res = _ret_expr(code, masked, st[-1])
+    decls = {d.name: d for d in _top_decls(masked, st)}
+    if res not in decls or decls[res].init is None:
+        return None
+    tails = []
+
+    def tail(lst):
+        if not lst:
+            return
+        x = lst[-1]
+        if x.kind == "simple":
+            tails.append(x)
+        elif x.kind == "block":
+            tail(x.subs)
+        elif x.kind == "ctl" and x.word == "if":
+            for sub in x.subs:
+                tail(_body_list(sub))
+    tail(st[:-1])
+    hits = [x for x in tails if re.fullmatch(r"%s\s*=(?!=)\s*[^;]+;" % re.escape(res), masked[x.s:x.e].strip())]
+    if not hits:
+        return None
+    new = code
+    for x in sorted(hits, key=lambda x: -x.s):
+        val = code[x.s:x.e].split("=", 1)[1].strip()
+        new = new[:x.s] + "return " + val + new[x.e:]
+    return new
+
+
+_CMP_TOP = re.compile(r"==|!=|<=|>=|(?<![<-])<(?!<)|(?<!-)>(?!>)|&&|\|\|")
+
+
+def _top_level(masked_expr: str, pat) -> list:
+    """Matches of pat in the expression at bracket depth 0."""
+    out, depth = [], 0
+    k = 0
+    while k < len(masked_expr):
+        c = masked_expr[k]
+        if c in "([":
+            depth += 1
+        elif c in ")]":
+            depth -= 1
+        elif depth == 0:
+            m = pat.match(masked_expr, k)
+            if m:
+                out.append(m)
+                k = m.end()
+                continue
+        k += 1
+    return out
+
+
+@safe
+def r_bool_return(code, masked, rng):
+    """return a < b;  <->  if (a < b) return true; return false;
+    `return a < b` gives `xor eax,eax; cmp; sbb; neg` (or setcc after a call), the if gives setb/seta
+    ("Values and tests")."""
+    fn = pick_function(code, masked, rng)
+    if return_type(masked, fn) not in ("bool", "int", "char", "unsigned char", "BOOL"):
+        return None
+    ms = list(re.compile(r"\bif\s*\(").finditer(masked, fn.body_open, fn.body_close))
+    pairs = []
+    for m in ms:
+        c = match_close(masked, m.end() - 1)
+        tail = masked[c + 1:fn.body_close]
+        mm = re.match(r"\s*(?:\{\s*)?return\s+(true|1|false|0)\s*;\s*(?:\}\s*)?return\s+(true|1|false|0)\s*;", tail)
+        if mm and (mm.group(1) in ("true", "1")) != (mm.group(2) in ("true", "1")):
+            pairs.append((m.start(), c, c + 1 + mm.end(), mm.group(1) in ("true", "1")))
+    rets = [m for m in re.finditer(r"\breturn\s+([^;]+);", masked[:fn.body_close], ) if m.start() > fn.body_open
+            and _top_level(masked[m.start(1):m.end(1)], _CMP_TOP) and "?" not in m.group(1)]
+    if pairs and (not rets or rng.random() < 0.5):
+        s, c, e, pos = rng.choice(pairs)
+        cond = code[masked.index("(", s) + 1:c].strip()
+        return code[:s] + ("return " + cond + ";" if pos else f"return !({cond});") + code[e:]
+    if not rets:
+        return None
+    m = rng.choice(rets)
+    cond = code[m.start(1):m.end(1)].strip()
+    t, f = ("true", "false") if return_type(masked, fn) == "bool" else ("1", "0")
+    return code[:m.start()] + f"if ({cond}) return {t}; return {f};" + code[m.end():]
+
+
+def _if_return(code, masked, st):
+    """(condition, returned text, kind) for 'if (c) return x;' / 'if (c) { return x; }', else None."""
+    if st.kind != "ctl" or st.word != "if" or len(st.subs) != 1:
+        return None
+    body = _body_list(st.subs[0])
+    if len(body) != 1 or not _is_return(masked, body[0]):
+        return None
+    return _cond_of(code, masked, st), code[body[0].s:body[0].e]
+
+
+@safe
+def r_split_or_return(code, masked, rng):
+    """if (a || b) return false;  ->  if (a) return false; if (b) return false;   Each check then has its own
+    jump to the exit; with the chain the compiler lays the shared exit elsewhere ("How many copies of the
+    exit", the `jl ok` / `jge false` order)."""
+    fn = pick_function(code, masked, rng)
+    cands = []
+    for blk in blocks_of(body_of(masked, fn)):
+        for st in blk.subs:
+            ir = _if_return(code, masked, st)
+            if not ir:
+                continue
+            p = masked.index("(", st.s)
+            inner = masked[p + 1:match_close(masked, p)]
+            parts = [m for m in _top_level(inner, re.compile(r"\|\|"))]
+            if parts and not _top_level(inner, re.compile(r"\?")):
+                cands.append((st, p, parts, ir[1]))
+    if not cands:
+        return None
+    st, p, parts, ret = rng.choice(cands)
+    base = p + 1
+    cuts = [base] + [base + m.start() for m in parts] + [match_close(masked, p)]
+    pieces = []
+    for k in range(len(cuts) - 1):
+        a = cuts[k] + (2 if k else 0)
+        pieces.append(code[a:cuts[k + 1]].strip())
+    return code[:st.s] + " ".join(f"if ({x}) {ret}" for x in pieces) + code[st.e:]
+
+
+@safe
+def r_join_or_return(code, masked, rng):
+    """if (a) return false; if (b) return false;  ->  if (a || b) return false;"""
+    fn = pick_function(code, masked, rng)
+    cands = []
+    for blk in blocks_of(body_of(masked, fn)):
+        st = blk.subs
+        k = 0
+        while k < len(st):
+            ir = _if_return(code, masked, st[k])
+            j = k
+            while ir and j + 1 < len(st):
+                nx = _if_return(code, masked, st[j + 1])
+                if not nx or re.sub(r"\s+", "", nx[1]) != re.sub(r"\s+", "", ir[1]):
+                    break
+                j += 1
+            if ir and j > k:
+                cands.append(st[k:j + 1])
+            k = j + 1
+    if not cands:
+        return None
+    run = rng.choice(cands)
+    if len(run) > 2 and rng.random() < 0.5:
+        a = rng.randrange(0, len(run) - 1)
+        run = run[a:a + 2]
+    conds = [_if_return(code, masked, x)[0] for x in run]
+    ret = _if_return(code, masked, run[0])[1]
+    joined = " || ".join(f"({c})" if _top_level(mask_strings(c), re.compile(r"\?|=(?!=)")) else c for c in conds)
+    return code[:run[0].s] + f"if ({joined}) {ret}" + code[run[-1].e:]
+
+
+_NEG = {"==": "!=", "!=": "==", "<": ">=", ">=": "<", ">": "<=", "<=": ">"}
+
+
+def negate(cond: str) -> str:
+    c = cond.strip()
+    mc = mask_strings(c)
+    if mc.startswith("!") and not mc.startswith("!="):
+        rest = c[1:].strip()
+        if rest.startswith("(") and match_close(mask_strings(rest), 0) == len(rest) - 1:
+            return rest[1:-1].strip()
+        if re.fullmatch(r"[\w.\->\[\]()]+", rest):
+            return rest
+    ops = _top_level(mc, re.compile(r"==|!=|<=|>=|(?<![<-])<(?!<)|(?<!-)>(?!>)|&&|\|\||\?"))
+    if len(ops) == 1 and ops[0].group(0) in _NEG:
+        m = ops[0]
+        return c[:m.start()].rstrip() + " " + _NEG[m.group(0)] + " " + c[m.end():].lstrip()
+    if not ops and re.fullmatch(r"[\w.\->\[\]()]+", c):
+        return "!" + c
+    return f"!({c})"
+
+
+@safe
+def r_guard_exit(code, masked, rng):
+    """if (c) { X; return t; } return f;  <->  if (!c) return f; X; return t;
+    The exit right after the test (`jl ok` falling into `xor al,al; ret`) against the exit laid out last."""
+    fn = pick_function(code, masked, rng)
+    cands = []
+    for blk in blocks_of(body_of(masked, fn)):
+        st = blk.subs
+        for k in range(len(st) - 1):
+            a, b = st[k], st[k + 1]
+            if k + 2 == len(st) and a.kind == "ctl" and a.word == "if" and len(a.subs) == 1 and _is_return(masked, b) \
+                    and _always_returns(masked, a.subs[0]) and _body_list(a.subs[0]) and \
+                    _is_return(masked, _body_list(a.subs[0])[-1]) and len(_body_list(a.subs[0])) > 1:
+                cands.append(("in", a, b))
+            ir = _if_return(code, masked, a)
+            if ir and _is_return(masked, st[-1]) and k + 1 < len(st) - 0 and not any(
+                    re.search(r"\breturn\b", masked[x.s:x.e]) for x in st[k + 1:-1]):
+                cands.append(("out", a, st[k + 1:]))
+    if not cands:
+        return None
+    kind, a, b = rng.choice(cands)
+    if kind == "in":
+        body = _body_list(a.subs[0])
+        cond = _cond_of(code, masked, a)
+        inner = "\n".join(code[x.s:x.e] for x in body)
+        return code[:a.s] + f"if ({negate(cond)}) {code[b.s:b.e]}\n" + inner + code[b.e:]
+    cond, ret = _if_return(code, masked, a)
+    rest = b
+    inner = "\n".join(code[x.s:x.e] for x in rest)
+    return code[:a.s] + f"if ({negate(cond)}) {{\n{inner}\n}}\n{ret}" + code[rest[-1].e:]
+
+
+@safe
+def r_explicit_else(code, masked, rng):
+    """if (!o) { return 0; } rest...  <->  if (!o) { return 0; } else { rest... }
+    With the explicit else one copy of a return is laid out first and later identical returns jump back to
+    it (0x00580470)."""
+    fn = pick_function(code, masked, rng)
+    cands = []
+    for blk in blocks_of(body_of(masked, fn)):
+        st = blk.subs
+        for k, a in enumerate(st):
+            if a.kind != "ctl" or a.word != "if":
+                continue
+            if len(a.subs) == 1 and k + 1 < len(st) and _always_returns(masked, a.subs[0]) and \
+                    not any(x.kind == "label" for x in st[k + 1:]):
+                names = [d.name for d in _top_decls(masked, st[k + 1:])]
+                if not any(uses(masked, blk.e - 1, blk.e, n) for n in names):
+                    cands.append(("add", a, st[k + 1:]))
+            if len(a.subs) == 2 and k == len(st) - 1 and _always_returns(masked, a.subs[0]) and a.subs[1].kind == "block":
+                cands.append(("drop", a, None))
+    if not cands:
+        return None
+    kind, a, rest = rng.choice(cands)
+    if kind == "add":
+        inner = "\n".join(code[x.s:x.e] for x in rest)
+        return code[:a.e] + f" else {{\n{inner}\n}}" + code[rest[-1].e:]
+    els = a.subs[1]
+    k = _ws_back(masked, els.s - 1)
+    k = masked.rfind("else", 0, els.s)
+    return code[:k] + "\n" + code[els.s + 1:els.e - 1].strip() + code[els.e:]
+
+
+# ---- store runs (shape 3)
+
+_SIZES = {"char": 1, "signed char": 1, "unsigned char": 1, "bool": 1, "short": 2, "unsigned short": 2,
+          "signed short": 2, "int": 4, "unsigned int": 4, "unsigned": 4, "long": 4, "unsigned long": 4,
+          "float": 4, "signed int": 4, "DWORD": 4, "BYTE": 1, "WORD": 2}
+
+
+def _size_of(t: str):
+    t = re.sub(r"\b(?:const|volatile|mutable)\b", "", t).strip()
+    t = re.sub(r"\s+", " ", t)
+    if t.endswith("*"):
+        return 4
+    return _SIZES.get(t)
+
+
+_MEMBER_STORE = re.compile(r"^((?:this\s*->\s*|[A-Za-z_]\w*\s*(?:->|\.)\s*)?)(m_[A-Za-z]*([0-9A-Fa-f]{2,4}))"
+                           r"(?:\s*\[\s*(\d+)\s*\])?\s*=(?!=)\s*([^;=]+?)\s*;$")
+
+
+def _array_type(masked: str, name: str):
+    m = re.search(r"([A-Za-z_][\w ]*?[\w*])\s+%s\s*\[" % re.escape(name), masked)
+    return re.sub(r"\s+", " ", m.group(1)).strip() if m else None
+
+
+def _store_runs_src(code, masked, fn):
+    """Runs of statements 'pfx m_FieldXX = literal;' in one block: [(stmt, prefix, name, offset, value)]."""
+    out = []
+    for blk in blocks_of(body_of(masked, fn)):
+        cur = []
+        for st in blk.subs:
+            m = _MEMBER_STORE.match(masked[st.s:st.e].strip()) if st.kind == "simple" else None
+            if m and is_literal(m.group(5), code[st.s:st.e].split("=", 1)[1].rstrip(";")):
+                val = code[st.s:st.e].split("=", 1)[1].rstrip().rstrip(";").strip()
+                off, name = int(m.group(3), 16), m.group(2)
+                if m.group(4) is not None:              # an element of a member array: m_Field20[2]
+                    sz = _size_of(_array_type(masked, name) or "")
+                    if sz is None:
+                        cur = []
+                        continue
+                    off, name = off + sz * int(m.group(4)), f"{name}[{m.group(4)}]"
+                cur.append((st, re.sub(r"\s+", "", m.group(1)), name, off, val))
+                continue
+            if len(cur) >= 2:
+                out.append(cur)
+            cur = []
+        if len(cur) >= 2:
+            out.append(cur)
+    return out
+
+
+def _contiguous(code, masked, items):
+    """The items sorted by offset when they cover one stretch of memory with no gap: (items, total size)."""
+    items = sorted(items, key=lambda x: x[3])
+    end = None
+    for it in items:
+        base = it[2].split("[")[0]
+        sz = _size_of((_array_type(masked, base) if "[" in it[2] else declared_type(code, masked, it[2])) or "")
+        if sz is None or (end is not None and it[3] != end):
+            return None
+        end = it[3] + sz
+    return items, end - items[0][3]
+
+
+def _memset_decl(code):
+    if re.search(r"\bmemset\b", code):
+        return ""
+    return 'extern "C" void* __cdecl memset(void*, int, unsigned);\n'
+
+
+def _uniform_stretches(run):
+    """Every stretch of two or more neighbouring stores of one value through one object."""
+    out = []
+    for i in range(len(run)):
+        for j in range(i + 2, len(run) + 1):
+            if (run[j - 1][1], run[j - 1][4]) != (run[i][1], run[i][4]):
+                break
+            out.append(run[i:j])
+    return out
+
+
+def _sub_runs(rng, run):
+    """A stretch of at least two of the run: mostly a longest stretch of one value, else any."""
+    groups, cur = [], [run[0]]
+    for x in run[1:]:
+        if (x[1], x[4]) == (cur[-1][1], cur[-1][4]):
+            cur.append(x)
+        else:
+            groups.append(cur)
+            cur = [x]
+    groups.append(cur)
+    groups = [g for g in groups if len(g) >= 2]
+    if groups and rng.random() < 0.7:
+        return rng.choice(groups)
+    n = len(run)
+    a = rng.randrange(0, n - 1)
+    b = rng.randrange(a + 2, n + 1)
+    return run[a:b]
+
+
+def _file_top(code: str, masked: str, fn: Func) -> int:
+    at = 0
+    for inc in re.finditer(r"^[ \t]*#[ \t]*include\b[^\n]*\n", masked[:fn.head_start], re.M):
+        at = inc.end()
+    return at if masked[:at].count("{") == masked[:at].count("}") else 0
+
+
+@safe
+def r_store_memset(code, masked, rng):
+    """m_Field0C = -1; m_Field0D = -1; m_Field0E = -1;  ->  memset(&m_Field0C, -1, 3);   A run of the same
+    value over members that sit side by side ("memset with -1 copying the fill into its own register",
+    0x0051EBB0; "A zero that does not join the zero register")."""
+    fn = pick_function(code, masked, rng)
+    pool = []
+    for run in _store_runs_src(code, masked, fn):
+        for sub in _uniform_stretches(run):
+            if sub[0][4] not in ("0", "-1", "0xFF", "0xff", "-1.0f", "0.0f", "false"):
+                continue
+            c = _contiguous(code, masked, sub)
+            if c:
+                pool.append((sub, c))
+    if not pool:
+        return None
+    sub, (items, size) = _weighted(rng, pool, [len(p[0]) ** 2 for p in pool])
+    val = "0" if sub[0][4] in ("0", "0.0f", "false") else "-1"
+    first = items[0]
+    call = f"memset(&{first[1]}{first[2]}, {val}, {size});"
+    new = code
+    for x in sorted(sub, key=lambda x: -x[0].s):
+        if x is sub[0]:
+            new = new[:x[0].s] + call + new[x[0].e:]
+        else:
+            new = _remove_statement(new, x[0].s, x[0].e)
+    at = _file_top(code, masked, fn)
+    return new[:at] + _memset_decl(code) + new[at:]
+
+
+@safe
+def r_store_loop(code, masked, rng):
+    """m_A = 0; m_B = 0; .. (same type, side by side)  ->  for (int i = 0; i < n; i++) (&m_A)[i] = 0;
+    A loop of 11 or more stores is unrolled after the zero register is chosen and gets a short-lived zero of
+    its own (0x005E2DB0); a shorter one depends on the context (0x005B09A0)."""
+    fn = pick_function(code, masked, rng)
+    pool = []
+    for run in _store_runs_src(code, masked, fn):
+        for sub in _uniform_stretches(run):
+            types = {re.sub(r"\s+", " ", (_array_type(masked, x[2].split("[")[0]) if "[" in x[2]
+                                           else declared_type(code, masked, x[2])) or "") for x in sub}
+            c = _contiguous(code, masked, sub)
+            if c and len(types) == 1:
+                pool.append((sub, c, types.pop()))
+    if not pool:
+        return None
+    sub, (items, size), t = _weighted(rng, pool, [len(p[0]) ** 2 for p in pool])
+    i = fresh_name(code, "i")
+    n = len(items)
+    first = items[0]
+    arrays = {x[2].split("[")[0] for x in items}
+    if all("[" in x[2] for x in items) and len(arrays) == 1:
+        lo = int(first[2].split("[")[1].rstrip("]"))
+        loop = f"for (int {i} = {lo}; {i} < {lo + n}; {i}++) {first[1]}{arrays.pop()}[{i}] = {sub[0][4]};"
+    else:
+        loop = f"for (int {i} = 0; {i} < {n}; {i}++) (&{first[1]}{first[2]})[{i}] = {sub[0][4]};"
+    new = code
+    for x in sorted(sub, key=lambda x: -x[0].s):
+        if x is sub[0]:
+            new = new[:x[0].s] + loop + new[x[0].e:]
+        else:
+            new = _remove_statement(new, x[0].s, x[0].e)
+    return new
+
+
+def class_body(code: str, masked: str, cls: str):
+    """(open, close) of 'class/struct cls { ... }' in the file, or None."""
+    for m in re.finditer(r"\b(?:class|struct)\s+%s\b[^;{}()]*\{" % re.escape(cls.split("::")[-1]), masked):
+        o = m.end() - 1
+        return o, match_close(masked, o)
+    return None
+
+
+def member_decls(code: str, masked: str, o: int, c: int) -> list:
+    """The simple data members declared directly in a class body: Decl objects with .s/.e of the statement."""
+    out, depth, start = [], 0, o + 1
+    k = o + 1
+    while k < c:
+        ch = masked[k]
+        if ch == "{":
+            k = match_close(masked, k) + 1
+            nx = _ws(masked, k, c)
+            if masked[nx:nx + 1] == ";":
+                k = nx + 1
+            start = k
+            continue
+        if ch == ";":
+            s = _ws(masked, start, k)
+            text = masked[s:k + 1]
+            if "(" not in text and not re.match(r"\s*(?:typedef|using|friend|enum|static)\b", text):
+                ds = parse_decl(masked, s, k + 1)
+                if len(ds) == 1 and not ds[0].array and ds[0].init is None:
+                    ds[0].s, ds[0].e = s, k + 1
+                    out.append(ds[0])
+            start = k + 1
+        elif ch == ":" and re.search(r"\b(public|private|protected)\s*$", masked[start:k]):
+            start = k + 1
+        k += 1
+    return out
+
+
+def _wrap_members(code, masked, cls_span, decls, sname, mname, extra):
+    """The members (consecutive in the class) into 'struct sname { ...; extra } mname;', and every other use
+    of their names in the file read through mname."""
+    o, c = cls_span
+    first, last = decls[0], decls[-1]
+    names = [d.name for d in decls]
+    fields = " ".join(code[d.s:d.e] for d in decls)
+    struct = f"struct {sname} {{ {fields} {extra} }} {mname};"
+    new = code[:first.s] + struct + code[last.e:]
+    shift = len(struct) - (last.e - first.s)
+    keep = (first.s, first.s + len(struct))
+    out, pos = [], 0
+    pat = re.compile(r"(?<![\w.])(?:(this\s*->\s*)|(?<=->)|(?<=\.))?\b(%s)\b" % "|".join(map(re.escape, names)))
+    mnew = mask_strings(new)
+    for m in pat.finditer(mnew):
+        if keep[0] <= m.start() < keep[1]:
+            continue
+        out.append(new[pos:m.start(2)])
+        out.append(f"{mname}.{m.group(2)}")
+        pos = m.end(2)
+    out.append(new[pos:])
+    return "".join(out)
+
+
+@safe
+def r_store_struct(code, masked, rng):
+    """A run of 0 / -1 stores to members that sit side by side  ->  those members as one member struct with
+    its own inline constructor, the stores gone from the function:
+
+        m_Field2C = 0; m_Field30 = 0; m_Field34 = -1;
+    ->  struct PermRun1 { int m_Field2C; int m_Field30; int m_Field34; PermRun1() : m_Field2C(0), ... {} } m_Run2C;
+
+    "A run of zero, -1 or call-result stores that a hoisted constant does not cross is one member struct with
+    its own inline constructor" (0x00573870, 0x0051EBB0, 0x005D0160, 0x0044D360)."""
+    fn = pick_function(code, masked, rng)
+    if not fn.cls:
+        return None
+    span = class_body(code, masked, fn.cls)
+    if not span:
+        return None
+    mem = member_decls(code, masked, *span)
+    index = {d.name: k for k, d in enumerate(mem)}
+    pool = []
+    zeroish = ("0", "-1", "false", "0.0f", "NULL", "0xFFFFFFFF", "0xffffffff")
+    stretches = []
+    for run in _store_runs_src(code, masked, fn):
+        cur = []
+        for x in run + [None]:
+            if x is not None and x[1] in ("", "this->") and x[2] in index and x[4] in zeroish:
+                cur.append(x)
+            else:
+                if len(cur) >= 2:
+                    stretches.append(cur)
+                cur = []
+    for run in stretches:
+        for _ in range(6):
+            if len(run) < 2:
+                break
+            sub = _sub_runs(rng, run) if rng.random() < 0.5 else run
+            ks = sorted(index[x[2]] for x in sub)
+            if ks == list(range(ks[0], ks[-1] + 1)):
+                pool.append(sub)
+    if not pool:
+        return None
+    sub = rng.choice(pool)
+    ks = sorted(index[x[2]] for x in sub)
+    decls = mem[ks[0]:ks[-1] + 1]
+    vals = {x[2]: x[4] for x in sub}
+    n = 1
+    while re.search(r"\bPermRun%d\b" % n, code):
+        n += 1
+    sname = "PermRun%d" % n
+    mname = "m_Run%d" % n
+    if rng.random() < 0.5:
+        ctor = f"{sname}() : " + ", ".join(f"{d.name}({vals[d.name]})" for d in decls) + " {}"
+    else:
+        ctor = f"{sname}() {{ " + " ".join(f"{x[2]} = {x[4]};" for x in sub) + " }"
+    new = code
+    for x in sorted(sub, key=lambda x: -x[0].s):
+        new = _remove_statement(new, x[0].s, x[0].e)
+    m2 = mask_strings(new)
+    span2 = class_body(new, m2, fn.cls)
+    mem2 = member_decls(new, m2, *span2)
+    idx2 = {d.name: k for k, d in enumerate(mem2)}
+    d2 = mem2[idx2[decls[0].name]:idx2[decls[-1].name] + 1]
+    return _wrap_members(new, m2, span2, d2, sname, mname, ctor)
+
+
+# ---- float to int (shape 4)
+
+_CAST = re.compile(r"\(\s*(int|long|unsigned|unsigned int|short|unsigned short|unsigned char|char|__int64)\s*\)\s*")
+
+
+def _cast_exprs(code, masked, s, e):
+    """(start, end, text) of each '(int)x' / '(int)(expr)' / '(int)f(..)' in masked[s:e]."""
+    out = []
+    for m in _CAST.finditer(masked, s, e):
+        k = m.end()
+        if masked[k:k + 1] == "(":
+            end = match_close(masked, k) + 1
+        else:
+            mm = re.match(r"[A-Za-z_]\w*(?:\s*(?:->|\.)\s*[A-Za-z_]\w*|\[[^\[\]]*\])*", masked[k:])
+            if not mm:
+                continue
+            end = k + mm.end()
+            if masked[end:end + 1] == "(":
+                end = match_close(masked, end) + 1
+        out.append((m.start(), end, code[m.start():end], m.group(1)))
+    return out
+
+
+@safe
+def r_cast_local(code, masked, rng):
+    """A conversion the compiler has to keep for a second use  ->  one named local:
+        p->n += (int)x; q->m -= (int)x;            ->  int conv1 = (int)x; p->n += conv1; q->m -= conv1;
+        m_H[4] = (int)(r + 0.5f); total += m_H[4];  ->  int conv1 = (int)(r + 0.5f); m_H[4] = conv1; total += conv1;
+    Under /G7 a converted value with a second use the source does not name calls _ftol2; a named local
+    converts inline with fistp ("Float to int: inline fistp or a call to _ftol2", 0x005C3050)."""
+    fn = pick_function(code, masked, rng)
+    root = body_of(masked, fn)
+    casts = _cast_exprs(code, masked, fn.body_open, fn.body_close)
+    pool = []
+    groups = {}
+    for c in casts:
+        groups.setdefault(re.sub(r"\s+", "", c[2]), []).append(c)
+    for g in groups.values():
+        if len(g) >= 2:
+            pool.append(("twice", g, None))
+    for blk in blocks_of(root):
+        for k, st in enumerate(blk.subs):
+            if st.kind != "simple":
+                continue
+            mm = re.match(r"\s*([A-Za-z_][\w.\->\[\]]*?)\s*=(?!=)\s*", masked[st.s:st.e])
+            cs = [c for c in casts if st.s <= c[0] < st.e]
+            if not mm or len(cs) != 1 or parse_decl(masked, st.s, st.e):
+                continue
+            lhs = re.sub(r"\s+", "", mm.group(1))
+            reads = []
+            for later in blk.subs[k + 1:]:
+                seg = masked[later.s:later.e]
+                for m2 in re.finditer(re.escape(mm.group(1).strip()) + r"(?![\w\[])", seg):
+                    if not ASSIGN_AFTER.match(seg, m2.end()):
+                        reads.append((later.s + m2.start(), later.s + m2.end()))
+                if re.match(r"\s*" + re.escape(mm.group(1).strip()) + r"\s*=(?!=)", seg):
+                    break
+            if reads:
+                pool.append(("store", cs, (st, reads, lhs)))
+    if not pool:
+        return None
+    kind, g, extra = rng.choice(pool)
+    first = min(g, key=lambda c: c[0])
+    stmt = None
+    for b in blocks_of(root):
+        for x in b.subs:
+            if x.s <= first[0] < x.e and (stmt is None or x.s >= stmt.s):
+                stmt = x
+    if stmt is None:
+        return None
+    t = {"long": "int", "unsigned int": "unsigned"}.get(g[0][3], g[0][3])
+    name = fresh_name(code, "conv")
+    spans = [(c[0], c[1]) for c in g] + (extra[1] if extra else [])
+    new = code
+    for s, e in sorted(spans, reverse=True):
+        new = new[:s] + name + new[e:]
+    ls, ind = line_start(new, stmt.s)
+    return new[:ls] + f"{ind}{t} {name} = {first[2]};\n" + new[ls:]
+
+
+@safe
+def r_cast_twice(code, masked, rng):
+    """int d = (int)x; a += d; b -= d;  ->  a += (int)x; b -= (int)x;   The other way from r_cast_local:
+    the game calls _ftol2 where this build converts inline."""
+    fn = pick_function(code, masked, rng)
+    root = body_of(masked, fn)
+    pool = []
+    for blk in blocks_of(root):
+        for st in blk.subs:
+            if st.kind != "simple":
+                continue
+            ds = parse_decl(masked, st.s, st.e)
+            if len(ds) != 1 or ds[0].init is None:
+                continue
+            init = code[ds[0].init[0]:ds[0].init[1]].strip()
+            if not _CAST.match(mask_strings(init)):
+                continue
+            us = uses(masked, st.e, blk.e, ds[0].name)
+            if us and not is_modified(masked, st.e, blk.e, ds[0].name):
+                pool.append((st, ds[0], init, us))
+    if not pool:
+        return None
+    st, d, init, us = rng.choice(pool)
+    new = code
+    for p in sorted(us, reverse=True):
+        new = new[:p] + f"({init})" + new[p + len(d.name):]
+    return _remove_statement(new, st.s, st.e)
+
+
+# ---- globals (shape 5)
+
+def _globals_in(code, masked, fn):
+    out = {}
+    for name in set(re.findall(r"(?<![\w.>])((?:DAT_[0-9A-Fa-f]{8})|g_\w+|s_\w+)\b", masked[fn.body_open:fn.body_close])):
+        t = declared_type(code, masked, name)
+        if t and (is_scalar(t)):
+            out[name] = t
+    return out
+
+
+@safe
+def r_global_local(code, masked, rng):
+    """A global read twice or more  ->  taken into a local at its first read:  Manager* m = g_manager;
+    The game keeps it in a register (`mov edi,[global]` before the call that needs it) where a rebuild
+    reads it again ("Calls and returns")."""
+    fn = pick_function(code, masked, rng)
+    root = body_of(masked, fn)
+    gs = _globals_in(code, masked, fn)
+    pool = []
+    for name, t in gs.items():
+        us = uses(masked, fn.body_open, fn.body_close, name)
+        if len(us) >= (2 if rng.random() < 0.8 else 1) and not is_modified(masked, fn.body_open, fn.body_close, name):
+            pool.append((name, t, us))
+    if not pool:
+        return None
+    name, t, us = rng.choice(pool)
+    stmt = next(x for x in root.subs if x.s <= us[0] < x.e)
+    local = fresh_name(code, "g")
+    new = code
+    for p in sorted([u for u in us if u >= stmt.s], reverse=True):
+        new = new[:p] + local + new[p + len(name):]
+    ls, ind = line_start(new, stmt.s)
+    t = re.sub(r"\b(?:volatile)\b\s*", "", t)
+    return new[:ls] + f"{ind}{t} {local} = {name};\n" + new[ls:]
+
+
+# ---- loads and stores (shape 6)
+
+_MEMBER_EXPR = re.compile(r"(?<![\w.>])((?:[A-Za-z_]\w*\s*->\s*|this\s*->\s*)?m_\w+)\b(?!\s*\()")
+
+
+@safe
+def r_member_ref(code, masked, rng):
+    """A member read after a store to the same object  ->  read through a reference:
+    f->m_Field14 = (f->m_Field14 & 0xFFFFFF) | (a << 24);  ->  T& r1 = f->m_Field14; r1 = (r1 & 0xFFFFFF) | (a << 24);
+    A load through a member's address waits for the stores before it; a plain member load rises above them
+    ("What cl 13.10 thinks may alias": 0x00438320, 0x004386C0)."""
+    fn = pick_function(code, masked, rng)
+    root = body_of(masked, fn)
+    pool = []
+    for blk in blocks_of(root):
+        stored_before = False
+        for st in blk.subs:
+            if st.kind == "simple":
+                txt = masked[st.s:st.e]
+                if stored_before:
+                    for m in _MEMBER_EXPR.finditer(masked, st.s, st.e):
+                        name = re.split(r"->", m.group(1))[-1].strip()
+                        t = declared_type(code, masked, name)
+                        if t and "&" not in t:
+                            pool.append((st, m.group(1), t))
+                if re.search(r"(?:->|\bm_\w+)\s*[^=!<>]?=(?!=)", txt):
+                    stored_before = True
+    if not pool:
+        return None
+    st, expr, t = rng.choice(pool)
+    key = re.sub(r"\s+", "", expr)
+    name = fresh_name(code, "ref")
+    seg = code[st.s:st.e]
+    mseg = masked[st.s:st.e]
+    out, pos = [], 0
+    for m in _MEMBER_EXPR.finditer(mseg):
+        if re.sub(r"\s+", "", m.group(1)) == key:
+            out.append(seg[pos:m.start(1)] + name)
+            pos = m.end(1)
+    out.append(seg[pos:])
+    ls, ind = line_start(code, st.s)
+    return code[:ls] + f"{ind}{t}& {name} = {code[st.s:st.e][0:0]}{expr};\n" + code[ls:st.s] + "".join(out) + code[st.e:]
+
+
+@safe
+def r_ref_helper(code, masked, rng):
+    """X = f(X, ..);  on a member  ->  an inline helper taking it by reference:  SetTopByte(f->m_Field14, a);
+    with  __forceinline void PermRef1(unsigned& x, unsigned a) { x = (x & 0xFFFFFF) | (a << 24); }"""
+    fn = pick_function(code, masked, rng)
+    root = body_of(masked, fn)
+    decls = {d.name: d for d in function_decls(code, masked, fn, root)}
+    pool = []
+    for blk in blocks_of(root):
+        for st in blk.subs:
+            if st.kind != "simple":
+                continue
+            m = re.match(r"\s*((?:[A-Za-z_]\w*\s*->\s*|this\s*->\s*)?m_\w+)\s*(=|[-+*|&^]=|<<=|>>=)(?!=)\s*(.*);\s*$",
+                         masked[st.s:st.e], re.S)
+            if not m:
+                continue
+            name = re.split(r"->", m.group(1))[-1].strip()
+            t = declared_type(code, masked, name)
+            if not t:
+                continue
+            rhs_s = st.s + m.start(3)
+            rhs_e = st.s + m.end(3)
+            target = re.sub(r"\s+", "", m.group(1))
+            if m.group(2) == "=" and target not in re.sub(r"\s+", "", masked[rhs_s:rhs_e]):
+                continue
+            pool.append((st, m, t, rhs_s, rhs_e, target))
+    if not pool:
+        return None
+    st, m, t, rs, re_, target = rng.choice(pool)
+    rhs = code[rs:re_]
+    mrhs = masked[rs:re_]
+    # the target inside the right side becomes x; other members of the object stay reached through the object
+    out, pos = [], 0
+    for mm in _MEMBER_EXPR.finditer(mrhs):
+        if re.sub(r"\s+", "", mm.group(1)) == target:
+            out.append(rhs[pos:mm.start(1)] + "x")
+            pos = mm.end(1)
+    out.append(rhs[pos:])
+    body = "".join(out)
+    params = []
+    for n in free_idents(mask_strings(body), 0, len(body)):
+        if n in decls and n != "x":
+            params.append(decls[n])
+        elif n not in ("x",) and re.fullmatch(r"m_\w+|this", n):
+            return None
+    name = fresh_name(code, "PermRef")
+    plist = ", ".join([f"{t}& x"] + [_param(d, False) for d in params])
+    helper = f"__forceinline void {name}({plist}) {{ x {m.group(2)} {body}; }}\n"
+    call = f"{name}({code[st.s + m.start(1):st.s + m.end(1)]}" + "".join(", " + d.name for d in params) + ");"
+    new = code[:st.s] + call + code[st.e:]
+    pos, _ind = line_start(new, fn.head_start)
+    return new[:pos] + helper + new[pos:]
+
+
+# ---- vector-like members (shape 7)
+
+@safe
+def r_vector_member(code, masked, rng):
+    """Two or three pointer members side by side (first, last[, end]) used as a vector  ->  one member struct
+    with inline size() and operator[]. Each inline member call on the member sub-object reads the pointers
+    afresh, as the game does inside its search loops ("Members read again inside a loop": 0x005C4BB0,
+    0x005C5DF0; the compiler's own vector is {allocator, first, last, end})."""
+    fn = pick_function(code, masked, rng)
+    if not fn.cls:
+        return None
+    span = class_body(code, masked, fn.cls)
+    if not span:
+        return None
+    mem = member_decls(code, masked, *span)
+    pool = []
+    for k in range(len(mem) - 1):
+        a, b = mem[k], mem[k + 1]
+        if not (a.type.endswith("*") and a.type == b.type):
+            continue
+        n = 3 if k + 2 < len(mem) and mem[k + 2].type == a.type else 2
+        body = masked[fn.body_open:fn.body_close]
+        if re.search(r"\b%s\b" % a.name, body) and re.search(r"\b%s\b" % b.name, body):
+            pool.append(mem[k:k + n])
+    if not pool:
+        return None
+    ds = rng.choice(pool)
+    first, last = ds[0].name, ds[1].name
+    elem = ds[0].type[:-1].strip()
+    n = 1
+    while re.search(r"\bPermVec%d\b" % n, code):
+        n += 1
+    sname, mname = "PermVec%d" % n, "m_Vec%d" % n
+    extra = (f"int size() const {{ return {last} - {first}; }} "
+             f"{elem}& operator[](int i) const {{ return {first}[i]; }}")
+    # uses in the function first: (last - first) -> size(), first[i] -> [i]
+    body = code[fn.body_open:fn.body_close + 1]
+    pre = r"((?:[A-Za-z_]\w*\s*->\s*|this\s*->\s*)?)"
+    body = re.sub(r"\(\s*" + pre + re.escape(last) + r"\s*-\s*\1" + re.escape(first) + r"\s*\)",
+                  lambda m: f"{m.group(1)}PERMVEC.size()", body)
+    body = re.sub(pre + re.escape(last) + r"\s*-\s*\1" + re.escape(first) + r"\b(?!\s*\[)",
+                  lambda m: f"{m.group(1)}PERMVEC.size()", body)
+    body = re.sub(pre + re.escape(first) + r"\s*\[", lambda m: f"{m.group(1)}PERMVEC[", body)
+    if "PERMVEC" not in body:
+        return None
+    new = code[:fn.body_open] + body + code[fn.body_close + 1:]
+    m2 = mask_strings(new)
+    span2 = class_body(new, m2, fn.cls)
+    mem2 = member_decls(new, m2, *span2)
+    i2 = {d.name: k for k, d in enumerate(mem2)}
+    d2 = mem2[i2[ds[0].name]:i2[ds[-1].name] + 1]
+    return _wrap_members(new, m2, span2, d2, sname, mname, extra).replace("PERMVEC", mname)
+
+
+# ---- use weights (shape 8)
+
+@safe
+def r_getter(code, masked, rng):
+    """A member read  ->  read through an inline getter of its class:  push m_Field0C  ->  push GetField0C().
+    An inline getter moves the count of short-lived registers and the use weights ("a member argument read
+    through an inline getter", 0x006459A0, 0x005DCD30; 0x00534A50's GetFieldB8)."""
+    fn = pick_function(code, masked, rng)
+    owners = {}
+    for cls_m in re.finditer(r"\b(?:class|struct)\s+([A-Za-z_]\w*)\b[^;{}()]*\{", masked):
+        o = cls_m.end() - 1
+        c = match_close(masked, o)
+        for d in member_decls(code, masked, o, c):
+            if is_scalar(d.type) and "&" not in d.type:
+                owners.setdefault(d.name, (cls_m.group(1), o, d.type))
+    pool = []
+    for m in re.compile(r"(?:(->|\.)\s*|(?<![\w.>]))(m_\w+)\b(?!\s*(?:\(|=(?!=)|[-+*/|&^]=|\+\+|--|\.|->))").finditer(
+            masked, fn.body_open, fn.body_close):
+        if m.group(2) not in owners or re.search(r"(?:\+\+|--|&)\s*$", masked[max(0, m.start() - 3):m.start()]):
+            continue
+        pool.append(m)
+    if not pool:
+        return None
+    m = rng.choice(pool)
+    name = m.group(2)
+    cls, o, t = owners[name]
+    getter = "PermGet" + re.sub(r"^m_", "", name)
+    new = code[:m.start(2)] + getter + "()" + code[m.end(2):]
+    if re.search(r"\b%s\s*\(" % getter, code):
+        return new
+    return new[:o + 1] + f" {t} {getter}() const {{ return {name}; }}\n" + new[o + 1:]
+
+
+# ---- constant folding (shape 9)
+
+_FCONST = r"(?:\d+\.\d*(?:[eE][-+]?\d+)?[fF]?|\.\d+[fF]?|DAT_[0-9A-Fa-f]{8}|[A-Z_][A-Z0-9_]*)"
+
+
+@safe
+def r_split_fold(code, masked, rng):
+    """x * k1 * k2  ->  float t = x * k1;  ...  t * k2   In one expression cl folds the two constants into
+    one; split over two statements it keeps both fmul (0x0058AE70)."""
+    fn = pick_function(code, masked, rng)
+    root = body_of(masked, fn)
+    pat = re.compile(r"(?<![\w.>\])])(%s)\s*([*/])\s*(%s)\s*([*/])\s*(%s)(?![\w(])" % (OPERAND, _FCONST, _FCONST))
+    ms = [m for m in pat.finditer(masked, fn.body_open, fn.body_close)]
+    if not ms:
+        return None
+    m = rng.choice(ms)
+    stmt = None
+    for b in blocks_of(root):
+        for x in b.subs:
+            if x.s <= m.start() < x.e and x.kind == "simple" and (stmt is None or x.s >= stmt.s):
+                stmt = x
+    if stmt is None:
+        return None
+    name = fresh_name(code, "f")
+    a = code[m.start(1):m.end(5)]
+    left = code[m.start(1):m.end(3)]
+    new = code[:m.start()] + f"{name} {m.group(4)} {code[m.start(5):m.end(5)]}" + code[m.end():]
+    ls, ind = line_start(new, stmt.s)
+    return new[:ls] + f"{ind}float {name} = {left};\n" + new[ls:]
+
+
+# ---- arms (shape 10)
+
+@safe
+def r_arms_store(code, masked, rng):
+    """T v = a; if (c) v = b; X = v; Y = v;  ->  if (c) { X = b; Y = b; } else { X = a; Y = a; }
+    Two arms that store the same targets are merged into one set of stores from al (`xor al,al; cmp bl,al;
+    je; mov al,1`); one local stored once gives `test bl,bl` (0x00461DC0)."""
+    fn = pick_function(code, masked, rng)
+    for blk in blocks_of(body_of(masked, fn)):
+        st = blk.subs
+        for k in range(len(st) - 2):
+            a = st[k]
+            if a.kind != "simple":
+                continue
+            ds = parse_decl(masked, a.s, a.e)
+            if len(ds) != 1 or ds[0].init is None:
+                continue
+            v = ds[0].name
+            init = code[ds[0].init[0]:ds[0].init[1]].strip()
+            b = st[k + 1]
+            if b.kind != "ctl" or b.word != "if" or len(b.subs) != 1:
+                continue
+            body = _body_list(b.subs[0])
+            mm = re.fullmatch(r"%s\s*=\s*([^;]+);" % re.escape(v), masked[body[0].s:body[0].e].strip()) if len(body) == 1 else None
+            if not mm:
+                continue
+            other = code[body[0].s:body[0].e].split("=", 1)[1].strip().rstrip(";").strip()
+            j = k + 2
+            stores = []
+            while j < len(st) and st[j].kind == "simple" and re.fullmatch(r"[^=;]+=\s*%s\s*;" % re.escape(v),
+                                                                       masked[st[j].s:st[j].e].strip()):
+                stores.append(st[j])
+                j += 1
+            if not stores or uses(masked, stores[-1].e, blk.e, v):
+                continue
+            lhs = [code[x.s:x.e].split("=", 1)[0].strip() for x in stores]
+            cond = _cond_of(code, masked, b)
+            arm1 = " ".join(f"{x} = {other};" for x in lhs)
+            arm2 = " ".join(f"{x} = {init};" for x in lhs)
+            return code[:a.s] + f"if ({cond}) {{ {arm1} }} else {{ {arm2} }}" + code[stores[-1].e:]
+    return None
+
+
+@safe
+def r_ternary_value(code, masked, rng):
+    """X = c ? a : b;  <->  if (c) X = a; else X = b;"""
+    fn = pick_function(code, masked, rng)
+    pool = []
+    for blk in blocks_of(body_of(masked, fn)):
+        for st in blk.subs:
+            if st.kind == "simple":
+                m = re.fullmatch(r"([^=;?]+?)\s*=(?!=)\s*([^?;]+?)\s*\?\s*([^:;]+?)\s*:\s*([^;]+?)\s*;", masked[st.s:st.e].strip())
+                if m and not parse_decl(masked, st.s, st.e):
+                    pool.append(("t", st, m))
+            elif st.kind == "ctl" and st.word == "if" and len(st.subs) == 2:
+                a, b = _body_list(st.subs[0]), _body_list(st.subs[1])
+                if len(a) == 1 and len(b) == 1 and a[0].kind == b[0].kind == "simple":
+                    la = masked[a[0].s:a[0].e].split("=", 1)
+                    lb = masked[b[0].s:b[0].e].split("=", 1)
+                    if len(la) == 2 and len(lb) == 2 and la[0].strip() == lb[0].strip() and la[1][:1] != "=":
+                        pool.append(("i", st, (a[0], b[0])))
+    if not pool:
+        return None
+    kind, st, m = rng.choice(pool)
+    if kind == "t":
+        off = st.s + (len(masked[st.s:st.e]) - len(masked[st.s:st.e].lstrip()))
+        g = [code[off + m.start(k):off + m.end(k)].strip() for k in (1, 2, 3, 4)]
+        return code[:st.s] + f"if ({g[1]}) {g[0]} = {g[2]}; else {g[0]} = {g[3]};" + code[st.e:]
+    a, b = m
+    lhs = code[a.s:a.e].split("=", 1)[0].strip()
+    va = code[a.s:a.e].split("=", 1)[1].strip().rstrip(";")
+    vb = code[b.s:b.e].split("=", 1)[1].strip().rstrip(";")
+    return code[:st.s] + f"{lhs} = ({_cond_of(code, masked, st)}) ? {va} : {vb};" + code[st.e:]
+
+
+DOCTOR_REWRITES = [r_result_local, r_result_and_chain, r_early_return, r_bool_return, r_split_or_return,
+                   r_join_or_return, r_guard_exit, r_explicit_else, r_store_memset, r_store_loop, r_store_struct,
+                   r_cast_local, r_cast_twice, r_global_local, r_member_ref, r_ref_helper, r_vector_member,
+                   r_getter, r_split_fold, r_arms_store, r_ternary_value]
+
+
 def tie_constants(body: str, ties: dict) -> str:
     """Names each PERM_CONST_n for the address the check found the game reading in its place."""
     for name, va in ties.items():
@@ -1857,10 +3019,16 @@ REWRITES = [r_member_toggle, r_ternary_return, r_chain_assign, r_regroup, r_loca
 REWRITES += NEW_REWRITES
 
 
-def mutate(body: str, rng: random.Random) -> str:
+def mutate(body: str, rng: random.Random, favoured: list = None) -> str:
+    """One or two random rewrites. With 'favoured' ((move, weight) pairs from the diff doctor), half the picks
+    are among those moves, by weight; the rest from the whole pool, the doctor's moves included."""
+    pool = REWRITES + DOCTOR_REWRITES if favoured is not None else REWRITES
     for _ in range(rng.choice([1, 1, 1, 2])):
         for _attempt in range(12):
-            f = rng.choice(REWRITES)
+            if favoured and rng.random() < 0.5:
+                f = _weighted(rng, [m for m, _w in favoured], [w for _m, w in favoured])
+            else:
+                f = rng.choice(pool)
             try:
                 new = f(body, mask_strings(body), rng)
             except Exception:                   # a rewrite that cannot read the source changes nothing
@@ -1886,6 +3054,7 @@ class Scorer:
         t = agent.find(self.bin, self.va)
         self.target = agent.image(self.bin).read(self.va, int(t["size"]))
         self.n = 0
+        self.last = {}                          # slot -> the check's result for the last text scored there
         self.ties = {}                          # slot -> {PERM_CONST_n: the address the game reads there}
 
     def score(self, text: str, slot: int) -> tuple:
@@ -1901,6 +3070,7 @@ class Scorer:
             if trial.exists():
                 trial.unlink()
         self.n += 1
+        self.last[slot] = r
         if not r.get("ok"):
             return (-1, 0.0, 0), False
         self.ties[slot] = {m.group(1): int(m.group(2), 16) for note in r.get("notes") or []
@@ -1915,6 +3085,18 @@ class Scorer:
         return (int(r.get("matched_bytes", 0)), round(alike, 4), -abs(len(mine) - len(self.target))), ok
 
 
+def load_doctor():
+    """portal/scripts/doctor.py, loaded by path (portal/doctor.py, the setup check, has the same name)."""
+    import importlib.util
+    if "diff_doctor" in sys.modules:
+        return sys.modules["diff_doctor"]
+    spec = importlib.util.spec_from_file_location("diff_doctor", Path(__file__).resolve().with_name("doctor.py"))
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["diff_doctor"] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("file", help="a work file with '// bin:' and '// va:' lines (from agent.py packet)")
@@ -1924,14 +3106,19 @@ def main() -> int:
     ap.add_argument("--flags", default="", help="compiler flags, as for agent.py check")
     ap.add_argument("--jobs", type=int, default=2, help="checks run at once (default 2)")
     ap.add_argument("--quiet", action="store_true", help="print only the last line (for runs over many files)")
+    ap.add_argument("--doctor", action="store_true", help="read the byte diff first (portal/scripts/doctor.py): try "
+                    "the documented fix for each shape it sees, then favour those moves in the walk")
+    ap.add_argument("--doctor-budget", type=int, default=40, help="checks the doctor may spend before the walk")
+    ap.add_argument("--seconds", type=float, default=0, help="stop after this many seconds (0: no limit)")
     a = ap.parse_args()
 
     path = Path(a.file).resolve()
     rng = random.Random(a.seed)
     sc = Scorer(path, a.match, a.flags)
     # The new moves work on the function under test: the one --match names, else sub_<the address>.
-    FOCUS[:] = [x for x in (re.sub(r"^[?_]+|@.*$", "", a.match), "sub_%08X" % sc.va) if x]
     head, body = split_header(path.read_text(encoding="utf-8"))
+    said = a.match or "".join(re.findall(r"--match\s+'([^']+)'", head)[:1])     # or the file's own verify line
+    FOCUS[:] = [x for x in (re.sub(r"^[?_]+|@.*$", "", said), "sub_%08X" % sc.va) if x]
     best_score, ok = sc.score(head + body, 0)
     if best_score[0] < 0:
         print("The starting file doesn't compile or check; fix that first (python portal/agent.py check).")
@@ -1943,11 +3130,27 @@ def main() -> int:
         print("Already a MATCH.")
         return 0
     best_body, start = body, time.time()
-    cur_body, cur_score, stale = body, best_score, 0
+    deadline = start + a.seconds if a.seconds else None
     out = path.with_name(path.stem + ".perm.cpp")
+    favoured, doc, done = None, None, 0
+    if a.doctor:
+        doc = load_doctor()
+        log = None if a.quiet else (lambda s: print(s, flush=True))
+        s, cand, good, named, used, res = doc.treat(sc, head, body, sc.target, sc.last.get(0),
+                                               extra=doc.extra_moves(sc), budget=a.doctor_budget,
+                                               deadline=deadline, log=log)
+        done += used
+        if good:
+            out.write_text(head + cand, encoding="utf-8")
+            print(f"MATCH after {done} tries ({time.time() - start:.0f}s, doctor: {', '.join(named)}): {out}")
+            return 0
+        if s > best_score:
+            best_score, best_body = s, cand
+            out.write_text(head + best_body, encoding="utf-8")
+        favoured = doc.favoured_for(sc.target, best_body, res, extra=doc.extra_moves(sc))
+    cur_body, cur_score, stale = best_body, best_score, 0
     with ThreadPoolExecutor(max(1, a.jobs)) as ex:
-        done = 0
-        while done < a.tries:
+        while done < a.tries and (deadline is None or time.time() < deadline):
             # One try in three starts again from the best so far, or (half of those) from the file as it was
             # given. The moves that reshape a function (a helper, sibling blocks, two arms given one ending)
             # need its statements as they stood: a walk that takes every equal score drifts away from that
@@ -1955,7 +3158,7 @@ def main() -> int:
             batch = []
             for _ in range(max(1, a.jobs)):
                 x = rng.random()
-                batch.append(mutate(body if x < 0.17 else best_body if x < 0.34 else cur_body, rng))
+                batch.append(mutate(body if x < 0.17 else best_body if x < 0.34 else cur_body, rng, favoured))
             results = list(ex.map(lambda p: sc.score(head + p[1], p[0] + 1), enumerate(batch)))
             done += len(batch)
             stale += len(batch)
@@ -1969,7 +3172,7 @@ def main() -> int:
                     done += 1
                     if ok2 or s2 >= s:
                         batch[k], results[k] = tied, (s2, ok2)
-            for cand, (s, ok) in zip(batch, results):
+            for k, (cand, (s, ok)) in enumerate(zip(batch, results)):
                 if ok:
                     out.write_text(head + cand, encoding="utf-8")
                     print(f"MATCH after {done} tries ({time.time() - start:.0f}s): {out}")
@@ -1983,6 +3186,9 @@ def main() -> int:
                     cur_body, cur_score = cand, s
                 if s > best_score:
                     best_score, best_body, stale = s, cand, 0
+                    if doc is not None:             # the diff has changed: ask the doctor again
+                        favoured = doc.favoured_for(sc.target, cand, sc.last.get(k + 1),
+                                                    extra=doc.extra_moves(sc)) or favoured
                     out.write_text(head + best_body, encoding="utf-8")
                     if not a.quiet:
                         print(f"[{done}] {s[0]}/{total} bytes in place, {s[1]:.0%} alike  -> {out.name}", flush=True)

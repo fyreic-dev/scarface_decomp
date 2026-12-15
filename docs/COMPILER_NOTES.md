@@ -2558,6 +2558,38 @@ the four near misses they were written for, the permuter finds each match by its
 in 5 tries, 0x0056A580 from 52 of 78 in 36, 0x0040B2C0 from 50 of 68 in 1, 0x0054CD70 from 212 of 218 in 39
 (seed 7, one check at a time).
 
+### The diff doctor (15 December 2026)
+
+`python portal/scripts/doctor.py work/pc_XXXXXXXX.cpp` (not `portal/doctor.py`, the setup check) compiles the
+near miss, disassembles the game's bytes and yours, lines them up and names the shapes of this page it sees, each
+with the spelling that fixed it before. `--apply` tries those spellings (a few seeds each), diagnoses the best
+results again and goes one step further; `permute.py --doctor` does the same before its walk, then gives half
+of the walk's picks to the moves the doctor named. Nothing is recorded.
+
+| Shape the bytes show | Moves tried first (`permute.py`, `DOCTOR_REWRITES`) | Seen in, reproduced |
+| :--- | :--- | :--- |
+| 1 a bool kept in BL (`mov al,bl` exits) against constant exits | `r_result_local` (early returns into one `result`), `r_result_and_chain`, `r_getter`, `r_early_return` | 0x0056C900 (1 check), 0x00534A50 (getter + result, 4), 0x00534FD0 (1): the registry's texts |
+| 2 the same tests, a jump inverted (`jl` to an exit right after against `jge` to one laid out last) | `r_split_or_return`, `r_join_or_return`, `r_guard_exit`, `r_explicit_else` | 0x006487C0 (seen; still open) |
+| 3 a run of 0 / -1 stores in another order or register | `r_store_struct` (member struct with inline constructor), `r_store_memset`, `r_store_loop` | 0x0044D820 (seen; still open) |
+| 4 `_ftol2` against inline `fistp` | `r_cast_local` (a named local for the second use), `r_cast_twice` | 0x005C3050 (the rate local; 29 to 56% alike, still open) |
+| 5 a read moved against a store to a global, or into another register | `r_data_linkage` (now drops `const` when it makes a global `static`), `r_global_local` | 0x0040B2C0 with its floats `extern` again (1 check), 0x00528870 (1) |
+| 6 store then load in the game, load first here | `r_member_ref` (`T& r = o->m;`), `r_ref_helper` | 0x00438320 (1 check) |
+| 7 members read again inside the game's loop | `r_vector_member` (first/last into a struct with `size()` and `operator[]`) | 0x005C5DF0 (1 to 4 of 98; the full fix also needs the search assigned to the member) |
+| 8 two callee-saved registers exchanged | `r_bool_helper`, `r_unnest_call`, `r_hoist_arg`, `r_getter`, ... | 0x0055D9D0 (seen; still open) |
+| 9 two constant multiplies against one folded | `r_split_fold`, the doctor's own `r_literal_constant` (the value read from the game) | 0x0058AE70 (8 checks: `float f1 = clamped * 0.017453292f;`, the registry's text) |
+| 10 setcc / two-register compare against jumps / one test | `r_arms_store`, `r_bool_return`, `r_ternary_value` | 0x00461DC0 (1 check) |
+
+**Measured** on 37 near misses from the swarm's `near/` folders (every 4th or so of those up to 400 bytes;
+three more do not compile as given), 3 minutes each, the plain permuter and `--doctor` side by side, seed 1:
+plain 3 matches, 16 improved, 193 bytes gained; `--doctor` 5 matches, 20 improved, 422 bytes gained. Without
+the two files the moves were written on (0x00461DC0, 0x0058AE70): 3 matches each (0x00489930 and 0x00528870,
+new, both a file-local `static` global; 0x0051B880 again), 18 improved against 15, 413 bytes against 189 of the
+2,249 missing; the doctor was ahead on 8 files, behind on 7. The big steps: 0x00492C70 187 to 300 of 303
+(one `result` local), 0x00442500 30 to 95 of 128, 0x00485180 16 to 67 of 306 (plain 32), 0x005FA460 108 to 125
+of 129. On the five near misses whose fix is known (rows 1, 5, 6), the plain permuter in 3 minutes matched only 0x0040B2C0 (and left 0x0056C900 at 96 of 106, 0x00534A50 at 92 of 113, 0x00534FD0 at 18 of 118, 0x00438320 at 57 of 63); `--doctor` matched all five in 1 to 4 checks. Where it loses, it saw no shape or the wrong one and spent its first 40 checks on it. The global-register
+row was added after the measurement (0x00528870 then matches in 1 check); tests in
+`portal/tests/test_diff_doctor.py`.
+
 ## Compiler study round 2 (14 December 2026)
 
 Six studies, each resting on its own test compiles and counts over the matched PC functions below
