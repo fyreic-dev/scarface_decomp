@@ -119,7 +119,12 @@ def _known_function(b: str, va: int) -> Optional[dict]:
     if b not in BINARIES or b not in RO.BIN_INFO:
         return None
     recon = ROOT / "reconstructed_src"
-    return _memo(("listed", b, va) + _stamp(recon / RO.BIN_INFO[b][0]), lambda: RO.known_one(recon, b, va))
+    # A single packet needs just one line. Once a batch starts looking up
+    # different functions, parse this build's listing once, like the queue.
+    key = ("listed", b) + _stamp(recon / RO.BIN_INFO[b][0])
+    if va == _memo(("first",) + key, lambda: va):
+        return _memo(("one",) + key, lambda: RO.known_one(recon, b, va))
+    return _memo(key, lambda: RO.known_from_files(recon, only=b).get(b, {})).get(va)
 
 
 def image(b: str):
@@ -654,22 +659,20 @@ def best_starter(out: Path, b: str, va: int, symbol: str, label: str, tb: bytes,
     if MV.find_msvc71_bin() is None:
         return readings[0]
     best, best_score = readings[0], -1
-    trial = out.with_name(out.stem + ".reading.cpp")
+    # One batch per flag set, just like check-many. Each reading still gets
+    # its own translation unit. A tie keeps the earlier reading.
+    items = [(f"{out.stem}.r{i}", f"// bin: {b}\n// va: 0x{va:08X}\n\n{code.rstrip()}\n")
+             for i, code in enumerate(readings)]
     try:
-        for code in readings:
-            trial.write_text(f"// bin: {b}\n// va: 0x{va:08X}\n\n{code.rstrip()}\n", encoding="utf-8")
-            try:
-                ok, r, _t, _text = check(trial)
-            except Exception:
-                continue
-            score = 10 ** 9 if ok else (r.get("matched_bytes", -1) if r.get("ok") else -1)
-            if score > best_score:
-                best, best_score = code, score
-            if ok:
-                break
-    finally:
-        if trial.exists():
-            trial.unlink()
+        results = check_many(items, jobs=1)
+    except OSError as exc:
+        print(f"Could not run the compiler: {exc}. Using the first reading.", file=sys.stderr)
+        return readings[0]
+    for code, (ok, r, _t, _text) in zip(readings, results):
+        if ok:
+            return code
+        if r.get("ok") and r.get("matched_bytes", -1) > best_score:
+            best, best_score = code, r["matched_bytes"]
     return best
 
 
