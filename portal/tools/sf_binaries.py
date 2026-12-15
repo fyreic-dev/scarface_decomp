@@ -27,6 +27,7 @@ class Section:
     raw_size: int
     is_code: bool
     library: bool = False      # third-party code linked in (Xbox XDK / Bink sections), not game code
+    chars: int = 0             # a PE section's Characteristics (writable, executable, ...); 0 for an XBE
 
 
 XBE_DATA_SECTIONS = {".rdata", ".data", ".data1", "DOLBY", "BINKDATA", "XON_RD", "XPPDATA"}
@@ -73,7 +74,7 @@ class BinaryImage:
             # a section the game's linker did not make (the copy protection's): code, but never the game's
             out.append(Section(text, self.image_base + vaddr, vsize, rawptr, rawsz,
                                bool(chars & 0x20000000) or bool(chars & 0x20),
-                               library=text.lower() not in LINKER_SECTIONS))
+                               library=text.lower() not in LINKER_SECTIONS, chars=chars))
         return out
 
     def _xbe_sections(self) -> List[Section]:
