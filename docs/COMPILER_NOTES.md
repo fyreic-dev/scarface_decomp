@@ -2998,3 +2998,392 @@ Each closed at least one PC function (`agent.py check` printed MATCH); the addre
 Names: the checker does not tie nested-class names (`A::B::B`) from `names.json`; name such a class
 `Class_<constructor address>`. A class whose destructor sits elsewhere can be named
 `Class_<ctor>_and_<dtor>` to tie its exception frame (0x005A0160, 0x00573870).
+
+## Compiler study round 3 (14 December 2026, evening)
+
+Six studies of the walls the matching swarm kept hitting; each rests on its own test compiles and counts over
+the matched PC functions below 0x00650000.
+
+#### A caller that knows what its callee leaves alone (compiler study cs3, 14 December 2026)
+
+Signs: `this` or a value kept in `ecx`/`edx` across a call (`mov edx,ecx ... call X ... mov eax,[edx+4]`),
+no `push esi; mov esi,ecx` where a call should force one, `mov eax,ecx` straight after a call.
+It looks like link-time code generation. It is not: **cl 13.10 does it inside one file, with the ordinary flags.**
+
+#### The rule (synthetic compiles, `/O2 ... /G7`, callee `__declspec(noinline)`)
+
+| The callee is | Caller keeps `this` in a scratch register across the call |
+|---|---|
+| defined in the same file, above **or below** the caller, and makes no call | yes, 18 of 18 (3 bodies x 2 places x 3 callers), and for a plain `__cdecl` function too |
+| the same, calling only such functions (one level checked) | yes, 4 of 4 |
+| only declared (body in another file) | no, 0 of 15 |
+| defined here but calls anything else: an `extern` function, a virtual, a function pointer, an import (`atoi`) | no, 0 of 16 |
+| defined here but `inline`, in the class body, or a template member (COMDAT copies) | no, 0 of 3 |
+| converts float to int: `/G7` inlines the conversion (no call) | yes (`this` in `edx`, as 0x005A2B50) |
+| the same under `/G6` (`call __ftol`) | no |
+
+Which scratch register: whichever the callee's body does not write. A callee that writes `eax` and `ecx`
+leaves `edx`, hence `mov edx,ecx` at the top of the caller.
+
+**Spelling:** put the callee's real body in the file (copy it from its registry entry), as an ordinary
+out-of-line member, not inside the class. When the callee is open, a stand-in body that writes the same
+registers and calls nothing works the same way; an empty body is thrown away along with the call, so give
+it a store. Inline assembly is refused by the policy, so the footprint has to come from C++.
+
+#### /GL with /LTCG (link.exe 7.10 from `portal/tools/msvc71` under Wine)
+
+Caller and callee in two files, both `/GL`, linked `/LTCG`: the caller now relies on the callee's registers
+across files, and the callee's convention changes: a non-virtual member whose address is not taken gets
+`this` in **eax** (even when an exported function also calls it), and a template member got `this` in
+**esi**. Without `/GL` the same two files give `push esi; mov esi,ecx` and `this` in `ecx`.
+
+#### The game: no sign of /LTCG
+
+Scan of every function below 0x650000 (open and matched) for `ecx`/`edx` set before a direct call and read
+after it, padding, `push ecx` stack slots and `__int64` returns filtered:
+
+| | open | matched |
+|---|---|---|
+| reads the register after a callee that makes no call, callee within 0x8000 bytes (same file) | 4 | 20 |
+| reads it after a callee that calls something | 0 (the 22 candidates were all `push ecx` slots) | 0 |
+| reads it after the C library's stack probe (0x00702810, does it by design) | 3 | 0 |
+
+Every one fits the one-file rule; 20 of the 21 matched ones already carry the callee's body (none uses
+`/GL`). Strong open ones: 0x004C2450, 0x004C22B0 (callee 0x004C2250), 0x0055BF10 (0x0055B640),
+0x0064B220 (0x006495D0). A member taking `this` in `eax`, the /LTCG mark, was not found; the 95 functions
+that read a register at entry (after removing `or r,-1` / `or al,0xff`) are `static` helpers next to their callers.
+**Treat the game as built without /GL**; `static` (registers as arguments) and "callee body in the file"
+explain what was seen.
+
+#### Registers as arguments: which argument gets one
+
+0x00493610 (`static`, args in `ecx` and `eax`) was 122/293 with a local `cur` walking the string: the
+string went on the stack. Walking **the parameter itself** and keeping a copy (`const char* start = s;`)
+put it in `ecx`, as the game has (248/293); `--count;` before the `strcspn` call and
+`unsigned prefix = s - start; strncpy(buf, start, prefix);` closed it. The callers still match.
+
+#### Matched with this
+0x005A2B50 (callee 0x005A27E0's body in the file; `this` in `edx`), 0x00493610.
+
+#### Not settled
+Whether a stand-in's footprint must equal the real callee's exactly, or only cover the registers the caller
+uses. The `/GL` check (ltcg_verify) cannot tie a file-local `static` global: 0x005A2B50 gives 95/95 under
+`/GL` but reports `__fltused` at the global's place.
+
+#### Frames the rebuild could not give, and helpers the checker could not tie (round cs3, eh3, 14 December 2026)
+
+All "pc:", cl 13.10.3052, `/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4` and the same tests again with `/G6` (same result
+every time). About 60 test compiles. 12 open functions closed (list at the end).
+
+#### 1. A frame whose only state store is `S=-1`
+
+`push -1 .. call Ctor` and later `mov dword ptr [esp+N], -1; call Dtor`, with **no** `S=0` after the constructor,
+and nothing between the two that can throw (0x00462E70, 0x004635D0, 0x00463340).
+
+| The source | Frame |
+| :--- | :--- |
+| `A a(1); if (x) G = 1;` / `if (x) G = 1; return;` (return as the last statement) / one `return r;` | none |
+| `A a(1); if (x) return; G = 1;` (an exit out of the object's scope before its end) | yes, `S=-1` only |
+| the same with `return 1; .. return 0;`, `goto` out of the block, `break`, `continue`, a return in an `else` | yes |
+| `A a(1); if (0) g();`, or `if (p) g();` with `p` known to be 0 | yes, `S=-1` only |
+| `if (x) return; A a(1); ..` (the exit before the object) | none |
+| the class's destructor inline and empty | none, whatever the exits |
+
+So: **an early `return` (or `goto`/`break`/`continue`) while a local with a destructor is alive gives it a state even
+when nothing can throw; `S=0` is then removed as a dead store and only `S=-1` before the destructor stays.** A call
+that the optimizer removes later (`if (0) g();`) does the same. 10 of 10 exit spellings, 3 of 3 dead calls, 5 of 5
+controls without. In the game (walk of 2,604 frames below 0x00650000): 4 functions store only `-1`, all four have
+an early exit in their source (0x005DC050 matched with two `return`s; the three open ones above, now matched).
+
+#### 2. One state more for the last member of an inline base constructor (0x0050CEB0)
+
+The last member built in an inline constructor gets a state only if something that can throw follows it in that
+constructor. A call that folds away counts: `Base(..) : m_Alloc(a) { Init(); Clear(); }` with
+`Clear() { if (m_Field00) { m_Alloc.Free(m_Field00); Init(); } }` (m_Field00 is 0 after Init) gives the game's
+4 states; without `Clear()` 3. The same as 0x005DEFD0 in "Rules found by the matching swarm".
+
+#### 3. cl 7.1 never expands a function that owns an object with a destructor
+
+| The `inline` / `__forceinline` function has | Expanded? |
+| :--- | :--- |
+| a local, temporary (`G = A(x).m`) or `static` of a class with a user-declared destructor, even an empty inline one, even one that needs no state | **no**, called |
+| `new A(x)`; returning a local by value | no |
+| a local of a class whose member has a destructor | no |
+| only parameters by value, pointers, or objects without a destructor | yes |
+
+18 of 18 spellings in the first three rows were called, 5 of 5 in the last expanded, both flags.
+
+Constructors are the exception: a base's or member's inline constructor is expanded with its states (0x0050CEB0;
+bigger ones need `__forceinline`, see `om::EntityType<T>`). So a scope object you see built in the middle of a
+function was written there, not in a helper.
+
+#### 4. Compiler helpers the checker did not tie
+
+| Symbol | Why it failed | Fix |
+| :--- | :--- | :--- |
+| `_$E2`, the atexit thunk of a function-local static (0x005FD1F0 and 3 twins) | The checker ties it already (`same_checked_code_there`: same bytes, the static by agreement), but the game's thunk at 0x0072DE10 has the **destructor expanded in it** (26 bytes), the rebuild had `mov ecx, s; jmp ~Buffer` (10 bytes) because `~Buffer()` was only declared | Write the destructor inline: `~Buffer() { m_Cur = m_Begin; if (m_Begin) sub_006DC430(9, m_Begin); }`. Of 45 atexit thunks pushed by open functions, these 4 are the only expanded ones. |
+| `??_L` (eh vector constructor iterator) | No registry entry at 0x0070284D (`registry_vouches`) and no names.json record. `??_M` is tied only because names.json gives 0x0070290D its decorated name | One names.json record, `pc:0x0070284D`, decorated `??_L@YGXPAXIHP6EX0@Z1@Z` (`tool.diff`). No code change: the checker already ties exact decorated names, and nothing else gets looser (`??_U`/`??_V` stay untied). 33 calls in 28 game functions, always five pushes and no clean-up. |
+| the element's destructor (0x00645100) | class named for the constructor only | `Class_<ctor>_and_<dtor>` |
+
+**Unsettled.** 48 frames the walk read with no state store at all were not looked at one by one (some are walk
+failures: 0x004350F0). Why a dead call counts but `if (x) G = 1;` does not: the state is given before the
+optimizer runs, so any call written inside the object's life counts.
+
+#### A bool kept in BL, and how long a zero lives (compiler study cs3, 14 December 2026)
+
+About 230 compiles: synthetic functions plus the 10 near misses named below. Flags: the game's rows; `/G6` and
+`/G7` gave the same bytes in every case tried. Extends "The register that holds 0" and "Which value gets ESI,
+EDI, EBX or EBP".
+
+#### Which exits return `mov al,bl` and which return a constant
+
+The `bool result` local stays in BL only for the paths where its value comes from more than one place.
+On the paths where the compiler can see the value, it copies the return into that arm and writes the constant:
+`xor al,al` or `mov al,1`, together with its own `pop`s.
+
+| The game shows | Write this | Closed |
+| :--- | :--- | :--- |
+| `mov bl,1` at the top, `xor al,al; pop ebx; ret` in one arm, a shared `mov al,bl` | `bool result = true;` then **every arm assigns `result`** (`result = m_x;`, `result = t->f();`, `result = false;`), with no early `return` and one `return result;` | 0x0056C900 (96 to 106/106) |
+| `xor bl,bl` at the top, a `mov al,1` exit, a `sete al` exit and a `mov al,bl` exit | `bool result = false; if (t) { if (a \|\| b) result = true; else result = (k == 10); } return result;` | 0x00534A50 (92 to 113/113) |
+| `xor al,al` exits **before** `push ebx`, then `push ebx; mov bl,1`, and every later exit `mov al,bl` | `bool result = a && (b \|\| c) && !d; if (result) { ... } return result;` | 0x00534FD0 (16 to 118/118) |
+
+What breaks it, from the same compiles:
+* An early `return false;` / `return x;` in one arm: `result` folds to a constant and BL goes away (0x0056C900: 6/106).
+* Only one arm assigns (`result = false;` under `bool result = true;`): `xor bl,bl` falls into the shared `mov al,bl` (96/106).
+* `bool result = false; if (a && b && c) { result = true; ... }`: the false paths share BL as well (16/118). Testing the
+  local itself (`if (result)`) is what gives the separate `xor al,al` exits.
+
+Corpus: of the 56 matched PC functions below 0x00650000 with a `mov al,bl` exit next to a constant exit, 49 return a
+`bool` local by name (46 start it at `true`/`false`, 3 at an expression). The other 7 have no bool local.
+
+Side rule from 0x00534A50: a short-lived value takes the next of `eax, ecx, edx` in layout order. `push [p->m_x]` written
+directly used EAX, so the later bitfield test got CL. An **inline getter** for that argument (`p->GetB8()`) moves the
+count back, and the test becomes `mov al,[eax+3]; and al,0Fh; cmp al,0Ah; sete al`. Seven spellings of the bitfield test
+itself (masks, casts, locals, inline `IsKind`) all gave CL.
+
+#### A zero that does not join the zero register: a fully unrolled loop
+
+The swarm problem: the game clears a run of fields through a fresh `xor ecx,ecx` / `xor eax,eax`, and the later
+`m_p = 0` stores use EBX or immediates. A rebuild puts every zero in one callee-saved register.
+
+| The source | The zero of the run |
+| :--- | :--- |
+| separate stores, `a = b = c = 0`, a `float z` local, an inline `Set(v)`, a `Pair` temporary | joins the function's zero register (or the store count decides, as before) |
+| `for (int i = 0; i < N; i++) m_v[i] = 0;` with **N 11 or more** | its own short-lived `xor` (EAX/ECX by the round-robin). It is unrolled after the zero register is chosen, so its stores do not count |
+| the same loop with N 10 or less | the same as separate stores (4 contexts × 6 counts: 24 of 24) |
+| `memset(&m, 0, 44)` | `rep stosd` |
+
+Closed: 0x005E2DB0 (an inline `Clear()` with an 11-float loop, 42 to 187/187). Also 0x005B09A0 (a 4-int loop, 173 to 234/234),
+even though N is 4 there. So below 11 the context also decides. In that function the loop and separate stores give
+different bytes; in the synthetic functions they never did.
+
+#### Not settled
+
+* **EBX empty, next value in EBP** (0x004872E0, 0x005694C0). Matched functions with EBP in use and EBX not
+  used (57): the skipped EBX goes with a byte value that ended up somewhere else. That can be a `bool` parameter
+  read from its stack slot (0x0055DE10), a bool whose address is taken (0x004D0010), a bool in a stack slot
+  (0x004E7500), or a loop flag in AL (0x005F7CF0). Loops cover 21 of the 57. For 0x005694C0, `bool result = true;
+  ... case 0: case 3: return false;` gives every byte but the register (EBX, not EBP). 0x004872E0 gets EBP from a
+  `do { } while (!loaded)` retry loop (54/58), but that adds a loop-alignment `nop`.
+  About 40 other spellings did not get EBP: flags, inline helpers, bool parameters, bitfields, copy forms.
+* 0x00519AD0: the bool needs its own EBX while `this` is still alive, but the `xor bl,bl` sits before the second
+  call. 14 spellings gave one or the other (47/48 with `bool result = false;` at the top), never both.
+* 0x004841B0 (`xor edx,edx` for two stores in a leaf) and 0x00488200: no spelling found (14 tried). A 2-iteration
+  loop stays immediates.
+
+#### Float to int: inline `fistp` or a call to `_ftol2` (compiler study round 3, 14 December 2026)
+
+The inline form is `/G7` and nothing else. No flag, intrinsic, helper or macro is behind it. Under `/G7`, cl 13.10 still
+calls `_ftol2` in two cases, and both can be told from the bytes.
+
+#### What the flags do (`int f(float)`, `(short)`, `(unsigned char)`, `(__int64)`, `(unsigned)`, `(int)double`, member stores)
+
+| Flags | `(int)x`, `(long)x`, `(unsigned)x` | `(short)`, `(unsigned char)`, `(__int64)` |
+| :--- | :--- | :--- |
+| `/G6` | `call _ftol2` | `call _ftol2` |
+| `/G7` | `fnstcw; movzx eax,..; or ah,0Ch; fldcw; fistp; fldcw` | `call _ftol2` |
+| `/QIfist` (either `/G`) | `fistp qword ptr [esp]`, no control-word change | the same |
+| `/arch:SSE`, `/arch:SSE2` | `cvttss2si` (`(unsigned)` and `(__int64)` still as above) | `(short)` `cvttss2si`, `(unsigned char)` call |
+
+`/fp:` does not exist in 13.10. `(int)` of a **double** under `/G7` is the same inline dance with `fistp qword ptr`.
+
+Game image below 0x00650000 (engine classes left out): no `fistp` without the dance (the one hit is jump-table
+data at 0x0048DC3C), and no `cvttss2si` or `cvttsd2si` at all. So the game used neither `/QIfist` nor `/arch:SSE`.
+
+#### The rule: when `/G7` still calls `_ftol2`
+
+1. **The target type is narrower than int, or is `__int64`.** A call is followed by `mov word ptr [..], ax`,
+   `movsx`/`movzx` of `ax`/`al`, or `push eax` to an `unsigned char` parameter.
+2. **The compiler must keep the converted value for a second use that the source doesn't give a name.** This covers
+   the same cast written twice, a stored member read back, or the value of an assignment:
+
+| Source (`/G7`) | Bytes |
+| :--- | :--- |
+| `p->n += (int)x; q->m -= (int)x;` | `call _ftol2; add [..],eax; sub [..],eax` |
+| `p->n = (int)x; return p->n;` / `.. p->m = p->n;` / `total += p->h[4];` | call |
+| `return p->n = (int)x;`, `int v = p->n = (int)x;`, `p->n = p->m = (int)x;` | call |
+| `(int)x * (int)x` | `call _ftol2; imul eax,eax` |
+| `int d = (int)x; p->n += d; q->m -= d;`, `p->n = v = (int)x; p->m = v;` | inline, `fistp [esp]`, `mov ecx,[esp]` |
+| `p->n = (int)x;` alone, `p->n += (int)x;`, `x += (int)(a*b)` (any local), a global stored then read | inline |
+
+When the game shows the dance but a natural spelling gives a call, put the value in a named local.
+
+3. **Where the inline result goes.** `int` member `= (int)expr` gives `fistp dword ptr [esi+34h]` straight into
+   the member. An **`unsigned int`** member `= (unsigned)expr` gives `fistp [esp]; mov ecx,[esp]; mov [esi+34h],ecx`,
+   and so does the value kept for a return (`int a = (int)..; m = a; return a;`).
+
+Rests on about 180 test compiles: 23 predicted calls, 23 calls; 52 predicted inline, 52 inline; 9 member-store
+spellings; 90 for the flag and type tables.
+
+#### In the game (0x00401000-0x0064FFFF, outside engine classes, 183 functions with a conversion)
+
+| Form | Matched | Open |
+| :--- | :--- | :--- |
+| inline dance only | 65, all `/G7` | 58 |
+| inline dance and `_ftol2` calls | 2, `/G7` | 7 |
+| `_ftol2` only | 11 `/G6`, 6 `/G7` | 34 |
+
+Every matched function with the dance is `/G7` (67 of 67). All 13 `_ftol2` call sites in matched `/G7` functions are
+narrow casts (`(short)`, `(unsigned short)`, `(unsigned char)`): 8 of 8 functions. The checker already tries `/G7`
+for every PC function, so the flag was never the problem for the 65 open ones. Their sources were.
+
+Closed with this: 0x00509F40 (an `unsigned` member), 0x0052F8A0 (a guarded static: `float`-returning reader,
+`* 1000.0f`), 0x00532EE0 (`!flag ? 0 : (int)(a * 0.7f)`).
+
+#### Not settled
+
+- 0x005DB6D0 and 0x005DB840 (`BehaviourAnimTranslate/Scale`) call `_ftol2` for `x += (int)(size * m_30)` into a
+  local whose address is taken. Every rebuild (casts, inline helpers, `switch`, `?:`, a double) inlines it.
+- 0x005C3050: the two conversions are explained (a local for the rate, an `unsigned` average). The register choice
+  in the five-element shift is not (36 of 155 bytes).
+- 0x005B3610: the cast written twice gives the game's three calls. It reaches 393 of 397 bytes; two locals are in
+  each other's stack slots.
+
+#### Address operands, member arrays and increments (compiler study cs3, addr, 14 December 2026)
+
+All from real compiles (`/O2 /Ot /Oy /G7` and `/G6`, plus `/O1`, `/G5` where said) and a scan of the matched
+PC functions below 0x00650000. Probe scripts: `/home/claude/cs3_addr/probe/`, scans: `/home/claude/cs3_addr/tools/`.
+
+#### 1. A member whose own method is called later keeps `lea ecx, [esi+N]`
+
+| The bytes show | The source has |
+| :--- | :--- |
+| in a constructor, `lea ecx,[esi+4]`, the member's inline constructor stored through `ecx` (`mov [ecx],eax; mov [ecx+4],-1; mov word [ecx+8],ax ..`), and later a `call` with no `mov ecx,..` before it | the constructor ends by calling a **method of that member**: `m_Nodes.sub_0044D270(a2);`. `ecx` is that member's `this` from the inline constructor to the call. Calling a method of the outer class (or a free function) gives the stores as `[esi+N]` |
+
+* 2 of 2 synthetic compiles. Closed 0x0044D360 (Path constructor, 61/121 -> 121/121): the near miss called
+  `sub_0044D270` as a Path method, but the matched 0x0044D270 is a method of the 16-byte node array
+  (`{data, heap, short count, short cap}`).
+* Corpus: only 3 other matched functions store twice or more through a `lea ecx,[reg+N]`, none of them
+  reaching a call (vector inline constructors); this form is rare.
+
+#### 2. A one-byte member with its own inline constructor is stored before the frame's state store
+
+In the same constructor the game stores `mov [esi+14h],al` **before** the state store `mov [esp+10h],eax`
+(state 0 after the node array is built). A plain `unsigned char m_Field14;` set in the body or the initializer
+list (6 spellings, `bool` too) always comes after the state store (114/121). `struct Flag { unsigned char v;
+Flag() : v(0) {} } m_Field14;` puts it first: 121/121. Making the next byte part of it (`{a, b}`) goes back to
+114; all four flag bytes in one struct gives 106. Same idea as "a member struct with its own inline
+constructor" above, now seen across an exception state store.
+
+#### 3. `[offset + pointer]` or `[pointer + offset]` (not settled)
+
+An array of structs whose pointer is reloaded each time (`p->items[i].f`, elements not 1/2/4/8 bytes) gives
+`index*size` in a register and the pointer reloaded; the two go into one address with no scale.
+
+| What | Order |
+| :--- | :--- |
+| one use (`return e[i].a;`) | offset first `[edx+eax+60h]` (4 of 4 compiles) |
+| offset kept in a register, field at +0 | offset first `[esi+eax]` (every compile) |
+| offset kept in a register, field at +N | pointer first `[eax+esi+60h]` in most small functions |
+
+* The source's own grouping does **not** matter: `a[i]`, `i[a]`, `a + i`, `i + a`, `(char*)a + i*sizeof`,
+  `i*size + (char*)a`, `(off + 0x60) + p`, a reference-returning accessor: identical bytes (14 spellings).
+  Flags do not matter either (`/G5`, `/G6`, `/G7`, `/O1` give the same order).
+* It is a whole-function property: all accesses flip together. Flipped to offset-first by changes far
+  from the access: a second `else if` arm (0x00483980's source, 3 vs 1 arms), `int s = m_Other; ...;
+  g(s);` (a member read into a local used after the call), `bool c = e[i].a == 4; if (c)`,
+  `int s = e[i].a; if (s == 4)`. Not flipped by: a parameter or global read into a local, more statements
+  (1 to 13 uses), a local for the element pointer.
+* Corpus (matched, below 0x00650000): offset-register base with a loaded pointer as index 125 operands in 98
+  functions; the other order 52 in 40. Some functions (0x004837A0, 0x00483E70) mix them as in the table.
+* Tried on the near misses 0x0044CE50 (107/111) and 0x004427E0 (101/113): 15 + 6 spellings, including the
+  flip spellings above, and 250 permuter tries on 0x0044CE50: no change. A starter cannot predict this yet.
+
+#### 4. `mov eax,[m]; inc eax; mov [m],eax` instead of `inc dword ptr [m]` (`/G6`)
+
+| The source has | `/G6` gives |
+| :--- | :--- |
+| `m = m + 1;` / `m++` / `+= 1`, value unused (13 spellings: types, accessors, static, `t = m + 1; m = t;`) | `inc dword ptr [m]` |
+| the new value used (`return ++m;`, the starter's `t = m + 1; m = m + 1; return t;`) | load / `inc eax` / store (0x006485C0, 0x006492D0) |
+| `volatile int m` | load / inc / store, but every compare is then `cmp [m],..` |
+| `int n = m;` earlier, `n` **live across a call**, then `m = m + 1;` | load / inc / store with the value dead (0x00644BF0; 2 of 2 synthetic); without the call: `inc [m]` |
+
+* Corpus: 256 read-modify-write increments of a dword; 7 load/inc/store, 6 with the value unused.
+* `/G7` gives `mov eax,1; add [m],eax` where `/G6` gives `inc [m]` in these tests.
+* Not settled: the fight-registry adders 0x006487C0, 0x00648C60, 0x00648D10, 0x00648DC0, 0x00648FC0 (all five
+  open, one text). 44 placements of a count local plus inline `Add` helpers: 96/165 at best (97 with `&&`).
+  Their second difference is the layout: without an exception frame `cmp ecx,80h; jl ok; xor al,al; ret`
+  (the game's order) comes for free, but with the frame from `new` the shared false exit goes last.
+
+#### What cl 13.10 thinks may alias, and when it reads memory again (compiler study cs3, 14 December 2026)
+
+About 330 test compiles (`/G7`; the scripts are in `/home/claude/cs3_alias/t/`), the near misses named below and a
+scan of the 431 registry matches below 0x00650000 that use `volatile`. Extends "Loads that may pass a store".
+
+#### 1. A pointer made from a member's address is not told apart from the other members
+
+A load can rise above an earlier store to the same object when **both are plain member accesses** (`o->a = ..; .. o->b`).
+It stays below the store when one side goes **through the member's address**:
+
+| The load (or read-modify-write) of `o->b` is written | Rises above the store to `o->a`? |
+| :--- | :--- |
+| `o->b`, `o->sub.b`, `o->sub.Get()` (inline, by value) | yes (48 of 48 unless the store is through a pointer local, below) |
+| `T& c = o->b;`, `const T& c = o->b;`, `T* c = &o->b;` | **no** (60 of 60) |
+| an inline helper taking `T&` or `T*` (`SetTopByte(o->b, x)`) | **no** (40 of 40) |
+| an inline member of a member sub-object (`o->colour.SetAlpha(x)`: its `this` is `&o->colour`) | **no** (20 of 20) |
+
+Store side: a store through a `T*`/`T&` local holds even plain loads back (12 of 12); a store made inside an inline (helper
+parameter, member of the object or of a sub-object) does not (0 of 24). The type of the store does not matter: `char`, a `(char*)` cast, a union member and a
+bit-field all behave as a plain store (0 of 18 held). `o` a pointer local or `this`: the same. A **global** object
+(`&g_F`): every load rises (0 of 90 held): its addresses are known. `const` changes nothing.
+
+Bytes: `mov [eax+10h],bl; mov ecx,[eax+14h]; and ecx,0FFFFFFh; ...` (store first) = the colour changed through a
+reference or an inline that takes one. Closed 0x00438320 and 0x004386C0 (FEObject/FEP3DObject::vfunc_29, both bytes
+exact; they still need a `reports/numbers_not_addresses.json` row each for the mask 0x00FFFFFF, "the low 24 bits of a
+colour, keeping the alpha byte apart").
+
+#### 2. A repeated test is dropped only when it tests the same variable
+
+`int mode = m_Mode; if (mode == 1) ..call..; if (mode == 0) ..call..;`: cl threads the second test away (it knows
+`mode == 1` there). The game keeps both tests when the first tests **the member** and the second **a local copy of it**,
+although both end up in one register (`cmp ebp,1` .. `test ebp,ebp`). Usually the first is an inline getter:
+`int mode = m_Mode; int i = m_Index; const Vector& a = GetStart(); if (mode == 0) ..`. Spellings that still thread
+(10 tried): both via locals, both via inline helpers taking `mode` by value or by `const int&`, `switch`, `!=`, `<=`,
+`unsigned`. `f(c ? a : b)` is not threaded either, but it puts the value in `edx` (`mov edx,edi`) instead of a push in
+each arm. Closed 0x0051A650 and 0x0051A7F0.
+
+#### 3. Members read again inside a loop
+
+| The bytes show | The source has |
+| :--- | :--- |
+| the vector's first pointer read again before the loop (`mov ebp,[ecx+4]`) after the count used it | a vector-like member (`first, last, end`) with inline `size()` and `T& operator[]`: each inline member call on the member sub-object reads it afresh |
+| a member compared from memory at every test in the loop (`cmp edx,[esi+14h]`) | the search is an inline function whose result is **assigned straight to that member** (`m_Current = Find(false);`). Assigned to a local first, the member is kept in a register |
+
+Closed 0x005C4BB0 (the out-of-line `Find`) and 0x005C5DF0. The registry's twin 0x005C5E60 matches the same way with no
+`volatile` (`m_Current = sub_005C4BB0(true)`). Rule 3b holds in this family (3 of 3); in 8 small synthetic loops the
+assignment target made no difference, so it is a register-allocation outcome, not an alias rule.
+
+#### 4. Constant folding (0x0058AE70)
+
+`x * 0.017453292f * 0.5f` is folded into one constant; `float r = x * 0.017453292f;` then `r * 0.5f` in the next
+statement keeps both `fmul` (also `0.5f * (x * k)`). Closed 0x0058AE70.
+
+#### `volatile` in the registry
+
+Of 431 matches below 0x00650000 that use `volatile`, **104 still match with every `volatile` deleted**
+(list: `volatile_not_needed.txt`); 324 change, 3 do not compile. 0x005C5E60 needs rule 3 instead.
+
+#### Not settled
+* 0x005A7330 (1163/1165): `m_E0` still loaded first only if something touches it earlier; references, pointers and
+  inline helpers on the store or the sum (13 spellings) change nothing.
+* 0x0050C3B0 (107/114): `push esi` one store too early; Name/Shape/Vector inline forms (11 spellings) do not move it.
