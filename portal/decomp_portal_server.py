@@ -2071,7 +2071,7 @@ def _easy_version() -> str:
     or a new flag option (say /arch:SSE for cmov) tries everything again. A plain number raised by hand was
     forgotten after Nov 17, and about 1,300 small functions that match today stayed marked as tried."""
     h = hashlib.sha256(str(EASY_RELEASE).encode())
-    for name in ("disasm_synth.py", "class_merge.py", "msvc_verify.py", "lookalikes.py", "decompme.py"):
+    for name in ("disasm_synth.py", "starter_synth.py", "class_merge.py", "msvc_verify.py", "lookalikes.py", "decompme.py"):
         try:
             h.update((PORTAL_DIR / "tools" / name).read_bytes().replace(b"\r\n", b"\n"))
         except OSError:

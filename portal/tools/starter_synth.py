@@ -249,8 +249,16 @@ def par(cx, e: E) -> str:
 
 def conv(cx, e: E, want: Optional[str]) -> str:
     t = e.t(cx)
+    if isinstance(e, Cmp) and want not in (None, "void", "bool") and e.op == "!=" and not e.explicit \
+            and isinstance(e.b, Num) and e.b.v == 0 and (e.a.t(cx).startswith("ptr:") or e.a.t(cx) in ("float", "double")):
+        # The shorthand "if (p)" is not a boolean value in arithmetic or an assignment.
+        return f"({par(cx, e.a)} != 0)"
     if want is None or want == t or want == "void":
         return e.r(cx)
+    if (want.startswith("ptr:") and t in ("float", "double")) or \
+            (t.startswith("ptr:") and want in ("float", "double")):
+        # A reused 32-bit slot. C++ has no direct float/pointer conversion.
+        return f"({ctype(want)})(int){par(cx, e)}"
     if want.startswith("ptr:"):
         if isinstance(e, Num) and e.v == 0:
             return "0"
@@ -323,6 +331,8 @@ class Local(E):
         return cx.locals.get(self.name, "int")
 
     def r(self, cx):
+        if self.name in getattr(cx, "local_direct", ()) and eh_object(cx, self.name):
+            return self.name + ".m_Field00"
         return getattr(cx, "local_alias", {}).get(self.name, self.name)
 
 
@@ -513,6 +523,8 @@ class AddrOf(E):
     def r(self, cx):
         if isinstance(self.e, Arg) and cx.arg_types.get(self.e.i, "").startswith("obj:"):
             return f"&a{self.e.i}"
+        if isinstance(self.e, Local) and eh_object(cx, self.e.name):
+            return f"&{self.e.name}"
         return f"&{self.e.r(cx)}"
 
     def kids(self):
@@ -646,10 +658,9 @@ class Cmp(E):
             return self.a.r(cx) if self.op == "!=" else f"!{par(cx, self.a)}"
         if self.unsigned:
             return f"(unsigned int){par(cx, self.a)} {self.op} (unsigned int){par(cx, self.b)}"
-        fl = any(t in ("float", "double") for t in (self.a.t(cx), self.b.t(cx)))
         sides = []
         for e in (self.a, self.b):
-            s = e.r(cx) if fl or not e.t(cx).startswith("ptr:") or isinstance(e, Num) else conv(cx, e, "int")
+            s = conv(cx, e, "int") if e.t(cx).startswith("ptr:") else e.r(cx)
             sides.append(s if e.atomic or isinstance(e, Num) else f"({s})")
         return f"{sides[0]} {self.op} {sides[1]}"
 
@@ -1248,13 +1259,13 @@ class Lifter:
         return self.structs.setdefault(name, {"methods": {}, "virtuals": {}})
 
     def obj_access(self, obj: Optional[E], owner: str) -> str:
-        if isinstance(obj, This) or obj is None:
+        if obj is None or (isinstance(obj, This) and owner == "@self"):
             return ""
-        if isinstance(obj, FieldAddr) and self.field_ok(obj.off, None).startswith("obj:"):
+        if isinstance(obj, FieldAddr) and self.field_ok(obj.off, None) == "obj:" + owner:
             return f"m_Field{obj.off:02X}."
         if isinstance(obj, Field) and self.field_ok(obj.off, 4) == "ptr:" + owner:
             return f"m_Field{obj.off:02X}->"
-        if isinstance(obj, GlobAddr) and self.globals[obj.sym]["form"] == "object":
+        if isinstance(obj, GlobAddr) and owner == "Object" and self.globals[obj.sym]["form"] == "object":
             return f"{obj.sym}."
         if isinstance(obj, AddrOf) and self.eh_local_name(obj):
             o = self.eh_local[self.eh_local_name(obj)]
@@ -1963,6 +1974,7 @@ class Lifter:
                 if isinstance(v, This):          # `this`, kept where the clean-up code looks for it
                     self.eh_alias[slot] = v
                     return True
+                self.eh_alias.pop(slot, None)
                 self.cdtor = None                # something else lives there: not a constructor after all
         if mn == "lea" and isinstance(ops[0], Reg) and isinstance(ops[1], Mem) and ops[1].base == ops[0].parent \
                 and ops[1].index is None and ops[1].disp == 0:
@@ -2194,6 +2206,8 @@ class Lifter:
                             self.eh_members[int(o["member"])] = dict(o, built=False)
                         else:
                             self.eh_base = dict(o)
+                for name in getattr(self, "skip_locals", ()):
+                    self.eh_local.pop(name, None)
         elif tag == "restore_load":
             self.set_reg(x.ops[0].parent, Unknown(x.ops[0].parent))
         return True
@@ -2921,25 +2935,27 @@ class Lifter:
                         self.fields.pop(0)
                 slot = op.disp // 4
                 owner = self.owner_of(obj, virtual=True)
-                if owner == "Object":
-                    # Unknown objects share one placeholder type; a slot used with another argument
-                    # count must belong to a different type, so give it one.
-                    k = 1
-                    while True:
-                        prev = self.struct(owner)["virtuals"].get(slot)
-                        if prev is None or len(prev.arg_types or []) == len(args):
-                            break
-                        k += 1
-                        owner = f"Object{k}"
                 com = (not caller_pops and args and not (self.ecx_set and ecx is not None and _same(self, ecx, obj))
                        and _same(self, args[0], obj))
                 if com:
                     # COM: `this` goes on the stack as the first argument and the method cleans up
                     # (__stdcall), as Direct3D's interfaces do: `dev->SetTexture(i, 0)`.
                     args = args[1:]
+                # Compare arities after removing the COM receiver. Overloading a virtual
+                # would move every later slot, so use a separate view of the receiver.
+                view = 1
+                while True:
+                    prev = self.struct(owner)["virtuals"].get(slot)
+                    if prev is None or (len(prev.arg_types or []) == len(args)
+                                        and bool(getattr(prev, "com", False)) == bool(com)
+                                        and not (com and owner == "Object" and not _same(self, prev.receiver, obj))):
+                        break
+                    view += 1
+                    owner = f"Object{view}"
                 callee = self.callee(f"vfunc_{slot:02d}", "virtual", owner, slot)
                 if com:
                     callee.com = True
+                    callee.receiver = obj
                 call = Call(callee, obj, args)
             else:
                 f = self.value(op)
@@ -2996,6 +3012,8 @@ class Lifter:
         if isinstance(obj, FieldAddr) and not virtual:
             name = as_type or (f"Field{obj.off:02X}" if obj.off >= 0 else f"FieldM{-obj.off:02X}")
             f = self.fields.get(obj.off)
+            if f and f["kind"].startswith("obj:"):
+                return f["kind"][4:]  # keep the type that declares the member's earlier calls
             if f is None or not f["kind"].startswith("ptr:"):
                 self.fields[obj.off] = {"size": 1, "kind": "obj:" + name}
             return name
@@ -3256,6 +3274,63 @@ def structure(stmts: List[S]) -> List[S]:
     return stmts
 
 
+def scope_locals(lf, stmts: List[S]) -> None:
+    """Keep a constructed local out of paths that skip its construction.
+
+    A goto may leave a block (running a destructor), but cannot enter one past
+    a declaration. Stop before the first label reached from outside. Recheck
+    after shortening: a backward edge may now enter from outside too.
+    """
+    refs = label_refs(stmts)
+    objects = {name for name, o in lf.eh_local.items() if o.get("built") and not o.get("by_value")}
+    lf.plain_locals = set()
+
+    def visit(ss, live):
+        live = set(live)
+        for i, st in enumerate(ss):
+            for expr in st.exprs():
+                for e in walk(expr):
+                    if isinstance(e, Local) and e.name in objects and e.name not in live:
+                        lf.plain_locals.add(e.name)
+                    if isinstance(e, Call) and e.obj is not None:
+                        name = lf.eh_local_name(e.obj)
+                        if name in objects and name not in live:
+                            lf.plain_locals.add(name)
+            if isinstance(st, SBlock):
+                visit(st.body, live)
+                visit(st.other, live)
+            if not isinstance(st, SCtor):
+                continue
+            end = len(ss)
+            while True:
+                inside = label_refs(ss[i:end])
+                stop = next((j for j in range(i + 1, end)
+                             if isinstance(ss[j], SCase) or (isinstance(ss[j], SLabel)
+                             and inside.get(ss[j].name, 0) < refs.get(ss[j].name, 0))), end)
+                if stop == end:
+                    break
+                end = stop
+            if end < len(ss):
+                # Prefer the observed cleanup if it occurs before the join.
+                end = next((j + 1 for j in range(i + 1, end)
+                            if isinstance(ss[j], SScopeEnd) and ss[j].obj is st.obj), end)
+                block = SBlock("scope", Num(1), ss[i:end])
+                ss[i:end] = [block]
+                visit(block.body, live)
+            else:
+                live.add(next(name for name, o in lf.eh_local.items() if o is st.obj))
+
+    visit(stmts, set())
+    for name in (objects & lf.local_direct) - lf.plain_locals:
+        # Access at offset zero of a live object reads its first field, not
+        # the whole class. An access before construction means slot reuse.
+        t = lf.eh_types[lf.eh_local[name]["type"]]
+        if lf.locals[name] == "int" and not t.get("inner"):
+            t["first_word"] = True
+        else:
+            lf.plain_locals.add(name)
+
+
 def eh_object(lf, name: str) -> Optional[dict]:
     """The exception frame's object a local is, once its constructor has been seen."""
     o = lf.eh_local.get(name)
@@ -3304,9 +3379,11 @@ def eh_class_decl(lf, cls: str, t: dict) -> List[str]:
     elif t.get("dtor") is not None:
         lines.append(f"    ~{cls}();")
     for mname in sorted(st["methods"]):
-        lines += st["methods"][mname].decls()
-    if t.get("by_value"):
+        lines.extend(d for d in st["methods"][mname].decls() if d not in lines)
+    if t.get("by_value") or t.get("first_word"):
         lines.append("    int m_Field00; // +0x00")
+        if t["size"] > 4:
+            lines.append(f"    char m_pad04[0x{t['size'] - 4:X}];")
     else:
         lines.append(f"    char m_pad00[0x{max(1, t['size']):X}];")
     lines.append("};")
@@ -3971,7 +4048,15 @@ def getter_reading(cpp: str) -> Optional[str]:
     for f in sorted(used):
         head = re.sub(r"^(    (\w[\w ]*\*?) " + f + r";.*)$",
                       lambda m: m.group(1) + f"\n    {m.group(2)} Get{f[7:]}() {{ return {f}; }}", head, count=1, flags=re.M)
-    return head + sep + body if used else None
+    if not used:
+        return None
+    # cl can emit even a tiny getter out of line. Select the original method.
+    if "// verify:" not in head:
+        method = re.search(r"^(?:template <> )?[\w:* ]+ (?:\w+::)*(\w+)(<.*>)?::(vfunc_\d+)\(", head, re.M)
+        if method:
+            owner = ("?$" if method[2] else "") + method[1]
+            head = f"// verify: python portal/verify.py x --match '?{method[3]}@{owner}@'\n" + head
+    return head + sep + body
 
 
 def delete_reading(cpp: str, game: str) -> Optional[str]:
@@ -4094,31 +4179,43 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
     thunk = adjustor_thunk(target, va)
     if thunk:
         return render_thunk(symbol, va_label, va, len(target), *thunk)
-    insns = parse_disasm(disasm)
-    insns = jump_tables(insns, target, va)
-    attach_relocs(insns, target, va, relocs)
-    mark_ftol(insns)
-    lf = Lifter(symbol, va, target, insns)
-    lf.flip_value = flip_value
-    lf.pass_this = pass_this
-    lf.switch_goto = switch_goto
-    lf.ctor_inits = ctor_inits
-    lf.base_stores = base_stores
-    lf.real_ctors = real_ctors
-    lf.use_shapes = use_shapes
-    lf.game = (va_label or "").split(" 0x")[0].strip().lower() if " 0x" in (va_label or "") else ""
-    lf.eh = eh_frame_for(lf.game, va)
-    lf.has_vptr = lf.own_slot is not None
-    lf.byte_ret = any(x.mn == "mov" and x.ops and isinstance(x.ops[0], Reg) and x.ops[0].name == "al" for x in insns)
-    lf.ret_width = result_width(insns)
-    if lf.ret_width == 1:
-        lf.byte_ret = True
-    if insns:
-        lf.run()
-    else:
-        lf.has_value = False
-        lf.thiscall = lf.is_method
-    text = render(lf, symbol, va_label, len(target))
+    plain_locals = set()
+    no_cdtor = False
+    while True:
+        insns = parse_disasm(disasm)
+        insns = jump_tables(insns, target, va)
+        attach_relocs(insns, target, va, relocs)
+        mark_ftol(insns)
+        lf = Lifter(symbol, va, target, insns)
+        lf.flip_value = flip_value
+        lf.pass_this = pass_this
+        lf.switch_goto = switch_goto
+        lf.ctor_inits = ctor_inits
+        lf.base_stores = base_stores
+        lf.real_ctors = real_ctors
+        lf.use_shapes = use_shapes
+        lf.game = (va_label or "").split(" 0x")[0].strip().lower() if " 0x" in (va_label or "") else ""
+        lf.eh = eh_frame_for(lf.game, va)
+        lf.has_vptr = lf.own_slot is not None
+        lf.byte_ret = any(x.mn == "mov" and x.ops and isinstance(x.ops[0], Reg) and x.ops[0].name == "al" for x in insns)
+        lf.ret_width = result_width(insns)
+        if lf.ret_width == 1:
+            lf.byte_ret = True
+        if insns:
+            lf.no_cdtor = no_cdtor
+            lf.skip_locals = plain_locals
+            lf.run()
+        else:
+            lf.has_value = False
+            lf.thiscall = lf.is_method
+        text = render(lf, symbol, va_label, len(target))
+        # If a stack slot had incompatible lifetimes, lift it as ordinary
+        # storage with explicit calls. Each retry drops a specific inference.
+        retry = getattr(lf, "plain_locals", set()) - plain_locals
+        if not retry and not getattr(lf, "retry_cdtor", False):
+            break
+        plain_locals.update(retry)
+        no_cdtor |= getattr(lf, "retry_cdtor", False)
     if getattr(lf, "uses_string_h", False) and "#include <string.h>" not in text:
         text = with_include(text, "#include <string.h>")
     if any(o.get("kind") == "static" for o in (lf.eh or {}).get("objects") or []):
@@ -4384,6 +4481,12 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
     rt, _fl = Renderer(lf).ret_type()
     if lf.cdtor:
         rt = "void"
+    elif rt == "void":
+        # The flip-value reading cannot discard a result used by recursion.
+        own_calls = lf.struct("@self")["methods"] if is_method else lf.funcs
+        recursive = own_calls.get(names["meth"])
+        if recursive and recursive.used:
+            rt = recursive.ret
     stmts = structure(stmts)
     if not getattr(lf, "switch_goto", False):
         stmts = switch_bodies(stmts)
@@ -4392,9 +4495,15 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
         if rt == "int" and any(isinstance(st, SRet) and isinstance(st.val, NewExpr) for st in stmts):
             rt = "ptr:void"
     stmts = merge_store_returns(stmts, lf)
+    if lf.eh_local:
+        scope_locals(lf, stmts)
     inits: List[S] = []
     if lf.cdtor == "ctor":
         stmts, inits = cdtor_inits(stmts)
+        # A call interleaved with body statements cannot always move to an
+        # initializer list. Keep the calls instead of inventing a default ctor.
+        if not inits and any(isinstance(st, SInit) and st.args for st in stmts):
+            lf.retry_cdtor = True
     # Fields: lay out the class (offsets are what matter; types are guesses).
     if lf.cdtor == "dtor" and lf.base is not None and not any(off < 4 for off in lf.fields):
         lf.has_vptr = True                    # its base is written with a virtual function
@@ -4444,6 +4553,10 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
 
     # helper structs (objects this function calls methods on)
     eh_sizes(lf)
+    for st in lf.structs.values():
+        for method, callee in list(st["methods"].items()):
+            if getattr(callee, "folded", False) and not any(method + "(" in line for line in body):
+                del st["methods"][method]
     for name in sorted(k for k in lf.structs if k != "@self" and k not in lf.eh_types):
         st = lf.structs[name]
         if not st["methods"] and not st["virtuals"] and lf.eh_news \
@@ -4456,6 +4569,8 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
     # extern "C" globals and functions
     ext: List[str] = []
     for sym in sorted(lf.globals):
+        if sym in lf.funcs and lf.globals[sym]["form"] == "address":
+            continue  # taking the address of a function needs only its prototype
         g = lf.globals[sym]
         if g["form"] == "scalar":
             ext.append(f'extern "C" {ctype(g["type"])} {sym};')
@@ -4467,6 +4582,8 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
             ext.append(f'extern "C" char {sym}[];')
     for name in sorted(lf.funcs):
         c = lf.funcs[name]
+        if not is_method and name == names["meth"]:
+            continue  # the definition itself declares a recursive function
         if name == "sub_0043CE00" and getattr(c, "new_only", False) and f"{name}(" not in "\n".join(body):
             continue                          # the global operator new, only ever reached through `new`
         kw = "__stdcall" if c.conv == "stdcall" else "__cdecl"
@@ -4505,7 +4622,8 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
             if getattr(lf, "real_ctors", False) and lf.cdtor == "ctor" and lf.base["dtor"] is not None \
                     and lf.base["ctor"] is not None and not lf.base.get("stores"):
                 base_cls = f"Class_{lf.base['ctor']:08X}_and_{lf.base['dtor']:08X}"
-            out += cdtor_base_decl(lf, base_cls, written_dtor) + [""]
+            if base_cls not in lf.eh_types:  # a member can have the base's type
+                out += cdtor_base_decl(lf, base_cls, written_dtor) + [""]
         elif lf.has_vptr and not virt and lf.own_slot is None:
             members.append("    virtual void vfunc_00();")
     if lf.own_slot is not None:
@@ -4569,6 +4687,10 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
             out += cbody
         out += [""] + defn
         return "\n".join(out) + "\n"
+    if not lf.cdtor and not names["meth"].startswith("sub_") and (lf.eh_news or lf.eh_types):
+        # A constructor or allocation helper can emit other functions alongside a named method.
+        match = "@".join([names["meth"], cls] + list(reversed(ns))) + "@@"
+        out.insert(0, f"// verify: python portal/verify.py x --match '?{match}'")
     if ns:
         out.append(" ".join(f"namespace {p} {{" for p in ns))
         out.append("")
@@ -4726,9 +4848,8 @@ def _new_at(lf, d: SDef, stmts: List[S], k: int):
     if vt is not None:
         n["derived"][made] = [(o, t, conv(lf, a, "int")) for o, t, a in sets]
         n["size"] = max(n["size"], alloc.args[0].v)
-    own = lf.structs.get(c.value.callee.owner or "")
-    if own:
-        own["methods"].pop(c.value.callee.name, None)    # the constructor is the class's now, not a method
+    # Another call to this method may survive the fold. Prune only after rendering.
+    c.value.callee.folded = True
     alloc.callee.used = True
     alloc.callee.new_only = True         # written `new`: no call by name is left (unless another one is)
     return res, upto
@@ -4985,6 +5106,10 @@ def render_body(lf: Lifter, stmts: List[S], rt: str) -> List[str]:
                     lines.append(f"{ind[:-4]}default:")
                 for v in s.values or []:
                     lines.append(f"{ind[:-4]}case {v}:")
+            elif isinstance(s, SBlock) and s.kind == "scope":
+                lines.append(ind + "{")
+                emit(s.body, ind + "    ", False)
+                lines.append(ind + "}")
             elif isinstance(s, SBlock) and s.kind == "switch":
                 lines.append(f"{ind}switch ({s.cond.r(lf)}) {{")
                 emit(s.body, ind + "    ", False)
