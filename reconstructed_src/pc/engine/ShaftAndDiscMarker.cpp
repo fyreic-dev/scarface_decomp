@@ -1,13 +1,85 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ShaftAndDiscMarker.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ShaftAndDiscMarker.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] ShaftAndDiscMarker::vfunc_04 (0x005E7530, 316 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Casts downward from the current position, adjusts its height to the hit or zero, and updates linked and local transforms.
+// ============================================================================
+// bin: pc
+// va: 0x005E7530
+// what: Casts downward from the current position, adjusts its height to the hit or zero, and updates linked and local transforms.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void* __cdecl memset(void*,int,unsigned);
+struct Vec3 {float x,y,z;};
+namespace math {struct Matrix {float m[16];void Identity();void FillTranslate(Vec3*);};}
+struct Hit {int a,b;Vec3 point;char rest[28];};
+struct V {
+virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17();
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual void v24();
+virtual void v25();
+virtual void v26();
+virtual void v27();
+virtual void v28();
+virtual void v29(Vec3*);
+virtual void v30();virtual void v31();virtual void v32(math::Matrix*);
+};
+struct Obj:V {char pad[0xa8];void*f_ac;int f_b0,f_b4,f_b8,f_bc,f_c0;char pad1[0x14];int f_d8;unsigned char f_dc;
+void sub_005E7300(int);void sub_005E7100(Vec3*);void sub_005E7530(int);
+};
+extern "C" V*sub_00443A00(void*);
+extern "C" bool sub_004258B0(Vec3*,Vec3*,float,int,unsigned,Hit*,int);
+extern "C" float DAT_007D9A18,DAT_007D9A14,DAT_0072F994;
+struct Frame {Vec3 v,start,dir;Hit hit;math::Matrix mat;};
+void Obj::sub_005E7530(int a) {
+ Frame f;
+ sub_005E7300(a);
+ sub_005E7100(&f.v);
+ f.mat.Identity();
+ int zero=0;
+ f.start.x=f.v.x;f.start.y=DAT_007D9A18+f.v.y;f.start.z=f.v.z;
+ f.dir.x=0.f;f.dir.y=-1.f;f.dir.z=0.f;
+ if(sub_004258B0(&f.start,&f.dir,DAT_007D9A14+DAT_007D9A18,zero,0x80000000,&f.hit,1)) {
+  if(f.hit.point.y<DAT_0072F994)*(int*)&f.v.y=zero;
+  else f.v.y=f.hit.point.y;
+  f_dc=1;
+ }else f_dc=(unsigned char)zero;
+ f.mat.FillTranslate(&f.v);
+ if(sub_00443A00(f_ac))sub_00443A00(f_ac)->v32(&f.mat);
+ v29(&f.v);
+ if(f_d8==zero){f_c0=zero;f_bc=zero;f_b8=zero;}
+}
 
 // ============================================================================
 // [VERIFIED] ShaftAndDiscMarker::vfunc_09 (0x005E7670, 370 B)

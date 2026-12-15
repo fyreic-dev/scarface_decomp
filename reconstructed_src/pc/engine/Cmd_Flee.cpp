@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Cmd_Flee.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Cmd_Flee.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -236,5 +234,52 @@ bool Obj::sub_0053CF60(int a, Src* b) {
     float dz = b->f6c - v.z;
     float dot = dx * dx + dy * dy + dz * dz;
     return dot > m1c * m1c;
+}
+
+// ============================================================================
+// [VERIFIED] AICommands::Cmd_Flee::vfunc_07 (0x0053CFF0, 162 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: For the selected runtime type, resolves a position and rejects it when both the placement and radius checks succeed.
+// ============================================================================
+// bin: pc
+// va: 0x0053CFF0
+// what: For the selected runtime type, resolves a position and rejects it when both the placement and radius checks succeed.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" char DAT_007C89A0[];
+extern "C" char DAT_007C917C[];
+extern "C" int __cdecl sub_007027CC(int a, int b, int c, int d, int e);
+
+struct V3 { int x, y, z; };
+
+struct Tmp {
+    void sub_004F9BC0(V3* p);
+    bool sub_00501E90(V3 p, int flag);
+    bool sub_004F9C20(V3* p);
+};
+
+struct Src {
+    int sub_00574010();
+};
+
+struct Self {
+    bool sub_0053CBF0(int a, Src* s, V3* out);
+    bool sub_0053CFF0(int a1, Src* a2, int a3);
+};
+
+bool Self::sub_0053CFF0(int a1, Src* a2, int a3) {
+    if (sub_007027CC(a3, 0, (int)DAT_007C89A0, (int)DAT_007C917C, 0)) {
+        Tmp* t = (Tmp*)a2->sub_00574010();
+        V3 v;
+        bool ok=this->sub_0053CBF0(a1,a2,&v);
+        if(ok) {
+            t->sub_004F9BC0(&v);
+            if(t->sub_00501E90(v,1) && t->sub_004F9C20(&v))return false;
+            ok=true;
+        }
+        return ok;
+    }
+    return true;
 }
 
