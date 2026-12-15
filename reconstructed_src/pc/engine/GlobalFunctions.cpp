@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (14587 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (14611 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 14,587 of 16,952 functions matched (86.05%). NOT COMPLETE YET.
-// The 2,365 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 14,611 of 16,952 functions matched (86.19%). NOT COMPLETE YET.
+// The 2,341 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -36031,6 +36031,33 @@ extern "C" bool __stdcall sub_0042AF50(Obj_0042AF50 *a1, Obj_0042AF50 *a2, int a
 }
 
 // ============================================================================
+// [VERIFIED] sub_0042B070 (0x0042B070, 101 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns a random float between lo and hi: steps the generator's two multiply-with-carry seeds and turns 23 bits of the result into a number from 0 to 1.
+// ============================================================================
+// bin: pc
+// va: 0x0042B070
+// what: Returns a random float between lo and hi: steps the generator's two multiply-with-carry seeds and turns 23 bits of the result into a number from 0 to 1.
+// tool: Claude Opus 5.5 (matching swarm)
+
+static inline unsigned int Step(unsigned int& x, unsigned int k) { x = k * (x & 65535) + (x >> 16); return x; }
+class Class_0042B070
+{
+public:
+    float sub_0042B070(float lo, float hi);
+    unsigned int m_Z;
+    unsigned int m_W;
+};
+float Class_0042B070::sub_0042B070(float lo, float hi)
+{
+    float range = hi - lo;
+    Step(m_Z, 36969);
+    unsigned int w = Step(m_W, 18000);
+    unsigned int bits = (((m_Z << 16) + (w & 65535)) & 0x7FFFFF) | 0x3F800000;
+    return (*(float*)&bits - 1.0f) * range + lo;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0042B0E0 (0x0042B0E0, 22 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -43244,6 +43271,43 @@ float Class_00432A80::sub_00432A80(int a1, int a2)
     } else {
         return (float)((sim::BlockArray*)((char*)this + a1 * 8 + 4))->RetrieveBlock(a2);
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00432AB0 = GameDatabase::GameDatabase (0x00432AB0, 101 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of the game database: builds its table of 193 eight-byte entries, then fills it.
+// ============================================================================
+// bin: pc
+// va: 0x00432AB0
+// what: Constructor of the game database: builds its table of 193 eight-byte entries, then fills it.
+// tool: Claude Opus 5.5 (compiler study cs3, eh3)
+// needs: the reports/names.json record pc:0x0070284D (eh_vector_constructor_iterator, ??_L) in /home/claude/cs3_eh3/tool.diff; without it the one call to ??_L is left unchecked
+
+void __cdecl sub_00432B40();
+
+// An eight-byte entry: constructor 0x00431200, destructor 0x00431220.
+class Class_00431200_and_00431220
+{
+public:
+    Class_00431200_and_00431220();
+    ~Class_00431200_and_00431220();
+    char m_Data[8];
+};
+
+class GameDatabase
+{
+public:
+    GameDatabase(int a1, int a2);
+    virtual void vfunc_00();
+    void sub_00431B80();
+    Class_00431200_and_00431220 m_Field04[193];   // +0x04
+};
+
+GameDatabase::GameDatabase(int a1, int a2)
+{
+    sub_00431B80();
+    sub_00432B40();
 }
 
 // ============================================================================
@@ -70178,6 +70242,55 @@ void S::sub_0044D270(short n){
 }
 
 // ============================================================================
+// [VERIFIED] sub_0044D360 = Path::Path (0x0044D360, 121 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Path constructor: sets up the empty node array (grows by 8), clears the state flags, stores the owner and sizes the node array from the second argument.
+// ============================================================================
+// bin: pc
+// va: 0x0044D360
+// what: Path constructor: sets up the empty node array (grows by 8), clears the state flags, stores the owner and sizes the node array from the second argument.
+// how: read; the node array's sub_0044D270 is a member of the array (ecx stays at this+4 from the inline constructor to the call), and the flag at +0x14 is a one-byte member with an inline constructor (compiler study cs3, addr)
+// tool: Claude Opus 5.5 (compiler study cs3)
+// verify: --match '??0Path@@'
+
+class Class_0050C7C0
+{
+public:
+    Class_0050C7C0() : m_Field00(0), m_Field04(-1), m_Field08(0), m_Field0A(0), m_Field0C(8), m_Field0E(0) {}
+    void SetAllocator(int allocator) { m_Field04 = allocator; }
+    void sub_0044D270(short n);
+    ~Class_0050C7C0();
+    void* m_Field00;            // +0x00
+    int m_Field04;              // +0x04
+    unsigned short m_Field08;   // +0x08
+    unsigned short m_Field0A;   // +0x0A
+    unsigned short m_Field0C;   // +0x0C
+    unsigned short m_Field0E;   // +0x0E
+};
+
+class Path
+{
+public:
+    Path(int owner, int a2);
+    virtual void vfunc_00();
+    Class_0050C7C0 m_Field04;   // +0x04
+    struct Flag { unsigned char m_Value; Flag() : m_Value(0) {} } m_Field14; // +0x14: a byte with its own inline constructor, so its store comes before the frame's state store
+    unsigned char m_Field15;    // +0x15
+    char m_pad16[2];
+    unsigned char m_Field18;    // +0x18
+    unsigned char m_Field19;    // +0x19
+};
+
+Path::Path(int owner, int a2)
+{
+    m_Field15 = 0;
+    m_Field18 = 0;
+    m_Field19 = 1;
+    m_Field04.SetAllocator(owner);
+    m_Field04.sub_0044D270(a2);
+}
+
+// ============================================================================
 // [VERIFIED] sub_0044D3E0 (0x0044D3E0, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -83985,6 +84098,58 @@ void __cdecl sub_00462DF0(int a1, int a2) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_00462E70 (0x00462E70, 119 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Inside a scope on memory area 11, sets bit 0 of a flags word of the object's data to the opposite of the given flag when that data's type is 0x4000.
+// ============================================================================
+// bin: pc
+// va: 0x00462E70
+// what: Inside a scope on memory area 11, sets bit 0 of a flags word of the object's data to the opposite of the given flag when that data's type is 0x4000.
+// tool: Claude Opus 5.5 (compiler study cs3, eh3)
+// how: the early return keeps the scope object's exception frame (state 0, its store dropped as dead); without a return the frame goes
+
+
+class Class_004675B0
+{
+public:
+    int sub_004675B0(int a1);
+};
+
+extern Class_004675B0* DAT_008111D0;
+
+class Class_0043C710_and_0043C730
+{
+public:
+    Class_0043C710_and_0043C730(int a1) { sub_0043C710(a1); }
+    ~Class_0043C710_and_0043C730();
+    Class_0043C710_and_0043C730* sub_0043C710(int a1);
+    int m_Field00;
+};
+
+struct Data_00462E70
+{
+    char m_pad00[0x54];
+    int m_Field54;                // +0x54
+    char m_pad58[0x28];
+    unsigned char m_Bit0 : 1;      // +0x80
+};
+
+struct Object_00462E70
+{
+    char m_pad00[4];
+    Data_00462E70* m_Field04;     // +0x04
+    Data_00462E70* GetData() { return m_Field04; }
+};
+
+void __cdecl sub_00462E70(Object_00462E70* o, bool b)
+{
+    Class_0043C710_and_0043C730 scope(DAT_008111D0->sub_004675B0(0xB));
+    if (!o || o->GetData()->m_Field54 != 0x4000)
+        return;
+    o->GetData()->m_Bit0 = !b;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00462EF0 (0x00462EF0, 44 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -84436,6 +84601,64 @@ void __cdecl sub_004632D0(int a1, int a2) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_00463340 (0x00463340, 123 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Inside a scope on memory area 11, sets bit 0 of a flags word of the object's data to the opposite of the given flag when that data's type is 0x20, and stores th
+// ============================================================================
+// bin: pc
+// va: 0x00463340
+// what: Inside a scope on memory area 11, sets bit 0 of a flags word of the object's data to the opposite of the given flag when that data's type is 0x20, and stores the flag itself at +0xAC.
+// tool: Claude Opus 5.5 (compiler study cs3, eh3)
+// how: the early return keeps the scope object's exception frame (state 0, its store dropped as dead); without a return the frame goes
+
+
+class Class_004675B0
+{
+public:
+    int sub_004675B0(int a1);
+};
+
+extern Class_004675B0* DAT_008111D0;
+
+class Class_0043C710_and_0043C730
+{
+public:
+    Class_0043C710_and_0043C730(int a1) { sub_0043C710(a1); }
+    ~Class_0043C710_and_0043C730();
+    Class_0043C710_and_0043C730* sub_0043C710(int a1);
+    int m_Field00;
+};
+
+struct Data_00463340
+{
+    char m_pad00[0x54];
+    int m_Field54;                // +0x54
+    char m_pad58[0x28];
+    unsigned char m_Bit0 : 1;      // +0x80
+    char m_pad81[0x2B];
+    bool m_FieldAC;               // +0xAC
+};
+
+struct Object_00463340
+{
+    char m_pad00[4];
+    Data_00463340* m_Field04;     // +0x04
+    Data_00463340* GetData() { return m_Field04; }
+};
+
+void __cdecl sub_00463340(Object_00463340* o, bool b)
+{
+    Class_0043C710_and_0043C730 scope(DAT_008111D0->sub_004675B0(0xB));
+    if (!o)
+        return;
+    Data_00463340* d = o->GetData();
+    if (d->m_Field54 != 0x20)
+        return;
+    d->m_Bit0 = !b;
+    d->m_FieldAC = b;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004633C0 (0x004633C0, 114 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -84615,6 +84838,58 @@ void __cdecl sub_00463560(int arg0, int arg1, int arg2) {
             ptr->field_04->sub_00474E40(arg1, arg2);
         }
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_004635D0 (0x004635D0, 119 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Inside a scope on memory area 11, sets bit 0 of a flags word of the object's data to the opposite of the given flag when that data's type is 0x100.
+// ============================================================================
+// bin: pc
+// va: 0x004635D0
+// what: Inside a scope on memory area 11, sets bit 0 of a flags word of the object's data to the opposite of the given flag when that data's type is 0x100.
+// tool: Claude Opus 5.5 (compiler study cs3, eh3)
+// how: the early return keeps the scope object's exception frame (state 0, its store dropped as dead); without a return the frame goes
+
+
+class Class_004675B0
+{
+public:
+    int sub_004675B0(int a1);
+};
+
+extern Class_004675B0* DAT_008111D0;
+
+class Class_0043C710_and_0043C730
+{
+public:
+    Class_0043C710_and_0043C730(int a1) { sub_0043C710(a1); }
+    ~Class_0043C710_and_0043C730();
+    Class_0043C710_and_0043C730* sub_0043C710(int a1);
+    int m_Field00;
+};
+
+struct Data_004635D0
+{
+    char m_pad00[0x54];
+    int m_Field54;                // +0x54
+    char m_pad58[0x28];
+    unsigned char m_Bit0 : 1;      // +0x80
+};
+
+struct Object_004635D0
+{
+    char m_pad00[4];
+    Data_004635D0* m_Field04;     // +0x04
+    Data_004635D0* GetData() { return m_Field04; }
+};
+
+void __cdecl sub_004635D0(Object_004635D0* o, bool b)
+{
+    Class_0043C710_and_0043C730 scope(DAT_008111D0->sub_004675B0(0xB));
+    if (!o || o->GetData()->m_Field54 != 0x100)
+        return;
+    o->GetData()->m_Bit0 = !b;
 }
 
 // ============================================================================
@@ -119399,6 +119674,53 @@ extern "C" const char* __cdecl sub_004939F0(int a1, int argc, const char** argv)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00493610 (0x00493610, 293 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Builds a new string with the word at the given index replaced (padding with separators when the string has fewer words); the static helper behind the script com
+// ============================================================================
+// bin: pc
+// va: 0x00493610
+// what: Builds a new string with the word at the given index replaced (padding with separators when the string has fewer words); the static helper behind the script commands 0x00493880, 0x00493960 and 0x00493A40.
+// how: read
+// tool: Claude Opus 5.5
+// verify: python portal/verify.py reports/to_submit/pc_00493610.cpp --va 0x00493610 --bin pc --match sub_00493610@
+extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+extern "C" __declspec(dllimport) unsigned __cdecl strcspn(const char*,const char*);
+extern "C" __declspec(dllimport) char* __cdecl strncpy(char*,const char*,unsigned);
+extern "C" unsigned __cdecl strlen(const char*);
+extern "C" char* __cdecl strcat(char*,const char*);
+extern "C" char* __cdecl sub_0048AA00(unsigned);
+extern "C" char DAT_0073A264[];
+// Takes s in ecx and count in eax (a static function: the compiler picks the registers). s gets a
+// register because the function walks the parameter itself and keeps a copy (start); walking a
+// separate local `cur` instead passes s on the stack (compiler study cs3, 14 December 2026).
+static __declspec(noinline) char* sub_00493610(const char* s,unsigned count,const char* replace,const char* sep) {
+ const char* start=s;
+ unsigned len=strlen(s)+strlen(replace)+1;
+ char* buf=sub_0048AA00(len);
+ unsigned missing=0;
+ buf[0]=0;
+ while(count) {
+  --count;
+  unsigned n=strcspn(s,sep);
+  if(!s[n]) {s+=n;missing=count+1;break;}
+  s+=n+1;
+ }
+ unsigned prefix=s-start;
+ strncpy(buf,start,prefix);
+ for(unsigned i=0;i<missing;i++) buf[prefix++]=*sep;
+ buf[prefix]=0;
+ strcat(buf,replace);
+ unsigned n=strcspn(s,sep);
+ if(n || *s) strcat(buf,s+n);
+ return buf;
+}
+extern "C" const char* __cdecl sub_00493880(int a,int argc,const char** argv) {
+ int value=atoi(argv[2]);
+ return sub_00493610(argv[1],value,argv[3],DAT_0073A264);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00493800 = Script::getWord (0x00493800, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command getWord: returns the piece of its first argument numbered by its second, pieces being split at a space, tab or new line. The file-local helper 0x
@@ -120759,6 +121081,49 @@ void Class_004940F0::sub_004940F0() {
         this->m_Field108[i].unk08 = 0;
     }
     this->m_Field04 = 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00494160 (0x00494160, 154 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of a table of sixteen-byte entries: builds sixteen in place, records its two arguments and allocates a2 more from heap 3.
+// ============================================================================
+// bin: pc
+// va: 0x00494160
+// what: Constructor of a table of sixteen-byte entries: builds sixteen in place, records its two arguments and allocates a2 more from heap 3.
+// tool: Claude Opus 5.5 (compiler study cs3, eh3)
+// needs: the reports/names.json record pc:0x0070284D (eh_vector_constructor_iterator, ??_L) in /home/claude/cs3_eh3/tool.diff; without it the one call to ??_L is left unchecked
+
+void* __cdecl sub_0043CE20(unsigned int size, int heap);
+
+inline void* operator new(unsigned int size, int heap) { return sub_0043CE20(size, heap); }
+
+// A sixteen-byte entry: constructor 0x00493D30, destructor 0x005E1BB0.
+class Class_00493D30_and_005E1BB0
+{
+public:
+    Class_00493D30_and_005E1BB0();
+    ~Class_00493D30_and_005E1BB0();
+    char m_Data[0x10];
+};
+
+class Class_00494160
+{
+public:
+    Class_00494160(int a1, int a2);
+    int m_Field00;                                   // +0x00
+    int m_Field04;                                   // +0x04
+    Class_00493D30_and_005E1BB0 m_Field08[16];       // +0x08
+    Class_00493D30_and_005E1BB0* m_Field108;         // +0x108
+    int m_Field10C;                                  // +0x10C
+};
+
+Class_00494160::Class_00494160(int a1, int a2)
+{
+    m_Field04 = 0;
+    m_Field10C = a1;
+    m_Field00 = a2;
+    m_Field108 = new (3) Class_00493D30_and_005E1BB0[a2];
 }
 
 // ============================================================================
@@ -145469,6 +145834,144 @@ extern "C" Entry* __cdecl sub_004B6EE0(const char* name, int flags)
         }
     }
     return found;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004B7020 (0x004B7020, 345 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Starts a streamed object: asks the listener, then either hands loading to its parent (raising the parent's priority and claiming it for the loader) or claims a
+// ============================================================================
+// bin: pc
+// va: 0x004B7020
+// what: Starts a streamed object: asks the listener, then either hands loading to its parent (raising the parent's priority and claiming it for the loader) or claims a slot itself, registers with the slot manager, switches its kind and tells the listener.
+// tool: Claude Opus 5.5 (matching swarm)
+
+struct Flags_004B7020
+{
+    unsigned int m_Kind : 19;
+};
+
+struct Listener_004B7020
+{
+    virtual bool vfunc_00(int, int);
+    virtual void vfunc_01(int, int);
+};
+
+struct Parent_004B7020
+{
+    char pad00[0x20];
+    int m_Kind : 19;
+    int m_Bits19 : 5;
+    unsigned int m_Flag24 : 1;
+    unsigned int m_Flag25 : 1;
+    char pad24[2];
+    unsigned char m_Priority;
+    void sub_004B6830(unsigned char);
+};
+
+struct Loader_004B7020
+{
+    bool sub_004B87D0(Parent_004B7020*);
+    void sub_004B8850();
+};
+
+struct List_004B7020
+{
+    Parent_004B7020** m_Items;
+};
+
+class Class_004B7020;
+
+struct Slots_004B7020
+{
+    unsigned char sub_004B7F70();
+    void sub_004B7B90(Class_004B7020*, unsigned char);
+    void sub_004B7BA0(unsigned char);
+};
+
+extern "C" Parent_004B7020* DAT_0081D638;
+extern "C" List_004B7020* __cdecl sub_004B4A60(int);
+extern "C" Loader_004B7020* __cdecl sub_004B4AE0(void);
+extern "C" bool __cdecl sub_004B4FA0(Parent_004B7020*);
+
+class Class_004B7020
+{
+public:
+    void sub_004B7020(int a1);
+    void sub_004B6DD0();
+    int m_Field00;
+    Listener_004B7020* m_Field04;
+    int m_Field08;
+    Slots_004B7020* m_Field0C;
+    char pad10[0xA];
+    unsigned short m_Field1A;
+    int m_Field1C;
+    Flags_004B7020 m_Flags;
+    unsigned char m_Field24;
+    unsigned char m_Slot;
+    unsigned char m_Priority;
+};
+
+void Class_004B7020::sub_004B7020(int a1)
+{
+    int event = 1;
+    if (m_Flags.m_Kind == 0x8000) {
+        event = 2;
+    }
+    if (m_Field04 && !m_Field04->vfunc_00(event, m_Field08)) {
+        return;
+    }
+    Parent_004B7020* parent;
+    unsigned short id = m_Field1A;
+    if (id == 0xFFFF) {
+        if (m_Field24 & 1) {
+            goto own;
+        }
+        parent = DAT_0081D638;
+    } else {
+        parent = sub_004B4A60(1)->m_Items[id];
+    }
+    if (parent == 0 || parent->m_Kind == 0x40) {
+        goto own;
+    }
+    if (parent->m_Kind == 1) {
+        Loader_004B7020* loader = sub_004B4AE0();
+        if (loader && loader->sub_004B87D0(parent) && !sub_004B4FA0(parent)) {
+            parent->m_Flag25 = 0;
+            parent->m_Flag24 = 1;
+            loader->sub_004B8850();
+        }
+    }
+    if (parent->m_Priority > m_Priority) {
+        parent->sub_004B6830(m_Priority);
+    }
+    return;
+own:
+    unsigned char slot;
+    if (m_Flags.m_Kind & 0x8004) {
+        slot = m_Slot;
+    } else {
+        slot = m_Field0C->sub_004B7F70();
+        if (slot == 0xFF) {
+            return;
+        }
+    }
+    m_Slot = slot;
+    sub_004B6DD0();
+    m_Field0C->sub_004B7B90(this, m_Slot);
+    m_Field0C->sub_004B7BA0(m_Slot);
+    Flags_004B7020 f = m_Flags;
+    event = 1;
+    if (f.m_Kind == 0x8000) {
+        f.m_Kind = 0x10000;
+        event = 2;
+    } else {
+        f.m_Kind = 8;
+    }
+    m_Flags = f;
+    if (m_Field04) {
+        m_Field04->vfunc_01(event, m_Field08);
+    }
 }
 
 // ============================================================================
@@ -207396,6 +207899,97 @@ void Class_0050CE90::sub_0050CE90() {
 }
 
 // ============================================================================
+// [VERIFIED] sub_0050CEB0 (0x0050CEB0, 191 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Builds a 16-byte buffer list: starts it empty on the default heap's allocator, switches it to heap 10's allocator and reserves 16 bytes from it.
+// ============================================================================
+// bin: pc
+// va: 0x0050CEB0
+// what: Builds a 16-byte buffer list: starts it empty on the default heap's allocator, switches it to heap 10's allocator and reserves 16 bytes from it.
+// tool: Claude Opus 5.5 (matching swarm; closed in compiler study cs3, eh3)
+// how: the base's inline constructor holds a call that folds away (Clear() right after Init()); it gives the member m_Field10 its own exception state, as in the game
+// verify: --match ??0Class_0050CEB0@@
+
+class Class_0050CEB0_Heap
+{
+public:
+    virtual void AddRef();
+    virtual void Release();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual char* Allocate(unsigned int size);
+    virtual void Free(char* p);
+};
+
+Class_0050CEB0_Heap* __cdecl sub_006DC470(int heap);
+
+// An allocator, written under the name that carries the out-of-line copy of its destructor.
+class Class_004485B0
+{
+public:
+    Class_004485B0(Class_0050CEB0_Heap* heap) : m_Field00(heap) { m_Field00->AddRef(); }
+    Class_004485B0(const Class_004485B0& o) : m_Field00(o.m_Field00) { m_Field00->AddRef(); }
+    ~Class_004485B0() { m_Field00->Release(); }
+    void Set(Class_0050CEB0_Heap* heap)
+    {
+        heap->AddRef();
+        m_Field00->Release();
+        m_Field00 = heap;
+    }
+    char* Allocate(unsigned int size) { return m_Field00->Allocate(size); }
+    void Free(char* p) { m_Field00->Free(p); }
+    Class_0050CEB0_Heap* m_Field00;
+};
+
+// The buffer list, written under the name that carries its destructor's address.
+class Class_00506850
+{
+public:
+    Class_00506850(const Class_004485B0& alloc) : m_Field10(alloc) { Init(); Clear(); }
+    // Frees what the list holds. Called right after Init() the test is known false and the call
+    // folds away, but the call was there when the compiler gave the member its exception state.
+    void Clear()
+    {
+        if (m_Field00) {
+            m_Field10.Free(m_Field00);
+            Init();
+        }
+    }
+    void Init()
+    {
+        m_Field00 = 0;
+        m_Field08 = 0;
+        m_Field0C = 0;
+        m_Field04 = 0;
+    }
+    ~Class_00506850();
+    char* m_Field00;
+    char* m_Field04;
+    char* m_Field08;
+    char* m_Field0C;
+    Class_004485B0 m_Field10;
+};
+
+class Class_0050CEB0 : public Class_00506850
+{
+public:
+    Class_0050CEB0();
+};
+
+Class_0050CEB0::Class_0050CEB0() : Class_00506850(Class_004485B0(sub_006DC470(0)))
+{
+    m_Field10.Set(sub_006DC470(10));
+    m_Field00 = m_Field10.Allocate(0x10);
+    if (m_Field00) {
+        m_Field04 = m_Field00;
+        m_Field08 = m_Field00;
+        m_Field0C = m_Field00 + 0x10;
+    } else {
+        m_Field04 = 0;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_0050CF70 = AIStrafeState::AIStrafeState (0x0050CF70, 60 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Makes a strafe state.
@@ -216044,6 +216638,86 @@ int *Class_00518C60::sub_00518C60(int a1) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_00518D20 (0x00518D20, 195 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Finds the attract point whose name the given text starts with, preferring the shortest such name (the last one of that length); no text counts as an empty one.
+// ============================================================================
+// bin: pc
+// va: 0x00518D20
+// what: Finds the attract point whose name the given text starts with, preferring the shortest such name (the last one of that length); no text counts as an empty one.
+// tool: Claude Opus 5.5 (matching swarm)
+// verify: --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+
+extern "C" unsigned int __cdecl strlen(const char* s);
+#pragma intrinsic(strlen)
+extern "C" __declspec(dllimport) int __cdecl strncmp(const char* a, const char* b, unsigned int n);
+extern "C" char DAT_0072FC64[];
+
+class Class_00518D20_Object
+{
+public:
+    const char* sub_00673C00();
+};
+
+// An iterator over a list: 0x00442340 sets it up (its table and position) and returns it.
+class Class_00442340
+{
+public:
+    Class_00442340* sub_00442340(void* list);
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+    int m_Field0C;
+};
+
+// The iterator as its table sees it.
+class Class_00442340_Iterator
+{
+public:
+    virtual Class_00518D20_Object* Next();
+};
+
+class Class_00518D20
+{
+public:
+    Class_00518D20_Object* sub_00518D20(const char* name);
+    char m_Pad00[0x40];
+    char m_Field40[0x10];
+};
+
+Class_00518D20_Object* Class_00518D20::sub_00518D20(const char* name)
+{
+    Class_00518D20_Object* best = 0;
+    int bestLen = 9999999;
+    if (!name)
+        name = DAT_0072FC64;
+    char text[0x24];
+    char* d = text;
+    char c;
+    do {
+        c = *name;
+        *d = c;
+        ++name;
+        ++d;
+    } while (c);
+    Class_00442340 it;
+    it.sub_00442340(m_Field40);
+    Class_00518D20_Object* o;
+    while ((o = ((Class_00442340_Iterator*)&it)->Next()) != 0) {
+        const char* n = o->sub_00673C00();
+        if (strncmp(text, n, strlen(n)) == 0) {
+            int len = strlen(n);
+            if (len < bestLen)
+                bestLen = len;
+            else if (len != bestLen)
+                continue;
+            best = o;
+        }
+    }
+    return best;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00518DF0 (0x00518DF0, 12 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Forwards an argument to a routine that works on a fixed global value.
@@ -217663,6 +218337,59 @@ extern "C" void __fastcall sub_0051A620(char* value, int unused)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0051A650 (0x0051A650, 135 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the midpoint of the edge's two end vertices, picked by the edge's direction flag.
+// ============================================================================
+// bin: pc
+// va: 0x0051A650
+// what: Returns the midpoint of the edge's two end vertices, picked by the edge's direction flag.
+// tool: Claude Opus 5.5 (compiler study cs3, alias)
+// verify: --match 'sub_0051A650@Class_0051A650@@'
+// The first end is the inline sub_0051A620 (it tests the member m_Field00), the second tests a local copy of it: cl 13.10
+// threads a second test of the same variable away (mode == 1 implies mode != 0), but not a test of a member followed by a
+// test of a local that holds it, although both end up in one register.
+
+struct Vector
+{
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector operator+(const Vector& o) const { return Vector(x + o.x, y + o.y, z + o.z); }
+    Vector operator*(float s) const { return Vector(x * s, y * s, z * s); }
+    float x, y, z;
+};
+
+class Class_0051A650
+{
+public:
+    const Vector& sub_0051A450(int index);
+    const Vector& sub_0051A620()                    // the edge's first vertex (also out of line at 0x0051A620)
+    {
+        if (m_Field00 == 1)
+            return sub_0051A450(m_Field0C);
+        return sub_0051A450((m_Field0C + 1) % 3);
+    }
+    Vector sub_0051A650();
+    int m_Field00;                                  // +0x00 direction flag
+    int m_Field04;
+    int m_Field08;
+    int m_Field0C;                                  // +0x0C index of the edge's first vertex
+};
+
+Vector Class_0051A650::sub_0051A650()
+{
+    int mode = m_Field00;
+    int index = m_Field0C;
+    const Vector& a = sub_0051A620();
+    const Vector* b;
+    if (mode == 0)
+        b = &sub_0051A450(index);
+    else
+        b = &sub_0051A450((index + 1) % 3);
+    return (*b + a) * 0.5f;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0051A6E0 (0x0051A6E0, 98 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Chooses one of two adjacent vertices and tests it against a plane.
@@ -217681,6 +218408,62 @@ int Self::sub_0051A6E0(Blob*b){
 V*a;if(kind==1)a=sub_0051A450(index);else a=sub_0051A450((index+1)%3);
 V d={a->x-b->p.x,a->y-b->p.y,a->z-b->p.z};
 return d.dot(b->k)>=DAT_0072F994;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0051A7F0 = FilterHaveAbsDPWith::~FilterHaveAbsDPWith (0x0051A7F0, 142 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the edge's direction (first vertex minus second, picked by the direction flag), normalised.
+// ============================================================================
+// bin: pc
+// va: 0x0051A7F0
+// what: Returns the edge's direction (first vertex minus second, picked by the direction flag), normalised.
+// tool: Claude Opus 5.5 (compiler study cs3, alias)
+// verify: --match 'sub_0051A7F0@Class_0051A7F0@@'
+// The first pick is the inline sub_0051A5F0 (it tests the member m_Field00), the second tests a local copy of it, so cl
+// 13.10 keeps both tests (a second test of the same local is threaded away). Same family as 0x0051A650.
+
+namespace math {
+struct Vector
+{
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector operator-(const Vector& o) const { return Vector(x - o.x, y - o.y, z - o.z); }
+    void sub_00660640();
+    float x, y, z;
+};
+}
+
+class Class_0051A7F0
+{
+public:
+    const math::Vector& sub_0051A450(int index);
+    const math::Vector& sub_0051A5F0()              // the edge's second vertex (also out of line at 0x0051A5F0)
+    {
+        if (m_Field00 == 0)
+            return sub_0051A450(m_Field0C);
+        return sub_0051A450((m_Field0C + 1) % 3);
+    }
+    math::Vector sub_0051A7F0();
+    int m_Field00;                                  // +0x00 direction flag
+    int m_Field04;
+    int m_Field08;
+    int m_Field0C;                                  // +0x0C index
+};
+
+math::Vector Class_0051A7F0::sub_0051A7F0()
+{
+    int mode = m_Field00;
+    int index = m_Field0C;
+    const math::Vector& a = sub_0051A5F0();
+    const math::Vector* b;
+    if (mode == 1)
+        b = &sub_0051A450(index);
+    else
+        b = &sub_0051A450((index + 1) % 3);
+    math::Vector direction = *b - a;
+    direction.sub_00660640();
+    return direction;
 }
 
 // ============================================================================
@@ -282842,6 +283625,65 @@ if(d>DAT_0072F994){sub_0056C5F0();return true;}return false;
 }
 
 // ============================================================================
+// [VERIFIED] sub_0056C900 (0x0056C900, 106 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: By the mode at +0x30: mode 2 returns the flag at +0x3C, mode 1 asks the target found by 0x004BF5D0 (0x0056C700), otherwise false only when the global at 0x00825
+// ============================================================================
+// bin: pc
+// va: 0x0056C900
+// what: By the mode at +0x30: mode 2 returns the flag at +0x3C, mode 1 asks the target found by 0x004BF5D0 (0x0056C700), otherwise false only when the global at 0x00825A78 says no and the target has its flag at +0xE6 set.
+// tool: Claude Opus 5.5 (compiler study cs3: the kept bool)
+
+struct Class_0056C900_Target
+{
+    bool sub_0056C700();
+    char m_Pad00[0xE6];
+    bool m_FieldE6;
+};
+
+struct Class_00825914
+{
+    Class_0056C900_Target* sub_004BF5D0(int id);
+};
+
+struct Class_00825A78
+{
+    bool sub_005729B0();
+};
+
+extern "C" Class_00825914 DAT_00825914;
+extern "C" int DAT_00825918;
+extern "C" Class_00825A78* DAT_00825A78;
+
+class Class_0056C900
+{
+public:
+    bool sub_0056C900();
+    char m_Pad00[0x30];
+    int m_Field30;
+    int m_Field34;
+    int m_Field38;
+    bool m_Field3C;
+};
+
+bool Class_0056C900::sub_0056C900()
+{
+    bool result = true;
+    if (m_Field30 == 2) {
+        result = m_Field3C;
+    } else if (m_Field30 == 1) {
+        Class_0056C900_Target* target = DAT_00825914.sub_004BF5D0(DAT_00825918);
+        if (target)
+            result = target->sub_0056C700();
+    } else if (DAT_00825A78 && !DAT_00825A78->sub_005729B0()) {
+        Class_0056C900_Target* target = DAT_00825914.sub_004BF5D0(DAT_00825918);
+        if (target && target->m_FieldE6)
+            result = false;
+    }
+    return result;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0056C970 (0x0056C970, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -310592,6 +311434,58 @@ void Cls::sub_0058ADB0(int a)
             sub_0058AD50();
         }
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0058AE70 (0x0058AE70, 127 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Clamps the sniper view's field of view to its limits, keeps it, works out the zoom ratio from the two angles' tangents and optionally sends the change.
+// ============================================================================
+// bin: pc
+// va: 0x0058AE70
+// what: Clamps the sniper view's field of view to its limits, keeps it, works out the zoom ratio from the two angles' tangents and optionally sends the change.
+// tool: Claude Opus 5.5 (compiler study cs3, alias)
+// The angle in radians is a local (clamped * pi/180), halved in the next statement: written as one expression,
+// cl 13.10 folds pi/180 and 0.5 into one constant; the local keeps the two multiplications (fld st(1); fmul; fmul).
+
+#include <math.h>
+#pragma intrinsic(tan)
+
+struct Class_00430570
+{
+    void sub_00431110(int id, float value, int a3);
+};
+
+Class_00430570* __cdecl sub_00430570();
+
+
+inline float Clamp(float value, const float& low, const float& high)
+{
+    if (value >= low && value <= high)
+        return value;
+    return value > high ? high : low;
+}
+
+class SniperState
+{
+public:
+    void sub_0058AE70(float fov, bool notify);
+    char m_Pad00[0x38];
+    float m_Field38;
+    float m_Field3C;
+    float m_Field40;
+    float m_Field44;
+    float m_Field48;
+};
+
+void SniperState::sub_0058AE70(float fov, bool notify)
+{
+    float clamped = Clamp(fov, m_Field3C, m_Field40);
+    m_Field38 = clamped;
+    float radians = clamped * 0.017453292f;
+    m_Field48 = (float)tan(m_Field40 * 0.0087266462f) / (float)tan(radians * 0.5f);
+    if (notify)
+        sub_00430570()->sub_00431110(43, m_Field40 - clamped, 0);
 }
 
 // ============================================================================
@@ -353999,6 +354893,73 @@ void Class_005C4980::sub_005C4980(Object* a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_005C4BB0 (0x005C4BB0, 104 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Steps forward or back through the menu's items, wrapping around, until it finds one that is flagged or comes back to the current one, and returns that index.
+// ============================================================================
+// bin: pc
+// va: 0x005C4BB0
+// what: Steps forward or back through the menu's items, wrapping around, until it finds one that is flagged or comes back to the current one, and returns that index.
+// tool: Claude Opus 5.5 (compiler study cs3, alias)
+// verify: --match 'sub_005C4BB0@Class_005C4BB0@@'
+// The items are a vector-like member (first, last, end) read through an inline operator[] that returns a reference:
+// cl 13.10 then reads the first-pointer again at the loop (ebp = [ecx+4]) instead of reusing the one the count was made from.
+
+struct MenuItem
+{
+    void* m_VTable;                 // +0x00
+    bool m_Field04;                 // +0x04
+    bool m_Field05;                 // +0x05
+};
+
+template <class T>
+struct Vector_005C4BB0
+{
+    T* m_First;
+    T* m_Last;
+    T* m_End;
+    T& operator[](int i) { return m_First[i]; }
+    int size() const { return m_Last - m_First; }
+};
+
+static inline void Step(int& index, bool forward, int count)
+{
+    if (forward)
+        index++;
+    else
+        index--;
+    if (index < 0)
+        index = count - 1;
+    index %= count;
+}
+
+class Class_005C4BB0
+{
+public:
+    int sub_005C4BB0(bool forward);
+    char m_pad00[0x4];
+    Vector_005C4BB0<MenuItem*> m_Items;   // +0x04
+    char m_pad10[0x4];
+    int m_Current;                  // +0x14
+};
+
+int Class_005C4BB0::sub_005C4BB0(bool forward)
+{
+    int count = m_Items.size();
+    int index = m_Current;
+    Step(index, forward, count);
+    if (index != m_Current) {
+        do {
+            MenuItem* item = m_Items[index];
+            if (item->m_Field05 || item->m_Field04)
+                break;
+            Step(index, forward, count);
+        } while (index != m_Current);
+    }
+    return index;
+}
+
+// ============================================================================
 // [VERIFIED] sub_005C4CE0 (0x005C4CE0, 174 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Stores display settings, updates the linked controls and refreshes the element.
@@ -395482,6 +396443,192 @@ bool Class_005FD1E0::sub_005FD1E0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_005FD1F0 (0x005FD1F0, 141 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the one shared 128-byte buffer used by PropSpawnObject, allocating it on first use.
+// ============================================================================
+// bin: pc
+// va: 0x005FD1F0
+// what: Returns the one shared 128-byte buffer used by PropSpawnObject, allocating it on first use.
+// tool: Claude Opus 5.5 (compiler study cs3, eh3)
+// how: the atexit thunk _$E2 is tied by its bytes once the destructor is written inline, as the game expanded it into the thunk
+
+
+void* __cdecl sub_006DC390(int, int);
+void __cdecl sub_006DC430(int, void*);
+
+struct Buffer
+{
+    Buffer()
+    {
+        m_Begin = (char*)sub_006DC390(9, 0x80);
+        if (m_Begin) {
+            m_Cur = m_Begin;
+            m_End = m_Begin + 0x80;
+        } else {
+            m_Cur = 0;
+            m_End = 0;
+        }
+    }
+    ~Buffer()
+    {
+        m_Cur = m_Begin;
+        if (m_Begin)
+            sub_006DC430(9, m_Begin);
+    }
+    char* m_Begin; // +0x00
+    char* m_Cur; // +0x04
+    char* m_End; // +0x08
+    int m_Field0C; // +0x0C
+};
+
+Buffer* __cdecl sub_005FD1F0(void)
+{
+    static Buffer s_Instance;
+    return &s_Instance;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005FD280 (0x005FD280, 141 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_005FD1F0 (PC 0x005FD1F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x005FD280
+// what: Returns the one shared 128-byte buffer used by PropSpawnObject, allocating it on first use.
+// tool: Claude Opus 5.5 (compiler study cs3, eh3)
+// how: the atexit thunk _$E2 is tied by its bytes once the destructor is written inline, as the game expanded it into the thunk
+
+
+void* __cdecl sub_006DC390(int, int);
+void __cdecl sub_006DC430(int, void*);
+
+struct Buffer
+{
+    Buffer()
+    {
+        m_Begin = (char*)sub_006DC390(9, 0x80);
+        if (m_Begin) {
+            m_Cur = m_Begin;
+            m_End = m_Begin + 0x80;
+        } else {
+            m_Cur = 0;
+            m_End = 0;
+        }
+    }
+    ~Buffer()
+    {
+        m_Cur = m_Begin;
+        if (m_Begin)
+            sub_006DC430(9, m_Begin);
+    }
+    char* m_Begin; // +0x00
+    char* m_Cur; // +0x04
+    char* m_End; // +0x08
+    int m_Field0C; // +0x0C
+};
+
+Buffer* __cdecl sub_005FD280(void)
+{
+    static Buffer s_Instance;
+    return &s_Instance;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005FD310 (0x005FD310, 141 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_005FD1F0 (PC 0x005FD1F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x005FD310
+// what: Returns the one shared 128-byte buffer used by PropSpawnObject, allocating it on first use.
+// tool: Claude Opus 5.5 (compiler study cs3, eh3)
+// how: the atexit thunk _$E2 is tied by its bytes once the destructor is written inline, as the game expanded it into the thunk
+
+
+void* __cdecl sub_006DC390(int, int);
+void __cdecl sub_006DC430(int, void*);
+
+struct Buffer
+{
+    Buffer()
+    {
+        m_Begin = (char*)sub_006DC390(9, 0x80);
+        if (m_Begin) {
+            m_Cur = m_Begin;
+            m_End = m_Begin + 0x80;
+        } else {
+            m_Cur = 0;
+            m_End = 0;
+        }
+    }
+    ~Buffer()
+    {
+        m_Cur = m_Begin;
+        if (m_Begin)
+            sub_006DC430(9, m_Begin);
+    }
+    char* m_Begin; // +0x00
+    char* m_Cur; // +0x04
+    char* m_End; // +0x08
+    int m_Field0C; // +0x0C
+};
+
+Buffer* __cdecl sub_005FD310(void)
+{
+    static Buffer s_Instance;
+    return &s_Instance;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005FD3A0 (0x005FD3A0, 136 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the one shared 64-byte buffer used by PropSpawnObject, allocating it on first use.
+// ============================================================================
+// bin: pc
+// va: 0x005FD3A0
+// what: Returns the one shared 64-byte buffer used by PropSpawnObject, allocating it on first use.
+// tool: Claude Opus 5.5 (compiler study cs3, eh3)
+// how: the atexit thunk _$E2 is tied by its bytes once the destructor is written inline, as the game expanded it into the thunk
+
+
+void* __cdecl sub_006DC390(int, int);
+void __cdecl sub_006DC430(int, void*);
+
+struct Buffer
+{
+    Buffer()
+    {
+        m_Begin = (char*)sub_006DC390(9, 0x40);
+        if (m_Begin) {
+            m_Cur = m_Begin;
+            m_End = m_Begin + 0x40;
+        } else {
+            m_Cur = 0;
+            m_End = 0;
+        }
+    }
+    ~Buffer()
+    {
+        m_Cur = m_Begin;
+        if (m_Begin)
+            sub_006DC430(9, m_Begin);
+    }
+    char* m_Begin; // +0x00
+    char* m_Cur; // +0x04
+    char* m_End; // +0x08
+    int m_Field0C; // +0x0C
+};
+
+Buffer* __cdecl sub_005FD3A0(void)
+{
+    static Buffer s_Instance;
+    return &s_Instance;
+}
+
+// ============================================================================
 // [VERIFIED] sub_005FD430 (0x005FD430, 280 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Lazily creates a linked object, sets named properties and owner state, invokes initialization, and optionally registers a reference node.
@@ -401005,6 +402152,40 @@ Class_00602A30* Class_00602A30::sub_00602A30()
     m_Field10 = 0;
     m_Field00 = (int)DAT_0075CD9C;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00602A50 (0x00602A50, 101 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of an object the traffic configuration loader uses: builds its two arrays of three sixteen-byte entries.
+// ============================================================================
+// bin: pc
+// va: 0x00602A50
+// what: Constructor of an object the traffic configuration loader uses: builds its two arrays of three sixteen-byte entries.
+// tool: Claude Opus 5.5 (compiler study cs3, eh3)
+// needs: the reports/names.json record pc:0x0070284D (eh_vector_constructor_iterator, ??_L) in /home/claude/cs3_eh3/tool.diff; without it the one call to ??_L is left unchecked
+
+// A sixteen-byte entry: constructor 0x006E8960, destructor 0x0055C110.
+class Class_006E8960_and_0055C110
+{
+public:
+    Class_006E8960_and_0055C110();
+    ~Class_006E8960_and_0055C110();
+    char m_Data[0x10];
+};
+
+class Class_00602A50
+{
+public:
+    Class_00602A50();
+    int m_Field00;                                   // +0x00
+    int m_Field04;                                   // +0x04
+    Class_006E8960_and_0055C110 m_Field08[3];        // +0x08
+    Class_006E8960_and_0055C110 m_Field38[3];        // +0x38
+};
+
+Class_00602A50::Class_00602A50()
+{
 }
 
 // ============================================================================
@@ -448699,6 +449880,49 @@ z=(unsigned)((*(volatile float*)&az)*DAT_00764E48+DAT_007644EC)|sz;
 }
 
 // ============================================================================
+// [VERIFIED] sub_0063E5B0 (0x0063E5B0, 139 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Packs a point: clears a flag, packs the position with sub_0063D3A0, then packs the three scaled and rounded direction components into 5-bit fields.
+// ============================================================================
+// bin: pc
+// va: 0x0063E5B0
+// what: Packs a point: clears a flag, packs the position with sub_0063D3A0, then packs the three scaled and rounded direction components into 5-bit fields.
+// tool: Claude Opus 5.5 (matching swarm)
+
+// sub_0063E5B0 (PC 0x0063E5B0, 139 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" float DAT_007644EC;
+static float DAT_0082ED4C;    // file-local: the game's instruction order needs it
+
+class Class_0063E5B0
+{
+public:
+    Class_0063E5B0* sub_0063E5B0(const float* position, const float* normal);
+    void sub_0063D3A0(const float*);
+    unsigned m_X : 19; // +0x00
+    unsigned m_Y : 10;
+    unsigned m_R0 : 3;
+    unsigned m_Z : 19; // +0x04
+    unsigned m_NX : 5;
+    unsigned m_NY : 5;
+    unsigned m_R1 : 3;
+    unsigned m_NZ : 5; // +0x08
+    unsigned m_Flag : 1;
+};
+
+Class_0063E5B0* Class_0063E5B0::sub_0063E5B0(const float* position, const float* normal)
+{
+    m_Flag = 0;
+    sub_0063D3A0(position);
+    m_NX = (short)(DAT_0082ED4C * normal[0] + DAT_007644EC);
+    m_NY = (short)(DAT_0082ED4C * normal[1] + DAT_007644EC);
+    m_NZ = (short)(DAT_0082ED4C * normal[2] + DAT_007644EC);
+    return this;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0063E640 (0x0063E640, 148 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Runs the check for the request's type, then resets the object's state and sets its ready flags.
@@ -455301,6 +456525,43 @@ void Class_00645120::sub_00645120(int arg0, int arg1, int arg2) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_00645170 (0x00645170, 127 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of a pool that allocates an array of a1 twenty-byte entries and records the count.
+// ============================================================================
+// bin: pc
+// va: 0x00645170
+// what: Constructor of a pool that allocates an array of a1 twenty-byte entries and records the count.
+// tool: Claude Opus 5.5 (compiler study cs3, eh3)
+// needs: the reports/names.json record pc:0x0070284D (eh_vector_constructor_iterator, ??_L) in /home/claude/cs3_eh3/tool.diff; without it the one call to ??_L is left unchecked
+
+
+struct Class_00644F50_and_00645100
+{
+    Class_00644F50_and_00645100();
+    ~Class_00644F50_and_00645100();
+    char m_pad[0x14];
+};
+
+class Class_00645170
+{
+public:
+    Class_00645170(int a1);
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    Class_00644F50_and_00645100* m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+};
+
+Class_00645170::Class_00645170(int a1)
+{
+    m_Field00 = 0;
+    m_Field04 = a1;
+    m_Field0C = 0;
+    m_Field08 = new Class_00644F50_and_00645100[a1];
+}
+
+// ============================================================================
 // [VERIFIED] sub_006451F0 (0x006451F0, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Array destructor: runs the destructor of every 20-byte element (0x00645100) and frees the block.
@@ -456616,6 +457877,29 @@ void Class_006482C0::sub_006482C0()
 {
     m_Field00 = (int)DAT_00766E0C;
     sub_00645880();
+}
+
+// ============================================================================
+// [VERIFIED] sub_006484C0 (0x006484C0, 98 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Steps the game's two-part random number generator and returns a random float from 0 up to 1.
+// ============================================================================
+// bin: pc
+// va: 0x006484C0
+// what: Steps the game's two-part random number generator and returns a random float from 0 up to 1.
+// tool: Claude Opus 5.5 (matching swarm)
+
+extern float DAT_00763FFC;      // 1.0f
+extern unsigned int DAT_00830884;
+extern unsigned int DAT_00830888;
+
+float __cdecl sub_006484C0(void)
+{
+    DAT_00830884 = 36969 * (DAT_00830884 & 65535) + (DAT_00830884 >> 16);
+    DAT_00830888 = 18000 * (DAT_00830888 & 65535) + (DAT_00830888 >> 16);
+    union { unsigned int i; float f; } bits;
+    bits.i = (((DAT_00830884 << 16) + (DAT_00830888 & 65535)) & 0x7FFFFF) | 0x3F800000;
+    return bits.f - DAT_00763FFC;
 }
 
 // ============================================================================

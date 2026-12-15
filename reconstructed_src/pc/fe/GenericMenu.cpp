@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GenericMenu.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GenericMenu.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -163,6 +161,83 @@ p1c->v31(x>>16,x>>8,x);
 if(p18)p18->v3();
 }
 }
+}
+
+// ============================================================================
+// [VERIFIED] GenericMenu::vfunc_01 (0x005C5DF0, 98 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Deactivates the current menu item, steps back to the previous flagged item (wrapping around) and activates it.
+// ============================================================================
+// bin: pc
+// va: 0x005C5DF0
+// what: Deactivates the current menu item, steps back to the previous flagged item (wrapping around) and activates it.
+// tool: Claude Opus 5.5 (compiler study cs3, alias)
+// verify: --match 'vfunc_01@GenericMenu@@'
+// The search is the inline sub_005C4BB0 (also out of line at 0x005C4BB0), its result assigned straight to m_Current:
+// cl 13.10 then reads m_Current from memory at each test inside it (cmp edx,[esi+14h]). Assigned to a local first,
+// m_Current is kept in a register instead.
+
+class MenuItem
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();        // +0x04 activate
+    virtual void vfunc_02();        // +0x08 deactivate
+    bool m_Field04;                 // +0x04
+    bool m_Field05;                 // +0x05
+};
+
+template <class T>
+struct Vector_005C4BB0
+{
+    T* m_First;
+    T* m_Last;
+    T* m_End;
+    T& operator[](int i) { return m_First[i]; }
+    int size() const { return m_Last - m_First; }
+};
+
+static inline void Step(int& index, bool forward, int count)
+{
+    if (forward)
+        index++;
+    else
+        index--;
+    if (index < 0)
+        index = count - 1;
+    index %= count;
+}
+
+class GenericMenu
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    int sub_005C4BB0(bool forward)
+    {
+        int count = m_Items.size();
+        int index = m_Current;
+        Step(index, forward, count);
+        if (index != m_Current) {
+            do {
+                MenuItem* item = m_Items[index];
+                if (item->m_Field05 || item->m_Field04)
+                    break;
+                Step(index, forward, count);
+            } while (index != m_Current);
+        }
+        return index;
+    }
+    Vector_005C4BB0<MenuItem*> m_Items;   // +0x04
+    char m_pad10[0x4];
+    int m_Current;                  // +0x14
+};
+
+void GenericMenu::vfunc_01()
+{
+    m_Items[m_Current]->vfunc_02();
+    m_Current = sub_005C4BB0(false);
+    m_Items[m_Current]->vfunc_01();
 }
 
 // ============================================================================

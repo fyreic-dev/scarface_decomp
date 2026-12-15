@@ -1,13 +1,126 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_Cower.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_Cower.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] AITask_Cower::vfunc_45 (0x00534A50, 113 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: AITask_Cower: once the timer at +0x5C passes 3000 ms, true if the ped says so, 0x0050F040 says so or 0x004207F0 rejects the ped's value at +0xB8, else whether t
+// ============================================================================
+// bin: pc
+// va: 0x00534A50
+// verify: --match ?vfunc_45@AITask_Cower@@
+// what: AITask_Cower: once the timer at +0x5C passes 3000 ms, true if the ped says so, 0x0050F040 says so or 0x004207F0 rejects the ped's value at +0xB8, else whether the stimulus kind is 10.
+// tool: Claude Opus 5.5 (compiler study cs3: the kept bool)
+
+bool __cdecl sub_004207F0(int a1);
+
+struct Class_00534A50_Info
+{
+    char m_Pad00[0xB8];
+    int m_FieldB8;
+    int GetFieldB8() const { return m_FieldB8; }
+};
+
+struct Class_00534A50_Ped
+{
+    bool sub_00573200();
+    Class_00534A50_Info* sub_005731C0();
+};
+
+struct Class_00534A50_Timer
+{
+    bool sub_005292E0(int ms);
+};
+
+struct Class_00534A50_State
+{
+    char m_Pad00[3];
+    unsigned char m_Kind : 4;
+    int GetKind() const { return m_Kind; }
+};
+
+struct Class_00534A50_Stimulus
+{
+    Class_00534A50_State* sub_0051EBA0();
+};
+
+class AITask_Cower
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual bool vfunc_45();
+    Class_00534A50_Ped* sub_0050D6B0();
+    bool sub_0050F040();
+    char m_Pad04[0x58];
+    Class_00534A50_Timer m_Field5C;
+    char m_Pad5D[7];
+    Class_00534A50_Stimulus m_Field64;
+};
+
+bool AITask_Cower::vfunc_45()
+{
+    bool result = false;
+    Class_00534A50_Ped* ped = sub_0050D6B0();
+    if (m_Field5C.sub_005292E0(3000)) {
+        if (ped->sub_00573200() || sub_0050F040() || !sub_004207F0(ped->sub_005731C0()->GetFieldB8()))
+            result = true;
+        else
+            result = m_Field64.sub_0051EBA0()->m_Kind == 10;
+    }
+    return result;
+}
 
 // ============================================================================
 // [VERIFIED] AITask_Cower::vfunc_47 (0x00534AD0, 101 B)

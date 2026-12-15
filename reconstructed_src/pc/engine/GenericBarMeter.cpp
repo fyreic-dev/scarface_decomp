@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GenericBarMeter.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GenericBarMeter.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 8 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -362,6 +360,58 @@ void Class_005A2AD0::sub_005A2AD0(Arg_005A2AD0* p) {
     } else {
         sub_005A25B0(m_24 / DAT_007D3F4C * m_20 + m_4);
     }
+}
+
+// ============================================================================
+// [VERIFIED] GenericBarMeter::vfunc_02 (0x005A2B50, 95 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Clears the meter's flag at +0x20, clamps the new value to the range [0, max], hands it to the meter's setter and redraws the bar from the stored value.
+// ============================================================================
+// bin: pc
+// verify: python portal/verify.py reports/to_submit/pc_005A2B50.cpp --va 0x005A2B50 --bin pc --match vfunc_02@GenericBarMeter
+// va: 0x005A2B50
+// what: Clears the meter's flag at +0x20, clamps the new value to the range [0, max], hands it to the meter's setter and redraws the bar from the stored value.
+// tool: Claude Opus 5.5
+// how: read
+
+// 'this' stays in edx across the call to 0x005A27E0 because that member's body (matched, copied from its
+// registry entry) is in this file above the caller: cl 13.10 then knows the callee leaves edx alone.
+// No /GL needed (compiler study cs3, 14 December 2026).
+static float DAT_0072F994;    // file-local: the game's instruction order needs it
+
+class GenericBarMeter
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02(float value);
+    void sub_005A25B0(float);
+    void sub_005A27E0(float);
+    float m_Field04; // +0x04
+    float m_Field08; // +0x08
+    char m_pad0C[0x14];
+    int m_Field20; // +0x20
+};
+
+__forceinline float clamp(float v, const float& hi)
+{
+    return (v >= DAT_0072F994 && v <= hi) ? v : (v > hi ? hi : DAT_0072F994);
+}
+
+void GenericBarMeter::sub_005A27E0(float v)
+{
+    if (*(int*)&m_Field08 == 0x3f800000)
+        m_Field04 = clamp(v, m_Field08);
+    else
+        m_Field04 = (float)(int)clamp(v, m_Field08);
+}
+
+void GenericBarMeter::vfunc_02(float value)
+{
+    m_Field20 = 0;
+    float r = (value >= DAT_0072F994 && value <= m_Field08) ? value : (value > m_Field08 ? m_Field08 : 0.0f);
+    sub_005A27E0(r);
+    sub_005A25B0(m_Field04);
 }
 
 // ============================================================================
