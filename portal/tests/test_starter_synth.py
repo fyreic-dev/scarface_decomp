@@ -105,6 +105,7 @@ def test_a_frame_pointer_and_a_jump_means_the_arguments_are_handed_on(tmp_path):
     assert "vfunc_01(int a1)" in cpp and "sub_00011100(a1);" in cpp
 
 
+@needs_compiler
 def test_a_mid_function_sub_is_a_temp_region_whose_address_can_be_stored(tmp_path):
     """sub esp,8; ...; call; push ebx; sub esp,0x10; mov [esp+0x14], esp: the mid-function sub is a
     compiler temp region, and storing esp into a frame local is its address, not a 0 placeholder
