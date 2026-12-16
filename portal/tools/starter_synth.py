@@ -668,6 +668,28 @@ class Cmp(E):
         return (self.a, self.b)
 
 
+class Cond(E):
+    """`c ? a : b`: written by fold_zeroarm for the zero arm laid out first (issue #435 3.7)."""
+
+    atomic = False
+
+    def __init__(self, c: E, a: E, b: E):
+        self.c, self.a, self.b = c, a, b
+
+    @property
+    def impure(self):
+        return self.c.impure or self.a.impure or self.b.impure
+
+    def t(self, cx):
+        return self.a.t(cx)
+
+    def r(self, cx):
+        return f"{self.c.r(cx)} ? {par(cx, self.a)} : {par(cx, self.b)}"
+
+    def kids(self):
+        return (self.c, self.a, self.b)
+
+
 class Callee:
     def __init__(self, name: str, kind: str, owner: Optional[str] = None, slot: Optional[int] = None):
         self.name, self.kind, self.owner, self.slot = name, kind, owner, slot
@@ -3341,6 +3363,95 @@ def label_refs(stmts: List[S], out: Optional[Dict[str, int]] = None) -> Dict[str
     return out
 
 
+def _za_name(e: E) -> Optional[str]:
+    return e.name if isinstance(e, (Var, Local)) else None
+
+
+def _za_refs(e: E, name: str, typ: type) -> bool:
+    return any(isinstance(n, typ) and n.name == name for n in walk(e))
+
+
+def fold_zeroarm(stmts: List[S], lf) -> List[S]:
+    """The zero arm laid out first (issue #435 3.7): `if (c) { ..lookup..; if (v) goto D; } v = 0;
+    goto E; Z: v = 0; D: v = *v; E:` is `v = 0; if (c) { ..lookup.. } v = !v ? 0 : *v;` — the game's
+    test/jne/xor/jmp/mov layout. Written as gotos the compiler lays the dereference arm first
+    (je instead of jne, every later byte shifted; 0x005C31B0: 290/296 -> exact). Only the narrow
+    shape folds: the pointer is written before it is read in the body, the condition never reads
+    it (the `v = 0` moves above it), and the three labels have no other references."""
+    for st in stmts:
+        if isinstance(st, SBlock):
+            st.body = fold_zeroarm(st.body, lf)
+            st.other = fold_zeroarm(st.other, lf)
+    for _ in range(20):
+        refs = label_refs(stmts)
+        hit = None
+        for i, st in enumerate(stmts):
+            if not isinstance(st, SIf):
+                continue
+            for j in range(i + 1, min(i + 13, len(stmts) - 6)):
+                sj = stmts[j]
+                if not (isinstance(sj, SIf) and isinstance(sj.cond, Cmp) and sj.cond.op == "!="
+                        and isinstance(sj.cond.b, Num) and sj.cond.b.v == 0):
+                    continue
+                v = _za_name(sj.cond.a)
+                if v is None or refs.get(st.label, 0) != 1 or refs.get(sj.label, 0) != 1:
+                    continue
+                zlab, dl = stmts[j + 1], stmts[j + 4]
+                zst, gst, dst, elab = stmts[j + 2], stmts[j + 3], stmts[j + 5], stmts[j + 6]
+                if not (isinstance(zlab, SLabel) and zlab.name == st.label
+                        and isinstance(dl, SLabel) and dl.name == sj.label
+                        and isinstance(elab, SLabel) and refs.get(elab.name, 0) == 1
+                        and isinstance(zst, SAssign) and zst.op == "=" and _za_name(zst.lhs) == v
+                        and type(zst.lhs) is type(sj.cond.a)
+                        and isinstance(zst.rhs, Num) and zst.rhs.v == 0
+                        and isinstance(gst, SGoto) and gst.label == elab.name
+                        and isinstance(dst, SAssign) and dst.op == "=" and _za_name(dst.lhs) == v
+                        and type(dst.lhs) is type(sj.cond.a)
+                        and isinstance(dst.rhs, Deref) and _za_name(dst.rhs.addr) == v
+                        and type(dst.rhs.addr) is type(sj.cond.a)):
+                    continue
+                body = stmts[i + 1:j]
+                if _za_refs(st.cond, v, type(sj.cond.a)):
+                    continue
+                assigned, ok = False, bool(body)
+                for bs in body:
+                    if isinstance(bs, SAssign):
+                        if _za_refs(bs.rhs, v, type(sj.cond.a)) and not assigned:
+                            ok = False
+                            break
+                        if _za_name(bs.lhs) == v and type(bs.lhs) is type(sj.cond.a):
+                            if bs.op != "=" and not assigned:
+                                ok = False
+                                break
+                            assigned = True
+                        elif _za_refs(bs.lhs, v, type(sj.cond.a)) and not assigned:
+                            ok = False
+                            break
+                    elif isinstance(bs, SDef):
+                        if _za_refs(bs.value, v, type(sj.cond.a)) and not assigned:
+                            ok = False
+                            break
+                    elif isinstance(bs, SComment):
+                        continue
+                    else:
+                        ok = False
+                        break
+                if ok and assigned:
+                    hit = (i, j, v, type(sj.cond.a), elab.name, dst.rhs)
+                    break
+            if hit:
+                break
+        if not hit:
+            return stmts
+        i, j, v, typ, end, deref = hit
+        size = len(stmts)
+        zero = SAssign(stmts[j + 2].lhs, Num(0))
+        cond = Cond(Cmp("==", deref.addr, Num(0)), Num(0), deref)
+        stmts = (stmts[:i] + [zero, SIf(stmts[i].cond, end)] + stmts[i + 1:j]
+                 + [SLabel(end), SAssign(zero.lhs, cond)] + stmts[j + 7:size])
+    return stmts
+
+
 def structure(stmts: List[S]) -> List[S]:
     for _ in range(200):
         refs = label_refs(stmts)
@@ -4096,6 +4207,14 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
             continue
         if code not in out:
             out.append(code)
+    for flip, pass_this in ((False, False), (True, False), (False, True)):
+        try:                            # the zero arm laid out first (issue #435 3.7): `v = 0; if (c) v = lookup;`
+            code = synthesize(symbol, va_label, target, disasm, relocs, flip_value=flip,  # `v = !v ? 0 : *v;` for the goto diamond
+                              pass_this=pass_this, zero_arm=True)
+            if code not in out:
+                out.append(code)
+        except Exception:
+            continue
     if out and re.search(r"^Class_\w+::Class_\w+\(|^\w+::\w+\(.*\)\n(?:    : .*\n)?\{", out[0], re.M) \
             and "exception frame" in out[0]:
         k = 1
@@ -4389,7 +4508,7 @@ def member_order(cpp: str) -> str:
 def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str], relocs=None,
                flip_value: bool = False, pass_this: bool = False, switch_goto: bool = False,
                ctor_inits: bool = False, base_stores: bool = False, real_ctors: bool = False,
-               use_shapes: bool = False) -> str:
+               use_shapes: bool = False, zero_arm: bool = False) -> str:
     m = re.search(r"0x([0-9A-Fa-f]+)", va_label or "")
     va = int(m.group(1), 16) if m else None
     thunk = adjustor_thunk(target, va)
@@ -4414,6 +4533,7 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
         lf.base_stores = base_stores
         lf.real_ctors = real_ctors
         lf.use_shapes = use_shapes
+        lf.zeroarm = zero_arm
         lf.game = game
         lf.eh = eh_frame_for(lf.game, va)
         lf.has_vptr = lf.own_slot is not None
@@ -4722,6 +4842,8 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
         recursive = own_calls.get(names["meth"])
         if recursive and recursive.used:
             rt = recursive.ret
+    if getattr(lf, "zeroarm", False):
+        stmts = fold_zeroarm(stmts, lf)
     stmts = structure(stmts)
     if not getattr(lf, "switch_goto", False):
         stmts = switch_bodies(stmts)
