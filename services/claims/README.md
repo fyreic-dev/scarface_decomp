@@ -9,16 +9,23 @@ checked on each computer, and every submission is compiled again by a maintainer
 
 | Request | What it does |
 |---|---|
+| `POST /v1/identity {name, secret, register}` | confirm a shared name without claiming a function. Only an explicit true can register a new name. |
 | `GET /v1/claims` | every live claim: `{now, claims: [{id, name, expires_at}]}` |
 | `GET /v1/claims/<id>` | one function's claim, or `null` |
 | `POST /v1/claim {id, name, secret, minutes}` | take or renew a claim (5 to 240 minutes); `409` with the holder if someone else has it |
 | `POST /v1/release {id, name, secret}` | give it back |
 
-A name belongs to the secret that first used it. The portal makes that secret from the person's name and
+A name belongs to the secret that first used it. The same check covers sign-in, claims and releases.
+Capitalization and spaces cannot create a second account. Use the original spelling to sign in.
+The Worker reserves historical credits without a key and the role labels. To recover a name, a
+maintainer must verify the contributor through a previous contribution and their original account.
+Never ask for a PIN or a private file. New public sign-ins require the shared service.
+
+The portal makes the secret from the person's name and
 portal PIN (PBKDF2; the PIN itself is never sent), so the same person claims from any computer with nothing
 to copy. The last secret that worked is kept in `portal/private/claims_secret.json` (never committed) and
-tried next, so a name first used before secrets came from the PIN, or after a PIN change, still works on
-that computer.
+tried next only after the local PIN has passed, so a name first used before secrets came from the PIN
+still works on that computer. A new installation cannot borrow this key to register another PIN.
 
 Limits: a claim lasts at most four hours unless it is renewed (the portal renews it while you work), and
 one name holds at most 60 functions at once.

@@ -26,6 +26,41 @@ const call = async (method, path, body) => {
 const A = { name: "Alice", secret: "a".repeat(32) };
 const B = { name: "Bob", secret: "b".repeat(32) };
 
+test("sign-in checks the shared identity without taking a function", async () => {
+  const user = { name: "Another User", secret: "t".repeat(32) };
+  const verify = body => call("POST", "/v1/identity", body);
+  assert.equal((await verify(user)).status, 403);
+  assert.equal((await verify({ ...user, register: true })).status, 200);
+  assert.deepEqual((await verify(user)).body, { ok: true, name: user.name });
+  assert.equal((await verify({ ...user, secret: A.secret, register: true })).status, 403);
+  for (const name of ["another user", "AnotherUser", "Another  User"]) {
+    for (const path of ["/v1/identity", "/v1/claim", "/v1/release"]) {
+      const r = await call("POST", path, { ...user, id: "pc_00001234", name, register: true });
+      assert.equal(r.status, 403);
+    }
+  }
+  assert.equal((await call("GET", "/v1/claims")).body.claims.length, 0);
+});
+
+test("historical names and owner labels require a pre-existing shared key", async () => {
+  for (const name of ["RRutherrfordd (Founder)", "rrutherrfordd", "Someone ( O w n e r )", "NoahBPeterson", "LeMiUr"]) {
+    const data = { ...A, name, id: "pc_00000000", register: true };
+    assert.equal((await call("POST", "/v1/identity", data)).status, 403);
+    assert.equal((await call("POST", "/v1/claim", data)).status, 403);
+  }
+  const owner = { ...A, name: "RRutherrfordd (Founder)" };
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(owner.secret));
+  env.DB.raw.prepare("INSERT INTO contributors VALUES (?, ?, 1)").run(owner.name, Buffer.from(digest).toString("hex"));
+  assert.equal((await call("POST", "/v1/identity", owner)).status, 200);
+  assert.equal((await call("POST", "/v1/identity", { ...owner, secret: B.secret })).status, 403);
+});
+
+test("simultaneous signups differing in spacing and case cannot both win", async () => {
+  const results = await Promise.all(["Two Words", "TWOWORDS"].map((name, i) =>
+    call("POST", "/v1/identity", { name, secret: (i ? A : B).secret, register: true })));
+  assert.deepEqual(results.map(r => r.status).sort(), [200, 403]);
+});
+
 test("a free function can be claimed, and someone else is told who holds it", async () => {
   let r = await call("POST", "/v1/claim", { id: "pc_00436E80", ...A, minutes: 30 });
   assert.equal(r.status, 200); assert.equal(r.body.ok, true);

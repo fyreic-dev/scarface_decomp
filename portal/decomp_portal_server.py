@@ -188,13 +188,17 @@ TEXTURE_JOB.busy = lambda: ("Your game files are being copied. Export the textur
 
 HOST = os.environ.get("SCARFACE_HOST", "127.0.0.1")
 PORT = int(os.environ.get("SCARFACE_PORT", "8085"))
-MAINTAINERS = {h.strip() for h in os.environ.get("SCARFACE_MAINTAINERS", "RRutherrfordd (Founder)").split(",") if h.strip()}
+FOUNDER = "RRutherrfordd (Founder)"
+# Local publishing is opt-in. A public install has no implicit administrator.
+MAINTAINERS = {h.strip() for h in os.environ.get("SCARFACE_MAINTAINERS", "").split(",")
+               if h.strip() and HOST == "127.0.0.1"}
 MIN_NEW_PIN_LEN = 8
 MAX_BODY = 48 * 1024 * 1024
 OVERLAY_SCORER = "msvc_verify_v2"        # checkpoints scored by the old (truncating) verifier are reset
 
 STATE_LOCK = threading.RLock()
 AUTH_LOCK = threading.Lock()
+_PROVEN_NAMES = {}   # login proof for repeated API calls, bound to the local verifier and service
 ALL_TASKS: List[dict] = []
 TASK_BY_ID: Dict[str, dict] = {}
 REGISTRY: dict = {"entries": {}}
@@ -394,7 +398,35 @@ def similar_contributor(user: str) -> str:
     return best
 
 
-def authenticate(user: str, pin: str, allow_register: bool = True, confirm_new: bool = False) -> Tuple[bool, str]:
+def _name_key(name: str) -> str:
+    return name.casefold().replace(" ", "")
+
+
+def _prove_name(user: str, pin: str, token: str, login: bool) -> Tuple[bool, str]:
+    url = CLAIMS.url()
+    proof = _PROVEN_NAMES.get(user)
+    if token and not login and proof and proof[:3] == (AUTH_JSON, url, token) and proof[3] > time.monotonic():
+        return True, ""
+    _PROVEN_NAMES.pop(user, None)
+    key = _name_key(user)
+    reserved = key in {_name_key(FOUNDER), _name_key(FOUNDER.split()[0])} or bool(
+        re.search(r"\((founder|owner|admin|maintainer)\)", key))
+    if not token and any(_name_key(n) == key for n in known_contributors()):
+        reserved = True
+    if not url:
+        # Explicit standalone mode is for isolated work and tests. Never reclaim a public identity.
+        if (os.environ.get("SCARFACE_CLAIMS_URL", "").lower() == "off"
+                and not reserved and user not in MAINTAINERS):
+            return True, ""
+        return False, "Connect to the shared name list to verify this account."
+    return CLAIMS.identify(user, pin, register=not reserved and user not in MAINTAINERS,
+                           local_verified=bool(token))
+
+
+def authenticate(user: str, pin: str, allow_register: bool = True, confirm_new: bool = False,
+                 login: bool = False) -> Tuple[bool, str]:
+    if not isinstance(user, str) or not isinstance(pin, str):
+        return False, "Enter a name and PIN."
     user = (user or "").strip()
     pin = (pin or "").strip()
     if not user or not pin:
@@ -409,7 +441,7 @@ def authenticate(user: str, pin: str, allow_register: bool = True, confirm_new: 
         if len(fails) >= 8:
             return False, "Too many failed attempts for this handle; wait 10 minutes."
         auth = read_json(AUTH_JSON, {})
-        existing = next((k for k in auth if k.lower() == user.lower()), None)
+        existing = next((k for k in auth if _name_key(k) == _name_key(user)), None)
         if existing is not None and existing != user:
             return False, f"Handle '{existing}' is already registered (handles are not case-sensitive)."
         if existing is not None:
@@ -419,13 +451,16 @@ def authenticate(user: str, pin: str, allow_register: bool = True, confirm_new: 
                 return False, str(e)
             if not ok:
                 _FAILS[user.lower()] = fails + [time.time()]
-                return False, (f"Handle '{user}' is locked with a different PIN. PINs are kept only on this computer "
-                               "(portal/private/contributor_tokens.json), so a fresh download of the project doesn't "
-                               "know yours. Forgotten it? Close the portal, rename that file, start the portal and "
-                               "sign in with a new PIN.")
+                return False, "This name is locked with a different PIN. Use your original PIN or ask a maintainer for help."
+            ok, why = _prove_name(user, pin, auth[existing], login)
+            if not ok:
+                _FAILS[user.lower()] = fails + [time.time()]
+                return False, why
             if legacy:
                 auth[existing] = _make_token(pin)
                 write_json(AUTH_JSON, auth)
+            if user not in _PROVEN_NAMES:
+                _PROVEN_NAMES[user] = (AUTH_JSON, CLAIMS.url(), auth[existing], time.monotonic() + 900)
             _FAILS.pop(user.lower(), None)
             return True, "OK"
         if not allow_register:
@@ -439,8 +474,14 @@ def authenticate(user: str, pin: str, allow_register: bool = True, confirm_new: 
         if near:
             return False, (f"Nobody is called '{user}' yet, but '{near}' is: did you mean '{near}'? A different spelling "
                            "starts a separate name on the leaderboard. To start the new name anyway, confirm it.")
+        ok, why = _prove_name(user, pin, "", login)
+        if not ok:
+            _FAILS[user.lower()] = fails + [time.time()]
+            return False, why
         auth[user] = _make_token(pin)
         write_json(AUTH_JSON, auth)
+        _PROVEN_NAMES[user] = (AUTH_JSON, CLAIMS.url(), auth[user], time.monotonic() + 900)
+        _FAILS.pop(user.lower(), None)
         return True, "Registered"
 
 
@@ -4131,7 +4172,7 @@ class Handler(BaseHTTPRequestHandler):
                                    "archived": sorted(RS.archived_groups(REGISTRY_JSON)),
                                    "proto_in_retail": {"same_code": copies["code"], "same_method": copies["method"]},
                                    "pending": pending_count(), "porting": porting_left(),
-                                   "maintainers": sorted(MAINTAINERS), "export_available": True, "publish_main": True,
+                                   "export_available": True, "publish_main": True,
                                    "my_work_available": True, "default_handle": os.environ.get("SCARFACE_DEFAULT_HANDLE", ""),
                                    "update": update_summary()})
         if u.path == "/api/source":
@@ -4245,12 +4286,6 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(decompme_prepare(t))
             except (ValueError, RuntimeError) as e:
                 return self._json({"ok": False, "error": str(e)}, 400)
-        if u.path == "/api/github-submissions":   # the dashboard of a signed-in maintainer asks
-            watch_github_submissions()
-            return self._json(dict(github_submissions(), ok=True, off=github_issues_off(), repo=github_repo(),
-                                   **{"import": github_import_status()}))
-        if u.path == "/api/import-status":
-            return self._json(dict(IMPORT_STATUS, failed=list(IMPORT_STATUS.get("failed", []))[:200]))
         if u.path == "/api/names-queue":
             # matched functions with names still to work out, the nearest to finished first (for the names batch)
             with STATE_LOCK:
@@ -4360,6 +4395,7 @@ class Handler(BaseHTTPRequestHandler):
             "/api/export-submission": self.post_export,
             "/api/github-import": self.post_github_import,
             "/api/github-refresh": self.post_github_refresh, "/api/my-work": self.post_my_work,
+            "/api/github-submissions": self.post_owner_status, "/api/import-status": self.post_owner_status,
             "/api/update": self.post_update,
             "/api/decompme": self.post_decompme, "/api/easy-pass": self.post_easy_pass, "/api/ps2-easy-pass": self.post_ps2_easy_pass, "/api/ps2-probe": self.post_ps2_probe, "/api/name": self.post_name,
             "/api/game-files/start": self.post_game_files_start, "/api/game-files/stop": self.post_game_files_stop,
@@ -4401,7 +4437,7 @@ class Handler(BaseHTTPRequestHandler):
     def _auth(self, body) -> Optional[str]:
         ok, msg = authenticate(body.get("user", ""), body.get("pin", ""))
         if not ok:
-            self._json({"ok": False, "error": msg}, 403)
+            self._json({"ok": False, "error": msg, "auth_required": True}, 403)
             return None
         return body["user"].strip()
 
@@ -4414,6 +4450,18 @@ class Handler(BaseHTTPRequestHandler):
         work = MW.matches(entries, published_keys(), user, str(body.get("query") or "")[:160],
                           body.get("offset", 0), names=community_names())
         return self._json(dict(work, ok=True, ready=ready_summary(user)))
+
+    def post_owner_status(self, body):
+        user = self._auth(body)
+        if not user:
+            return
+        if user not in MAINTAINERS:
+            return self._json({"ok": False, "error": "Maintainer sign-in required.", "auth_required": True}, 403)
+        if self.path.split("?")[0] == "/api/import-status":
+            return self._json(dict(IMPORT_STATUS, failed=list(IMPORT_STATUS.get("failed", []))[:200]))
+        watch_github_submissions()
+        return self._json(dict(github_submissions(), ok=True, off=github_issues_off(), repo=github_repo(),
+                               **{"import": github_import_status()}))
 
     def post_github_refresh(self, body):
         user = self._auth(body)
@@ -4509,12 +4557,17 @@ class Handler(BaseHTTPRequestHandler):
         return self._json(start_ps2_easy_pass(user))
 
     def post_login(self, body):
-        user = str(body.get("user", ""))
-        ok, msg = authenticate(user, body.get("pin", ""), confirm_new=bool(body.get("confirm_new")))
+        user = body.get("user", "")
+        user = user.strip() if isinstance(user, str) else ""
+        ok, msg = authenticate(user, body.get("pin", ""), allow_register=not body.get("resume"),
+                               confirm_new=bool(body.get("confirm_new")), login=True)
         if not ok and msg.startswith("Nobody is called"):
             # a likely typo: the page and submit_matches.py ask "did you mean ...?" and try again
             return self._json({"ok": False, "error": msg, "similar": similar_contributor(user.strip())})
-        self._json({"ok": ok, "message": msg} if ok else {"ok": False, "error": msg}, 200 if ok else 403)
+        result = {"ok": True, "message": msg}
+        if ok and user in MAINTAINERS:
+            result["role"] = "owner" if user == FOUNDER else "maintainer"
+        self._json(result if ok else {"ok": False, "error": msg}, 200 if ok else 403)
 
     def post_claim(self, body):
         user = self._auth(body)

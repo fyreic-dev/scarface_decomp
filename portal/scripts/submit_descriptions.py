@@ -80,7 +80,7 @@ def main() -> int:
             continue
         while True:
             time.sleep(1)
-            st = call(args.portal, "/api/import-status")
+            st = call(args.portal, "/api/import-status", {"user": user, "pin": pin})
             if not st.get("running"):
                 break
         if st.get("error"):

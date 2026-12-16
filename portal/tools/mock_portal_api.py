@@ -698,7 +698,7 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json({"ok": False, "error": "Handle and PIN required."})
                 if USERS.setdefault(user, pin) != pin:
                     return self._json({"ok": False, "error": "Wrong PIN for this handle."})
-                return self._json({"ok": True})
+                return self._json({"ok": True, "role": "maintainer" if user == "Founder" else "contributor"})
         if u.path == "/api/claim":
             with LOCK:
                 expire_claims()
@@ -938,12 +938,14 @@ class Handler(BaseHTTPRequestHandler):
             IMPORT.update(running=False, total=len(entries), done=len(entries), added=max(0, len(entries) - 1),
                           already=0, failed=[{"symbol": "core::Bad", "reason": "4 of 12 bytes match"}] if entries else [], error="")
             return self._json({"ok": True, "started": True, "total": len(entries)})
-        if u.path in ("/api/github-import", "/api/github-refresh"):
+        if u.path in ("/api/github-import", "/api/github-refresh", "/api/github-submissions", "/api/import-status"):
             user, err = auth(body)
             if err or user != "Founder":
                 return self._json({"ok": False, "error": err or "Only maintainers can import submissions."}, 403)
             with LOCK:
-                if u.path == "/api/github-refresh":
+                if u.path == "/api/import-status":
+                    return self._json(IMPORT)
+                if u.path in ("/api/github-refresh", "/api/github-submissions"):
                     return self._json(gh_submissions())
                 if GH_IMPORT.get("running"):
                     return self._json({"ok": False, "error": "A submission is already being imported."}, 409)

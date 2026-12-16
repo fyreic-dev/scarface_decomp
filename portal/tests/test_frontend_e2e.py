@@ -378,32 +378,28 @@ def test_claimed_by_someone_else_locks_buttons(page):
     assert "Alice" in page.text_content(".queue-item.selected .status-pill")
 
 
-def test_works_with_server_that_has_no_login_route(page):
-    """portal/decomp_portal_server.py has no /api/login and answers ok:true to a claim it did not grant."""
+def test_no_login_route_never_implies_a_valid_sign_in(page):
     reset(no_login=True, legacy_claim=True)
     post("/api/claim", {"id": "t0001", "user": "Alice", "pin": "9"})
     page.reload()
     page.wait_for_function("document.getElementById('wb-title').textContent.includes('Func')")
-    sign_in(page, "Bob", "7")
-    assert "checked when you claim" in page.text_content("#auth-status-msg")
-    page.click("#btn-step1-claim")                                   # t0000 is free
-    page.wait_for_function("document.getElementById('btn-step1-claim').textContent.includes('Claimed by You')")
-    page.once("dialog", lambda d: d.accept())
-    page.click(".queue-item:nth-child(2)")                           # t0001 belongs to Alice
-    page.wait_for_function("document.getElementById('wb-title').textContent.includes('Func0001')")
-    assert not page.is_enabled("#btn-step1-claim")
-    assert "Alice" in page.text_content("#btn-step1-claim")
+    page.fill("#contrib-name", "Founder")
+    page.fill("#contrib-pin", "wrong")
+    page.click("#auth-form-row button")
+    page.wait_for_selector("#auth-status-msg:has-text('Restart')")
+    assert not page.is_visible("#auth-signed-in-row") and not calls("/api/github-submissions")
 
 
 def test_wrong_pin_signs_out(page):
-    reset(no_login=True)
-    post("/api/claim", {"id": "t0005", "user": "Carol", "pin": "1111"})   # registers Carol's PIN
+    reset()
+    post("/api/login", {"user": "Carol", "pin": "1111"})
     page.reload()
     page.wait_for_function("document.getElementById('wb-title').textContent.includes('Func')")
-    sign_in(page, "Carol", "2222")                                    # device-only sign-in succeeds
-    page.click("#btn-step1-claim")
-    page.wait_for_selector("#auth-form-row", state="visible")          # server rejected the PIN -> signed out
-    assert "locked with a PIN" in page.text_content("#verify-status")
+    page.fill("#contrib-name", "Carol")
+    page.fill("#contrib-pin", "2222")
+    page.click("#auth-form-row button")
+    page.wait_for_selector("#auth-status-msg:has-text('Wrong PIN')")
+    assert not page.is_visible("#auth-signed-in-row") and not calls("/api/claim")
 
 
 def test_decompme_button_creates_scratch_then_reopens_it(page):
@@ -882,6 +878,31 @@ def test_github_submissions_are_not_shown_to_contributors(page):
     page.click("#nav-dashboard")
     page.wait_for_timeout(300)
     assert not page.is_visible("#gh-strip") and not calls("/api/github-submissions")
+
+
+def test_verified_owner_opens_dashboard_and_signing_out_removes_tools(page):
+    reset(gh_waiting=1)
+    page.route("**/api/login", lambda route: route.fulfill(json={"ok": True, "role": "owner"}))
+    page.route("**/api/github-submissions", lambda route: route.fulfill(json={
+        "ok": True, "available": True, "waiting": 0, "issues": [], "checked": 1}))
+    sign_in(page, user="Founder")
+    page.wait_for_selector("#owner-head:has-text('Owner portal')")
+    assert page.url.endswith("#dashboard")
+    assert page.is_visible("#btn-import")
+    page.click("#auth-signed-in-row button")
+    assert not page.is_visible("#owner-head") and not page.is_visible("#gh-strip")
+    assert not page.is_visible("#btn-import")
+
+
+def test_local_storage_cannot_make_a_founder_an_owner(page):
+    sign_in(page, user="Tester")
+    page.evaluate("localStorage.setItem('sf_contrib_handle', 'Founder')")
+    page.route("**/api/login", lambda route: route.fulfill(
+        status=403, json={"ok": False, "error": "PIN required"}))
+    page.reload()
+    wait_until_loaded(page)
+    assert not page.is_visible("#auth-signed-in-row")
+    assert not page.is_visible("#btn-import") and not calls("/api/github-submissions")
 
 
 def test_maintainer_refreshes_unavailable_github_queue_and_cancels_import(page):
