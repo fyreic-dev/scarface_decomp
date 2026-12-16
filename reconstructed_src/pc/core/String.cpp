@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/String.cpp (21 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/String.cpp (22 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 21 of 23 functions matched (91.30%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 22 of 23 functions matched (95.65%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -47,6 +47,40 @@ public:
 void Class_00657E30::sub_00657E30()
 {
     vfunc_16();
+}
+
+// ============================================================================
+// [VERIFIED] core::String::vfunc_05 (0x006E0020, 110 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Tells whether the stored text equals the given text; a null argument matches only when the top bit at +0x14 is set.
+// ============================================================================
+// bin: pc
+// va: 0x006E0020
+// verify: python portal/verify.py pc_006E0020.cpp --bin pc --va 0x006E0020 --match "?sub_006E0020@Class_006E0020@@"
+// what: Tells whether the stored text equals the given text; a null argument matches only when the top bit at +0x14 is set.
+// tool: claude-opus-5-5
+
+#include <string.h>
+#pragma intrinsic(strcmp)
+
+class Class_006E0020
+{
+public:
+    bool sub_006E0020(const char* s);
+    char m_pad00[0x10];
+    const char* m_Field10;
+    unsigned int m_Field14;
+    // inline reader of the top bit at +0x14 (as an inline it is read again on each path)
+    bool Field14Bit31() const { return (m_Field14 >> 31) & 1; }
+};
+
+bool Class_006E0020::sub_006E0020(const char* s)
+{
+    if (s != 0 && !Field14Bit31())
+        return strcmp(m_Field10, s) == 0;
+    if (s == 0 && Field14Bit31())
+        return true;
+    return false;
 }
 
 // ============================================================================

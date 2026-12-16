@@ -34,8 +34,13 @@ void* HUDNPCHealthMeter::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] HUDNPCHealthMeter::vfunc_59 (0x005C72B0, 249 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 2 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_005C72B0.cpp --bin pc --va 0x005C72B0 --size 249 --match 'vfunc_59@HUDNPCHealthMeter@@|vfunc_59@HUDNPCHealthMeter@' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005C72B0
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // HUDNPCHealthMeter::vfunc_59 (PC 0x005C72B0, 249 bytes)
 // The PC build does not inline the allocation: the meter object is created with a
 // class operator new (OperatorNew) and a real constructor (0x005A24A0), which is
@@ -45,7 +50,6 @@ extern "C" char DAT_0073A14C[];
 extern "C" char DAT_007543CC[];
 extern "C" int __cdecl sub_00438F20(int);
 extern "C" int __cdecl OperatorNew(int);       // 0x0043CE00, name given
-extern "C" void __cdecl OperatorDelete(int);   // 0x0043CE70, name given
 extern "C" int __cdecl sub_004C0D70(int, int, int);
 
 // The object sub_00438F20 returns for m_Field6C (named only for that: it is the
@@ -92,10 +96,16 @@ struct LookedUpObject
     virtual void vfunc_36(void* out0, void* out1);   // vtable +0x90
 };
 
-// 44-byte object created here; its constructor is the function at 0x005A24A0.
-struct MeterObject
+// The unwind path calls the game's OperatorDelete (0x0043CE70) directly.
+struct Class_0043CE70
 {
-    MeterObject();                       // 0x005A24A0
+    static void operator delete(void* ptr);
+};
+
+// 44-byte object created here; its constructor is the function at 0x005A24A0.
+struct Class_005A24A0 : public Class_0043CE70
+{
+    Class_005A24A0();
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -116,13 +126,11 @@ struct MeterObject
     {
         return (void*)OperatorNew((int)size);
     }
-    static void operator delete(void* ptr)
-    {
-        OperatorDelete((int)ptr);
-    }
 
     char m_pad04[0x28];
 };
+
+typedef Class_005A24A0 MeterObject;
 
 class HUDNPCHealthMeter
 {

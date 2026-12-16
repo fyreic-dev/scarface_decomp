@@ -9,8 +9,13 @@
 
 // ============================================================================
 // [VERIFIED] ActionState::vfunc_04 (0x0056B7D0, 91 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_0056B7D0.cpp --bin pc --va 0x0056B7D0 --size 91 --match 'vfunc_04@ActionState@@|vfunc_04@ActionState@' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0056B7D0
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // ActionState::vfunc_04 (PC 0x0056B7D0, 91 bytes)
 //
 // What the code shows:
@@ -25,23 +30,13 @@
 
 // 4-byte helper object that lives on the stack for the duration of the call.
 // Stand-in name kept: only its size and its two calls are visible here.
-struct Object
+struct Class_0043C710_and_0043C730
 {
-    int m_Field00;              // only field; never read here, purpose unknown
-
-    void sub_0043C710(int);     // called first, with 10
-    void sub_0043C730();        // called last, and on unwind
+    Class_0043C710_and_0043C730(int value);
+    ~Class_0043C710_and_0043C730();
+    int m_Field00;
 };
-
-// RAII wrapper: sub_0043C710 runs in the constructor and sub_0043C730 in the
-// destructor, so the pair brackets the body of the scope.
-struct ScopedObject
-{
-    Object m_Object;
-
-    ScopedObject(int value) { m_Object.sub_0043C710(value); }
-    ~ScopedObject() { m_Object.sub_0043C730(); }
-};
+typedef Class_0043C710_and_0043C730 ScopedObject;
 
 class ActionState
 {

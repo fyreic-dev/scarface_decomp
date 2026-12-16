@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dPrimBuffer.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dPrimBuffer.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 10 functions matched (90.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 10 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -343,6 +341,70 @@ void Obj::sub_00703B80() {
     char* o = *(char**)(self + 0x30);
     typedef void (__stdcall *Fn)(void* self);
     ((Fn)(*(void***)o)[12])(o);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimBuffer::vfunc_09 (0x00703BC0, 85 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Locks the buffer object held at +0x2C, copies count 16-bit values from the source into it, unlocks it and stores the count at +0x24.
+// ============================================================================
+// bin: pc
+// va: 0x00703BC0
+// what: Locks the buffer object held at +0x2C, copies count 16-bit values from the source into it, unlocks it and stores the count at +0x24.
+// tool: claude-opus-5-5
+
+#include <string.h>
+
+class Class_00703BC0_Buffer
+{
+public:
+    virtual void __stdcall vfunc_00();
+    virtual void __stdcall vfunc_01();
+    virtual void __stdcall vfunc_02();
+    virtual void __stdcall vfunc_03();
+    virtual void __stdcall vfunc_04();
+    virtual void __stdcall vfunc_05();
+    virtual void __stdcall vfunc_06();
+    virtual void __stdcall vfunc_07();
+    virtual void __stdcall vfunc_08();
+    virtual void __stdcall vfunc_09();
+    virtual void __stdcall vfunc_10();
+    virtual int __stdcall vfunc_11(unsigned int offset, unsigned int size, void** data, unsigned int flags);
+    virtual int __stdcall vfunc_12();
+};
+
+extern "C" void __cdecl sub_005E1BB0(int result);
+
+namespace pure3d {
+
+class d3dPrimBuffer
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09(const unsigned short* src, int count);
+    char m_pad04[0x20];
+    int m_Field24;                     // +0x24
+    int m_Field28;                     // +0x28
+    Class_00703BC0_Buffer* m_Field2C;  // +0x2C
+};
+
+void d3dPrimBuffer::vfunc_09(const unsigned short* src, int count)
+{
+    void* dst;
+    sub_005E1BB0(m_Field2C->vfunc_11(0, count * 2, &dst, 0));
+    memcpy(dst, src, count * 2);
+    m_Field2C->vfunc_12();
+    m_Field24 = count;
+}
+
 }
 
 // ============================================================================
