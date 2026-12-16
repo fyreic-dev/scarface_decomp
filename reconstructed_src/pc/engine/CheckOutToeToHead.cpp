@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CheckOutToeToHead.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CheckOutToeToHead.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 7 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -175,6 +173,35 @@ int CheckOutToeToHead::vfunc_07()
             return 1;
     }
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] CheckOutToeToHead::vfunc_09 (0x004F8CA0, 185 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns 1 when the direction check passes and the target test returns a value other than 1, otherwise returns 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004F8CA0.cpp --va 0x004F8CA0 --bin pc --match sub_004F8CA0@Self
+// bin: pc
+// what: Returns 1 when the direction check passes and the target test returns a value other than 1, otherwise returns 0.
+// va: 0x004F8CA0
+// tool: floor-recovery
+// how: read
+
+extern "C" void _ReadWriteBarrier();
+void __cdecl sub_0050F090(float*,float);
+extern "C" bool __cdecl sub_0050EE50(void*,void*,float,int);
+struct Value{float x;Value(){sub_0050F090(&x,0.87266463f);}};
+struct Temp{char data[24];void sub_004014A0(void*);};
+struct Arg{int sub_00572FE0(void*);};
+struct Self{int pad;char*p;int sub_004F8CA0(Arg*,void*);};
+int Self::sub_004F8CA0(Arg*a1,void*a2){
+ static Value v;
+ Temp t;t.sub_004014A0(p);
+ if(sub_0050EE50(&t,a2,v.x,0)){
+  char* q=p; _ReadWriteBarrier();
+  if(a1->sub_00572FE0(q+100)!=1)return 1;
+ }
+ return 0;
 }
 
 // ============================================================================

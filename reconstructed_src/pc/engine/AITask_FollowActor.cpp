@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_FollowActor.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_FollowActor.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -71,6 +71,50 @@ void AITask_FollowActor::vfunc_39()
 {
     m_Field59 = false;
     m_Field5A = false;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_FollowActor::vfunc_40 (0x005326B0, 264 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns a configured integer for an existing target when distance checks are disabled or the adjusted radius is exceeded, otherwise zero.
+// ============================================================================
+// bin: pc
+// va: 0x005326B0
+// what: Returns a configured integer for an existing target when distance checks are disabled or the adjusted radius is exceeded, otherwise zero.
+// tool: floor-recovery
+// how: read
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+extern "C" char DAT_00743790[];
+extern "C" float DAT_00743788;
+const char* __cdecl sub_00491F50(const char*);
+struct V {float x,y,z;};
+struct Entity {char pad[100];V pos;};
+extern "C" Entity* __cdecl sub_00443A00(int);
+struct Obj {
+ char pad[32];int other;char pad24[40];int target;float radius;char pad54[4];bool f58;char f59;bool f5a;
+ bool sub_0050D660();
+ int sub_005326B0();
+};
+int Obj::sub_005326B0() {
+ static int value=atoi(sub_00491F50(DAT_00743790));
+ Entity* obj=sub_00443A00(target);
+ if(obj) {
+  if(!f58) {
+   const V& p=sub_00443A00(other)->pos;
+   float dx=p.x-obj->pos.x;
+   float dy=p.y-obj->pos.y;
+   float dz=p.z-obj->pos.z;
+   float d2=dz*dz+dy*dy+dx*dx;
+   float r;
+   if(sub_0050D660() && !f5a) r=radius;
+   else r=radius+1.0f;
+   float r2=r*r;
+   if(!(d2>r2)) return 0;
+  }
+  return value;
+ }
+ return 0;
 }
 
 // ============================================================================

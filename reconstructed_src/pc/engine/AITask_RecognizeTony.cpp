@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_RecognizeTony.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_RecognizeTony.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -168,5 +168,56 @@ public:
 void Class_00535DC0::sub_00535DC0()
 {
     m_Field10->sub_00535D40()->sub_00519060(m_Field10);
+}
+
+// ============================================================================
+// [VERIFIED] AITask_RecognizeTony::vfunc_45 (0x00535DE0, 249 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks eligibility and expiry, applies a configured random threshold, and sets a 60000-unit expiry after the unit check passes.
+// ============================================================================
+// bin: pc
+// va: 0x00535DE0
+// what: Checks eligibility and expiry, applies a configured random threshold, and sets a 60000-unit expiry after the unit check passes.
+// tool: floor-recovery
+// how: read
+
+extern "C" char DAT_00744464,DAT_006CD7C0;
+float sub_00492110(char*,int);
+struct Result {char pad[20];int value;};
+struct Manager {Result* sub_006E8E00(void*,int*);void sub_005190D0(int,int);};
+struct Clock {float sub_00418F80();};
+struct Glob {char pad[44];int value;};
+struct Unit {bool sub_005747B0();};
+extern "C" Manager* sub_00535D40();
+extern "C" void* sub_00535B50(void*);
+extern "C" Glob* DAT_0080AC04;
+extern "C" Clock* DAT_00831660;
+struct Obj {
+ char pad[16];int id;
+ bool sub_00535DE0();
+ bool sub_0050D690();
+ bool sub_00535A60();
+ Unit* sub_0050D6B0(void*);
+};
+bool Obj::sub_00535DE0() {
+ bool result=false;
+ static float DAT_00824B90=sub_00492110(&DAT_00744464,0);
+ if(sub_0050D690()) {
+ int key=id;
+ Manager* manager=sub_00535D40();
+ Result* r=manager->sub_006E8E00(&DAT_006CD7C0,&key);
+ if(!r || DAT_0080AC04->value>r->value) {
+ if(sub_00535A60()) {
+ char temp[36];
+ Unit* u=sub_0050D6B0(sub_00535B50(temp));
+ if(u->sub_005747B0()) {
+ if(DAT_00831660->sub_00418F80()<=DAT_00824B90) result=true;
+ int item=id;
+ sub_00535D40()->sub_005190D0(item,60000);
+ }
+ }
+ }
+ }
+ return result;
 }
 

@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_PossibleMildInterest.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_PossibleMildInterest.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -81,6 +79,29 @@ int AITask_PossibleMildInterest::vfunc_47()
 {
     static int id = sub_004920B0("gAITW_PossibleMildInterest", 0);
     return id;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_PossibleMildInterest::vfunc_48 (0x00534CE0, 156 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Looks up a cached setting with a default of 0.5, then passes the processed result and controller values to the context.
+// ============================================================================
+// bin: pc
+// va: 0x00534CE0
+// what: Passes a controller value, a float and a newly allocated object derived from a configured value to the context.
+// tool: floor-recovery
+// how: read
+
+extern "C" char DAT_00743F3C[];
+extern "C" int __cdecl sub_004920B0(const char*,int) throw(...);
+extern "C" int __cdecl sub_00511610(int,float);
+extern "C" float __cdecl sub_005709D0();
+class Context{public:int sub_00529BE0(int);void sub_00529F10(int,float,int);};
+class Value{public:int sub_0050C210();};
+class Class_00534CE0{public:char pad[0x5c];Value val;void sub_00534CE0(Context*);};
+void Class_00534CE0::sub_00534CE0(Context* c){
+static int id=sub_004920B0(DAT_00743F3C,0);
+c->sub_00529F10(val.sub_0050C210(),sub_005709D0(),c->sub_00529BE0(sub_00511610(id,0.5f)));
 }
 
 // ============================================================================

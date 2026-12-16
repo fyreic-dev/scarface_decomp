@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_WaitWhenTonyIsNear.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_WaitWhenTonyIsNear.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -197,6 +197,52 @@ void AITask_WaitWhenTonyIsNear::vfunc_39() {
         ptr1->sub_00574990(0);
     }
     ptr2->sub_004FB480(1, 0);
+}
+
+// ============================================================================
+// [VERIFIED] AITask_WaitWhenTonyIsNear::vfunc_40 (0x00517400, 324 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Clears the timer after its wait check and returns a configured integer if blocking, state, distance and score checks pass, otherwise zero.
+// ============================================================================
+// bin: pc
+// va: 0x00517400
+// what: Clears the timer after its wait check and returns a configured integer if blocking, state, distance and score checks pass, otherwise zero.
+// tool: floor-recovery
+// how: read
+
+struct Vec { float x,y,z;  };
+struct Actor {
+ virtual void v0()=0;virtual void v1()=0;virtual void v2()=0;virtual void v3()=0;virtual void v4()=0;virtual void v5()=0;virtual void v6()=0;virtual void v7()=0;virtual void v8()=0;virtual void v9()=0;virtual void v10()=0;virtual void v11()=0;virtual void v12()=0;virtual void v13()=0;virtual void v14()=0;virtual void v15()=0;virtual void v16()=0;virtual void v17()=0;virtual bool blocked()=0;
+ char pad4[0x60]; Vec pos; char pad70[0x3c]; int state;
+};
+struct World { char pad[0x2c]; unsigned time; };
+struct Check { int sub_004FECD0(Actor*); };
+extern "C" Actor* DAT_00825A78;
+extern "C" World* DAT_0080AC04;
+extern "C" float DAT_00737760,DAT_00764544;
+extern "C" char DAT_00740C5C[];
+extern "C" Actor* sub_00443A00(int);
+extern "C" float sub_004BF9A0(Vec,Vec);
+int sub_004920B0(const char*,int);
+struct Self {
+ char pad[0x20]; int id; char pad24[0x2c]; unsigned time;
+ Check* sub_0050D6C0();
+ int sub_00517400();
+};
+int Self::sub_00517400(){
+ if(DAT_00825A78->blocked()) return 0;
+ Actor* actor=sub_00443A00(id);
+ unsigned now=DAT_0080AC04->time;
+ if(now<time && time-now<1000000) return 0;
+ time=0;
+ Check* check=sub_0050D6C0();
+ if(actor->state>=3) return 0;
+ float dist=sub_004BF9A0(actor->pos,DAT_00825A78->pos);
+ if((check->sub_004FECD0(DAT_00825A78)>-2000 && dist<DAT_00737760) || dist<DAT_00764544) {
+  static int DAT_008238DC=sub_004920B0(DAT_00740C5C,0);
+  return DAT_008238DC;
+ }
+ return 0;
 }
 
 // ============================================================================

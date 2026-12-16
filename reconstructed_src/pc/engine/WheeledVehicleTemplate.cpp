@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/WheeledVehicleTemplate.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/WheeledVehicleTemplate.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -132,6 +130,42 @@ int Class_0062FF10::sub_0062FF10(int a1) {
     }
     m_FieldF8 = result;
     return result;
+}
+
+// ============================================================================
+// [VERIFIED] WheeledVehicleTemplate::vfunc_10 (0x0062FFD0, 263 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Updates linked objects and cached lookups, then adds a shared returned value to three floats, with an extra 0.3 added to two.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0062FFD0.cpp --va 0x0062FFD0 --bin pc --match sub_0062FFD0@Obj
+// bin: pc
+// what: Updates linked objects and cached lookups, then adds a shared returned value to three floats, with an extra 0.3 added to two.
+// va: 0x0062FFD0
+// tool: floor-recovery
+// how: read
+
+struct Class_0043C730{int value;void sub_0043C710(int);void sub_0043C730();Class_0043C730(int n){sub_0043C710(n);}~Class_0043C730(){sub_0043C730();}};
+struct Part{void sub_004E4280(void*,void*);};
+struct Other{char pad[0x138];Part part;void sub_0062F7C0(Other*);};
+struct Obj{char pad[0x40];void** ptr;char pad44[0x50];int id94;char pad98[0x54];int ec;char padf0[12];int idfc;void sub_0062E910();void sub_0062FFD0();};
+extern "C" Other* __cdecl sub_00443A00(int);
+extern "C" float __cdecl sub_004E1200();
+extern "C" float DAT_0073050C;
+void Obj::sub_0062FFD0(){
+ sub_0062E910();
+ Class_0043C730 guard(13);
+ if(sub_00443A00(idfc)&&sub_00443A00(id94)){
+  Other* x=sub_00443A00(id94);
+  sub_00443A00(idfc)->sub_0062F7C0(x);
+ }
+ if(sub_00443A00(idfc)){
+  sub_00443A00(idfc)->part.sub_004E4280(&ptr,&ec);
+ }
+ char* p=(char*)*ptr+0x38;
+ float r=sub_004E1200();
+ *(float*)(p+8)+=r;
+ *(float*)(p+0x10)=r+*(float*)(p+0x10)+0.3f;
+ *(float*)(p+0xc)=r+*(float*)(p+0xc)+0.3f;
 }
 
 // ============================================================================

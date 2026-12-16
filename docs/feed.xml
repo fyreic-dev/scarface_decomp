@@ -5,8 +5,316 @@
   <link href="https://scarface-decomp.pages.dev/feed.xml" rel="self"/>
   <link href="https://scarface-decomp.pages.dev/"/>
   <id>tag:scarface-decomp.pages.dev,2026:matches</id>
-  <updated>2026-12-16T03:19:22Z</updated>
+  <updated>2026-12-16T03:41:20Z</updated>
   <author><name>Scarface decomp contributors</name></author>
+  <entry>
+    <title>sub_004F43F0 (PC, 201 bytes) by xRostro</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004F43F0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004F43F0</id>
+    <updated>2026-12-16T03:41:20Z</updated>
+    <summary>Deletes the four objects held by the presentation manager, clears their slots, frees the three lists and destroys the flow client. 0x004F43F0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_00461870 (PC, 81 bytes) by xRostro</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00461870"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00461870</id>
+    <updated>2026-12-16T03:41:20Z</updated>
+    <summary>Retains the new renderable, releases the old one, copies a value, marks the renderable as held and increments two counters. 0x00461870 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_006397D0 (PC, 186 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006397D0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006397D0</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Initializes the vehicle base and flags, clears three array elements, sets two fields to -1 and calls the setup helper. 0x006397D0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_00632090 (PC, 171 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00632090"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00632090</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Initializes the base, sets unit scale and default flags, clears state fields, and passes two callbacks to another routine. 0x00632090 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_00630D00 (PC, 275 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00630D00"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00630D00</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Initializes base and member objects, clears state fields and coordinates, sets the kind to 1, and links two members. 0x00630D00 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>WheeledVehicleTemplate::vfunc_10 (PC, 263 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0062FFD0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0062FFD0</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Updates linked objects and cached lookups, then adds a shared returned value to three floats, with an extra 0.3 added to two. 0x0062FFD0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>WeaponTemplate::vfunc_29 (PC, 506 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0061ADE0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0061ADE0</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Allocates and initializes an object selected by the type field, passes the result to two handlers, and returns it. 0x0061ADE0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_005C8C00 (PC, 369 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005C8C00"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005C8C00</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Returns whether any actor with a script yields a queried value different from all three configured exclusion values. 0x005C8C00 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>IntimidationHUD::vfunc_29 (PC, 1165 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005A7330"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005A7330</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Looks up HUD widgets, creates a text widget, computes a segment count, and configures widget positions, sizes, colors, and visibility. 0x005A7330 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>GameOverHUD::vfunc_54 (PC, 780 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005A1CC0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005A1CC0</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Advances an active sequence through camera setup, timed waits, child updates, notifications, and a final manager flag reset. 0x005A1CC0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_0057C880 (PC, 159 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0057C880"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0057C880</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Sets or clears the indexed bit in a configured integer property of the resolved object, doing nothing when resolution fails. 0x0057C880 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_0056E350 (PC, 405 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0056E350"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0056E350</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Accumulates time for the global character while checks pass, plays an animation after a random threshold, and resets timing when checks fail. 0x0056E350 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_0056BC00 (PC, 438 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0056BC00"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0056BC00</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>After timer and character checks pass, clears fields, updates the character, and branches to a keyed call, state 3, or state 2 with animation. 0x0056BC00 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>AITask_RecognizeTony::vfunc_45 (PC, 249 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00535DE0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00535DE0</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Checks eligibility and expiry, applies a configured random threshold, and sets a 60000-unit expiry after the unit check passes. 0x00535DE0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>AITask_PossibleMildInterest::vfunc_48 (PC, 156 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00534CE0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00534CE0</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Looks up a cached setting with a default of 0.5, then passes the processed result and controller values to the context. 0x00534CE0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_00533CA0 (PC, 301 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00533CA0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00533CA0</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Returns a shared named handle, creating and initializing its object if missing and passing it to a second named object when available. 0x00533CA0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>AITask_IdleChatResponse::vfunc_45 (PC, 243 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00533630"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00533630</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>On passing state and character checks, invokes callbacks, sets state to one and returns a random threshold test; otherwise returns false. 0x00533630 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>AITask_FollowActor::vfunc_40 (PC, 264 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005326B0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005326B0</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Returns a configured integer for an existing target when distance checks are disabled or the adjusted radius is exceeded, otherwise zero. 0x005326B0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_0051D620 (PC, 165 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0051D620"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0051D620</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Resolves digit-only names through the current context and other names directly, returning null when the result matches the empty identifier. 0x0051D620 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_0051D490 (PC, 386 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0051D490"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0051D490</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Resolves an object's named property, uses a fallback ID if zero, and when lookup succeeds invokes updates and stores the resolved object's name. 0x0051D490 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>AITask_WaitWhenTonyIsNear::vfunc_40 (PC, 324 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00517400"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00517400</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Clears the timer after its wait check and returns a configured integer if blocking, state, distance and score checks pass, otherwise zero. 0x00517400 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>AITask_ReactToStaggeredStimInStationaryVehicle::vfunc_40 (PC, 157 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00512920"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00512920</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Returns a cached configured integer when the readiness and target checks pass, otherwise zero. 0x00512920 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_0050FF00 (PC, 249 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0050FF00"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0050FF00</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Sets up the task for fleeing an exploding car, connects two helpers, clears state and flags, and initializes a timing field. 0x0050FF00 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>AITask_ChallengeTony::vfunc_40 (PC, 253 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0050E130"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0050E130</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Returns a configured integer when the shared object's slot 25 value is zero and its distance is within strict bounds, otherwise returns 0. 0x0050E130 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_0050C7E0 (PC, 211 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0050C7E0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0050C7E0</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Deletes all list entries, frees two auxiliary buffers and vector storage, and destroys the list and base object. 0x0050C7E0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>CheckOutToeToHead::vfunc_09 (PC, 185 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004F8CA0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004F8CA0</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Returns 1 when the direction check passes and the target test returns a value other than 1, otherwise returns 0. 0x004F8CA0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_004F8770 (PC, 167 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004F8770"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004F8770</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Destroys the contained helper objects and base classes, resetting the two embedded view tables during cleanup. 0x004F8770 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_004F1A90 (PC, 364 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004F1A90"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004F1A90</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Dispatches the current save state to its handler, validating slot indices and honoring blocking dialog and operation flags. 0x004F1A90 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_004DBD50 (PC, 194 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004DBD50"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004DBD50</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Frees the vehicle zone controller buffer, deletes its three owned objects, clears their pointers and destroys the embedded member. 0x004DBD50 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_004D2330 (PC, 386 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004D2330"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004D2330</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Stores an identified entry with an optional indexed transform, updates a linked vehicle's state, and refreshes the six referenced objects. 0x004D2330 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_004BB420 (PC, 206 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004BB420"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004BB420</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Sets the virtual table and initializes three empty buffers with allocated capacities of 24, 276 and 800 bytes. 0x004BB420 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_004BAAD0 (PC, 120 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004BAAD0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004BAAD0</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Copy constructs an object at the destination, copying base state, sixteen integers, two additional integers, and three bytes. 0x004BAAD0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_0049D810 (PC, 197 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0049D810"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0049D810</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Returns 1 if the timer check succeeds, its value is within the cached limit, and squared distance is below the threshold; otherwise returns 0. 0x0049D810 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_00478490 (PC, 170 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00478490"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00478490</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Sets the field at offset 0x54 to 2, allocates the requested number of entries, and initializes each entry's float to 1 and integer to 0. 0x00478490 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>renderer::StatePropRenderable::vfunc_09 (PC, 225 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00478070"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00478070</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Forwards an input value to list objects under the first entry's flags, calls follow-up methods, and optionally updates its retained reference. 0x00478070 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_00474930 (PC, 244 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00474930"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00474930</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Calls each list entry with the second held object when present, releases both held objects, and destroys the list and its references. 0x00474930 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_00470D70 (PC, 198 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00470D70"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00470D70</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Initializes mode 4, two indices to -1 and a unit vector, stores the reference and supplied flag, and caches the reference's flag bit 2. 0x00470D70 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_00470820 (PC, 217 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00470820"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00470820</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Creates and retains a helper; when the first two inputs exist, retains all three inputs and forwards them through the helper. 0x00470820 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_0045FE10 (PC, 372 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0045FE10"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0045FE10</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Routes values by kind to reference handlers, source lists with virtual calls, or a list of newly constructed objects. 0x0045FE10 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_0045C800 (PC, 740 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0045C800"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0045C800</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Draws eligible nodes from five scene lists with their matrices, wrapping three lists in distinct rendering passes. 0x0045C800 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_00458210 (PC, 200 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00458210"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00458210</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Initializes default fields and colors, creates a viewport with unit bounds, enables its mode, and sets its value to zero and color to black. 0x00458210 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_00451EF0 (PC, 246 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00451EF0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00451EF0</id>
+    <updated>2026-12-16T03:39:06Z</updated>
+    <summary>Returns the path handles, deletes the shared list, releases four cached objects and the path manager, then destroys the flow client. 0x00451EF0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_0043EE70 (PC, 368 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0043EE70"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0043EE70</id>
+    <updated>2026-12-16T03:39:05Z</updated>
+    <summary>Resets an unlisted object's linked state and flags, then appends the object to the list if space remains. 0x0043EE70 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_004242A0 (PC, 72 bytes) by dnb4ever</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004242A0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004242A0</id>
+    <updated>2026-12-16T03:39:05Z</updated>
+    <summary>Registers an object reference when fewer than 300 are queued, resets its value and state flags, or calls a fallback. 0x004242A0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
   <entry>
     <title>pure3d::d3dPrimBuffer::vfunc_09 (PC, 85 bytes) by RRutherrfordd (Founder)</title>
     <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00703BC0"/>
@@ -48,313 +356,5 @@
     <id>tag:scarface-decomp.pages.dev,2026:pc:0x006763A0</id>
     <updated>2026-12-16T03:19:22Z</updated>
     <summary>Widens a byte string into 16-bit codes, stopping at its end or the limit, terminates it and returns the count written. 0x006763A0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00652A60 (PC, 76 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00652A60"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00652A60</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Appends an entry to a global table: copies the given name into the next 72-byte slot, stores two values after it and bumps the count. 0x00652A60 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_0064AC70 (PC, 1340 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0064AC70"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0064AC70</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Lists the texture formats the device can use (each D3D CheckDeviceFormat that succeeds is added to the -1 terminated list at +0x250), then makes the 0x164-byte 0x0064AC70 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_0064A9C0 (PC, 177 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0064A9C0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0064A9C0</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Once only: builds the render target set-up (sub_0064A260), reads the size and format of the texture's top surface and makes the matching target at +0xB4. 0x0064A9C0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00649D60 (PC, 332 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00649D60"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00649D60</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>d3dExtFramebufferEffects' destructor: releases its shaders and textures, its 8x2 render targets, its surfaces and buffers (clearing the pointers), frees the blo 0x00649D60 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00649520 (PC, 75 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00649520"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00649520</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Appends a string to the end of another, stopping once the total length reaches a limit, terminates it and returns the destination. 0x00649520 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_0063ED20 (PC, 66 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063ED20"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0063ED20</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>If flag bit 4 of 0x82F4CC (set by 0x63EC50) is on, clears it and three related flag bits, zeroes 0x82F4B8, sets 0x82EE00 and calls 0x5701E0 on the object at +0x 0x0063ED20 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_0063ECD0 (PC, 66 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063ECD0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0063ECD0</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>If flag bit 4 of 0x82F4CC (set by 0x63EC50) is on, clears it and three related flag bits, zeroes 0x82F4B8, sets 0x82EE01 and calls 0x5701E0 on the object at +0x 0x0063ECD0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_0060F950 (PC, 198 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0060F950"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0060F950</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>When ready (0x60DAF0 or a positive count at +0x138) and virtual 74 accepts the arguments, hands the object of its handle either to 0x60EB80 (when it is the curr 0x0060F950 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_0060A6C0 (PC, 114 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0060A6C0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0060A6C0</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Returns whether the given id is the object's current entry: asks the attached object at +0xC8 if there is one, otherwise looks the id up in the handle of the en 0x0060A6C0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005FD820 (PC, 225 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005FD820"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005FD820</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>constructor: builds the base, clears its fields, sets defaults (-1.0f, a global, flags) and appends itself to a global list if there is room 0x005FD820 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>PauseMenuPageSerialize::vfunc_63 (PC, 155 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005E5760"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005E5760</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>PauseMenuPageSerialize: when not blocked and the current item is ready, on save screen 11 with a used slot and neither block bit set, starts the save and sends 0x005E5760 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005C31B0 (PC, 296 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005C31B0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005C31B0</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>builds a 256-byte name (a default text, then the entry's name from a table and up to two parents' names, each after a separator) and passes it to the object at 0x005C31B0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005C17F0 (PC, 184 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005C17F0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005C17F0</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>When 0x5C16F0 says so: reports the 0x74C9D8 event (by its hashed name) to the object at +0x28 if the flag at +0x2C is on, sets the flag at +0x58 and passes m_Fi 0x005C17F0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005A37F0 (PC, 90 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005A37F0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005A37F0</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Constructor of HUDElement2: builds the script element base with the two values, then sets +0x20 to -2 and +0x28 to -1 and zeroes the three pairs at +0x2C. 0x005A37F0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00583120 (PC, 267 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00583120"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00583120</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>ends the current item: tells the object at +0x8C to stop, reports it to the looked-up owner (event 21), refreshes the HUD when it is the current object, clears 0x00583120 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005694C0 (PC, 92 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005694C0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005694C0</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Steps a small state machine: in states 0 and 3 it fails; in state 2 it copies the second state block over the first, resets the second and clears bits 2, 3 and 0x005694C0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00569190 (PC, 356 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00569190"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00569190</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Places the camera target: finds the game object it follows, takes its position (or a joint's), adds the offset in one of four ways (plain, through the object's 0x00569190 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005333D0 (PC, 138 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005333D0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005333D0</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Compares the kinds (+0xB0) of this object's handle target and the given handle's object, rock-paper-scissors style: 1 when ours beats theirs, 2 when theirs beat 0x005333D0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00531080 (PC, 120 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00531080"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00531080</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>True if the ped's key is already in the list at +0x2C; otherwise true only when the list is shorter than +0x20, flag +0x28 is clear or the global counter is bel 0x00531080 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>AITask_AvoidIncomingCar::vfunc_00 (PC, 205 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0052F460"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0052F460</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>The AvoidIncomingCar task's slot-0 query on its +0x64 part: 0 asks the task itself (0x52EF30), 1 whether +0x20 is 0x0052F460 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_0051F010 (PC, 113 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0051F010"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0051F010</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Constructor of PathGroup: builds the GameGroup part with the two values and the type words at 0x007BE7EC/0x007BE7F0, then sets +0x40 to 5.0 and zeroes the three 0x0051F010 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00501690 (PC, 331 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00501690"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00501690</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Resets the pending state: clears its flags, zeroes the vector at +0xDC, sets the one at +0xE8 to -1000, resets +0x2AC, clears other flags and counters. 0x00501690 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_004FAB70 (PC, 106 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004FAB70"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004FAB70</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Assignment operator: copies the two leading fields, copies the name text (an empty string when it has none), then copies the ten trailing fields. 0x004FAB70 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_004ECB20 (PC, 262 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004ECB20"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004ECB20</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>CVManager's destructor: shuts two systems down (0x0056F7E0, 0x00636460), frees its five buffers, clears the CVManager singleton (0xDDDDDDDD), shuts down 0x00603 0x004ECB20 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_004EBC50 (PC, 187 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004EBC50"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004EBC50</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Tells whether any of the group's members is within a radius of a point (using each member's own position or the one it works out). 0x004EBC50 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_004E32F0 (PC, 109 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004E32F0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004E32F0</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Advances an angle by its speed times the frame time and wraps it into (-2 pi, 2 pi), resetting it to zero if it is still out of range. 0x004E32F0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_004DD3A0 (PC, 91 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004DD3A0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004DD3A0</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Looks a value up by index in two tables (0x4CC770 on the object at +0x08 of the one at +0x00, and on the one at +0x80) and returns their product, or the one tha 0x004DD3A0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_004BFCD0 (PC, 113 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004BFCD0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004BFCD0</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>A script call helper: takes a vector off the argument stack, calls the given function with it and stores the vector it returns. 0x004BFCD0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_004BECF0 (PC, 142 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004BECF0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004BECF0</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>A fast approximate arc tangent of y over x (a cubic in the ratio, per half plane), in radians. 0x004BECF0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_004BEA90 (PC, 108 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004BEA90"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004BEA90</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Initialises the object from a 60-byte block at a1 and the value a2: two 1.0 scales, cleared fields, then sub_004BE9F0 and sub_004BDDA0, and clears the eight wor 0x004BEA90 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_004BB4F0 (PC, 305 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004BB4F0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004BB4F0</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>VarietySlotManager's destructor: destroys its three slot tables (each a list on heap 15 of entries that own a list of their own), then runs FlowClient's destruc 0x004BB4F0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_004B9390 (PC, 165 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004B9390"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004B9390</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>For every slot in the global list and each of this object's three item ids in that slot, tells the item to update (with a global flag) when the slot is active a 0x004B9390 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_004A53A0 (PC, 152 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004A53A0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004A53A0</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Keeps a target's state in step with an on flag (switching it on with a handle or off after 200 when they disagree), hands it the fade level, and raises the fade 0x004A53A0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_0049E970 (PC, 560 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0049E970"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0049E970</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Looks up its named sub-parts (four found-or-default values and five more handles) under its owner's tree and caches the results in its fields. 0x0049E970 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_0049E140 (PC, 104 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0049E140"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0049E140</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Sets a mode and a duration once: mode 1 with a positive time keeps the inverse of the half time as a rate, any other mode the half time itself (mode 0 also rese 0x0049E140 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_0049D780 (PC, 141 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0049D780"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0049D780</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>When on and its sound controller is idle, starts the sound once the given velocity is fast enough (setting a 300 delay) and pokes +0x7C when it is faster still. 0x0049D780 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00498D90 (PC, 111 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00498D90"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00498D90</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Hash-table lookup: walks the key's bucket chain through the shared node pool and returns the matching entry's value from the second value pool (0 when absent). 0x00498D90 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00498D20 (PC, 111 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00498D20"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00498D20</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Hash-table lookup: walks the key's bucket chain through the shared node pool and returns the matching entry's value from the first value pool (0 when absent). 0x00498D20 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00494630 (PC, 257 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00494630"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00494630</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Removes every hashed entry with the given key: unhooks each from its owner's list (bumping a global stamp when needed) and from its bucket, then frees it to the 0x00494630 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00493740 (PC, 188 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00493740"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00493740</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Script string helper behind three commands: copies a text without its word number `count` (words split by any of `sep`); returns the text itself when it has few 0x00493740 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00492C70 (PC, 303 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00492C70"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00492C70</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Script command isFunction: splits its argument at "::" into namespace and function name, looks the function up in that namespace (or the global one) and returns 0x00492C70 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>FloatNode::vfunc_04 (PC, 200 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0048E520"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0048E520</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Emits the bytecode that pushes a float constant: its two halves as an integer for one kind, or a two-word reference for the others. 0x0048E520 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>FloatBinaryExprNode::vfunc_04 (PC, 236 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0048DA70"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0048DA70</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Emits the bytecode for a binary float expression: both operands, the operator opcode, then a conversion opcode chosen by the mode. 0x0048DA70 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00489930 (PC, 255 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00489930"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00489930</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Constructor of ScriptSchedulerFlowClient: creates the two 0x400-byte script buffers DAT_0081261C and DAT_00812620 in heap 9. 0x00489930 in the PC version, matched byte for byte with its original.</summary>
   </entry>
 </feed>

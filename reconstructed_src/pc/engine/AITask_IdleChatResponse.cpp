@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_IdleChatResponse.cpp (14 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_IdleChatResponse.cpp (15 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 14 of 16 functions matched (87.50%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 15 of 16 functions matched (93.75%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -561,6 +561,81 @@ public:
 void AITask_IdleChatResponse::vfunc_47()
 {
     sub_00533240();
+}
+
+// ============================================================================
+// [VERIFIED] AITask_IdleChatResponse::vfunc_45 (0x00533630, 243 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: On passing state and character checks, invokes callbacks, sets state to one and returns a random threshold test; otherwise returns false.
+// ============================================================================
+// bin: pc
+// va: 0x00533630
+// what: On passing state and character checks, invokes callbacks, sets state to one and returns a random threshold test; otherwise returns false.
+// tool: floor-recovery
+// how: read
+
+struct CGlob { char p[0xac]; int f_ac; };
+extern "C" CGlob* __cdecl sub_0050D6B0(void);
+extern "C" bool __cdecl sub_00401410(int);
+extern "C" float __cdecl sub_004C10F0(void);
+extern "C" float __cdecl sub_00492110(const char*, int) throw(...);
+extern "C" int DAT_00824af8;
+extern "C" float DAT_00824af4;
+extern "C" char DAT_00743a4c;
+
+class CA {
+public:
+    char p[8];
+    bool sub_005292E0(int);
+    int sub_0050C1F0(void);
+    bool sub_0050C2A0(void);
+    void sub_00673C00(void);
+};
+
+class CFoo {
+public:
+    virtual void v0(){} virtual void v1(){} virtual void v2(){} virtual void v3(){}
+    virtual void v4(){} virtual void v5(){} virtual void v6(){} virtual void v7(){}
+    virtual void v8(){} virtual void v9(){} virtual void v10(){} virtual void v11(){}
+    virtual void v12(){} virtual void v13(){} virtual void v14(){} virtual void v15(){}
+    virtual void v16(){} virtual void v17(){} virtual void v18(){} virtual void v19(){}
+    virtual void v20(){} virtual void v21(){} virtual void v22(){} virtual void v23(){}
+    virtual void v24(){} virtual void v25(){} virtual void v26(){} virtual void v27(){}
+    virtual void v28(){} virtual void v29(){} virtual void v30(){} virtual void v31(){}
+    virtual void v32(){} virtual void v33(){} virtual void v34(){} virtual void v35(){}
+    virtual void v36(){} virtual void v37(){} virtual void v38(){} virtual void v39(){}
+    virtual void v40(){} virtual void v41(){} virtual void v42(){} virtual void v43(){}
+    virtual void v44(){} virtual void v45(){} virtual void v46(){} virtual void v47(){}
+    virtual void v48(){} virtual void v49(){} virtual void v50(){} virtual void v51(){}
+    virtual void vf52(int);
+    char p1[0x58 - 4];
+    CA a58;
+    CA a60;
+    char p2[0xb0 - 0x68];
+    int fb0;
+    void sub_0050D6C0(void);
+    bool sub_00533630(void);
+};
+
+bool CFoo::sub_00533630(void) {
+    bool bl = false;
+    if (sub_0050D6B0()->f_ac <= 2) {
+        if (a58.sub_005292E0(0x5dc)) {
+            if (sub_00401410(a60.sub_0050C1F0()) && a60.sub_0050C2A0()) {
+                sub_0050D6C0();
+                a60.sub_00673C00();
+                sub_0050D6C0();
+                static float DAT_00824AF4 = sub_00492110(&DAT_00743a4c, 0);
+                if (sub_004C10F0() < DAT_00824AF4) {
+                    bl = true;
+                    sub_0050D6C0();
+                }
+                vf52(1);
+                fb0 = 1;
+            }
+        }
+    }
+    return bl;
 }
 
 // ============================================================================
