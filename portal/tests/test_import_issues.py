@@ -93,14 +93,15 @@ def test_a_file_already_reported_on_is_skipped(monkeypatch, capsys):
     assert "imported already" in capsys.readouterr().out
 
 
-def test_import_goes_through_the_portals_route_and_comments_with_the_fingerprint(monkeypatch, capsys):
+@pytest.mark.parametrize("failed", [True, False])
+def test_import_comments_with_fingerprint_only_for_complete_files(monkeypatch, capsys, failed):
     import hashlib
     import submit_matches as SM
     fake_github(monkeypatch)
     monkeypatch.setattr(II, "local_registry", lambda: {})
     sent, statuses = [], iter([{"running": True, "done": 1, "total": 2},
-                               {"running": False, "done": 2, "total": 2, "added": 1, "already": 0,
-                                "failed": [{"symbol": "sub_00402000", "reason": "40 of 60 bytes match"}]}])
+                               {"running": False, "done": 2, "total": 2, "added": 1, "already": int(not failed),
+                                "failed": [{"symbol": "sub_00402000", "reason": "40 of 60 bytes match"}] if failed else []}])
 
     def call(base, path, body=None):
         if path == "/api/import-submission":
@@ -116,12 +117,15 @@ def test_import_goes_through_the_portals_route_and_comments_with_the_fingerprint
     monkeypatch.setattr(II.time, "sleep", lambda s: None)
     posted = []
     monkeypatch.setattr(II, "comment", lambda repo, n, body: posted.append((n, body)) or True)
-    assert II.main(["--import", "--comment"]) == 0
+    assert II.main(["--import", "--comment"]) == int(failed)
     assert sent == [{"user": "RRutherrfordd (Founder)", "pin": "secret-pin", "bundle": BUNDLE}]
-    n, body = posted[0]
-    assert n == 401 and "**1** of 2 matches added" in body and "sub_00402000`: 40 of 60 bytes match" in body
-    assert body.endswith(f"{II.MARK}{hashlib.sha256(DATA).hexdigest()} -->")
     out = capsys.readouterr().out
+    if failed:
+        assert not posted and "40 of 60 bytes match" in out and II.MARK not in out
+    else:
+        n, body = posted[0]
+        assert n == 401 and "**1** of 2 matches added" in body
+        assert body.endswith(f"{II.MARK}{hashlib.sha256(DATA).hexdigest()} -->")
     assert "secret-pin" not in out and "1 match(es) added. Press Submit your work" in out
 
 

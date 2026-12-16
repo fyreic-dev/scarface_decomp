@@ -711,8 +711,10 @@ def check(path: Path, match: str = "", flags: str = "") -> tuple:
                                  known_names=known_names(b))
         r["flags"] = flags
         tried.append(flags)
+        if b == "pc":
+            MV.apply_pc_verdict(r, len(tb))
         best = _better(best, r)
-        if r.get("ok") and r.get("is_exact"):
+        if _verdict(r):
             break
     best["flags_tried"], best["flags_asked"] = tried, asked
     return _verdict(best), best, t, text
@@ -732,13 +734,15 @@ def _prepare(name: str, text: str, match: str, flags: str) -> tuple:
         sys.exit("The 2003 compiler is not installed here (python portal/scripts/setup_msvc71.py, see docs/CONTRIBUTING.md).")
     img = image(b)
     tb = img.read(va, int(t["size"]))
+    if b == "pc" and (not tb or len(tb) != int(t["size"])):
+        sys.exit(f"{name}: could not read all {t['size']} target bytes at 0x{va:08X}.")
     pick, fixed = selection(t, text, match, flags)
     return b, va, t, img, tb, pick, fixed or flags_for(t, tb), bool(fixed)
 
 
 def _better(best, r: dict) -> dict:
-    """The result a check keeps over its flag sets: the first, or a later one that compiles with more bytes."""
-    if best is None or (r.get("ok") and r.get("matched_bytes", 0) > best.get("matched_bytes", -1)):
+    """A verified result wins even if an unchecked address gave a previous flag set the same score."""
+    if best is None or _verdict(r) or (r.get("ok") and r.get("matched_bytes", 0) > best.get("matched_bytes", -1)):
         return r
     return best
 
@@ -783,8 +787,10 @@ def check_many(items, match: str = "", flags: str = "", jobs: int = 2) -> list:
                     r = dict(lost) if lost else MV._verify_compiled(cr, tb, pick, va, img, None, known_names(b))
                 r["flags"] = fl
                 row[11].append(fl)
+                if b == "pc":
+                    MV.apply_pc_verdict(r, len(tb))
                 row[10] = _better(row[10], r)
-                row.append(bool(r.get("ok") and r.get("is_exact")))
+                row.append(_verdict(r))
         step += 1
         still = []
         for row in live:
@@ -818,6 +824,8 @@ def report(r: dict) -> None:
     print(f"flags    : {flags_line(r)}")
     print(f"result   : {r['matched_bytes']}/{r['total_bytes']} bytes | addresses checked {r['reloc_checked']}, "
           f"unchecked {r['reloc_unverified']}")
+    if r.get("verification_error"):
+        print("  - " + r["verification_error"])
     aligned = r["total_bytes"] - r["matched_bytes"] <= 4 * len(r.get("reloc_mismatch") or [])
     for line in (r.get("notes") or []) + ((r.get("reloc_mismatch") or []) if aligned else []) + \
             ["hard-coded address: " + x for x in r.get("hardcoded_addresses") or []]:

@@ -152,7 +152,7 @@ class H:
 
 def test_only_a_signed_in_maintainer_can_import(S, portal, monkeypatch):
     started = []
-    monkeypatch.setattr(S, "start_github_import", lambda user: started.append(user) or {"ok": True, "started": True})
+    monkeypatch.setattr(S, "start_github_import", lambda user, report: started.append((user, report)) or {"ok": True, "started": True})
     h = H("Bob")
     S.Handler.post_github_import(h, {"user": "Bob", "pin": "1234"})
     assert h.answers[-1] == ({"ok": False, "error": "Only maintainers can import submissions."}, 403)
@@ -161,7 +161,9 @@ def test_only_a_signed_in_maintainer_can_import(S, portal, monkeypatch):
     assert h.answers[-1][1] == 403
     assert not started
     S.Handler.post_github_import(h, {"user": "Maint", "pin": "1234"})       # the page's own session: no new PIN
-    assert h.answers[-1] == ({"ok": True, "started": True}, 200) and started == ["Maint"]
+    assert h.answers[-1] == ({"ok": True, "started": True}, 200) and started == [("Maint", False)]
+    S.Handler.post_github_import(h, {"pin": "1234", "report": True})
+    assert started[-1] == ("Maint", True)
 
 
 def test_no_import_while_the_portal_updates_itself_and_no_update_while_importing(S, portal, monkeypatch):
@@ -196,26 +198,52 @@ def test_import_compiles_comments_closes_and_skips_what_was_reported(S, portal, 
     imported = []
     real = S.import_submission
     monkeypatch.setattr(S, "import_submission", lambda b, user: imported.append(user) or real(b, user))
-    st = S.github_import("Maint")
+    st = S.github_import("Maint", report=True)
     assert not st["running"] and not st["error"] and st["added"] == 1 and imported == ["Maint"]
     assert reg["entries"][S.task_key(c)]["verified_by"] == "Cy" and S.task_key(d) not in reg["entries"]
     r401, r402, r403 = st["results"]
     f = r401["files"][0]
-    assert (f["status"], f["added"], f["already"], f["failed"], f.get("commented")) == ("imported", 1, 1, 1, True)
-    assert r401["closed"] and r402["files"][0]["status"] == "done" and not r402["closed"]
+    assert (f["status"], f["added"], f["already"], f["failed"], f["finished"]) == ("imported", 1, 1, 1, False)
+    assert f["failures"][0]["symbol"] == "sub_00004000" and f["failures"][0]["reason"]
+    assert not gh.writes and not r401["closed"] and r402["files"][0]["status"] == "done" and not r402["closed"]
     assert r403["files"][0]["status"] == "bad" and not r403["closed"]        # a person looks at that one
+    # Retry the corrected file. Preserve Cy's successful contribution from the first run.
+    new = bundle(S, {S.task_key(c): {"code": "good c"}, S.task_key(d): {"code": "good d"}})
+    gh.files[url(1)] = new
+    S.GH_IMPORT.clear()
+    assert S.github_import("Maint", report=True)["results"][0]["closed"]
+    assert reg["entries"][S.task_key(c)]["verified_by"] == "Cy"
     (m1, p1, body), (m2, p2, close) = gh.writes
     assert (m1, p1) == ("POST", f"repos/{REPO}/issues/401/comments")
-    assert "**1** of 3 matches added" in body["body"] and "sub_00004000" in body["body"]
+    assert "**1** of 2 matches added" in body["body"] and "1 were already matched" in body["body"]
     assert body["body"].endswith(f"{II.MARK}{hashlib.sha256(new).hexdigest()} -->")
     assert (m2, p2, close["state"]) == ("PATCH", f"repos/{REPO}/issues/401", "closed")
 
 
-def test_without_a_github_sign_in_the_comment_is_given_to_paste(S, portal, monkeypatch):
+def test_refresh_requires_a_maintainer_and_returns_every_waiting_issue(S, portal, monkeypatch):
+    monkeypatch.setattr(S, "GH_WATCH", dict(S.GH_WATCH, checking=False))
+    monkeypatch.setattr(II, "github_token", lambda: "")
+    calls = []
+    monkeypatch.setattr(II, "waiting", lambda repo: calls.append(repo) or [{"number": i} for i in range(75)])
+    h = H("Bob")
+    S.Handler.post_github_refresh(h, {"pin": "1234"})
+    assert h.answers[-1][1] == 403 and not calls
+    h = H("Maint")
+    monkeypatch.setenv("SCARFACE_GITHUB_ISSUES", "off")
+    S.Handler.post_github_refresh(h, {"pin": "1234"})
+    assert h.answers[-1][0]["off"] and not calls
+    monkeypatch.setenv("SCARFACE_GITHUB_ISSUES", "on")
+    S.Handler.post_github_refresh(h, {"pin": "1234"})
+    out = h.answers[-1][0]
+    assert calls == [REPO] and out["waiting"] == len(out["issues"]) == 75 and out["ok"]
+
+
+@pytest.mark.parametrize("token", ["", "tok"])
+def test_local_import_never_posts_and_gives_the_comment_to_paste(S, portal, monkeypatch, token):
     reg, (a, c, d) = portal
     data = bundle(S, {S.task_key(c): {"code": "good c"}})
     gh = GitHub([issue(401, [url(1)])], {url(1): data})
-    use(monkeypatch, gh, token="")
+    use(monkeypatch, gh, token=token)
     st = S.github_import("Maint")
     f = st["results"][0]["files"][0]
     assert not st["can_comment"] and not gh.writes and not st["results"][0]["closed"]
@@ -230,7 +258,7 @@ def test_a_comment_github_refuses_is_kept_and_the_issue_stays_open(S, portal, mo
     def refuse(method, path, body, token):
         raise OSError("HTTP Error 403: Resource not accessible by integration")
     monkeypatch.setattr(II, "api_write", refuse)
-    r = S.github_import("Maint")["results"][0]
+    r = S.github_import("Maint", report=True)["results"][0]
     assert "didn't take the comment" in r["files"][0]["comment_error"] and r["files"][0]["comment"] and not r["closed"]
 
 

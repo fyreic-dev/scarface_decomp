@@ -172,7 +172,8 @@ def check_ps2(args) -> int:
 def check(args) -> int:
     if PO.is_ps2(args.bin):
         return check_ps2(args)
-    from msvc_verify import verify_submission, compiler_version, flag_options, slot_address_match, verify_line_options
+    from msvc_verify import (verify_submission, compiler_version, flag_options, slot_address_match,
+                             verify_line_options, apply_pc_verdict)
     from sf_binaries import BinaryImage, collect_call_targets, function_extent
     b = args.bin
     if not BINARIES[b].exists():
@@ -204,19 +205,21 @@ def check(args) -> int:
             return 2
         size = ext.size
     target = img.read(va, size)
-    if target is None:
-        print("Address is not backed by file data.")
+    if target is None or (b == "pc" and (not target or len(target) != size)):
+        print(f"Could not read all {size} target bytes at 0x{va:08X}.")
         return 2
     import names as NAMES
     known = NAMES.addresses(NAMES.load(ROOT / "reports" / "names.json"), b)
     # Flags given on the command line are used as they are; otherwise the usual sets are tried in turn.
-    options = [flags] if args.flags != DEFAULT_FLAGS else flag_options(b, flags, target)
+    options = [flags] if args.flags != DEFAULT_FLAGS else flag_options(b, flags, target, va=va)
     r = {}
     for flags in options:
         res = verify_submission(code, target, flags, match, fn_va=va, image=img, known_names=known,
                                 include_dirs=[ROOT / "reconstructed_src" / "include", ROOT / "reconstructed_src", Path(args.file).resolve().parent])
         res["flags"] = flags
-        if not r or (res.get("ok") and res.get("matched_bytes", 0) > r.get("matched_bytes", -1)):
+        if b == "pc":
+            apply_pc_verdict(res, size)
+        if not r or res.get("verified") or (res.get("ok") and res.get("matched_bytes", 0) > r.get("matched_bytes", -1)):
             r = res
         if res.get("ok") and res.get("is_exact"):
             break
@@ -228,6 +231,8 @@ def check(args) -> int:
     print(f"Function : {r['compiled_sym']} ({r['compiled_size']} bytes)")
     print(f"Result   : {r['matched_bytes']}/{r['total_bytes']} bytes ({r['match_percent']}%)"
           f" | relocations checked {r['reloc_checked']}, unchecked {r['reloc_unverified']}")
+    if r.get("verification_error"):
+        print("  - " + r["verification_error"])
     for line in r["notes"] + r["reloc_mismatch"]:
         print("  - " + line)
     for line in r["hardcoded_addresses"]:

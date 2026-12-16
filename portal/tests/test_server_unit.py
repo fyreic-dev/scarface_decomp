@@ -1005,7 +1005,7 @@ def test_an_import_picks_the_function_its_files_verify_line_names(S, monkeypatch
     monkeypatch.setattr(S, "queue_port", lambda *a, **k: 0)
     seen = []
     monkeypatch.setattr(S, "run_verify", lambda tv, code: seen.append(tv.get("match_substr")) or
-                        {"ok": True, "verified": True, "matched_bytes": 4, "total_bytes": 4, "flags": "/O2"})
+                        {"ok": True, "verified": True, "flags": "/O2", **S.MV.CompareResult(True, 4, 4, 4, []).as_dict()})
     code = "// bin: pc\n// va: 0x00401000\n// verify: python portal/verify.py x --match '??1Class_00401000@@UAE@XZ'\n\nint a;"
     st = S.import_submission({"format": S.SUBMISSION_FORMAT, "submitted_by": "Cy",
                               "entries": {"pc:0x00401000": {"code": code, "verified_by": "Cy"}}}, "Founder")
@@ -1119,7 +1119,7 @@ def test_run_verify_says_which_flag_set_won_and_which_were_tried(S, monkeypatch)
     monkeypatch.setattr(S, "known_names", lambda b: {})
     score = {g6: 4, g7: 6}
     monkeypatch.setattr(S.MV, "verify_submission", lambda code, tb, flags, *a, **k: {
-        "ok": True, "is_exact": score[flags] == 6, "matched_bytes": score[flags], "total_bytes": 6})
+        "ok": True, **S.MV.CompareResult(score[flags] == 6, score[flags], 6, 6, []).as_dict()})
     r = S.run_verify(t, "void f() {}")
     assert r["verified"] and r["flags"] == g7 and r["flags_tried"] == [g6, g7]
     score.update({g6: 5, g7: 3})                       # /G6 the better: kept, though /G7 was compiled after it

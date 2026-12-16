@@ -100,6 +100,13 @@ def verify_options(text: str) -> Dict[str, str]:
     return out
 
 
+def proposal_payload(fields: dict, code: str) -> dict:
+    """Identical verification options and credit whether submitted from the dashboard or the CLI."""
+    return {"id": task_id(fields), "cpp_code": code, "tool_used": fields.get("tool", "")[:120],
+            "what": fields.get("what", "")[:160], "what_how": fields.get("how", ""), "batch": True,
+            **verify_options(code)}
+
+
 def submit(base: str, user: str, pin: str, path: Path) -> Tuple[bool, str]:
     """Claims and verifies one proposal. (accepted, what happened)."""
     text = path.read_text(encoding="utf-8")
@@ -119,16 +126,14 @@ def submit(base: str, user: str, pin: str, path: Path) -> Tuple[bool, str]:
         if recorded_meanwhile(base, tid):
             return True, "already verified (as a look-alike of one sent just before)"
         return False, "couldn't claim it: " + str(claim.get("error"))
-    res = call(base, "/api/verify", {"user": user, "pin": pin, "id": tid, "cpp_code": code,
-                                     "tool_used": fields.get("tool", "")[:120], "what": fields.get("what", "")[:160],
-                                     "what_how": fields.get("how", ""), "batch": True,
-                                     **verify_options(text)})
+    res = call(base, "/api/verify", {"user": user, "pin": pin, **proposal_payload(fields, code)})
     if res.get("verified"):
         return True, f"verified, {res.get('total_bytes')} bytes"
     if recorded_meanwhile(base, tid):
         return True, "already verified (as a look-alike of one sent just before)"
     call(base, "/api/cancel", {"user": user, "pin": pin, "id": tid, "cpp_code": code})
-    return False, res.get("error") or res.get("compiler_error") or f"not a match: {res.get('matched_bytes')} of {res.get('total_bytes')} bytes"
+    return False, res.get("error") or res.get("compiler_error") or res.get("verification_error") or \
+        f"not a match: {res.get('matched_bytes')} of {res.get('total_bytes')} bytes"
 
 
 def revise(base: str, user: str, pin: str, path: Path) -> Tuple[bool, str]:
@@ -149,7 +154,7 @@ def revise(base: str, user: str, pin: str, path: Path) -> Tuple[bool, str]:
     if res.get("revised"):
         return True, "kept in place of the stored text"
     if res.get("ok") is False or not res.get("verified"):
-        return False, res.get("error") or res.get("compiler_error") or \
+        return False, res.get("error") or res.get("compiler_error") or res.get("verification_error") or \
             f"no longer matches: {res.get('matched_bytes')} of {res.get('total_bytes')} bytes"
     why = res.get("not_kept") or "not kept"
     # the same text, or a text that names no more than the stored one: nothing to gain, so the file can go

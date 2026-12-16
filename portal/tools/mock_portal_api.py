@@ -181,32 +181,36 @@ def gh_issues() -> list:
 
 def gh_submissions() -> dict:
     """What GET /api/github-submissions says: the waiting issues, and the import's progress. An import shows as
-    running for one poll, then finishes: each issue imported, commented on and closed with a GitHub sign-in,
-    or its comment given to paste without one."""
+    running for one poll, then finishes. Rejected files leave the issue open without a comment."""
     if GH_IMPORT.get("running"):
         if GH_IMPORT.get("polls", 0) > 0:
             GH_IMPORT.update(running=False, phase="", issues_done=GH_IMPORT["issues_total"])
-            CONFIG["gh_waiting"] = 0
+            if not CONFIG.get("gh_rejected") and GH_IMPORT.get("can_comment"):
+                CONFIG["gh_waiting"] = 0
         else:
             GH_IMPORT["polls"] = 1
     off = CONFIG.get("gh_waiting") is None
-    return {"ok": True, "available": not off, "waiting": len(gh_issues()), "issues": gh_issues(), "checked": 1.0,
+    return {"ok": True, "available": not off, "waiting": len(gh_issues()), "issues": gh_issues(), "checked": time.time(),
             "checking": False, "can_comment": bool(CONFIG.get("gh_token")), "off": False,
             "repo": "example-org/scarface_decomp", "import": dict(GH_IMPORT)}
 
 
-def gh_start_import(user: str) -> dict:
-    token = bool(CONFIG.get("gh_token"))
+def gh_start_import(user: str, report: bool) -> dict:
+    token = report and bool(CONFIG.get("gh_token"))
+    rejected = bool(CONFIG.get("gh_rejected"))
     results = []
     for i in gh_issues():
         f = {"name": "scarface-submission.json", "status": "imported", "submitted_by": i["user"], "matches": 3,
-             "added": 2, "already": 0, "failed": 1}
+             "added": 2, "already": 1, "failed": 0, "finished": True, "failures": []}
         body = f"Imported with `portal/scripts/import_issues.py`\n\n<!-- import_issues.py sha256={'0' * 64} -->"
-        if token:
+        if rejected:
+            f.update(already=0, failed=1, finished=False, error="One function did not match.",
+                     failures=[{"symbol": "core::Bad", "reason": "4 of 12 bytes match"}])
+        elif token:
             f["commented"] = True
         else:
             f["comment"] = body
-        results.append(dict(i, files=[f], closed=token, close_error=""))
+        results.append(dict(i, files=[f], closed=token and not rejected, close_error=""))
     GH_IMPORT.clear()
     GH_IMPORT.update(running=True, by=user, phase="Compiling 3 functions from Alice0 (#400)", issues_total=len(results),
                      issues_done=0, issue=400, added=2 * len(results), results=results, error="", can_comment=token,
@@ -673,6 +677,7 @@ class Handler(BaseHTTPRequestHandler):
                 CONFIG["update"] = str(body.get("update") or "current")      # current, behind or restart
                 CONFIG["gh_waiting"] = body.get("gh_waiting")       # None: GitHub not answering
                 CONFIG["gh_token"] = bool(body.get("gh_token"))
+                CONFIG["gh_rejected"] = bool(body.get("gh_rejected"))
                 GH_IMPORT.clear(); GH_IMPORT.update(running=False)
                 CONFIG["gf_missing"] = bool(body.get("gf_missing"))
                 CONFIG["gf_interrupted"] = bool(body.get("gf_interrupted"))
@@ -933,14 +938,16 @@ class Handler(BaseHTTPRequestHandler):
             IMPORT.update(running=False, total=len(entries), done=len(entries), added=max(0, len(entries) - 1),
                           already=0, failed=[{"symbol": "core::Bad", "reason": "4 of 12 bytes match"}] if entries else [], error="")
             return self._json({"ok": True, "started": True, "total": len(entries)})
-        if u.path == "/api/github-import":
+        if u.path in ("/api/github-import", "/api/github-refresh"):
             user, err = auth(body)
             if err or user != "Founder":
                 return self._json({"ok": False, "error": err or "Only maintainers can import submissions."}, 403)
             with LOCK:
+                if u.path == "/api/github-refresh":
+                    return self._json(gh_submissions())
                 if GH_IMPORT.get("running"):
                     return self._json({"ok": False, "error": "A submission is already being imported."}, 409)
-                return self._json(gh_start_import(user))
+                return self._json(gh_start_import(user, body.get("report") is True))
         if u.path == "/api/git-sync":
             user, err = auth(body)
             return self._json({"ok": not err, "message": "Pushed 0 files.", "error": err})

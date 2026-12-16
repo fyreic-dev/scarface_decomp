@@ -169,7 +169,7 @@ def test_selected_bundle_goes_to_portal_and_reports_results(github, monkeypatch,
     monkeypatch.setattr(II, "comment", lambda repo, n, msg: posted.append((n, msg)) or True)
     assert II.main(["--pr", "123", "--import", "--sha256", SHA, "--comment"]) == int(outcome != "accepted")
     assert sent == [BUNDLE]
-    if outcome in ("incomplete", "error"):
+    if outcome != "accepted":
         assert not posted
         return
     assert len(posted) == 1 and posted[0][0] == 123

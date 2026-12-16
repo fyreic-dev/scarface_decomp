@@ -171,21 +171,38 @@ use **Import a submission** in your main clone. The portal recompiles each funct
 author and lists any failures. Publish from that clone. If a push failed after the commit, fix Git access
 and choose **Publish to GitHub** again.
 
-For a folder of prepared proposals, start the maintainer portal and run
-`python portal/scripts/submit_matches.py --keep --publish`. The script leaves the files in place, skips
-verified functions and asks for confirmation before publishing. Review the pending count, which includes
-earlier work. Press Enter to keep everything local. Failed proposals stay available for another try.
+### Working from the dashboard
 
-Submissions posted as GitHub issues ("Submission: ..." with the file attached) can be imported all at once.
-Signed in as a maintainer, the portal's dashboard says how many are waiting on GitHub (checked when the page
-opens and every ten minutes; hidden when GitHub can't be reached) and its **Import** button imports them all in
-the background, with progress, without asking for the PIN again. With a GitHub sign-in on that computer
-(`gh auth login`, or `GITHUB_TOKEN`) it then comments on each issue with what was added and closes it; without
-one it shows each comment for you to paste. It doesn't run while the portal is updating itself. The same from the
-command line: `python portal/scripts/import_issues.py` lists them and what is in each (nothing changes), and with the portal
-running `python portal/scripts/import_issues.py --import --comment` imports each file through the same route as
-the button, then says on each issue what was added and what was not. A file it has commented on is skipped
-next time. It does not push: press Submit your work afterwards, as after the button.
+**My matches** shows your credits across builds, the PC subtotal and your new matches awaiting
+publication. Search by name or address. The sidebar's pending count also includes other people's
+imports, names, descriptions and revisions on this computer.
+
+On a personal portal bound to `127.0.0.1`, you can set `SCARFACE_DEFAULT_HANDLE` to prefill the
+editable name field. Sign in normally. To verify your own prepared proposals, set
+`SCARFACE_READY_FOLDER` to the absolute path of a folder containing trusted `pc_XXXXXXXX.cpp` files
+before starting the portal. Use the same headers as `portal/scripts/submit_matches.py`.
+**Verify proposals** claims each function in turn and compiles the file on disk. The portal checks
+the full function length, bytes and references. It skips recorded functions, leaves the files intact
+and shows failed checks for retry. Stop after any file. Publishing is a separate action.
+
+For terminal use, `python portal/scripts/submit_matches.py --keep --publish` asks before publishing.
+Review the pending count, which includes earlier work. Press Enter to keep everything local.
+
+### Reviewing GitHub submissions
+
+The maintainer dashboard checks open submission issues on startup and every ten minutes. Use
+**Refresh** to check again. **Verify & import** reads attached files oldest issue first. The portal
+recompiles new functions, keeps their contributors' credit and skips already recorded addresses.
+
+- **Verify locally** leaves the issues open and provides comments you can paste after review.
+- **Verify & report on GitHub** is available with a GitHub sign-in on this computer. It posts results
+  and closes fully accepted issues. If any function fails, the file stays available for retry.
+  Review **Last results** for details. Successful matches stay saved locally.
+- **Submit your work** publishes the saved changes. Neither verification option pushes them.
+
+Run `python portal/scripts/import_issues.py` to preview files in a terminal. With the portal running,
+add `--import --comment` to import and comment on completed files. A fingerprint in the comment
+lets future imports skip the file.
 
 **Announcing new matches on Discord** (maintainers): after each push, the portal can post the new matches,
 the progress and three good first functions to a Discord channel. In Discord, open *Server Settings >

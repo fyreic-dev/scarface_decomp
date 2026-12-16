@@ -1,8 +1,8 @@
 ﻿# Verification methodology
 
-This is the exact procedure behind every `VERIFIED` count in this project. The portal
-(`portal/decomp_portal_server.py`), the command-line checker (`portal/verify.py`) and the bulk re-verifier
-(`portal/scripts/reverify_all.py`) all call the same code in `portal/tools/msvc_verify.py`, so they cannot disagree.
+The portal, `portal/verify.py` and `portal/agent.py` use the same PC acceptance checks in
+`portal/tools/msvc_verify.py`. Section 4 covers new submissions and revisions. Section 6 explains
+how to read the historical registry and the bulk re-verification report.
 
 ## 1. Target binaries
 
@@ -130,7 +130,9 @@ their class and slot (`content::Stats::vfunc_03`); other functions are `sub_<add
 
 ## 4. The rule for VERIFIED
 
-A submission counts only if all of the following hold:
+The portal compiles PC submissions locally, including imported matches, revisions and automatic
+look-alikes. It compares each function against the target at its own address. A score of 100% alone
+does not qualify. A PC submission counts only if all of the following hold.
 
 1. **It compiles** with the compiler and flags above.
 2. **The right function is compared.** The target is chosen by its decorated name
@@ -140,9 +142,12 @@ A submission counts only if all of the following hold:
    by the compiler under the name of the method it jumps to (`?method@Class@@W3AEXXZ`), never under its
    own vtable slot. When no emitted function carries the target's name and exactly one is such a thunk,
    that thunk is compared.
-3. **Same length.** The compiled function is exactly as long as the original.
-4. **Same bytes.** Every byte matches, except the 4-byte fields the linker fills in (COFF relocations).
-5. **Relocations are checked wherever possible:**
+3. **Same length.** The task size, bytes read, bytes compared and compiled length must agree.
+   If the comparison identifies a trailing `int3` as padding and excludes it from the score, check
+   the function boundary before submitting. The shorter comparison cannot verify the full task.
+4. **Same bytes.** Every ordinary byte must equal the original. For the four-byte fields filled in by
+   the linker, the verifier checks what would be written at the original address.
+5. **Every relocation in the function must be resolved.** The verifier uses the following evidence.
    * a reference into the same function must point at the same offset as in the original;
    * data defined in the submission (constants, vtables, string literals) must have the same bytes as
      the data the original points at; pointer slots inside that data are skipped because the linker
@@ -196,8 +201,10 @@ A submission counts only if all of the following hold:
      folded several identical functions into that one;
    * one external symbol must mean one address throughout the function.
 
-   References that cannot be checked (an ordinary external such as `operator delete`) are counted and
-   shown as "N external relocation(s) unchecked".
+   An unresolved reference blocks verification even when every other byte matches. Use an address
+   name such as `sub_00412340` or `DAT_00439DA4`, or a name tied to that address in `reports/names.json`.
+   The portal returns `verified: false` and explains the failure in `verification_error`. A failed
+   revision leaves the previous function and its credit intact.
 6. **No hard-coded 2006 addresses.** A number that is an address inside the original image, with no
    relocation, blocks VERIFIED even when the bytes match. Name it instead:
 
@@ -215,7 +222,7 @@ A submission counts only if all of the following hold:
 
 | Status | Meaning |
 | :--- | :--- |
-| `VERIFIED` | all rules above hold |
+| `VERIFIED` | passed the bulk comparison, subject to the historical limitations in section 6 |
 | `MATCH_HARDCODED_ADDR` | bytes match, but a 2006 address is written as a number |
 | `MISMATCH` | compiled, but length, bytes or a relocation differ |
 | `POLICY` | uses a construct that is not allowed |
@@ -315,10 +322,15 @@ posting and failure exits) are kept as a numbered list in [cleanroom/IDIOMS.md](
 ## 6. Re-verification
 
 `portal/scripts/reverify_all.py` compiles every claim in `reconstructed_src/` (hand-written files and the
-`imported/` sweep files) plus every portal-verified entry in the registry, applies the rule above, and
+`imported/` sweep files) plus every portal-verified entry in the registry, compares the results and
 rewrites `reports/verified_registry.json`, `reports/reverify_report.md` and the generated files
 (`Original_Binary_Order_*.cpp`, `pc/`, `xbox/`). Run it after changing a header, the verifier or the
 binaries. A function that stops matching drops out of the count.
+
+The bulk checker retains its historical scoring rules. An entry marked `VERIFIED` there can still
+carry an unchecked-relocation note or use a comparison that excluded trailing padding. To check a
+PC submission under the current rules, run `python portal/agent.py check path/to/file.cpp` on its
+work file, or use the portal. A fresh check alone does not rewrite historical matches.
 
 ## 7. What this does not show
 
@@ -328,9 +340,8 @@ binaries. A function that stops matching drops out of the count.
   `reports/progress.json` reports "readable" separately from "verified".
 * **Nothing is linked or run.** Each function is proven against the original bytes on its own. No
   matched code is linked into a program, and no test calls a matched function and checks its result.
-* **Unchecked externals exist.** A reference to an ordinary external that none of the checks above
-  covers (`operator delete`, a function called by a name `reports/names.json` does not have) is counted
-  and reported, not proven. `portal/agent.py check` prints `MATCH` only when there are none.
+* **Historical entries may have unchecked externals.** An address that the checker cannot resolve
+  appears in the relocation count. New PC matches and revisions require that count to be zero.
 * **Function boundaries are not all settled** (section 3).
 * **The reference is the original program.** A matching decompilation reads the binary, so it is not
   a clean-room reimplementation; see [CLEAN_ROOM.md](CLEAN_ROOM.md) for what that term covers here.
