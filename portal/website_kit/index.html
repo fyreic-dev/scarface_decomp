@@ -156,6 +156,7 @@
     .sd-body p { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; }
     .sd-body p + p, .sd-body p + ul, .sd-body ul + p { margin-top: 10px; }
     .sd-body p.small { font-size: 0.86rem; color: var(--muted); }
+    .sd-body code { overflow-wrap: anywhere; }
     .sd-body ul { margin-left: 18px; font-size: 0.86rem; color: var(--muted); max-height: 180px; overflow-y: auto; }
     .sd-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; margin-top: 20px; }
     .sd-actions a.btn { text-decoration: none; }
@@ -1114,6 +1115,7 @@
                 <button type="button" class="btn-sm" onclick="switchView('leaderboard')">Leaderboard</button>
               </div>
               <div id="dashboard-leaderboard-preview"></div>
+              <p class="card-sub">Includes matches saved on this computer. The website shows published credits.</p>
             </div>
           </div>
         </section>
@@ -1650,7 +1652,8 @@
         <section id="view-leaderboard" class="view-pane" aria-label="Leaderboard and audit log">
           <div class="split-2 reverse">
             <div class="card">
-              <div class="card-hdr"><h2 class="card-title">Leaderboard</h2><span class="hdr-note">Verified functions</span></div>
+              <div class="card-hdr"><h2 class="card-title">Leaderboard</h2><span class="hdr-note">Local totals</span></div>
+              <p class="card-sub">Includes unpublished matches. Update from GitHub to bring in new credits and corrections.</p>
               <div id="leaderboard-list"></div>
             </div>
             <div class="card">
@@ -2236,6 +2239,7 @@
     if (s.pending !== undefined) STATE.pending = s.pending;
     STATE.porting = Number(s.porting) || 0;
     if (Array.isArray(s.maintainers)) STATE.maintainers = s.maintainers;
+    STATE.export_available = s.export_available === true;
     if (s.update) renderUpdate(s.update);
     updateSubmitUI();
   }
@@ -4459,7 +4463,7 @@
     const n = Number(STATE.pending) || 0;
     const note = $('submit-note');
     if (!note) return;
-    note.textContent = n ? matchesText(n) + ' to submit' : (STATE.pending === undefined ? 'Press when you\'re done for now' : 'Everything is on GitHub');
+    note.textContent = n ? fmtInt(n) + ' pending change' + (n === 1 ? '' : 's') : (STATE.pending === undefined ? 'Press when you\'re done for now' : 'No pending changes');
     // Each match is tried on the functions with the same code, in the background: that is why the count can
     // keep rising after a batch has finished.
     const left = Number(STATE.porting) || 0;
@@ -4468,7 +4472,7 @@
     if (more) more.textContent = left ? ' The portal is still trying your matches on ' + fmtInt(left) + ' look-alike function' + (left === 1 ? '' : 's') + ', so this number can keep rising by itself.' : '';
     note.classList.toggle('has-work', n > 0);
     $('submit-strip').hidden = n === 0;
-    $('submit-strip-count').textContent = matchesText(n);
+    $('submit-strip-count').textContent = fmtInt(n) + ' local change' + (n === 1 ? '' : 's');
     $('submit-strip-verb').textContent = n === 1 ? 'is' : 'are';
     $('btn-import').hidden = !isMaintainer();
     watchGithubSubmissions();
@@ -6609,7 +6613,7 @@
 
   function repoBase() { return String(STATE.repo_url || 'https://github.com/scarface-decomp/scarface_decomp').replace(/\/+$/, ''); }
 
-  async function submitWork() {
+  function submitWork() {
     const btn = $('btn-git-sync');
     if (btn.disabled) return;
     if (!session.signedIn) {
@@ -6618,14 +6622,82 @@
       $('contrib-name').focus();
       return;
     }
-    const maint = isMaintainer();
+    if (!isMaintainer()) return sendSubmission(false);
+    const count = Number(STATE.pending);
+    const pending = Number.isFinite(count)
+      ? fmtInt(count) + ' pending change' + (count === 1 ? '' : 's') + ' on this computer.'
+      : 'Pending changes are saved on this computer.';
+    const body = [
+      'Signed in as ' + session.user + ' (maintainer). ' + pending,
+      'Publish to GitHub sends the saved changes directly to the project. No issue is needed.'
+    ];
+    const actions = [{ label: 'Cancel' }];
+    if (STATE.export_available === true) {
+      body.push('Download JSON saves a local copy. The changes stay pending until published.');
+      actions.push({ label: 'Download JSON', onClick: () => sendSubmission(true) });
+    }
+    actions.push({ label: 'Publish to GitHub', primary: true, onClick: () => sendSubmission(false) });
+    showDialog('Submit your work', body, actions);
+  }
+
+  function showSubmissionFile(data, localCopy) {
+    const bundle = data.bundle;
+    downloadJson(data.filename, bundle);
+    const count = (key) => Object.keys(bundle[key] || {}).length;
+    const parts = [];
+    if (count('entries')) parts.push(matchesText(count('entries')));
+    for (const key of ['descriptions', 'names', 'revisions']) {
+      const n = count(key);
+      if (n) parts.push(fmtInt(n) + ' ' + (n === 1 ? key.slice(0, -1) : key));
+    }
+    const summary = parts.join(', ');
+    const file = el('p');
+    file.append('Find ', el('code', data.filename), ' in Downloads.');
+    if (localCopy) {
+      showDialog('Local copy prepared', [summary, file,
+        'Nothing was published. Your changes are still saved on this computer. Use Publish to GitHub when ready.']);
+      return;
+    }
+    const title = 'Submission: ' + summary + ' from ' + (bundle.submitted_by || session.user);
+    const query = new URLSearchParams({ title, template: '01-submit-matches.yml' });
+    const alternatives = el('p', 'Send each file once. You can also share it in #help on Discord.', 'small');
+    if (parts.length === 1 && count('entries')) {
+      const guide = el('a', 'Automated batch PR guide');
+      guide.href = repoBase() + '/blob/main/docs/CONTRIBUTING.md#automated-pc-batches';
+      guide.target = '_blank';
+      guide.rel = 'noopener noreferrer';
+      alternatives.append(' ', guide);
+    }
+    showDialog('Your work is ready to send', [
+      summary + ' saved locally. Nothing has been sent yet.',
+      file,
+      'Open a new GitHub issue, keep the filled-in title and attach the JSON under “Portal submission”. Wait for the upload to finish, then create the issue.',
+      'A maintainer will verify your work and credit accepted changes under your name. Your work stays on this computer.',
+      alternatives
+    ], [
+      { label: 'New GitHub issue', href: repoBase() + '/issues/new?' + query, primary: true, keepOpen: true },
+      { label: 'Open Discord', href: DISCORD_URL, keepOpen: true },
+      { label: 'Done' }
+    ]);
+  }
+
+  async function sendSubmission(exportOnly) {
+    const btn = $('btn-git-sync');
+    if (btn.disabled || !session.signedIn) return;
+    // A server predating explicit exports can push on /api/submit. Never retry a download there.
+    if (exportOnly && STATE.export_available !== true) return;
     btn.disabled = true;
-    btn.textContent = maint ? 'Sending to GitHub…' : 'Preparing your file…';
+    btn.textContent = !exportOnly && isMaintainer() ? 'Sending to GitHub…' : 'Preparing your file…';
     try {
-      const data = await postJson('/api/submit', creds());
+      const data = exportOnly
+        ? await postJson('/api/export-submission', Object.assign({ export_only: true }, creds()))
+        : await postJson('/api/submit', creds());
       if (data.pending !== undefined) { STATE.pending = data.pending; updateSubmitUI(); }
       if (!data.ok) {
-        showDialog('Not sent yet', [data.error || 'Something went wrong. Your matches are still saved on this computer.']);
+        const actions = !exportOnly && data.can_export && isMaintainer() && STATE.export_available === true
+          ? [{ label: 'Close' }, { label: 'Download JSON', primary: true, onClick: () => sendSubmission(true) }]
+          : undefined;
+        showDialog('Not sent yet', [data.error || 'Something went wrong. Your matches are still saved on this computer.'], actions);
         return;
       }
       if (data.mode === 'nothing') { toast(data.message || 'Everything you matched is already on GitHub.', 'ok'); return; }
@@ -6635,20 +6707,7 @@
         refreshSideState();
         return;
       }
-      downloadJson(data.filename, data.bundle);
-      const p1 = el('p');
-      p1.append('Your ' + matchesText(data.count) + (data.count === 1 ? ' was' : ' were') + ' saved as ', el('code', data.filename), ' in your Downloads folder.');
-      const title = encodeURIComponent('Submission: ' + matchesText(data.count) + ' from ' + session.user);
-      const text = encodeURIComponent('Attach the file ' + data.filename + ' here (drag it into this box).');
-      showDialog('Your work is ready to send', [
-        p1,
-        'To add it to the project, post that file in the Discord (#help) or attach it to a new GitHub issue. A maintainer compiles every function again with the same compiler and adds it under your name.',
-        el('p', 'Your matches also stay saved on this computer, so closing the portal never loses them. You can submit again at any time; anything already on GitHub is left out.', 'small'),
-      ], [
-        { label: 'Open the Discord', href: DISCORD_URL, primary: true },
-        { label: 'New GitHub issue', href: repoBase() + '/issues/new?title=' + title + '&body=' + text },
-        { label: 'Done' },
-      ]);
+      showSubmissionFile(data, exportOnly);
     } catch (e) {
       showDialog('Not sent yet', ['Error: ' + e.message + '. Your matches are still saved on this computer.']);
     } finally {

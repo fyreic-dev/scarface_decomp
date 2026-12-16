@@ -41,7 +41,8 @@ sys.path.insert(0, str(PORTAL / "tools"))
 import registry_store as RS  # noqa: E402  (the live registry plus the archive)
 
 from msvc_verify import (CoffObject, compare_function, compile_cpp, compiler_build,  # noqa: E402
-                         compiler_version, decorated_hint, find_msvc71_bin, flag_options, select_function)
+                         compiler_version, decorated_hint, find_msvc71_bin, flag_options, is_slot_address_match,
+                         select_function)
 from sf_binaries import BinaryImage, collect_call_targets, function_extent  # noqa: E402
 from queue_builder import PC_PLAINTEXT, pc_range  # noqa: E402
 from registry_outputs import write_outputs  # noqa: E402
@@ -337,7 +338,8 @@ def known_names(version: str) -> Dict[str, int]:
 def judge(c: Claim, target: bytes, obj: bytes, flags: str, img) -> Tuple[str, int, str]:
     coff = CoffObject(obj)
     best: Optional[Tuple[str, int, str]] = None
-    for alt in (c.match or "").split("|"):
+    choices = [c.match] if is_slot_address_match(c.match) else (c.match or "").split("|")
+    for alt in choices:
         res = judge_one(coff, alt, target, c.va, img, known_names(c.bin))
         if best is None or STATUS_ORDER.index(res[0]) < STATUS_ORDER.index(best[0]) or \
                 (res[0] == best[0] and res[1] > best[1]):

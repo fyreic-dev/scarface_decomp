@@ -44,6 +44,23 @@ def test_saved_file_for_an_entry(S):
     assert RO.entry_path({"bin": "nope", "symbol": "x"}) == ""
 
 
+def test_maintainer_download_never_pushes_and_still_requires_login(S, monkeypatch):
+    h = S.Handler.__new__(S.Handler)
+    answers = []
+    h._json = answers.append
+    h._auth = lambda b: b.get("user")
+    monkeypatch.setattr(S, "MAINTAINERS", {"Owner"})
+    monkeypatch.setattr(S, "make_submission", lambda user: {"submitted_by": user, "count": 1})
+    monkeypatch.setattr(S, "git_sync", lambda user: pytest.fail("unexpected publish"))
+    h.post_export({})
+    assert not answers
+    h.post_export({"user": "Owner"})
+    h.post_submit({"user": "Owner", "export_only": True})
+    h.post_submit({"user": "Other"})
+    assert [a["mode"] for a in answers] == ["file", "file", "file"]
+    assert [a["bundle"]["submitted_by"] for a in answers] == ["Owner", "Owner", "Other"]
+
+
 class _Img:
     """Just enough of BinaryImage: bytes at addresses."""
     def __init__(self, blobs):

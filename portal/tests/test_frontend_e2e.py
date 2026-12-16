@@ -9,6 +9,7 @@ import threading
 import time
 import urllib.request
 from http.server import ThreadingHTTPServer
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
@@ -710,25 +711,108 @@ def test_submit_your_work_gives_contributors_a_file(page):
     _match_one(page)
     assert "Submit your work" in page.text_content("#verify-status")
     page.wait_for_selector("#submit-strip", state="visible")
-    assert "1 new match" in page.text_content("#submit-strip") and "1 new match" in page.text_content("#submit-note")
+    assert "1 local change" in page.text_content("#submit-strip") and "1 pending change" in page.text_content("#submit-note")
     with page.expect_download() as dl:
         page.click("#submit-strip button")
     assert dl.value.suggested_filename == "scarface-submission-Tester.json"
     page.wait_for_selector("#submit-dialog[open]")
     body = page.text_content("#submit-dialog")
-    assert "ready to send" in body and "Downloads" in body and "under your name" in body and "never loses" in body
+    assert "ready to send" in body and "Downloads" in body and "under your name" in body
+    assert "Nothing has been sent" in body and "attach the JSON" in body and dl.value.suggested_filename in body
     hrefs = page.eval_on_selector_all("#sd-actions a", "els => els.map(e => e.href)")
-    assert any("discord.gg" in h for h in hrefs) and any("/issues/new?title=" in h for h in hrefs)
+    assert any("discord.gg" in h for h in hrefs)
+    issue = urlsplit(page.get_attribute("#sd-actions a.primary", "href"))
+    assert issue.path == "/example-org/scarface_decomp/issues/new"
+    assert parse_qs(issue.query) == {"title": ["Submission: 1 new match from Tester"],
+                                    "template": ["01-submit-matches.yml"]}
+    assert page.is_visible('#sd-body a[href$="#automated-pc-batches"]')
     page.click("#sd-actions button")
     page.wait_for_selector("#submit-dialog[open]", state="detached")
+
+
+def test_submission_issue_title_counts_each_kind_of_change(page):
+    sign_in(page)
+    bundle = {"entries": {"x": {}}, "descriptions": {"y": {}}, "names": {"u": {}, "v": {}},
+              "submitted_by": "Alice & Bob"}
+    page.route("**/api/submit", lambda r: r.fulfill(json={"ok": True, "mode": "file", "count": 4,
+                                                        "filename": "batch.json", "bundle": bundle}))
+    with page.expect_download():
+        page.click("#btn-git-sync")
+    page.wait_for_selector("#submit-dialog[open]")
+    issue = urlsplit(page.get_attribute("#sd-actions a.primary", "href"))
+    assert parse_qs(issue.query)["title"] == ["Submission: 1 new match, 1 description, 2 names from Alice & Bob"]
+    assert not page.is_visible('#sd-body a[href$="#automated-pc-batches"]')   # mixed exports use an issue
+
+
+def test_maintainer_can_cancel_or_download_without_publishing(page):
+    sign_in(page, user="Founder")
+    _match_one(page)
+    page.wait_for_selector("#submit-strip", state="visible")
+    page.click("#btn-git-sync")
+    page.click("#sd-actions button:has-text('Cancel')")
+    assert not calls("/api/submit") and not calls("/api/export-submission")
+    page.click("#submit-strip button")
+    with page.expect_download() as dl:
+        page.click("#sd-actions button:has-text('Download JSON')")
+    assert dl.value.suggested_filename == "scarface-submission-Founder.json"
+    page.wait_for_selector("#sd-title:has-text('Local copy prepared')")
+    assert "Nothing was published" in page.text_content("#sd-body")
+    assert not page.query_selector("#sd-actions a")
+    assert calls("/api/export-submission")[0][1]["export_only"] is True
+    assert not calls("/api/submit")
+    assert page.is_visible("#submit-strip")
+
+
+def test_unsafe_branch_offers_explicit_export_without_retrying_publish(page):
+    sign_in(page, user="Founder")
+    _match_one(page)
+    attempts = []
+
+    def blocked(route):
+        attempts.append(1)
+        route.fulfill(status=409, json={"ok": False, "error": "This branch cannot publish.", "can_export": True})
+
+    page.route("**/api/submit", blocked)
+    page.click("#btn-git-sync")
+    page.click("#sd-actions button:has-text('Publish to GitHub')")
+    page.wait_for_selector("#sd-title:has-text('Not sent yet')")
+    assert "This branch cannot publish" in page.text_content("#sd-body")
+    assert not calls("/api/export-submission")
+    with page.expect_download():
+        page.click("#sd-actions button:has-text('Download JSON')")
+    assert attempts == [1] and len(calls("/api/export-submission")) == 1
+
+
+def test_old_portal_never_offers_export_to_maintainers(page):
+    def older(route):
+        state = route.fetch().json()
+        state.pop("export_available", None)
+        route.fulfill(json=state)
+
+    page.route("**/api/state", older)
+    page.reload()
+    wait_until_loaded(page)
+    sign_in(page, user="Founder")
+    page.wait_for_selector("#btn-import", state="visible")
+    page.click("#btn-git-sync")
+    assert page.is_visible("#sd-actions button:has-text('Publish to GitHub')")
+    assert not page.is_visible("#sd-actions button:has-text('Download JSON')")
+    assert not calls("/api/submit") and not calls("/api/export-submission")
 
 
 def test_maintainers_push_and_import(page, tmp_path):
     sign_in(page, user="Founder")
     page.wait_for_selector("#btn-import", state="visible")
     _match_one(page)
+    page.wait_for_selector("#submit-strip", state="visible")
     page.click("#btn-git-sync")
     page.wait_for_selector("#submit-dialog[open]")
+    body = page.text_content("#sd-body")
+    assert "Founder (maintainer)" in body and "1 pending change" in body and "No issue is needed" in body
+    assert not calls("/api/submit")
+    page.click("#sd-actions button:has-text('Publish to GitHub')")
+    page.wait_for_selector("#sd-title:has-text('Sent to GitHub')")
+    assert len(calls("/api/submit")) == 1 and not calls("/api/export-submission")
     assert "Sent to GitHub" in page.text_content("#sd-title")
     page.click("#sd-actions button")
 

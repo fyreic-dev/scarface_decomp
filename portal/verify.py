@@ -172,7 +172,7 @@ def check_ps2(args) -> int:
 def check(args) -> int:
     if PO.is_ps2(args.bin):
         return check_ps2(args)
-    from msvc_verify import verify_submission, compiler_version, flag_options
+    from msvc_verify import verify_submission, compiler_version, flag_options, slot_address_match, verify_line_options
     from sf_binaries import BinaryImage, collect_call_targets, function_extent
     b = args.bin
     if not BINARIES[b].exists():
@@ -187,12 +187,14 @@ def check(args) -> int:
     va = int(args.va, 16)
     size = args.size
     match = args.match or ""
+    code = Path(args.file).read_text(encoding="utf-8")
     flags = args.flags
     if QUEUE.exists() and not size:
         for t in json.loads(QUEUE.read_text(encoding="utf-8")):
             if t.get("bin") == b and t.get("fva_int") == va:
                 size = t["size"]
-                match = match or t.get("match_substr", "")
+                match = (match or verify_line_options(code).get("match") or slot_address_match(t, code)
+                         or t.get("match_substr", ""))
                 flags = args.flags if args.flags != DEFAULT_FLAGS else t.get("flags", flags)
                 break
     if not size:
@@ -205,7 +207,6 @@ def check(args) -> int:
     if target is None:
         print("Address is not backed by file data.")
         return 2
-    code = Path(args.file).read_text(encoding="utf-8")
     import names as NAMES
     known = NAMES.addresses(NAMES.load(ROOT / "reports" / "names.json"), b)
     # Flags given on the command line are used as they are; otherwise the usual sets are tried in turn.

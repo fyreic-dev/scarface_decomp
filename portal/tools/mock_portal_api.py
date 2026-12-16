@@ -438,7 +438,7 @@ class Handler(BaseHTTPRequestHandler):
                                    "repo_url": "https://github.com/example-org/scarface_decomp",
                                    "pending": sum(1 for t in TASKS.values() if t["status"] == "VERIFIED"),
                                    "porting": CONFIG.get("porting", 0),
-                                   "maintainers": ["Founder"], "update": update_info()})
+                                   "maintainers": ["Founder"], "export_available": True, "update": update_info()})
             if u.path == "/api/update":
                 return self._json(dict(update_info(), ok=True))
             if u.path == "/api/import-status":
@@ -911,13 +911,13 @@ class Handler(BaseHTTPRequestHandler):
             if (folder not in known and not (folder.startswith("only:") and folder[5:] in known)) or not GF["summary"]:
                 return self._json({"ok": False, "error": "That folder isn't there yet."}, 404)
             return self._json({"ok": True, "folder": "extracted/game_files"})
-        if u.path == "/api/submit":
+        if u.path in ("/api/submit", "/api/export-submission"):
             user, err = auth(body)
             if err:
                 return self._json({"ok": False, "error": err}, 403)
             done = {t["id"]: {"symbol": t["symbol"], "code": t.get("best_cpp") or "int f();", "verified_by": user}
                     for t in TASKS.values() if t["status"] == "VERIFIED"}
-            if user == "Founder":
+            if user == "Founder" and u.path == "/api/submit":
                 return self._json({"ok": True, "mode": "pushed", "pending": 0, "message": f"Pushed {len(done)} verified functions to GitHub."})
             if not done:
                 return self._json({"ok": True, "mode": "nothing", "pending": 0, "message": "Everything you matched is already on GitHub."})
