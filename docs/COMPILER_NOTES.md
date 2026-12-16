@@ -420,10 +420,41 @@ named reference among them puts them before the pops in source order (compiles).
 
 ### Flags map and file order
 
-The registry's `flags` field does not say `/G6` for most functions. The check tries the recorded row
-(default `/G6`) first and `/G7` second, so a function recorded `/G7` proved it, but one recorded `/G6` is
-`/G6` or neutral (the same bytes both ways). Below 0x00650000, 10,976 functions are recorded `/G6`; only 54
-carry a `/G6` tell, all in 0x00643410..0x0064956B. The other 10,922 are neutral functions in `/G7` units.
+For automatic checks of ordinary PC game functions from 0x00401000 through 0x006433DF, try
+`/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4` first. Keep `/G6` as the fallback. A verified result
+stops the search. On equal unsuccessful scores, keep the old `/G6` diagnostic. Recorded flags,
+explicit choices and other address ranges keep their order.
+
+With cl 13.10.3052 we compiled 304 previously matched sources in this range under both settings.
+We excluded explicit source flags. Of 104 recent matches and 200 older ones (80 under 128 bytes,
+120 larger), 162 passed only with `/G7`, 141 passed both ways and 0x005FB5C0 passed only with
+`/G6`. With the usual two choices this takes 305 source compilations instead of 466. Batch size
+and process startup affect elapsed time. Both settings still run on misses.
+
+The following historical survey predates the change. At the time, the checker tried `/G6` first.
+The registry reports the successful flags. If both settings match, the first success cannot tell
+us which setting the original build used.
+
+#### Passing a count into a buffer copy
+
+For 0x00440120, 0x004B8270, 0x004BA5D0 and 0x006AD0A0, put allocation in an inline member returning
+`bool`. After allocation, read the source range again. Pass `first, last - first, destination`
+to the inline copy helper. In the loop, placement construction of a scalar or a guarded store
+keeps the destination null check. An unconditional store lost that check on all four.
+
+| PC address | Pass the end pointer, subtract inside copy | Pass the count, /G7 | Pass the count, /G6 |
+| --- | ---: | ---: | ---: |
+| 0x00440120 | 71/115 | 115/115 | 17/115 |
+| 0x004B8270 | 77/122 | 122/122 | 27/122 |
+| 0x004BA5D0 | 77/122 | 122/122 | 21/122 |
+| 0x006AD0A0 | 89/112 | 112/112 | 33/112 |
+
+The first two columns use `/G7`. Passing the end pointer changed register allocation even
+where the length was right. The first three functions preserve capacity and store the final
+destination. The last one allocates the active size and sets the end during allocation.
+See also dnb4ever's allocation and copy examples at 0x006CFC70 and 0x00530EC0.
+
+#### Historical survey
 
 Tells checked against the records (functions below 0x00650000):
 
@@ -449,9 +480,8 @@ Tells checked against the records (functions below 0x00650000):
 | 0x00719800..0x0072C6B0 | the static initialisers, in start-up table order, which is link order | `__xc` table at 0x007B7000: 1,814 pointers, strictly rising |
 
 From 0x00649570 to 0x00702E14 there is **no exception frame in 4,442 functions**, 457 of which call a named
-destructor: those units were built without `/EHsc`. The PC check tries only the `/EHsc` rows, so an open
-function there that does `new X(..)` or owns an object with a destructor gets a frame and can never match
-until its file says `--flags '/O2 /Ot /Oy /G7 /Gd /GR /Zp4'` (`/G6` and `/TC` for the libpng/zlib range).
+destructor. Those units were built without `/EHsc`. When the target in this range has no exception
+frame, the PC check also tries the settings without `/EHsc`. C sources may still need `/TC`.
 Matched this way: 0x0064AC70 (1,352 bytes with the frame, 1340/1340 without) and 0x00649D60. 130 open
 functions (78.5 KB) in that range call `operator new` or a named destructor. No PC unit was built with
 `/Oy-` or `/arch:SSE` (the one SSE-looking hit, 0x005A0C90, is a jump table).

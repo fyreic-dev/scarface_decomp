@@ -1481,9 +1481,10 @@ def queue_matches(t: dict, q: str) -> bool:
 # =========================================================================== #
 
 def flag_options(t: dict) -> List[str]:
-    """The flag sets to try for t (MV.flag_options: the task's own first, then /G7 on PC and
-    /arch:SSE for Xbox functions that use SSE). The re-verifier uses the same list."""
-    return MV.flag_options(t["bin"], t["flags"], target_bytes(t), va=t.get("fva_int"))
+    """Use game-range tuning only for automatic checks of open work."""
+    automatic = t.get("status") != "VERIFIED" and not t.get("flags_asked")
+    return MV.flag_options(t["bin"], t["flags"], target_bytes(t), va=t.get("fva_int"),
+                           automatic=automatic)
 
 
 NO_COMPILER_HELP = ("The 2003 compiler is not installed on this computer yet, so it can't verify here.\n"
@@ -1658,14 +1659,18 @@ def run_verify(t: dict, cpp_code: str, object_b64: str = "", slug: str = "") -> 
         return {"ok": False, "compiler_error": f"Expected {size} target bytes, read {len(tb)}. Check the function boundaries."}
     best: Optional[dict] = None
     tried: List[str] = []
-    for flags in flag_options(t):
+    options = flag_options(t)
+    for flags in options:
         res = MV.verify_submission(cpp_code, tb, flags, t.get("match_substr", ""), fn_va=t["fva_int"],
                                    image=image_for(t["bin"]), include_dirs=[INCLUDE_DIR, RECON_DIR],
                                    known_names=known_names(t["bin"]))
         res["flags"] = flags
         tried.append(flags)
         if not res.get("ok"):
-            # A compile error or policy rejection does not depend on the flag set.
+            # A different tuning can change the available symbols. Always give the original
+            # default its chance if the new first trial could not select or compile the target.
+            if flags == MV.PC_G7 and options == [MV.PC_G7, MV.PC_G6]:
+                continue
             if best is None:
                 res["flags_tried"] = tried
                 return res
@@ -1676,7 +1681,8 @@ def run_verify(t: dict, cpp_code: str, object_b64: str = "", slug: str = "") -> 
             res["verified"] = bool(res["is_exact"] and not res.get("hardcoded_addresses"))
             res["bytes_exact"] = res["is_exact"]
             res["is_exact"] = res["verified"]       # the page treats is_exact as "counts as verified"
-        if best is None or res["verified"] or res.get("matched_bytes", 0) > best.get("matched_bytes", 0):
+        if (best is None or res["verified"] or res.get("matched_bytes", 0) > best.get("matched_bytes", 0)
+                or MV.prefer_g6_tie(best, res)):
             best = res
         if res["verified"]:
             break
@@ -1710,6 +1716,7 @@ def submission_task(t: dict, body: dict) -> Tuple[dict, str]:
         if bad:
             return t, bad
         t2["flags"] = " ".join(flags.split())
+        t2["flags_asked"] = True
     return t2, ""
 
 

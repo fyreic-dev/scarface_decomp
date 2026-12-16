@@ -1940,11 +1940,23 @@ def allowed_flags(own: str, asked: str) -> str:
     return ""
 
 
-def flag_options(bin_name: str, flags: str, target: Optional[bytes] = None,
-                 va: Optional[int] = None) -> List[str]:
-    """The flag sets to try for one function, the recorded ones first.
+PC_G6 = "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+PC_G7 = PC_G6.replace("/G6", "/G7")
 
-    PC also tries /G7, because a few PC functions only match with it. The Xbox builds (retail and
+
+def prefer_g6_tie(best: dict, trial: dict) -> bool:
+    """Keep the old diagnostic on equal misses after swapping the default PC trial order."""
+    return (best.get("flags") == PC_G7 and trial.get("flags") == PC_G6
+            and not best.get("verified") and not trial.get("verified")
+            and best.get("matched_bytes") == trial.get("matched_bytes"))
+
+
+def flag_options(bin_name: str, flags: str, target: Optional[bytes] = None,
+                 va: Optional[int] = None, *, automatic: bool = False) -> List[str]:
+    """The flag sets to try for one function. Recorded and custom settings retain their order.
+
+    Automatic checks of ordinary PC game code try /G7 first (docs/COMPILER_NOTES.md).
+    /G6 stays available for exceptions and for scoring near misses. The Xbox builds (retail and
     prototype) also try /arch:SSE when the function's own instructions show it (uses_sse): parts of
     the game were built for the console's Pentium III that way, and the compiler never writes those
     instructions without it. They also try without /EHsc when the function has no exception frame
@@ -1952,6 +1964,9 @@ def flag_options(bin_name: str, flags: str, target: Optional[bytes] = None,
     built without /EHsc too (issue #435 section 4's flag map) and try the set without it when their
     own bytes show no exception frame. The portal, the command-line checks and the re-verifier all
     use this."""
+    if (automatic and bin_name == "pc" and flags == PC_G6 and target
+            and va is not None and 0x00401000 <= va < 0x006433E0):
+        return [PC_G7, PC_G6]
     opts = [flags]
     if bin_name == "pc" and "/G6" in flags:
         opts.append(flags.replace("/G6", "/G7"))

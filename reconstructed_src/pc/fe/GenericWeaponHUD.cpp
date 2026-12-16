@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GenericWeaponHUD.cpp (13 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GenericWeaponHUD.cpp (14 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13 of 14 functions matched (92.86%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 14 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -160,6 +158,181 @@ public:
 void* GenericWeaponHUD::vfunc_00()
 {
     return DAT_00827E7C;
+}
+
+// ============================================================================
+// [VERIFIED] GenericWeaponHUD::vfunc_54 (0x005A36B0, 210 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates both HUD displays and resets the timer, sets the color and hides the display when the timer passes 2000.
+// ============================================================================
+// bin: pc
+// va: 0x005A36B0
+// verify: --match '?vfunc_54@GenericWeaponHUD@@'
+// what: Updates both HUD displays and resets the timer, sets the color and hides the display when the timer passes 2000.
+// tool: the portal starter code, rewritten by claude-opus-5-5 (swarm2 T7)
+
+// GenericWeaponHUD::vfunc_54 (PC 0x005A36B0, 210 bytes)
+// Swarm2 T7, PR #439. The packed color value was reviewed in PR #436.
+// Names and types are provisional.
+
+struct Field74
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(int);
+};
+
+struct FieldCC
+{
+    bool sub_005C4640(int);
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(int);
+};
+
+struct Object2
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(int, int);
+};
+
+
+class GenericWeaponHUD
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54(int a1);
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    void sub_005A3990(int);
+    char m_pad04[0x5C];
+    unsigned char m_Field60; // +0x60
+    char m_pad61[0x13];
+    Field74* m_Field74; // +0x74
+    char m_pad78[0x54];
+    FieldCC* m_FieldCC; // +0xCC
+    char m_padD0[0x28];
+    int m_FieldF8; // +0xF8
+    char m_padFC[0x4];
+    float m_Field100; // +0x100
+    unsigned char m_Field104; // +0x104
+    char m_pad105[0x3];
+    struct Colour_005A36B0
+    {
+        union { unsigned int m_Value; unsigned char m_Bytes[4]; };
+        void SetByte2(unsigned char v) { m_Value = (m_Value & 0xFF00FFFF) | ((unsigned int)v << 16); }
+        void Reset() { SetByte2(100); m_Bytes[1] = 0; m_Bytes[0] = 0; }
+    } m_Field108; // +0x108
+};
+
+void GenericWeaponHUD::vfunc_54(int a1)
+{
+    int r_edi;
+    FieldCC* t5;
+
+    if (!(m_Field60 & 1)) goto L_CE;
+    r_edi = a1;
+    if (*(int*)((int)this + (m_FieldF8 * 4) + 188)) {
+        if (!m_FieldCC) goto L_4C;
+        if (m_FieldCC->sub_005C4640(4)) goto L_4C;
+        ((Object*)*(int*)((int)this + (m_FieldF8 * 4) + 188))->vfunc_01(a1);
+    }
+L_4C:
+    sub_005A3990(r_edi);
+    t5 = m_FieldCC;
+    if ((int)m_FieldCC != 0) {
+        ((Object2*)(int)t5)->vfunc_01(r_edi, 0);
+    }
+    if (m_Field104 != 0) {
+        m_Field100 += *(float*)(r_edi + 8);
+        if (m_Field100 >= 2000.0f) {
+            m_Field100 = 0.0f;
+            m_Field104 = 0;
+            m_Field108.Reset();
+            vfunc_62();
+            m_Field74->vfunc_17(0);
+        }
+    }
+L_CC:
+L_CE:
+    ;
 }
 
 // ============================================================================
