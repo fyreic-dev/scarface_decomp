@@ -26441,6 +26441,10 @@
     <lastmod>2026-12-16</lastmod>
   </url>
   <url>
+    <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004FAF50</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
     <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004FB480</loc>
     <lastmod>2026-12-10</lastmod>
   </url>
@@ -26517,6 +26521,10 @@
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
+    <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004FE060</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
     <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004FE3E0</loc>
     <lastmod>2026-12-10</lastmod>
   </url>
@@ -26591,6 +26599,10 @@
   <url>
     <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004FF170</loc>
     <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004FF1B0</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004FF3D0</loc>
@@ -29137,6 +29149,10 @@
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
+    <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0051DF30</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
     <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0051E2A0</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
@@ -29413,12 +29429,20 @@
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
+    <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005209A0</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
     <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00520B90</loc>
     <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00520BF0</loc>
     <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00520D90</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00521030</loc>
@@ -35209,6 +35233,14 @@
     <lastmod>2026-12-15</lastmod>
   </url>
   <url>
+    <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00556440</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00556680</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
     <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005569E0</loc>
     <lastmod>2026-12-09</lastmod>
   </url>
@@ -39219,6 +39251,10 @@
   <url>
     <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00582160</loc>
     <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00582360</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005824A0</loc>
@@ -45895,6 +45931,10 @@
   <url>
     <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005C1F80</loc>
     <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005C1FA0</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005C2200</loc>
@@ -55537,6 +55577,10 @@
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
+    <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00613290</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
     <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006133E0</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
@@ -55577,6 +55621,10 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
+    <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00613890</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
     <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00613B10</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
@@ -55591,6 +55639,14 @@
   <url>
     <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00613D10</loc>
     <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00613E40</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00613F20</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006140D0</loc>
@@ -55671,6 +55727,10 @@
   <url>
     <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00615650</loc>
     <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00615670</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006157B0</loc>
@@ -61285,6 +61345,10 @@
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
+    <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063F4E0</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
     <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063F650</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
@@ -61333,6 +61397,10 @@
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
+    <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063FB80</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
     <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063FD00</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
@@ -61359,6 +61427,10 @@
   <url>
     <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00640750</loc>
     <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00640850</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006409A0</loc>
@@ -63399,6 +63471,10 @@
   <url>
     <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00654300</loc>
     <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00654320</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00654B10</loc>

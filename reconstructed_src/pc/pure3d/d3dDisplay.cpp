@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dDisplay.cpp (26 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dDisplay.cpp (27 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 26 of 28 functions matched (92.86%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 27 of 28 functions matched (96.43%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -1057,5 +1057,101 @@ d3dDisplay* d3dDisplay::vfunc_03(int a1)
     return this;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dDisplay::vfunc_04 (0x00654320, 677 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Dispatches window events for focus, display changes, resize and painting.
+// ============================================================================
+// bin: pc
+// va: 0x00654320
+// what: Dispatches window events for focus, display changes, resize and painting.
+// how: PC jump and case tables, observed imports and offsets. Virtual slot from the retail PC portal.
+// tool: OpenAI Codex GPT-6 and portal starter
+
+struct Rect { int left, top, right, bottom; };
+struct Paint { int words[16]; };
+extern "C" {
+__declspec(dllimport) int __stdcall SendMessageA(int, unsigned, int, int);
+__declspec(dllimport) int __stdcall GetClientRect(int, Rect*);
+__declspec(dllimport) int __stdcall GetUpdateRect(int, Rect*, int);
+__declspec(dllimport) int __stdcall BeginPaint(int, Paint*);
+__declspec(dllimport) int __stdcall EndPaint(int, Paint*);
+}
+
+namespace pure3d {
+class d3dDisplay {
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual int vfunc_04(int window, unsigned message, unsigned value, unsigned packed);
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11(int width, int height, int depth);
+    void sub_00652E90(bool);
+    char reserved[0x1bc - 4];
+    int active;
+    char unused[15];
+    bool busy;
+    char gap[20];
+    int mode;
+    int height, width;
+    int depth;
+    bool changed, blocked;
+};
+
+int d3dDisplay::vfunc_04(int window, unsigned message, unsigned value, unsigned packed)
+{
+    switch (message) {
+    case 28:
+        if (!mode) sub_00652E90(value == 1);
+        break;
+    case 6:
+        if (!mode) sub_00652E90(value != 0);
+        break;
+    case 126:
+        if (!blocked) {
+            changed = true;
+            if (!mode) {
+                depth = value;
+                width = (unsigned short)packed;
+                height = packed >> 16;
+            }
+        }
+        break;
+    case 5:
+        if (active) {
+            sub_00652E90(packed != 0);
+            if (packed && !busy) {
+                SendMessageA(window, 0x69a, 0, 0);
+                Rect area;
+                GetClientRect(window, &area);
+                vfunc_11(area.right, area.bottom, depth);
+                SendMessageA(window, 0x69a, 1, 0);
+            }
+        }
+        break;
+    case 15: {
+        Rect update;
+        if (GetUpdateRect(window, &update, 0)) {
+            Paint paint;
+            BeginPaint(window, &paint);
+            EndPaint(window, &paint);
+        }
+        break;
+    }
+    case 257:
+        break;
+    default: return 1;
+    }
+    return 1;
+}
 }
 
