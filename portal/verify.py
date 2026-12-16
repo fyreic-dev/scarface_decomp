@@ -173,7 +173,7 @@ def check(args) -> int:
     if PO.is_ps2(args.bin):
         return check_ps2(args)
     from msvc_verify import (verify_submission, compiler_version, flag_options, slot_address_match,
-                             verify_line_options, apply_pc_verdict)
+                             verify_line_options, apply_pc_verdict, prefer_g6_tie)
     from sf_binaries import BinaryImage, collect_call_targets, function_extent
     b = args.bin
     if not BINARIES[b].exists():
@@ -189,6 +189,7 @@ def check(args) -> int:
     size = args.size
     match = args.match or ""
     code = Path(args.file).read_text(encoding="utf-8")
+    explicit = getattr(args, "flags_given", args.flags != DEFAULT_FLAGS)
     flags = args.flags
     if QUEUE.exists() and not size:
         for t in json.loads(QUEUE.read_text(encoding="utf-8")):
@@ -196,7 +197,7 @@ def check(args) -> int:
                 size = t["size"]
                 match = (match or verify_line_options(code).get("match") or slot_address_match(t, code)
                          or t.get("match_substr", ""))
-                flags = args.flags if args.flags != DEFAULT_FLAGS else t.get("flags", flags)
+                flags = args.flags if explicit else t.get("flags", flags)
                 break
     if not size:
         ext = function_extent(img, va, collect_call_targets(img))
@@ -211,7 +212,7 @@ def check(args) -> int:
     import names as NAMES
     known = NAMES.addresses(NAMES.load(ROOT / "reports" / "names.json"), b)
     # Flags given on the command line are used as they are; otherwise the usual sets are tried in turn.
-    options = [flags] if args.flags != DEFAULT_FLAGS else flag_options(b, flags, target, va=va)
+    options = [flags] if explicit else flag_options(b, flags, target, va=va, automatic=True)
     r = {}
     for flags in options:
         res = verify_submission(code, target, flags, match, fn_va=va, image=img, known_names=known,
@@ -219,7 +220,8 @@ def check(args) -> int:
         res["flags"] = flags
         if b == "pc":
             apply_pc_verdict(res, size)
-        if not r or res.get("verified") or (res.get("ok") and res.get("matched_bytes", 0) > r.get("matched_bytes", -1)):
+        if (not r or res.get("verified") or (res.get("ok") and
+                (res.get("matched_bytes", 0) > r.get("matched_bytes", -1) or prefer_g6_tie(r, res)))):
             r = res
         if res.get("ok") and res.get("is_exact"):
             break
@@ -254,10 +256,13 @@ def main() -> int:
     ap.add_argument("--bin", choices=sorted(BINARIES), default="pc")
     ap.add_argument("--size", type=int, default=0)
     ap.add_argument("--match", help="substring of the compiled symbol name to compare")
-    ap.add_argument("--flags", default=DEFAULT_FLAGS)
+    ap.add_argument("--flags")
     ap.add_argument("--show-diff", action="store_true")
     ap.add_argument("--scratch", help="PS2: a decomp.me scratch id to compile through")
     a = ap.parse_args()
+    a.flags_given = a.flags is not None
+    if not a.flags_given:
+        a.flags = DEFAULT_FLAGS
     if a.status or not a.file:
         return status()
     if not a.va:

@@ -79,6 +79,40 @@ def test_unchecked_relocation_is_not_a_match_in_any_pc_checker(pc, capsys):
     assert "unchecked" in out and "NOT VERIFIED" in out
 
 
+def test_game_tuning_tries_the_original_flags_on_a_tied_unresolved_address(pc, capsys):
+    pc.task["flags"] = MV.PC_G6
+    pc.builds[MV.PC_G6] = compiled("_DAT_00402000")
+    for r in (server.run_verify(pc.task, SOURCE), agent.check(pc.path)[1], agent.check_many([pc.path])[0][1]):
+        assert r["verified"] and r["reloc_checked"] == 1 and r["flags"] == MV.PC_G6
+        assert r["flags_tried"] == [MV.PC_G7, MV.PC_G6]
+    pc.calls.clear()
+    assert verify.check(pc.args) == 0
+    assert [fl for _, fl in pc.calls] == [MV.PC_G7, MV.PC_G6]
+    pc.args.flags_given = True
+    pc.calls.clear()
+    assert verify.check(pc.args) == 0 and pc.calls == [(SOURCE, MV.PC_G6)]
+
+
+def test_auto_tuning_keeps_old_diagnostics_and_explicit_flags(pc):
+    pc.task["flags"] = MV.PC_G6
+    for r in (server.run_verify(pc.task, SOURCE), agent.check(pc.path)[1], agent.check_many([pc.path])[0][1]):
+        assert not r["verified"] and r["flags"] == MV.PC_G6 and r["reloc_unverified"] == 1
+    pc.builds[MV.PC_G7] = compiled("_DAT_00402000")
+    assert agent.check(pc.path)[1]["flags_tried"] == [MV.PC_G7]
+    assert not agent.check(pc.path, flags=MV.PC_G6)[0]
+    pinned = f"// verify: --flags '{MV.PC_G6}'\n" + SOURCE
+    (ok, r, *_), = agent.check_many([("pinned", pinned)])
+    assert not ok and r["flags_tried"] == [MV.PC_G6]
+
+
+def test_server_retries_after_first_tuning_cannot_select_a_function(pc):
+    pc.task["flags"] = MV.PC_G6
+    pc.builds[MV.PC_G7] = MV.CompileResult(False, error="first build unavailable")
+    pc.builds[MV.PC_G6] = compiled("_DAT_00402000")
+    r = server.run_verify(pc.task, SOURCE)
+    assert r["verified"] and r["flags_tried"] == [MV.PC_G7, MV.PC_G6]
+
+
 def test_later_flags_can_tie_the_byte_score_and_resolve_the_address(pc, capsys):
     pc.builds[G7] = compiled("_DAT_00402000")
     result = server.run_verify(pc.task, SOURCE)

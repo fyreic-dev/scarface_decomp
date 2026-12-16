@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (15114 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (15118 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 15,114 of 16,952 functions matched (89.16%). NOT COMPLETE YET.
-// The 1,838 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 15,118 of 16,952 functions matched (89.18%). NOT COMPLETE YET.
+// The 1,834 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -59459,6 +59459,65 @@ void Class_004400C0::sub_004400C0() {
         m_Field98 = 4;
         m_Field9C = 1;
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00440120 (0x00440120, 115 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies a buffer of 16-bit elements, allocating the full source capacity and copying only the active range.
+// ============================================================================
+// bin: pc
+// va: 0x00440120
+// verify: --match '??0Buffer_00440120@@'
+// what: Copies a buffer of 16-bit elements, allocating the full source capacity and copying only the active range.
+// tool: OpenAI GPT-6 (Codex), local VC7.1 study
+// how: read
+// Generic working names. Reference examples from dnb4ever at PC 0x006CFC70 and 0x00530EC0.
+
+extern "C" void* __cdecl sub_0043CE00(unsigned bytes);
+
+inline void* operator new(unsigned, void* p) { return p; }
+inline void operator delete(void*, void*) {}
+
+struct Buffer_00440120 {
+    typedef unsigned short Element;
+
+    Element* first;
+    Element* last;
+    Element* limit;
+
+    Buffer_00440120(const Buffer_00440120& other);
+
+    __forceinline bool allocate(int n) {
+        if (n) {
+            first = static_cast<Element*>(sub_0043CE00(n * sizeof(Element)));
+            if (first) {
+                last = first;
+                limit = first + n;
+                return true;
+            }
+        } else {
+            first = 0;
+        }
+        last = 0;
+        limit = 0;
+        return false;
+    }
+
+    static __forceinline Element* copy(const Element* src, int count, Element* dst) {
+        for (; count; --count) {
+            new (dst) Element(*src);
+            ++src;
+            ++dst;
+        }
+        return dst;
+    }
+};
+
+Buffer_00440120::Buffer_00440120(const Buffer_00440120& other) {
+    // Re-read the populated range after allocation. Pass its length to the inline copy.
+    if (allocate(other.limit - other.first))
+        last = copy(other.first, other.last - other.first, first);
 }
 
 // ============================================================================
@@ -157803,6 +157862,65 @@ extern "C" void __cdecl sub_004B8210(int value)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004B8270 (0x004B8270, 122 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies a buffer of 32-bit elements, allocating the full source capacity and copying only the active range.
+// ============================================================================
+// bin: pc
+// va: 0x004B8270
+// verify: --match '??0Buffer_004B8270@@'
+// what: Copies a buffer of 32-bit elements, allocating the full source capacity and copying only the active range.
+// tool: OpenAI GPT-6 (Codex), local VC7.1 study
+// how: read
+// Generic working names. Reference examples from dnb4ever at PC 0x006CFC70 and 0x00530EC0.
+
+extern "C" void* __cdecl sub_0043CE00(unsigned bytes);
+
+inline void* operator new(unsigned, void* p) { return p; }
+inline void operator delete(void*, void*) {}
+
+struct Buffer_004B8270 {
+    typedef unsigned int Element;
+
+    Element* first;
+    Element* last;
+    Element* limit;
+
+    Buffer_004B8270(const Buffer_004B8270& other);
+
+    __forceinline bool allocate(int n) {
+        if (n) {
+            first = static_cast<Element*>(sub_0043CE00(n * sizeof(Element)));
+            if (first) {
+                last = first;
+                limit = first + n;
+                return true;
+            }
+        } else {
+            first = 0;
+        }
+        last = 0;
+        limit = 0;
+        return false;
+    }
+
+    static __forceinline Element* copy(const Element* src, int count, Element* dst) {
+        for (; count; --count) {
+            new (dst) Element(*src);
+            ++src;
+            ++dst;
+        }
+        return dst;
+    }
+};
+
+Buffer_004B8270::Buffer_004B8270(const Buffer_004B8270& other) {
+    // Re-read the populated range after allocation. Pass its length to the inline copy.
+    if (allocate(other.limit - other.first))
+        last = copy(other.first, other.last - other.first, first);
+}
+
+// ============================================================================
 // [VERIFIED] sub_004B8390 (0x004B8390, 23 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Copies two stored bytes out through the given output pointers.
@@ -159358,6 +159476,65 @@ done:
     m_Field04 = 0;
     m_Field08 = 0;
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004BA5D0 (0x004BA5D0, 122 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies a buffer of 32-bit elements, allocating the full source capacity and copying only the active range.
+// ============================================================================
+// bin: pc
+// va: 0x004BA5D0
+// verify: --match '??0Buffer_004BA5D0@@'
+// what: Copies a buffer of 32-bit elements, allocating the full source capacity and copying only the active range.
+// tool: OpenAI GPT-6 (Codex), local VC7.1 study
+// how: read
+// Generic working names. Reference examples from dnb4ever at PC 0x006CFC70 and 0x00530EC0.
+
+extern "C" void* __cdecl sub_006DC390(unsigned tag, unsigned bytes);
+
+inline void* operator new(unsigned, void* p) { return p; }
+inline void operator delete(void*, void*) {}
+
+struct Buffer_004BA5D0 {
+    typedef unsigned int Element;
+
+    Element* first;
+    Element* last;
+    Element* limit;
+
+    Buffer_004BA5D0(const Buffer_004BA5D0& other);
+
+    __forceinline bool allocate(int n) {
+        if (n) {
+            first = static_cast<Element*>(sub_006DC390(15, n * sizeof(Element)));
+            if (first) {
+                last = first;
+                limit = first + n;
+                return true;
+            }
+        } else {
+            first = 0;
+        }
+        last = 0;
+        limit = 0;
+        return false;
+    }
+
+    static __forceinline Element* copy(const Element* src, int count, Element* dst) {
+        for (; count; --count) {
+            new (dst) Element(*src);
+            ++src;
+            ++dst;
+        }
+        return dst;
+    }
+};
+
+Buffer_004BA5D0::Buffer_004BA5D0(const Buffer_004BA5D0& other) {
+    // Re-read the populated range after allocation. Pass its length to the inline copy.
+    if (allocate(other.limit - other.first))
+        last = copy(other.first, other.last - other.first, first);
 }
 
 // ============================================================================
@@ -534346,6 +534523,61 @@ inline void* operator new(unsigned,void*p){return p;}
 inline void operator delete(void*,void*){}
 struct E{int a,b,c;};
 extern "C" E* sub_006AD060(E*p,int n,const E*src){if(n){do{new(p)E(*src);++p;}while(--n);}return p;}
+
+// ============================================================================
+// [VERIFIED] sub_006AD0A0 (0x006AD0A0, 112 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies a buffer of 32-bit elements, allocating space for the active range.
+// ============================================================================
+// bin: pc
+// va: 0x006AD0A0
+// verify: --match '??0Buffer_006AD0A0@@'
+// what: Copies a buffer of 32-bit elements, allocating space for the active range.
+// tool: OpenAI GPT-6 (Codex), local VC7.1 study
+// how: read
+// Generic working names. Reference examples from dnb4ever at PC 0x006CFC70 and 0x00530EC0.
+
+extern "C" void* __cdecl sub_0043CE00(unsigned bytes);
+
+inline void* operator new(unsigned, void* p) { return p; }
+inline void operator delete(void*, void*) {}
+
+struct Buffer_006AD0A0 {
+    typedef unsigned int Element;
+
+    Element* first;
+    Element* last;
+
+    Buffer_006AD0A0(const Buffer_006AD0A0& other);
+
+    __forceinline bool allocate(int n) {
+        if (n) {
+            first = static_cast<Element*>(sub_0043CE00(n * sizeof(Element)));
+            if (first) {
+                last = first + n;
+                return true;
+            }
+        }
+        first = 0;
+        last = 0;
+        return false;
+    }
+
+    static __forceinline Element* copy(const Element* src, int count, Element* dst) {
+        for (; count; --count) {
+            new (dst) Element(*src);
+            ++src;
+            ++dst;
+        }
+        return dst;
+    }
+};
+
+Buffer_006AD0A0::Buffer_006AD0A0(const Buffer_006AD0A0& other) {
+    // Re-read the populated range after allocation. Pass its length to the inline copy.
+    if (allocate(other.last - other.first))
+        copy(other.first, other.last - other.first, first);
+}
 
 // ============================================================================
 // [VERIFIED] sub_006AD110 (0x006AD110, 93 B)

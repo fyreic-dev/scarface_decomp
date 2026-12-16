@@ -5,8 +5,43 @@
   <link href="https://scarface-decomp.pages.dev/feed.xml" rel="self"/>
   <link href="https://scarface-decomp.pages.dev/"/>
   <id>tag:scarface-decomp.pages.dev,2026:matches</id>
-  <updated>2026-12-16T03:41:20Z</updated>
+  <updated>2026-12-16T04:22:16Z</updated>
   <author><name>Scarface decomp contributors</name></author>
+  <entry>
+    <title>GenericWeaponHUD::vfunc_54 (PC, 210 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005A36B0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005A36B0</id>
+    <updated>2026-12-16T04:22:16Z</updated>
+    <summary>Updates both HUD displays and resets the timer, sets the color and hides the display when the timer passes 2000. 0x005A36B0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_006AD0A0 (PC, 112 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006AD0A0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006AD0A0</id>
+    <updated>2026-12-16T04:22:11Z</updated>
+    <summary>Copies a buffer of 32-bit elements, allocating space for the active range. 0x006AD0A0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_004BA5D0 (PC, 122 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004BA5D0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004BA5D0</id>
+    <updated>2026-12-16T04:22:02Z</updated>
+    <summary>Copies a buffer of 32-bit elements, allocating the full source capacity and copying only the active range. 0x004BA5D0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_004B8270 (PC, 122 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004B8270"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004B8270</id>
+    <updated>2026-12-16T04:21:58Z</updated>
+    <summary>Copies a buffer of 32-bit elements, allocating the full source capacity and copying only the active range. 0x004B8270 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_00440120 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00440120"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00440120</id>
+    <updated>2026-12-16T04:21:53Z</updated>
+    <summary>Copies a buffer of 16-bit elements, allocating the full source capacity and copying only the active range. 0x00440120 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
   <entry>
     <title>sub_004F43F0 (PC, 201 bytes) by xRostro</title>
     <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004F43F0"/>
@@ -321,40 +356,5 @@
     <id>tag:scarface-decomp.pages.dev,2026:pc:0x00703BC0</id>
     <updated>2026-12-16T03:19:22Z</updated>
     <summary>Locks the buffer object held at +0x2C, copies count 16-bit values from the source into it, unlocks it and stores the count at +0x24. 0x00703BC0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_006EDE10 (PC, 91 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006EDE10"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006EDE10</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Formats a message into a 1024-byte buffer and hands the text and its length to the output object's write function. 0x006EDE10 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>core::String::vfunc_05 (PC, 110 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006E0020"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006E0020</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Tells whether the stored text equals the given text; a null argument matches only when the top bit at +0x14 is set. 0x006E0020 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_006DC240 (PC, 171 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006DC240"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006DC240</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Fills a 256-entry table for a most-significant-bit-first CRC-32 (polynomial 0x04C11DB7) once, guarded by a flag. 0x006DC240 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>pure3d::TextureBuilder::vfunc_03 (PC, 40 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0068ADE0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0068ADE0</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Copies the given bytes into the builder's buffer when it has one. 0x0068ADE0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_006763A0 (PC, 72 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006763A0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006763A0</id>
-    <updated>2026-12-16T03:19:22Z</updated>
-    <summary>Widens a byte string into 16-bit codes, stopping at its end or the limit, terminates it and returns the count written. 0x006763A0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
 </feed>

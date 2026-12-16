@@ -81,7 +81,7 @@ def find(b: str, va: int) -> dict:
     e = registry().get(key_of(b, va))
     if e and e.get("size"):                  # matched already, so no longer in the queue of open work
         return {"bin": b, "fva_int": va, "va": f"0x{va:08X}", "size": int(e["size"]), "symbol": e.get("symbol", ""),
-                "flags": e.get("flags") or DEFAULT_FLAGS}
+                "flags": e.get("flags") or DEFAULT_FLAGS, "status": "VERIFIED"}
     sys.exit(f"{key_of(b, va)} is not a function the project knows of. `next` lists the ones that are open.")
 
 
@@ -147,7 +147,8 @@ def _image(b: str):
 
 def flags_for(t: dict, target=None) -> list:
     import msvc_verify as MV
-    return MV.flag_options(t["bin"], t.get("flags") or DEFAULT_FLAGS, target, va=t.get("fva_int"))
+    return MV.flag_options(t["bin"], t.get("flags") or DEFAULT_FLAGS, target, va=t.get("fva_int"),
+                           automatic=t.get("status") != "VERIFIED")
 
 
 def known_names(b: str) -> dict:
@@ -742,7 +743,9 @@ def _prepare(name: str, text: str, match: str, flags: str) -> tuple:
 
 def _better(best, r: dict) -> dict:
     """A verified result wins even if an unchecked address gave a previous flag set the same score."""
-    if best is None or _verdict(r) or (r.get("ok") and r.get("matched_bytes", 0) > best.get("matched_bytes", -1)):
+    import msvc_verify as MV
+    if (best is None or _verdict(r) or (r.get("ok") and
+            (r.get("matched_bytes", 0) > best.get("matched_bytes", -1) or MV.prefer_g6_tie(best, r)))):
         return r
     return best
 

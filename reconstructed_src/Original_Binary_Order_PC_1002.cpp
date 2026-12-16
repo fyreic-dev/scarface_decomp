@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 21,520 of 23,819 functions matched (90.35%). NOT COMPLETE YET.
-// The 2,299 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 21,525 of 23,819 functions matched (90.37%). NOT COMPLETE YET.
+// The 2,294 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -80450,7 +80450,65 @@ void Class_004400C0::sub_004400C0() {
     }
 }
 
-// [TODO] 0x00440120 sub_00440120 (115 B)
+// ============================================================================
+// [VERIFIED] sub_00440120 (0x00440120, 115 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies a buffer of 16-bit elements, allocating the full source capacity and copying only the active range.
+// ============================================================================
+// bin: pc
+// va: 0x00440120
+// verify: --match '??0Buffer_00440120@@'
+// what: Copies a buffer of 16-bit elements, allocating the full source capacity and copying only the active range.
+// tool: OpenAI GPT-6 (Codex), local VC7.1 study
+// how: read
+// Generic working names. Reference examples from dnb4ever at PC 0x006CFC70 and 0x00530EC0.
+
+extern "C" void* __cdecl sub_0043CE00(unsigned bytes);
+
+inline void* operator new(unsigned, void* p) { return p; }
+inline void operator delete(void*, void*) {}
+
+struct Buffer_00440120 {
+    typedef unsigned short Element;
+
+    Element* first;
+    Element* last;
+    Element* limit;
+
+    Buffer_00440120(const Buffer_00440120& other);
+
+    __forceinline bool allocate(int n) {
+        if (n) {
+            first = static_cast<Element*>(sub_0043CE00(n * sizeof(Element)));
+            if (first) {
+                last = first;
+                limit = first + n;
+                return true;
+            }
+        } else {
+            first = 0;
+        }
+        last = 0;
+        limit = 0;
+        return false;
+    }
+
+    static __forceinline Element* copy(const Element* src, int count, Element* dst) {
+        for (; count; --count) {
+            new (dst) Element(*src);
+            ++src;
+            ++dst;
+        }
+        return dst;
+    }
+};
+
+Buffer_00440120::Buffer_00440120(const Buffer_00440120& other) {
+    // Re-read the populated range after allocation. Pass its length to the inline copy.
+    if (allocate(other.limit - other.first))
+        last = copy(other.first, other.last - other.first, first);
+}
+
 // ============================================================================
 // [VERIFIED] sub_004401A0 (0x004401A0, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -202461,7 +202519,65 @@ extern "C" void __cdecl sub_004B8210(int value)
     return;
 }
 
-// [TODO] 0x004B8270 sub_004B8270 (122 B)
+// ============================================================================
+// [VERIFIED] sub_004B8270 (0x004B8270, 122 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies a buffer of 32-bit elements, allocating the full source capacity and copying only the active range.
+// ============================================================================
+// bin: pc
+// va: 0x004B8270
+// verify: --match '??0Buffer_004B8270@@'
+// what: Copies a buffer of 32-bit elements, allocating the full source capacity and copying only the active range.
+// tool: OpenAI GPT-6 (Codex), local VC7.1 study
+// how: read
+// Generic working names. Reference examples from dnb4ever at PC 0x006CFC70 and 0x00530EC0.
+
+extern "C" void* __cdecl sub_0043CE00(unsigned bytes);
+
+inline void* operator new(unsigned, void* p) { return p; }
+inline void operator delete(void*, void*) {}
+
+struct Buffer_004B8270 {
+    typedef unsigned int Element;
+
+    Element* first;
+    Element* last;
+    Element* limit;
+
+    Buffer_004B8270(const Buffer_004B8270& other);
+
+    __forceinline bool allocate(int n) {
+        if (n) {
+            first = static_cast<Element*>(sub_0043CE00(n * sizeof(Element)));
+            if (first) {
+                last = first;
+                limit = first + n;
+                return true;
+            }
+        } else {
+            first = 0;
+        }
+        last = 0;
+        limit = 0;
+        return false;
+    }
+
+    static __forceinline Element* copy(const Element* src, int count, Element* dst) {
+        for (; count; --count) {
+            new (dst) Element(*src);
+            ++src;
+            ++dst;
+        }
+        return dst;
+    }
+};
+
+Buffer_004B8270::Buffer_004B8270(const Buffer_004B8270& other) {
+    // Re-read the populated range after allocation. Pass its length to the inline copy.
+    if (allocate(other.limit - other.first))
+        last = copy(other.first, other.last - other.first, first);
+}
+
 // [TODO] 0x004B82F0 sub_004B82F0 (157 B)
 // ============================================================================
 // [VERIFIED] sub_004B8390 (0x004B8390, 23 B)
@@ -204516,7 +204632,65 @@ done:
     return false;
 }
 
-// [TODO] 0x004BA5D0 sub_004BA5D0 (122 B)
+// ============================================================================
+// [VERIFIED] sub_004BA5D0 (0x004BA5D0, 122 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies a buffer of 32-bit elements, allocating the full source capacity and copying only the active range.
+// ============================================================================
+// bin: pc
+// va: 0x004BA5D0
+// verify: --match '??0Buffer_004BA5D0@@'
+// what: Copies a buffer of 32-bit elements, allocating the full source capacity and copying only the active range.
+// tool: OpenAI GPT-6 (Codex), local VC7.1 study
+// how: read
+// Generic working names. Reference examples from dnb4ever at PC 0x006CFC70 and 0x00530EC0.
+
+extern "C" void* __cdecl sub_006DC390(unsigned tag, unsigned bytes);
+
+inline void* operator new(unsigned, void* p) { return p; }
+inline void operator delete(void*, void*) {}
+
+struct Buffer_004BA5D0 {
+    typedef unsigned int Element;
+
+    Element* first;
+    Element* last;
+    Element* limit;
+
+    Buffer_004BA5D0(const Buffer_004BA5D0& other);
+
+    __forceinline bool allocate(int n) {
+        if (n) {
+            first = static_cast<Element*>(sub_006DC390(15, n * sizeof(Element)));
+            if (first) {
+                last = first;
+                limit = first + n;
+                return true;
+            }
+        } else {
+            first = 0;
+        }
+        last = 0;
+        limit = 0;
+        return false;
+    }
+
+    static __forceinline Element* copy(const Element* src, int count, Element* dst) {
+        for (; count; --count) {
+            new (dst) Element(*src);
+            ++src;
+            ++dst;
+        }
+        return dst;
+    }
+};
+
+Buffer_004BA5D0::Buffer_004BA5D0(const Buffer_004BA5D0& other) {
+    // Re-read the populated range after allocation. Pass its length to the inline copy.
+    if (allocate(other.limit - other.first))
+        last = copy(other.first, other.last - other.first, first);
+}
+
 // [TODO] 0x004BA650 sub_004BA650 (175 B)
 // ============================================================================
 // [VERIFIED] sub_004BA700 (0x004BA700, 115 B)
@@ -474716,7 +474890,181 @@ GenericWeaponHUD::~GenericWeaponHUD()
     }
 }
 
-// [TODO] 0x005A36B0 GenericWeaponHUD::vfunc_54 (210 B)
+// ============================================================================
+// [VERIFIED] GenericWeaponHUD::vfunc_54 (0x005A36B0, 210 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates both HUD displays and resets the timer, sets the color and hides the display when the timer passes 2000.
+// ============================================================================
+// bin: pc
+// va: 0x005A36B0
+// verify: --match '?vfunc_54@GenericWeaponHUD@@'
+// what: Updates both HUD displays and resets the timer, sets the color and hides the display when the timer passes 2000.
+// tool: the portal starter code, rewritten by claude-opus-5-5 (swarm2 T7)
+
+// GenericWeaponHUD::vfunc_54 (PC 0x005A36B0, 210 bytes)
+// Swarm2 T7, PR #439. The packed color value was reviewed in PR #436.
+// Names and types are provisional.
+
+struct Field74
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(int);
+};
+
+struct FieldCC
+{
+    bool sub_005C4640(int);
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(int);
+};
+
+struct Object2
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(int, int);
+};
+
+
+class GenericWeaponHUD
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54(int a1);
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    void sub_005A3990(int);
+    char m_pad04[0x5C];
+    unsigned char m_Field60; // +0x60
+    char m_pad61[0x13];
+    Field74* m_Field74; // +0x74
+    char m_pad78[0x54];
+    FieldCC* m_FieldCC; // +0xCC
+    char m_padD0[0x28];
+    int m_FieldF8; // +0xF8
+    char m_padFC[0x4];
+    float m_Field100; // +0x100
+    unsigned char m_Field104; // +0x104
+    char m_pad105[0x3];
+    struct Colour_005A36B0
+    {
+        union { unsigned int m_Value; unsigned char m_Bytes[4]; };
+        void SetByte2(unsigned char v) { m_Value = (m_Value & 0xFF00FFFF) | ((unsigned int)v << 16); }
+        void Reset() { SetByte2(100); m_Bytes[1] = 0; m_Bytes[0] = 0; }
+    } m_Field108; // +0x108
+};
+
+void GenericWeaponHUD::vfunc_54(int a1)
+{
+    int r_edi;
+    FieldCC* t5;
+
+    if (!(m_Field60 & 1)) goto L_CE;
+    r_edi = a1;
+    if (*(int*)((int)this + (m_FieldF8 * 4) + 188)) {
+        if (!m_FieldCC) goto L_4C;
+        if (m_FieldCC->sub_005C4640(4)) goto L_4C;
+        ((Object*)*(int*)((int)this + (m_FieldF8 * 4) + 188))->vfunc_01(a1);
+    }
+L_4C:
+    sub_005A3990(r_edi);
+    t5 = m_FieldCC;
+    if ((int)m_FieldCC != 0) {
+        ((Object2*)(int)t5)->vfunc_01(r_edi, 0);
+    }
+    if (m_Field104 != 0) {
+        m_Field100 += *(float*)(r_edi + 8);
+        if (m_Field100 >= 2000.0f) {
+            m_Field100 = 0.0f;
+            m_Field104 = 0;
+            m_Field108.Reset();
+            vfunc_62();
+            m_Field74->vfunc_17(0);
+        }
+    }
+L_CC:
+L_CE:
+    ;
+}
+
 // ============================================================================
 // [VERIFIED] GenericWeaponHUD::vfunc_01 (0x005A3790, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -824533,7 +824881,61 @@ inline void operator delete(void*,void*){}
 struct E{int a,b,c;};
 extern "C" E* sub_006AD060(E*p,int n,const E*src){if(n){do{new(p)E(*src);++p;}while(--n);}return p;}
 
-// [TODO] 0x006AD0A0 sub_006AD0A0 (112 B)
+// ============================================================================
+// [VERIFIED] sub_006AD0A0 (0x006AD0A0, 112 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies a buffer of 32-bit elements, allocating space for the active range.
+// ============================================================================
+// bin: pc
+// va: 0x006AD0A0
+// verify: --match '??0Buffer_006AD0A0@@'
+// what: Copies a buffer of 32-bit elements, allocating space for the active range.
+// tool: OpenAI GPT-6 (Codex), local VC7.1 study
+// how: read
+// Generic working names. Reference examples from dnb4ever at PC 0x006CFC70 and 0x00530EC0.
+
+extern "C" void* __cdecl sub_0043CE00(unsigned bytes);
+
+inline void* operator new(unsigned, void* p) { return p; }
+inline void operator delete(void*, void*) {}
+
+struct Buffer_006AD0A0 {
+    typedef unsigned int Element;
+
+    Element* first;
+    Element* last;
+
+    Buffer_006AD0A0(const Buffer_006AD0A0& other);
+
+    __forceinline bool allocate(int n) {
+        if (n) {
+            first = static_cast<Element*>(sub_0043CE00(n * sizeof(Element)));
+            if (first) {
+                last = first + n;
+                return true;
+            }
+        }
+        first = 0;
+        last = 0;
+        return false;
+    }
+
+    static __forceinline Element* copy(const Element* src, int count, Element* dst) {
+        for (; count; --count) {
+            new (dst) Element(*src);
+            ++src;
+            ++dst;
+        }
+        return dst;
+    }
+};
+
+Buffer_006AD0A0::Buffer_006AD0A0(const Buffer_006AD0A0& other) {
+    // Re-read the populated range after allocation. Pass its length to the inline copy.
+    if (allocate(other.last - other.first))
+        copy(other.first, other.last - other.first, first);
+}
+
 // ============================================================================
 // [VERIFIED] sub_006AD110 (0x006AD110, 93 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
