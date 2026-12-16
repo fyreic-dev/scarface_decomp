@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 22,017 of 23,819 functions matched (92.43%). NOT COMPLETE YET.
-// The 1,802 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 22,027 of 23,819 functions matched (92.48%). NOT COMPLETE YET.
+// The 1,792 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -125205,7 +125205,80 @@ int __cdecl sub_00464EA0(int arg0, int arg1, int arg2, int arg3, int arg4, float
     return (int)result;
 }
 
-// [TODO] 0x00464F00 sub_00464F00 (264 B)
+// ============================================================================
+// [VERIFIED] sub_00464F00 (0x00464F00, 264 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Creates an object from the supplied input, registers it with the selected entry, and returns a wrapper around it.
+// ============================================================================
+// bin: pc
+// va: 0x00464F00
+// what: Creates an object from the supplied input, registers it with the selected entry, and returns a wrapper around it.
+// tool: Portal starter + OpenAI Codex GPT-6 (exception frame and cleanup layout study)
+
+// sub_00464F00 (PC 0x00464F00, 264 bytes)
+// Names and types inferred from the disassembly are provisional.
+// Note: it has a C++ exception frame for 4 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(int);
+    int sub_004675B0(int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C710_and_0043C730
+{
+public:
+    Class_0043C710_and_0043C730(int);
+    ~Class_0043C710_and_0043C730();
+    char m_pad00[0x4];
+};
+
+static int DAT_008111C8;    // file-local: the game's instruction order needs it
+static int DAT_008111D0;    // file-local: the game's instruction order needs it
+int __cdecl sub_006E97D0(int);
+
+class Class_00461870
+{
+public:
+    Class_00461870(int);
+    char m_pad00[0xC];
+};
+
+class Class_006E9810
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_004712D0 : public Class_006E9810
+{
+public:
+    Class_004712D0(int);
+    char m_pad00[0x88];
+};
+
+int __cdecl sub_00464F00(int a1, int a2)
+{
+    int r_ebp, r_edi, r_esi;
+
+    r_esi = a1;
+    if (!a1) {
+        return 0;
+    }
+    Class_0043C710_and_0043C730 local_14(DAT_008111C8);
+    r_ebp = a2;
+    r_edi = *(int*)(*(int*)(DAT_008111D0 + 4) + (r_ebp * 4));
+    r_esi = (int)(new Class_004712D0(r_esi));
+    *(int*)(r_esi + 124) = r_ebp;
+    ((Object*)r_edi)->vfunc_01(r_esi);
+    Class_0043C710_and_0043C730 local_a1(((Object*)DAT_008111D0)->sub_004675B0(10));
+    r_esi = (int)(new Class_00461870(r_esi));
+    return r_esi;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00465010 (0x00465010, 51 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -128315,8 +128388,500 @@ struct Owner {void* p;~Owner(){if(p)OperatorDelete(p);}};
 struct O {virtual void vf();Owner mem;void sub_00467720();~O();};
 O::~O(){sub_00467720();}
 
-// [TODO] 0x00467AA0 sub_00467AA0 (177 B)
-// [TODO] 0x00467B60 sub_00467B60 (2306 B)
+// ============================================================================
+// [VERIFIED] sub_00467AA0 (0x00467AA0, 177 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Registers two handlers for loading P3D data, one by name and the other by chunk ID.
+// ============================================================================
+// bin: pc
+// va: 0x00467AA0
+// what: Registers two handlers for loading P3D data, one by name and the other by chunk ID.
+// tool: Portal starter + OpenAI Codex GPT-6 (exception frame and cleanup layout study)
+
+// verify: python portal/verify.py x --match '?sub_00467AA0@P3DFileHandler@content@@'
+// content::P3DFileHandler::sub_00467AA0 (PC 0x00467AA0, 177 bytes)
+// Names and types inferred from the disassembly are provisional.
+// Note: it has a C++ exception frame for 2 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_006EA060(int, int);
+    void sub_006EA090(int, int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C710_and_0043C730
+{
+public:
+    Class_0043C710_and_0043C730(int);
+    ~Class_0043C710_and_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" char DAT_00737980[];
+extern "C" char DAT_007379BC[];
+static int DAT_0085CE58;    // file-local: the game's instruction order needs it
+int __cdecl sub_006E97D0(int);
+
+class Class_006E9810
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_0068E6F0 : public Class_006E9810
+{
+public:
+    Class_0068E6F0();
+    char m_pad00[0x24];
+};
+
+namespace content {
+
+class P3DFileHandler
+{
+public:
+    void sub_00467AA0();
+};
+
+void P3DFileHandler::sub_00467AA0()
+{
+    int r_eax;
+
+    Class_0043C710_and_0043C730 local_14(8);
+    r_eax = sub_006E97D0(12);
+    if (r_eax) {
+        *(int*)(r_eax + 4) = 0;
+        *(int*)r_eax = (int)DAT_00737980;
+        *(int*)(r_eax + 8) = 0;
+    } else {
+        r_eax = 0;
+    }
+    ((Object*)DAT_0085CE58)->sub_006EA090(r_eax, (int)DAT_007379BC);
+    r_eax = (int)(new Class_0068E6F0());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x19005);
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_00467B60 (0x00467B60, 2306 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Creates and registers P3D loaders for a range of named resources and numbered chunk types.
+// ============================================================================
+// bin: pc
+// va: 0x00467B60
+// what: Creates and registers P3D loaders for a range of named resources and numbered chunk types.
+// tool: Portal starter, checked by OpenAI Codex GPT-6
+
+// verify: python portal/verify.py x --match '?sub_00467B60@IgnoreLoader@pure3d@@'
+// pure3d::IgnoreLoader::sub_00467B60 (PC 0x00467B60, 2306 bytes)
+// Names and types inferred from the disassembly are provisional.
+// Note: it has a C++ exception frame for 39 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_006EA060(int, int);
+    void sub_006EA090(int, int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" char DAT_007378BC[];
+extern "C" char DAT_00737900[];
+extern "C" char DAT_00737934[];
+extern "C" char DAT_00737978[];
+extern "C" char DAT_00737998[];
+extern "C" int DAT_0085CE58;
+void __cdecl sub_00668140(int, int);
+void __cdecl sub_00691210(int);
+int __cdecl sub_006E97D0(int);
+
+class Class_006E9810
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_00461840 : public Class_006E9810
+{
+public:
+    Class_00461840();
+    char m_pad00[0x14];
+};
+
+class Class_0046CA80 : public Class_006E9810
+{
+public:
+    Class_0046CA80();
+    char m_pad00[0x14];
+};
+
+class Class_00470260 : public Class_006E9810
+{
+public:
+    Class_00470260();
+    char m_pad00[0x14];
+};
+
+class Class_00471D80 : public Class_006E9810
+{
+public:
+    Class_00471D80();
+    char m_pad00[0x14];
+};
+
+class Class_00471E50 : public Class_006E9810
+{
+public:
+    Class_00471E50();
+    char m_pad00[0x14];
+};
+
+class Class_004758E0 : public Class_006E9810
+{
+public:
+    Class_004758E0();
+    char m_pad00[0x14];
+};
+
+class Class_00477660 : public Class_006E9810
+{
+public:
+    Class_00477660();
+    char m_pad00[0x14];
+};
+
+class Class_00478160 : public Class_006E9810
+{
+public:
+    Class_00478160();
+    char m_pad00[0x14];
+};
+
+class Class_00479CF0 : public Class_006E9810
+{
+public:
+    Class_00479CF0();
+    char m_pad00[0x14];
+};
+
+class Class_00668900 : public Class_006E9810
+{
+public:
+    Class_00668900();
+    char m_pad00[0x18];
+};
+
+class Class_0066B4D0 : public Class_006E9810
+{
+public:
+    Class_0066B4D0();
+    char m_pad00[0x28];
+};
+
+class Class_0066EF90 : public Class_006E9810
+{
+public:
+    Class_0066EF90();
+    char m_pad00[0x24];
+};
+
+class Class_00677090 : public Class_006E9810
+{
+public:
+    Class_00677090();
+    char m_pad00[0x18];
+};
+
+class Class_0067EBB0 : public Class_006E9810
+{
+public:
+    Class_0067EBB0();
+    char m_pad00[0x14];
+};
+
+class Class_00680F30 : public Class_006E9810
+{
+public:
+    Class_00680F30();
+    char m_pad00[0x14];
+};
+
+class Class_00681630 : public Class_006E9810
+{
+public:
+    Class_00681630();
+    char m_pad00[0x14];
+};
+
+class Class_0068B580 : public Class_006E9810
+{
+public:
+    Class_0068B580();
+    virtual void vfunc_00();
+    char m_pad04[0x14];
+};
+
+class Derived_0068B580 : public Class_0068B580
+{
+public:
+    Derived_0068B580() : Class_0068B580() {}
+};
+
+class Class_0068C960 : public Class_006E9810
+{
+public:
+    Class_0068C960();
+    char m_pad00[0x1C];
+};
+
+class Class_0068EC70 : public Class_006E9810
+{
+public:
+    Class_0068EC70();
+    char m_pad00[0x14];
+};
+
+class Class_0068EFD0 : public Class_006E9810
+{
+public:
+    Class_0068EFD0();
+    char m_pad00[0x14];
+};
+
+class Class_0068FFE0 : public Class_006E9810
+{
+public:
+    Class_0068FFE0();
+    char m_pad00[0x14];
+};
+
+class Class_00690000 : public Class_006E9810
+{
+public:
+    Class_00690000();
+    char m_pad00[0x14];
+};
+
+class Class_00690860 : public Class_006E9810
+{
+public:
+    Class_00690860();
+    char m_pad00[0x14];
+};
+
+class Class_006926D0 : public Class_006E9810
+{
+public:
+    Class_006926D0();
+    char m_pad00[0x3C];
+};
+
+class Class_00693000 : public Class_006E9810
+{
+public:
+    Class_00693000();
+    char m_pad00[0x14];
+};
+
+class Class_00694230 : public Class_006E9810
+{
+public:
+    Class_00694230();
+    char m_pad00[0x14];
+};
+
+class Class_006951D0 : public Class_006E9810
+{
+public:
+    Class_006951D0();
+    char m_pad00[0x48];
+};
+
+class Class_00698790 : public Class_006E9810
+{
+public:
+    Class_00698790();
+    char m_pad00[0x18];
+};
+
+class Class_00699BF0 : public Class_006E9810
+{
+public:
+    Class_00699BF0();
+    char m_pad00[0x14];
+};
+
+class Class_0069A9E0 : public Class_006E9810
+{
+public:
+    Class_0069A9E0();
+    char m_pad00[0x14];
+};
+
+class Class_0069B6F0 : public Class_006E9810
+{
+public:
+    Class_0069B6F0();
+    char m_pad00[0x14];
+};
+
+class Class_0069B710 : public Class_006E9810
+{
+public:
+    Class_0069B710();
+    char m_pad00[0x14];
+};
+
+class Class_0069BA60 : public Class_006E9810
+{
+public:
+    Class_0069BA60();
+    char m_pad00[0x14];
+};
+
+class Class_0069BC30 : public Class_006E9810
+{
+public:
+    Class_0069BC30();
+    char m_pad00[0x14];
+};
+
+class Class_0069C4E0 : public Class_006E9810
+{
+public:
+    Class_0069C4E0();
+    char m_pad00[0x1C];
+};
+
+class Class_0069C720 : public Class_006E9810
+{
+public:
+    Class_0069C720();
+    char m_pad00[0x48];
+};
+
+namespace pure3d {
+
+class IgnoreLoader
+{
+public:
+    void sub_00467B60();
+};
+
+void IgnoreLoader::sub_00467B60()
+{
+    int local_10, r_eax, r_esi;
+
+    Class_0043C730 local_14(8);
+    r_esi = (int)(new Derived_0068B580());
+    ((Object*)DAT_0085CE58)->sub_006EA090(r_esi, (int)DAT_00737900);
+    r_esi = (int)(new Derived_0068B580());
+    ((Object*)DAT_0085CE58)->sub_006EA090(r_esi, (int)DAT_00737978);
+    r_eax = (int)(new Class_0069C720());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x10000);
+    r_eax = (int)(new Class_0069C4E0());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x19000);
+    r_eax = (int)(new Class_0067EBB0());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x11000);
+    r_eax = (int)(new Class_0069BC30());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 8704);
+    r_eax = (int)(new Class_0069B6F0());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x13000);
+    r_eax = (int)(new Class_0069BA60());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x14000);
+    r_eax = (int)(new Class_0069B710());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 9088);
+    r_eax = (int)(new Class_0068C960());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x19001);
+    r_eax = (int)(new Class_0069A9E0());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x22000);
+    r_eax = (int)(new Class_00699BF0());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x22002);
+    r_eax = (int)(new Class_00698790());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x17006);
+    r_eax = (int)(new Class_00668900());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x23000);
+    r_eax = (int)(new Class_006951D0());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x10001);
+    r_eax = (int)(new Class_00694230());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x123000);
+    r_eax = (int)(new Class_00680F30());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x1001A);
+    r_eax = (int)(new Class_00681630());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x10019);
+    r_eax = (int)(new Class_0066EF90());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x121000);
+    r_eax = (int)(new Class_0066B4D0());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x121201);
+    r_eax = (int)(new Class_00693000());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x121202);
+    sub_00691210(0x2A800);
+    r_eax = (int)(new Class_006926D0());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x1580C);
+    r_eax = (int)(new Class_00690000());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x21001);
+    r_eax = (int)(new Class_00690860());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x21002);
+    r_eax = (int)(new Class_0068FFE0());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x21000);
+    r_eax = (int)(new Class_0068EFD0());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x802000D);
+    r_eax = (int)(new Class_0068EFD0());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x802000A);
+    r_eax = (int)(new Class_00677090());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x18000);
+    r_eax = (int)(new Class_0068EC70());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x1800D);
+    r_eax = sub_006E97D0(20);
+    if (r_eax) {
+        *(int*)(r_eax + 4) = 0;
+        *(int*)(r_eax + 8) = 0;
+        *(int*)(r_eax + 12) = 0;
+        *(int*)(r_eax + 16) = 0;
+        *(int*)r_eax = (int)DAT_00737998;
+        r_esi = r_eax;
+    } else {
+        r_esi = 0;
+    }
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_esi, 28672);
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_esi, 28673);
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_esi, 0x1001D);
+    sub_00668140((int)DAT_00737978, 1);
+    sub_00668140((int)DAT_00737900, 1);
+    r_eax = (int)(new Class_0046CA80());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x8800000);
+    r_eax = (int)(new Class_00479CF0());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x8800001);
+    r_eax = (int)(new Class_00477660());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x8800002);
+    r_eax = (int)(new Class_00471D80());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x8800003);
+    r_eax = (int)(new Class_00471E50());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x8800004);
+    r_eax = (int)(new Class_00478160());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x8800005);
+    r_eax = (int)(new Class_00470260());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x8800007);
+    r_eax = (int)(new Class_004758E0());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x8800008);
+    r_eax = (int)(new Class_00461840());
+    ((Object*)DAT_0085CE58)->sub_006EA060(r_eax, 0x880000A);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] renderer::RenderManager::vfunc_00 (0x00468470, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -216865,7 +217430,107 @@ SubtitleManager::SubtitleFlowClient::~SubtitleFlowClient()
     sub_004BC010();
 }
 
-// [TODO] 0x004BC790 sub_004BC790 (262 B)
+// ============================================================================
+// [VERIFIED] sub_004BC790 (0x004BC790, 262 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Allocates two arrays of 40-byte and 36-byte records, initializes their fields and saves the element counts.
+// ============================================================================
+// bin: pc
+// va: 0x004BC790
+// what: Allocates two arrays of 40-byte and 36-byte records, initializes their fields and saves the element counts.
+// tool: Portal starter, checked by OpenAI Codex GPT-6
+
+// sub_004BC790 (PC 0x004BC790, 262 bytes)
+// Names and types inferred from the disassembly are provisional.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+// Note: ecx is not known here (left as 0).
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" int DAT_007C6C90;
+extern "C" int DAT_0081D840;
+int __cdecl sub_0043CE00(int);
+
+class Class_004BC790
+{
+public:
+    void sub_004BC790(int a1, int a2);
+};
+
+void Class_004BC790::sub_004BC790(int a1, int a2)
+{
+    int local_10, r_eax, r_ecx, r_edx;
+
+    r_ecx = (int)this;
+    local_10 = (int)this;
+    r_eax = 7;
+    if (a1 == 100) {
+        if (a2 != 200) goto L_3C;
+        r_eax = 1;
+    }
+L_3C:
+    Class_0043C730 local_a1(r_eax);
+    r_eax = a1 + (a1 * 4);
+    r_eax += r_eax;
+    r_eax += r_eax;
+    r_eax += r_eax;
+    r_eax = sub_0043CE00(r_eax);
+    if (r_eax) {
+        r_edx = a1 + -1;
+        if (r_edx < 0) goto L_81;
+        r_ecx = r_eax + 9;
+        r_edx += 1;
+        do {
+            *(unsigned char*)(r_ecx + -1) = 0;
+            *(unsigned char*)r_ecx = 0;
+            r_ecx += 40;
+            r_edx -= 1;
+        } while (r_edx);
+        goto L_81;
+    }
+    r_eax = 0;
+L_81:
+    r_ecx = a2 + (a2 * 8);
+    r_ecx += r_ecx;
+    r_ecx += r_ecx;
+    DAT_0081D840 = r_eax;
+    DAT_007C6C90 = a1;
+    r_eax = sub_0043CE00(r_ecx);
+    if (r_eax != 0) {
+        r_edx = a2 + -1;
+        if (r_edx < 0) goto L_D7;
+        r_ecx = r_eax + 8;
+        r_edx += 1;
+        do {
+            *(unsigned char*)(r_ecx + -8) = 0;
+            *(int*)(r_ecx + -4) = 0;
+            *(int*)r_ecx = 0;
+            *(int*)(r_ecx + 4) = 0;
+            *(int*)(r_ecx + 8) = 0;
+            *(int*)(r_ecx + 16) = 0;
+            *(int*)(r_ecx + 20) = 0;
+            *(int*)(r_ecx + 24) = 1;
+            r_ecx += 36;
+            r_edx -= 1;
+        } while (r_edx);
+        goto L_D7;
+    }
+    r_eax = 0;
+L_D7:
+    r_ecx = local_10;
+    *(int*)(r_ecx + 4) = r_eax;
+    *(int*)(r_ecx + 8) = a2;
+    r_ecx = 0;
+}
+
 // [TODO] 0x004BC8A0 sub_004BC8A0 (572 B)
 // ============================================================================
 // [VERIFIED] sub_004BCAE0 (0x004BCAE0, 229 B)
@@ -247755,7 +248420,96 @@ bool __cdecl sub_004DC0B0(int arg0, int arg1) {
     return result;
 }
 
-// [TODO] 0x004DC120 sub_004DC120 (207 B)
+// ============================================================================
+// [VERIFIED] sub_004DC120 = VehiclePropellerBehaviour::VehiclePropellerBehaviour (0x004DC120, 207 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Initializes the vehicle propeller behavior, clears its state and connects the supplied objects when present.
+// ============================================================================
+// bin: pc
+// va: 0x004DC120
+// what: Initializes the vehicle propeller behavior, clears its state and connects the supplied objects when present.
+// tool: Portal draft, compiler layout study by OpenAI Codex GPT-6
+
+// verify: python portal/verify.py x --match '??0VehiclePropellerBehaviour@@'
+// VehiclePropellerBehaviour::sub_004DC120 (PC 0x004DC120, 207 bytes)
+// Names and types inferred from the disassembly are provisional.
+// Note: it has a C++ exception frame for 2 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Field24
+{
+    int value;
+    void sub_004BF5B0(int);
+};
+
+struct Object
+{
+    int sub_004D0880();
+    int sub_004D1690();
+};
+
+class Class_004AD9C0
+{
+public:
+    Class_004AD9C0() { sub_004ACC00(); }
+    void sub_004ACC00();
+    ~Class_004AD9C0();
+    void sub_004ACC50(int);
+    void sub_004ADA10(int, int, int);
+    char m_pad00[0x1];
+};
+
+void __cdecl sub_00462EF0(int, int);
+
+class __declspec(novtable) Class_004D0360
+{
+public:
+    Class_004D0360() { sub_004D0350(); }
+    void sub_004D0350();
+    ~Class_004D0360();
+    virtual void vfunc_00();
+};
+
+class VehiclePropellerBehaviour : public Class_004D0360
+{
+public:
+    VehiclePropellerBehaviour(int a1, int a2, int a3);
+    int m_Field04; // +0x04
+    Class_004AD9C0 m_Field08; // +0x08
+    char m_pad09[0x3];
+    int m_Field0C; // +0x0C
+    char m_pad10[0x4];
+    int m_Field14; // +0x14
+    int m_Fields[3]; // +0x18
+    Field24 m_Field24; // +0x24
+    int m_Field28; // +0x28
+};
+
+VehiclePropellerBehaviour::VehiclePropellerBehaviour(int a1, int a2, int a3)
+    : m_Field04(a2)
+{
+    int t6, t7;
+
+    m_Field14 = a3;
+    for (int i1 = 0; i1 < 3; i1++) m_Fields[i1] = 0;
+    m_Field24.value = 0;
+    { int* ptr1 = &m_Field28; *ptr1 = 0; }
+    if (a2) {
+        m_Field08.sub_004ADA10(a1, a2, 0);
+        m_Field08.sub_004ACC50(1);
+        m_Fields[1] = a2 + 44;
+        if (!a3) goto L_B8;
+        m_Fields[2] = ((Object*)a3)->sub_004D0880();
+        m_Field24.sub_004BF5B0(((Object*)a3)->sub_004D1690());
+        t6 = m_Field0C;
+        t7 = *(int*)(a3 + 20);
+        if (!*(int*)(a3 + 20)) goto L_B8;
+        if (!t6) goto L_B8;
+        sub_00462EF0(t7, t6);
+    }
+L_B8:
+    ;
+}
+
 // ============================================================================
 // [VERIFIED] VehiclePropellerBehaviour::vfunc_02 (0x004DC1F0, 53 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -284812,7 +285566,80 @@ int Class_004FAE70::sub_004FAE70(int arg0) {
     return 0;
 }
 
-// [TODO] 0x004FAEC0 sub_004FAEC0 (137 B)
+// ============================================================================
+// [VERIFIED] sub_004FAEC0 (0x004FAEC0, 137 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Looks up the character, checks the requested update and raises a character value if it falls below the packed setting.
+// ============================================================================
+// bin: pc
+// va: 0x004FAEC0
+// what: Looks up the character, checks the requested update and raises a character value if it falls below the packed setting.
+// tool: Portal starter, checked by OpenAI Codex GPT-6
+
+// sub_004FAEC0 (PC 0x004FAEC0, 137 bytes)
+// Names and types inferred from the disassembly are provisional.
+
+struct Field39C
+{
+    int sub_0051EBA0();
+};
+
+struct Object
+{
+    void sub_00577040(int, int);
+};
+
+class ScriptObject
+{
+public:
+    virtual ~ScriptObject();
+};
+
+class CharacterObject : public ScriptObject
+{
+};
+
+extern "C" char DAT_007B8C70[];
+extern "C" char DAT_007B8CBC[];
+extern "C" int __cdecl sub_00443A30(int, int);
+
+class Class_004FAEC0
+{
+public:
+    void sub_004FAEC0(int a1);
+    bool sub_004FA410(int);
+    char m_pad00[0x28];
+    int m_Field28; // +0x28
+    int Get28() { return m_Field28; }
+    char m_pad2C[0x370];
+    Field39C m_Field39C; // +0x39C
+    char m_pad39D[0x1D2];
+    bool m_Field56F; // +0x56F
+    bool m_Field570; // +0x570
+};
+
+void Class_004FAEC0::sub_004FAEC0(int a1)
+{
+    int found, t5, t6;
+    CharacterObject* t3;
+
+    found = sub_00443A30(Get28(), 0);
+    t3 = dynamic_cast<CharacterObject*>((ScriptObject*)found);
+    if (t3) {
+        if ((unsigned int)a1 <= (unsigned int)0) goto L_84;
+        if (!sub_004FA410(a1)) goto L_84;
+        t5 = *(int*)((int)t3 + 172);
+        t6 = m_Field39C.sub_0051EBA0();
+        if ((unsigned int)t5 < (unsigned int)(((unsigned int)*(int*)t6) >> 28)) {
+            ((Object*)(int)t3)->sub_00577040(((unsigned int)*(int*)m_Field39C.sub_0051EBA0()) >> 28, 0);
+        }
+        m_Field56F = true;
+        m_Field570 = false;
+    }
+L_84:
+    ;
+}
+
 // [TODO] 0x004FAF50 sub_004FAF50 (455 B)
 // [TODO] 0x004FB120 sub_004FB120 (862 B)
 // ============================================================================
@@ -468968,7 +469795,105 @@ bool Obj_00592B10::sub_00592B10(int a) {
     return false;
 }
 
-// [TODO] 0x00592B80 NISRenderableAnimationAction::vfunc_07 (252 B)
+// ============================================================================
+// [VERIFIED] NISRenderableAnimationAction::vfunc_07 (0x00592B80, 252 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Looks up the animation resource, sets up the renderable and starts the action if the required data is available.
+// ============================================================================
+// bin: pc
+// va: 0x00592B80
+// what: Looks up the animation resource, sets up the renderable and starts the action if the required data is available.
+// tool: Portal starter, checked by OpenAI Codex GPT-6
+
+// verify: python portal/verify.py x --match '?vfunc_07@NISRenderableAnimationAction@@'
+// NISRenderableAnimationAction::vfunc_07 (PC 0x00592B80, 252 bytes)
+// Names and types inferred from the disassembly are provisional.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Field14
+{
+    void sub_0066DB60(int);
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    int sub_0043DF90(int);
+    int sub_0043E020();
+    void sub_006608C0();
+    void sub_006614D0(int, int);
+};
+
+extern "C" int DAT_0080ECF4;
+void __cdecl sub_00462370(int, int);
+int __cdecl sub_00463440(int);
+int __cdecl sub_006E97D0(int);
+
+class Class_006E9810
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_0066D200 : public Class_006E9810
+{
+public:
+    Class_0066D200();
+    char m_pad00[0x3C];
+};
+
+class NISRenderableAnimationAction
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual bool vfunc_07(int a1);
+    bool sub_00592510();
+    char m_pad04[0x4];
+    int m_Field08; // +0x08
+    char m_pad0C[0x4];
+    int m_Field10; // +0x10
+    Field14* m_Field14; // +0x14
+};
+
+bool NISRenderableAnimationAction::vfunc_07(int a1)
+{
+    char local_4C[64];
+    int r_eax, r_edi, t11;
+
+    r_eax = m_Field08;
+    r_eax += 20;
+    r_eax = ((Object*)DAT_0080ECF4)->sub_0043DF90(r_eax);
+    m_Field10 = r_eax;
+    if (!r_eax) {
+        return false;
+    }
+    r_eax = sub_00463440(r_eax);
+    r_edi = r_eax;
+    if (!r_edi) {
+        return false;
+    }
+    r_eax = (int)(new Class_0066D200());
+    m_Field14 = (Field14*)r_eax;
+    if (r_eax) {
+        ((Object*)r_eax)->vfunc_00();
+        m_Field14->sub_0066DB60(r_edi);
+    }
+    ((Object*)((int)(&local_4C)))->sub_006608C0();
+    r_eax = ((Object*)DAT_0080ECF4)->sub_0043E020();
+    t11 = r_eax;
+    r_eax = (int)(&local_4C);
+    ((Object*)r_eax)->sub_006614D0(r_eax, t11);
+    sub_00462370(m_Field10, (int)(&local_4C));
+    return sub_00592510();
+}
+
 // [TODO] 0x00592C80 NISRenderableAnimationAction::vfunc_12 (199 B)
 // ============================================================================
 // [VERIFIED] NISVehicleAnimationAction::vfunc_07 (0x00592D50, 459 B)
@@ -802570,7 +803495,114 @@ VectorCamera::VectorCamera()
 
 }
 
-// [TODO] 0x00675510 pure3d::VectorCamera::vfunc_30 (142 B)
+// ============================================================================
+// [VERIFIED] pure3d::VectorCamera::vfunc_30 (0x00675510, 142 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Rebuilds the camera transform from two vectors when needed, copies the position and marks the cached transform current.
+// ============================================================================
+// bin: pc
+// va: 0x00675510
+// what: Rebuilds the camera transform from two vectors when needed, copies the position and marks the cached transform current.
+// tool: Portal starter and permuter, checked by OpenAI Codex GPT-6
+
+// pure3d::VectorCamera::vfunc_30 (PC 0x00675510, 142 bytes)
+// Names and types inferred from the disassembly are provisional.
+
+#include <string.h>
+
+struct Field4C
+{
+    void sub_00660F70();
+};
+
+struct Field8C
+{
+    void sub_00660D10(int, int);
+};
+
+struct FieldE8
+{
+    void sub_00660640();
+};
+
+namespace pure3d {
+
+class VectorCamera
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    char m_pad04[0x48];
+    Field4C m_Field4C; // +0x4C
+    char m_pad4D[0x3F];
+    Field8C m_Field8C; // +0x8C
+    char m_pad8D[0x2F];
+    int m_FieldBC; // +0xBC
+    int m_FieldC0; // +0xC0
+    int m_FieldC4; // +0xC4
+    char m_padC8[0x4];
+    unsigned char m_FieldCC; // +0xCC
+    char m_padCD[0xB];
+    int m_FieldD8; // +0xD8
+    int m_FieldDC; // +0xDC
+    int m_FieldE0; // +0xE0
+    int m_FieldE4; // +0xE4
+    FieldE8 m_FieldE8; // +0xE8
+    char m_padE9[0xB];
+    FieldE8 m_FieldF4; // +0xF4
+};
+
+void VectorCamera::vfunc_30()
+{
+    if (!m_FieldCC) {
+        m_FieldE8.sub_00660640();
+        m_FieldF4.sub_00660640();
+        m_Field8C.sub_00660D10((int)(&m_FieldE8), (int)(&m_FieldF4));
+        m_FieldBC = m_FieldDC;
+        int& ref1 = m_FieldC0;
+        int& ref2 = m_FieldE0;
+        ref1 = ref2;
+        m_FieldC4 = m_FieldE4;
+        memcpy(&m_Field4C, &m_Field8C, 64);
+        m_Field4C.sub_00660F70();
+        m_FieldD8 += 1;
+        m_FieldCC = 1;
+        return;
+    }
+    m_FieldCC = 1;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::VectorCamera::vfunc_03 (0x006755A0, 36 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -811127,7 +812159,276 @@ View* View::vfunc_03(int a1)
 
 }
 
-// [TODO] 0x0067E5D0 sub_0067E5D0 (273 B)
+// ============================================================================
+// [VERIFIED] sub_0067E5D0 (0x0067E5D0, 273 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores three object references, initializes two transforms and saves the results of two lookups on the third object.
+// ============================================================================
+// bin: pc
+// va: 0x0067E5D0
+// what: Stores three object references, initializes two transforms and saves the results of two lookups on the third object.
+// tool: Portal starter and permuter, checked by OpenAI Codex GPT-6
+
+// sub_0067E5D0 (PC 0x0067E5D0, 273 bytes)
+// Names and types inferred from the disassembly are provisional.
+
+struct Field0C
+{
+    void sub_006608C0();
+};
+
+struct FieldE4
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66(int);
+};
+
+struct FieldE8
+{
+    virtual void vfunc_00();
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(int);
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84(int);
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual int vfunc_100(int);
+    int sub_00683DA0(int);
+};
+
+extern "C" int __cdecl sub_0043CE00(int);
+
+class Class_0067E5D0
+{
+public:
+    int sub_0067E5D0(int a1, int a2, int a3);
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    Field0C m_Field0C; // +0x0C
+    char m_pad0D[0x3F];
+    Field0C m_Field4C; // +0x4C
+    char m_pad4D[0x7F];
+    int m_FieldCC; // +0xCC
+    int m_FieldD0; // +0xD0
+    int m_FieldD4; // +0xD4
+    int m_FieldD8; // +0xD8
+    int m_FieldDC; // +0xDC
+    int m_FieldE0; // +0xE0
+    FieldE4* m_FieldE4; // +0xE4
+    FieldE8* m_FieldE8; // +0xE8
+    int m_FieldEC; // +0xEC
+    int m_FieldF0; // +0xF0
+    bool m_FieldF4; // +0xF4
+};
+
+int Class_0067E5D0::sub_0067E5D0(int a1, int a2, int a3)
+{
+    int r_eax, r_edi;
+    FieldE4* t5;
+    FieldE4* t12;
+    FieldE4* t14;
+
+    r_eax = a2;
+    r_edi = a1;
+    m_Field00 = 0;
+    m_Field08 = 0;
+    m_FieldDC = 0;
+    m_FieldE0 = a1;
+    m_FieldE8 = (FieldE8*)a2;
+    m_FieldE4 = (FieldE4*)a3;
+    ((Object*)r_edi)->vfunc_00();
+    m_FieldE8->vfunc_00();
+    m_FieldE4->vfunc_00();
+    ((Object*)r_edi)->vfunc_06((int)m_FieldE4);
+    r_edi = -0x1000000;
+    t5 = m_FieldE4;
+    m_FieldCC = -0x1000000;
+    m_FieldD0 = 0x3F800000;
+    m_FieldD4 = 0;
+    ((Object*)(int)t5)->vfunc_84(0);
+    m_FieldE4->vfunc_66(1);
+    m_Field0C.sub_006608C0();
+    m_Field4C.sub_006608C0();
+    int mem1 = sub_0043CE00(4);
+    r_eax = mem1 ? (((Object*)mem1)->sub_00683DA0((int)m_FieldE4)) : 0;
+    t12 = m_FieldE4;
+    m_Field04 = r_eax;
+    m_FieldD8 = 0;
+    m_FieldCC = r_edi;
+    r_eax = ((Object*)(int)t12)->vfunc_100(258);
+    t14 = m_FieldE4;
+    m_FieldEC = r_eax;
+    r_eax = ((Object*)(int)t14)->vfunc_100(262);
+    m_FieldF0 = r_eax;
+    m_FieldF4 = false;
+    r_eax = (int)this;
+    return r_eax;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0067E6F0 (0x0067E6F0, 122 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -913977,7 +915278,43 @@ void __cdecl sub_006EE890(int a1, int a2)
     ((void (__cdecl*)(int, int, int))*(int*)(DAT_007F6834 + 8))(DAT_007F6834, a1, a2);
 }
 
-// [TODO] 0x006EE8B0 sub_006EE8B0 (67 B)
+// ============================================================================
+// [VERIFIED] sub_006EE8B0 (0x006EE8B0, 67 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Reads the two words before a non-null pointer and passes them with the original allocation address to a callback.
+// ============================================================================
+// bin: pc
+// va: 0x006EE8B0
+// what: Reads the two words before a non-null pointer and passes them with the original allocation address to a callback.
+// tool: Portal starter and permuter, checked by OpenAI Codex GPT-6
+
+// sub_006EE8B0 (PC 0x006EE8B0, 67 bytes)
+// Names and types inferred from the disassembly are provisional.
+
+struct Object
+{
+    void sub_006EB6D0();
+};
+
+extern "C" int DAT_007F6834;
+extern "C" Object DAT_0085CEB4;
+
+void __cdecl sub_006EE8B0(int a1)
+{
+    int local_8[2], t1, t2, t3, t5;
+
+    if (a1) {
+        t2 = a1 - *(int*)(a1 + -4);
+        t1 = *(int*)(a1 + -8);
+        t3 = *(int*)(a1 + -4);
+        DAT_0085CEB4.sub_006EB6D0();
+        t5 = DAT_007F6834;
+        local_8[0] = t1;
+        local_8[1] = t3;
+        ((void (__cdecl*)(int, int, int))*(int*)(t5 + 8))(DAT_007F6834, (int)(&local_8[0]), t2);
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_006EE900 = om::Allocator::Allocator (0x006EE900, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
