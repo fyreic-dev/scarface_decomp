@@ -5,8 +5,85 @@
   <link href="https://scarface-decomp.pages.dev/feed.xml" rel="self"/>
   <link href="https://scarface-decomp.pages.dev/"/>
   <id>tag:scarface-decomp.pages.dev,2026:matches</id>
-  <updated>2026-12-16T15:11:13Z</updated>
+  <updated>2026-12-16T15:54:01Z</updated>
   <author><name>Scarface decomp contributors</name></author>
+  <entry>
+    <title>pure3d::d3dDisplay::vfunc_10 (PC, 1335 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006545D0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006545D0</id>
+    <updated>2026-12-16T15:54:01Z</updated>
+    <summary>Applies display settings, selects compatible formats and creates or resets the rendering device. 0x006545D0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_00614560 (PC, 1335 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00614560"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00614560</id>
+    <updated>2026-12-16T15:54:01Z</updated>
+    <summary>Filters nearby entries and ranks them by direction and distance. 0x00614560 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_004A8B30 (PC, 11091 bytes) by fyreic</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004A8B30"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004A8B30</id>
+    <updated>2026-12-16T15:54:01Z</updated>
+    <summary>Registers the object-model attributes of ten sound types: each attribute's name, offset, type, and for numbers its range and default. 0x004A8B30 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_0063DC50 (PC, 1438 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063DC50"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0063DC50</id>
+    <updated>2026-12-16T15:54:00Z</updated>
+    <summary>Finds the farthest eligible list entry or grouped address. 0x0063DC50 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_0063D6B0 (PC, 1436 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063D6B0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0063D6B0</id>
+    <updated>2026-12-16T15:54:00Z</updated>
+    <summary>Finds the nearest eligible list entry or grouped address. 0x0063D6B0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_0058C290 (PC, 988 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0058C290"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0058C290</id>
+    <updated>2026-12-16T15:54:00Z</updated>
+    <summary>Checks paired actor position, orientation and state before starting an interaction. 0x0058C290 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_0055CE50 (PC, 1102 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0055CE50"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0055CE50</id>
+    <updated>2026-12-16T15:54:00Z</updated>
+    <summary>Recursively lays out a boat path with a final approach heading and a twenty-point limit. 0x0055CE50 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_00520130 (PC, 828 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00520130"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00520130</id>
+    <updated>2026-12-16T15:54:00Z</updated>
+    <summary>Searches neighboring navigation faces for an edge accepted by a callback. 0x00520130 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_00509850 (PC, 741 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00509850"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00509850</id>
+    <updated>2026-12-16T15:54:00Z</updated>
+    <summary>Updates the actor state and two direction vectors during the in-vehicle behavior step. 0x00509850 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_004FC240 (PC, 1280 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004FC240"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004FC240</id>
+    <updated>2026-12-16T15:54:00Z</updated>
+    <summary>Refreshes a route or creates a short fallback segment when the previous route stalls. 0x004FC240 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_00508930 (PC, 903 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00508930"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00508930</id>
+    <updated>2026-12-16T15:53:59Z</updated>
+    <summary>Queries a pedestrian navigation step, computes movement direction and speed, then advances the path or resets it. 0x00508930 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
   <entry>
     <title>pure3d::d3dDisplay::vfunc_04 (PC, 677 bytes) by RRutherrfordd (Founder)</title>
     <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00654320"/>
@@ -279,82 +356,5 @@
     <id>tag:scarface-decomp.pages.dev,2026:pc:0x007051A0</id>
     <updated>2026-12-16T08:23:01Z</updated>
     <summary>Applies stored rendering settings, binds the first texture, clears three texture slots, and resets cached flags and slot settings. 0x007051A0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_006D8840 (PC, 551 bytes) by dnb4ever</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006D8840"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006D8840</id>
-    <updated>2026-12-16T08:23:01Z</updated>
-    <summary>Computes relative motion and, when its directional value fails the threshold test, solves and applies corrections to eligible bodies. 0x006D8840 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_006D6450 (PC, 990 bytes) by dnb4ever</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006D6450"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006D6450</id>
-    <updated>2026-12-16T08:23:01Z</updated>
-    <summary>Tests four box offsets against a capsule and appends qualifying contact points, normals, and distances while output space remains. 0x006D6450 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_006D1DC0 (PC, 519 bytes) by dnb4ever</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006D1DC0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006D1DC0</id>
-    <updated>2026-12-16T08:23:01Z</updated>
-    <summary>Checks capsule-sphere overlap and appends contact points, separation, and a normal when output space is available. 0x006D1DC0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>pure3d::frontend::Screen::vfunc_11 (PC, 337 bytes) by dnb4ever</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006A31A0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006A31A0</id>
-    <updated>2026-12-16T08:23:01Z</updated>
-    <summary>If its initial check passes, sets graphics and renderer state and calls a method on each flagged item whose check returns false. 0x006A31A0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00691D30 (PC, 454 bytes) by dnb4ever</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00691D30"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00691D30</id>
-    <updated>2026-12-16T08:23:01Z</updated>
-    <summary>Loads a particle sphere generator's two parameters and model from chunks, creating one blend state for each model entry. 0x00691D30 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_006785B0 (PC, 566 bytes) by dnb4ever</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006785B0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006785B0</id>
-    <updated>2026-12-16T08:23:01Z</updated>
-    <summary>Reduces a multi-entry table to a case-insensitive name match, preserving its buffers, or clears it on a sentinel or missing match. 0x006785B0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>pure3d::frontend::ProjectLoader::vfunc_06 (PC, 764 bytes) by dnb4ever</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00677950"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00677950</id>
-    <updated>2026-12-16T08:23:01Z</updated>
-    <summary>Reads a named model and its dimensions, loads supported asset chunks into a pool, attaches selected items, and outputs the model and name. 0x00677950 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_0066E160 (PC, 446 bytes) by dnb4ever</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0066E160"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0066E160</id>
-    <updated>2026-12-16T08:23:01Z</updated>
-    <summary>Returns an object read from a chunk stream, with a name, ID, and child entries, allocating from a supplied pool or the heap. 0x0066E160 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_006672F0 (PC, 1363 bytes) by dnb4ever</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006672F0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006672F0</id>
-    <updated>2026-12-16T08:23:01Z</updated>
-    <summary>Returns false if any of fifteen projection tests exceeds its threshold, otherwise true. 0x006672F0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_006665E0 (PC, 1438 bytes) by dnb4ever</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006665E0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006665E0</id>
-    <updated>2026-12-16T08:23:01Z</updated>
-    <summary>Writes closest-point parameters for two segments and returns whether the direction determinant meets a threshold. 0x006665E0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00665D60 (PC, 531 bytes) by dnb4ever</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00665D60"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00665D60</id>
-    <updated>2026-12-16T08:23:01Z</updated>
-    <summary>Tests for an intersection, collects clipped vertices, clears their values, and optionally appends an averaged point with a computed value. 0x00665D60 in the PC version, matched byte for byte with its original.</summary>
   </entry>
 </feed>

@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dDisplay.cpp (27 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dDisplay.cpp (28 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 27 of 28 functions matched (96.43%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 28 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -1152,6 +1150,385 @@ int d3dDisplay::vfunc_04(int window, unsigned message, unsigned value, unsigned 
     default: return 1;
     }
     return 1;
+}
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dDisplay::vfunc_10 (0x006545D0, 1335 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Applies display settings, selects compatible formats and creates or resets the rendering device.
+// ============================================================================
+// bin: pc
+// va: 0x006545D0
+// what: Applies display settings, selects compatible formats and creates or resets the rendering device.
+// how: Retail PC control flow, API calls and memory layout from the portal packet.
+// tool: OpenAI Codex GPT-6 and portal starter
+
+// pure3d::d3dDisplay::vfunc_10 (PC 0x006545D0, 1335 bytes)
+
+#include <string.h>
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void __stdcall vfunc_08(int, int);
+    virtual void vfunc_09();
+    virtual int __stdcall vfunc_10(int, int, int, int, int, int);
+    virtual int __stdcall vfunc_11(int, int, int, int, int, int);
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual int __stdcall vfunc_16(int);
+    virtual void __stdcall vfunc_17(int, int, int, int);
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void __stdcall vfunc_43(int, int, int, int, int, int);
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void __stdcall vfunc_57(int, int);
+};
+
+struct Object2
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual int __stdcall vfunc_16(int, int, int, int, int, int);
+};
+
+extern "C" int DAT_0072F250;
+extern "C" int DAT_0072F27C;
+extern "C" int DAT_0072F28C;
+extern "C" int DAT_0072F290;
+extern "C" int DAT_0072F294;
+extern "C" int DAT_0072F2B8;
+extern "C" int DAT_007EC558[2][4];
+extern "C" int DAT_007EC578[4][7];
+extern "C" unsigned short* __cdecl sub_0043CE00(int);
+extern "C" void __cdecl sub_005E1BB0(int);
+extern "C" int __cdecl sub_00652C90(void);
+extern "C" void __cdecl sub_00654CE0(void);
+extern "C" void __cdecl sub_00654B20(void);
+extern "C" void __cdecl sub_006557D0(Object*);
+
+namespace pure3d {
+
+class d3dDisplay
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual int vfunc_10(const int* settings);
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual int vfunc_31(int, int);
+    char m_pad04[0x8];
+    Object *m_Field0C; // +0x0C
+    Object *m_Field10; // +0x10
+    int m_Field14; // +0x14
+    int m_Field18; // +0x18
+    int m_Field1C; // +0x1C
+    int m_Field20; // +0x20
+    int m_Field24; // +0x24
+    char m_pad28[0x4];
+    int m_Field2C; // +0x2C
+    int m_Field30; // +0x30
+    int m_Field34; // +0x34
+    int m_Field38; // +0x38
+    int m_Field3C; // +0x3C
+    char m_pad40[0x4];
+    int m_Field44; // +0x44
+    int m_Field48; // +0x48
+    char m_pad4C[0x130];
+    unsigned short *m_Field17C; // +0x17C
+    int m_Field180; // +0x180
+    int m_Field184; // +0x184
+    char m_pad188[0x1C];
+    int m_Field1A4; // +0x1A4
+    char m_pad1A8[0x10];
+    int m_Field1B8; // +0x1B8
+    char m_pad1BC[0xC];
+    int m_Field1C8; // +0x1C8
+    bool m_Field1CC; // +0x1CC
+    bool m_Field1CD; // +0x1CD
+    char m_pad1CE[0x1];
+    bool m_Field1CF; // +0x1CF
+    char m_pad1D0[0x8];
+    int m_Field1D8; // +0x1D8
+    int m_Field1DC; // +0x1DC
+    unsigned m_Field1E0; // +0x1E0
+    int m_Field1E4; // +0x1E4
+    int m_Field1E8; // +0x1E8
+    int m_Field1EC; // +0x1EC
+    int m_Field1F0; // +0x1F0
+    char m_pad1F4[0x1];
+    bool m_Field1F5; // +0x1F5
+    unsigned char m_Field1F6; // +0x1F6
+    char m_pad1F7[0x1];
+    int m_Field1F8; // +0x1F8
+    char m_pad1FC[0xC];
+    unsigned char m_Field208; // +0x208
+    unsigned char m_Field209; // +0x209
+    char m_pad20A[0x2];
+    unsigned short m_Field20C; // +0x20C
+    char m_pad20E[0x2];
+    float m_Field210; // +0x210
+    float m_Field214; // +0x214
+    float m_Field218; // +0x218
+    float m_Field21C; // +0x21C
+    float m_Field220; // +0x220
+    int m_Field224; // +0x224
+    int m_Field228; // +0x228
+};
+
+int d3dDisplay::vfunc_10(const int* settings)
+{
+    // Access through self preserves VC7.1 register order in the gamma loop.
+    d3dDisplay *self = this;
+    memcpy(&self->m_Field1A4, settings, 32);
+    int width = settings[0];
+    int height = settings[1];
+    int bits = settings[2];
+    int options = settings[3];
+    int samples = settings[5];
+    int mode = settings[6];
+    self->m_Field208 = ((const unsigned char*)settings)[28];
+    self->m_Field209 = ((const unsigned char*)settings)[29];
+
+    int rate = self->vfunc_31(width, height);
+    if (!rate) {
+        width = 640;
+        height = 480;
+        rate = self->vfunc_31(width, height);
+    }
+    self->m_Field1CF = true;
+    self->m_Field1DC = 1;
+    self->m_Field1E0 = options;
+    self->m_Field1F0 = bits;
+    if (self->m_Field224) {
+        self->m_Field224 = self->m_Field1EC;
+        self->m_Field228 = self->m_Field1E8;
+    }
+
+    int rect[4];
+    switch (mode) {
+    case 1:
+        self->m_Field208 = 0;
+        if (!self->m_Field1E4) {
+            ((void (__stdcall*)(int, int, int))DAT_0072F28C)(self->m_Field1C8, -16, self->m_Field1F8);
+            self->m_Field1F6 = 1;
+            self->m_Field1EC = width;
+            self->m_Field1E8 = height;
+        } else {
+            ((void (__stdcall*)(int, int*))DAT_0072F2B8)(self->m_Field1C8, rect);
+            self->m_Field1EC = rect[2];
+            self->m_Field1E8 = rect[3];
+        }
+        break;
+    case 0:
+        self->m_Field1EC = width;
+        self->m_Field1E8 = height;
+        if (self->m_Field1E4 == 1)
+            self->m_Field1F8 = ((int (__stdcall*)(int, int))DAT_0072F290)(self->m_Field1C8, -16);
+        ((void (__stdcall*)(int, int, int))DAT_0072F28C)(self->m_Field1C8, -16, self->m_Field1F8 & 0xff30ffff);
+        break;
+    }
+
+    self->m_Field1E4 = mode;
+    if (mode == 1) {
+        self->m_Field0C->vfunc_08(self->m_Field1D8, (int)rect);
+        self->m_Field180 = rect[3];
+        self->m_Field1F0 = sub_00652C90();
+    } else {
+        int *colors = DAT_007EC558[self->m_Field1F0 == 32];
+        self->m_Field180 = 0;
+        for (int i = 0; i < 4; ++i) {
+            if (!self->m_Field0C->vfunc_10(self->m_Field1D8, 1, colors[i], 1, 1, colors[i])) {
+                self->m_Field180 = colors[i];
+                break;
+            }
+        }
+        // VC7.1 keeps the format index calculation but removes the unused bit counts.
+        switch (self->m_Field180) {
+        case 21: bits = 32; break;
+        case 22: bits = 32; break;
+        case 23: bits = 16; break;
+        case 24: bits = 16; break;
+        case 25: bits = 16; break;
+        case 26: bits = 16; break;
+        }
+    }
+
+    int *depths = DAT_007EC578[((self->m_Field1E0 >> 1) & 2) | (self->m_Field1F0 == 32)];
+    self->m_Field184 = 0;
+    for (int j = 0; j < 7; ++j) {
+        if (!self->m_Field0C->vfunc_10(self->m_Field1D8, 1, self->m_Field180, 2, 1, depths[j])) {
+            self->m_Field184 = depths[j];
+            break;
+        }
+    }
+
+    bool windowed = self->m_Field1E4 == 1;
+    for (; samples > 0; --samples) {
+        if (!self->m_Field0C->vfunc_11(self->m_Field1D8, 1, self->m_Field180, windowed, samples, 0)) break;
+    }
+    self->m_Field1B8 = samples;
+    if (!self->m_Field224) {
+        self->m_Field224 = self->m_Field1EC;
+        self->m_Field228 = self->m_Field1E8;
+    }
+
+    // Fill the 56-byte presentation parameters.
+    memset(&self->m_Field14, 0, 56);
+    self->m_Field34 = mode == 1;
+    self->m_Field44 = mode == 1 ? 0 : rate;
+    self->m_Field20 = 0;
+    self->m_Field24 = samples;
+    self->m_Field2C = 1;
+    self->m_Field38 = 1;
+    self->m_Field30 = self->m_Field1C8;
+    self->m_Field3C = self->m_Field184;
+    self->m_Field14 = self->m_Field1EC;
+    self->m_Field18 = self->m_Field1E8;
+    self->m_Field1C = 21;
+    self->m_Field48 = 1;
+
+    if (self->m_Field10) {
+        self->m_Field1F5 = true;
+        sub_00654B20();
+        int result = self->m_Field10->vfunc_16((int)&self->m_Field14);
+        sub_005E1BB0(result);
+        if (!result) sub_00654CE0();
+        self->m_Field1F5 = false;
+        self->m_Field1CC = true;
+        self->m_Field1CD = true;
+        self->m_Field1F6 = 0;
+    } else {
+        sub_005E1BB0(((Object2*)self->m_Field0C)->vfunc_16(
+            0, 1, self->m_Field1C8, 68, (int)&self->m_Field14, (int)&self->m_Field10));
+        sub_006557D0(self->m_Field10);
+        if (self->m_Field10) {
+            self->m_Field10->vfunc_43(0, 0, 3, 0, 0, 0);
+            self->m_Field10->vfunc_17(0, 0, 0, 0);
+            self->m_Field10->vfunc_43(0, 0, 3, 0, 0, 0);
+            self->m_Field10->vfunc_17(0, 0, 0, 0);
+        }
+    }
+
+    if (self->m_Field1F6) {
+        rect[0] = 0;
+        rect[1] = 0;
+        rect[2] = self->m_Field1EC;
+        rect[3] = self->m_Field1E8;
+        int style = ((int (__stdcall*)(int, int))DAT_0072F290)(self->m_Field1C8, -16);
+        ((void (__stdcall*)(int*, int, int))DAT_0072F27C)(rect, style, 0);
+        ((void (__stdcall*)(int, int, int, int, int, int, int))DAT_0072F294)(
+            self->m_Field1C8, -2, 0, 0, rect[2] - rect[0], rect[3] - rect[1], 2);
+        ((void (__stdcall*)(int, int))DAT_0072F250)(self->m_Field1C8, 1);
+    }
+
+    // Initialize the three 256-entry gamma channels only once.
+    if (!self->m_Field17C) {
+        self->m_Field17C = sub_0043CE00(1536);
+        for (int n = 0; n < 256; ++n) {
+            self->m_Field17C[n] = n * 256;
+            self->m_Field17C[256 + n] = n * 256;
+            self->m_Field17C[512 + n] = n * 256;
+        }
+    }
+
+    ++self->m_Field20C;
+    self->m_Field1CF = false;
+    self->m_Field1F6 = 0;
+    self->m_Field210 = 1.0f;
+    self->m_Field214 = 1.0f;
+    self->m_Field218 = (float)self->m_Field1E8 / self->m_Field1EC;
+    self->m_Field21C = 1.0f;
+    self->m_Field220 = (float)self->m_Field1E8 / self->m_Field1EC;
+    if ((unsigned)samples > 0)
+        self->m_Field10->vfunc_57(161, 1);
+    return self->m_Field10 != 0;
 }
 }
 
