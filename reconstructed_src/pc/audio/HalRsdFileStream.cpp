@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/HalRsdFileStream.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/HalRsdFileStream.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 12 functions matched (91.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 12 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -451,6 +449,86 @@ bool HalRsdFileStream::vfunc_08(int a1)
     return true;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] audio::HalRsdFileStream::vfunc_11 (0x006F36E0, 255 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances states when operations finish, allocating and processing a buffer, starting the next step, or subtracting an amount from a field.
+// ============================================================================
+// bin: pc
+// va: 0x006F36E0
+// what: Advances states when operations finish, allocating and processing a buffer, starting the next step, or subtracting an amount from a field.
+// tool: claude-haiku
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_006F36E0.cpp --va 0x006F36E0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_006F36E0
+
+extern "C" char DAT_007F6D44[];
+extern "C" void __cdecl sub_005E1BB0(int);
+extern "C" void __cdecl sub_006F56E0(int*, int);
+extern "C" void* __cdecl sub_006EE870(const char*);
+struct Buffer { char data[0x1a4]; static void* operator new(unsigned) { return sub_006EE870(DAT_007F6D44); } };
+struct IVt
+{
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(Buffer*, int, int); virtual void v5(); virtual void v6(int); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(int);
+    virtual void v16(); virtual void v17(); virtual void v18(int); virtual void v19();
+    virtual void v20(); virtual bool v21(); virtual void v22(); virtual void v23();
+    virtual char v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(int);
+};
+class Class_006F36E0
+{
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(int);
+    void sub_006F36E0();
+    void sub_006F3690();
+    char pad04[0x1c];
+    IVt* m_20;
+    Buffer* m_24;
+    int m_28;
+    int m_2C;
+    int m_30;
+    char pad34[8];
+    int m_3C;
+    bool m_40;
+    char pad41[3];
+    short m_44;
+};
+void Class_006F36E0::sub_006F36E0()
+{
+    switch (m_44) {
+    case 5:
+        if (m_20->v21()) { m_2C -= m_3C; m_44 = 6; }
+        return;
+    case 3:
+        if (!m_20->v21()) return;
+        sub_005E1BB0((int)m_24);
+        sub_006F56E0(&m_28, (int)m_24);
+        m_40 = true;
+        sub_006F3690();
+        return;
+    case 1:
+        if (!m_20->v21()) return;
+        if (m_20->v24() == 1) {
+            m_20->v31(1);
+            if (m_40) { sub_006F3690(); return; }
+            m_24 = new Buffer();
+            m_44 = 3;
+            v15(3);
+            m_20->v6(m_30);
+            v15(2);
+            m_20->v4(m_24, 0x1a4, 1);
+            return;
+        }
+        m_44 = 2;
+        return;
+    }
 }
 
 // ============================================================================

@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/EnemyCharacterGeneratorSpawnObject.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/EnemyCharacterGeneratorSpawnObject.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -59,6 +57,50 @@ EnemyCharacterGeneratorSpawnObject* EnemyCharacterGeneratorSpawnObject::vfunc_01
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] EnemyCharacterGeneratorSpawnObject::vfunc_52 (0x005F84D0, 241 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks a counter limit, then accepts a small radius or a stored point within that radius of the global position.
+// ============================================================================
+// bin: pc
+// va: 0x005F84D0
+// what: Checks a counter limit, then accepts a small radius or a stored point within that radius of the global position.
+// tool: claude-haiku
+// how: read
+
+extern "C" float DAT_0072F994;
+extern "C" int DAT_00825A78;
+struct Vec3 { float x, y, z; };
+class Class_005F84D0 {
+public:
+    int sub_005F9EF0();
+    bool sub_005F84D0();
+    int sub_005F9EE0();
+    int sub_005F9DD0();
+    char pad0[0x88];
+    Vec3* begin;
+    Vec3* end;
+    char pad1[0xdc - 0x90];
+    float radius;
+};
+bool Class_005F84D0::sub_005F84D0() {
+    int a = sub_005F9EF0();
+    if (((sub_005F9EE0()) - a) >= sub_005F9DD0()) {
+        if (sub_005F9DD0() >= 0) return false;
+    }
+    Vec3 c = *(Vec3*)(DAT_00825A78 + 0x64);
+    if (!(radius >= DAT_0072F994)) return true;
+    int n = (int)(end - begin);
+    for (int i = 0; i < n; i++) {
+        float r2 = radius * radius;
+        float dx = c.x - begin[i].x;
+        float dy = c.y - begin[i].y;
+        float dz = c.z - begin[i].z;
+        if (dx * dx + dy * dy + dz * dz < r2) return true;
+    }
+    return false;
 }
 
 // ============================================================================

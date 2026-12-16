@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CharacterTemplate.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CharacterTemplate.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -145,5 +143,46 @@ CharacterTemplate* CharacterTemplate::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] CharacterTemplate::vfunc_10 (0x00615AE0, 209 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Queries an object by ID using a computed value, builds a list from its result, and conditionally formats stored text.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00615AE0.cpp --va 0x00615AE0 --bin pc --match sub_00615AE0@S
+// bin: pc
+// what: Queries an object by ID using a computed value, builds a list from its result, and conditionally formats stored text.
+// va: 0x00615AE0
+// tool: claude-haiku
+// how: read
+
+extern "C" char DAT_0072F5D4, DAT_00732F28;
+struct Class_0043C730 { int x; void sub_0043C710(int); __forceinline Class_0043C730(int n){sub_0043C710(n);} ~Class_0043C730(); };
+struct Text { const char* p; Text(const char* s):p(s){} };
+struct Obj {virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual int v4(const Text&,int);};
+extern "C" int __cdecl sub_006DC230(int,int);
+extern "C" Obj* __cdecl sub_0047E700(unsigned short);
+extern "C" int __cdecl sub_0047E750(unsigned short);
+extern "C" void __cdecl sub_00409380(int);
+extern "C" void __cdecl sub_00425070(char*,const char*,void*,int);
+struct S {char pad[0x20];unsigned short id; char pad2[0x80-0x22];char* a;void* b;void* c;
+int sub_00673C00();void sub_00615AE0();
+};
+void S::sub_00615AE0() {
+ Class_0043C730 k(10);
+ unsigned short saved=id;
+ int result=0;
+ int value=sub_00673C00();
+ Obj* o=sub_0047E700(saved);
+ if(o) {
+ int v=sub_006DC230(value,0);
+ result=o->v4(Text(&DAT_0072F5D4),v);
+}
+ sub_00409380(result);
+ if(a && c) {
+  unsigned short t=id;
+  sub_00425070(a,&DAT_00732F28,c,sub_0047E750(t));
+ }
 }
 

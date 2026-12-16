@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ExoticsHUD2.cpp (27 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ExoticsHUD2.cpp (28 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 27 of 29 functions matched (93.10%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 28 of 29 functions matched (96.55%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -323,6 +323,84 @@ void ExoticsHUD2::vfunc_04(int a1)
     sub_004444D0(a1);
     vfunc_29();
     ((Object*)DAT_00823508)->sub_004F7630(5, DAT_008274FC);
+}
+
+// ============================================================================
+// [VERIFIED] ExoticsHUD2::vfunc_54 (0x0059E4F0, 209 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When enabled, updates child objects, sets a manager mode from a flag, and conditionally selects a target of 75 or 255 from parsed text.
+// ============================================================================
+// bin: pc
+// va: 0x0059E4F0
+// what: When enabled, updates child objects, sets a manager mode from a flag, and conditionally selects a target of 75 or 255 from parsed text.
+// tool: claude-opus
+// how: read
+
+extern "C" char DAT_0074CDF8[];
+extern "C" const char* __cdecl sub_00491A70(const char*, int, int);
+extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+
+struct Alpha { unsigned char v; };
+
+struct Obj {
+    virtual void v0();
+    virtual void v1(int);
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual int* v7();
+};
+struct Obj2 {
+    virtual void v0();
+    virtual void v1(int, int);
+};
+
+struct Mgr {
+    bool sub_0043AED0();
+    void sub_0043B1A0(Alpha);
+    void sub_0043B870(int);
+};
+
+struct Cls {
+    char pad0[0x5c];
+    Mgr* m5c;
+    unsigned char m60;
+    char pad1[0x68 - 0x61];
+    Obj* m68;
+    char pad2[0x70 - 0x6c];
+    Obj2* m70;
+    char pad3[0xb4 - 0x74];
+    Obj* mb4;
+    Obj* mb8;
+    char pad4[0xc0 - 0xbc];
+    bool mc0;
+    bool mc1;
+    bool mc2;
+    void sub_005A3990(int);
+    void sub_0059E4F0(int a1);
+};
+
+void Cls::sub_0059E4F0(int a1) {
+    if (m60 & 1) {
+        sub_005A3990(a1);
+        if (m5c) {
+            if (mc2 && m5c->sub_0043AED0()) {
+                int* r = m68->v7();
+                Alpha a;
+                a.v = atoi(sub_00491A70(DAT_0074CDF8, r[2], r[3])) < 2 ? 0x4B : 0xFF;
+                m5c->sub_0043B1A0(a);
+                mc2 = false;
+            }
+            if (mc0) m5c->sub_0043B870(0);
+            else m5c->sub_0043B870(1);
+        }
+        if (m68) m68->v1(a1);
+        if (mb4) mb4->v1(a1);
+        if (mb8) mb8->v1(a1);
+        if (m70) m70->v1(a1, 0);
+    }
 }
 
 // ============================================================================

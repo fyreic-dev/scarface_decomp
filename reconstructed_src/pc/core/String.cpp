@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/String.cpp (22 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/String.cpp (23 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 22 of 23 functions matched (95.65%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 23 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -557,6 +555,66 @@ void String::vfunc_18(int a1)
     }
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] core::String::vfunc_17 (0x006E02B0, 293 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Appends nonnull text, reallocating owned storage when needed or delegating to a virtual method for external storage.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006E02B0.cpp --va 0x006E02B0 --bin pc --match sub_006E02B0@String
+// bin: pc
+// what: Appends nonnull text, reallocating owned storage when needed or delegating to a virtual method for external storage.
+// va: 0x006E02B0
+// tool: gpt-6.2-sol
+// how: read
+
+extern "C" {void _ReadWriteBarrier();void* sub_006DC390(int,unsigned);void sub_006DC430(int,void*);unsigned strlen(const char*);char* strcpy(char*,const char*);char* strcat(char*,const char*);}
+struct String {virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7(const char*);
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17();
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual unsigned v24();
+int p4;int heap;int pc;char* data;unsigned capacity:31;unsigned external:1;
+bool isExternal() const {return static_cast<const volatile String*>(this)->external != 0;}
+void sub_006E02B0(const char*);
+};
+void String::sub_006E02B0(const char* str) {
+if(!str)return;
+if(isExternal()){v7(str);return;}
+unsigned need=strlen(str)+strlen(data)+1;
+if(need>v24()){
+capacity=need;
+int h=heap;
+char* buf=(char*)sub_006DC390(h,v24());
+strcpy(buf,data);
+strcat(buf,str);
+sub_006DC430(heap,data);
+external=0;data=buf;
+}else{
+strcat(data,str);
+external=0;
+}
 }
 
 // ============================================================================

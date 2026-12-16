@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, ai/AIActionDoBoth.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, ai/AIActionDoBoth.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -30,6 +28,65 @@ void Class_0052B350::sub_0052B350() {
     signed char t = (signed char)(rem + 3);
     int q = t / 3;
     m_Field10 = (signed char)(q * 3 + 1);
+}
+
+// ============================================================================
+// [VERIFIED] AIActionDoBoth::vfunc_01 (0x0052B380, 481 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates child objects and their packed states, returning the first child status or a combined status according to the selected mode.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0052B380.cpp --va 0x0052B380 --bin pc --match sub_0052B380@Class_0052B380
+// bin: pc
+// what: Updates child objects and their packed states, returning the first child status or a combined status according to the selected mode.
+// va: 0x0052B380
+// tool: gpt-6.3-astra
+// how: read
+
+struct IObj {
+    virtual int f0() = 0;
+    virtual int f1() = 0;
+    void sub_00529510();
+};
+struct Class_0052B380 {
+    char pad00[8];
+    IObj *m08,*m0C;
+    signed char m10;
+    char pad[3]; unsigned char m14;
+    __forceinline void updateA(){
+        if (m10 / 3 == 1) {
+            IObj* child=m08;
+            int rr=child->f1();
+            m10=m10%3+rr*3;
+            if (rr!=1) child->sub_00529510();
+        }
+    }
+    __forceinline void updateB(){
+        if (m10 % 3 == 1) {
+            IObj* child=m0C;
+            int rr=child->f1();
+            m10=m10/3*3+rr;
+            if (rr!=1) child->sub_00529510();
+        }
+    }
+    int sub_0052B380();
+};
+int Class_0052B380::sub_0052B380() {
+    int ret=1;
+    if (m14==2) {
+        ret=m08->f1();
+        if(ret==1) updateB();
+    } else if (!m14) {
+        updateA();
+        updateB();
+        if (m10/3==2 || m10%3==2) ret=2;
+        else if (! (m10/3) && !(m10%3)) ret=0;
+    } else {
+        updateA();
+        updateB();
+        if (m10/3==2 && m10%3==2) ret=2;
+        else if (!(m10/3) || !(m10%3)) ret=0;
+    }
+    return ret;
 }
 
 // ============================================================================

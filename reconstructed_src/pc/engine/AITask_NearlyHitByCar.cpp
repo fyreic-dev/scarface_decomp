@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_NearlyHitByCar.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_NearlyHitByCar.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -246,6 +246,83 @@ int AITask_NearlyHitByCar::vfunc_47()
 {
     static int id = sub_004920B0("gAITW_NearlyHitByCar", 0);
     return id;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_NearlyHitByCar::vfunc_00 (0x0052F6D0, 462 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: For a zero argument, tests a direction's dot product with the offset from a projected point against a threshold.
+// ============================================================================
+// bin: pc
+// va: 0x0052F6D0
+// what: For a zero argument, tests a direction's dot product with the offset from a projected point against a threshold.
+// tool: gpt-6.3-astra
+// how: read
+
+struct Vec3 { float x, y, z; float sub_006605D0(); };
+struct Q { Vec3* sub_00636EF0(); };
+struct E { Q* sub_00636650(); };
+struct R { E* sub_005755D0(); };
+
+extern "C" void* __cdecl sub_00443A30(void*, int);
+extern "C" void* __cdecl sub_007027CC(void*, int, void*, void*, int);
+extern "C" char* __cdecl sub_00443A00(int);
+extern "C" float DAT_00763ffc;
+extern "C" float DAT_0072f994;
+extern "C" char DAT_007b8c70[];
+extern "C" char DAT_007b8cbc[];
+
+struct Self {
+  bool sub_0052F6D0(int arg);
+};
+
+bool Self::sub_0052F6D0(int arg) {
+  char* self = (char*)this;
+  bool result = false;
+  if (arg == 0) {
+    void* p = sub_00443A30(*(void**)(self - 4), 0);
+    R* m = (R*)sub_007027CC(p, 0, DAT_007b8c70, DAT_007b8cbc, 0);
+    if (m) {
+      E* e = m->sub_005755D0();
+      if (e) {
+        register Vec3 v;
+        v.x = 0; v.y = 0; v.z = 0;
+        register Q* q = e->sub_00636650();
+        if (q) {
+          volatile Vec3* w = q->sub_00636EF0();
+          v.x = w->x; v.y = w->y; v.z = w->z;
+        }
+        if (v.sub_006605D0() < DAT_00763ffc) {
+          char* ep = (char*)e;
+          v.x = *(float*)(ep + 0x54); v.y = *(float*)(ep + 0x58); v.z = *(float*)(ep + 0x5c);
+        }
+        Vec3 position = *(Vec3*)(sub_00443A00((*(int*)(self - 0x44))) + 0x64);
+        volatile char* ep2 = (char*)e;
+        Vec3 d;
+        d.x = position.x - *(float*)(ep2 + 0x64);
+        d.y = position.y - *(float*)(ep2 + 0x68);
+        d.z = position.z - *(float*)(ep2 + 0x6c);
+        register float dot = d.z * v.z + d.y * v.y + d.x * v.x;
+        register Vec3 c;
+        c.x = *(volatile float*)&v.x * dot;
+        c.y = *(volatile float*)&v.y * dot;
+        c.z = *(volatile float*)&v.z * dot;
+        Vec3 center;
+        center.x = c.x + *(float*)(ep2 + 0x64);
+        center.y = c.y + *(float*)(ep2 + 0x68);
+        center.z = c.z + *(float*)(ep2 + 0x6c);
+
+        c.x = position.x - center.x;
+        c.y = position.y - center.y;
+        c.z = position.z - center.z;
+        position = *(Vec3*)(sub_00443A00(*(int*)(self - 0x44)) + 0x54);
+        register float s = *(volatile float*)&position.z * c.z + *(volatile float*)&position.y * c.y;
+        s += position.x * *(volatile float*)&c.x;
+        if(s > DAT_0072f994)result=true;else result=false;
+      }
+    }
+  }
+  return result;
 }
 
 // ============================================================================

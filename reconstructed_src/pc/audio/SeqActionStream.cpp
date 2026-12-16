@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqActionStream.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqActionStream.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -224,5 +222,82 @@ extern "C" void __fastcall sub_006FA370(char *self, int edx_unused, int arg0) {
     }
     ((C_006f57a0 *)self)->sub_006F57A0((unsigned int)0, (unsigned int)arg0);
     return;
+}
+
+// ============================================================================
+// [VERIFIED] audio::SeqActionStream::vfunc_05 (0x006FA400, 580 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances stream states, updates elapsed progress and an interpolated value, applies linked updates, and releases completed actions.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006FA400.cpp --va 0x006FA400 --bin pc --match sub_006FA400@Obj
+// bin: pc
+// what: Advances stream states, updates elapsed progress and an interpolated value, applies linked updates, and releases completed actions.
+// va: 0x006FA400
+// tool: gpt-6.2-sol
+// how: read
+
+struct Format{unsigned bits;void sub_006F1340();};
+extern "C" void sub_006EBD20(Format*,Format*);
+extern "C" int sub_006F1490(Format*,int),sub_006F1440(Format*,int);
+extern "C" int sub_006F16C0(void*),sub_006F1740(void*);
+extern "C" void sub_006F2310(void*);
+extern "C" float sub_00700C30(unsigned,int*,int,unsigned,unsigned);
+
+struct Action{virtual void a();virtual int State();virtual void f2();virtual void f3();virtual void f4();virtual void f5();virtual void f6();virtual void f7();virtual void f8();virtual void f9();virtual void f10();virtual void Update();virtual void Release();};
+struct Values{char pad[0x34];float* from;float value;int* middle;float* to;};
+struct Input{int pad;Values* values;int pad8;void* source;Action* action;void* Source(){return source;}};
+struct Config{char pad[0x14];int length;int Length(){return length;}};
+struct Obj{int pad;Config* cfg;int pad8;int state;int pad10;int current,previous,total,status;Format format;
+ int Total(){return total;}
+ void sub_006FA030(Input*);void sub_006F57A0(int,Input*);void sub_006F9CF0(Input*);void sub_006F9E90(Input*);void sub_006F9D20(Input*);void sub_006FA400(Input*);
+};
+void Obj::sub_006FA400(Input* input){
+ switch(state){
+ case 1:
+  if(status!=5)sub_006FA030(input);
+  if(status==5){
+   int s=sub_006F16C0(input->Source());
+   if(s!=0){if(s>1 && s<=4)sub_006F57A0(2,input);}
+   else sub_006F2310(input->Source());
+  }
+  break;
+ /* @region R0087 */
+ case 3:
+  switch(sub_006F16C0(input->Source())){
+  case 0:case 5:sub_006F57A0(5,input);break;
+  case 2:{
+   int value=sub_006F1740(input->Source());
+   total=current-previous+value;
+   Format f;f.sub_006F1340();
+   sub_006EBD20(&format,&f);
+   int length=sub_006F1490(&f,cfg->Length());
+   int elapsed=sub_006F1490(&f,*(volatile int*)&total);
+   Values* v=*(Values* volatile*)&input->values;
+   volatile unsigned end,start;
+   unsigned endBits=*(const volatile unsigned*)v->to;
+   unsigned startBits=*(const volatile unsigned*)v->from;
+   start=startBits;
+   end=endBits;
+   int* middle=v->middle;
+   v->value=sub_00700C30(start,middle,elapsed,(*(volatile unsigned*)&f.bits>>9)&131071,end);
+   sub_006F1440(&f,length);
+   sub_006F9CF0(input);sub_006F9E90(input);sub_006F9D20(input);
+   if(total>cfg->length){total=0;sub_006F57A0(0,input);}
+   break;
+  }}
+  break;
+ /* @endregion */
+ case 4:{
+  int s=sub_006F16C0(input->Source());
+  if(s==0||s==4)sub_006F57A0(2,input);
+  break;
+ }
+ case 5:
+  if(status!=0 && status!=5 && input->action){
+   input->action->Update();
+   if(input->action->State()!=1){input->action->Release();input->action=0;status=0;}
+  }else if(!input->Source() || sub_006F16C0(input->Source())==0){status=0;sub_006F57A0(0,input);}
+  break;
+ }
 }
 

@@ -1,5 +1,13 @@
 [
   {
+    "time": "2026-12-16 16:10:19",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "163 function(s) submitted by dnb4ever",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
     "time": "2026-12-16 15:55:38",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1990,13 +1998,5 @@
     "symbol": "sub_0062CD80",
     "va": "PC 0x0062CD80",
     "bytes": "138/138 B"
-  },
-  {
-    "time": "2026-12-14 17:30:13",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0062ACD0",
-    "va": "PC 0x0062ACD0",
-    "bytes": "137/137 B"
   }
 ]

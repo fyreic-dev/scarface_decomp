@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ErrorHandlerHUD.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ErrorHandlerHUD.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -118,6 +116,82 @@ ErrorHandlerHUD* ErrorHandlerHUD::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] ErrorHandlerHUD::vfunc_00 (0x005C3B40, 683 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores event values, handles pending dialogs, gates presses on game and UI state, and clears the error screen on release after a blocked press.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005C3B40.cpp --va 0x005C3B40 --bin pc --match sub_005C3B40@Target
+// bin: pc
+// what: Stores event values, handles pending dialogs, gates presses on game and UI state, and clears the error screen on release after a blocked press.
+// va: 0x005C3B40
+// tool: gpt-6.2-sol
+// how: read
+
+struct Manager {int sub_005DAD20(int);};
+extern "C" Manager* sub_005D9BA0();
+struct Event {int a,b,value;};
+struct Window {char p[0x60];unsigned char flags; bool sub_005CC150(int);};
+struct UI {char p[0x58];unsigned char flags;Window*sub_005A52B0(int);Window*sub_005A53C0();};
+struct State {char p[0x44];int mode,old,p4c,status;};
+struct World {char p[0x270];int state;};
+struct Lock {char p[0x90];bool locked;};
+struct Overlay {char p[0x162];bool a,b;char pad[4];int state;bool sub_005A9840(int);};
+struct Settings {int sub_00430580(int,int);};
+struct Game {bool sub_004F1CA0();bool sub_004F1C80(int);};
+struct Modal {char pad[0x10];int active;bool sub_004F7680();void sub_004F75F0(int);};
+struct Other {bool sub_0055F0B0();};
+struct Parent {void sub_005C3A00(int,int);};
+extern "C" Settings*sub_00430570();
+extern "C" bool sub_004F1D60();
+extern "C" Game*DAT_00822C18;
+extern "C" Overlay*DAT_00827514;
+extern "C" State*DAT_0080AC04;
+extern "C" UI*DAT_00827508;
+extern "C" Modal*DAT_00823508;
+extern "C" World*DAT_0080ECF4;
+extern "C" Other*DAT_008251A8;
+extern "C" Lock*DAT_008234F4;
+extern "C" bool DAT_00822C1C;
+__forceinline bool Allowed(Game*game,Overlay*overlay,State*state,UI*ui,Settings*settings,Modal*modal,World*world,Other*other,Window* volatile& window){if(state->status!=1)return false;
+int mode=state->mode;
+if(mode!=0x40&&mode!=0x80)return false;
+if(world->state && mode==0x40 && state->old==mode)return false;
+if(DAT_008234F4->locked)return false;
+if(ui->sub_005A52B0(0x4e)->flags&8)return false;
+if(!(ui->sub_005A52B0(0x48)->flags&8)){Window* w=window;if(w&&w->sub_005CC150(2))return false;}
+unsigned char flags=ui->flags;
+if(flags&0x80)return false;
+if((flags&0x40)&&!(ui->sub_005A53C0()->flags&0x10)&&overlay&&!overlay->b&&!overlay->a)return false;
+if(overlay&&(overlay->sub_005A9840(0)||overlay->state!=-1))return false;
+if(settings->sub_00430580(0x9a,0)==1)return false;
+if(!sub_004F1D60()||game->sub_004F1CA0()||DAT_00822C1C)return false;
+if(game->sub_004F1C80(2)&&settings->sub_00430580(0x9b,0)==1)return false;
+if(modal&&modal->active&&!modal->sub_004F7680())return false;
+if(other&&other->sub_0055F0B0()&&!game->sub_004F1C80(1))return false;
+return true;}
+struct Target {int a;Manager* volatile m;int token;bool c,d;short pad;int value,event;bool blocked;void sub_005C3B40(int,Event*);};
+void Target::sub_005C3B40(int type,Event*ev) {
+/* @region R0000 */
+Manager* manager=sub_005D9BA0(); m=manager; if(!manager)return;
+if(type==0xe1){int v=ev->value;if(d){token=m->sub_005DAD20(token);d=false;}value=v;c=true;d=false;event=0xe1;return;}
+/* @endregion */
+/* @region R0060 */
+if(type==0xe2){
+bool down=ev->value==1;
+Game*game=DAT_00822C18;Overlay*overlay=DAT_00827514;State*state=DAT_0080AC04;UI*ui=DAT_00827508;
+Settings*settings=sub_00430570();Window* volatile w=0; Modal*modal=DAT_00823508;World*world=DAT_0080ECF4;Other*other=DAT_008251A8;
+if(ui){ui->sub_005A52B0(0x4e);w=ui->sub_005A52B0(0x4b);}
+/* @endregion */
+if(down && !Allowed(game,overlay,state,ui,settings,modal,world,other,w)){blocked=true;return;}
+if(!down){
+if(blocked){blocked=false;DAT_00823508->sub_004F75F0(0);}
+return;
+}
+((Parent*)((char*)this-0x64))->sub_005C3A00(0xe2,ev->value);
+}
 }
 
 // ============================================================================
