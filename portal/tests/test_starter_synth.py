@@ -105,6 +105,7 @@ def test_a_frame_pointer_and_a_jump_means_the_arguments_are_handed_on(tmp_path):
     assert "vfunc_01(int a1)" in cpp and "sub_00011100(a1);" in cpp
 
 
+@needs_compiler
 def test_an_indexed_stack_access_is_an_element_of_the_local(tmp_path):
     """sub esp,0xC; mov ecx, a1; mov eax, 1; mov [esp+ecx*4], eax; mov eax, [esp+ecx*4]: the indexed
     accesses are elements of the 12-byte local at the frame base (issue #435 3.2), declared whole
