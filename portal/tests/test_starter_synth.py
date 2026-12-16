@@ -703,6 +703,40 @@ def test_a_call_to_operator_delete_is_also_read_as_a_delete_expression(monkeypat
     assert SS.delete_reading(cpp, "xb") is None and SS.delete_reading("void f()\n{\n}\n", "pc") is None
 
 
+def test_a_float_global_holding_a_common_literal_is_written_as_the_literal(monkeypatch):
+    """`x + DAT_00746000` where the game's .rdata holds 0.3f there: written `x + 0.3f`, the decl
+    left in place (issue #435 3.7). A value outside the common set is left alone."""
+    import starter_synth as SS
+
+    from types import SimpleNamespace
+    section = SimpleNamespace(name=".rdata", chars=0x40000040)
+    monkeypatch.setitem(SS._IMAGES, "pc", SimpleNamespace(section_of=lambda va: section))
+    cpp = 'extern "C" float DAT_00746000;\nfloat f(float x) { return x + DAT_00746000; }\n'
+    monkeypatch.setattr(SS, "game_bytes", lambda game, va, n: struct.pack("<f", 0.3))
+    out = SS.float_literals(cpp, "pc")
+    assert out is not None and "+ 0.3f;" in out and 'extern "C" float DAT_00746000;' in out, out
+    for use in ("DAT_00746000 = 3.0f", "++DAT_00746000", "take(&DAT_00746000)", "DAT_00746000 *= 2"):
+        assert SS.float_literals(cpp.replace("return x + DAT_00746000", use), "pc") is None
+    section.chars |= 0x80000000
+    assert SS.float_literals(cpp, "pc") is None
+    section.chars = 0x40000040
+    section.name = ".data"
+    assert SS.float_literals(cpp, "pc") is None
+    section.name = ".rdata"
+    monkeypatch.setattr(SS, "game_bytes", lambda game, va, n: struct.pack("<f", 2.5))
+    assert SS.float_literals(cpp, "pc") is None
+
+
+@needs_pc
+@needs_compiler
+def test_the_float_literal_reading_matches_0x0062FFD0(monkeypatch):
+    from starter_checks import check_pc_variants
+    results, variants = check_pc_variants(0x0062FFD0, monkeypatch)
+    assert any("0.3f" in v for v in variants)
+    assert all(result.get("ok") for _ok, result, _t, _text in results)
+    assert any(ok for ok, _result, _t, _text in results)
+
+
 def test_a_member_passed_on_is_also_read_through_an_inline_getter():
     """`f(m_Field00, a1)` has a second reading, `f(Get00(), a1)` with the getter written in the class: the
     same value, another order of registers (0x00529E40). A member the class does not declare is left."""
@@ -814,3 +848,26 @@ def test_the_file_local_reading_matches_a_function_the_plain_one_misses():
     exact = [bool(MV.verify_submission(c, code, flags, "", fn_va=va, image=img).get("is_exact")) for c in readings]
     assert not exact[0] and any(exact)
     assert "static int DAT_0080099C;" in readings[exact.index(True)]
+
+
+@needs_pc
+@needs_compiler
+def test_the_reg_update_reading_matches_0x004D2330(monkeypatch):
+    """`add ebp, 52; push ebp` at the tail: written as a use of `r_ebp + 52` (no assignment), the
+    compiler emits the add-and-push the game has; as `r_ebp += 52; use(r_ebp)` it emits lea/push
+    (issue #435 3.7; 383/386 -> 386/386)."""
+    from starter_checks import check_pc_variants
+    results, variants = check_pc_variants(0x004D2330, monkeypatch)
+    assert any("r_ebp + 52" in v for v in variants)
+    assert all(result.get("ok") for _ok, result, _t, _text in results)
+    assert any(ok for ok, _result, _t, _text in results)
+
+
+def test_static_helpers_keep_the_named_virtual_method_selectable():
+    from starter_synth import _select_static_method
+    cpp = "void ns::Widget::vfunc_02() {}"
+    picked = _select_static_method(cpp, "ns::Widget::vfunc_02")
+    assert MV.verify_line_options(picked)["match"] == "?vfunc_02@Widget@ns@@"
+    assert _select_static_method(picked, "ns::Widget::vfunc_02") == picked
+    assert _select_static_method(cpp, "sub_00401230") == cpp
+    assert _select_static_method(cpp, "Other::vfunc_02") == cpp

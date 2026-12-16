@@ -52,7 +52,7 @@ def test_template_class_applies_when_renderable():
 
 @needs_pc
 @needs_compiler
-def test_starter_for_a_vtable_store_function_uses_the_real_class():
+def test_starter_for_a_vtable_store_function_uses_the_real_class(monkeypatch):
     import sys
     from pathlib import Path
 
@@ -60,6 +60,7 @@ def test_starter_for_a_vtable_store_function_uses_the_real_class():
     import agent
     import decompme
 
+    monkeypatch.delenv("SCARFACE_PC_OFFICIAL_ONLY", raising=False)
     img = agent.image("pc")
     if img.reference is None:
         pytest.skip("needs the optional PC reference copy (the function is in the encrypted region)")
@@ -82,7 +83,7 @@ def test_starter_for_a_vtable_store_function_uses_the_real_class():
 
 @needs_pc
 @needs_compiler
-def test_mapped_ctor_is_pickable_when_the_object_holds_other_ctors():
+def test_mapped_ctor_is_pickable_when_the_object_holds_other_ctors(monkeypatch):
     # 0x0050CDA0's starter declares member classes whose constructors also land in the object file;
     # without the --match line the checker cannot tell its own (mapped) constructor from theirs.
     import sys
@@ -92,6 +93,7 @@ def test_mapped_ctor_is_pickable_when_the_object_holds_other_ctors():
     import agent
     import decompme
 
+    monkeypatch.delenv("SCARFACE_PC_OFFICIAL_ONLY", raising=False)
     img = agent.image("pc")
     if img.reference is None:
         pytest.skip("needs the optional PC reference copy")
@@ -109,7 +111,7 @@ def test_mapped_ctor_is_pickable_when_the_object_holds_other_ctors():
 
 @needs_pc
 @needs_compiler
-def test_mapped_method_is_pickable_beside_its_getter():
+def test_mapped_method_is_pickable_beside_its_getter(monkeypatch):
     # 0x004A3600's getter reading emits an out-of-line Get184 beside the target method: the
     # --match fragment must name the method, not just the class, or the pick is ambiguous.
     import sys
@@ -119,6 +121,7 @@ def test_mapped_method_is_pickable_beside_its_getter():
     import agent
     import decompme
 
+    monkeypatch.delenv("SCARFACE_PC_OFFICIAL_ONLY", raising=False)
     img = agent.image("pc")
     if img.reference is None:
         pytest.skip("needs the optional PC reference copy")
