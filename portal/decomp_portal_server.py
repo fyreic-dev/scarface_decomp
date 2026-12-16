@@ -1424,10 +1424,12 @@ def live_task(t: dict) -> dict:
         out["compiler_label"] = f"{PV.COMPILER} on decomp.me ({PV.FLAGS})"
     else:
         out["disasm_lines"] = disassemble(tb) if tb else ["(binary not present in binaries/)"]
-        if t["bin"] == "pc" and t["status"] != "VERIFIED" and t.get("flags") == MV.PC_G6:
+        if (t["bin"] == "pc" and t["status"] != "VERIFIED" and not t.get("flags_asked")
+                and t.get("flags") == MV.PC_G6):
             options = MV.flag_options("pc", t["flags"], tb, va=t.get("fva_int"), automatic=True)
-            if options == [MV.PC_G7, MV.PC_G6]:
-                out["compiler_label"] = f"{options[0]} (tries /G6 on a miss)"
+            if options[:2] == [MV.PC_G7, MV.PC_G6]:
+                retry = "tries /G6, then both without /EHsc" if len(options) == 4 else "tries /G6 on a miss"
+                out["compiler_label"] = f"{options[0]} ({retry})"
         called = matched_callees(t, tb) if t["status"] != "VERIFIED" else []
         if called:
             out["callees"] = called
@@ -1532,7 +1534,7 @@ def queue_matches(t: dict, q: str) -> bool:
 # =========================================================================== #
 
 def flag_options(t: dict) -> List[str]:
-    """Use game-range tuning only for automatic checks of open work."""
+    """Use the preferred tuning only for automatic checks of open work."""
     automatic = t.get("status") != "VERIFIED" and not t.get("flags_asked")
     return MV.flag_options(t["bin"], t["flags"], target_bytes(t), va=t.get("fva_int"),
                            automatic=automatic)
@@ -1718,9 +1720,9 @@ def run_verify(t: dict, cpp_code: str, object_b64: str = "", slug: str = "") -> 
         res["flags"] = flags
         tried.append(flags)
         if not res.get("ok"):
-            # A different tuning can change the available symbols. Always give the original
-            # default its chance if the new first trial could not select or compile the target.
-            if flags == MV.PC_G7 and options == [MV.PC_G7, MV.PC_G6]:
+            # An automatic profile may not emit the target symbol. Keep trying the
+            # remaining profiles, including the library's two no-EH alternatives.
+            if options[:2] == [MV.PC_G7, MV.PC_G6] and len(tried) < len(options):
                 continue
             if best is None:
                 res["flags_tried"] = tried

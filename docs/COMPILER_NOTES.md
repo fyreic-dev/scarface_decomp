@@ -423,13 +423,28 @@ named reference among them puts them before the pops in source order (compiles).
 For automatic checks of ordinary PC game functions from 0x00401000 through 0x006433DF, try
 `/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4` first. Keep `/G6` as the fallback. A verified result
 stops the search. On equal unsuccessful scores, keep the old `/G6` diagnostic. Recorded flags,
-explicit choices and other address ranges keep their order.
+explicit choices and other profiles keep their order.
 
 With cl 13.10.3052 we compiled 304 previously matched sources in this range under both settings.
 We excluded explicit source flags. Of 104 recent matches and 200 older ones (80 under 128 bytes,
 120 larger), 162 passed only with `/G7`, 141 passed both ways and 0x005FB5C0 passed only with
 `/G6`. With the usual two choices this takes 305 source compilations instead of 466. Batch size
 and process startup affect elapsed time. Both settings still run on misses.
+
+The same order now applies to automatic PC checks from 0x00649570 through 0x00702E14
+when the target has no exception frame and the queue specifies the ordinary `/G6` flags.
+Try `/G7` and `/G6` with `/EHsc`, then `/G6` and `/G7` without it. Leave the intervening
+0x006433E0..0x0064956F range alone.
+The command-line checker makes automatic choices from its queue. A local queue can
+still list a recorded address as open. This changes the trial order on a fresh check
+of that address. Explicit flags and re-verification of stored profiles keep their choices.
+
+On 480 previously verified sources in this range, cl 13.10.3052 matched 295 only with
+`/G7` and 185 with either tuning. All four profiles were tested. The sample included
+400 functions of at least 128 bytes and 80 smaller ones. Reordering took the number
+of profile checks for these successes from 775 to 480. Unsuccessful searches still
+need all four checks. In a separate test of 20 functions recorded without `/EHsc`,
+13 needed the fallback without it. Four functions appeared in both samples.
 
 The following historical survey predates the change. At the time, the checker tried `/G6` first.
 The registry reports the successful flags. If both settings match, the first success cannot tell
