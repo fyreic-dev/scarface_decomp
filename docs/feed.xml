@@ -5,8 +5,29 @@
   <link href="https://scarface-decomp.pages.dev/feed.xml" rel="self"/>
   <link href="https://scarface-decomp.pages.dev/"/>
   <id>tag:scarface-decomp.pages.dev,2026:matches</id>
-  <updated>2026-12-15T17:10:07Z</updated>
+  <updated>2026-12-15T17:12:28Z</updated>
   <author><name>Scarface decomp contributors</name></author>
+  <entry>
+    <title>pure3d::ShadowSkin::vfunc_12 (PC, 10 bytes) by fyreic</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006A44D0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006A44D0</id>
+    <updated>2026-12-15T17:12:28Z</updated>
+    <summary>0x006A44D0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::ShadowSkin::vfunc_35 (PC, 10 bytes) by fyreic</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006A44A0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006A44A0</id>
+    <updated>2026-12-15T17:12:28Z</updated>
+    <summary>Passes its argument to the object reached through this skin's stored pointer. 0x006A44A0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>ExoticsHUD2::vfunc_42 (PC, 263 bytes) by fyreic</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005A41E0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005A41E0</id>
+    <updated>2026-12-15T17:12:26Z</updated>
+    <summary>Checks the exotics HUD element's conditions and returns whether they pass. 0x005A41E0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
   <entry>
     <title>sub_00415240 (PC, 76 bytes) by fyreic</title>
     <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00415240"/>
@@ -335,26 +356,5 @@
     <id>tag:scarface-decomp.pages.dev,2026:pc:0x00671000</id>
     <updated>2026-12-15T12:09:32Z</updated>
     <summary>Allocates a buffer with one bit per entry, through the allocator if present or the default allocator otherwise, and clears it to zero. 0x00671000 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00670BF0 (PC, 132 bytes) by fyreic</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00670BF0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00670BF0</id>
-    <updated>2026-12-15T12:09:31Z</updated>
-    <summary>Initializes the base buffer, installs its type table, and allocates twelve bytes per element using default or supplied storage. 0x00670BF0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00670AE0 (PC, 145 bytes) by fyreic</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00670AE0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00670AE0</id>
-    <updated>2026-12-15T12:09:28Z</updated>
-    <summary>Constructs the object, clears five fields, and allocates an array of eight-byte elements with the default or supplied allocator. 0x00670AE0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_0066CA80 (PC, 123 bytes) by fyreic</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0066CA80"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0066CA80</id>
-    <updated>2026-12-15T12:09:27Z</updated>
-    <summary>Initializes a CharacterController, clearing its fields, setting four of them to 1.0, and initializing the sub-object at +0x84. 0x0066CA80 in the PC version, matched byte for byte with its original.</summary>
   </entry>
 </feed>
