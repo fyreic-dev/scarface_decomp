@@ -669,6 +669,28 @@ class Cmp(E):
         return (self.a, self.b)
 
 
+class Cond(E):
+    """`c ? a : b`: written by fold_zeroarm for the zero arm laid out first (issue #435 3.7)."""
+
+    atomic = False
+
+    def __init__(self, c: E, a: E, b: E):
+        self.c, self.a, self.b = c, a, b
+
+    @property
+    def impure(self):
+        return self.c.impure or self.a.impure or self.b.impure
+
+    def t(self, cx):
+        return self.a.t(cx)
+
+    def r(self, cx):
+        return f"{self.c.r(cx)} ? {par(cx, self.a)} : {par(cx, self.b)}"
+
+    def kids(self):
+        return (self.c, self.a, self.b)
+
+
 class Callee:
     def __init__(self, name: str, kind: str, owner: Optional[str] = None, slot: Optional[int] = None):
         self.name, self.kind, self.owner, self.slot = name, kind, owner, slot
@@ -786,6 +808,68 @@ class NewExpr(Call):
     atomic = False
 
 
+class DynCast(E):
+    """`dynamic_cast<Target*>(src)`: the compiler's call to ___RTDynamicCast (0x007027CC) with the
+    cast's own pushes, which only comes out in the game's order when the source object is a named
+    local of its own statement before the cast (issue #435 section 3.4)."""
+    impure = True
+    atomic = True
+
+    def __init__(self, src: E, source: str, target: str):
+        self.src, self.source, self.target = src, source, target
+
+    def t(self, cx):
+        return "ptr:" + self.target
+
+    def r(self, cx):
+        return f"dynamic_cast<{self.target}*>({conv(cx, self.src, 'ptr:' + self.source)})"
+
+    def kids(self):
+        return (self.src,)
+
+
+def _rtti_class(game: str, desc_va: Optional[int]) -> Optional[str]:
+    """The qualified class name (`audio::SeqEvent`) a type descriptor at desc_va names, read from
+    the descriptor's decorated name at desc_va+8 in the game file (`.?AVSeqEvent@audio@@`, or
+    `.?AU` for a struct): the scopes after the first `@` are the namespaces, last one outermost.
+    None when the name cannot be read or is a template (its mangling this cannot write safely)."""
+    if game != "pc" or desc_va is None:
+        return None
+    raw = game_bytes(game, desc_va + 8, 256)
+    if not raw:
+        return None
+    text = raw.split(b"\x00")[0].decode("ascii", "replace")
+    if not (text.startswith(".?AV") or text.startswith(".?AU")) or not text.endswith("@@"):
+        return None
+    body = text[4:-2]
+    if "$" in body or "<" in body:
+        return None
+    parts = body.split("@")
+    if not parts or not all(_ID.match(p) for p in parts):
+        return None
+    if any(p in ("class", "struct", "union", "enum", "int", "void", "char", "bool", "float",
+                 "double", "long", "short", "unsigned", "signed", "const") for p in parts):
+        return None
+    return "::".join(reversed(parts))
+
+
+def _descriptor_va(e: E) -> Optional[int]:
+    """The address a pushed type-descriptor argument names (DAT_XXXXXXXX, or the bare immediate),
+    unwrapping a cast or a temporary that holds it."""
+    while isinstance(e, Cast):
+        e = e.a
+    if isinstance(e, Temp) and not e.d.inline:
+        return _descriptor_va(e.d.value)
+    sym = getattr(e, "sym", None)
+    if isinstance(sym, str):
+        m = re.fullmatch(r"DAT_([0-9A-Fa-f]{8})", sym)
+        if m:
+            return int(m.group(1), 16)
+    if isinstance(e, Num):
+        return e.v & 0xFFFFFFFF
+    return None
+
+
 # --------------------------------------------------------------------------- #
 # Statements
 # --------------------------------------------------------------------------- #
@@ -900,6 +984,16 @@ class SBlock(S):
 
     def exprs(self):
         return [self.cond]
+
+
+class SFor(SBlock):
+    """`for (counter = 0; cond; counter++) { body }`, folded from the goto loop by fold_loopcounter:
+    the game's `mov reg, 0` between the count's `sub`/`sar` and the guarding `je` is this loop's own
+    init, hoisted above the guard where the flags are live (docs/COMPILER_NOTES.md, 0x004B9390)."""
+
+    def __init__(self, counter: str, cond: E, body: List[S]):
+        super().__init__("for", cond, body)
+        self.counter = counter
 
 
 def walk(e: E):
@@ -1265,6 +1359,10 @@ class Lifter:
         self.local_addr: Set[str] = set()       # locals whose address is taken (lea)
         self.local_direct: Set[str] = set()     # locals read or written as values
         self.indexed_slots: Set[int] = set()    # slots reached only indexed ([esp+reg*4+N])
+        self.frame_layout = False              # optional reading with holes between members and bounded buffers
+        self.frame_top: Optional[int] = None   # depth before the first frame allocation, below saved registers
+        self.temp_esp = False
+        self.temp_bases: List[int] = []        # depths after live mid-function allocations, innermost last
         self.arg_types: Dict[int, str] = {}
         self.max_arg = 0
         self.temps = 0
@@ -1281,7 +1379,10 @@ class Lifter:
         self.eh_first: Optional[int] = None     # index of the first instruction after the frame's set-up
         self.eh_state_slot: Optional[int] = None
         self.eh_state = -1
-        self.eh_local: Dict[str, dict] = {}     # local name -> its object in the frame's record
+        self.eh_local: Dict[str, dict] = {}     # slot name (plus state when reused) -> frame object
+        self.eh_slot_reuse = False
+        self.eh_depth_fix = False
+        self.eh_hints: Optional[Set[str]] = None  # alternative readings worth trying for this function
         self.eh_types: Dict[str, dict] = {}     # class name -> what is known of it
         self.eh_new_slots: Dict[int, int] = {}  # where memory from `new` waits while its constructor runs -> what frees it
         self.eh_deletes: Dict[int, List[dict]] = {}  # kind=delete records by stack slot (issue #435 3.1): one slot may hold several (states 0, 1, ...)
@@ -1304,6 +1405,8 @@ class Lifter:
         self.base_vt_inline = False             # a destructor that ends by storing the base's vtable
         self.sub_calls = 0                      # constructor / destructor calls of bases and members so far
         self.ctor_members: Set[int] = set()     # members read as constructed in the initializer list
+        self.dynamic_casts = False
+        self.dyn_types: Dict[str, Optional[str]] = {}   # dynamic_cast classes: qualified name -> its base, or None
 
     # ---- bookkeeping used while rendering ----
     def note(self, text: str) -> None:
@@ -1677,6 +1780,8 @@ class Lifter:
                 dead = False
             if dead:
                 continue
+            while self.temp_bases and self.depth < self.temp_bases[-1]:
+                self.temp_bases.pop()           # add esp, pop, callee cleanup or restored frame pointer
             self.i = i
             try:
                 handled = self.step(x)
@@ -1731,9 +1836,34 @@ class Lifter:
                 self.reg[r] = None
         return True
 
+    def _defer_offset(self, reg: str, delta: int) -> bool:
+        """In this variant render an updated register as a use of its original value plus a constant.
+        Never elide an update live into a successor block (including a loop back-edge). Keep the
+        expression on the register itself so memory addresses and pushed arguments agree."""
+        if not getattr(self, "reg_update", False) or reg not in self.vars:
+            return False
+        end = self.blocks[self.block_of[self.i]][1]
+        if reg in self.live_after[end - 1]:
+            return False
+        old = self.reg.get(reg)
+        if isinstance(old, Bin) and old.op == "+" and isinstance(old.b, Num):
+            delta += old.b.v
+            old = old.a
+        if not isinstance(old, Var) or old.name != "r_" + reg:
+            return False
+        self.var_val.pop(reg, None)
+        self.reg[reg] = Bin("+", old, Num(s32(delta))) if delta else old
+        if reg == "ecx":
+            self.ecx_set = True
+        return True
+
     def set_reg(self, r: str, val: E) -> None:
         if r == "esp":
             return
+        if getattr(self, "reg_update", False) and r in self.vars and isinstance(val, Bin) \
+                and val.op in ("+", "-") and isinstance(val.b, Num) and val.a is self.reg.get(r):
+            if self._defer_offset(r, val.b.v if val.op == "+" else -val.b.v):
+                return
         if r in self.vars:
             v = Var("r_" + r)
             # An argument pushed from this register before (push eax; mov eax, [eax+0Ch]; call) keeps the old
@@ -1799,6 +1929,13 @@ class Lifter:
                 self.pushes[k] = (ps, self.define(pe))
 
     def get_reg(self, op: Reg) -> E:
+        if self.temp_esp and op.parent == "esp" and op.size == 4 and self.stack_ok \
+                and self.temp_bases and self.depth == self.temp_bases[-1]:
+            # A register copy or a store of esp sees the temporary's address only while esp
+            # actually points at it. Pushing an argument changes that until it is popped.
+            name = f"local_{self.depth:X}"
+            self.locals.setdefault(name, "int")
+            return AddrOf(Local(name))
         v = self.reg.get(op.parent)
         if isinstance(v, Var) and op.parent in self.var_val and self.var_val[op.parent] is not None:
             v = self.var_val[op.parent]
@@ -2289,6 +2426,19 @@ class Lifter:
             return True
         return False
 
+    def _eh_record_local(self, name: str, slot: int, obj: dict) -> None:
+        """Preserve the ordinary key for lookups by address. In the reuse reading, distinguish
+        successive objects at that address by state, but give them the same C++ name."""
+        if name in getattr(self, "skip_locals", ()):
+            return
+        key = name
+        if name in self.eh_local and self.eh_local[name].get("state") != obj.get("state"):
+            if self.eh_hints is not None:
+                self.eh_hints.add("slots")
+            if self.eh_slot_reuse:
+                key = f"{name}#{obj['state']}"
+        self.eh_local[key] = dict(obj, built=False, slot=slot, varname=name)
+
     def do_eh(self, x: Insn, tag: str) -> bool:
         """The exception frame's own instructions: three pushes that are the frame, the rest nothing."""
         if tag in ("state", "handler", "prev"):
@@ -2301,11 +2451,10 @@ class Lifter:
                     if o.get("kind") == "local" and "member" not in o and "calls" in o and "at" in o:
                         slot = self.eh_state_slot + 4 + int(o["at"], 16)
                         if slot < 0:
-                            self.eh_local[f"local_{-slot:X}"] = dict(o, built=False, slot=slot)
+                            self._eh_record_local(f"local_{-slot:X}", slot, o)
                         elif slot >= 4 and slot % 4 == 0:
-                            # in an argument's place: a class passed by value (the callee destroys it), or a
-                            # local the compiler put where a parameter it no longer needs was
-                            self.eh_local[f"a{slot // 4}"] = dict(o, built=False, slot=slot)
+                            # A class passed by value, or a local in a parameter slot the compiler could reuse.
+                            self._eh_record_local(f"a{slot // 4}", slot, o)
                     if o.get("then") == "call" and "at" in o and "member" not in o and "calls" in o:
                         # the clean-up hands the pointer kept there to a function: memory from `new`, freed
                         # when the constructor throws (the game's operator delete or a library's own)
@@ -2322,8 +2471,6 @@ class Lifter:
                             self.eh_members[int(o["member"])] = dict(o, built=False)
                         else:
                             self.eh_base = dict(o)
-                for name in getattr(self, "skip_locals", ()):
-                    self.eh_local.pop(name, None)
         elif tag == "restore_load":
             self.set_reg(x.ops[0].parent, Unknown(x.ops[0].parent))
         return True
@@ -2364,7 +2511,7 @@ class Lifter:
                     self.eh_declared.add(off)
                     self._member_class(off, int(o["calls"], 16), None, [])
         for name, o in self.eh_local.items():
-            if o["built"] or o.get("state") != new or o["slot"] >= 0 or name in self.local_addr:
+            if o["built"] or o.get("state") != new or o["slot"] >= 0 or o["varname"] in self.local_addr:
                 continue
             code = game_bytes(getattr(self, "game", ""), int(o["calls"], 16), 5)
             if not code or code[0] != 0xE9:
@@ -2400,8 +2547,8 @@ class Lifter:
                                                            for a in call.args]))
             self.callee(o["tail"], "func").note_args([])
             o["type"] = cls
-            o["var"] = name
-            self.stmts.append(SCtor(o, name, call.args))
+            o["var"] = o["varname"]
+            self.stmts.append(SCtor(o, o["var"], call.args))
             if self.reg.get("eax") is not None and isinstance(self.reg["eax"], Temp) and self.reg["eax"].d is last:
                 self.reg["eax"] = None
         if getattr(self, "eh_inline_ctor", False):
@@ -2593,7 +2740,9 @@ class Lifter:
         called once the frame's state has left the guard's."""
         for name, o in self.eh_local.items():
             if o.get("tail") and x.ext == o["tail"] and self.eh_state < o["state"] and not o.get("ended"):
-                self.stmts.append(SScopeEnd(o, name))
+                if self.eh_slot_reuse:
+                    o["ended"] = True
+                self.stmts.append(SScopeEnd(o, o["varname"]))
                 self._after_hidden_call()
                 return True
         return False
@@ -2623,14 +2772,26 @@ class Lifter:
                 return "", None
         return "", None
 
-    def eh_local_name(self, obj: E) -> str:
-        """The key in eh_local of the object whose address obj is ("" when it is none of them)."""
-        key = self._eh_addr_key(obj)
-        if key:
-            return key
-        if isinstance(obj, Var):
-            return self._eh_var_local(obj.name)[0]
-        return ""
+    def eh_local_name(self, obj: E, to: Optional[int] = None) -> str:
+        """Resolve the argument's address to its live frame object. A destructor identifies its
+        own object. Between lifetimes a constructor belongs to the next unbuilt state."""
+        base = self._eh_addr_key(obj)
+        if not base and isinstance(obj, Var):
+            base = self._eh_var_local(obj.name)[0]
+        if not base or not self.eh_slot_reuse:
+            return base
+        entries = [(k, o) for k, o in self.eh_local.items() if o["varname"] == base]
+        live = [(k, o) for k, o in entries if o["built"] and not o.get("ended")]
+        if to is not None:
+            unbuilt = [(k, o) for k, o in entries if not o["built"]]
+            for k, o in live + unbuilt:
+                if int(o["calls"], 16) == to:
+                    return k
+            if not live and unbuilt:
+                return next((k for k, o in unbuilt if o["state"] == self.eh_state), unbuilt[0][0])
+        if live:
+            return live[-1][0]
+        return next((k for k, o in reversed(entries) if o["built"]), base)
 
     def _eh_var_foldable(self, obj: E) -> bool:
         """Whether a call on Var obj may fold: its `&local` assignment is the last thing that set it
@@ -2697,30 +2858,30 @@ class Lifter:
         self.eh_args[n] = o
         self.arg_types[n] = "obj:" + cls
 
-    def eh_local_call(self, x: Insn, obj: E, args: List[E]) -> Optional[bool]:
-        """A call on a local object the exception frame knows. Its first is its constructor
-        (`ScopedHeap local_10(6);`) and a call to its destructor is the end of its scope: neither is a call in
-        the source. None: an ordinary method call."""
-        name = self.eh_local_name(obj)
-        o = self.eh_local[name]
+    def eh_local_call(self, x: Insn, obj: E, args: List[E], free: bool = False) -> Optional[bool]:
+        """A local's constructor introduces its declaration, its destructor ends the scope.
+        The slot-reuse reading also accepts an explicit address as the first argument of a
+        construction call. Ordinary free calls on a live object stay visible."""
         m = re.fullmatch(r"sub_([0-9A-Fa-f]{8})", x.ext or "")
         to = int(m.group(1), 16) if m else None
+        name = self.eh_local_name(obj, to)
+        if not name:
+            return None
+        o = self.eh_local[name]
+        vn = o["varname"]
         dtor = int(o["calls"], 16)
-        if o["built"] and to != dtor:
+        if free and (not vn.startswith("local_") or o["built"] or to in (None, dtor)):
+            return None
+        if o["built"] and (to != dtor or o.get("ended")):
             return None
         if not self._eh_var_foldable(obj):
             return None
         self.flush()
-        is_arg = (isinstance(obj, AddrOf) and isinstance(obj.e, Arg)) or not name.startswith("local_")
-        if not o["built"] and is_arg and (to == dtor or self.eh_state >= o["state"]):
-            # alive before any constructor ran here: the caller built it. A class passed by value.
-            self.eh_by_value(o, int(name[1:]))
+        if not o["built"] and not vn.startswith("local_") and (to == dtor or self.eh_state >= o["state"]):
+            # Alive before any constructor ran here: the caller built it. A class passed by value.
+            self.eh_by_value(o, int(vn[1:]))
             if to != dtor:
                 return None
-            self._eh_drop_var_addr(obj)
-            self.stmts.append(SScopeEnd(o, name))
-            self._after_hidden_call()
-            return True
         if not o["built"]:
             if to == dtor or to is None:
                 return None
@@ -2730,20 +2891,15 @@ class Lifter:
                                                "aka": aka})
             t["ctors"].setdefault(len(args), (to, ["double" if a.t(self) in ("float", "double") else "int" for a in args]))
             o["type"] = cls
-            o["var"] = name if name.startswith("local_") else f"local_{name}"
+            o["var"] = vn if vn.startswith("local_") else f"local_{vn}"
             self._eh_drop_var_addr(obj)
             self.stmts.append(SCtor(o, o["var"], args))
         else:
             self._eh_drop_var_addr(obj)
-            self.stmts.append(SScopeEnd(o, name))
-        self.calls_made += 1
-        self.last_call = None
-        self.ecx_set = False
-        for r in ("eax", "ecx", "edx"):
-            if r not in self.vars:
-                self.reg[r] = None
-            else:
-                self.var_val[r] = None
+            if self.eh_slot_reuse:
+                o["ended"] = True
+            self.stmts.append(SScopeEnd(o, vn))
+        self._after_hidden_call()
         return True
 
     def _after_hidden_call(self) -> None:
@@ -2902,12 +3058,16 @@ class Lifter:
         if mn in ("sub", "add") and isinstance(ops[1], Imm):
             n = s32(ops[1].value)
             if mn == "sub":
-                if not self.prologue and (self.pushes or self.calls_made):
+                if not self.prologue and (self.pushes or self.calls_made or (self.temp_esp and self.locals)):
+                    if self.temp_esp and n >= 4 and self.depth + n > 0:
+                        self.temp_bases.append(self.depth + n)
                     for _ in range(n // 4):
                         self.depth += 4
                         self.pushes.append((-self.depth, Num(0)))
                     self.depth += n % 4
                 else:
+                    if self.frame_layout and self.frame_top is None and n > 0:
+                        self.frame_top = self.depth
                     self.depth += n
                     self.local_size += n
                 return True
@@ -3007,6 +3167,15 @@ class Lifter:
         if mn != "sub":
             self.flags = ("res", new)
         if isinstance(dst, Reg) and dst.parent in self.vars:
+            if getattr(self, "reg_update", False) and dst.size == 4:
+                if mn in ("add", "sub", "inc", "dec") and isinstance(src, Num) \
+                        and self._defer_offset(dst.parent, src.v if op == "+" else -src.v):
+                    value = self.reg[dst.parent]
+                    self.flags = ("subv", value, src) if mn == "sub" else ("res", value)
+                    return True
+                if isinstance(self.reg.get(dst.parent), Bin):
+                    self.flush()
+                    return self.store(dst, new)
             self.flush()
             self.snap_pushes("r_" + dst.parent)
             self.stmts.append(SAssign(Var("r_" + dst.parent), src, op + "="))
@@ -3218,6 +3387,7 @@ class Lifter:
         free = [p for p in self.pushes if id(p) not in used]
         avail = len(free)
         n = avail if cleanup is None else min(cleanup, avail)
+        takes_kept = False
         if cleanup is None and avail:
             popped = callee_pops(getattr(self, "game", ""), x.ext)
             ecx = self.reg.get("ecx")
@@ -3231,16 +3401,27 @@ class Lifter:
                 popped = None
             if popped is None and cleanup is None and self._args_for_next(self.i, avail):
                 popped = 0                    # `push 0.5; push 1000.0; call [eax+9Ch]; push eax; call f; add esp, 0Ch`
-            elif popped is None and cleanup is None and self._cleanup_covers(self.i, avail) \
-                    and self._later_cleanup(self.i):
-                # a callee that cannot be read (`call edi`) whose pushes the next `add esp` takes off with the next
-                # call's: two cdecl calls sharing one clean-up (0x00493480)
-                cleanup = n = avail
+            elif popped is None and cleanup is None:
+                covers = self._cleanup_covers(self.i, avail)
+                # A merged caller clean-up can cover arguments borrowed by a previous cdecl
+                # call too. These slots count towards depth, but are not arguments here.
+                if not covers and len(self.pushes) > avail and (self.eh_depth_fix or self.eh_hints is not None) \
+                        and self._cleanup_covers(self.i, len(self.pushes)):
+                    if self.eh_hints is not None:
+                        self.eh_hints.add("depth")
+                    covers = self.eh_depth_fix
+                if covers and self._later_cleanup(self.i):
+                    cleanup = n = avail
             if popped is not None:
-                # the callee's own `ret N` says how many of the pushes are its arguments: a value pushed
-                # before a call that takes none belongs to the call after it (`Get()->Put(x)` pushes x first)
-                n = min(popped // 4, avail)
-        taken = free[len(free) - n:] if n else []
+                # The callee's ret N pops the top N bytes. When that exceeds the unused
+                # pushes, try taking the remaining arguments from the kept slots too.
+                if popped // 4 > avail and len(self.pushes) > avail:
+                    if self.eh_hints is not None:
+                        self.eh_hints.add("depth")
+                    takes_kept = self.eh_depth_fix
+                n = min(popped // 4, len(self.pushes) if takes_kept else avail)
+        source = self.pushes if takes_kept else free
+        taken = source[-n:] if n else []
         args = [e for _s, e in reversed(taken)]
         # a value pushed for a later call and read from memory was read before this call: give it a
         # temporary here, or the compiler reads it after the call (`push [esi+10h]; ... call Get; mov ecx, eax;
@@ -3269,6 +3450,8 @@ class Lifter:
         if cleanup is None:                                  # the callee pops them
             gone = {id(p) for p in taken}
             self.pushes = [p for p in self.pushes if id(p) not in gone]
+            if takes_kept:
+                self.used_pushes = [p for p in kept if id(p) not in gone]
             self.depth -= 4 * n
         else:
             self.used_pushes = kept + list(taken)
@@ -3282,6 +3465,90 @@ class Lifter:
         at = self.index.get(x.off, 0)
         return any(k < at for k in self.ecx_explicit_at)
 
+    def _known_zero(self, e: E) -> bool:
+        """Prove zero along a straight-line copy chain, stopping at any branch or unknown write."""
+        before = len(self.stmts)
+        while True:
+            while isinstance(e, Cast):
+                e = e.a
+            if isinstance(e, Num):
+                return e.v == 0
+            if isinstance(e, Temp):
+                # A temporary captures a value at definition, before later writes to its inputs.
+                for i in range(before - 1, -1, -1):
+                    if self.stmts[i] is e.d:
+                        e, before = e.d.value, i
+                        break
+                else:
+                    return False
+                continue
+            if not isinstance(e, Var):
+                return False
+            for i in range(before - 1, -1, -1):
+                st = self.stmts[i]
+                if isinstance(st, (SLabel, SIf, SBlock, SGoto, SSwitch, SCase, SRet)):
+                    return False
+                if isinstance(st, SAssign) and isinstance(st.lhs, Var) and st.lhs.name == e.name:
+                    if st.op != "=":
+                        return False
+                    e, before = st.rhs, i
+                    break
+            else:
+                return False
+
+    def _fresh_found(self) -> str:
+        used = set(self.locals) | {s.name for s in self.stmts if isinstance(s, SDef)} \
+            | {"r_" + r for r in self.vars} | {f"a{k}" for k in self.arg_types} | set(self.globals)
+        name, n = "found", 2
+        while name in used:
+            name, n = f"found{n}", n + 1
+        return name
+
+    def _dyn_cast(self, args: List[E]) -> Optional[DynCast]:
+        """A call to ___RTDynamicCast (0x007027CC) as `dynamic_cast<Target*>(source)`, or None to leave
+        the raw call: the five arguments are (ptr, vfdelta 0, source descriptor, target descriptor,
+        isReference 0), the class names read from the descriptors the pushes name. The source object
+        is made a named local of its own statement before the cast (the look-up that produced it
+        keeps its own statement too), which is what makes the compiler push the cast's arguments
+        after the look-up, as the game does, instead of before it (issue #435 section 3.4)."""
+        if getattr(self, "game", "") != "pc" or len(args) != 5:
+            return None
+        # A pointer cast with a nonzero subobject adjustment or reference flag would
+        # change the call. Both values must be known, even when passed in registers.
+        if not self._known_zero(args[1]) or not self._known_zero(args[4]):
+            return None
+        source = _rtti_class("pc", _descriptor_va(args[2]))
+        target = _rtti_class("pc", _descriptor_va(args[3]))
+        if source is None or target is None or source == target:
+            return None
+        own = "::".join(self.names["ns"] + [self.names["cls"]]) if self.is_method and self.names["cls"] else ""
+        if own and (source == own or target == own):
+            return None                          # the function's own class is declared elsewhere, without this base
+        for q in (source, target):
+            leaf = q.split("::")[-1]
+            if leaf in self.structs or leaf in self.eh_types \
+                    or re.fullmatch(r"Object\d*|Field[0-9A-F]{2}", leaf):
+                return None                      # already declared another way (or a name the lifter itself
+                                                 # invents for a helper struct): a second declaration would not compile
+        if target in self.dyn_types and self.dyn_types[target] != source:
+            return None                          # one target class, one base to declare it by
+        if self.dyn_types.get(source) == target:
+            return None                          # a cycle: A cast to B and B cast to A in one function
+        src = args[0]
+        if isinstance(src, Temp):
+            src.d.keep = True                    # its own statement, before the cast: not inlined into it
+            if isinstance(src.d.value, Call):
+                src.d.name = self._fresh_found()
+        elif isinstance(src, (Var, Arg, This, Local, FieldAddr, GlobAddr)):
+            pass                                 # already a named value of its own statement
+        else:
+            src = self.define(src)               # a loaded element, a sum: give it its own statement first
+            src.d.keep = True
+            src.d.name = self._fresh_found()
+        self.dyn_types.setdefault(source, None)
+        self.dyn_types.setdefault(target, source)
+        return DynCast(src, source, target)
+
     def do_call(self, x: Insn, tail: bool = False) -> bool:
         op = x.ops[0] if x.ops else None
         shape = callee_shape(getattr(self, "game", ""), x.ext) if getattr(self, "use_shapes", False) and x.ext else None
@@ -3293,6 +3560,10 @@ class Lifter:
             caller_pops = False
         else:
             args, caller_pops = self.args_for_call(x)
+        expr: Optional[E] = None
+        if self.dynamic_casts and not tail and x.ext and isinstance(op, Imm) \
+                and (x.ext == "sub_007027CC" or x.ext.lstrip("_") == "RTDynamicCast"):
+            expr = self._dyn_cast(args)          # section 3.4: a dynamic_cast, not a raw call
         convn = "cdecl" if caller_pops or not args else "stdcall"
         if shape and not shape["member"] and tail:
             convn = shape["conv"]
@@ -3313,15 +3584,18 @@ class Lifter:
         if self.cdtor and method_obj is None and not self.ecx_set and not caller_pops and x.ext \
                 and isinstance(self.reg.get("ecx"), This):
             method_obj = This()         # ecx is still `this`: the base class's constructor or destructor
-        if self.cdtor and x.ext and isinstance(op, Imm) and not tail and method_obj is not None \
+        if expr is None and self.cdtor and x.ext and isinstance(op, Imm) and not tail and method_obj is not None \
                 and self.cdtor_call(x, method_obj, args):
             return True
-        if x.ext and isinstance(op, Imm) and method_obj is not None and self.eh_local_name(method_obj) and not tail:
+        if expr is None and self.eh_slot_reuse and method_obj is None and x.ext and isinstance(op, Imm) and args and not tail:
+            if self.eh_local_call(x, args[0], args[1:], free=True):
+                return True
+        if expr is None and x.ext and isinstance(op, Imm) and method_obj is not None and self.eh_local_name(method_obj) and not tail:
             done = self.eh_local_call(x, method_obj, args)
             if done is not None:
                 return done
             eh_owner = self.eh_local[self.eh_local_name(method_obj)].get("type")
-        if x.ext and isinstance(op, Imm):
+        if expr is None and x.ext and isinstance(op, Imm):
             if method_obj is not None and eh_owner:
                 call = Call(self.callee(x.ext, "method", eh_owner), method_obj, args)
             elif method_obj is not None:
@@ -3393,13 +3667,14 @@ class Lifter:
             c = Callee("fptr", "fptr")
             c.conv = convn
             call = Call(c, None, args, self.get_reg(op))
-        if call is None:
+        if call is None and expr is None:
             return False
-        call.callee.note_args([a.t(self) if a.t(self) in ("float", "double") else
-                               (self.narrow_push[id(a)][1] if id(a) in self.narrow_push else "int") for a in args])
+        if call is not None:
+            call.callee.note_args([a.t(self) if a.t(self) in ("float", "double") else
+                                   (self.narrow_push[id(a)][1] if id(a) in self.narrow_push else "int") for a in args])
         self.flush()
         self.calls_made += 1
-        d = self.define(call).d
+        d = self.define(expr if expr is not None else call).d
         self.last_call = d
         self.ecx_set = False
         for r in ("ecx", "edx"):
@@ -3643,6 +3918,493 @@ def label_refs(stmts: List[S], out: Optional[Dict[str, int]] = None) -> Dict[str
     return out
 
 
+def _lc_name(e: E) -> Optional[str]:
+    return e.name if isinstance(e, (Var, Local)) else None
+
+
+def _lc_refs(st: S, name: str) -> bool:
+    return any(isinstance(n, (Var, Local)) and n.name == name
+               for e in st.exprs() for n in walk(e))
+
+
+def _lc_guard_count(lf, cond: E) -> Optional[E]:
+    """The expression a guard tests against zero (`count == 0`), or None when the condition is not
+    that shape. The lifter also writes the count's own arithmetic: `(count + k) == k` from a temporary
+    that still held the count before it was zeroed is the same test."""
+    if isinstance(cond, Un) and cond.op == "!":
+        return cond.a
+    if not (isinstance(cond, Cmp) and cond.op == "=="):
+        return None
+    if isinstance(cond.b, Num) and cond.b.v == 0:
+        return cond.a
+    if isinstance(cond.a, Num) and cond.a.v == 0:
+        return cond.b
+
+    def resolve(e: E) -> E:
+        while isinstance(e, Temp) and not e.d.inline:
+            e = e.d.value
+        return e
+
+    ra, rb = resolve(cond.a), resolve(cond.b)
+    for x, y in ((ra, rb), (rb, ra)):
+        if isinstance(x, Bin) and x.op == "+":
+            if _same(lf, x.a, y):
+                return x.b
+            if _same(lf, x.b, y):
+                return x.a
+    return None
+
+
+def _lc_count_match(lf, gc: E, count: E, stmts: List[S], guard: int) -> bool:
+    """The guard's zero test is about the back-edge's count: the same variable, or a variable the
+    count was assigned from / assigned the tested expression before the guard (`local_4 = (..) >> 2`
+    then `if (!(.. >> 2)) goto end`)."""
+    if _lc_name(gc) is not None and _lc_name(gc) == _lc_name(count) and type(gc) is type(count):
+        return True
+    for st in reversed(stmts[:guard]):
+        if isinstance(st, (SLabel, SGoto, SIf, SBlock)):
+            break
+        if isinstance(st, SAssign) and type(st.lhs) is type(count) and _lc_name(st.lhs) == _lc_name(count):
+            return st.op == "=" and _same(lf, st.rhs, gc)
+    return False
+
+
+def _lc_walkptr(counter: str, pre: List[S], body: List[S], pos: Dict[str, int],
+                bodypos: List[int]) -> Tuple[List[S], List[S]]:
+    """A pointer set up between the guard and the loop and stepped once per turn (`p = base + 12; ..
+    p += 3` at the end) is written in the game as the address recomputed from the counter inside the
+    loop: left before the `for`, the compiler lifts the lea above the count's `sar` and the hoisted
+    `mov reg, 0` is no longer between `sub` and `sar` (0x004B9390). Narrowly: one such assignment, one
+    unconditional step, the pointer otherwise only read."""
+    for pi, ps in enumerate(pre):
+        if not (isinstance(ps, SAssign) and ps.op == "=" and isinstance(ps.lhs, (Var, Local))):
+            continue
+        p = _lc_name(ps.lhs)
+        if p is None or any(isinstance(n, (Var, Local)) and n.name in (counter, p)
+                            for n in walk(ps.rhs)):
+            continue
+        steps = [k for k, s in enumerate(body) if isinstance(s, SAssign) and s.op == "+="
+                 and _lc_name(s.lhs) == p and isinstance(s.rhs, Num) and s.rhs.v > 0]
+        if len(steps) != 1:
+            continue
+        if any(isinstance(s, SAssign) and _lc_name(s.lhs) == p and k != steps[0]
+               for k, s in enumerate(body)):
+            continue
+        if any(_lc_refs(s, p) for s in body[steps[0] + 1:]):
+            continue
+        inputs = {n.name for n in walk(ps.rhs) if isinstance(n, (Var, Local))}
+        if any(isinstance(s, SAssign) and _lc_name(s.lhs) in inputs for s in pre[pi + 1:] + body):
+            continue
+        if any(_lc_refs(s, p) for k, s in enumerate(pre) if k != pi):
+            continue
+        step_stmt = body[steps[0]]
+        step_at = bodypos[steps[0]]
+        if any(isinstance(s, (SIf, SGoto)) and pos.get(s.label, -1) > step_at for s in body):
+            continue                    # a branch may skip the step: recomputing would move it
+        body = [s for k, s in enumerate(body) if k != steps[0]]
+        pre = [s for k, s in enumerate(pre) if k != pi]
+        step = Bin("*", Var(counter), Num(step_stmt.rhs.v))
+        recompute = SAssign(ps.lhs, step if isinstance(ps.rhs, Num) and ps.rhs.v == 0
+                            else Bin("+", ps.rhs, step))
+        return pre, [recompute] + body
+    return pre, body
+
+
+def fold_loopcounter(stmts: List[S], lf) -> List[S]:
+    """`i = 0; <count>; if (!count) goto end; <pre> L: body; i += 1; if ((unsigned)i < (unsigned)count)
+    goto L; end:` becomes `for (i = 0; (unsigned)i < (unsigned)count; i++) { body }` (issue #435 §3.7).
+    Only the unsigned back-edge against a variable count folds: written as a `for`, the compiler sets
+    the counter with `mov reg, 0` (5 bytes) above the guard's `sar`/`shr` and `je`, where a plain
+    `i = 0;` before the count computation comes out as `xor` and every later byte shifts. The counter
+    stays the register variable declared at the top, assigned in the init, so a use after the loop
+    (a returned count) still compiles."""
+    for _ in range(50):
+        folded = _lc_fold_once(stmts, lf)
+        if folded is None:
+            break
+        stmts = folded
+    return [_lc_recurse(s, lf) for s in stmts]
+
+
+def _lc_recurse(st: S, lf) -> S:
+    if isinstance(st, SBlock):
+        st.body = fold_loopcounter(st.body, lf)
+        st.other = fold_loopcounter(st.other, lf)
+    return st
+
+
+def _lc_fold_once(stmts: List[S], lf) -> Optional[List[S]]:
+    pos = {}
+    for i, st in enumerate(stmts):
+        if isinstance(st, SLabel):
+            pos.setdefault(st.name, i)
+    for a, st in enumerate(stmts):
+        if not (isinstance(st, SAssign) and st.op == "=" and isinstance(st.lhs, Var)
+                and st.lhs.typ == "int" and isinstance(st.rhs, Num) and st.rhs.v == 0):
+            continue
+        counter = st.lhs.name
+        guard = gcount = None
+        for g in range(a + 1, min(a + 11, len(stmts))):
+            s = stmts[g]
+            if isinstance(s, (SRet, SLabel, SGoto, SBlock, SSwitch)) or _lc_refs(s, counter):
+                break
+            if isinstance(s, SIf):
+                gcount = _lc_guard_count(lf, s.cond)
+                if gcount is not None:
+                    guard = g
+                break
+        if guard is None:
+            continue
+        lend = stmts[guard].label
+        lab = None
+        for l in range(guard + 1, min(guard + 11, len(stmts))):
+            s = stmts[l]
+            if isinstance(s, SRet):
+                break
+            if isinstance(s, SLabel) and s.name != lend:
+                lab = l
+                break
+        if lab is None or lend not in pos:
+            continue
+        lloop = stmts[lab].name
+        inc = back = None
+        for i in range(lab + 1, len(stmts)):
+            s = stmts[i]
+            if isinstance(s, SRet):
+                break
+            if inc is None and isinstance(s, SAssign) and s.op == "+=" \
+                    and isinstance(s.lhs, Var) and s.lhs.name == counter \
+                    and isinstance(s.rhs, Num) and s.rhs.v == 1:
+                inc = i
+                continue
+            if inc is not None and i > inc + 8:
+                break
+            if inc is not None and isinstance(s, SIf) and isinstance(s.cond, Cmp) \
+                    and s.cond.op == "<" and s.cond.unsigned and isinstance(s.cond.a, Var) \
+                    and s.cond.a.name == counter and isinstance(s.cond.b, (Var, Local)) \
+                    and s.label == lloop:
+                back = i
+                break
+            if inc is not None and isinstance(s, (SIf, SGoto, SLabel, SSwitch)):
+                break
+        if inc is None or back is None or pos[lend] != back + 1:
+            continue
+        if any(_lc_refs(stmts[k], counter) for k in range(inc + 1, back)):
+            continue
+        # Moving setup ahead of the guard is valid only for pure assignments to
+        # locals dead on exit. The setup must not change the count or read i.
+        pre = stmts[guard + 1:lab]
+        count_name = _lc_name(stmts[back].cond.b)
+        if any(not isinstance(x, SAssign) or x.op != "=" or _lc_name(x.lhs) in (None, count_name)
+               or x.rhs.impure or _lc_refs(x, counter) or
+               any(_lc_refs(t, _lc_name(x.lhs)) for t in stmts[back + 1:]) for x in pre):
+            continue
+        if not _lc_count_match(lf, gcount, stmts[back].cond.b, stmts, guard):
+            continue
+        body_idx = list(range(lab + 1, inc)) + list(range(inc + 1, back))
+        if not body_idx or any(isinstance(stmts[i], SRet) for i in body_idx):
+            continue
+        if any(isinstance(stmts[i], SAssign) and _lc_name(stmts[i].lhs) == counter
+               for i in body_idx):
+            continue                    # the counter is set inside the loop: not this loop's counter
+        outside = stmts[:lab] + stmts[back + 1:]
+        inside = {s.name for s in stmts[lab:back] if isinstance(s, SLabel)}
+        if inside.intersection(label_refs(outside)) or label_refs(stmts).get(lloop) != 1:
+            continue
+        body = [stmts[i] for i in body_idx]
+        pre, body = _lc_walkptr(counter, pre, body, pos, body_idx)
+        loop = SFor(counter, stmts[back].cond, body)
+        return stmts[:a] + stmts[a + 1:guard] + pre + [loop] + stmts[back + 1:]
+    return None
+
+
+def _za_name(e: E) -> Optional[str]:
+    return e.name if isinstance(e, (Var, Local)) else None
+
+
+def _za_refs(e: E, name: str, typ: type) -> bool:
+    return any(isinstance(n, typ) and n.name == name for n in walk(e))
+
+
+def fold_zeroarm(stmts: List[S], lf) -> List[S]:
+    """The zero arm laid out first (issue #435 3.7): `if (c) { ..lookup..; if (v) goto D; } v = 0;
+    goto E; Z: v = 0; D: v = *v; E:` is `v = 0; if (c) { ..lookup.. } v = !v ? 0 : *v;` — the game's
+    test/jne/xor/jmp/mov layout. Written as gotos the compiler lays the dereference arm first
+    (je instead of jne, every later byte shifted; 0x005C31B0: 290/296 -> exact). Only the narrow
+    shape folds: the pointer is written before it is read in the body, the condition never reads
+    it (the `v = 0` moves above it), and the three labels have no other references."""
+    for st in stmts:
+        if isinstance(st, SBlock):
+            st.body = fold_zeroarm(st.body, lf)
+            st.other = fold_zeroarm(st.other, lf)
+    for _ in range(20):
+        refs = label_refs(stmts)
+        hit = None
+        for i, st in enumerate(stmts):
+            if not isinstance(st, SIf):
+                continue
+            for j in range(i + 1, min(i + 13, len(stmts) - 6)):
+                sj = stmts[j]
+                if not (isinstance(sj, SIf) and isinstance(sj.cond, Cmp) and sj.cond.op == "!="
+                        and isinstance(sj.cond.b, Num) and sj.cond.b.v == 0):
+                    continue
+                v = _za_name(sj.cond.a)
+                if v is None or refs.get(st.label, 0) != 1 or refs.get(sj.label, 0) != 1:
+                    continue
+                zlab, dl = stmts[j + 1], stmts[j + 4]
+                zst, gst, dst, elab = stmts[j + 2], stmts[j + 3], stmts[j + 5], stmts[j + 6]
+                if not (isinstance(zlab, SLabel) and zlab.name == st.label
+                        and isinstance(dl, SLabel) and dl.name == sj.label
+                        and isinstance(elab, SLabel) and refs.get(elab.name, 0) == 1
+                        and isinstance(zst, SAssign) and zst.op == "=" and _za_name(zst.lhs) == v
+                        and type(zst.lhs) is type(sj.cond.a)
+                        and isinstance(zst.rhs, Num) and zst.rhs.v == 0
+                        and isinstance(gst, SGoto) and gst.label == elab.name
+                        and isinstance(dst, SAssign) and dst.op == "=" and _za_name(dst.lhs) == v
+                        and type(dst.lhs) is type(sj.cond.a)
+                        and isinstance(dst.rhs, Deref) and _za_name(dst.rhs.addr) == v
+                        and type(dst.rhs.addr) is type(sj.cond.a)):
+                    continue
+                body = stmts[i + 1:j]
+                if _za_refs(st.cond, v, type(sj.cond.a)):
+                    continue
+                assigned, ok = False, bool(body)
+                for bs in body:
+                    if isinstance(bs, SAssign):
+                        if _za_refs(bs.rhs, v, type(sj.cond.a)) and not assigned:
+                            ok = False
+                            break
+                        if _za_name(bs.lhs) == v and type(bs.lhs) is type(sj.cond.a):
+                            if bs.op != "=" and not assigned:
+                                ok = False
+                                break
+                            assigned = True
+                        elif _za_refs(bs.lhs, v, type(sj.cond.a)) and not assigned:
+                            ok = False
+                            break
+                    elif isinstance(bs, SDef):
+                        if _za_refs(bs.value, v, type(sj.cond.a)) and not assigned:
+                            ok = False
+                            break
+                    elif isinstance(bs, SComment):
+                        continue
+                    else:
+                        ok = False
+                        break
+                if ok and assigned:
+                    hit = (i, j, elab.name, dst.rhs)
+                    break
+            if hit:
+                break
+        if not hit:
+            return stmts
+        i, j, end, deref = hit
+        zero = SAssign(stmts[j + 2].lhs, Num(0))
+        cond = Cond(Cmp("==", deref.addr, Num(0)), Num(0), deref)
+        stmts = (stmts[:i] + [zero, SIf(stmts[i].cond, end)] + stmts[i + 1:j]
+                 + [SLabel(end), SAssign(zero.lhs, cond)] + stmts[j + 7:])
+    return stmts
+
+
+def _i64_key(e: E):
+    if isinstance(e, Temp):
+        return ("Temp", id(e.d))
+    if isinstance(e, Var):
+        return ("Var", e.name)
+    if isinstance(e, Local):
+        return ("Local", e.name)
+    if isinstance(e, Arg):
+        return ("Arg", e.i)
+    if isinstance(e, Num):
+        return ("Num", e.v)
+    if isinstance(e, Field):
+        return ("Field", e.off)
+    if isinstance(e, This):
+        return ("This",)
+    if isinstance(e, Bin):
+        return ("Bin", e.op, _i64_key(e.a), _i64_key(e.b))
+    if isinstance(e, Cast):
+        return ("Cast", e.typ, _i64_key(e.a))
+    return ("node", id(e))
+
+
+def _i64_half(e: E):
+    """(tag, base key, offset, node) for one 32-bit half of a pair, else None."""
+    if isinstance(e, Deref) and e.size == 4:
+        if isinstance(e.addr, Bin) and e.addr.op == "+" and isinstance(e.addr.b, Num):
+            return ("deref", _i64_key(e.addr.a), e.addr.b.v, e)
+        return ("deref", _i64_key(e.addr), 0, e)
+    if isinstance(e, Field) and e.size == 4:
+        return ("field", None, e.off, e)
+    return None
+
+
+def _i64_wide(node: E) -> E:
+    if isinstance(node, Deref):
+        return Deref(node.addr, 8, "__int64")
+    return Field(node.off, 8, "__int64")
+
+
+def _i64_pair(h1, h2) -> bool:
+    return h1 is not None and h2 is not None and h1[0] == h2[0] and h1[1] == h2[1] and h2[2] == h1[2] + 4
+
+
+def _i64_unwrap_shift(e: E) -> E:
+    """`1 << (unsigned char)x` as the lifter writes a shift count: the cast is the `cl` read, not source."""
+    if isinstance(e, Bin) and e.op == "<<" and isinstance(e.b, Cast) and e.b.typ == "uchar":
+        return Bin("<<", e.a, e.b.a)
+    if isinstance(e, Cast) and e.typ == "uchar":
+        return e.a
+    return e
+
+
+def _i64_zero_test(cond: E):
+    """(op, expr) for `expr op 0`, or None. op is "==" or "!="."""
+    if isinstance(cond, Cmp) and cond.op in ("==", "!="):
+        if isinstance(cond.b, Num) and cond.b.v == 0:
+            return cond.op, cond.a
+        if isinstance(cond.a, Num) and cond.a.v == 0:
+            return cond.op, cond.b
+    if isinstance(cond, Un) and cond.op == "!":
+        return "==", cond.a
+    if isinstance(cond, Bin):
+        return "!=", cond
+    return None
+
+
+def _i64_and_sides(e: E):
+    if not (isinstance(e, Bin) and e.op == "&"):
+        return None
+    halves = [s for s in (e.a, e.b) if _i64_half(s) is not None]
+    others = [s for s in (e.a, e.b) if _i64_half(s) is None]
+    return halves, others
+
+
+def _i64_fold_once(stmts: List[S]):
+    """One `0 != (x & m)` fold (issue #435 3.7): a `__int64` ANDed in halves, then tested low-then-high
+    against zero (`test eax,eax; jne T; test edx,edx; je F`, docs/COMPILER_NOTES.md 0x004444E0). Every other
+    spelling of a 64-bit zero test compiles to `or eax,edx; je`, so the saved pair of tests is rewritten as
+    the one spelling, constant on the left, that reproduces them. Returns (stmts, fired)."""
+    refs = label_refs(stmts)
+    for i, st in enumerate(stmts):
+        if not isinstance(st, SDef) or getattr(st, "uses", 0) != 1:
+            continue
+        hi_sides = _i64_and_sides(st.value)
+        if hi_sides is None or not hi_sides[0]:
+            continue
+        half_hi = _i64_half(hi_sides[0][0])
+        other_hi = (hi_sides[1] or hi_sides[0][1:])[0]
+        lo_i = i + 1
+        while lo_i < len(stmts) and isinstance(stmts[lo_i], SComment):
+            lo_i += 1
+        if lo_i >= len(stmts) or not isinstance(stmts[lo_i], SIf):
+            continue
+        zt = _i64_zero_test(stmts[lo_i].cond)
+        if zt is None:
+            continue
+        lo_op, lo_expr = zt
+        lo_sides = _i64_and_sides(lo_expr)
+        if lo_op != "!=" or lo_sides is None:
+            continue
+        lo_halves, lo_others = lo_sides
+        x_wide = mask_expr = None
+        if len(lo_halves) == 1 and len(lo_others) == 1:
+            half_lo = _i64_half(lo_halves[0])
+            if not _i64_pair(half_lo, half_hi):
+                continue
+            x_wide = _i64_wide(lo_halves[0])
+            if (isinstance(other_hi, Unknown) and other_hi.what == "edx" and i > 0
+                    and isinstance(stmts[i - 1], SComment) and stmts[i - 1].text.endswith("cdq")):
+                # the high mask half is the `cdq` sign extension of the low one: the mask is the
+                # 32-bit expression promoted to __int64 (how `1 << bit` reaches the AND)
+                mask_expr = _i64_unwrap_shift(lo_others[0])
+            else:
+                continue
+        elif len(lo_halves) == 2 and len(lo_others) == 0:
+            # both operands are memory pairs: one base is x, the other is the mask
+            h0, h1 = _i64_half(lo_halves[0]), _i64_half(lo_halves[1])
+            other_hi_half = _i64_half(other_hi)
+            if _i64_pair(h0, half_hi) and _i64_pair(h1, other_hi_half):
+                x_wide, mask_expr = _i64_wide(lo_halves[0]), _i64_wide(lo_halves[1])
+            elif _i64_pair(h1, half_hi) and _i64_pair(h0, other_hi_half):
+                x_wide, mask_expr = _i64_wide(lo_halves[1]), _i64_wide(lo_halves[0])
+            else:
+                continue
+        else:
+            continue
+        hi_i = lo_i + 1
+        if hi_i >= len(stmts) or not isinstance(stmts[hi_i], SIf):
+            continue
+        zt2 = _i64_zero_test(stmts[hi_i].cond)
+        if zt2 is None:
+            continue
+        hi_op, hi_expr = zt2
+        if not ((isinstance(hi_expr, Temp) and hi_expr.d is st) or hi_expr is st.value):
+            continue
+        if hi_i + 1 >= len(stmts) or not isinstance(stmts[hi_i + 1], SLabel):
+            continue
+        # A nonzero low half must take exactly the same path as a nonzero high half.
+        fall = stmts[hi_i + 1].name
+        true_label = stmts[lo_i].label
+        if hi_op == "!=":
+            if stmts[hi_i].label != true_label:
+                continue
+            false_label, exp_true, exp_false = fall, 2, 0
+        else:
+            if fall != true_label:
+                continue
+            false_label, exp_true, exp_false = stmts[hi_i].label, 1, 1
+        if true_label == false_label:
+            continue
+        if refs.get(true_label, 0) != exp_true or refs.get(false_label, 0) != exp_false:
+            continue
+        comb_bin = Bin("&", x_wide, mask_expr)
+        comb = Cmp("!=", Num(0), comb_bin)
+        comb.explicit = True
+        start = i
+        if isinstance(other_hi, Unknown):
+            start -= 1                      # the `cdq` the fold has now taken over
+        # return shape: fallthrough block and the other block are `return 1;` / `return 0;`
+        j = hi_i + 1
+        if (j + 3 < len(stmts)
+                and isinstance(stmts[j + 1], SRet) and isinstance(stmts[j + 2], SLabel)
+                and isinstance(stmts[j + 3], SRet)
+                and {stmts[j].name, stmts[j + 2].name} == {true_label, false_label}):
+            def ret_num(s):
+                return s.val.v if isinstance(s, SRet) and isinstance(s.val, Num) else None
+            v_fall, v_other = ret_num(stmts[j + 1]), ret_num(stmts[j + 3])
+            v_true = v_fall if fall == true_label else v_other
+            v_false = v_fall if fall == false_label else v_other
+            if v_true == 1 and v_false == 0:
+                out = stmts[:start] + [SRet(comb, None)] + stmts[j + 4:]
+                # `t1 = m_Field14; if (!m_Field14) goto ...` written as the guard on t1 itself
+                k = start - 1
+                while k >= 0 and isinstance(out[k], SComment):
+                    k -= 1
+                if k >= 1 and isinstance(out[k], SIf) and isinstance(out[k - 1], SDef):
+                    zt0 = _i64_zero_test(out[k].cond)
+                    if zt0 is not None and zt0[0] == "==" and _i64_key(zt0[1]) == _i64_key(out[k - 1].value):
+                        out[k].cond = Cmp("==", Temp(out[k - 1]), Num(0))
+                return out, True
+        # guard shape: one combined test, falling through to whichever block is next
+        if fall == true_label:
+            neg_comb = Cmp("==", Num(0), comb_bin)
+            neg_comb.explicit = True
+            new = [SIf(neg_comb, false_label)]
+        else:
+            new = [SIf(comb, true_label)]
+        return stmts[:start] + new + stmts[hi_i + 1:], True
+    return stmts, False
+
+
+def fold_int64_zero(stmts: List[S]) -> List[S]:
+    for _ in range(20):
+        stmts, fired = _i64_fold_once(stmts)
+        if not fired:
+            return stmts
+    return stmts
+
+
 def structure(stmts: List[S]) -> List[S]:
     for _ in range(200):
         refs = label_refs(stmts)
@@ -3707,7 +4469,8 @@ def scope_locals(lf, stmts: List[S]) -> None:
     after shortening: a backward edge may now enter from outside too.
     """
     refs = label_refs(stmts)
-    objects = {name for name, o in lf.eh_local.items() if o.get("built") and not o.get("by_value")}
+    objects = {o.get("varname", key) for key, o in lf.eh_local.items()
+               if o.get("built") and not o.get("by_value")}
     lf.plain_locals = set()
 
     def visit(ss, live):
@@ -3719,14 +4482,21 @@ def scope_locals(lf, stmts: List[S]) -> None:
                         lf.plain_locals.add(e.name)
                     if isinstance(e, Call) and e.obj is not None:
                         name = lf.eh_local_name(e.obj)
-                        if name in objects and name not in live:
-                            lf.plain_locals.add(name)
+                        if name:
+                            slot = lf.eh_local[name].get("varname", name)
+                            if slot in objects and slot not in live:
+                                lf.plain_locals.add(slot)
             if isinstance(st, SBlock):
                 visit(st.body, live)
                 visit(st.other, live)
             if not isinstance(st, SCtor):
                 continue
             end = len(ss)
+            if getattr(lf, "eh_slot_reuse", False):
+                # A later declaration reusing this slot needs a sibling scope. Check incoming
+                # jumps against that boundary too, before deciding which statements to enclose.
+                end = next((j for j in range(i + 1, end) if isinstance(ss[j], SCtor)
+                            and ss[j].name == st.name), end)
             while True:
                 inside = label_refs(ss[i:end])
                 stop = next((j for j in range(i + 1, end)
@@ -3743,15 +4513,17 @@ def scope_locals(lf, stmts: List[S]) -> None:
                 ss[i:end] = [block]
                 visit(block.body, live)
             else:
-                live.add(next(name for name, o in lf.eh_local.items() if o is st.obj))
+                live.add(st.obj.get("varname", st.name))
 
     visit(stmts, set())
     for name in (objects & lf.local_direct) - lf.plain_locals:
         # Access at offset zero of a live object reads its first field, not
         # the whole class. An access before construction means slot reuse.
-        t = lf.eh_types[lf.eh_local[name]["type"]]
-        if lf.locals[name] == "int" and not t.get("inner"):
-            t["first_word"] = True
+        types = [lf.eh_types[o["type"]] for key, o in lf.eh_local.items()
+                 if o.get("varname", key) == name and o.get("built") and not o.get("by_value")]
+        if lf.locals[name] == "int" and all(not t.get("inner") for t in types):
+            for t in types:
+                t["first_word"] = True
         else:
             lf.plain_locals.add(name)
 
@@ -3759,6 +4531,8 @@ def scope_locals(lf, stmts: List[S]) -> None:
 def eh_object(lf, name: str) -> Optional[dict]:
     """The exception frame's object a local is, once its constructor has been seen."""
     o = lf.eh_local.get(name)
+    if o and not o.get("built") and getattr(lf, "eh_slot_reuse", False):
+        return next((v for v in lf.eh_local.values() if v["varname"] == name and v.get("built")), None)
     return o if o and o.get("built") else None
 
 
@@ -3922,25 +4696,39 @@ def local_groups(lf) -> Dict[str, Tuple[str, int]]:
     """{local: (array element text, count)}: a local whose address is taken, with the locals right above it
     (whose addresses are not) read or written one by one, is one object in the source: a vector the callee
     fills (`Vec3 v; Get(&v); Use(v.x, v.y, v.z)`). Kept as separate ints, the compiler puts the ones it can in
-    registers and the frame comes out smaller. Written as `int local_C[3]` and `local_C[1]`, it stays whole."""
+    registers and the frame comes out smaller. Written as `int local_C[3]` and `local_C[1]`, it stays whole.
+    The frame-layout reading includes holes between members, stopping at the last touched one."""
     slots = {int(n[6:], 16): n for n in lf.locals if re.fullmatch(r"local_[0-9A-F]+", n)}
+    span = getattr(lf, "frame_layout", False)
+    if span:
+        top = lf.frame_top or 0
+        indexed = {-s for s in lf.indexed_slots}
+        offsets = sorted(slots.keys() | indexed, reverse=True)
     out: Dict[str, Tuple[str, int]] = {}
     for n in sorted(lf.local_addr):
         if n not in lf.locals or not re.fullmatch(r"local_[0-9A-F]+", n) or eh_object(lf, n):
             continue
         off = int(n[6:], 16)
-        members = [n]
-        o = off - 4
-        while o > 0 and o in slots and slots[o] not in lf.local_addr and slots[o] not in out:
-            members.append(slots[o])
-            o -= 4
+        members = {n: 0}
+        # Walk known offsets rather than every word of a potentially large buffer.
+        for o in (offsets if span else range(off - 4, 0, -4)):
+            if span:
+                if o >= off:
+                    continue
+                if o <= top or o in indexed or (off - o) % 4:
+                    break
+            m = slots.get(o)
+            if m is None or m in lf.local_addr or m in out or (span and eh_object(lf, m)):
+                break
+            members[m] = (off - o) // 4
         if len(members) < 2:
             continue
         kinds = {lf.locals[m] for m in members}
         if len(kinds) != 1 or next(iter(kinds)) not in ("int", "float"):
             continue
-        for i, m in enumerate(members):
-            out[m] = (f"{n}[{i}]", len(members))
+        count = max(members.values()) + 1
+        for m, i in members.items():
+            out[m] = (f"{n}[{i}]", count)
     return out
 
 
@@ -3949,13 +4737,17 @@ def local_arrays(lf) -> Dict[str, int]:
     above them up to the next local or the top of the frame: a buffer (`char buf[32]`), not an int. Declared
     as an int, the frame comes out smaller and every offset in it differs."""
     slots = sorted(int(n[6:], 16) for n in lf.locals if re.fullmatch(r"local_[0-9A-F]+", n))
+    top = 0
+    if getattr(lf, "frame_layout", False):
+        top = lf.frame_top or 0
+        slots.extend(-s for s in lf.indexed_slots)
     out: Dict[str, int] = {}
     for n in lf.local_addr - lf.local_direct:
         if not re.fullmatch(r"local_[0-9A-F]+", n) or eh_object(lf, n):
             continue
         off = int(n[6:], 16)                  # the local sits at -off
         above = [o for o in slots if o < off]
-        room = off - (max(above) if above else 0)
+        room = off - max([top] + above)
         if room > 4:
             out[n] = room
     return out
@@ -4476,6 +5268,31 @@ def render_thunk(symbol: str, va_label: str, va: int, n: int, back: int, dest: i
     return "\n".join(lines) + "\n"
 
 
+def _select_static_method(cpp: str, symbol: str) -> str:
+    """Static initializers can add helper functions to a named virtual method's object file."""
+    if "// verify:" in cpp or not re.fullmatch(r"(?:[A-Za-z_]\w*::)+vfunc_\d+", symbol or ""):
+        return cpp
+    if symbol + "(" not in cpp:
+        return cpp
+    # Use the exact MSVC member fragment, as for methods named by the class map.
+    fragment = "?" + "@".join(reversed(symbol.split("::"))) + "@@"
+    return f"// verify: python portal/verify.py x --match '{fragment}'\n" + cpp
+
+
+def _expression_readings(disasm: Sequence[str]):
+    """Cheap necessary conditions before attempting another full lift (issue #435 section 3.7)."""
+    ops = [ln.partition("|")[2].strip().partition(" ")[0] for ln in disasm]
+    branches = set(ops)
+    if branches.intersection(("add", "sub", "inc", "dec", "lea")):
+        yield "reg_update"
+    if "jb" in branches and "je" in branches:
+        yield "loopcounter"
+    if {"jmp", "jne"} <= branches:
+        yield "zero_arm"
+    if ops.count("and") >= 2 and "jne" in branches:
+        yield "int64test"
+
+
 def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Sequence[str], relocs=None) -> List[str]:
     """The starter code and the other readings of the same instructions, for a tool that can compile
     each and keep the one that matches. Today the second reading differs in whether the function
@@ -4485,20 +5302,23 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
     readings that look up the functions it calls: one already matched says in its verified C++ how many
     arguments it takes and whether it is a member function (callee_shape)."""
     out: List[str] = []
-    for flip, pass_this in ((False, False), (True, False), (False, True)):
+    eh_hints: Set[str] = set()
+
+    def add_reading(**options) -> None:
+        """An unsupported optional lift must not discard the other candidates."""
         try:
-            code = synthesize(symbol, va_label, target, disasm, relocs, flip_value=flip, pass_this=pass_this)
+            code = synthesize(symbol, va_label, target, disasm, relocs, **options)
         except Exception:
-            continue
+            return
         if code not in out:
             out.append(code)
-    for flip in (False, True):          # what the functions it calls are known to be, where they are matched
-        try:
-            code = synthesize(symbol, va_label, target, disasm, relocs, flip_value=flip, use_shapes=True)
-        except Exception:
-            continue
-        if code not in out:
-            out.append(code)
+
+    ordinary = ({}, {"flip_value": True}, {"pass_this": True})
+    with_shapes = ({"use_shapes": True}, {"use_shapes": True, "flip_value": True})
+    for kw in ordinary:
+        add_reading(_eh_hints=eh_hints, **kw)
+    for kw in with_shapes:
+        add_reading(**kw)
     if out and re.search(r"^Class_\w+::Class_\w+\(|^\w+::\w+\(.*\)\n(?:    : .*\n)?\{", out[0], re.M) \
             and "exception frame" in out[0]:
         k = 1
@@ -4528,6 +5348,9 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
                     out.append(code)
             except Exception:
                 pass
+    for reading in _expression_readings(disasm):
+        for kw in (ordinary[:2] if reading == "reg_update" else ordinary):
+            add_reading(**{reading: True}, **kw)
     if out and "    switch (" in out[0]:
         try:                                # the switch with its cases as gotos, as before
             code = synthesize(symbol, va_label, target, disasm, relocs, switch_goto=True)
@@ -4550,8 +5373,10 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
             multi = static_locals_general(out[0], _game)
         except Exception:
             multi = out[0]
-        if multi != out[0] and multi not in out:
-            out.append(multi)
+        if multi != out[0]:
+            multi = _select_static_method(multi, symbol)
+            if multi not in out:
+                out.append(multi)
         for base in list(out):
             try:
                 floated = float_static_reading(base)
@@ -4570,6 +5395,10 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
             freed = delete_reading(base, key)
             if freed and freed not in out:
                 out.append(freed)
+        for base in list(out[:2]):          # float globals holding a common literal, written as the literal
+            lit = float_literals(base, key)
+            if lit and lit not in out:
+                out.append(lit)
         for base in list(out[:2]):          # a member passed on, read through the class's inline getter
             got = getter_reading(base)
             if got and got not in out:
@@ -4577,6 +5406,36 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
         vector = vector_return_reading(out[0], disasm)
         if vector and vector not in out:
             out.append(vector)
+        # Keep the raw call as the default, even if a class declaration is plausible.
+        if "sub_007027CC" in out[0] or "RTDynamicCast" in out[0]:
+            start = len(out)
+            for kw in ordinary + with_shapes:
+                add_reading(dynamic_casts=True, **kw)
+            # The lookup feeding the cast can itself be an inline getter (0x004FAEC0).
+            for base in out[start:start + 2]:
+                got = getter_reading(base)
+                if got and got not in out:
+                    out.append(got)
+        # Only repeat the lift where the first pass saw competing object lifetimes
+        # or a clean-up that included kept pushes. Try both on a shared slot.
+        if eh_hints and "exception frame" in out[0]:
+            for reuse, depth in ((True, False), (False, True), (True, True)):
+                if (reuse and "slots" not in eh_hints) or (depth and "depth" not in eh_hints):
+                    continue
+                for kw in ({}, {"real_ctors": True}, {"flip_value": True}):
+                    add_reading(eh_slot_reuse=reuse, eh_depth_fix=depth, **kw)
+        # Keep the original contiguous locals and stack treatment first. Only try each extra
+        # reading when it can change something, and avoid taking a product of both options.
+        stack_options = []
+        if "&local_" in out[0]:
+            stack_options.append({"frame_layout": True})
+        if any("| sub esp," in line for line in disasm) and any(
+                line.endswith("| push esp") or (line.endswith(", esp") and not line.endswith("| mov ebp, esp"))
+                for line in disasm):
+            stack_options.append({"temp_esp": True})
+        for kw in stack_options:
+            for flip in (False, True):
+                add_reading(flip_value=flip, **kw)
     return out
 
 
@@ -4702,6 +5561,37 @@ def getter_reading(cpp: str) -> Optional[str]:
     return head + sep + body
 
 
+_FLOAT32_LITERALS = {struct.unpack("<f", struct.pack("<f", v))[0] for v in (0.3, 1.0, 5.0, 25.0, 30.0)}
+
+
+def float_literals(cpp: str, game: str) -> Optional[str]:
+    """The same code with a float global whose .rdata value is one of the common literals
+    (0.3f, 1.0f, 5.0f, 25.0f, 30.0f) written as the literal instead of DAT_<address>: that is
+    how the source wrote it, and the compiler then loads the constant instead of the global
+    (issue #435 3.7; 0x0062FFD0 goes 224 to 263/263). Only globals declared float are touched,
+    and only when the game's own bytes hold exactly one of those values."""
+    if game != "pc" or 'extern "C" float DAT_' not in cpp:
+        return None
+    changed = cpp
+    for name in re.findall(r'^extern "C" float (DAT_[0-9A-F]{8});$', cpp, re.M):
+        va = int(name[4:], 16)
+        raw = game_bytes(game, va, 4)
+        img = _IMAGES.get(game)
+        section = img.section_of(va) if img is not None else None
+        if not section or section.name != ".rdata" or section.chars & 0x80000000 or not raw or len(raw) != 4:
+            continue
+        v = struct.unpack("<f", raw)[0]
+        if v not in _FLOAT32_LITERALS:
+            continue
+        # Only a right operand in the starter's arithmetic spelling. Never substitute
+        # a store destination, increment, address, or reference argument.
+        read = rf"(?<=[+*/-] ){name}(?=\s*(?:[;),]|[+*/-] ))"
+        lit = f"{v:g}"
+        lit = (lit if "." in lit else lit + ".0") + "f"
+        changed = re.sub(read, lit, changed)
+    return changed if changed != cpp else None
+
+
 def delete_reading(cpp: str, game: str) -> Optional[str]:
     """The same code with each plain call to the game's operator delete written as a delete-expression:
     `sub_0043CE70(m_Field6C);` becomes `delete (char*)(m_Field6C);`. Both call the same function, but the
@@ -4817,7 +5707,12 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
                flip_value: bool = False, pass_this: bool = False, switch_goto: bool = False,
                ctor_inits: bool = False, base_stores: bool = False, real_ctors: bool = False,
                use_shapes: bool = False, eh_member_decl: bool = False,
-               eh_inline_ctor: bool = False) -> str:
+               eh_inline_ctor: bool = False, dynamic_casts: bool = False,
+               eh_slot_reuse: bool = False, eh_depth_fix: bool = False,
+               reg_update: bool = False, loopcounter: bool = False,
+               zero_arm: bool = False, int64test: bool = False,
+               frame_layout: bool = False, temp_esp: bool = False,
+               _eh_hints: Optional[Set[str]] = None) -> str:
     m = re.search(r"0x([0-9A-Fa-f]+)", va_label or "")
     va = int(m.group(1), 16) if m else None
     thunk = adjustor_thunk(target, va)
@@ -4842,10 +5737,20 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
         lf.base_stores = base_stores
         lf.real_ctors = real_ctors
         lf.use_shapes = use_shapes
+        lf.reg_update = reg_update
+        lf.loopcounter = loopcounter
+        lf.zeroarm = zero_arm
+        lf.int64test = int64test
         lf.eh_member_decl = eh_member_decl
         lf.eh_inline_ctor = eh_inline_ctor
+        lf.dynamic_casts = dynamic_casts
+        lf.frame_layout = frame_layout
+        lf.temp_esp = temp_esp
         lf.game = game
         lf.eh = eh_frame_for(lf.game, va)
+        lf.eh_slot_reuse = eh_slot_reuse
+        lf.eh_depth_fix = eh_depth_fix
+        lf.eh_hints = _eh_hints if lf.eh else None
         lf.has_vptr = lf.own_slot is not None
         lf.byte_ret = any(x.mn == "mov" and x.ops and isinstance(x.ops[0], Reg) and x.ops[0].name == "al" for x in insns)
         lf.ret_width = result_width(insns)
@@ -5535,6 +6440,8 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
     lf.finish_eh_inline_ctors()
     forward_float_returns(lf)
     inline_temps(stmts)
+    if getattr(lf, "int64test", False):
+        stmts = lf.stmts = fold_int64_zero(stmts)
 
     def note_whole(ss):
         for st in ss:
@@ -5559,6 +6466,10 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
         recursive = own_calls.get(names["meth"])
         if recursive and recursive.used:
             rt = recursive.ret
+    if getattr(lf, "loopcounter", False):
+        stmts = fold_loopcounter(stmts, lf)
+    if getattr(lf, "zeroarm", False):
+        stmts = fold_zeroarm(stmts, lf)
     stmts = structure(stmts)
     if not getattr(lf, "switch_goto", False):
         stmts = switch_bodies(stmts)
@@ -5643,6 +6554,7 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
                         and lf.eh_types[n].get("inline_body") is None),
                        key=lambda n: (bool(lf.eh_types[n].get("inner")), n)):
         out += eh_class_decl(lf, name, lf.eh_types[name]) + [""]
+    out += dyn_cast_decls(lf)
     # extern "C" globals and functions
     ext: List[str] = []
     for sym in sorted(lf.globals):
@@ -6225,6 +7137,41 @@ def struct_decl(lf: Lifter, name: str, st: dict) -> List[str]:
     return lines
 
 
+def dyn_cast_decls(lf: Lifter) -> List[str]:
+    """The classes a dynamic_cast needs, from the type descriptors its pushes named: the source class
+    with a vtable (a virtual destructor is enough) and each target declared from it, as in the matched
+    casts (`class TapeTrack : public ScriptObject`); bases first, each in its own namespace."""
+    types = getattr(lf, "dyn_types", {}) or {}
+    out: List[str] = []
+    done: Set[str] = set()
+    pending = list(types.items())
+    while pending:
+        progressed = False
+        for q, base in list(pending):
+            if base is not None and base in types and base not in done:
+                continue
+            parts = q.split("::")
+            ns, leaf = parts[:-1], parts[-1]
+            if base is not None and base in types:
+                bparts = base.split("::")
+                spec = bparts[-1] if bparts[:-1] == ns else base
+                header = f"class {leaf} : public {spec}"
+                body = ["{", "};"]
+            else:
+                header = f"class {leaf}"
+                body = ["{", "public:", f"    virtual ~{leaf}();", "};"]
+            lines = [header] + body
+            if ns:
+                lines = [" ".join(f"namespace {p} {{" for p in ns)] + lines + [" ".join("}" for _ in ns)]
+            out += lines + [""]
+            done.add(q)
+            pending.remove((q, base))
+            progressed = True
+        if not progressed:                     # unreachable: _dyn_cast refuses a cycle
+            break
+    return out
+
+
 def render_body(lf: Lifter, stmts: List[S], rt: str) -> List[str]:
     lines: List[str] = []
     decl_types: Dict[str, List[str]] = {}
@@ -6348,6 +7295,10 @@ def render_body(lf: Lifter, stmts: List[S], rt: str) -> List[str]:
                     lines.append(f"{ind[:-4]}default:")
                 for v in s.values or []:
                     lines.append(f"{ind[:-4]}case {v}:")
+            elif isinstance(s, SFor):
+                lines.append(f"{ind}for ({s.counter} = 0; {s.cond.r(lf)}; {s.counter}++) {{")
+                emit(s.body, ind + "    ", False)
+                lines.append(f"{ind}}}")
             elif isinstance(s, SBlock) and s.kind == "scope":
                 lines.append(ind + "{")
                 emit(s.body, ind + "    ", False)
