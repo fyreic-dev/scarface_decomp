@@ -5,8 +5,43 @@
   <link href="https://scarface-decomp.pages.dev/feed.xml" rel="self"/>
   <link href="https://scarface-decomp.pages.dev/"/>
   <id>tag:scarface-decomp.pages.dev,2026:matches</id>
-  <updated>2026-12-16T16:08:01Z</updated>
+  <updated>2026-12-16T17:27:12Z</updated>
   <author><name>Scarface decomp contributors</name></author>
+  <entry>
+    <title>sub_00653560 (PC, 2695 bytes) by fyreic</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00653560"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00653560</id>
+    <updated>2026-12-16T17:27:12Z</updated>
+    <summary>Takes a renderer object's two ID numbers and returns 1, 2 or 3, sometimes clearing a display flag. 0x00653560 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_005F5160 (PC, 3645 bytes) by fyreic</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005F5160"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005F5160</id>
+    <updated>2026-12-16T17:27:05Z</updated>
+    <summary>Spawns the waiting roadblock type at an intersection corner: two patrol cars and cops, a spike-belt car and a cop, or a DEA van with four SWAT officers. 0x005F5160 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_005EA010 (PC, 2407 bytes) by fyreic</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005EA010"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005EA010</id>
+    <updated>2026-12-16T17:26:51Z</updated>
+    <summary>Creates and configures a state-prop template from its registered parameters, including physics, model, explosion and plugin settings, and returns the child obje 0x005EA010 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_0057E310 (PC, 4574 bytes) by fyreic</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0057E310"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0057E310</id>
+    <updated>2026-12-16T17:26:39Z</updated>
+    <summary>Reads a character's cached action-map button states and analog controls into the character's input fields. 0x0057E310 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>renderer::Display_List::vfunc_09 (PC, 2697 bytes) by fyreic</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0045E680"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0045E680</id>
+    <updated>2026-12-16T17:22:55Z</updated>
+    <summary>Runs one frame of the display list renderer: sets render states, submits the scene passes, and updates the smoothed frame time. 0x0045E680 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
   <entry>
     <title>sub_006F3E30 (PC, 181 bytes) by dnb4ever</title>
     <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006F3E30"/>
@@ -321,40 +356,5 @@
     <id>tag:scarface-decomp.pages.dev,2026:pc:0x005A0630</id>
     <updated>2026-12-16T16:07:56Z</updated>
     <summary>If the state is one, resets it to zero and applies fixed colors and coordinates to the referenced objects. 0x005A0630 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>ExoticsHUD2::vfunc_54 (PC, 209 bytes) by dnb4ever</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0059E4F0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0059E4F0</id>
-    <updated>2026-12-16T16:07:56Z</updated>
-    <summary>When enabled, updates child objects, sets a manager mode from a flag, and conditionally selects a target of 75 or 255 from parsed text. 0x0059E4F0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00588370 (PC, 220 bytes) by dnb4ever</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00588370"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00588370</id>
-    <updated>2026-12-16T16:07:55Z</updated>
-    <summary>Parses an amount, sends a mode-eight event, or changes link state for negative amounts or positive amounts reaching the linked value. 0x00588370 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>RageState::vfunc_08 (PC, 732 bytes) by dnb4ever</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00586BF0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00586BF0</id>
-    <updated>2026-12-16T16:07:55Z</updated>
-    <summary>Advances an input-driven state machine with hold timers, threshold notifications and timed transitions, then updates a handler and scalar. 0x00586BF0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00571F50 (PC, 224 bytes) by dnb4ever</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00571F50"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00571F50</id>
-    <updated>2026-12-16T16:07:55Z</updated>
-    <summary>Returns a linked-value check after resetting a field, stores a shared handle on success, and flags objects other than the global object. 0x00571F50 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00564DA0 (PC, 355 bytes) by dnb4ever</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00564DA0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00564DA0</id>
-    <updated>2026-12-16T16:07:55Z</updated>
-    <summary>Sets a flag and updates heading and elevation offsets toward an aim position using two direction refinements and angular adjustments. 0x00564DA0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
 </feed>

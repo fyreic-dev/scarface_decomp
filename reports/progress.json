@@ -1,14 +1,14 @@
 {
   "schema": "scarface_progress_v1",
-  "updated_at": "2026-12-16 16:08:01",
+  "updated_at": "2026-12-16 17:27:12",
   "compiler": "Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86",
   "verified": {
-    "pc": 22220,
+    "pc": 22225,
     "xb": 13803,
     "proto": 12758,
     "ps2": 3793,
-    "total": 36023,
-    "bytes": 2819223,
+    "total": 36028,
+    "bytes": 2835241,
     "ps2_bytes": 36032,
     "stubs": 2230
   },
@@ -21,10 +21,10 @@
   },
   "source": {
     "member_functions": {
-      "pc": 6560,
+      "pc": 6561,
       "xb": 4996,
       "proto": 4794,
-      "total": 11556
+      "total": 11557
     },
     "shared_class": {
       "pc": 159,
@@ -40,13 +40,13 @@
     }
   },
   "described": {
-    "pc": 9451,
+    "pc": 9456,
     "xb": 4056,
     "proto": 2121,
     "ps2": 0,
-    "total": 13507,
+    "total": 13512,
     "how": {
-      "human": 5645,
+      "human": 5650,
       "read": 4524,
       "bound": 0,
       "shape": 2032,
@@ -58,13 +58,13 @@
     "10-19 B": 4288,
     "20-39 B": 10627,
     "40-79 B": 8043,
-    "80+ B": 9408
+    "80+ B": 9413
   },
   "contributors": {
     "RRutherrfordd (Founder)": 39920,
     "NoahBPeterson": 6198,
     "dnb4ever": 6011,
-    "fyreic": 166,
+    "fyreic": 171,
     "xRostro": 157,
     "lemiur": 122
   },
@@ -72,33 +72,33 @@
     "RRutherrfordd (Founder)": 2020009,
     "dnb4ever": 1024448,
     "NoahBPeterson": 272592,
-    "fyreic": 23971,
+    "fyreic": 39989,
     "xRostro": 22567,
     "lemiur": 6700
   },
   "unattributed": 0,
   "queue": {
-    "pc": 1599,
+    "pc": 1594,
     "xb": 0,
     "proto": 0,
     "ps2": 0,
-    "total": 1599,
+    "total": 1594,
     "tiers": {
       "TIER_1_QUICK": 5,
       "TIER_2_SMALL": 7,
       "TIER_3_MEDIUM": 31,
-      "TIER_4_LARGE": 1556
+      "TIER_4_LARGE": 1551
     },
-    "bytes": 967374,
+    "bytes": 951356,
     "stubs": 0
   },
   "good_first": [],
   "pc_game": {
-    "verified": 22220,
+    "verified": 22225,
     "functions": 23819,
-    "verified_bytes": 2124196,
+    "verified_bytes": 2140214,
     "bytes": 3091570,
-    "described": 9451,
+    "described": 9456,
     "readable": 226
   },
   "archived": {

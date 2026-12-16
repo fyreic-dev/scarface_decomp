@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (15660 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (15664 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 15,660 of 16,952 functions matched (92.38%). NOT COMPLETE YET.
-// The 1,292 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 15,664 of 16,952 functions matched (92.40%). NOT COMPLETE YET.
+// The 1,288 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -343018,6 +343018,305 @@ float Class_0057E2F0::sub_0057E2F0() {
 }
 
 // ============================================================================
+// [VERIFIED] sub_0057E310 (0x0057E310, 4574 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Reads a character's cached action-map button states and analog controls into the character's input fields.
+// ============================================================================
+// bin: pc
+// va: 0x0057E310
+// tool: GPT-6.3 Astra
+// what: Reads a character's cached action-map button states and analog controls into the character's input fields.
+extern "C" unsigned int __cdecl sub_006DC190(const char* text, unsigned int start) throw(...);
+extern "C" float DAT_0073C564;
+extern "C" char DAT_007492CC[];
+extern "C" char DAT_007492C4[];
+extern "C" char DAT_007492B8[];
+extern "C" char DAT_007492A8[];
+extern "C" char DAT_007492A0[];
+extern "C" char DAT_00746D88[];
+extern "C" char DAT_0073C654[];
+extern "C" char DAT_0073B0F4[];
+extern "C" char DAT_00749290[];
+extern "C" char DAT_00749284[];
+extern "C" char DAT_00749278[];
+extern "C" char DAT_0074926C[];
+extern "C" char DAT_00749260[];
+extern "C" char DAT_00749258[];
+extern "C" char DAT_00749244[];
+extern "C" char DAT_00749234[];
+extern "C" char DAT_0074922C[];
+extern "C" char DAT_00749224[];
+extern "C" char DAT_0074921C[];
+extern "C" char DAT_00749214[];
+extern "C" char DAT_0074920C[];
+extern "C" char DAT_00749200[];
+extern "C" char DAT_007491F4[];
+extern "C" char DAT_007491EC[];
+extern "C" char DAT_007491E4[];
+extern "C" char DAT_007491DC[];
+extern "C" char DAT_0073C610[];
+extern "C" char DAT_0073C624[];
+extern "C" char DAT_00746DC8[];
+extern "C" char DAT_00746DB4[];
+extern "C" char DAT_00746E50[];
+extern "C" char DAT_00746E3C[];
+extern "C" char DAT_00746E28[];
+extern "C" char DAT_00746E14[];
+extern "C" char DAT_0073C5F0[];
+extern "C" char DAT_0073C600[];
+extern "C" char DAT_00746E04[];
+extern "C" char DAT_00746DF4[];
+extern "C" char DAT_00746DDC[];
+extern "C" char DAT_00746DE8[];
+extern "C" char DAT_007491D0[];
+static unsigned char DAT_007CF781;
+static unsigned char DAT_007CF780;
+static unsigned char DAT_007CF77F;
+static unsigned char DAT_007CF77E;
+static unsigned char DAT_007CF77D;
+static unsigned char DAT_007CF77C;
+static unsigned char DAT_007CF77B;
+static unsigned char DAT_007CF77A;
+static unsigned char DAT_007CF779;
+static unsigned char DAT_007CF778;
+static unsigned char DAT_007CF777;
+static unsigned char DAT_007CF776;
+static unsigned char DAT_007CF775;
+static unsigned char DAT_007CF774;
+static unsigned char DAT_007CF773;
+static unsigned char DAT_007CF772;
+static unsigned char DAT_007CF771;
+static unsigned char DAT_007CF770;
+static unsigned char DAT_007CF76F;
+static unsigned char DAT_007CF76E;
+static unsigned char DAT_007CF76D;
+static unsigned char DAT_007CF76C;
+static unsigned char DAT_007CF76B;
+static unsigned char DAT_007CF76A;
+static unsigned char DAT_007CF769;
+static unsigned char DAT_007CF768;
+static unsigned char DAT_007CF767;
+static unsigned char DAT_007CF766;
+static unsigned char DAT_007CF765;
+static unsigned char DAT_007CF764;
+static unsigned char DAT_007CF763;
+static unsigned char DAT_007CF762;
+static unsigned char DAT_007CF761;
+static unsigned char DAT_007CF760;
+static unsigned char DAT_007CF75F;
+static unsigned char DAT_007CF75E;
+static unsigned char DAT_007CF75D;
+static unsigned char DAT_007CF75C;
+static unsigned char DAT_007CF75B;
+static unsigned char DAT_007CF75A;
+static unsigned char DAT_007CF759;
+
+class ActionMap
+{
+public:
+    unsigned char sub_0042C500(unsigned int hash);
+    int sub_0042C540(unsigned char index);
+    float sub_0042C580(unsigned char index);
+};
+
+extern "C" ActionMap* DAT_00825DA8;
+
+inline float absf_0057E310(float x)
+{
+    *(unsigned int*)&x &= 0x7FFFFFFF;
+    return x;
+}
+
+inline float ReadControl_0057E310(ActionMap* map, unsigned char index)
+{
+    if (index >= 0xFF) goto zero;
+    {
+        float value = map->sub_0042C580(index);
+        if (value == DAT_0073C564) goto zero;
+        return value;
+    }
+zero:
+    return 0.0f;
+}
+
+class Class_0057E310
+{
+public:
+    void sub_0057E150();
+    void sub_0057E310(ActionMap* map);
+    float m_Field00;
+    float m_Field04;
+    float m_Field08;
+    float m_Field0C;
+    char m_pad10[0x2];
+    unsigned short m_Field12;
+    unsigned short m_Field14;
+    unsigned short m_Field16;
+    unsigned short m_Field18;
+    unsigned short m_Field1A;
+    unsigned short m_Field1C;
+    unsigned short m_Field1E;
+    unsigned short m_Field20;
+    unsigned short m_Field22;
+    unsigned short m_Field24;
+    char m_pad26[0x4];
+    unsigned short m_Field2A;
+    unsigned short m_Field2C;
+    unsigned short m_Field2E;
+    unsigned short m_Field30;
+    unsigned short m_Field32;
+    unsigned short m_Field34;
+    unsigned short m_Field36;
+    unsigned short m_Field38;
+    unsigned short m_Field3A;
+    unsigned short m_Field3C;
+    unsigned short m_Field3E;
+    unsigned short m_Field40;
+    unsigned short m_Field42;
+    unsigned short m_Field44;
+    unsigned short m_Field46;
+    unsigned short m_Field48;
+};
+
+void Class_0057E310::sub_0057E310(ActionMap* map)
+{
+    static unsigned int sHash0 = sub_006DC190(DAT_007492CC, 0);
+    static unsigned int sHash1 = sub_006DC190(DAT_007492C4, 0);
+    static unsigned int sHash2 = sub_006DC190(DAT_007492B8, 0);
+    static unsigned int sHash3 = sub_006DC190(DAT_007492A8, 0);
+    static unsigned int sHash4 = sub_006DC190(DAT_007492A0, 0);
+    static unsigned int sHash5 = sub_006DC190(DAT_00746D88, 0);
+    static unsigned int sHash6 = sub_006DC190(DAT_0073C654, 0);
+    static unsigned int sHash7 = sub_006DC190(DAT_0073B0F4, 0);
+    static unsigned int sHash8 = sub_006DC190(DAT_00749290, 0);
+    static unsigned int sHash9 = sub_006DC190(DAT_00749284, 0);
+    static unsigned int sHash10 = sub_006DC190(DAT_00749278, 0);
+    static unsigned int sHash11 = sub_006DC190(DAT_0074926C, 0);
+    static unsigned int sHash12 = sub_006DC190(DAT_00749260, 0);
+    static unsigned int sHash13 = sub_006DC190(DAT_00749258, 0);
+    static unsigned int sHash14 = sub_006DC190(DAT_00749244, 0);
+    static unsigned int sHash15 = sub_006DC190(DAT_00749234, 0);
+    static unsigned int sHash16 = sub_006DC190(DAT_0074922C, 0);
+    static unsigned int sHash17 = sub_006DC190(DAT_00749224, 0);
+    static unsigned int sHash18 = sub_006DC190(DAT_0074921C, 0);
+    static unsigned int sHash19 = sub_006DC190(DAT_00749214, 0);
+    static unsigned int sHash20 = sub_006DC190(DAT_0074920C, 0);
+    static unsigned int sHash21 = sub_006DC190(DAT_00749200, 0);
+    static unsigned int sHash22 = sub_006DC190(DAT_007491F4, 0);
+    static unsigned int sHash23 = sub_006DC190(DAT_007491EC, 0);
+    static unsigned int sHash24 = sub_006DC190(DAT_007491E4, 0);
+    static unsigned int sHash25 = sub_006DC190(DAT_007491DC, 0);
+    static unsigned int sHash26 = sub_006DC190(DAT_0073C610, 0);
+    static unsigned int sHash27 = sub_006DC190(DAT_0073C624, 0);
+    static unsigned int sHash28 = sub_006DC190(DAT_00746DC8, 0);
+    static unsigned int sHash29 = sub_006DC190(DAT_00746DB4, 0);
+    static unsigned int sHash30 = sub_006DC190(DAT_00746E50, 0);
+    static unsigned int sHash31 = sub_006DC190(DAT_00746E3C, 0);
+    static unsigned int sHash32 = sub_006DC190(DAT_00746E28, 0);
+    static unsigned int sHash33 = sub_006DC190(DAT_00746E14, 0);
+    static unsigned int sHash34 = sub_006DC190(DAT_0073C5F0, 0);
+    static unsigned int sHash35 = sub_006DC190(DAT_0073C600, 0);
+    static unsigned int sHash36 = sub_006DC190(DAT_00746E04, 0);
+    static unsigned int sHash37 = sub_006DC190(DAT_00746DF4, 0);
+    static unsigned int sHash38 = sub_006DC190(DAT_00746DDC, 0);
+    static unsigned int sHash39 = sub_006DC190(DAT_00746DE8, 0);
+    static unsigned int sHash40 = sub_006DC190(DAT_007491D0, 0);
+    if (map != 0) {
+        if (DAT_00825DA8 != map) {
+            sub_0057E150();
+            DAT_00825DA8 = map;
+            DAT_007CF781 = map->sub_0042C500(sHash0);
+            DAT_007CF780 = map->sub_0042C500(sHash1);
+            DAT_007CF77F = map->sub_0042C500(sHash2);
+            DAT_007CF77E = map->sub_0042C500(sHash3);
+            DAT_007CF77D = map->sub_0042C500(sHash4);
+            DAT_007CF77C = map->sub_0042C500(sHash5);
+            DAT_007CF77B = map->sub_0042C500(sHash6);
+            DAT_007CF77A = map->sub_0042C500(sHash7);
+            DAT_007CF779 = map->sub_0042C500(sHash8);
+            DAT_007CF778 = map->sub_0042C500(sHash9);
+            DAT_007CF777 = map->sub_0042C500(sHash10);
+            DAT_007CF776 = map->sub_0042C500(sHash11);
+            DAT_007CF775 = map->sub_0042C500(sHash12);
+            DAT_007CF774 = map->sub_0042C500(sHash13);
+            DAT_007CF773 = map->sub_0042C500(sHash14);
+            DAT_007CF772 = map->sub_0042C500(sHash15);
+            DAT_007CF771 = map->sub_0042C500(sHash16);
+            DAT_007CF770 = map->sub_0042C500(sHash17);
+            DAT_007CF76F = map->sub_0042C500(sHash18);
+            DAT_007CF76E = map->sub_0042C500(sHash19);
+            DAT_007CF76D = map->sub_0042C500(sHash20);
+            DAT_007CF76C = map->sub_0042C500(sHash21);
+            DAT_007CF76B = map->sub_0042C500(sHash22);
+            DAT_007CF76A = map->sub_0042C500(sHash23);
+            DAT_007CF769 = map->sub_0042C500(sHash24);
+            DAT_007CF768 = map->sub_0042C500(sHash25);
+            DAT_007CF767 = map->sub_0042C500(sHash26);
+            DAT_007CF766 = map->sub_0042C500(sHash27);
+            DAT_007CF765 = map->sub_0042C500(sHash28);
+            DAT_007CF764 = map->sub_0042C500(sHash29);
+            DAT_007CF763 = map->sub_0042C500(sHash30);
+            DAT_007CF762 = map->sub_0042C500(sHash31);
+            DAT_007CF761 = map->sub_0042C500(sHash32);
+            DAT_007CF760 = map->sub_0042C500(sHash33);
+            DAT_007CF75F = map->sub_0042C500(sHash34);
+            DAT_007CF75E = map->sub_0042C500(sHash35);
+            DAT_007CF75D = map->sub_0042C500(sHash36);
+            DAT_007CF75C = map->sub_0042C500(sHash37);
+            DAT_007CF75B = map->sub_0042C500(sHash38);
+            DAT_007CF75A = map->sub_0042C500(sHash39);
+            DAT_007CF759 = map->sub_0042C500(sHash40);
+            return;
+        }
+        m_Field20 = (DAT_007CF781 < 0xFF) ? map->sub_0042C540(DAT_007CF781) : 0;
+        m_Field22 = (DAT_007CF780 < 0xFF) ? map->sub_0042C540(DAT_007CF780) : 0;
+        m_Field24 = (DAT_007CF77F < 0xFF) ? map->sub_0042C540(DAT_007CF77F) : 0;
+        m_Field1A = (DAT_007CF77E < 0xFF) ? map->sub_0042C540(DAT_007CF77E) : 0;
+        m_Field12 = (DAT_007CF77D < 0xFF) ? map->sub_0042C540(DAT_007CF77D) : 0;
+        m_Field36 = (DAT_007CF77C < 0xFF) ? map->sub_0042C540(DAT_007CF77C) : 0;
+        m_Field18 = (DAT_007CF77B < 0xFF) ? map->sub_0042C540(DAT_007CF77B) : 0;
+        m_Field1C = (DAT_007CF77A < 0xFF) ? map->sub_0042C540(DAT_007CF77A) : 0;
+        m_Field1E = (DAT_007CF779 < 0xFF) ? map->sub_0042C540(DAT_007CF779) : 0;
+        m_Field30 = (DAT_007CF778 < 0xFF) ? map->sub_0042C540(DAT_007CF778) : 0;
+        m_Field2E = (DAT_007CF777 < 0xFF) ? map->sub_0042C540(DAT_007CF777) : 0;
+        m_Field2A = (DAT_007CF776 < 0xFF) ? map->sub_0042C540(DAT_007CF776) : 0;
+        m_Field2C = (DAT_007CF775 < 0xFF) ? map->sub_0042C540(DAT_007CF775) : 0;
+        m_Field14 = (DAT_007CF774 < 0xFF) ? map->sub_0042C540(DAT_007CF774) : 0;
+        m_Field16 = (DAT_007CF773 < 0xFF) ? map->sub_0042C540(DAT_007CF773) : 0;
+        m_Field38 = (DAT_007CF772 < 0xFF) ? map->sub_0042C540(DAT_007CF772) : 0;
+        m_Field3A = (DAT_007CF771 < 0xFF) ? map->sub_0042C540(DAT_007CF771) : 0;
+        m_Field32 = (DAT_007CF770 < 0xFF) ? map->sub_0042C540(DAT_007CF770) : 0;
+        m_Field34 = (DAT_007CF76F < 0xFF) ? map->sub_0042C540(DAT_007CF76F) : 0;
+        m_Field3C = (DAT_007CF76E < 0xFF) ? map->sub_0042C540(DAT_007CF76E) : 0;
+        m_Field3E = (DAT_007CF76D < 0xFF) ? map->sub_0042C540(DAT_007CF76D) : 0;
+        m_Field40 = (DAT_007CF76C < 0xFF) ? map->sub_0042C540(DAT_007CF76C) : 0;
+        m_Field42 = (DAT_007CF76B < 0xFF) ? map->sub_0042C540(DAT_007CF76B) : 0;
+        m_Field44 = (DAT_007CF76A < 0xFF) ? map->sub_0042C540(DAT_007CF76A) : 0;
+        m_Field46 = (DAT_007CF769 < 0xFF) ? map->sub_0042C540(DAT_007CF769) : 0;
+        m_Field48 = (DAT_007CF768 < 0xFF) ? map->sub_0042C540(DAT_007CF768) : 0;
+        m_Field00 = ReadControl_0057E310(map, DAT_007CF767) - ReadControl_0057E310(map, DAT_007CF766);
+        m_Field04 = ReadControl_0057E310(map, DAT_007CF765) - ReadControl_0057E310(map, DAT_007CF764);
+        m_Field08 = ReadControl_0057E310(map, DAT_007CF763) - ReadControl_0057E310(map, DAT_007CF762);
+        m_Field0C = ReadControl_0057E310(map, DAT_007CF761) - ReadControl_0057E310(map, DAT_007CF760);
+        float v34 = ReadControl_0057E310(map, DAT_007CF75F);
+        float v35 = ReadControl_0057E310(map, DAT_007CF75E);
+        float v36 = ReadControl_0057E310(map, DAT_007CF75D);
+        float v37 = ReadControl_0057E310(map, DAT_007CF75C);
+        float v38 = ReadControl_0057E310(map, DAT_007CF75A);
+        float v39 = ReadControl_0057E310(map, DAT_007CF75B);
+        if (absf_0057E310(v34) > absf_0057E310(m_Field00)) m_Field00 = v34;
+        if (absf_0057E310(v35) > absf_0057E310(m_Field04)) m_Field04 = v35;
+        if (absf_0057E310(v36) > absf_0057E310(m_Field08)) m_Field08 = v36;
+        if (absf_0057E310(v37) > absf_0057E310(m_Field0C)) m_Field0C = v37;
+        if (absf_0057E310(v38) > absf_0057E310(m_Field08)) m_Field08 = v38;
+        if (absf_0057E310(v39) > absf_0057E310(m_Field0C)) m_Field0C = v39;
+    } else {
+        sub_0057E150();
+        DAT_00825DA8 = 0;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_0057F4F0 (0x0057F4F0, 19 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -436608,6 +436907,661 @@ sub_0042A180(id)->sub_004AFA00(t*t);
 }
 
 // ============================================================================
+// [VERIFIED] sub_005EA010 (0x005EA010, 2407 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Creates and configures a state-prop template from its registered parameters, including physics, model, explosion and plugin settings, and returns the child obje
+// ============================================================================
+// bin: pc
+// va: 0x005EA010
+// what: Creates and configures a state-prop template from its registered parameters, including physics, model, explosion and plugin settings, and returns the child object.
+// tool: GPT-6.3 Astra
+
+// sub_005EA010 (PC 0x005EA010, 2407 bytes)
+
+#define _DLL
+#include <string.h>
+
+extern "C" __declspec(dllimport) void* __cdecl bsearch(const void* key, const void* base, unsigned int num, unsigned int width, int (__cdecl* compare)(const void*, const void*));
+
+extern "C" int __cdecl sub_0046A550(const void*, const void*);
+extern "C" int __cdecl sub_006DC190(const char* s, int seed);
+extern "C" float __cdecl sub_004C0880(const char* s);
+extern "C" void* __cdecl sub_0043CE20(int size, int heap);
+extern "C" void* __cdecl sub_0047E700(short id);
+extern "C" void* __cdecl sub_00465500(void* obj, int key);
+extern "C" bool __cdecl sub_005E9A90(void* obj, int a2, const char* a3, void* out);
+extern "C" void* __cdecl sub_00424390(void* obj, const char* name);
+extern "C" void* __cdecl sub_005E92A0(const char* name, int a2);
+extern "C" void* __cdecl sub_005E92D0(const char* name, int a2);
+extern "C" void* __cdecl sub_00587B30(const char* name, int a2);
+extern "C" void __cdecl sub_005E9CE0(void* child, void* obj);
+extern "C" void* __cdecl sub_00444540(const char* name, int a2);
+extern "C" void* __cdecl sub_007027CC(void* object, int offset, void* from, void* to, int isRef);
+extern "C" void __cdecl sub_005E97F0(void* child, void* obj);
+extern "C" int __cdecl sub_005E9770(void* child);
+
+extern "C" char DAT_0072F408[];
+extern "C" char DAT_0072F458[];
+extern "C" char DAT_0072F4C0[];
+extern "C" char DAT_0072F4D0[];
+extern "C" char DAT_00732F88[];
+extern "C" char DAT_0073BB58[];
+extern "C" char DAT_0073BB64[];
+extern "C" char DAT_0073BC60[];
+extern "C" float DAT_0073EADC;
+extern "C" float DAT_007644E4;
+extern "C" float DAT_00764544;
+extern "C" float DAT_00759EE0;
+extern "C" char DAT_00759F8C[];
+extern "C" char DAT_00759FB8[];
+extern "C" char DAT_00759FBC[];
+extern "C" char DAT_00759FD0[];
+extern "C" char DAT_00759FE0[];
+extern "C" char DAT_00759FEC[];
+extern "C" char DAT_00759FFC[];
+extern "C" char DAT_0075A004[];
+extern "C" char DAT_0075A014[];
+extern "C" char DAT_0075A034[];
+extern "C" char DAT_0075A054[];
+extern "C" char DAT_0075A074[];
+extern "C" char DAT_0075A080[];
+extern "C" char DAT_0075A088[];
+extern "C" char DAT_0075A0A8[];
+extern "C" char DAT_0075A0B4[];
+extern "C" char DAT_0075A0C4[];
+extern "C" char DAT_0075A0D0[];
+extern "C" char DAT_0075A0E0[];
+extern "C" char DAT_0075A0EC[];
+extern "C" char DAT_0075A0FC[];
+extern "C" char DAT_0075A10C[];
+extern "C" char DAT_0075A118[];
+extern "C" char DAT_007B8C70[];
+extern "C" int DAT_007BC3CC;
+extern "C" char DAT_007D9C20[];
+
+struct Record;
+struct Obj;
+struct Attr;
+class StatePropTemplate;
+
+struct Record
+{
+    Record(int id) : m_Field00(id), m_Field04(-1), m_Field08(0), m_Field0C(0), m_Field10(0) {}
+    int m_Field00;
+    short m_Field04;
+    StatePropTemplate* m_Field08;
+    Obj* m_Field0C;
+    float m_Field10;
+};
+
+extern "C" Record* DAT_0082AE00;
+extern "C" Record* DAT_0082AE04;
+
+class Class_005E1BB0
+{
+public:
+    Class_005E1BB0(int id) { sub_006ECD80(id); }
+    ~Class_005E1BB0();
+    void sub_006ECD80(int id);
+    int m_Field00;
+};
+
+struct Pair
+{
+    int m_Key;
+    char* m_Value;
+    bool sub_00668380(const Class_005E1BB0& id);
+};
+
+struct IntPair
+{
+    int m_Key;
+    int m_Value;
+};
+
+extern "C" IntPair DAT_0082AEB0[];
+extern "C" IntPair DAT_0082AEE0[];
+extern "C" IntPair DAT_0082AE50[12];
+extern "C" int DAT_0082AE10;
+extern "C" int DAT_0082AE14;
+extern "C" int DAT_0082AE18;
+extern "C" int DAT_0082AE20;
+extern "C" int DAT_0082AE34;
+
+struct Attr
+{
+    int m_Field00;
+    char* m_Value;
+};
+
+struct Bound
+{
+    char m_pad00[8];
+    int m_Field08;
+};
+
+struct DmgItem
+{
+    int m_Key;
+    char* m_Value;
+};
+
+struct DmgArray
+{
+    char m_pad00[0x30];
+    int m_Count;
+    DmgItem* m_Items;
+};
+
+struct DmgHandler
+{
+    DmgArray* m_Field00;
+};
+
+struct VecList
+{
+    int m_Alloc;
+    Pair* m_First;
+    Pair* m_Last;
+    Pair* m_End;
+    int size() const { return m_Last - m_First; }
+};
+
+struct Obj
+{
+    char m_pad00[0x0C];
+    Bound* m_Field0C;
+    char m_pad10[4];
+    DmgHandler* m_Field14;
+    char m_pad18[4];
+    VecList m_List;
+    Attr* sub_005E9710(const char* name);
+};
+
+struct Flags50
+{
+    unsigned char m_Bit0 : 1;
+    unsigned char m_Bit1 : 1;
+    unsigned char m_Bit2 : 1;
+    unsigned char m_Bit3 : 1;
+    unsigned char m_Bit4 : 1;
+    unsigned char m_Bit5 : 1;
+    unsigned char m_Bit6 : 1;
+    unsigned char m_Bit7 : 1;
+};
+
+struct Flags170
+{
+    unsigned int m_Field00 : 8;
+    unsigned int m_SurfaceType : 4;
+    unsigned int m_Field12 : 3;
+    unsigned int m_Bit15 : 1;
+    unsigned int m_Bit16 : 1;
+    unsigned int m_Bit17 : 1;
+    unsigned int m_Bit18 : 1;
+    unsigned int m_Bit19 : 1;
+    unsigned int m_Bit20 : 1;
+    unsigned int m_Sway : 3;
+    unsigned int m_Bit24 : 1;
+    unsigned int m_Bit25 : 1;
+    unsigned int m_Bit26 : 1;
+    unsigned int m_Bit27 : 1;
+    unsigned int m_Bit28 : 1;
+    unsigned int m_Bit29 : 1;
+    unsigned int m_Bit30 : 1;
+    unsigned int m_Bit31 : 1;
+};
+
+struct SmartPtr
+{
+    int m_Ptr;
+    void sub_004BF5B0(void* value);
+    void sub_0055F0E0(void* value);
+};
+
+struct Vec
+{
+    float x;
+    float y;
+    float z;
+    float sub_00401880();
+};
+
+struct Bounds
+{
+    char m_pad00[8];
+    void sub_0041FFC0(Vec* out);
+};
+
+struct FoundObj
+{
+    char m_pad00[8];
+    Bounds m_Bounds;
+};
+
+class StatePropTemplate
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    StatePropTemplate* sub_00630D00(const char* name, int a2);
+    char m_pad04[0x1C];
+    short m_Field20;
+    char m_pad22[0x1E];
+    float m_Field40;
+    float m_Field44;
+    char m_pad48[8];
+    Flags50 m_Flags50;
+    char m_pad51[0x0B];
+    const char* m_Field5C;
+    char m_pad60[0x0C];
+    unsigned char m_Field6C;
+    unsigned char m_Field6D;
+    char m_pad6E[0x52];
+    float m_FieldC0;
+    char m_padC4[4];
+    float m_FieldC8;
+    float m_FieldCC;
+    float m_FieldD0;
+    char m_padD4[4];
+    float m_FieldD8;
+    char m_padDC[0x1C];
+    int m_FieldF8;
+    float m_FieldFC;
+    float m_Field100;
+    float m_Field104;
+    float m_Field108;
+    char m_pad10C[4];
+    float m_Field110;
+    int m_Field114;
+    float m_Field118;
+    char m_pad11C[0x18];
+    SmartPtr m_Field134;
+    char m_pad138[4];
+    SmartPtr m_Field13C;
+    SmartPtr m_Field140;
+    SmartPtr m_Field144;
+    const char* m_Field148;
+    SmartPtr m_Field14C;
+    char m_pad150[8];
+    float m_Field158;
+    float m_Field15C;
+    char m_pad160[4];
+    int m_Field164;
+    char m_pad168[4];
+    int m_Field16C;
+    Flags170 m_Flags170;
+};
+
+struct SurfEntry
+{
+    int m_Key;
+    int m_Field04;
+    int m_Field08;
+};
+
+extern "C" SurfEntry DAT_00806B48[];
+
+StatePropTemplate* __cdecl sub_005EA010(int a1)
+{
+    Record key(a1);
+    Record* entry = (Record*)bsearch(&key, DAT_0082AE00, DAT_0082AE04 - DAT_0082AE00, 20, sub_0046A550);
+    Obj* tmpl;
+    if (!entry || entry->m_Field04 == -1 || !(tmpl = (Obj*)sub_0047E700(entry->m_Field04)))
+        return 0;
+    if (!entry->m_Field08)
+    {
+        Obj* obj = entry->m_Field0C;
+        if (obj)
+        {
+            if (obj->m_List.size() < 1)
+                return 0;
+            Pair* p = obj->m_List.m_First;
+            if (!p)
+                return 0;
+            int idhash = sub_006DC190(p->m_Value, 0);
+            if (!(p->sub_00668380(Class_005E1BB0(DAT_0082AE20)) &&
+                  obj->m_Field0C &&
+                  idhash == obj->m_Field0C->m_Field08))
+                return 0;
+            char* name = p->m_Value;
+            StatePropTemplate* child = (StatePropTemplate*)sub_0043CE20(0x17C, 9);
+            if (child)
+            {
+                child = child->sub_00630D00(name, 0);
+                if (child)
+                {
+                    child->m_Field20 = entry->m_Field04;
+        
+            Attr* e = obj->sub_005E9710(DAT_0075A118);
+            if (e)
+            {
+                switch (*e->m_Value)
+                {
+                case 'B': child->m_Field114 = 1; break;
+                case 'D': child->m_Flags170.m_Bit25 = 1; break;
+                case 'E': child->m_Flags170.m_Bit30 = 1; break;
+                }
+            }
+        
+            int life = 3;
+            e = obj->sub_005E9710(DAT_0075A10C);
+            if (e)
+            {
+                int h = sub_006DC190(e->m_Value, 0);
+                IntPair* p2 = DAT_0082AEB0;
+                do
+                {
+                    if (p2->m_Key == h)
+                    {
+                        life = p2->m_Value;
+                        break;
+                    }
+                    p2++;
+                } while (p2 < DAT_0082AEE0);
+            }
+            {
+                float lifeValue;
+                switch (life)
+                {
+                case 1: lifeValue = DAT_00764544; break;
+                case 2: lifeValue = DAT_007644E4; break;
+                default: goto skip_life;
+                }
+                child->m_Field110 = lifeValue;
+            }
+skip_life:;
+        
+            float dist = 20.0f;
+            bool hasDist = false;
+            e = obj->sub_005E9710(DAT_0075A0FC);
+            if (e)
+                hasDist = true;
+            if (child->m_Flags170.m_Bit30)
+            {
+                dist = 60.0f;
+                hasDist = true;
+            }
+            if (idhash == DAT_0082AE14 || idhash == DAT_0082AE18)
+            {
+                dist = 100.0f;
+                hasDist = true;
+            }
+            if (e)
+            {
+                switch (*e->m_Value)
+                {
+                case 'T': dist = 40.0f; break;
+                case 'S': dist = 60.0f; break;
+                case 'M': dist = 100.0f; break;
+                case 'B': dist = 200.0f; break;
+                case 'L': dist = 300.0f; break;
+                case 'H': dist = 500.0f; break;
+                }
+            }
+        
+            e = obj->sub_005E9710(DAT_0075A0EC);
+            if (e)
+                child->m_Field158 = sub_004C0880(e->m_Value);
+        
+            e = obj->sub_005E9710(DAT_0075A0E0);
+            if (e && *e->m_Value == 't')
+                child->m_Flags170.m_Bit27 = 1;
+        
+            e = obj->sub_005E9710(DAT_0075A0D0);
+            if (e && *e->m_Value == 't')
+                child->m_Flags170.m_Bit15 = 1;
+        
+            if (sub_00465500(tmpl, sub_006DC190(DAT_0073BB64, idhash)))
+                child->m_Flags170.m_Bit19 = 1;
+            if (sub_00465500(tmpl, sub_006DC190(DAT_0073BB58, idhash)))
+                child->m_Flags170.m_Bit20 = 1;
+        
+            if (!sub_005E9A90(tmpl, idhash, DAT_0075A0C4, child))
+                sub_005E9A90(tmpl, idhash, DAT_0075A0B4, child);
+        
+            int type = 1;
+            FoundObj* found = (FoundObj*)sub_00424390((Obj*)sub_0047E700(entry->m_Field04), name);
+            if (found)
+            {
+                child->m_Flags170.m_Bit18 = 1;
+                Vec vec;
+                child->m_Field5C = DAT_0072F4D0;
+                found->m_Bounds.sub_0041FFC0(&vec);
+                child->m_Field15C = vec.sub_00401880();
+                e = obj->sub_005E9710(DAT_0075A0A8);
+                if (e)
+                {
+                    bool isProp = true;
+                    switch (*e->m_Value)
+                    {
+                    case 'C':
+                        child->m_Field5C = DAT_00732F88;
+                        isProp = false;
+                        break;
+                    case 'S':
+                        isProp = false;
+                        break;
+                    case 'E':
+                        type = 3;
+                        break;
+                    case 'V':
+                        type = 7;
+                        break;
+                    case 'B':
+                        type = 15;
+                        break;
+                    case 'P':
+                        type = 47;
+                        break;
+                    }
+                    if (isProp)
+                    {
+                        child->m_Field6C = 1;
+                        child->m_Field134.sub_0055F0E0(sub_005E92A0(DAT_0075A088, 0));
+                        child->m_Field5C = DAT_0072F458;
+                        child->m_Field6D = 1;
+                        child->m_FieldFC = 5.0f;
+                        child->m_Field104 = 20.0f;
+                        child->m_Field100 = 1.0f;
+                        child->m_Field108 = 20.0f;
+                    }
+                    child->m_FieldC8 = 3.0f;
+                    child->m_FieldCC = 3.0f;
+                    child->m_FieldD0 = 15.0f;
+                    child->m_FieldD8 = 15.0f;
+                }
+                else if (child->m_Flags170.m_Bit15)
+                {
+                    child->m_Field5C = DAT_0072F408;
+                }
+            }
+            child->m_Flags170.m_Field00 = type;
+        
+            float mass;
+            e = obj->sub_005E9710(DAT_0075A080);
+            if (e)
+                mass = sub_004C0880(e->m_Value);
+            else
+                mass = DAT_00759EE0;
+            child->m_Field118 = mass;
+
+            float hp;
+            e = obj->sub_005E9710(DAT_0075A074);
+            if (e)
+                hp = sub_004C0880(e->m_Value);
+            else
+                hp = DAT_00759EE0;
+            child->m_FieldC0 = hp;
+        
+            e = obj->sub_005E9710(DAT_0073BC60);
+            if (e)
+            {
+                switch (*e->m_Value)
+                {
+                case 'L':
+                    child->m_Field144.sub_0055F0E0(sub_005E92D0(DAT_0075A014, 0));
+                    break;
+                case 'M':
+                    child->m_Field144.sub_0055F0E0(sub_005E92D0(DAT_0075A034, 0));
+                    break;
+                case 'S':
+                    child->m_Field144.sub_0055F0E0(sub_005E92D0(DAT_0075A054, 0));
+                    break;
+                }
+            }
+
+            child->m_Flags170.m_SurfaceType = 3;
+            e = obj->sub_005E9710(DAT_0075A004);
+            if (e)
+            {
+                int h = sub_006DC190(e->m_Value, 0);
+                SurfEntry* p2 = DAT_00806B48;
+                SurfEntry* end = &DAT_00806B48[DAT_007BC3CC];
+                int i = 0;
+                for (; p2 < end; p2++, i++)
+                {
+                    if (p2->m_Key == h)
+                    {
+                        child->m_Flags170.m_SurfaceType = i;
+                        break;
+                    }
+                }
+            }
+        
+            e = obj->sub_005E9710(DAT_00759FFC);
+            if (e)
+            {
+                int sway = 0;
+                switch (*e->m_Value)
+                {
+                case 'S': sway = 1; break;
+                case 'N': sway = 2; break;
+                case 'E': sway = 3; break;
+                case 'M': sway = 4; break;
+                case 'G': sway = 5; break;
+                }
+                child->m_Flags170.m_Sway = sway;
+            }
+        
+            e = obj->sub_005E9710(DAT_00759F8C);
+            if (e)
+            {
+                child->m_Field14C.sub_0055F0E0(sub_00587B30(e->m_Value, 0));
+                child->m_Field148 = e->m_Value;
+            }
+        
+            e = obj->sub_005E9710(DAT_00759FEC);
+            if (e)
+            {
+                switch (*e->m_Value)
+                {
+                case 'C': child->m_Field5C = DAT_0072F4C0; break;
+                case 'D': child->m_Flags170.m_Bit24 = 1; break;
+                case 'F': child->m_Flags170.m_Bit17 = 1; break;
+                }
+            }
+        
+            int dmg = 0x1780;
+            e = obj->sub_005E9710(DAT_00759FE0);
+            if (e)
+            {
+                int h = sub_006DC190(e->m_Value, 0);
+                for (int i = 0; i < 12; i++)
+                {
+                    if (DAT_0082AE50[i].m_Key == h)
+                    {
+                        dmg = DAT_0082AE50[i].m_Value;
+                        break;
+                    }
+                }
+            }
+            child->m_FieldF8 = dmg;
+        
+            e = obj->sub_005E9710(DAT_00759FD0);
+            if (e)
+                child->m_Field16C = sub_006DC190(e->m_Value, 0);
+        
+            sub_005E9CE0(child, obj);
+        
+            DmgArray* arr = obj->m_Field14->m_Field00;
+            if (arr)
+            {
+                int i = 0;
+                if (arr->m_Count > 0)
+                {
+                    DmgItem* item = arr->m_Items;
+                    do
+                    {
+                        if (item->m_Key == DAT_0082AE34)
+                        {
+                            child->m_Field110 = sub_004C0880(item->m_Value);
+                            break;
+                        }
+                        i++;
+                        item++;
+                    } while (i < arr->m_Count);
+                }
+            }
+        
+            e = obj->sub_005E9710(DAT_00759FBC);
+            if (e)
+            {
+                char buffer[256];
+                buffer[0] = 0;
+                strcpy(buffer, e->m_Value);
+                char* tok = strtok(buffer, DAT_00759FB8);
+                SmartPtr* slot = &child->m_Field13C;
+                for (int n = 2; n != 0; n--, slot++)
+                {
+                    slot->sub_004BF5B0(0);
+                    if (tok)
+                    {
+                        void* o = sub_00444540(tok, 0);
+                        slot->sub_004BF5B0(sub_007027CC(o, 0, DAT_007B8C70, DAT_007D9C20, 0));
+                        tok = strtok(0, DAT_00759FB8);
+                    }
+                }
+            }
+        
+            sub_005E97F0(child, obj);
+            child->vfunc_07();
+            if (entry->m_Field0C)
+                child->vfunc_10();
+        
+            float value;
+            if (hasDist)
+                value = dist;
+            else
+                value = entry->m_Field10;
+            if (a1 == DAT_0082AE10)
+            {
+                child->m_Flags170.m_Bit29 = 1;
+                value = DAT_0073EADC;
+            }
+            child->m_Field40 = value;
+            child->m_Field44 = value;
+            child->m_Flags50.m_Bit2 = !hasDist;
+            entry->m_Field10 = value;
+            entry->m_Field08 = child;
+                    child->m_Field164 = sub_005E9770(child);
+                }
+            }
+        }
+    }
+    return entry->m_Field08;
+}
+
+// ============================================================================
 // [VERIFIED] sub_005EA980 (0x005EA980, 44 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -445553,6 +446507,467 @@ bool Obj::sub_005F5020(const Vec3* src) {
   chain.zero = 0;
   if (DAT_00822AF8->sub_004EDDF0(4, this, &a, &pos, &dir, 0, 0, &chain, 4, 0, 0, -1, 0, 0, 0)) result = true;
   return result;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005F5160 (0x005F5160, 3645 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Spawns the waiting roadblock type at an intersection corner: two patrol cars and cops, a spike-belt car and a cop, or a DEA van with four SWAT officers.
+// ============================================================================
+// bin: pc
+// va: 0x005F5160
+// what: Spawns the waiting roadblock type at an intersection corner: two patrol cars and cops, a spike-belt car and a cop, or a DEA van with four SWAT officers.
+// tool: GPT-6.3 Astra
+
+// sub_005F5160 (PC 0x005F5160, 3645 bytes): CopSpawnObject roadblock builder.
+
+struct Vector
+{
+    float x, y, z;
+    Vector() {}
+    Vector(float a, float b, float c) : x(a), y(b), z(c) {}
+    Vector& operator=(const Vector& o) { x = o.x; y = o.y; z = o.z; return *this; }
+    Vector& operator+=(const Vector& o) { x += o.x; y += o.y; z += o.z; return *this; }
+    Vector& operator-=(const Vector& o) { x -= o.x; y -= o.y; z -= o.z; return *this; }
+    Vector& operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
+};
+
+__forceinline Vector operator-(const Vector& a, const Vector& b)
+{
+    return Vector(a.x - b.x, a.y - b.y, a.z - b.z);
+}
+__forceinline Vector operator+(const Vector& a, const Vector& b)
+{
+    return Vector(a.x + b.x, a.y + b.y, a.z + b.z);
+}
+__forceinline Vector operator*(const Vector& a, float s)
+{
+    return Vector(a.x * s, a.y * s, a.z * s);
+}
+__forceinline Vector operator*(float s, const Vector& a)
+{
+    return Vector(a.x * s, a.y * s, a.z * s);
+}
+
+struct Matrix
+{
+    float m[4][4];
+    void sub_006608C0();
+    void sub_00660D10(const Vector& direction, const Vector& up);
+    void sub_00661260(const Vector& in, Vector& out);
+    void sub_00660C90(const Vector& pos);
+};
+
+struct CVLoadObject
+{
+    char m_Pad00[4];
+    const char* m_Name;
+};
+
+struct SpawnRecord
+{
+    void sub_00604320();
+    const char* m_Name;
+    const char* m_Type;
+    int m_Field08;
+    const char* m_TemplateName;
+    const char* m_Weapon;
+    const char* m_Team;
+    unsigned char m_Field18;
+    bool m_Field19;
+    unsigned char m_Pad1A[2];
+};
+
+struct Intersection
+{
+    char m_Pad00[0x54];
+    Vector m_Direction;
+    char m_Pad60[0x34];
+    Vector m_Corners[4];
+    const Vector& GetCorner(int index) const { return m_Corners[index]; }
+};
+
+struct AIBehavior
+{
+    void sub_004F9D10(bool allowed);
+    void sub_004FA2B0(float a1, float a2, float a3, float a4, float a5);
+};
+
+struct CharacterObject
+{
+    AIBehavior* sub_00574010();
+};
+
+struct Engine
+{
+    void sub_004D0DC0(bool on);
+};
+
+struct VehicleObject
+{
+    Engine* sub_00636740();
+};
+
+struct StatePropObject
+{
+    void sub_00444DE0();
+};
+
+struct CVManager
+{
+    bool sub_004EBB60(const Vector& pos, int big);
+    VehicleObject* sub_004EDDF0(int type, void* spawner, SpawnRecord* desc,
+                                const Vector& pos, const Vector& dir, float speed,
+                                void* a7, void* a8, int a9,
+                                int a10, int a11, int a12, int a13, int a14, int a15);
+    CharacterObject* sub_004ED390(void* spawner, SpawnRecord* desc,
+                                  const Vector& pos, const Vector& dir,
+                                  int a5, int a6, int a7, int a8);
+    bool sub_004ED160(int count, int usage);
+};
+
+extern "C" CVManager* DAT_00822AF8;
+extern "C" void __cdecl sub_004BEC90(float angle, Vector& v);
+extern "C" bool __cdecl sub_004251E0(const Vector& pos, float& height, int a3, float a4);
+extern "C" StatePropObject* __cdecl sub_004AFDB0(const char* name, const Matrix& matrix,
+                                                 int a3, int a4, int a5);
+extern "C" int __cdecl sub_004317D0(void);
+
+class CopSpawnObject
+{
+public:
+    bool sub_005F5160(Intersection* intersection, int corner);
+    int sub_005F3AF0();
+    int sub_005F3B50();
+    int sub_005F4080();
+
+    char m_Pad00[0x78];
+    bool m_TemplatesFound;
+    char m_Pad79[3];
+    CVLoadObject* m_CopTemplates[3];
+    bool m_CopAcquired[3];
+    char m_Pad8B[1];
+    CVLoadObject* m_PatrolCarTemplate;
+    bool m_PatrolCarAcquired;
+    char m_Pad91[3];
+    CVLoadObject* m_SwatVanTemplate;
+    bool m_SwatVanAcquired;
+    char m_Pad99[3];
+    CVLoadObject* m_DeaVanTemplate;
+    bool m_DeaVanAcquired;
+    char m_PadA1[3];
+    CVLoadObject* m_SwatTemplates[2];
+    bool m_SwatAcquired[2];
+    CVLoadObject* m_DeaTemplates[2];
+    bool m_DeaAcquired[2];
+    CVLoadObject* m_HelicopterTemplate;
+    bool m_HelicopterAcquired;
+    char m_PadC1[3];
+    void* m_DeaVans[2];
+    int m_CopsLoaded;
+    int m_CopsAcquired;
+    int m_SwatLoaded;
+    int m_SwatAcquiredCount;
+    int m_DeaLoaded;
+    int m_DeaAcquiredCount;
+    int m_CopsOut;
+    int m_PatrolCarsOut;
+    int m_SwatVansOut;
+    int m_DeaVansOut;
+    int m_HelicoptersOut;
+    int m_SwatOut;
+    int m_DeaOut;
+    char m_Pad100[0x40];
+    int m_RoadblockType;
+    char m_Pad144[8];
+    StatePropObject* m_SpikeBelt;
+};
+
+bool CopSpawnObject::sub_005F5160(Intersection* intersection, int corner)
+{
+    bool result = false;
+    const Vector up(0.0f, 1.0f, 0.0f);
+    const Vector& c1 = intersection->GetCorner(corner);
+    const Vector& c2 = intersection->GetCorner((corner + 1) % 4);
+    Vector position = c2 - c1, direction;
+    position *= 0.5f;
+    position += c1;
+    direction = intersection->m_Direction;
+    float angle = (float)corner * -1.5707964f;
+    if (angle < 0.0f)
+        sub_004BEC90(angle, direction);
+
+    unsigned int type = m_RoadblockType;
+    if (type == 0)
+    {
+        static const Vector carOffset1(-3.0f, 0.0f, -0.5f);
+        static const Vector carOffset2(3.0f, 0.0f, 0.5f);
+        static const Vector copOffset1(-1.0f, 0.0f, 0.5f);
+        static const Vector copOffset2(1.0f, 0.0f, 1.0f);
+        Vector dir1(0.0f, 0.0f, -1.0f);
+        Vector dir2(0.0f, 0.0f, -1.0f);
+        sub_004BEC90(-1.5707964f, dir1);
+        sub_004BEC90(1.5707964f, dir2);
+        Vector copPos1, copPos2;
+        Vector carPos1, carPos2;
+        Vector carDir1, carDir2;
+        Matrix matrix;
+        matrix.sub_006608C0();
+        matrix.sub_00660D10(direction, up);
+        matrix.sub_00661260(dir1, carDir1);
+        matrix.sub_00661260(dir2, carDir2);
+        matrix.sub_00661260(carOffset1, carPos1);
+        matrix.sub_00661260(carOffset2, carPos2);
+        carPos1 += position;
+        carPos2 += position;
+        matrix.sub_00661260(copOffset1, copPos1);
+        matrix.sub_00661260(copOffset2, copPos2);
+        copPos1 += position;
+        copPos2 += position;
+        CVManager* manager = DAT_00822AF8;
+        if (manager->sub_004EBB60(carPos1, 0) && manager->sub_004EBB60(carPos2, 0))
+        {
+            SpawnRecord car;
+            car.sub_00604320();
+            car.m_Name = "SpawnedRoadblockCar1";
+            car.m_Type = "CopTrafficCar";
+            car.m_TemplateName = m_PatrolCarTemplate->m_Name;
+            VehicleObject* vehicle = manager->sub_004EDDF0(1, this, &car, carPos1, carDir1,
+                                                            0, 0, 0, 0, 0, 0, -1, 0, 0, 0);
+            if (vehicle)
+            {
+                result = true;
+                m_PatrolCarsOut++;
+                vehicle->sub_00636740()->sub_004D0DC0(true);
+            }
+            car.m_Name = "SpawnedRoadblockCar2";
+            vehicle = manager->sub_004EDDF0(1, this, &car, carPos2, carDir2,
+                                            0, 0, 0, 0, 0, 0, -1, 0, 0, 0);
+            if (vehicle)
+            {
+                result = true;
+                m_PatrolCarsOut++;
+                vehicle->sub_00636740()->sub_004D0DC0(true);
+            }
+            if (result)
+            {
+                int index;
+                SpawnRecord cop;
+                cop.sub_00604320();
+                int difficulty = sub_005F4080();
+                if (difficulty == 2)
+                    cop.m_Name = "CopHard";
+                else if (difficulty == 1)
+                    cop.m_Name = "Cop";
+                else
+                    cop.m_Name = "CopEasy";
+                cop.m_Type = "Cop";
+                int rep = sub_004317D0();
+                cop.m_Weapon = rep >= 2 ? "WeaponTemplateShotgun" : "WeaponTemplateColt45";
+                index = sub_005F3AF0();
+                if (index >= 0)
+                    cop.m_TemplateName = m_CopTemplates[index]->m_Name;
+                CharacterObject* character = DAT_00822AF8->sub_004ED390(this, &cop, copPos1, direction,
+                                                                        1, 0, 0, 0);
+                if (character)
+                {
+                    m_CopsOut++;
+                    character->sub_00574010()->sub_004F9D10(false);
+                    character->sub_00574010()->sub_004FA2B0(0.0f, 150.0f, -1.0f, 0.0f, 150.0f);
+                }
+                index = sub_005F3AF0();
+                if (index >= 0)
+                    cop.m_TemplateName = m_CopTemplates[index]->m_Name;
+                character = DAT_00822AF8->sub_004ED390(this, &cop, copPos2, direction,
+                                                       1, 0, 0, 0);
+                if (character)
+                {
+                    m_CopsOut++;
+                    character->sub_00574010()->sub_004F9D10(false);
+                    character->sub_00574010()->sub_004FA2B0(0.0f, 150.0f, -1.0f, 0.0f, 150.0f);
+                }
+            }
+        }
+    }
+    else if (type == 1)
+    {
+        static const Vector beltOffset(0.0f, 0.0f, -1.0f);
+        static const Vector carOffset(7.0f, 0.0f, -2.0f);
+        static const Vector copOffset(7.0f, 0.0f, 0.0f);
+        Vector carDirInit(0.0f, 0.0f, -1.0f);
+        Vector beltDirInit(-1.0f, 0.0f, 0.0f);
+        sub_004BEC90(-1.9198622708f, carDirInit);
+        Vector copPos;
+        Vector carPos, carDir;
+        Vector beltPos, beltDir;
+        Matrix matrix;
+        matrix.sub_006608C0();
+        matrix.sub_00660D10(direction, up);
+        matrix.sub_00661260(carDirInit, carDir);
+        matrix.sub_00661260(carOffset, carPos);
+        carPos += position;
+        matrix.sub_00661260(beltDirInit, beltDir);
+        matrix.sub_00661260(beltOffset, beltPos);
+        beltPos.x += position.x;
+        beltPos.y = beltPos.y + position.y;
+        beltPos.z += position.z;
+        matrix.sub_00661260(copOffset, copPos);
+        copPos += position;
+        float height;
+        if (sub_004251E0(beltPos, height, 1, 3.0f))
+            beltPos.y = height;
+        CVManager* manager = DAT_00822AF8;
+        SpawnRecord car;
+        car.sub_00604320();
+        car.m_Name = "SpawnedSpikeBeltCar";
+        car.m_Type = "CopTrafficCar";
+        car.m_TemplateName = m_PatrolCarTemplate->m_Name;
+        VehicleObject* vehicle = manager->sub_004EDDF0(1, this, &car, carPos, carDir,
+                                                        0, 0, 0, 0, 0, 0, -1, 0, 0, 0);
+        if (vehicle)
+        {
+            result = true;
+            m_PatrolCarsOut++;
+            vehicle->sub_00636740()->sub_004D0DC0(true);
+        }
+        if (result)
+        {
+            Matrix matrix2;
+            matrix2.sub_006608C0();
+            matrix2.sub_00660D10(beltDir, up);
+            matrix2.sub_00660C90(beltPos);
+            if (m_SpikeBelt)
+            {
+                m_SpikeBelt->sub_00444DE0();
+                m_SpikeBelt = 0;
+            }
+            m_SpikeBelt = sub_004AFDB0("spikeBeltA", matrix2, 1, 0, 0);
+            int index;
+            SpawnRecord cop;
+            cop.sub_00604320();
+            int difficulty = sub_005F4080();
+            if (difficulty == 2)
+                cop.m_Name = "CopHard";
+            else if (difficulty == 1)
+                cop.m_Name = "Cop";
+            else
+                cop.m_Name = "CopEasy";
+            cop.m_Type = "Cop";
+            cop.m_Weapon = "WeaponTemplateShotgun";
+            index = sub_005F3AF0();
+            if (index >= 0)
+                cop.m_TemplateName = m_CopTemplates[index]->m_Name;
+            CharacterObject* character = DAT_00822AF8->sub_004ED390(this, &cop, copPos, direction,
+                                                                    1, 0, 0, 0);
+            if (character)
+            {
+                m_CopsOut++;
+                character->sub_00574010()->sub_004F9D10(false);
+                character->sub_00574010()->sub_004FA2B0(0.0f, 150.0f, -1.0f, 0.0f, 150.0f);
+            }
+        }
+    }
+    else if (type == 2)
+    {
+        static const Vector vanOffset(-3.0f, 0.0f, -0.5f);
+        static const Vector copOffset1(-1.0f, 0.0f, 0.5f);
+        static const Vector copOffset2(1.0f, 0.0f, 1.0f);
+        static const Vector copOffset3(2.0f, 0.0f, 1.0f);
+        static const Vector copOffset4(-2.0f, 0.0f, 0.5f);
+        Vector vanDirInit(0.0f, 0.0f, -1.0f);
+        sub_004BEC90(-1.5707964f, vanDirInit);
+        Vector copPos1, copPos2, copPos3, copPos4;
+        Vector vanPos;
+        Vector vanDir;
+        Matrix matrix;
+        matrix.sub_006608C0();
+        matrix.sub_00660D10(direction, up);
+        matrix.sub_00661260(vanDirInit, vanDir);
+        matrix.sub_00661260(vanOffset, vanPos);
+        vanPos += position;
+        matrix.sub_00661260(copOffset1, copPos1);
+        matrix.sub_00661260(copOffset2, copPos2);
+        matrix.sub_00661260(copOffset3, copPos3);
+        matrix.sub_00661260(copOffset4, copPos4);
+        copPos1 += position;
+        copPos2 += position;
+        copPos3 += position;
+        copPos4 += position;
+        CVManager* manager = DAT_00822AF8;
+        if (manager->sub_004EBB60(vanPos, 0) && manager->sub_004ED160(2, 0x20))
+        {
+            SpawnRecord van;
+            van.sub_00604320();
+            van.m_Name = "SpawnedRoadblockVan";
+            van.m_Type = "CopTraffic";
+            van.m_TemplateName = m_DeaVanTemplate->m_Name;
+            VehicleObject* vehicle = manager->sub_004EDDF0(1, this, &van, vanPos, vanDir,
+                                                            0, 0, 0, 0, 0, 0, -1, 0, 0, 0);
+            if (vehicle)
+            {
+                result = true;
+                m_DeaVansOut++;
+                vehicle->sub_00636740()->sub_004D0DC0(true);
+            }
+            if (result)
+            {
+                int index;
+                SpawnRecord swat;
+                swat.sub_00604320();
+                swat.m_Name = "Swat";
+                swat.m_Type = "Cop";
+                swat.m_Weapon = "WeaponTemplateM16";
+                index = sub_005F3B50();
+                if (index >= 0)
+                    swat.m_TemplateName = m_SwatTemplates[index]->m_Name;
+                CharacterObject* character = DAT_00822AF8->sub_004ED390(this, &swat, copPos1, direction,
+                                                                        1, 0, 0, 0);
+                if (character)
+                {
+                    m_SwatOut++;
+                    character->sub_00574010()->sub_004F9D10(false);
+                    character->sub_00574010()->sub_004FA2B0(0.0f, 150.0f, -1.0f, 0.0f, 150.0f);
+                }
+                swat.m_Name = "Swat";
+                index = sub_005F3B50();
+                if (index >= 0)
+                    swat.m_TemplateName = m_SwatTemplates[index]->m_Name;
+                character = DAT_00822AF8->sub_004ED390(this, &swat, copPos2, direction,
+                                                       1, 0, 0, 0);
+                if (character)
+                {
+                    m_SwatOut++;
+                    character->sub_00574010()->sub_004F9D10(false);
+                    character->sub_00574010()->sub_004FA2B0(0.0f, 150.0f, -1.0f, 0.0f, 150.0f);
+                }
+                swat.m_Name = "Swat";
+                index = sub_005F3B50();
+                if (index >= 0)
+                    swat.m_TemplateName = m_SwatTemplates[index]->m_Name;
+                character = DAT_00822AF8->sub_004ED390(this, &swat, copPos3, direction,
+                                                       1, 0, 0, 0);
+                if (character)
+                {
+                    m_SwatOut++;
+                    character->sub_00574010()->sub_004F9D10(false);
+                    character->sub_00574010()->sub_004FA2B0(0.0f, 150.0f, -1.0f, 0.0f, 150.0f);
+                }
+                swat.m_Name = "Swat";
+                index = sub_005F3B50();
+                if (index >= 0)
+                    swat.m_TemplateName = m_SwatTemplates[index]->m_Name;
+                character = DAT_00822AF8->sub_004ED390(this, &swat, copPos4, direction,
+                                                       1, 0, 0, 0);
+                if (character)
+                {
+                    m_SwatOut++;
+                    character->sub_00574010()->sub_004F9D10(false);
+                    character->sub_00574010()->sub_004FA2B0(0.0f, 150.0f, -1.0f, 0.0f, 150.0f);
+                }
+            }
+        }
+    }
+    return result;
 }
 
 // ============================================================================
@@ -520440,6 +521855,397 @@ int Class_00653310::sub_00653310(int arg0, int arg1, int arg2) {
     result = m_Field204;
     ((Unk_00653310_3 *)arg2)->unk00 = m_Field204;
     return result;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00653560 (0x00653560, 2695 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Takes a renderer object's two ID numbers and returns 1, 2 or 3, sometimes clearing a display flag.
+// ============================================================================
+// bin: pc
+// va: 0x00653560
+// what: Takes a renderer object's two ID numbers and returns 1, 2 or 3, sometimes clearing a display flag.
+// tool: GPT-6.3 Astra
+
+class Class_00653560
+{
+public:
+    int sub_00653560(int a1);
+};
+
+int Class_00653560::sub_00653560(int a1)
+{
+    switch (*(unsigned int*)(a1 + 0x428))
+    {
+    case 0x1002:
+        switch (*(unsigned int*)(a1 + 0x42c))
+        {
+        case 0x4144:
+        case 0x4145:
+        case 0x4146:
+        case 0x4149:
+        case 0x4150:
+        case 0x4151:
+        case 0x4152:
+        case 0x4164:
+        case 0x4169:
+        case 0x4170:
+        case 0x4171:
+        case 0x4172:
+        case 0x4242:
+        case 0x4336:
+        case 0x4337:
+        case 0x4437:
+        case 0x4742:
+        case 0x4744:
+        case 0x4749:
+        case 0x474c:
+        case 0x474d:
+        case 0x474e:
+        case 0x474f:
+        case 0x4750:
+        case 0x4752:
+        case 0x4754:
+        case 0x4755:
+        case 0x4756:
+        case 0x4757:
+        case 0x4759:
+        case 0x475a:
+        case 0x4966:
+        case 0x4967:
+        case 0x496e:
+        case 0x496f:
+        case 0x4c42:
+        case 0x4c45:
+        case 0x4c46:
+        case 0x4c47:
+        case 0x4c49:
+        case 0x4c4d:
+        case 0x4c50:
+        case 0x4c52:
+        case 0x4c57:
+        case 0x4c59:
+        case 0x4c5a:
+        case 0x4c66:
+        case 0x4c67:
+        case 0x4c6f:
+        case 0x4d46:
+        case 0x4d4c:
+        case 0x4e44:
+        case 0x4e45:
+        case 0x4e46:
+        case 0x4e50:
+        case 0x4e52:
+        case 0x4e64:
+        case 0x4e65:
+        case 0x4e66:
+        case 0x5041:
+        case 0x5042:
+        case 0x5043:
+        case 0x5044:
+        case 0x5045:
+        case 0x5046:
+        case 0x5047:
+        case 0x5048:
+        case 0x5049:
+        case 0x504a:
+        case 0x504b:
+        case 0x504c:
+        case 0x504d:
+        case 0x504e:
+        case 0x504f:
+        case 0x5050:
+        case 0x5051:
+        case 0x5052:
+        case 0x5053:
+        case 0x5054:
+        case 0x5055:
+        case 0x5056:
+        case 0x5057:
+        case 0x5058:
+        case 0x5144:
+        case 0x5145:
+        case 0x5146:
+        case 0x5147:
+        case 0x514c:
+        case 0x514d:
+        case 0x514e:
+        case 0x514f:
+        case 0x5157:
+        case 0x5159:
+        case 0x515a:
+        case 0x516d:
+        case 0x5245:
+        case 0x5246:
+        case 0x524b:
+        case 0x524c:
+        case 0x5345:
+        case 0x5346:
+        case 0x5347:
+        case 0x5348:
+        case 0x534b:
+        case 0x534c:
+        case 0x534d:
+        case 0x534e:
+        case 0x5446:
+        case 0x544c:
+        case 0x5452:
+        case 0x5453:
+        case 0x5454:
+        case 0x5455:
+        case 0x5656:
+        case 0x5834:
+        case 0x5835:
+        case 0x7834:
+            return 1;
+        case 0x3e50:
+        case 0x3e54:
+        case 0x3e70:
+        case 0x3e74:
+        case 0x4148:
+        case 0x4168:
+        case 0x4a4e:
+        case 0x4e48:
+        case 0x4e49:
+        case 0x4e4a:
+        case 0x4e68:
+        case 0x4e69:
+        case 0x4e6a:
+        case 0x5b60:
+        case 0x5b64:
+        case 0x5b70:
+        case 0x5b74:
+            return 2;
+        case 0x4a48:
+        case 0x4a49:
+        case 0x4a4a:
+        case 0x4a4b:
+        case 0x4a4c:
+        case 0x4a4d:
+        case 0x4a65:
+        case 0x4a66:
+        case 0x4a67:
+        case 0x4a68:
+        case 0x4a69:
+        case 0x4a6a:
+        case 0x4a6b:
+        case 0x4a6c:
+        case 0x4a6d:
+        case 0x4a70:
+        case 0x5548:
+        case 0x554a:
+        case 0x5568:
+        case 0x556a:
+        case 0x5d4d:
+        case 0x5d4f:
+        case 0x5d52:
+        case 0x5d57:
+        case 0x5d6d:
+        case 0x5d6f:
+        case 0x5d72:
+        case 0x5d77:
+            return 3;
+        case 0x5940:
+        case 0x5941:
+        case 0x5960:
+        case 0x5961:
+        case 0x5964:
+        case 0x5c61:
+        case 0x5c63:
+        case 0x5d44:
+        case 0x7835:
+            *(unsigned char*)((char*)this + 0x22c) = 0;
+            return 1;
+        default:
+            return 3;
+        }
+    case 0x10de:
+        switch (*(unsigned int*)(a1 + 0x42c))
+        {
+        case 0x20:
+        case 0x28:
+        case 0x29:
+        case 0x2c:
+        case 0x2d:
+        case 0xa0:
+        case 0x100:
+        case 0x101:
+        case 0x103:
+        case 0x110:
+        case 0x111:
+        case 0x113:
+        case 0x150:
+        case 0x151:
+        case 0x152:
+        case 0x153:
+        case 0x170:
+        case 0x171:
+        case 0x172:
+        case 0x173:
+        case 0x178:
+        case 0x17a:
+        case 0x181:
+        case 0x182:
+        case 0x183:
+        case 0x185:
+        case 0x188:
+        case 0x18a:
+        case 0x18b:
+        case 0x18c:
+        case 0x1a0:
+        case 0x1f0:
+        case 0x200:
+        case 0x201:
+        case 0x202:
+        case 0x203:
+        case 0x250:
+        case 0x251:
+        case 0x252:
+        case 0x253:
+        case 0x258:
+        case 0x259:
+        case 0x25b:
+        case 0x280:
+        case 0x281:
+        case 0x282:
+        case 0x288:
+        case 0x289:
+        case 0x301:
+        case 0x302:
+        case 0x308:
+        case 0x309:
+        case 0x311:
+        case 0x312:
+        case 0x313:
+        case 0x314:
+        case 0x320:
+        case 0x321:
+        case 0x322:
+        case 0x323:
+        case 0x326:
+        case 0x327:
+        case 0x32a:
+        case 0x32b:
+        case 0x32f:
+        case 0x330:
+        case 0x331:
+        case 0x332:
+        case 0x333:
+        case 0x334:
+        case 0x338:
+        case 0x33f:
+        case 0x341:
+        case 0x342:
+        case 0x343:
+        case 0x344:
+        case 0x345:
+        case 0x34e:
+        case 0x34f:
+            return 1;
+        case 0xc8:
+        case 0xc9:
+        case 0xcc:
+        case 0xf3:
+        case 0xfa:
+        case 0xfb:
+        case 0xfc:
+        case 0xfd:
+        case 0xfe:
+        case 0xff:
+        case 0x112:
+        case 0x144:
+        case 0x147:
+        case 0x148:
+        case 0x149:
+        case 0x14b:
+        case 0x14c:
+        case 0x14d:
+        case 0x14e:
+        case 0x14f:
+        case 0x160:
+        case 0x161:
+        case 0x162:
+        case 0x163:
+        case 0x164:
+        case 0x165:
+        case 0x167:
+        case 0x169:
+        case 0x16b:
+        case 0x16c:
+        case 0x16d:
+        case 0x16e:
+        case 0x174:
+        case 0x175:
+        case 0x176:
+        case 0x177:
+        case 0x179:
+        case 0x17c:
+        case 0x17d:
+        case 0x186:
+        case 0x187:
+        case 0x18d:
+        case 0x220:
+        case 0x221:
+        case 0x222:
+        case 0x228:
+        case 0x286:
+        case 0x28c:
+        case 0x316:
+        case 0x317:
+        case 0x31a:
+        case 0x31b:
+        case 0x31c:
+        case 0x31d:
+        case 0x31e:
+        case 0x31f:
+        case 0x324:
+        case 0x325:
+        case 0x328:
+        case 0x329:
+        case 0x32c:
+        case 0x32d:
+        case 0x347:
+        case 0x348:
+        case 0x349:
+        case 0x34b:
+        case 0x34c:
+            return 2;
+        case 0x40:
+        case 0x41:
+        case 0x42:
+        case 0x43:
+        case 0x45:
+        case 0x49:
+        case 0x4e:
+        case 0xc0:
+        case 0xc1:
+        case 0xc2:
+        case 0xcd:
+        case 0xce:
+        case 0xf0:
+        case 0xf1:
+        case 0xf2:
+        case 0xf8:
+        case 0xf9:
+        case 0x140:
+        case 0x141:
+        case 0x142:
+        case 0x143:
+        case 0x145:
+        case 0x211:
+        case 0x212:
+        case 0x215:
+            return 3;
+        default:
+            return 3;
+        }
+    case 0x102b:
+        if (*(unsigned int*)(a1 + 0x42c) == 0x525 || *(unsigned int*)(a1 + 0x42c) == 0x2527)
+            return 0;
+        return 1;
+    default:
+        return 2;
+    }
 }
 
 // ============================================================================

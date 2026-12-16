@@ -1,5 +1,45 @@
 [
   {
+    "time": "2026-12-16 17:27:12",
+    "user": "fyreic",
+    "action": "VERIFIED",
+    "symbol": "sub_00653560",
+    "va": "PC 0x00653560",
+    "bytes": "2695/2695 B"
+  },
+  {
+    "time": "2026-12-16 17:27:06",
+    "user": "fyreic",
+    "action": "VERIFIED",
+    "symbol": "sub_005F5160",
+    "va": "PC 0x005F5160",
+    "bytes": "3645/3645 B"
+  },
+  {
+    "time": "2026-12-16 17:26:52",
+    "user": "fyreic",
+    "action": "VERIFIED",
+    "symbol": "sub_005EA010",
+    "va": "PC 0x005EA010",
+    "bytes": "2407/2407 B"
+  },
+  {
+    "time": "2026-12-16 17:26:40",
+    "user": "fyreic",
+    "action": "VERIFIED",
+    "symbol": "sub_0057E310",
+    "va": "PC 0x0057E310",
+    "bytes": "4574/4574 B"
+  },
+  {
+    "time": "2026-12-16 17:25:29",
+    "user": "fyreic",
+    "action": "VERIFIED",
+    "symbol": "renderer::Display_List::vfunc_09",
+    "va": "PC 0x0045E680",
+    "bytes": "2697/2697 B"
+  },
+  {
     "time": "2026-12-16 16:10:19",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1958,45 +1998,5 @@
     "symbol": "sub_00634860",
     "va": "PC 0x00634860",
     "bytes": "154/154 B"
-  },
-  {
-    "time": "2026-12-14 17:30:21",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00633CC0",
-    "va": "PC 0x00633CC0",
-    "bytes": "147/147 B"
-  },
-  {
-    "time": "2026-12-14 17:30:19",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "WheeledVehicleObject::vfunc_65",
-    "va": "PC 0x00633210",
-    "bytes": "179/179 B"
-  },
-  {
-    "time": "2026-12-14 17:30:18",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00632440",
-    "va": "PC 0x00632440",
-    "bytes": "154/154 B"
-  },
-  {
-    "time": "2026-12-14 17:30:16",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "WheeledVehicleArtTemplate::vfunc_04",
-    "va": "PC 0x0062F6E0",
-    "bytes": "144/144 B"
-  },
-  {
-    "time": "2026-12-14 17:30:15",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0062CD80",
-    "va": "PC 0x0062CD80",
-    "bytes": "138/138 B"
   }
 ]
