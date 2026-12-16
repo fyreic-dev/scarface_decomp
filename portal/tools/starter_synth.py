@@ -22,6 +22,7 @@ The result is a starting point. Field names and types are placeholders to rename
 
 from __future__ import annotations
 
+import copy
 import re
 import struct
 from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
@@ -1285,6 +1286,13 @@ class Lifter:
         self.eh_alias: Dict[int, E] = {}
         self.eh_base: Optional[dict] = None     # the frame's object for the base class
         self.eh_members: Dict[int, dict] = {}   # member offset -> the frame's object for it
+        self.eh_declared: Set[int] = set()      # members declared from the frame's record alone (eh_member_decl reading)
+        self.eh_member_decl = False             # reading: declare unbuilt pointer members from the record
+        self.eh_inline_ctor = False             # reading: move the block since the previous state change into
+                                                # a synthetic inline constructor of the member it builds
+        self.eh_inline: List[dict] = []         # blocks extracted by that reading (validated again in render)
+        self.eh_seg_prefix: List[S] = []        # statements before the current state segment (identity snapshot)
+        self.eh_base_record = False             # the base class declared from the record alone (no ctor call seen)
         self.base: Optional[dict] = None        # the base class, once its constructor or destructor is seen
         self.own_vt = False                     # it stored its own class's vtable
         self.base_vt_inline = False             # a destructor that ends by storing the base's vtable
@@ -2273,6 +2281,7 @@ class Lifter:
         it has an inline constructor: the call just made is that constructor's body, and its destructor,
         whose own copy in the game only jumps on, is a call of that function (a scope guard:
         `Guard g(5);` for `Push(5); ... Pop();`)."""
+        prev = self.eh_state
         self.eh_state = new
         if self.cdtor == "ctor" and getattr(self, "base_stores", False) and self.base is not None \
                 and "stores" not in self.base:
@@ -2287,6 +2296,21 @@ class Lifter:
                 self.stmts[k].args = list(self.stmts[k].args) + [rhs for _l, rhs in self.base["stores"]]
             else:
                 self.base["stores"] = []
+        if getattr(self, "eh_inline_ctor", False) and self.cdtor == "ctor":
+            # the block since the previous state change built the member whose state this is, with no
+            # construction call on it: its constructor is inline, and the block is that constructor's body
+            self._eh_extract_member_ctor(new, prev)
+        if (getattr(self, "eh_member_decl", False) or getattr(self, "eh_inline_ctor", False)) \
+                and self.cdtor == "ctor":
+            # a pointer member coming to life at this state without a construction call on it reaching
+            # cdtor_call (its constructor is inline, or the call was through a register): the record
+            # declares it, so the layout holds it as an object with a destructor and the compiler
+            # writes the state. Body stores to its first word stay stores (see cdtor_inits).
+            for off, o in self.eh_members.items():
+                if not o.get("built") and o.get("state") == new and "calls" in o:
+                    o["built"] = True
+                    self.eh_declared.add(off)
+                    self._member_class(off, int(o["calls"], 16), None, [])
         for name, o in self.eh_local.items():
             if o["built"] or o.get("state") != new or o["slot"] >= 0 or name in self.local_addr:
                 continue
@@ -2328,6 +2352,189 @@ class Lifter:
             self.stmts.append(SCtor(o, name, call.args))
             if self.reg.get("eax") is not None and isinstance(self.reg["eax"], Temp) and self.reg["eax"].d is last:
                 self.reg["eax"] = None
+        if getattr(self, "eh_inline_ctor", False):
+            self.eh_seg_prefix = list(self.stmts)   # the next segment starts after everything so far
+
+    def _eh_segment(self):
+        """(prefix, segment): the statements since the previous state change, when the statements before
+        them are still exactly those the snapshot at that change recorded (identity-wise)."""
+        pre = getattr(self, "eh_seg_prefix", [])
+        if len(self.stmts) < len(pre) or any(a is not b for a, b in zip(self.stmts, pre)):
+            return None
+        return pre, self.stmts[len(pre):]
+
+    def _eh_extract_member_ctor(self, new: int, prev: int) -> None:
+        """Move the block since the previous state change into a synthetic inline constructor of the
+        member whose state the change sets (the eh_inline_ctor reading). Only a block that provably
+        builds that one member moves: plain stores and free calls on its fields, temporaries defined
+        and used inside the block, and jumps that stay inside it. Anything else is left exactly as it
+        was (the caller then applies the eh_member_decl marking)."""
+        cands = [off for off, o in self.eh_members.items()
+                 if not o.get("built") and o.get("state") == new and "calls" in o]
+        if len(cands) != 1:
+            return
+        off = cands[0]
+        o = self.eh_members[off]
+        dtor = int(o["calls"], 16)
+        _ns, cls, _named, _aka = eh_class(getattr(self, "game", ""), None, dtor,
+                                          getattr(self, "real_ctors", False))
+        existing = self.eh_types.get(cls)
+        if existing and (existing.get("ctors") or existing.get("inline_body_raw") is not None
+                         or existing.get("guard") or existing.get("inner")):
+            return                      # the class is already written some other way; do not rewrite it
+        self.flush()
+        got = self._eh_segment()
+        if not got:
+            return
+        pre, seg = got
+        if not seg:
+            return
+        bound = min([x for x in self.eh_members if x > off], default=None)
+        defs = {id(st) for st in seg if isinstance(st, SDef)}
+        labels = {st.name for st in seg if isinstance(st, SLabel)}
+        for st in pre:                  # nothing before the block may jump into it
+            if isinstance(st, (SIf, SGoto)) and st.label in labels:
+                return
+
+        def nodes():
+            for st in seg:
+                for e0 in st.exprs():
+                    stack = [e0]
+                    while stack:
+                        e = stack.pop()
+                        yield e
+                        if isinstance(e, BitField):
+                            stack.append(e.whole)
+                        stack.extend(e.kids())
+
+        builds = False
+        fields_abs: Dict[int, Tuple[str, int]] = {}
+        for st in seg:
+            if not isinstance(st, (SDef, SAssign, SIf, SGoto, SLabel, SComment)):
+                return
+            if isinstance(st, SAssign):
+                if type(st.lhs) is not Field:
+                    return
+                builds = True
+            if isinstance(st, (SIf, SGoto)) and st.label not in labels:
+                return
+        for e in nodes():
+            if isinstance(e, (Field, FieldAddr)):
+                if e.off < off or (bound is not None and e.off >= bound):
+                    return
+                if isinstance(e, Field):
+                    f = self.fields.get(e.off)
+                    if f and f["kind"].startswith("obj:"):
+                        return
+                    fields_abs[e.off] = (f["kind"], f["size"]) if f else (e.kind, e.size)
+            elif isinstance(e, Temp):
+                if id(e.d) not in defs:
+                    return
+            elif isinstance(e, Call):
+                if isinstance(e, NewExpr):
+                    return
+                if e.obj is not None and not (isinstance(e.obj, Temp) and id(e.obj.d) in defs):
+                    return
+            elif isinstance(e, (Var, Arg, Local, This, Unknown, FSW, Deref, AddrOf)):
+                return                  # the block reads the outer function, not just the member
+        if not builds or not fields_abs:
+            return
+        orig_field = self.fields.get(off)
+        block = copy.deepcopy(seg)
+        for st in block:                # the member's fields, relative to the member
+            for e0 in st.exprs():
+                stack = [e0]
+                while stack:
+                    e = stack.pop()
+                    if isinstance(e, (Field, FieldAddr)):
+                        e.off -= off
+                    if isinstance(e, BitField):
+                        stack.append(e.whole)
+                    stack.extend(e.kids())
+        del self.stmts[len(pre):]
+        o["built"] = True
+        self.eh_declared.add(off)
+        self._member_class(off, dtor, None, [])
+        t = self.eh_types[cls]
+        t["size"] = 0                   # finalized in finish_eh_inline_ctors, when every field is known
+        t["member_off"] = off
+        t["inline_fields"] = {a - off: ks for a, ks in fields_abs.items()}
+        t["inline_abs_fields"] = set(fields_abs)
+        t["inline_body_raw"] = block
+        set_base = False
+        if self.base is None and self.eh_base and "calls" in self.eh_base \
+                and self.eh_base.get("state") == prev and self.has_vptr:
+            # the frame's base object came to life at the previous state and no call constructed it:
+            # it is declared from the record alone, as a class with only a virtual destructor
+            self.base = {"ctor": None, "dtor": int(self.eh_base["calls"], 16), "types": []}
+            self.eh_base_record = True
+            set_base = True
+        self.eh_inline.append({"off": off, "cls": cls, "member": o, "orig": list(seg),
+                               "defs": [st for st in seg if isinstance(st, SDef)], "labels": labels,
+                               "anchor": pre[-1] if pre else None, "orig_field": orig_field,
+                               "set_base": set_base})
+
+    def finish_eh_inline_ctors(self) -> None:
+        """At the end of the lift: an extracted block moves only if nothing outside it uses its
+        temporaries or jumps to its labels. One that fails is put back where it was, and the member
+        falls back to the record-driven declaration (declare_eh_members). Sizes are finalized here:
+        a member runs to the next EH member or outer field that is not inside an extracted block."""
+        if not getattr(self, "eh_inline", None):
+            return
+        ext_temps: Set[int] = set()
+        ext_jumps: Set[str] = set()
+        for st in self.stmts:
+            for e0 in st.exprs():
+                for e in walk(e0):
+                    if isinstance(e, Temp):
+                        ext_temps.add(id(e.d))
+            if isinstance(st, (SIf, SGoto)):
+                ext_jumps.add(st.label)
+        for rec in list(reversed(self.eh_inline)):
+            if any(id(d) in ext_temps for d in rec["defs"]) or (rec["labels"] & ext_jumps):
+                at = 0
+                if rec["anchor"] is not None:
+                    for k, st in enumerate(self.stmts):
+                        if st is rec["anchor"]:
+                            at = k + 1
+                            break
+                self.stmts[at:at] = rec["orig"]
+                rec["member"]["built"] = False
+                self.eh_declared.discard(rec["off"])
+                if rec["orig_field"] is not None:
+                    self.fields[rec["off"]] = rec["orig_field"]
+                else:
+                    self.fields.pop(rec["off"], None)
+                t = self.eh_types.get(rec["cls"])
+                if t is not None:
+                    for kk in ("inline_fields", "inline_abs_fields", "inline_body_raw",
+                               "inline_body", "member_off"):
+                        t.pop(kk, None)
+                    t["size"] = 0
+                if rec.get("set_base") and self.eh_base_record and not any(
+                        r is not rec and r.get("set_base") for r in self.eh_inline):
+                    self.base = None
+                    self.eh_base_record = False
+                self.eh_inline.remove(rec)
+                continue
+            t = self.eh_types[rec["cls"]]
+            block = t.pop("inline_body_raw")
+            inline_temps(block)
+            t["inline_body"] = structure(block)
+        captured: Set[int] = set()
+        for rec in self.eh_inline:
+            captured |= self.eh_types[rec["cls"]].get("inline_abs_fields", set())
+        for rec in self.eh_inline:
+            t = self.eh_types[rec["cls"]]
+            cand = [x for x in self.eh_members if x > rec["off"]]
+            cand += [x for x in self.fields if x > rec["off"] and x not in captured]
+            if cand:
+                size = min(cand) - rec["off"]
+            else:
+                end = max((rel + sz for rel, (_k, sz) in t["inline_fields"].items()), default=4)
+                size = max(4, end)
+            t["size"] = size
+            self.fields[rec["off"]] = {"size": size, "kind": "obj:" + rec["cls"]}
 
     def eh_guard_end(self, x: Insn) -> bool:
         """Whether this call is the inline destructor of a scope guard: the function its destructor jumps to,
@@ -2474,6 +2681,19 @@ class Lifter:
             t["ctors"].setdefault(len(args), (ctor, ["double" if a.t(self) in ("float", "double") else "int" for a in args]))
         self.fields[off] = {"size": 1, "kind": "obj:" + cls}
         return cls
+
+    def declare_eh_members(self) -> None:
+        """The eh_member_decl reading, record-driven part: members the frame lists that no construction
+        call reached and no state store announced (0x0051F010: the state is never stored to) are declared
+        anyway, as objects with a destructor at their offset."""
+        if not (getattr(self, "eh_member_decl", False) or getattr(self, "eh_inline_ctor", False)) \
+                or self.cdtor != "ctor":
+            return
+        for off, o in list(self.eh_members.items()):
+            if not o.get("built") and "calls" in o:
+                o["built"] = True
+                self.eh_declared.add(off)
+                self._member_class(off, int(o["calls"], 16), None, [])
 
     def cdtor_call(self, x: Insn, obj: E, args: List[E]) -> bool:
         """In a constructor or destructor with an exception frame: the calls that build or destroy the base
@@ -3478,7 +3698,108 @@ def eh_sizes(lf) -> None:
         t["size"] = max(t["size"], room)
 
 
+def eh_inline_body_lines(lf, t: dict) -> List[str]:
+    """The extracted block as the body of the member's synthetic inline constructor, rendered against
+    the member's own fields (relative offsets) instead of the outer class's layout."""
+    saved_layout, saved_fields = lf.layout, lf.fields
+    lf.layout = {rel: kind for rel, (kind, _sz) in t["inline_fields"].items()}
+    lf.fields = {rel: {"size": sz, "kind": kind} for rel, (kind, sz) in t["inline_fields"].items()}
+    decl_types: Dict[str, List[str]] = {}
+
+    def add_decl(ty: str, name: str):
+        decl_types.setdefault(ctype(ty), [])
+        if name not in decl_types[ctype(ty)]:
+            decl_types[ctype(ty)].append(name)
+
+    def collect(ss):
+        for s in ss:
+            if isinstance(s, SDef) and not s.inline and (s.uses or not isinstance(s.value, Call)):
+                if s.uses:
+                    ty = s.value.t(lf)
+                    add_decl(ty if ty != "void" else "int", s.name)
+            if isinstance(s, SBlock):
+                collect(s.body)
+                collect(s.other)
+
+    collect(t["inline_body"])
+    lines: List[str] = []
+
+    def emit(ss: List[S], ind: str):
+        for s in ss:
+            if isinstance(s, SDef):
+                if s.inline:
+                    continue
+                if s.uses:
+                    lines.append(f"{ind}{s.name} = {s.value.r(lf)};")
+                elif isinstance(s.value, Call):
+                    lines.append(f"{ind}{s.value.r(lf)};")
+            elif isinstance(s, SAssign):
+                lt = s.lhs.t(lf)
+                want = lt if s.op == "=" else (None if lt in ("float", "double") else "int")
+                if s.op == "=" and lt == "bool" and isinstance(s.rhs, Num):
+                    rhs = "true" if s.rhs.v else "false"
+                else:
+                    rhs = conv(lf, s.rhs, want)
+                lines.append(f"{ind}{s.lhs.r(lf)} {s.op} {rhs};")
+            elif isinstance(s, SIf):
+                lines.append(f"{ind}if ({s.cond.r(lf)}) goto {s.label};")
+            elif isinstance(s, SGoto):
+                lines.append(f"{ind}goto {s.label};")
+            elif isinstance(s, SLabel):
+                lines.append(f"{s.name}:")
+            elif isinstance(s, SComment):
+                lines.append(f"{ind}// {s.text}")
+            elif isinstance(s, SBlock) and s.kind == "do":
+                lines.append(f"{ind}do {{")
+                emit(s.body, ind + "    ")
+                lines.append(f"{ind}}} while ({s.cond.r(lf)});")
+            elif isinstance(s, SBlock) and s.kind == "ifelse":
+                lines.append(f"{ind}if ({s.cond.r(lf)}) {{")
+                emit(s.body, ind + "    ")
+                lines.append(f"{ind}}} else {{")
+                emit(s.other, ind + "    ")
+                lines.append(f"{ind}}}")
+            elif isinstance(s, SBlock):
+                lines.append(f"{ind}if ({s.cond.r(lf)}) {{")
+                emit(s.body, ind + "    ")
+                lines.append(f"{ind}}}")
+
+    try:
+        emit(t["inline_body"], "        ")
+    finally:
+        lf.layout, lf.fields = saved_layout, saved_fields
+    head = []
+    for ty, ns in decl_types.items():
+        head.append(f"        {ty} {', '.join(ns)};")
+    return head + ([""] if head and lines else []) + lines
+
+
 def eh_class_decl(lf, cls: str, t: dict) -> List[str]:
+    if t.get("inline_body") is not None:
+        # a member whose inline constructor is the extracted block: the class is written with that
+        # constructor, its destructor declared, and its fields sized to the next EH member or field
+        lines = [f"class {cls}", "{", "public:"]
+        if t.get("aka"):
+            lines.insert(0, f"// {t['aka']}, written under the name that carries its destructor's address")
+        lines.append(f"    {cls}()")
+        lines.append("    {")
+        lines += eh_inline_body_lines(lf, t)
+        lines.append("    }")
+        if t.get("dtor") is not None:
+            lines.append(f"    ~{cls}();")
+        pos = 0
+        for rel in sorted(t["inline_fields"]):
+            kind, sz = t["inline_fields"][rel]
+            if rel > pos:
+                lines.append(f"    char m_pad{pos:02X}[0x{rel - pos:X}];")
+            lines.append(f"    {ctype(kind)} m_Field{rel:02X}; // +0x{rel:02X}")
+            pos = rel + sz
+        if t["size"] > pos:
+            lines.append(f"    char m_pad{pos:02X}[0x{t['size'] - pos:X}];")
+        lines.append("};")
+        if t["ns"]:
+            lines = [" ".join(f"namespace {p} {{" for p in t["ns"])] + lines + [" ".join("}" for _ in t["ns"])]
+        return lines
     st = lf.structs.get(cls) or {"methods": {}, "virtuals": {}}
     lines = [f"class {cls}", "{", "public:"]
     if t.get("aka"):
@@ -4099,19 +4420,26 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
     if out and re.search(r"^Class_\w+::Class_\w+\(|^\w+::\w+\(.*\)\n(?:    : .*\n)?\{", out[0], re.M) \
             and "exception frame" in out[0]:
         k = 1
-        for inits, stores in ((True, False), (False, True), (True, True)):
+        for inits, stores, decl, inl in ((True, False, False, False), (False, True, False, False),
+                                         (True, True, False, False), (False, False, True, False),
+                                         (True, True, True, False), (False, False, False, True),
+                                         (True, True, False, True)):
             try:                            # a constructor: the first calls on members as their constructors;
-                code = synthesize(symbol, va_label, target, disasm, relocs, ctor_inits=inits, base_stores=stores)
-                if code not in out:         # stores right after the base's constructor as that constructor's
-                    out.insert(k, code)
-                    k += 1
+                code = synthesize(symbol, va_label, target, disasm, relocs, ctor_inits=inits,
+                                  base_stores=stores, eh_member_decl=decl, eh_inline_ctor=inl)
+                if code not in out:         # stores right after the base's constructor as that constructor's;
+                    out.insert(k, code)     # decl: pointer members the record lists but no call constructs;
+                    k += 1                  # inl: the block building such a member is its inline constructor
             except Exception:
                 pass
     if out and "exception frame" in out[0]:
         # an object with a destructor, built by a real call to its constructor instead of an inline
         # constructor that forwards: the arguments are pushed before the object's address is worked out
         for kw in ({}, {"flip_value": True}, {"ctor_inits": True}, {"base_stores": True},
-                   {"ctor_inits": True, "base_stores": True}):
+                   {"ctor_inits": True, "base_stores": True}, {"eh_member_decl": True},
+                   {"ctor_inits": True, "base_stores": True, "eh_member_decl": True},
+                   {"eh_inline_ctor": True},
+                   {"ctor_inits": True, "base_stores": True, "eh_inline_ctor": True}):
             try:
                 code = synthesize(symbol, va_label, target, disasm, relocs, real_ctors=True, **kw)
                 if code not in out:
@@ -4389,7 +4717,8 @@ def member_order(cpp: str) -> str:
 def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str], relocs=None,
                flip_value: bool = False, pass_this: bool = False, switch_goto: bool = False,
                ctor_inits: bool = False, base_stores: bool = False, real_ctors: bool = False,
-               use_shapes: bool = False) -> str:
+               use_shapes: bool = False, eh_member_decl: bool = False,
+               eh_inline_ctor: bool = False) -> str:
     m = re.search(r"0x([0-9A-Fa-f]+)", va_label or "")
     va = int(m.group(1), 16) if m else None
     thunk = adjustor_thunk(target, va)
@@ -4414,6 +4743,8 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
         lf.base_stores = base_stores
         lf.real_ctors = real_ctors
         lf.use_shapes = use_shapes
+        lf.eh_member_decl = eh_member_decl
+        lf.eh_inline_ctor = eh_inline_ctor
         lf.game = game
         lf.eh = eh_frame_for(lf.game, va)
         lf.has_vptr = lf.own_slot is not None
@@ -4696,6 +5027,7 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
     if is_method:
         lf.cls_ref = (cls if not tmpl else f"{cls}<{', '.join(tmpl[1])}>")
     stmts = lf.stmts
+    lf.finish_eh_inline_ctors()
     forward_float_returns(lf)
     inline_temps(stmts)
 
@@ -4734,7 +5066,8 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
         scope_locals(lf, stmts)
     inits: List[S] = []
     if lf.cdtor == "ctor":
-        stmts, inits = cdtor_inits(stmts)
+        lf.declare_eh_members()
+        stmts, inits = cdtor_inits(stmts, getattr(lf, "eh_declared", ()) or ())
         # A call interleaved with body statements cannot always move to an
         # initializer list. Keep the calls instead of inventing a default ctor.
         if not inits and any(isinstance(st, SInit) and st.args for st in stmts):
@@ -4755,7 +5088,10 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
                 layout[off] = lf.fields[off]["kind"]
                 continue                      # the base class's member
             f = lf.fields[off]
-            size = f["size"] if not f["kind"].startswith("obj:") else 1
+            if f["kind"].startswith("obj:") and lf.eh_types.get(f["kind"][4:], {}).get("inline_body") is not None:
+                size = f["size"]            # an extracted inline-constructor member: its true size
+            else:
+                size = f["size"] if not f["kind"].startswith("obj:") else 1
             align = 1 if f["kind"].startswith("obj:") else min(size, 4)
             if off < pos or off % align:
                 continue
@@ -4798,7 +5134,8 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
                 and not re.search(rf"\b{re.escape(name)}\b", "\n".join(body + decls)):
             continue                              # nothing left that uses it (its one call became a `new`)
         out += struct_decl(lf, name, st) + [""]
-    for name in sorted((n for n in lf.eh_types if not lf.eh_types[n].get("guard")),
+    for name in sorted((n for n in lf.eh_types if not lf.eh_types[n].get("guard")
+                        and lf.eh_types[n].get("inline_body") is None),
                        key=lambda n: (bool(lf.eh_types[n].get("inner")), n)):
         out += eh_class_decl(lf, name, lf.eh_types[name]) + [""]
     # extern "C" globals and functions
@@ -4828,7 +5165,8 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
         ext.append(f'{lang}{ctype(c.ret)} {kw} {name}({c.params()});')
     if ext:
         out += ext + [""]
-    for name in sorted(n for n in lf.eh_types if lf.eh_types[n].get("guard")):
+    for name in sorted(n for n in lf.eh_types
+                       if lf.eh_types[n].get("guard") or lf.eh_types[n].get("inline_body") is not None):
         out += eh_class_decl(lf, name, lf.eh_types[name]) + [""]     # its inline bodies call the functions above
     bases_done: Set[int] = set()
     for name in sorted(lf.eh_news):
@@ -5130,14 +5468,18 @@ def eh_new_decl(cls: str, n: dict, done: Set[int]) -> List[str]:
     return lines
 
 
-def cdtor_inits(stmts: List[S]) -> Tuple[List[S], List[S]]:
+def cdtor_inits(stmts: List[S], declared=()) -> Tuple[List[S], List[S]]:
     """(the body, the initializers) of a constructor: everything up to the last base or member constructed
-    belongs to the initializer list, when it is all constructions and plain member stores (`m_x(0)`)."""
+    belongs to the initializer list, when it is all constructions and plain member stores (`m_x(0)`).
+    Stores to a member declared from the record alone (eh_declared) stay in the body: written as
+    `m_FieldXX(0)` they would call a constructor that member does not have."""
     last = max((k for k, st in enumerate(stmts) if isinstance(st, SInit)), default=-1)
     inits: List[S] = []
     keep: List[S] = []
     for st in stmts[:last + 1]:
-        if isinstance(st, SInit) or (isinstance(st, SAssign) and st.op == "=" and type(st.lhs) is Field):
+        if isinstance(st, SAssign) and st.op == "=" and type(st.lhs) is Field and st.lhs.off in declared:
+            keep.append(st)
+        elif isinstance(st, SInit) or (isinstance(st, SAssign) and st.op == "=" and type(st.lhs) is Field):
             inits.append(st)
         elif isinstance(st, SDef) and (st.inline or (not st.uses and not isinstance(st.value, Call))):
             keep.append(st)
@@ -5172,6 +5514,8 @@ def cdtor_base_decl(lf, base_cls: str, written_dtor: bool) -> List[str]:
     virt = "    virtual void vfunc_00();"
     if lf.cdtor == "ctor":
         types = b["types"]
+        if b.get("ctor") is None:            # the base the record lists but no call constructs
+            return [f"class {base_cls}", "{", "public:", f"    virtual ~{base_cls}();", "};"]
         if b["dtor"] is None:                # no destructor to name: the class is named for its constructor
             return [f"class {base_cls}", "{", "public:", f"    {base_cls}({', '.join(ctype(t) for t in types)});"] \
                 + ([virt] if lf.has_vptr else []) + ["};"]
