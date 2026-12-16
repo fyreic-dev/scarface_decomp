@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 21,397 of 23,819 functions matched (89.83%). NOT COMPLETE YET.
-// The 2,422 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 21,476 of 23,819 functions matched (90.16%). NOT COMPLETE YET.
+// The 2,343 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -9719,7 +9719,35 @@ int Class_0040AEB0::sub_0040AEB0(bool arg0, int arg1, int arg2) {
     return result;
 }
 
-// [TODO] 0x0040AF00 sub_0040AF00 (98 B)
+// ============================================================================
+// [VERIFIED] sub_0040AF00 (0x0040AF00, 98 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Restarts the blend of the mover held at +0x0C: marks it active, takes its current weight as the start, sets a 300 duration, clears the time and the remaining we
+// ============================================================================
+// bin: pc
+// va: 0x0040AF00
+// what: Restarts the blend of the mover held at +0x0C: marks it active, takes its current weight as the start, sets a 300 duration, clears the time and the remaining weight to 1 minus the start, then starts it toward the given position (sub_0066C030).
+// tool: Claude Opus 5.5 (matching swarm)
+
+struct Vector { float x, y, z; };
+
+struct Mover { char pad[0x10]; float m_Time; float m_Duration; float m_Start; float m_Remaining; float m_Weight; bool m_Active; void sub_0066C030(Vector v, int a2, void* p);};
+struct Holder { char pad[0x14]; Mover* m_Mover; };
+struct Body { char pad[0x60]; int m_Field60; };
+class Class_0040AF00 { public: void sub_0040AF00(const Vector& v, int a2); char pad[8]; Body* m_Field08; Holder* m_Field0C; };
+void Class_0040AF00::sub_0040AF00(const Vector& v, int a2)
+{
+    Mover* m = 0;
+    if (m_Field0C) m = m_Field0C->m_Mover;
+    bool& active = m->m_Active;
+    active = true;
+    m->m_Start = m->m_Weight;
+    m->m_Duration = 300.0f;
+    m->m_Time = 0.0f;
+    m->m_Remaining = 1.0f - m->m_Start;
+    m->sub_0066C030(v, a2, &m_Field08->m_Field60);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0040AF70 (0x0040AF70, 31 B)
 // By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -10542,7 +10570,40 @@ void Class_0040B5F0::sub_0040B5F0() {
     ((Object *)obj)->vfunc_06(0);
 }
 
-// [TODO] 0x0040B6F0 sub_0040B6F0 (95 B)
+// ============================================================================
+// [VERIFIED] sub_0040B6F0 (0x0040B6F0, 95 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets a new value at +0x1DC and keeps at +0x1D8 the smaller of the old and the given one when both are non-negative (else the given one).
+// ============================================================================
+// bin: pc
+// va: 0x0040B6F0
+// what: Sets a new value at +0x1DC and keeps at +0x1D8 the smaller of the old and the given one when both are non-negative (else the given one).
+// tool: claude-opus-5-5 (swarm2 T7), by hand
+
+
+
+class Class_0040B6F0
+{
+public:
+    void sub_0040B6F0(float a1, float a2);
+    char m_pad00[0x1D8];
+    float m_Field1D8; // +0x1D8
+    float m_Field1DC; // +0x1DC
+};
+
+void Class_0040B6F0::sub_0040B6F0(float a1, float a2)
+{
+    if (a1 >= 0.0f) {
+        if (m_Field1DC >= 0.0f) {
+            if (!(a1 < m_Field1DC)) a1 = m_Field1DC;
+            m_Field1D8 = a1; m_Field1DC = a2; return;
+        }
+        m_Field1D8 = a1; m_Field1DC = a2; return;
+    }
+    m_Field1D8 = a1;
+    m_Field1DC = a2;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0040B750 (0x0040B750, 137 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -11377,7 +11438,51 @@ float Class_0040CAC0::sub_0040CAC0() {
     return DAT_007B8FF0;
 }
 
-// [TODO] 0x0040CB30 sub_0040CB30 (194 B)
+// ============================================================================
+// [VERIFIED] sub_0040CB30 (0x0040CB30, 194 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Hands back a stored position in the given vector when it is still the zero vector (or this object is not moving, or a flag is off) and its keep flag is set, the
+// ============================================================================
+// bin: pc
+// va: 0x0040CB30
+// what: Hands back a stored position in the given vector when it is still the zero vector (or this object is not moving, or a flag is off) and its keep flag is set, then clears the caller's flag and this object's +0x164.
+// tool: claude-opus-5-5 (swarm2 T7), by hand
+
+#include <math.h>
+
+struct Vector_0040CB30
+{
+    float x, y, z;
+    bool sub_00660770(const Vector_0040CB30& a1, float a2) const;
+    Vector_0040CB30& operator=(const Vector_0040CB30& o) { x = o.x; y = o.y; z = o.z; return *this; }
+    float Length() const { return sqrtf(x * x + y * y + z * z); }
+};
+
+extern "C" Vector_0040CB30 DAT_007FD2F8;
+
+class Class_0040CB30
+{
+public:
+    void sub_0040CB30(int a1, Vector_0040CB30* a2, bool* a3, int a4);
+    char m_pad00[0x10C];
+    Vector_0040CB30 m_Field10C; // +0x10C
+    char m_pad118[0x4C];
+    int m_Field164; // +0x164
+    char m_pad168[0x3C];
+    Vector_0040CB30 m_Field1A4; // +0x1A4
+    char m_pad1B0[0x7C];
+    unsigned int m_Field22C; // +0x22C
+};
+
+void Class_0040CB30::sub_0040CB30(int a1, Vector_0040CB30* a2, bool* a3, int a4)
+{
+    if (a2->sub_00660770(DAT_007FD2F8, 0.00001f) || m_Field10C.Length() <= 0.0f || !(m_Field22C & 1)) {
+        if (m_Field22C & 0x20) *a2 = m_Field1A4;
+    }
+    *a3 = false;
+    m_Field164 = 0;
+}
+
 // [TODO] 0x0040CC00 sub_0040CC00 (460 B)
 // [TODO] 0x0040CDD0 sub_0040CDD0 (279 B)
 // ============================================================================
@@ -12713,8 +12818,13 @@ bool Class_0040F330::sub_0040F330(int a1)
 
 // ============================================================================
 // [VERIFIED] sub_0040F340 = UpperBodyAnimStateCondition::UpperBodyAnimStateCondition (0x0040F340, 79 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 2 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_0040F340.cpp --bin pc --va 0x0040F340 --size 79 --match 'sub_0040F340' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0040F340
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // sub_0040F340 (PC 0x0040F340, 79 bytes)
 // Constructor of a class derived from the base constructed by sub_004349B0.
 // The base has a non-trivial destructor (hence the EH frame); the body assigns
@@ -12727,17 +12837,17 @@ struct Field10
 
 extern "C" char DAT_0072FC64[];
 
-class Base_004349B0
+class Class_004349B0_and_004349D0
 {
 public:
-    Base_004349B0();                 // sub_004349B0
-    ~Base_004349B0();
+    Class_004349B0_and_004349D0();                 // sub_004349B0
+    ~Class_004349B0_and_004349D0();
     virtual void VFunc00();
 
     char m_pad04[0xC];               // +0x04
 };
 
-class Class_0040F340 : public Base_004349B0
+class Class_0040F340 : public Class_004349B0_and_004349D0
 {
 public:
     Class_0040F340();                // sub_0040F340
@@ -15708,8 +15818,13 @@ DistanceToTargetCondition* DistanceToTargetCondition::vfunc_03(int a1)
 // [TODO] 0x004102A0 DistanceToTargetCondition::vfunc_15 (368 B)
 // ============================================================================
 // [VERIFIED] sub_00410410 = InitParamValueEnumOnFirstUse (0x00410410, 160 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_00410410.cpp --bin pc --va 0x00410410 --size 160 --match 'sub_00410410' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00410410
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // sub_00410410: first-use initialisation guarded by a use count.
 // When the count is zero, a 20-byte object derived from fight::ParamValueEnum
 // is allocated, constructed and handed to sub_006436B0; the count is then
@@ -15725,11 +15840,17 @@ extern "C" char sub_006484B0[];   // code address stored at offset 0x10 of the n
 extern "C" int __cdecl OperatorNew(int);             // name given: the allocator
 int __cdecl sub_006436B0(int, int, int);             // receives DAT_007FD454, the address of the object pointer, and 1
 
+// On construction failure the exception handler calls the deallocator at 0x0043CE70.
+struct Class_0043CE70
+{
+    static void operator delete(void* ptr);
+};
+
 namespace fight
 {
     // Class name and constructor come from the given symbol
     // ??0ParamValueEnum@fight@@QAE@H@Z.
-    struct ParamValueEnum
+    struct ParamValueEnum : Class_0043CE70
     {
         char* m_vtable;           // overwritten by the derived constructor with DAT_007303A8
         int   m_Field04;
@@ -15750,7 +15871,6 @@ struct DerivedParamValueEnum : fight::ParamValueEnum
     {
         return (void*)OperatorNew((int)size);
     }
-    static void operator delete(void* ptr);
 
     // Parameter names only mirror the members they are stored into.
     DerivedParamValueEnum(char* field08, int field0C, char* callback)
@@ -24988,7 +25108,30 @@ float Class_004149A0::sub_004149A0(Unk_004149A0*arg0,float arg1,int arg2){
  return result;
 }
 
-// [TODO] 0x00414A70 sub_00414A70 (129 B)
+// ============================================================================
+// [VERIFIED] sub_00414A70 (0x00414A70, 129 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Scores how far a grid cell is from a target cell (vertical distance weighted 40 times), with a fixed 100 penalty when exactly one of the two rows is zero.
+// ============================================================================
+// bin: pc
+// va: 0x00414A70
+// what: Scores how far a grid cell is from a target cell (vertical distance weighted 40 times), with a fixed 100 penalty when exactly one of the two rows is zero.
+// tool: claude-opus-5-5 (swarm2 T7), by hand
+
+struct Cell_00414A70 { char m_pad00[0x8]; int m_Field08; int m_Field0C; };
+
+inline float Abs(float value) { *(int*)&value &= 0x7FFFFFFF; return value; }
+
+float __stdcall sub_00414A70(const Cell_00414A70* a1, int a2, int a3)
+{
+    float dx = (float)(a1->m_Field08 - a2);
+    float dy = (float)a1->m_Field0C - a3;
+    if (!a1->m_Field08) dy = 0.0f;
+    if ((!a1->m_Field08 && a2) || (a1->m_Field08 && !a2)) { dx = 100.0f; dy = 100.0f; }
+    float ax = Abs(dx);
+    return Abs(dy) * 40.0f + ax;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00414B00 (0x00414B00, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -25295,7 +25438,80 @@ void Animation360Action::vfunc_01()
 }
 
 // [TODO] 0x00414E30 Animation360Action::vfunc_07 (307 B)
-// [TODO] 0x00414F70 Animation360Action::vfunc_12 (169 B)
+// ============================================================================
+// [VERIFIED] Animation360Action::vfunc_12 (0x00414F70, 169 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Steps the 360 animation: works out the playing speed (half, or the character's own rate on the last count), scales it by the clip's rate and hands it to both an
+// ============================================================================
+// bin: pc
+// va: 0x00414F70
+// what: Steps the 360 animation: works out the playing speed (half, or the character's own rate on the last count), scales it by the clip's rate and hands it to both animation layers.
+// tool: claude-opus-5-5 (swarm2 T7), by hand
+// verify: --match vfunc_12@Animation360Action
+
+struct Layer_00414F70
+{
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
+    virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06(); virtual void vfunc_07();
+    virtual void vfunc_08(); virtual void vfunc_09(); virtual void vfunc_10(); virtual void vfunc_11();
+    virtual Layer_00414F70* vfunc_12(); virtual void vfunc_13();
+    virtual void vfunc_14(float a1);
+};
+
+class Character_00414F70
+{
+public:
+    bool sub_005729B0();
+    float sub_00572F50();
+    void sub_00573DD0(int a1);
+    char m_pad00[0x1A8];
+    unsigned int m_Field1A8_0 : 5; // +0x1A8
+    unsigned int m_Field1A8_5 : 1; // +0x1A8 bit 5
+};
+
+struct Clip_00414F70 { char m_pad00[0xC]; float m_Field0C; };
+
+extern "C" Character_00414F70* DAT_00825A78;
+extern "C" Character_00414F70* __cdecl sub_00443A00(int a1);
+
+class Animation360Action
+{
+public:
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
+    virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06(); virtual void vfunc_07();
+    virtual void vfunc_08(); virtual void vfunc_09(); virtual void vfunc_10(); virtual void vfunc_11();
+    virtual bool vfunc_12(int a1);
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+    char m_pad10[0x8];
+    Clip_00414F70* m_Field18; // +0x18
+    Layer_00414F70* m_Field1C; // +0x1C
+    Layer_00414F70* m_Field20; // +0x20
+    int m_Field24; // +0x24
+};
+
+bool Animation360Action::vfunc_12(int a1)
+{
+    Character_00414F70* c = sub_00443A00(m_Field0C);
+    Layer_00414F70* a = m_Field1C->vfunc_12();
+    Layer_00414F70* b = m_Field20->vfunc_12();
+    float speed = 0.5f;
+    if (m_Field24 < 0) {
+        if (0 == c->m_Field1A8_5) speed = c->sub_00572F50();
+    } else {
+        if (m_Field24 == 0) {
+            Character_00414F70* g = DAT_00825A78;
+            if (g && c == g) c->sub_00573DD0(16);
+            else if (!c->sub_005729B0()) c->sub_00573DD0(21);
+        }
+        m_Field24--;
+    }
+    speed *= m_Field18->m_Field0C;
+    a->vfunc_14(speed);
+    b->vfunc_14(speed);
+    return true;
+}
+
 // ============================================================================
 // [VERIFIED] Animation360Action::vfunc_08 (0x00415020, 81 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -27216,7 +27432,60 @@ BlendAction* BlendAction::vfunc_03(int a1)
     return this;
 }
 
-// [TODO] 0x00417E10 CameraShakeAction::vfunc_07 (99 B)
+// ============================================================================
+// [VERIFIED] CameraShakeAction::vfunc_07 (0x00417E10, 99 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Starts the camera shake: when there is a camera, hands it the shake's settings and its length (end frame minus start frame, in seconds at 30 frames a second).
+// ============================================================================
+// bin: pc
+// va: 0x00417E10
+// what: Starts the camera shake: when there is a camera, hands it the shake's settings and its length (end frame minus start frame, in seconds at 30 frames a second).
+// tool: claude-opus-5-5 (swarm2 T7), by hand
+// verify: --match vfunc_07@CameraShakeAction
+
+struct ShakeData_00417E10
+{
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
+    virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06(); virtual void vfunc_07();
+    virtual void vfunc_08(); virtual void vfunc_09(); virtual void vfunc_10(); virtual void vfunc_11();
+    virtual void vfunc_12(); virtual void vfunc_13(); virtual void vfunc_14(); virtual void vfunc_15();
+    virtual void vfunc_16(); virtual void vfunc_17(); virtual void vfunc_18(); virtual void vfunc_19();
+    virtual void vfunc_20(); virtual void vfunc_21(); virtual void vfunc_22();
+    virtual float vfunc_23();
+    virtual void vfunc_24();
+    virtual float vfunc_25();
+    char m_pad04[0x18];
+    int m_Field1C; // +0x1C
+    float m_Field20; float m_Field24; float m_Field28;
+};
+
+class Camera_00417E10
+{
+public:
+    void sub_0055EFE0(int a1, float a2, float a3, float a4, float a5);
+};
+
+extern "C" Camera_00417E10* DAT_008251A8;
+
+class CameraShakeAction
+{
+public:
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
+    virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06();
+    virtual bool vfunc_07(int a1);
+    char m_pad04[0x4];
+    ShakeData_00417E10* m_Field08; // +0x08
+};
+
+bool CameraShakeAction::vfunc_07(int a1)
+{
+    Camera_00417E10* camera = DAT_008251A8;
+    if (!camera) return false;
+    float length = (m_Field08->vfunc_25() - m_Field08->vfunc_23()) / 30.0f;
+    camera->sub_0055EFE0(m_Field08->m_Field1C, length, m_Field08->m_Field20, m_Field08->m_Field24, m_Field08->m_Field28);
+    return true;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00417E80 = CameraShakeAction::CameraShakeAction (0x00417E80, 106 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -29627,17 +29896,21 @@ Class_0041A670::~Class_0041A670()
 
 // ============================================================================
 // [VERIFIED] sub_0041A6E0 (0x0041A6E0, 76 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_0041A6E0.cpp --bin pc --va 0x0041A6E0 --size 76 --match 'sub_0041A6E0' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0041A6E0
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // sub_0041A6E0 (PC 0x0041A6E0, 76 bytes)
-// Destructor of a class holding two 0x10-byte members. Each member's destructor
-// calls sub_006EBBD0. Members are destroyed in reverse order (+0x10, then +0x00),
+// Destructor of a class holding two 0x10-byte members. Both members use the
+// destructor at 0x006EBBD0. Members are destroyed in reverse order (+0x10, then +0x00),
 // which is why the function carries an EH frame.
 
-struct Field10
+struct Class_006EBBD0
 {
-    ~Field10() { sub_006EBBD0(); }
-    void sub_006EBBD0();
+    ~Class_006EBBD0();
 
     char m_pad00[0x10];
 };
@@ -29647,8 +29920,8 @@ class Class_sub_0041A6E0
 public:
     ~Class_sub_0041A6E0();
 
-    Field10 m_Field00; // +0x00
-    Field10 m_Field10; // +0x10
+    Class_006EBBD0 m_Field00; // +0x00
+    Class_006EBBD0 m_Field10; // +0x10
 };
 
 Class_sub_0041A6E0::~Class_sub_0041A6E0()
@@ -31336,8 +31609,13 @@ template class ParamName<Animation360Track>;
 
 // ============================================================================
 // [VERIFIED] sub_0041BA50 = RegisterCallbackOnFirstUse (0x0041BA50, 146 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_0041BA50.cpp --bin pc --va 0x0041BA50 --size 146 --match 'sub_0041BA50' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0041BA50
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // sub_0041BA50 (PC 0x0041BA50, 146 bytes)
 // While the global counter DAT_007FD54C is still zero, allocates a 12-byte callback
 // object wrapping sub_004E6DA0 and hands it to sub_006436B0 together with the
@@ -31354,12 +31632,17 @@ extern "C" void __cdecl sub_004E6DA0(void);                          // function
 extern "C" void* __cdecl OperatorNew(unsigned int size);
 
 void __cdecl sub_006436B0(void* target, void* item, int count);      // may throw (C++ linkage)
-void __cdecl ReleaseMemory(void* ptr);   // only reached from the unwind funclet
 
 // Name rests on its use: the type of the parameterless __cdecl function stored at +8.
 typedef void (__cdecl *CallbackFunction)(void);
 
-struct Callback
+// On construction failure the exception handler calls the deallocator at 0x0043CE70.
+struct Class_0043CE70
+{
+    static void operator delete(void* ptr);
+};
+
+struct Callback : Class_0043CE70
 {
     void* m_VTable;                 // +0: set to DAT_007312C8 after the base initialiser runs
     int m_Field04;                  // +4: never touched here, purpose unknown, stand-in kept
@@ -31379,12 +31662,6 @@ struct Callback
     static void* operator new(unsigned int size)
     {
         return OperatorNew(size);
-    }
-
-    // Only used if the constructor throws (exception unwind path).
-    static void operator delete(void* ptr)
-    {
-        ReleaseMemory(ptr);
     }
 };
 
@@ -33766,8 +34043,13 @@ BlendTrack* BlendTrack::vfunc_03(int a1)
 
 // ============================================================================
 // [VERIFIED] sub_0041C900 (0x0041C900, 219 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 3 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_0041C900.cpp --bin pc --va 0x0041C900 --size 219 --match 'sub_0041C900' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0041C900
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // sub_0041C900 (PC 0x0041C900, 219 bytes)
 //
 // Counted setup: the first time this runs (counter DAT_007FD578 is zero) it
@@ -33797,10 +34079,10 @@ typedef void (__cdecl* CallbackFn)(void);
 // Base entry: its constructor is out of line at 0x006437E0 and takes one
 // string pointer. Class name describes its role only (base of the two entries
 // built below).
-class EntryBase
+class Class_006437E0
 {
 public:
-    EntryBase(const char* name);
+    Class_006437E0(const char* name);
     virtual void Invoke();
 
     // Allocation goes through the engine allocator (call at +28 / +6D).
@@ -33808,6 +34090,8 @@ public:
 
     int m_Field04;   // offset 4, not touched here; stand-in kept
 };
+
+typedef Class_006437E0 EntryBase;
 
 // Derived entry (vtable at 0x00731918) that stores a plain function pointer
 // at offset 8, written inline after the base constructor returns.
@@ -34574,8 +34858,13 @@ JointCollisionTrack* JointCollisionTrack::vfunc_03(int a1)
 
 // ============================================================================
 // [VERIFIED] sub_0041CE60 = RegisterCallbackEntries (0x0041CE60, 288 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 4 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_0041CE60.cpp --bin pc --va 0x0041CE60 --size 288 --match 'sub_0041CE60' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0041CE60
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // sub_0041CE60 (PC 0x0041CE60, 288 bytes)
 // The first time through (the counter DAT_007FD58C is still zero) this allocates
 // three named entries, each holding a function pointer, and hands them as an
@@ -34602,33 +34891,40 @@ void* __cdecl OperatorNew(unsigned int size);
 // Receives DAT_007FD588, the array of entry pointers and the entry count (3).
 void __cdecl sub_006436B0(void* registry, void** entries, int count);
 
+// On construction failure the exception handler calls the deallocator at 0x0043CE70.
+struct Class_0043CE70
+{
+    static void operator delete(void* ptr);
+};
+
 // Base class whose constructor is at 0x006437E0 and takes one string.
 // "Named" rests on that single string argument only.
-class NamedEntryA
+class Class_006437E0 : public Class_0043CE70
 {
 public:
-    NamedEntryA(const char* name);          // 0x006437E0
+    Class_006437E0(const char* name);
     virtual void VFunc00();
 
     // Class-level operator new so the allocation goes through OperatorNew.
     static void* operator new(unsigned int size) { return OperatorNew(size); }
-    static void operator delete(void* p);
 
     int m_Field04;                          // +4, not touched here; purpose unknown
 };
 
 // Second base class, same shape, constructor at 0x006438E0.
-class NamedEntryB
+class Class_006438E0 : public Class_0043CE70
 {
 public:
-    NamedEntryB(const char* name);          // 0x006438E0
+    Class_006438E0(const char* name);
     virtual void VFunc00();
 
     static void* operator new(unsigned int size) { return OperatorNew(size); }
-    static void operator delete(void* p);
 
     int m_Field04;                          // +4, not touched here; purpose unknown
 };
+
+typedef Class_006437E0 NamedEntryA;
+typedef Class_006438E0 NamedEntryB;
 
 // 12-byte entry, vtable at 0x00731B40: NamedEntryA plus a function pointer at +8.
 class CallbackEntryA : public NamedEntryA
@@ -37596,20 +37892,27 @@ int LayeredAnimationTrack::vfunc_20(int arg0) {
 
 // ============================================================================
 // [VERIFIED] sub_0041E4D0 (0x0041E4D0, 40 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_0041E4D0.cpp --bin pc --va 0x0041E4D0 --size 40 --match 'sub_0041E4D0' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0041E4D0
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // sub_0041E4D0 (PC 0x0041E4D0, 40 bytes)
 // Returns an object by value, built from a table entry selected by the byte at +0x28.
 
 extern "C" int DAT_007BB228[];
 
 // Value type returned through the hidden return pointer; its constructor is at 0x00668440.
-struct Object
+struct Class_00668440
 {
-    Object(int value);   // 0x00668440
-    ~Object();
+    Class_00668440(int value);
+    ~Class_00668440();
     int m_Field00;
 };
+
+typedef Class_00668440 Object;
 
 class Class_0041E4D0
 {
@@ -39187,8 +39490,13 @@ int SoundPlayTrack::vfunc_08(int a1)
 
 // ============================================================================
 // [VERIFIED] sub_0041ED50 = SoundPlayTrack::SoundPlayTrack (0x0041ED50, 75 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 3 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_0041ED50.cpp --bin pc --va 0x0041ED50 --size 75 --match 'sub_0041ED50' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0041ED50
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // SoundPlayTrack::SoundPlayTrack (PC 0x0041ED50, 75 bytes)
 //
 // Constructor of SoundPlayTrack. It runs the base-class constructor
@@ -39205,10 +39513,10 @@ int SoundPlayTrack::vfunc_08(int a1)
 
 // Member object at +0x20; its constructor is the function at 0x006EB6A0.
 // Purpose unknown, so the address-based name stays.
-class Member_sub_006EB6A0
+class Class_006EB6A0
 {
 public:
-    Member_sub_006EB6A0();
+    Class_006EB6A0();
 
     int m_Field00; // +0x00  (never touched here; stand-in kept)
 };
@@ -39217,24 +39525,24 @@ public:
 // Purpose unknown, so the address-based name stays.
 // The destructor is deliberately non-virtual so that this translation unit
 // emits only the constructor (no scalar deleting destructor).
-class Base_sub_00435DA0
+class Class_00435DA0_and_00435D70
 {
 public:
-    Base_sub_00435DA0();
-    ~Base_sub_00435DA0();
+    Class_00435DA0_and_00435D70();
+    ~Class_00435DA0_and_00435D70();
 
     virtual void vfunc00(); // slot 0; role unknown, stand-in kept
 
     char m_pad04[0x18]; // +0x04
 };
 
-class SoundPlayTrack : public Base_sub_00435DA0
+class SoundPlayTrack : public Class_00435DA0_and_00435D70
 {
 public:
     SoundPlayTrack();
 
     int m_Field1C;                 // +0x1C  only seen being zeroed; stand-in kept
-    Member_sub_006EB6A0 m_Field20; // +0x20  only seen being default-constructed; stand-in kept
+    Class_006EB6A0 m_Field20; // +0x20  only seen being default-constructed; stand-in kept
 };
 
 SoundPlayTrack::SoundPlayTrack()
@@ -40382,8 +40690,13 @@ void __cdecl sub_0041F2E0(void)
 
 // ============================================================================
 // [VERIFIED] sub_0041F410 = InitCallbackEntriesRefCounted (0x0041F410, 346 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 5 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_0041F410.cpp --bin pc --va 0x0041F410 --size 346 --match 'sub_0041F410' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0041F410
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // sub_0041F410 (PC 0x0041F410, 346 bytes)
 // Reference-counted start-up routine: when the counter DAT_007FD6AC is zero it
 // allocates four small "name + callback" objects and passes the array of them
@@ -40394,13 +40707,18 @@ typedef unsigned int size_t;
 // Game heap allocator; the name OperatorNew is given by the task notes.
 void* __cdecl OperatorNew(size_t size);
 
+// On construction failure the exception handler calls the deallocator at 0x0043CE70.
+struct Class_0043CE70
+{
+    static void operator delete(void* ptr);
+};
+
 // Common root of all entries (allocation goes through OperatorNew).
 // Layout: vtable at +0, name string at +4 (the constructors take a const char*).
-class FunctionEntry
+class FunctionEntry : public Class_0043CE70
 {
 public:
     static void* operator new(size_t size) { return OperatorNew(size); }
-    static void  operator delete(void* p)  { ::operator delete(p); }
 
     virtual void Invoke() = 0;
 
@@ -40409,23 +40727,26 @@ protected:
 };
 
 // Three entry kinds, told apart only by which out-of-line constructor is called.
-class FunctionEntryKindA : public FunctionEntry
+class Class_006437E0 : public FunctionEntry
 {
 public:
-    FunctionEntryKindA(const char* name);                // 0x006437E0
+    Class_006437E0(const char* name);
 };
+typedef Class_006437E0 FunctionEntryKindA;
 
-class FunctionEntryKindB : public FunctionEntry
+class Class_00643750 : public FunctionEntry
 {
 public:
-    FunctionEntryKindB(const char* name);                // 0x00643750
+    Class_00643750(const char* name);
 };
+typedef Class_00643750 FunctionEntryKindB;
 
-class FunctionEntryKindC : public FunctionEntry
+class Class_00643850 : public FunctionEntry
 {
 public:
-    FunctionEntryKindC(const char* name);                // 0x00643850
+    Class_00643850(const char* name);
 };
+typedef Class_00643850 FunctionEntryKindC;
 
 // The value stored at +8 of each entry is the address of a code routine.
 typedef void (__cdecl *EntryCallback)();
@@ -42374,7 +42695,113 @@ Sphere_004202D0* Class_004202D0::sub_004202D0(Sphere_004202D0* out) const
     return out;
 }
 
-// [TODO] 0x004203B0 sub_004203B0 (202 B)
+// ============================================================================
+// [VERIFIED] sub_004203B0 = Collidable::~Collidable (0x004203B0, 202 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Collidable's destructor: deactivates it, clears its flag bit 7 (copying it to the attached body's top flag bit and marking the body changed), clears bits 8-11,
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004203B0.cpp --va 0x004203B0 --bin pc --match '??1Collidable@@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004203B0
+// what: Collidable's destructor: deactivates it, clears its flag bit 7 (copying it to the attached body's top flag bit and marking the body changed), clears bits 8-11, then releases (kind 1) or frees (kind 2) what it holds at +0x18, and runs Entity's destructor.
+// tool: Claude Opus 5.5
+
+struct Flags48
+{
+    unsigned __int64 m_Low : 63;
+    unsigned __int64 m_Top : 1;
+};
+
+class Body
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();            // drops a reference
+    __forceinline void SetTop(bool value)
+    {
+        Flags48 flags = m_Flags;
+        if (value)
+            flags.m_Top = 1;
+        else
+            flags.m_Top = 0;
+        m_Field34 |= 8;
+        m_Flags = flags;
+    }
+    char m_pad04[0x30];
+    unsigned char m_Field34;            // +0x34
+    char m_pad35[0x13];
+    Flags48 m_Flags;                    // +0x48
+    char m_pad50[0x8];
+    int m_Field58;                      // +0x58
+};
+
+template <class T> inline void Release(T*& p)
+{
+    if (p) {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+namespace core {
+class IRefCount
+{
+public:
+    virtual ~IRefCount();               // 0x0043D6E0
+};
+}
+
+// pure3d::Entity and content::LoadObject declare no destructor of their own: theirs are the compiler's, and the
+// game's copy of them is IRefCount's (0x0043D6E0, the same bytes).
+
+class Collidable : public core::IRefCount
+{
+public:
+    virtual ~Collidable();
+    void sub_00420110(bool active);
+    void SyncTop()
+    {
+        Body* body = m_Field18;
+        if (m_Field1C == 1 && body) {
+            Flags48 flags = body->m_Flags;
+            if (m_Flag7)
+                flags.m_Top = 1;
+            else
+                flags.m_Top = 0;
+            body->m_Field34 |= 8;
+            body->m_Flags = flags;
+        }
+    }
+    char m_pad04[0x14];
+    Body* m_Field18;                    // +0x18
+    int m_Field1C;                      // +0x1C
+    unsigned short m_Field20;           // +0x20
+    unsigned short m_Bits0 : 6;         // +0x22
+    unsigned short m_Active : 1;
+    unsigned short m_Flag7 : 1;
+    unsigned short m_Bits8 : 4;
+    unsigned short m_Bits12 : 4;
+};
+
+Collidable::~Collidable()
+{
+    sub_00420110(false);
+    if (m_Flag7) {
+        m_Flag7 = 0;
+        SyncTop();
+    }
+    m_Bits8 = 0;
+    if (m_Field1C == 1) {
+        Body* body = m_Field18;
+        body->m_Field58 = 0;
+        Release(m_Field18);
+        m_Field18 = 0;
+    } else if (m_Field1C == 2) {
+        delete (char*)m_Field18;
+        m_Field18 = 0;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_00420480 (0x00420480, 107 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -44003,7 +44430,66 @@ S8 __cdecl sub_004216C0(int index)
     return r;
 }
 
-// [TODO] 0x00421700 sub_00421700 (144 B)
+// ============================================================================
+// [VERIFIED] sub_00421700 (0x00421700, 144 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Under the shared guard (9): when the object is set and its type id (+0x10) is one of the 56 table entries whose count (+0x08) is below its limit, registers the
+// ============================================================================
+// bin: pc
+// va: 0x00421700
+// verify: python portal/verify.py reports/to_submit/pc_00421700.cpp --va 0x00421700 --bin pc --match sub_00421700@
+// what: Under the shared guard (9): when the object is set and its type id (+0x10) is one of the 56 table entries whose count (+0x08) is below its limit, registers the object with that entry and passes the value to two of its set-up members.
+// tool: Claude Opus 5.5
+// how: read; a file-local helper: the object comes in ESI (static, the compiler picks it), the value on the stack because the callee keeps it in EBP, which never carries an argument. The count is a named short (loaded before the call), the receiver of the registering call a named local (that puts the object in ESI, the id in EDI). Its caller 0x00421790 is the matched one, unchanged but for the call.
+
+void sub_005E1BB0();
+struct Guard { char c; Guard(int n){((void(__cdecl*)(int))sub_005E1BB0)(n);} ~Guard(){((void(__cdecl*)())sub_005E1BB0)();}};
+struct Part{void sub_00409CF0(int);};
+struct Obj{int pad[2];Part part;int m_0C;int m_10; Obj* sub_0041FE00(int);void sub_00420020(int);void sub_00420110(int);void sub_00420180(int);};
+struct Class_00420510{int v[2];Class_00420510(Obj*);};
+typedef Class_00420510 Wrapper;
+extern "C" int DAT_00801774;
+extern "C" int sub_004205D0(int);
+extern "C" void* sub_006E97E0(int,int);
+extern "C" void* sub_0043CE20(int,int);
+inline void* operator new(unsigned n,int heap){return sub_0043CE20(n,heap);}
+extern "C" int sub_006DC360(int);
+struct Entry { char pad[8]; short m_08; short sub_004C02D0(); void sub_004C04D0(Obj*); };
+extern "C" Entry* DAT_008009A0[];
+struct Class_004B4250 { Class_004B4250(int a1){((void(__cdecl*)(int))sub_005E1BB0)(a1);} ~Class_004B4250(){((void(__cdecl*)())sub_005E1BB0)();} char m_pad00[4]; };
+static __declspec(noinline) void sub_00421700(Obj* p,int a) {
+ Class_004B4250 g(9);
+ if(p) {
+  int id=p->m_10;
+  if(id>=0 && id<56) {
+   short n=DAT_008009A0[id]->m_08;
+   if(n < DAT_008009A0[id]->sub_004C02D0()) {
+    Entry* e=DAT_008009A0[id];
+    e->sub_004C04D0(p);
+    p->sub_00420110(a);
+    p->sub_00420180(a);
+   }
+  }
+ }
+}
+
+Wrapper* sub_00421790(int a1,int a2,int a3,int a4){
+ Guard g(9);
+ int id=sub_004205D0(a2);
+ if(id>=0 && id<56){
+    Obj* mem=(Obj*)sub_006E97E0(36,DAT_00801774);
+    if(mem)id=(int)mem->sub_0041FE00(id);else id=0;
+    Obj* p=(Obj*)id;
+    p->part.sub_00409CF0(a1);
+    int saved=sub_006DC360(DAT_00801774);
+    p->sub_00420020(a3);
+    sub_006DC360(saved);
+    sub_00421700(p,a4);
+    return new(DAT_00801774)Wrapper(p);
+ }
+ return 0;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00421790 (0x00421790, 289 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -44088,7 +44574,87 @@ int __cdecl sub_004218C0(int arg0, int arg1, int arg2, int arg3) {
 
 // [TODO] 0x00421940 sub_00421940 (286 B)
 // [TODO] 0x00421A60 sub_00421A60 (318 B)
-// [TODO] 0x00421BA0 sub_00421BA0 (336 B)
+// ============================================================================
+// [VERIFIED] sub_00421BA0 (0x00421BA0, 336 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Makes a collidable of a valid type on the shared heap (guard 9, the heap made current for the call), sets it up with a1, gives it the two points *a3 and *a4, re
+// ============================================================================
+// bin: pc
+// va: 0x00421BA0
+// what: Makes a collidable of a valid type on the shared heap (guard 9, the heap made current for the call), sets it up with a1, gives it the two points *a3 and *a4, registers it through the static helper 0x00421700 with a5, and returns a new wrapper for it; null for an invalid type.
+// how: read; written in one file with its static callee 0x00421700 (object in ESI, the value on the stack) and that callee's other matched caller 0x00421790. The two points are copied into a local {Vec a, b} whose address is passed.
+// tool: Claude Opus 5.5
+// verify: python portal/verify.py reports/to_submit/pc_00421BA0.cpp --va 0x00421BA0 --bin pc --match sub_00421BA0
+void sub_005E1BB0();
+struct Guard { char c; Guard(int n){((void(__cdecl*)(int))sub_005E1BB0)(n);} ~Guard(){((void(__cdecl*)())sub_005E1BB0)();}};
+struct Part{void sub_00409CF0(int);};
+struct Vec{float x,y,z;};
+struct Seg{Vec a,b;};
+struct Obj{virtual void vfunc_00();virtual void vfunc_01();virtual void vfunc_02();virtual void vfunc_03();virtual void vfunc_04();virtual void vfunc_05();virtual void vfunc_06(int);
+ int pad;Part part;int m_0C;int m_10; Obj* sub_0041FE00(int);void sub_00420020(int);void sub_00420110(int);void sub_00420180(int);void sub_004200C0(Seg*);};
+// ScopedHeap, written under the name that carries its destructor's address
+struct Class_0043C730{Class_0043C730(int a1){sub_0043C710(a1);} void sub_0043C710(int); ~Class_0043C730(); char m_pad00[4];};
+struct Class_00420510{int v[2];Class_00420510(Obj*);};
+typedef Class_00420510 Wrapper;
+extern "C" int DAT_00801774;
+extern "C" int sub_004205D0(int);
+extern "C" void* sub_006E97E0(int,int);
+extern "C" void* sub_0043CE20(int,int);
+inline void* operator new(unsigned n,int heap){return sub_0043CE20(n,heap);}
+extern "C" int sub_006DC360(int);
+struct Entry { char pad[8]; short m_08; short sub_004C02D0(); void sub_004C04D0(Obj*); };
+extern "C" Entry* DAT_008009A0[];
+struct Class_004B4250 { Class_004B4250(int a1){((void(__cdecl*)(int))sub_005E1BB0)(a1);} ~Class_004B4250(){((void(__cdecl*)())sub_005E1BB0)();} char m_pad00[4]; };
+static __declspec(noinline) void sub_00421700(Obj* p,int a) {
+ Class_004B4250 g(9);
+ if(p) {
+  int id=p->m_10;
+  if(id>=0 && id<56) {
+   short n=DAT_008009A0[id]->m_08;
+   if(n < DAT_008009A0[id]->sub_004C02D0()) {
+    Entry* e=DAT_008009A0[id];
+    e->sub_004C04D0(p);
+    p->sub_00420110(a);
+    p->sub_00420180(a);
+   }
+  }
+ }
+}
+
+Wrapper* sub_00421790(int a1,int a2,int a3,int a4){
+ Guard g(9);
+ int id=sub_004205D0(a2);
+ if(id>=0 && id<56){
+    Obj* mem=(Obj*)sub_006E97E0(36,DAT_00801774);
+    if(mem)id=(int)mem->sub_0041FE00(id);else id=0;
+    Obj* p=(Obj*)id;
+    p->part.sub_00409CF0(a1);
+    int saved=sub_006DC360(DAT_00801774);
+    p->sub_00420020(a3);
+    sub_006DC360(saved);
+    sub_00421700(p,a4);
+    return new(DAT_00801774)Wrapper(p);
+ }
+ return 0;
+}
+Wrapper* sub_00421BA0(int a1,int a2,const Vec* a3,const Vec* a4,int a5){
+ Guard g(9);
+ Class_0043C730 heap(DAT_00801774);
+ int id=sub_004205D0(a2);
+ if(id>=0 && id<56){
+    Obj* mem=(Obj*)sub_006E97E0(36,DAT_00801774);
+    Obj* p=mem?mem->sub_0041FE00(id):0;
+    p->vfunc_06(a1);
+    Seg s;
+    s.a=*a3;
+    s.b=*a4;
+    p->sub_004200C0(&s);
+    sub_00421700(p,a5);
+    return new(DAT_00801774)Wrapper(p);
+ }
+ return 0;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00421CF0 (0x00421CF0, 88 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -44380,7 +44946,38 @@ void __cdecl sub_00421E90(int arg0, int arg1) {
     }
 }
 
-// [TODO] 0x00421F40 sub_00421F40 (233 B)
+// ============================================================================
+// [VERIFIED] sub_00421F40 (0x00421F40, 233 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Under the shared guard (9): sets or clears one bit of a linked record's 64-bit mask (+0x48) - set when `on` and either `force` or the 56x56 type-pair table allo
+// ============================================================================
+// bin: pc
+// va: 0x00421F40
+// what: Under the shared guard (9): sets or clears one bit of a linked record's 64-bit mask (+0x48) - set when `on` and either `force` or the 56x56 type-pair table allows the object's type with that bit - then marks the record dirty (+0x34 |= 8).
+// how: read; a file-local helper: the object comes in ECX and the bit number in EBX (static: the compiler picks them; EBX is never written, so it is not even saved). The 64-bit mask is read into a local in each arm (`|=` straight on the member gives `or [esi+48h],eax` under /G7); the type is re-read for the second table look-up, so it is declared volatile here.
+// tool: Claude Opus 5.5
+// verify: python portal/verify.py reports/to_submit/pc_00421F40.cpp --va 0x00421F40 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_00421F40@
+void sub_005E1BB0();
+struct Class_004B4250 { Class_004B4250(int a1){((void(__cdecl*)(int))sub_005E1BB0)(a1);} ~Class_004B4250(){((void(__cdecl*)())sub_005E1BB0)();} char m_pad00[4]; };
+struct R { char pad[0x34]; unsigned char flag; char p[0x13]; unsigned __int64 mask; };
+struct Inner { char pad[0x10]; volatile int type; R* sub_0041FE50(); };
+struct Obj { Inner* ptr; };
+extern "C" int DAT_007FD898[56][56];
+static __declspec(noinline) void sub_00421F40(Obj*obj,int bit,bool on,bool force) {
+ Class_004B4250 g(9);
+ if(obj) {
+  R* r=obj->ptr->sub_0041FE50();
+  if(r) {
+   unsigned __int64 mask=bit>=0 ? ((unsigned __int64)1<<bit):0;
+   if(on && (force || DAT_007FD898[obj->ptr->type][bit] || DAT_007FD898[bit][obj->ptr->type])) { unsigned __int64 m=r->mask; r->mask=m|mask; }
+   else { unsigned __int64 m=r->mask; r->mask=m&~mask; }
+   r->flag|=8;
+  }
+ }
+}
+
+extern "C" void sub_00422030(Obj*obj,int bit,bool on){sub_00421F40(obj,bit,on,0);}
+
 // ============================================================================
 // [VERIFIED] sub_00422030 (0x00422030, 26 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -74372,7 +74969,35 @@ Graph* Graph::vfunc_01(int a1)
     return this;
 }
 
-// [TODO] 0x0043BF00 sub_0043BF00 (86 B)
+// ============================================================================
+// [VERIFIED] sub_0043BF00 (0x0043BF00, 86 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Looks a float up in a table by position: scales the argument to an index, clamps it to the table and returns that entry.
+// ============================================================================
+// bin: pc
+// va: 0x0043BF00
+// what: Looks a float up in a table by position: scales the argument to an index, clamps it to the table and returns that entry.
+// tool: claude-opus-5-5 (swarm2 T7), by hand
+
+class Class_0043BF00
+{
+public:
+    float sub_0043BF00(float a1);
+    char m_pad00[0x30];
+    int m_Field30;      // +0x30 count
+    int m_Field34;      // +0x34
+    float* m_Field38;   // +0x38 table
+    float m_Field3C;    // +0x3C scale
+};
+
+float Class_0043BF00::sub_0043BF00(float a1)
+{
+    int i = (int)(a1 * m_Field3C);
+    int last = m_Field30 - 1;
+    if (i < 0 || i > last) { if (i > last) i = last; else i = 0; }
+    return m_Field38[i];
+}
+
 // ============================================================================
 // [VERIFIED] sub_0043BF60 (0x0043BF60, 50 B)
 // By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -80701,7 +81326,67 @@ void Class_00440FE0::sub_00440FE0(int arg0) {
     }
 }
 
-// [TODO] 0x00441010 sub_00441010 (201 B)
+// ============================================================================
+// [VERIFIED] sub_00441010 (0x00441010, 201 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets +0x20 to 16 (after 0x5E1BB0(16)) when bit 0x20 of the 0x80ECF4 object's +0x274 is set, else from 0x43CC30 after
+// ============================================================================
+// bin: pc
+// va: 0x00441010
+// what: Sets +0x20 to 16 (after 0x5E1BB0(16)) when bit 0x20 of the 0x80ECF4 object's +0x274 is set, else from 0x43CC30 after
+// what: 0x4F2660; hashes two names (one once into a static), then sets +0x24 from 0x43D650(name, 51200, +0x20, 16).
+// tool: Claude Opus 5.5 (swarm2 T3)
+// how: the flags read into a local (`mov eax,[m]; test al,0x20`); 0x6C4C70 is a member of the 0x80ECF4 object and the
+// how: hash's `0` is pushed before that call.
+
+// sub_00441010 (PC 0x00441010, 201 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+class Class_00822C18 { public: void sub_004F2660(); };
+class Class_0080ECF4
+{
+public:
+    const char* sub_006C4C70();
+    char m_Pad00[0x274];
+    int m_Field274;                                 // +0x274
+};
+
+extern "C" char DAT_00736638[];
+extern "C" char DAT_00736644[];
+extern "C" int DAT_007BE6BC;
+extern "C" Class_0080ECF4* DAT_0080ECF4;
+extern "C" Class_00822C18* DAT_00822C18;
+int __cdecl sub_0043CC30(int);
+int __cdecl sub_0043D650(const char* name, int size, int a3, int a4);
+void __cdecl sub_005E1BB0(int);
+int __cdecl sub_006DC230(const char* name, int a2);
+
+class Class_00441010
+{
+public:
+    void sub_00441010();
+    char m_pad00[0x20];
+    int m_Field20; // +0x20
+    int m_Field24; // +0x24
+};
+
+void Class_00441010::sub_00441010()
+{
+    int flags = DAT_0080ECF4->m_Field274;
+    if (flags & 0x20) {
+        sub_005E1BB0(16);
+        m_Field20 = 16;
+    } else {
+        DAT_00822C18->sub_004F2660();
+        m_Field20 = sub_0043CC30(DAT_007BE6BC);
+    }
+    static int s_0080ED18 = sub_006DC230(DAT_00736644, 0);
+    sub_006DC230(DAT_0080ECF4->sub_006C4C70(), 0);
+    m_Field24 = sub_0043D650(DAT_00736638, 51200, m_Field20, 16);
+}
+
 // ============================================================================
 // [VERIFIED] sub_004410E0 (0x004410E0, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -88585,7 +89270,40 @@ void CollisionBehaviourTypeGroup::vfunc_04(int a1)
     sub_00444200();
 }
 
-// [TODO] 0x004444E0 sub_004444E0 (55 B)
+// ============================================================================
+// [VERIFIED] sub_004444E0 (0x004444E0, 55 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Tells whether the held object's 64-bit flag word has the given bit set (false when there is no object).
+// ============================================================================
+// bin: pc
+// va: 0x004444E0
+// what: Tells whether the held object's 64-bit flag word has the given bit set (false when there is no object).
+// tool: claude-opus-5-5 (swarm2 T0 census)
+
+struct Class_004444E0_Obj
+{
+    char m_pad00[0x10];
+    __int64 m_Flags; // +0x10
+    bool Has(int bit) { return 0 != (m_Flags & (1 << bit)); }
+    int HasI(int bit) { return (m_Flags & (1 << bit)) ? 1 : 0; }
+};
+
+class Class_004444E0
+{
+public:
+    bool sub_004444E0(int bit);
+    char m_pad00[0x14];
+    Class_004444E0_Obj* m_Field14; // +0x14
+};
+
+bool Class_004444E0::sub_004444E0(int bit)
+{
+    Class_004444E0_Obj* o = m_Field14;
+    if (o)
+        return o->Has(bit);
+    return false;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00444520 (0x00444520, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -98677,7 +99395,62 @@ int Path::vfunc_01()
     return 0;
 }
 
-// [TODO] 0x0044CE50 sub_0044CE50 (111 B)
+// ============================================================================
+// [VERIFIED] sub_0044CE50 (0x0044CE50, 111 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Once only, walks the entry list and either hands each live entry's id to its object or clears the entry when its object is no longer valid.
+// ============================================================================
+// bin: pc
+// va: 0x0044CE50
+// what: Once only, walks the entry list and either hands each live entry's id to its object or clears the entry when its object is no longer valid.
+// tool: Claude Opus 5.5 (swarm2 T6: the `self = this` local sets the address-operand order)
+
+class Class_0044A910
+{
+public:
+    void sub_0044A910(short id);
+};
+
+extern bool __cdecl sub_0044ED80(Class_0044A910* o);
+
+struct Entry_0044CE50
+{
+    char m_pad00[0xC];
+    Class_0044A910* m_Field0C; // +0x0C
+    short m_Field10;           // +0x10
+    char m_pad12[2];
+};
+
+class Class_0044CE50
+{
+public:
+    void sub_0044CE50();
+    Entry_0044CE50* Get(short i) { return &m_Field04[i]; }
+    char m_pad00[4];
+    Entry_0044CE50* m_Field04; // +0x04
+    char m_pad08[4];
+    short m_Field0C;           // +0x0C
+    char m_pad0E[7];
+    bool m_Field15;            // +0x15
+};
+
+void Class_0044CE50::sub_0044CE50()
+{
+    Class_0044CE50* self = this;
+    if (self->m_Field15 == true)
+        return;
+    int n = self->m_Field0C;
+    self->m_Field15 = true;
+    for (int i = 0; i < n; i++) {
+        if (self->Get(i)->m_Field0C) {
+            if (sub_0044ED80(self->Get(i)->m_Field0C))
+                self->Get(i)->m_Field0C->sub_0044A910(self->Get(i)->m_Field10);
+            else
+                self->Get(i)->m_Field0C = 0;
+        }
+    }
+}
+
 // [TODO] 0x0044CEC0 sub_0044CEC0 (105 B)
 // [TODO] 0x0044CF30 sub_0044CF30 (100 B)
 // ============================================================================
@@ -103287,17 +104060,17 @@ int __cdecl sub_00457550()
 
 // ============================================================================
 // [VERIFIED] sub_00457560 = Script::SetDrawDistance (0x00457560, 53 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command: stores argument 1 as a number as the draw distance setting and writes it to the settings as "DrawDistance" (0x456FD0).
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_00457560.cpp --va 0x00457560 --bin pc --match sub_00457560
+// verify: python portal/verify.py reports/to_revise/pc_00457560.cpp --bin pc --va 0x00457560 --size 53 --match 'sub_00457560' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x00457560
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
 // what: Script command: stores argument 1 as a number as the draw distance setting and writes it to the settings as "DrawDistance" (0x456FD0).
 // unit: draw distance setting (DrawDistance in the game's settings file); PC only so far, written from the PC bytes
-// tool: claude-fable-5-2
 
-__declspec(dllimport) int __cdecl atoi(const char* text);
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
 
 namespace pure3d
 {
@@ -112079,7 +112852,142 @@ extern "C" int __fastcall sub_0045FC50(char* value, int unused, int value2, int 
     return result;
 }
 
-// [TODO] 0x0045FC70 sub_0045FC70 (405 B)
+// ============================================================================
+// [VERIFIED] sub_0045FC70 (0x0045FC70, 405 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Takes a free 16-byte slot entry (making one with its 0x48-byte object while there are fewer than 12, else reusing the first unused one) and fills it with the gi
+// ============================================================================
+// bin: pc
+// va: 0x0045FC70
+// what: Takes a free 16-byte slot entry (making one with its 0x48-byte object while there are fewer than 12, else reusing the first unused one) and fills it with the given owner, kind and value.
+// tool: claude-opus-5-5 (swarm2 T0 census)
+
+// sub_0045FC70 (PC 0x0045FC70, 405 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 3 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    virtual void vfunc_00();
+    void sub_00685A00(int);
+    void sub_00685BF0();
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" int DAT_00769ED4;
+extern "C" int DAT_00769ED8;
+int __cdecl sub_0043CE00(int);
+int __cdecl sub_006E97D0(int);
+
+class Class_006E9810
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_00685700 : public Class_006E9810
+{
+public:
+    Class_00685700(int, int);
+    char m_pad00[0x48];
+};
+
+inline void* operator new(unsigned int, void* p) { return p; }
+
+struct EntryList
+{
+    int* m_First;
+    int* m_Last;
+    int* m_End;
+    unsigned int Size() const { return m_Last - m_First; }
+    int* Begin() const { return m_First; }
+    int* End() const { return m_Last; }
+    void Add(int const& x)
+    {
+        if (m_Last < m_End)
+            new (m_Last++) int(x);
+    }
+};
+
+class Class_0045FC70
+{
+public:
+    void sub_0045FC70(int a1, int a2, int a3);
+    char m_pad00[0x28];
+    EntryList m_List; // +0x28
+    char m_pad34[0x38];
+    int m_Field6C; // +0x6C
+};
+
+void Class_0045FC70::sub_0045FC70(int a1, int a2, int a3)
+{
+    int r_eax, r_edi;
+
+    Class_0043C730 local_10(8);
+    r_edi = 0;
+    if (!a2) {
+        r_eax = m_Field6C;
+        if (!r_eax) {
+            r_eax = sub_0043CE00(16);
+            if (r_eax) {
+                *(int*)(r_eax + 4) = 0;
+                *(int*)(r_eax + 8) = 0;
+                *(bool*)(r_eax + 12) = false;
+            } else {
+                r_eax = 0;
+            }
+            m_Field6C = r_eax;
+            r_eax = (int)(new Class_00685700(DAT_00769ED4, DAT_00769ED8));
+            *(int*)(m_Field6C + 8) = r_eax;
+            ((Object*)*(int*)(m_Field6C + 8))->vfunc_00();
+            r_edi = m_Field6C;
+            goto L_155;
+        }
+        ((Object*)*(int*)(r_eax + 8))->sub_00685BF0();
+        r_edi = m_Field6C;
+        goto L_155;
+    }
+    if (m_List.Size() < 12) {
+        r_eax = sub_0043CE00(16);
+        if (r_eax) {
+            *(int*)(r_eax + 4) = 0;
+            *(int*)(r_eax + 8) = 0;
+            *(bool*)(r_eax + 12) = false;
+            r_edi = r_eax;
+        } else {
+            r_edi = 0;
+        }
+        r_eax = (int)(new Class_00685700(DAT_00769ED4, DAT_00769ED8));
+        *(int*)(r_edi + 8) = r_eax;
+        ((Object*)r_eax)->vfunc_00();
+        m_List.Add(r_edi);
+        goto L_155;
+    }
+    for (int* it = m_List.Begin(); it < m_List.End(); ++it) {
+        if (!*(unsigned char*)(*it + 12)) {
+            r_edi = *it;
+            break;
+        }
+    }
+L_155:
+    r_eax = a1;
+    *(int*)r_edi = a1;
+    ((Object*)*(int*)(r_edi + 8))->sub_00685A00(a3);
+    *(int*)(r_edi + 4) = a2;
+    *(bool*)(r_edi + 12) = true;
+}
+
 // [TODO] 0x0045FE10 sub_0045FE10 (372 B)
 // [TODO] 0x0045FF90 sub_0045FF90 (412 B)
 // [TODO] 0x00460130 sub_00460130 (580 B)
@@ -113593,7 +114501,34 @@ int __cdecl sub_00461E40(int a1)
     return a1;
 }
 
-// [TODO] 0x00461E60 sub_00461E60 (56 B)
+// ============================================================================
+// [VERIFIED] sub_00461E60 (0x00461E60, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Copies a 3D vector and passes the copy with a second argument to a method of an object reached through a global.
+// ============================================================================
+// bin: pc
+// va: 0x00461E60
+// what: Copies a 3D vector and passes the copy with a second argument to a method of an object reached through a global.
+// tool: Claude Opus 5.5 (matching swarm)
+
+struct Vec3_00461E60 { int x, y, z; };
+
+struct Class_0067DF60
+{
+    void sub_0067DF60(Vec3_00461E60*, int);
+    void Apply(Vec3_00461E60 c, int a) { sub_0067DF60(&c, a); }
+};
+
+struct Holder_00461E60 { char pad[4]; Class_0067DF60* obj; };
+struct Global_008111D0 { unsigned char pad[16]; Holder_00461E60* holder; };
+
+static Global_008111D0* DAT_008111D0;
+
+void __cdecl sub_00461E60(const Vec3_00461E60* v, int a2)
+{
+    DAT_008111D0->holder->obj->Apply(*v, a2);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00461EA0 (0x00461EA0, 44 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -116859,7 +117794,50 @@ void __cdecl sub_00463C10(VehicleHandle* handle, int value)
     }
 }
 
-// [TODO] 0x00463C90 sub_00463C90 (151 B)
+// ============================================================================
+// [VERIFIED] sub_00463C90 (0x00463C90, 151 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Under the heap that heap manager 0x008111D0 gives for id 11 (a ScopedHeap), passes seven arguments on to the object's
+// ============================================================================
+// bin: pc
+// va: 0x00463C90
+// what: Under the heap that heap manager 0x008111D0 gives for id 11 (a ScopedHeap), passes seven arguments on to the object's
+// what: member at +0x10 (0x00477190) when the object's +0x04 record has kind 0x100000.
+// tool: Claude Opus 5.5 (swarm2 T3)
+// how: the extra temp: `Inner* in = a1->m_Inner;` as a named local shifts the eax/ecx/edx round-robin so the seven
+// how: forwarded pushes start with EAX as in the game (without it: EDX first, 137/151).
+
+// sub_00463C90 (PC 0x00463C90, 151 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    int sub_004675B0(int);
+    void sub_00477190(int, int, int, int, int, int, int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" int DAT_008111D0;
+
+struct Inner { char pad[0x54]; int m_Kind; int GetKind() { return m_Kind; } };
+struct Thing { int m0; Inner* m_Inner; char pad[8]; Object m_Obj; Inner* GetInner() { return m_Inner; } Object* GetObj() { return &m_Obj; } };
+void __cdecl sub_00463C90(Thing* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
+{
+    Class_0043C730 local_10(((Object*)DAT_008111D0)->sub_004675B0(11));
+    if (a1) { Inner* in = a1->m_Inner; if (in->m_Kind == 0x100000) { Object* o = &a1->m_Obj; if (o) o->sub_00477190(a2, a3, a4, a5, a6, a7, a8); } }
+}
+
 // ============================================================================
 // [VERIFIED] sub_00463D30 (0x00463D30, 121 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -126254,7 +127232,69 @@ void CStaticDecalDrawable::vfunc_01()
 
 // [TODO] 0x0046D4E0 sub_0046D4E0 (386 B)
 // [TODO] 0x0046D670 renderer::DecalPrimitive::COceanDecalDrawable::vfunc_01 (265 B)
-// [TODO] 0x0046D780 sub_0046D780 (190 B)
+// ============================================================================
+// [VERIFIED] sub_0046D780 = renderer::DecalPrimitive::DecalPrimitive (0x0046D780, 190 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: DecalPrimitive's constructor: builds the primitive base, makes its array of decals, clears each one's handle and owner (kind 3), then clears +0x0C.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0046D780.cpp --va 0x0046D780 --bin pc --match '??0DecalPrimitive@renderer@@'
+// bin: pc
+// va: 0x0046D780
+// what: DecalPrimitive's constructor: builds the primitive base, makes its array of decals, clears each one's handle and owner (kind 3), then clears +0x0C.
+// tool: Claude Opus 5.5
+
+namespace pure3d {
+// DrawablePrimitive, named for its constructor and destructor.
+class Class_00685F70_and_00685FB0
+{
+public:
+    Class_00685F70_and_00685FB0();
+    virtual ~Class_00685F70_and_00685FB0();
+    char m_pad04[0x8];
+    int m_Field0C;                      // +0x0C
+    char m_pad10[0x28];
+};
+}
+
+namespace renderer {
+
+// One decal, 0x24 bytes, named for its constructor and destructor.
+class Class_0046D1D0_and_0046CE10
+{
+public:
+    Class_0046D1D0_and_0046CE10();
+    ~Class_0046D1D0_and_0046CE10();
+    int m_Field00;                      // +0x00
+    char m_pad04[0x10];
+    int m_Field14;                      // +0x14
+    char m_pad18[0x8];
+    int m_Field20;                      // +0x20
+};
+
+class DecalPrimitive : public pure3d::Class_00685F70_and_00685FB0
+{
+public:
+    DecalPrimitive(int count);
+    int m_Field38;                      // +0x38
+    Class_0046D1D0_and_0046CE10* m_Field3C; // +0x3C
+};
+
+DecalPrimitive::DecalPrimitive(int count) : m_Field38(count)
+{
+    // Every member through a copy of `this`: it puts the decal array's register first in the
+    // [base+index] stores, as the game has them (COMPILER_NOTES, research swarm: `self = this`).
+    DecalPrimitive* self = this;
+    self->m_Field3C = new Class_0046D1D0_and_0046CE10[count];
+    for (int i = 0; i < self->m_Field38; i++) {
+        self->m_Field3C[i].m_Field20 = 0;
+        self->m_Field3C[i].m_Field00 = 0;
+        self->m_Field3C[i].m_Field14 = 3;
+    }
+    self->m_Field0C = 0;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] renderer::DecalPrimitive::vfunc_03 (0x0046D840, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -126377,8 +127417,13 @@ DecalContainer* DecalContainer::vfunc_03(int a1)
 
 // ============================================================================
 // [VERIFIED] sub_0046DC10 = renderer::DecalRenderable::~DecalRenderable (0x0046DC10, 99 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 2 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_0046DC10.cpp --bin pc --va 0x0046DC10 --size 99 --match 'sub_0046DC10' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0046DC10
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // sub_0046DC10 (PC 0x0046DC10, 99 bytes)
 // Destructor of a class derived from the class whose destructor is at 0x00474930.
 // It releases the ref-counted object held at +0x84, then runs the base destructor.
@@ -126395,10 +127440,10 @@ struct IRefCount
 };
 
 // Base class; its destructor is sub_00474930 (called at +4E with ecx = this).
-class Base_sub_00474930
+class Class_00474930
 {
 public:
-    ~Base_sub_00474930();
+    ~Class_00474930();
 
     // FirstVtableEntry: declared only so the class carries a vtable pointer at +0
     // (the destructor writes one there: mov [esi], 0x737cac). It is never called
@@ -126410,7 +127455,7 @@ public:
     char m_pad04[0x80];
 };
 
-class Class_sub_0046DC10 : public Base_sub_00474930
+class Class_sub_0046DC10 : public Class_00474930
 {
 public:
     ~Class_sub_0046DC10();
@@ -126650,7 +127695,64 @@ Class_0046EA70::Class_0046EA70(int a1)
     m_Field3C = 0;
 }
 
-// [TODO] 0x0046EB00 sub_0046EB00 (168 B)
+// ============================================================================
+// [VERIFIED] sub_0046EB00 = renderer::DecalRenderable::DecalRenderable (0x0046EB00, 168 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: DecalRenderable's constructor: builds the Renderable base (0), sets kind 0x2000 and makes its decal container for the given drawable, keeping a reference to it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0046EB00.cpp --va 0x0046EB00 --bin pc --match '??0DecalRenderable@renderer@@'
+// bin: pc
+// va: 0x0046EB00
+// what: DecalRenderable's constructor: builds the Renderable base (0), sets kind 0x2000 and makes its decal container for the given drawable, keeping a reference to it.
+// tool: Claude Opus 5.5
+
+template <class T> inline void Assign(T*& slot, T* value)
+{
+    if (value)
+        value->vfunc_00();
+    if (slot)
+        slot->vfunc_01();
+    slot = value;
+}
+
+namespace renderer {
+
+// DecalContainer, named for its constructor (0x0046EA70).
+class Class_0046EA70
+{
+public:
+    Class_0046EA70(int a1);
+    virtual void vfunc_00();            // takes a reference
+    virtual void vfunc_01();            // drops a reference
+    char m_pad04[0x4C];
+};
+
+// Renderable, named for its constructor and destructor.
+class Class_00474BA0_and_00474930
+{
+public:
+    Class_00474BA0_and_00474930(int a1);
+    virtual ~Class_00474BA0_and_00474930();
+    char m_pad04[0x50];
+    int m_Field54;                      // +0x54
+    char m_pad58[0x2C];
+};
+
+class DecalRenderable : public Class_00474BA0_and_00474930
+{
+public:
+    DecalRenderable(int a1);
+    Class_0046EA70* m_Field84;          // +0x84
+};
+
+DecalRenderable::DecalRenderable(int a1) : Class_00474BA0_and_00474930(0), m_Field84(0)
+{
+    m_Field54 = 0x2000;
+    Assign(m_Field84, new Class_0046EA70(a1));
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] renderer::DecalRenderable::vfunc_03 (0x0046EBB0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -127315,7 +128417,73 @@ Class_0046F840::Class_0046F840(int a1, int a2, int a3, int a4, int a5)
     sub_006836E0(0, request);
 }
 
-// [TODO] 0x0046F8E0 sub_0046F8E0 (209 B)
+// ============================================================================
+// [VERIFIED] sub_0046F8E0 = renderer::InstanceRenderable::InstanceRenderable (0x0046F8E0, 209 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: InstanceRenderable's constructor: builds the Renderable base (1), sets kind 0x200, makes its InstanceContainer from its arguments and keeps a reference to it an
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0046F8E0.cpp --va 0x0046F8E0 --bin pc --match '??0InstanceRenderable@renderer@@'
+// bin: pc
+// va: 0x0046F8E0
+// what: InstanceRenderable's constructor: builds the Renderable base (1), sets kind 0x200, makes its InstanceContainer from its arguments and keeps a reference to it and attaches it (0x00473E70), clearing its two low flags.
+// tool: Claude Opus 5.5
+
+template <class T> inline void Assign(T*& slot, T* value)
+{
+    if (value)
+        value->vfunc_00();
+    if (slot)
+        slot->vfunc_01();
+    slot = value;
+}
+
+namespace renderer {
+
+// InstanceContainer, named for its constructor (0x0046F840).
+class Class_0046F840
+{
+public:
+    Class_0046F840(int a1, int a2, int a3, int a4, int a5);
+    virtual void vfunc_00();            // takes a reference
+    virtual void vfunc_01();            // drops a reference
+    char m_pad04[0x4C];
+};
+
+// Renderable, named for its constructor and destructor.
+class Class_00474BA0_and_00474930
+{
+public:
+    Class_00474BA0_and_00474930(int a1);
+    virtual ~Class_00474BA0_and_00474930();
+    void sub_00473E70(Class_0046F840* drawable, int a2, int a3);
+    void sub_00473F00(int a1, int a2, float a3, float a4);
+    char m_pad04[0x50];
+    int m_Field54;                      // +0x54
+    char m_pad58[0x28];
+    unsigned char m_Bit0 : 1;           // +0x80
+    unsigned char m_Bit1 : 1;
+    unsigned char m_Bits2 : 6;
+    char m_pad81[0x3];
+};
+
+class InstanceRenderable : public Class_00474BA0_and_00474930
+{
+public:
+    InstanceRenderable(int a1, int a2, int a3, int a4, int a5);
+    Class_0046F840* m_Field84;              // +0x84
+};
+
+InstanceRenderable::InstanceRenderable(int a1, int a2, int a3, int a4, int a5) : Class_00474BA0_and_00474930(1), m_Field84(0)
+{
+    m_Field54 = 0x200;
+    Assign(m_Field84, new Class_0046F840(a1, a2, a3, a4, a5));
+    sub_00473E70(m_Field84, 0, 0);
+    m_Bit0 = 0;
+    m_Bit1 = 0;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] renderer::InstanceRenderable::vfunc_03 (0x0046F9C0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -128841,8 +130009,119 @@ OceanPrimitive* OceanPrimitive::vfunc_03(int a1)
 
 }
 
-// [TODO] 0x00470A40 sub_00470A40 (143 B)
-// [TODO] 0x00470AD0 sub_00470AD0 (199 B)
+// ============================================================================
+// [VERIFIED] sub_00470A40 = renderer::OceanContainer::OceanContainer (0x00470A40, 143 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: OceanContainer's constructor: builds the drawable container base (1), adds a new OceanPrimitive made from its arguments to it (0x006836E0) and sets its +0x3C to
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00470A40.cpp --va 0x00470A40 --bin pc --match '??0OceanContainer@renderer@@'
+// bin: pc
+// va: 0x00470A40
+// what: OceanContainer's constructor: builds the drawable container base (1), adds a new OceanPrimitive made from its arguments to it (0x006836E0) and sets its +0x3C to 0.5f.
+// tool: Claude Opus 5.5
+
+namespace renderer {
+
+// OceanPrimitive, named for its constructor (0x00470820).
+class Class_00470820
+{
+public:
+    Class_00470820(int a1, int a2, int a3);
+    char m_pad00[0x48];
+};
+
+// pure3d::DrawableContainer, named for its constructor and the destructor its frame calls.
+class Class_00683B70_and_00683D30
+{
+public:
+    Class_00683B70_and_00683D30(int a1);
+    virtual ~Class_00683B70_and_00683D30();
+    void sub_006836E0(int a1, Class_00470820* drawable);
+    char m_pad04[0x38];
+    float m_Field3C;                    // +0x3C
+};
+
+class OceanContainer : public Class_00683B70_and_00683D30
+{
+public:
+    OceanContainer(int a1, int a2, int a3);
+};
+
+OceanContainer::OceanContainer(int a1, int a2, int a3) : Class_00683B70_and_00683D30(1)
+{
+    sub_006836E0(0, new Class_00470820(a1, a2, a3));
+    m_Field3C = 0.5f;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_00470AD0 = renderer::OceanRenderable::OceanRenderable (0x00470AD0, 199 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: OceanRenderable's constructor: builds the Renderable base (1), sets kind 0x40, makes its OceanContainer from its arguments and keeps a reference to it and attac
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00470AD0.cpp --va 0x00470AD0 --bin pc --match '??0OceanRenderable@renderer@@'
+// bin: pc
+// va: 0x00470AD0
+// what: OceanRenderable's constructor: builds the Renderable base (1), sets kind 0x40, makes its OceanContainer from its arguments and keeps a reference to it and attaches it (0x00473E70), clearing its two low flags.
+// tool: Claude Opus 5.5
+
+template <class T> inline void Assign(T*& slot, T* value)
+{
+    if (value)
+        value->vfunc_00();
+    if (slot)
+        slot->vfunc_01();
+    slot = value;
+}
+
+namespace renderer {
+
+// OceanContainer, named for its constructor (0x00470A40).
+class Class_00470A40
+{
+public:
+    Class_00470A40(int a1, int a2, int a3);
+    virtual void vfunc_00();            // takes a reference
+    virtual void vfunc_01();            // drops a reference
+    char m_pad04[0x4C];
+};
+
+// Renderable, named for its constructor and destructor.
+class Class_00474BA0_and_00474930
+{
+public:
+    Class_00474BA0_and_00474930(int a1);
+    virtual ~Class_00474BA0_and_00474930();
+    void sub_00473E70(Class_00470A40* drawable, int a2, int a3);
+    void sub_00473F00(int a1, int a2, float a3, float a4);
+    char m_pad04[0x50];
+    int m_Field54;                      // +0x54
+    char m_pad58[0x28];
+    unsigned char m_Bit0 : 1;           // +0x80
+    unsigned char m_Bit1 : 1;
+    unsigned char m_Bits2 : 6;
+    char m_pad81[0x3];
+};
+
+class OceanRenderable : public Class_00474BA0_and_00474930
+{
+public:
+    OceanRenderable(int a1, int a2, int a3);
+    Class_00470A40* m_Field84;              // +0x84
+};
+
+OceanRenderable::OceanRenderable(int a1, int a2, int a3) : Class_00474BA0_and_00474930(1), m_Field84(0)
+{
+    m_Field54 = 0x40;
+    Assign(m_Field84, new Class_00470A40(a1, a2, a3));
+    sub_00473E70(m_Field84, 0, 0);
+    m_Bit0 = 0;
+    m_Bit1 = 0;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] renderer::OceanRenderable::vfunc_03 (0x00470BA0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -130338,7 +131617,228 @@ void __cdecl sub_00471E90(Target* target, int a2)
 }
 
 // [TODO] 0x00471EC0 renderer::WorldGeoLoader::vfunc_06 (1982 B)
-// [TODO] 0x00472680 renderer::ZonePkgLoader::vfunc_06 (660 B)
+// ============================================================================
+// [VERIFIED] renderer::ZonePkgLoader::vfunc_06 (0x00472680, 660 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Loads a zone package: its name, then each piece of world geometry it lists, which it looks up and sets up.
+// ============================================================================
+// bin: pc
+// va: 0x00472680
+// verify: python portal/verify.py pc_00472680.cpp --bin pc --va 0x00472680 --match "?sub_00472680@ZonePkgLoader@renderer@@"
+// what: Loads a zone package: its name, then each piece of world geometry it lists, which it looks up and sets up.
+// tool: Claude Opus 5.5 (parked near miss 659/660; closed by swarm2 T6: `self = this` sets the [offset+data] operand order, Renderable named Class_00474BA0, operator new/delete on Class_006E9810)
+
+class DataStream
+{
+public:
+    void sub_006EB050(void* buffer, int count, int size, int swap) throw();
+};
+
+class ChunkFile
+{
+public:
+    bool sub_006EB110();                // chunks remain
+    unsigned int sub_006EB150();        // begins the next chunk; its id
+    void sub_006EB300();                // ends the chunk
+    unsigned int sub_006EB350();        // the current chunk's id
+    char m_pad000[0x284];
+    DataStream* stream;                 // +0x284
+
+    unsigned int GetUInt()
+    {
+        unsigned int value;
+        stream->sub_006EB050(&value, 1, 4, 1);
+        return value;
+    }
+    float GetFloat()
+    {
+        float value;
+        stream->sub_006EB050(&value, 1, 4, 1);
+        return value;
+    }
+    unsigned char GetUChar()
+    {
+        unsigned char value;
+        stream->sub_006EB050(&value, 1, 1, 1);
+        return value;
+    }
+    void GetData(void* buffer, int count, int size)
+    {
+        stream->sub_006EB050(buffer, count, size, 1);
+    }
+    void GetString(char* buffer)
+    {
+        int size = GetUChar();
+        GetData(buffer, size, 1);
+        buffer[size] = 0;
+    }
+};
+
+extern "C" void* __cdecl OperatorNew_Lib(unsigned int size);
+void* __cdecl OperatorNew(unsigned int size);
+extern "C" unsigned int __cdecl sub_006DC230(const char* name, int);   // a name's uid
+extern "C" unsigned int __cdecl sub_006683B0(const char* name);        // a name's id
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class EntityStore;
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+};
+}
+
+namespace content {
+class LoadObject : public core::IRefCount
+{
+public:
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(const char* name);   // +0x18: sets its name
+};
+class ObjectLoader : public core::IRefCount
+{
+public:
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(content::LoadObject** object, unsigned int* uid, ChunkFile* file, ::EntityStore* store);
+};
+class LoadInventory
+{
+public:
+    class Caster
+    {
+    public:
+        virtual void* Cast(void* object) = 0;
+    };
+    template <class T> class DynamicCaster : public Caster
+    {
+    public:
+        virtual void* Cast(void* object);
+    };
+};
+}
+
+class LoaderList
+{
+public:
+    content::ObjectLoader* sub_006EA150(unsigned int chunk);
+};
+extern "C" LoaderList* DAT_0085CE58;
+
+class EntityStore
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void* vfunc_04(const content::LoadInventory::Caster& caster, unsigned int key); // +0x10: finds an object
+};
+
+template <class T> inline T* Find(EntityStore* store, const char* name)
+{
+    unsigned int key = sub_006683B0(name);
+    return (T*)store->vfunc_04(content::LoadInventory::DynamicCaster<T>(), key);
+}
+
+template <class T> class Array
+{
+public:
+    Array() : m_Data(0), m_Count(0) {}
+    void sub_00468D60(int count, const T& value);   // resizes, filling with value
+    T* m_Data;
+    int m_Count;
+};
+
+
+namespace renderer {
+
+class WorldGeoRenderable : public core::IRefCount
+{
+};
+
+class Class_006E9810
+{
+public:
+    static void* operator new(unsigned int size) { return OperatorNew_Lib(size); }
+    static void operator delete(void* memory);
+};
+
+class Class_00474BA0 : public content::LoadObject, public Class_006E9810
+{
+public:
+    Class_00474BA0(int a1);
+    char m_pad04[0x50];
+    int m_Field54;                        // +0x54
+    char m_pad58[0x2C];
+};
+
+class ZonePkgRenderable : public Class_00474BA0
+{
+public:
+    ZonePkgRenderable() : Class_00474BA0(0)
+    {
+        m_Field54 = 0x8000;
+    }
+    Array<WorldGeoRenderable*> m_Pieces;  // +0x84
+    char m_pad8C[4];
+};
+
+class ZonePkgLoader : public content::ObjectLoader
+{
+public:
+    void sub_00471C10(ChunkFile* file, WorldGeoRenderable* piece);
+    virtual void sub_00472680(ZonePkgRenderable** object, unsigned int* uid, ChunkFile* file, EntityStore* store);
+};
+
+void ZonePkgLoader::sub_00472680(ZonePkgRenderable** object, unsigned int* uid, ChunkFile* file, EntityStore* store)
+{
+    ZonePkgLoader* self = this;
+    char name[255] = "";
+    file->GetString(name);
+    *uid = sub_006DC230(name, 0);
+    ZonePkgRenderable* package = new ZonePkgRenderable;
+    package->vfunc_06(name);
+    int count = file->GetUInt();
+    package->m_Pieces.sub_00468D60(count, 0);
+    for (int i = count; i > 0; --i)
+        file->GetString(name);
+    int index = 0;
+    while (file->sub_006EB110()) {
+        file->sub_006EB150();
+        if (file->sub_006EB350() == 0x8800009) {
+            name[0] = 0;
+            file->GetString(name);
+            WorldGeoRenderable* piece = Find<WorldGeoRenderable>(store, name);
+            if (piece) {
+                package->m_Pieces.m_Data[index] = 0;
+                WorldGeoRenderable*& slot = package->m_Pieces.m_Data[index];
+                piece->vfunc_00();
+                if (slot)
+                    slot->vfunc_01();
+                slot = piece;
+                self->sub_00471C10(file, package->m_Pieces.m_Data[index]);
+            }
+            ++index;
+        }
+        file->sub_006EB300();
+    }
+    *object = package;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_00472920 (0x00472920, 185 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -130542,7 +132042,112 @@ RainRenderable::~RainRenderable()
 }
 }
 
-// [TODO] 0x00472AF0 renderer::RainRenderable::vfunc_11 (256 B)
+// ============================================================================
+// [VERIFIED] renderer::RainRenderable::vfunc_11 (0x00472AF0, 256 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: RainRenderable slot 11: when enabled, draws its main rain object and then each of the 30 active drops with its own world matrix through the device.
+// ============================================================================
+// bin: pc
+// va: 0x00472AF0
+// what: RainRenderable slot 11: when enabled, draws its main rain object and then each of the 30 active drops with its own world matrix through the device.
+// tool: claude-opus-5-5 (swarm2 T0 census)
+
+// renderer::RainRenderable::vfunc_11 (PC 0x00472AF0, 256 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10(int, int);
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(int);
+    virtual void vfunc_18(int);
+    virtual void vfunc_19(int, int);
+    void sub_006608C0();
+    void sub_00660C90(int);
+    void sub_00660CB0(int, int, int);
+};
+
+extern "C" unsigned char DAT_007C0AF4;
+extern "C" Object** DAT_00831688;
+
+struct Drop
+{
+    char m_Pos[0xC];
+    Object* m_Obj;
+    bool m_On;
+    char m_pad11[3];
+};
+
+namespace renderer {
+
+class RainRenderable
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    char m_pad04[0x150];
+    Drop m_Drops[30]; // +0x154
+};
+
+void RainRenderable::vfunc_11()
+{
+    char local_40[64], local_80[64];
+    int r_edi, r_esi;
+
+    r_esi = (int)this;
+    if (*(unsigned char*)(r_esi + 220)) {
+        if (!DAT_007C0AF4) goto L_F8;
+        if (*(int*)(r_esi + 264)) {
+            (*DAT_00831688)->vfunc_17(0);
+            (*DAT_00831688)->vfunc_19(0, r_esi + 268);
+            ((Object*)*(int*)(r_esi + 264))->vfunc_10(0, 0);
+            (*DAT_00831688)->vfunc_18(0);
+        }
+        ((Object*)((int)(&local_40)))->sub_006608C0();
+        ((Object*)((int)(&local_40)))->sub_00660CB0(0x42480000, 0x42480000, 0x42480000);
+        ((Object*)((int)(&local_80)))->sub_006608C0();
+        for (int i = 0; i < 30; i++) {
+            if (m_Drops[i].m_On) {
+                ((Object*)((int)(&local_80)))->sub_00660C90((int)&m_Drops[i]);
+                (*DAT_00831688)->vfunc_17(0);
+                (*DAT_00831688)->vfunc_19(0, (int)(&local_80));
+                m_Drops[i].m_Obj->vfunc_10(0, 0);
+                (*DAT_00831688)->vfunc_18(0);
+            }
+        }
+    }
+L_F8:
+    ;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_00472BF0 (0x00472BF0, 157 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -131895,7 +133500,121 @@ void Owner::sub_00474AC0(int n){
  for(int i=0;i<n;++i){t.base[i].x=0;t.base[i].y=0;t.base[i].z=0;t.base[i].flag=0;}
 }
 
-// [TODO] 0x00474BA0 sub_00474BA0 (204 B)
+// ============================================================================
+// [VERIFIED] sub_00474BA0 (0x00474BA0, 204 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Renderable's constructor: builds the entity base, clears its owner, parts and draw state, takes the next renderable id (wrapping at -1), sets up its member at +
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00474BA0.cpp --va 0x00474BA0 --bin pc --match '??0Renderable@renderer@@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00474BA0
+// what: Renderable's constructor: builds the entity base, clears its owner, parts and draw state, takes the next renderable id (wrapping at -1), sets up its member at +0x14 and its flags, and stores its argument (0x00474AC0).
+// tool: Claude Opus 5.5
+
+class Object
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+struct Part
+{
+    char m_pad00[0x30];
+};
+
+// The part list at +0x58 (its destructor is the compiler's copy 0x004746C0).
+class Class_004746C0
+{
+public:
+    Class_004746C0() : m_First(0), m_Last(0) {}
+    ~Class_004746C0()
+    {
+        if (m_First) {
+            Part* last = m_Last;
+            for (Part* p = m_First; p != last; ++p)
+                p->~Part();
+            delete (char*)m_First;
+        }
+    }
+    Part* m_First;                      // +0x00
+    Part* m_Last;                       // +0x04
+    Part* m_End;                        // +0x08
+};
+
+class Class_006608C0
+{
+public:
+    void sub_006608C0();
+    char m_pad00[0x40];
+};
+
+// pure3d::Entity, named for its constructor (0x006683F0) and the destructor its frame calls (0x0043D6E0).
+class Class_006683F0_and_0043D6E0
+{
+public:
+    Class_006683F0_and_0043D6E0();
+    virtual ~Class_006683F0_and_0043D6E0();
+};
+
+extern "C" int DAT_008113F4;            // the next renderable id
+
+namespace renderer {
+
+class Renderable : public Class_006683F0_and_0043D6E0
+{
+public:
+    Renderable(int a1);
+    void sub_00473C20(int a1);
+    void sub_00474AC0(int a1);
+    char m_pad04[0x8];
+    Object* m_Field0C;                  // +0x0C
+    Object* m_Field10;                  // +0x10
+    Class_006608C0 m_Field14;           // +0x14
+    int m_Field54;                      // +0x54
+    Class_004746C0 m_Parts;             // +0x58
+    int m_Field64;                      // +0x64
+    int m_Field68;                      // +0x68
+    int m_Field6C;                      // +0x6C
+    int m_Field70;                      // +0x70
+    float m_Field74;                    // +0x74
+    int m_Field78;                      // +0x78
+    int m_Field7C;                      // +0x7C
+    unsigned char m_Bit0 : 1;           // +0x80
+    unsigned char m_Bit1 : 1;
+    unsigned char m_Bit2 : 1;
+    unsigned char m_Bit3 : 1;
+    unsigned char m_Bit4 : 1;
+    unsigned char m_Bits5 : 3;
+    unsigned char m_Bit8 : 1;           // +0x81
+    unsigned char m_Bit9 : 1;
+};
+
+Renderable::Renderable(int a1) : m_Field0C(0), m_Field10(0), m_Field54(-1)
+{
+    m_Field64 = DAT_008113F4;
+    m_Field68 = 0;
+    m_Field6C = 0;
+    m_Field70 = 0;
+    m_Field74 = 1.0f;
+    m_Field78 = 0;
+    m_Field7C = 5;
+    m_Bit0 = 1;
+    m_Bit1 = 1;
+    m_Bit2 = 0;
+    m_Bit3 = 0;
+    m_Bits5 = 0;
+    m_Bit8 = 0;
+    m_Bit9 = 0;
+    if (++DAT_008113F4 == -1)
+        DAT_008113F4 = 0;
+    m_Field14.sub_006608C0();
+    sub_00473C20(1);
+    sub_00474AC0(a1);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_00474C70 (0x00474C70, 81 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -133299,8 +135018,133 @@ extern "C" int __fastcall sub_004769F0(Unk_004769F0 *self, int unused, int arg1)
     return result;
 }
 
-// [TODO] 0x00476A30 sub_00476A30 (147 B)
-// [TODO] 0x00476AD0 sub_00476AD0 (161 B)
+// ============================================================================
+// [VERIFIED] sub_00476A30 = renderer::SkidmarkContainer::SkidmarkContainer (0x00476A30, 147 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: SkidmarkContainer's constructor: builds the drawable container base (1), adds a new skidmark primitive to it (0x006836E0) and clears the field at +0x3C.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00476A30.cpp --va 0x00476A30 --bin pc --match '??0SkidmarkContainer@renderer@@'
+// bin: pc
+// va: 0x00476A30
+// what: SkidmarkContainer's constructor: builds the drawable container base (1), adds a new skidmark primitive to it (0x006836E0) and clears the field at +0x3C.
+// tool: Claude Opus 5.5
+
+namespace pure3d {
+// DrawablePrimitive, named for its constructor and destructor.
+class Class_00685F70_and_00685FB0
+{
+public:
+    Class_00685F70_and_00685FB0();
+    virtual ~Class_00685F70_and_00685FB0();
+    char m_pad04[0x8];
+    int m_Field0C;                      // +0x0C
+    char m_pad10[0x28];
+};
+}
+
+namespace renderer {
+
+class SkidmarkPrimitive : public pure3d::Class_00685F70_and_00685FB0
+{
+public:
+    SkidmarkPrimitive()
+    {
+        m_Field38 = true;
+        m_Field0C = 1;
+    }
+    bool m_Field38;                     // +0x38
+    char m_pad39[0x3];
+};
+
+// pure3d::DrawableContainer, named for its constructor and the destructor its frame calls.
+class Class_00683B70_and_00683D30
+{
+public:
+    Class_00683B70_and_00683D30(int a1);
+    virtual ~Class_00683B70_and_00683D30();
+    void sub_006836E0(int a1, pure3d::Class_00685F70_and_00685FB0* drawable);
+    char m_pad04[0x38];
+    float m_Field3C;                    // +0x3C
+};
+
+class SkidmarkContainer : public Class_00683B70_and_00683D30
+{
+public:
+    SkidmarkContainer();
+};
+
+SkidmarkContainer::SkidmarkContainer() : Class_00683B70_and_00683D30(1)
+{
+    sub_006836E0(0, new SkidmarkPrimitive());
+    m_Field3C = 0.0f;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_00476AD0 = renderer::SkidmarkRenderable::SkidmarkRenderable (0x00476AD0, 161 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: SkidmarkRenderable's constructor: builds the Renderable base (1), sets kind 0x100000, makes its SkidmarkPrimitive from its arguments and keeps a reference to it
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00476AD0.cpp --va 0x00476AD0 --bin pc --match '??0SkidmarkRenderable@renderer@@'
+// bin: pc
+// va: 0x00476AD0
+// what: SkidmarkRenderable's constructor: builds the Renderable base (1), sets kind 0x100000, makes its SkidmarkPrimitive from its arguments and keeps a reference to it.
+// tool: Claude Opus 5.5
+
+template <class T> inline void Assign(T*& slot, T* value)
+{
+    if (value)
+        value->vfunc_00();
+    if (slot)
+        slot->vfunc_01();
+    slot = value;
+}
+
+namespace renderer {
+
+// SkidmarkPrimitive, named for its constructor (0x00476A30).
+class Class_00476A30
+{
+public:
+    Class_00476A30();
+    virtual void vfunc_00();            // takes a reference
+    virtual void vfunc_01();            // drops a reference
+    char m_pad04[0x4C];
+};
+
+// Renderable, named for its constructor and destructor.
+class Class_00474BA0_and_00474930
+{
+public:
+    Class_00474BA0_and_00474930(int a1);
+    virtual ~Class_00474BA0_and_00474930();
+    void sub_00473E70(Class_00476A30* drawable, int a2, int a3);
+    void sub_00473F00(int a1, int a2, float a3, float a4);
+    char m_pad04[0x50];
+    int m_Field54;                      // +0x54
+    char m_pad58[0x28];
+    unsigned char m_Bit0 : 1;           // +0x80
+    unsigned char m_Bit1 : 1;
+    unsigned char m_Bits2 : 6;
+    char m_pad81[0x3];
+};
+
+class SkidmarkRenderable : public Class_00474BA0_and_00474930
+{
+public:
+    SkidmarkRenderable();
+    Class_00476A30* m_Field84;              // +0x84
+};
+
+SkidmarkRenderable::SkidmarkRenderable() : Class_00474BA0_and_00474930(1), m_Field84(0)
+{
+    m_Field54 = 0x100000;
+    Assign(m_Field84, new Class_00476A30());
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] renderer::SkidmarkRenderable::vfunc_03 (0x00476B80, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -137112,7 +138956,73 @@ Class_0047B450::Class_0047B450(int a1)
     m_Field3C = 0x3F63D70A;
 }
 
-// [TODO] 0x0047B4E0 sub_0047B4E0 (210 B)
+// ============================================================================
+// [VERIFIED] sub_0047B4E0 = renderer::WakeRenderable::WakeRenderable (0x0047B4E0, 210 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: WakeRenderable's constructor: builds the Renderable base (1), sets kind 0x80, makes its WakeContainer from its arguments and keeps a reference to it and attache
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0047B4E0.cpp --va 0x0047B4E0 --bin pc --match '??0WakeRenderable@renderer@@'
+// bin: pc
+// va: 0x0047B4E0
+// what: WakeRenderable's constructor: builds the Renderable base (1), sets kind 0x80, makes its WakeContainer from its arguments and keeps a reference to it and attaches it (0x00473E70), sets its range 1000 / 100 (0x00473F00) and clears its low flag.
+// tool: Claude Opus 5.5
+
+template <class T> inline void Assign(T*& slot, T* value)
+{
+    if (value)
+        value->vfunc_00();
+    if (slot)
+        slot->vfunc_01();
+    slot = value;
+}
+
+namespace renderer {
+
+// WakeContainer, named for its constructor (0x0047B450).
+class Class_0047B450
+{
+public:
+    Class_0047B450(int a1);
+    virtual void vfunc_00();            // takes a reference
+    virtual void vfunc_01();            // drops a reference
+    char m_pad04[0x4C];
+};
+
+// Renderable, named for its constructor and destructor.
+class Class_00474BA0_and_00474930
+{
+public:
+    Class_00474BA0_and_00474930(int a1);
+    virtual ~Class_00474BA0_and_00474930();
+    void sub_00473E70(Class_0047B450* drawable, int a2, int a3);
+    void sub_00473F00(int a1, int a2, float a3, float a4);
+    char m_pad04[0x50];
+    int m_Field54;                      // +0x54
+    char m_pad58[0x28];
+    unsigned char m_Bit0 : 1;           // +0x80
+    unsigned char m_Bit1 : 1;
+    unsigned char m_Bits2 : 6;
+    char m_pad81[0x3];
+};
+
+class WakeRenderable : public Class_00474BA0_and_00474930
+{
+public:
+    WakeRenderable(int a1);
+    Class_0047B450* m_Field84;              // +0x84
+};
+
+WakeRenderable::WakeRenderable(int a1) : Class_00474BA0_and_00474930(1), m_Field84(0)
+{
+    m_Field54 = 0x80;
+    Assign(m_Field84, new Class_0047B450(a1));
+    sub_00473E70(m_Field84, 0, 1);
+    sub_00473F00(0, 0, 1000.0f, 100.0f);
+    m_Bit0 = 0;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] renderer::WakeRenderable::vfunc_03 (0x0047B5C0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -144280,8 +146190,13 @@ template <> int om::EntityType<CarSound>::vfunc_02()
 
 // ============================================================================
 // [VERIFIED] om::EntityType<CarSound>::vfunc_01 (0x00481870, 110 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 2 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_00481870.cpp --bin pc --va 0x00481870 --size 110 --match 'vfunc_01@?$EntityType@VCarSound@@@om@@|vfunc_01@?$EntityType@VCarSound@@@om@|vfunc_01@?$EntityType@UCarSound@@@om@' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00481870
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // om::EntityType<CarSound>::vfunc_01 (PC 0x00481870, 110 bytes)
 // Creates a CarSound; CarSound has a class-specific operator new that takes
 // its storage from the pool object pointed to by DAT_00811D84.
@@ -144306,16 +146221,29 @@ struct Pool : public PoolBase00, public PoolBase04
 extern "C" Pool* DAT_00811D84;
 extern "C" void* __cdecl sub_006EE870(PoolBase04* pool);
 
-class CarSound
+// Unwinding a failed construction calls the pool deallocator at 0x00481960.
+class Class_00481960
 {
 public:
-    CarSound(int a1);
+    static void operator delete(void* ptr);
+};
 
+// Keep the public CarSound type for the EntityType specialization.
+class CarSound : public Class_00481960
+{
+public:
     static void* operator new(size_t size)
     {
         return sub_006EE870(DAT_00811D84);
     }
-    static void operator delete(void* ptr);
+};
+
+// Name the constructor by its address while retaining CarSound as the
+// factory interface. The concrete type adds no fields or pointer adjustment.
+class Class_004818E0 : public CarSound
+{
+public:
+    Class_004818E0(int a1);
 };
 
 namespace om {
@@ -144331,7 +146259,7 @@ public:
 
 template <> CarSound* om::EntityType<CarSound>::vfunc_01(int a1)
 {
-    return new CarSound(a1);
+    return new Class_004818E0(a1);
 }
 
 // ============================================================================
@@ -146674,8 +148602,13 @@ void __cdecl sub_00482A60(int a1, int a2)
 
 // ============================================================================
 // [VERIFIED] sub_00482AD0 = RegisterEntriesAndHandlers (0x00482AD0, 1173 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 28 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_00482AD0.cpp --bin pc --va 0x00482AD0 --size 1173 --match 'sub_00482AD0' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00482AD0
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // sub_00482AD0 (PC 0x00482AD0, 1173 bytes)
 // Registers ten named entries, then creates thirteen handler objects and adds them to a registry.
 //
@@ -146687,14 +148620,16 @@ void __cdecl sub_00482A60(int a1, int a2)
 //    zeroes them (or never touches them), which does not show their purpose.
 
 // Scope object built with the value 6 on entry and destroyed on exit.
-class ScopeGuard
+class Class_0043C710_and_0043C730
 {
 public:
-    ScopeGuard(int id);     // sub_0043C710
-    ~ScopeGuard();          // sub_0043C730
+    Class_0043C710_and_0043C730(int id);     // sub_0043C710
+    ~Class_0043C710_and_0043C730();          // sub_0043C730
 private:
     int m_Field00;          // purpose not shown here; stand-in kept
 };
+
+typedef Class_0043C710_and_0043C730 ScopeGuard;
 
 // Object the handlers are bound to; only the field at +0x2C is used here.
 struct HandlerTarget
@@ -146706,6 +148641,9 @@ struct HandlerTarget
                             // second ("key") argument when the handler is added to the registry
 };
 
+extern "C" void* __cdecl sub_006E97D0(unsigned int size);
+extern "C" void* __cdecl sub_006EC620(unsigned int size);
+
 // Common base of everything handed to the registry.
 class HandlerBase
 {
@@ -146713,24 +148651,31 @@ public:
     HandlerBase() : m_Field04(0) {}
     virtual void sub_Virtual00();
 
-    static void* operator new(unsigned int size);   // sub_006E97D0
+    static void* operator new(unsigned int size) { return sub_006E97D0(size); }
     static void  operator delete(void* p);
 
     int m_Field04;          // +0x04: only cleared to 0 here; stand-in kept
 };
 
-// Handler whose out-of-line constructor takes the target.
-class BoundHandler : public HandlerBase
+// The constructor failure path returns the allocation to sub_006EC630.
+class Class_006EC630 : public HandlerBase
 {
 public:
-    BoundHandler(HandlerTarget* target);            // sub_006EC650
-    virtual void sub_Virtual00();
+    static void* operator new(unsigned int size) { return sub_006EC620(size); }
+    static void operator delete(void* p);
+};
 
-    static void* operator new(unsigned int size);   // sub_006EC620
-    static void  operator delete(void* p);
+// Handler whose out-of-line constructor takes the target.
+class Class_006EC650 : public Class_006EC630
+{
+public:
+    Class_006EC650(HandlerTarget* target);          // sub_006EC650
+    virtual void sub_Virtual00();
 
     HandlerTarget* m_Target;                        // +0x08
 };
+
+typedef Class_006EC650 BoundHandler;
 
 // vtable 0x00738E84 - used for eleven of the thirteen handlers.
 class BoundHandlerA : public BoundHandler
@@ -153655,7 +155600,82 @@ void Class_00487230::sub_00487230(int a, int index, int slot, int unused)
     m_3C = 1;
 }
 
-// [TODO] 0x004872E0 sub_004872E0 (156 B)
+// ============================================================================
+// [VERIFIED] sub_004872E0 (0x004872E0, 156 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Pumps sub_005DACC0 once, then either finishes the slot that is already in state 2, or checks index and slot, fetches a loader and, if it accepts the request, re
+// ============================================================================
+// bin: pc
+// va: 0x004872E0
+// what: Pumps sub_005DACC0 once, then either finishes the slot that is already in state 2, or checks index and slot, fetches a loader and, if it accepts the request, records index and slot and marks the load busy (else clears the busy flag).
+// tool: Claude Opus 5.5 (compiler study cs3, puz2)
+// how: `m_Field75 = false;` written in BOTH failing arms (if/else nested); the two byte stores of 0 are merged later and leave EBX empty, so a2 goes to EBP.
+
+// sub_004872E0 (PC 0x004872E0, 156 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field40
+{
+    int sub_00484080();
+};
+
+struct Object
+{
+    bool sub_00486600(int);
+    void sub_005DACC0(int);
+};
+
+extern "C" int __cdecl sub_00483ED0(void);
+extern "C" int __cdecl sub_005D9BA0(void);
+
+class Class_004872E0
+{
+public:
+    void sub_004872E0(int a1, int a2, int a3, int a4);
+    int sub_00486350(int);
+    void sub_00486E90();
+    char m_pad00[0x3C];
+    int m_Field3C; // +0x3C
+    Field40* m_Field40; // +0x40
+    int m_Field44; // +0x44
+    char m_pad48[0x20];
+    int m_Field68; // +0x68
+    int m_Field6C; // +0x6C
+    int m_Field70; // +0x70
+    char m_pad74[0x1];
+    bool m_Field75; // +0x75
+};
+
+void Class_004872E0::sub_004872E0(int a1, int a2, int a3, int a4)
+{
+    int t6;
+
+    ((Object*)sub_005D9BA0())->sub_005DACC0(1);
+    if (*(int*)((int)this + ((a3 + (a3 * 2) + 33) * 4)) == 2) {
+        m_Field70 = a3;
+        sub_00486E90();
+        return;
+    }
+    if (a2 >= m_Field40->sub_00484080() || a2 < 0 || a3 >= 4 || a3 < 0) return;
+    m_Field40 = (Field40*)sub_00483ED0();
+    if (m_Field44) return;
+    t6 = sub_00486350(a1);
+    m_Field44 = t6;
+    if (t6) {
+        if (((Object*)t6)->sub_00486600(0)) {
+            m_Field68 = a2;
+            m_Field6C = a3;
+            m_Field75 = true;
+            m_Field3C = 4;
+        } else {
+            m_Field75 = false;
+        }
+    } else {
+        m_Field75 = false;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_00487380 (0x00487380, 66 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -156417,7 +158437,68 @@ int __cdecl sub_004898E0(int arg0) {
     return (int)it;
 }
 
-// [TODO] 0x00489930 sub_00489930 (255 B)
+// ============================================================================
+// [VERIFIED] sub_00489930 = ScriptSchedulerFlowClient::ScriptSchedulerFlowClient (0x00489930, 255 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of ScriptSchedulerFlowClient: creates the two 0x400-byte script buffers DAT_0081261C and DAT_00812620 in heap 9.
+// ============================================================================
+// bin: pc
+// va: 0x00489930
+// what: Constructor of ScriptSchedulerFlowClient: creates the two 0x400-byte script buffers DAT_0081261C and DAT_00812620 in heap 9.
+// tool: Claude Opus 5.5 (matching swarm), OpenAI Codex (address-checked calls)
+// verify: --match ??0ScriptSchedulerFlowClient --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+
+typedef unsigned int size_t;
+int __cdecl sub_0043CE20(int size, int heap);
+void* __cdecl sub_006DC390(int heap, unsigned int size);
+
+class FlowClient
+{
+public:
+    FlowClient() {}
+    virtual ~FlowClient();
+    int m_Field04;
+};
+
+struct ScriptBuffer
+{
+    ScriptBuffer(unsigned int size)
+    {
+        m_Start = (char*)sub_006DC390(9, size);
+        if (m_Start)
+        {
+            m_Current = m_Start;
+            m_End = size + m_Start;
+        }
+        else
+        {
+            m_Current = 0;
+            m_End = 0;
+        }
+    }
+    static void* operator new(size_t size, int heap) { return (void*)sub_0043CE20(size, heap); }
+    char* m_Start;
+    char* m_Current;
+    char* m_End;
+    int m_0C;
+};
+
+static ScriptBuffer* DAT_0081261C;
+static ScriptBuffer* DAT_00812620;
+
+class ScriptSchedulerFlowClient : public FlowClient
+{
+public:
+    ScriptSchedulerFlowClient();
+    virtual ~ScriptSchedulerFlowClient();
+};
+
+ScriptSchedulerFlowClient::ScriptSchedulerFlowClient()
+{
+    DAT_0081261C = new (9) ScriptBuffer(0x400);
+    DAT_00812620 = new (9) ScriptBuffer(0x400);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00489A30 (0x00489A30, 84 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -158815,7 +160896,62 @@ int Class_0048DA40::sub_0048DA40(int a1)
     return r;
 }
 
-// [TODO] 0x0048DA70 FloatBinaryExprNode::vfunc_04 (236 B)
+// ============================================================================
+// [VERIFIED] FloatBinaryExprNode::vfunc_04 (0x0048DA70, 236 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Emits the bytecode for a binary float expression: both operands, the operator opcode, then a conversion opcode chosen by the mode.
+// ============================================================================
+// bin: pc
+// va: 0x0048DA70
+// what: Emits the bytecode for a binary float expression: both operands, the operator opcode, then a conversion opcode chosen by the mode.
+// tool: claude-opus-5-5 (swarm2 T8)
+struct ExprNode_0048DA70
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual int vfunc_04(unsigned short* code, unsigned short pos, int mode);
+};
+
+class FloatBinaryExprNode
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual int vfunc_04(unsigned short* code, unsigned short pos, int mode);
+    char m_pad04[0xC];
+    int m_Op; // +0x10
+    ExprNode_0048DA70* m_Left; // +0x14
+    ExprNode_0048DA70* m_Right; // +0x18
+};
+
+int FloatBinaryExprNode::vfunc_04(unsigned short* code, unsigned short pos, int mode)
+{
+    unsigned short p = m_Right->vfunc_04(code, pos, 2);
+    p = m_Left->vfunc_04(code, p, 2);
+    unsigned short op = 0x59;
+    switch (m_Op) {
+    case '+': op = 0x1F; break;
+    case '-': op = 0x20; break;
+    case '/': op = 0x22; break;
+    case '*': op = 0x21; break;
+    }
+    code[p++] = op;
+    if (mode != 2) {
+        switch (mode) {
+        case 0: op = 0x41; break;
+        case 1: op = 0x3F; break;
+        case 3: op = 0x40; break;
+        default: op = 0x59; break;
+        }
+        code[p++] = op;
+    }
+    return p;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0048DB60 (0x0048DB60, 532 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -159575,7 +161711,49 @@ unsigned Self::sub_0048E470(unsigned short*buf,unsigned short i,int kind){
  return i;
 }
 
-// [TODO] 0x0048E520 FloatNode::vfunc_04 (200 B)
+// ============================================================================
+// [VERIFIED] FloatNode::vfunc_04 (0x0048E520, 200 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Emits the bytecode that pushes a float constant: its two halves as an integer for one kind, or a two-word reference for the others.
+// ============================================================================
+// bin: pc
+// va: 0x0048E520
+// what: Emits the bytecode that pushes a float constant: its two halves as an integer for one kind, or a two-word reference for the others.
+// tool: claude-opus-5-5 (swarm2 T8)
+class FloatNode
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual unsigned int vfunc_04(unsigned short* buf, unsigned short i, int kind);
+    char m_pad04[0xC];
+    float m_Value;          // +0x10
+    unsigned short m_Field14; // +0x14
+};
+
+unsigned int FloatNode::vfunc_04(unsigned short* buf, unsigned short i, int kind)
+{
+    switch (kind) {
+    case 1:
+        buf[i++] = 0x45;
+        buf[i++] = (unsigned int)(int)m_Value >> 16;
+        buf[i++] = (unsigned short)m_Value;
+        break;
+    case 2:
+        buf[i++] = 0x46;
+        goto tail;
+    case 3:
+        buf[i++] = 0x48;
+    tail:
+        buf[i++] = 0;
+        buf[i++] = m_Field14;
+        break;
+    }
+    return i;
+}
+
 // ============================================================================
 // [VERIFIED] StrConstNode::vfunc_04 (0x0048E5F0, 249 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -165502,7 +167680,80 @@ void __cdecl sub_004929E0(void)
     SetDefault<int>(0, (int)DAT_0073A1D4, 1, 0, 17);
 }
 
-// [TODO] 0x00492C70 sub_00492C70 (303 B)
+// ============================================================================
+// [VERIFIED] sub_00492C70 = Script::isFunction (0x00492C70, 303 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Script command isFunction: splits its argument at "::" into namespace and function name, looks the function up in that namespace (or the global one) and returns
+// ============================================================================
+// bin: pc
+// va: 0x00492C70
+// what: Script command isFunction: splits its argument at "::" into namespace and function name, looks the function up in that namespace (or the global one) and returns whether it has code or flags.
+// tool: Claude Opus 5.5 (matching swarm)
+// verify: --match isFunction@Script@
+
+extern "C" __declspec(dllimport) char* __cdecl strstr(const char*, const char*);
+extern "C" __declspec(dllimport) char* __cdecl strncpy(char*, const char*, unsigned int);
+extern "C" char* __cdecl strcpy(char*, const char*);
+#pragma intrinsic(strcpy)
+extern "C" char DAT_00739D08[];
+
+struct Entry_00492C70
+{
+    char pad00[8];
+    int m_Field08;
+    char pad0C[0xE];
+    unsigned char m_Flags1A;
+};
+
+struct Namespace_00492C70
+{
+    Entry_00492C70* sub_00494740(const char*);
+};
+
+extern "C" Namespace_00492C70* __cdecl sub_00494580(void);
+extern "C" Namespace_00492C70* __cdecl sub_00494A50(const char*, int);
+extern "C" const char* __cdecl sub_00498B10(const char*, int);
+
+class Script
+{
+public:
+    static bool __cdecl isFunction(void* object, int argc, const char** argv);
+};
+
+bool __cdecl Script::isFunction(void* object, int argc, const char** argv)
+{
+    char space[256];
+    char name[256];
+    space[0] = 0;
+    name[0] = 0;
+    const char* sep = strstr(argv[1], DAT_00739D08);
+    if (sep) {
+        int n = sep - argv[1];
+        if (n >= 1) {
+            strncpy(space, argv[1], n);
+            space[n] = 0;
+            strcpy(name, sep + 2);
+        } else {
+            space[0] = 0;
+            strcpy(name, sep + 2);
+        }
+    } else {
+        space[0] = 0;
+        strcpy(name, argv[1]);
+    }
+    if (!name[0]) {
+        return false;
+    }
+    Namespace_00492C70* ns;
+    if (!space[0]) {
+        ns = sub_00494580();
+    } else {
+        ns = sub_00494A50(sub_00498B10(space, 0), 0);
+    }
+    Entry_00492C70* e;
+    return ns && (e = ns->sub_00494740(sub_00498B10(name, 0))) != 0 && ((e->m_Flags1A & 0x1F) || e->m_Field08);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00492DA0 = Script::ltrim (0x00492DA0, 30 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -166351,7 +168602,46 @@ extern "C" const char* __cdecl sub_00493880(int a,int argc,const char** argv) {
  return sub_00493610(argv[1],value,argv[3],DAT_0073A264);
 }
 
-// [TODO] 0x00493740 sub_00493740 (188 B)
+// ============================================================================
+// [VERIFIED] sub_00493740 (0x00493740, 188 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Script string helper behind three commands: copies a text without its word number `count` (words split by any of `sep`); returns the text itself when it has few
+// ============================================================================
+// bin: pc
+// va: 0x00493740
+// what: Script string helper behind three commands: copies a text without its word number `count` (words split by any of `sep`); returns the text itself when it has fewer words.
+// how: read; a file-local helper that takes `s` in ECX and `count` in EAX (static: the compiler picks the registers). The tail is an early `return out;` for the empty rest: one `if (i || *s) strcat(...)` gives EBP for `out` under /G7 (58/188).
+// tool: Claude Opus 5.5
+// verify: python portal/verify.py reports/to_submit/pc_00493740.cpp --va 0x00493740 --bin pc --match sub_00493740@
+#define _DLL
+#include <string.h>
+#include <stdlib.h>
+extern "C" {
+ char* sub_0048AA00(unsigned);
+ extern char DAT_0073A264[];
+}
+static __declspec(noinline) const char* sub_00493740(const char* s,int count,const char* sep) {
+ const char* original=s;
+ char* out=sub_0048AA00(strlen(s)+1);
+ out[0]=0;
+ while(count--) {
+   unsigned i=strcspn(s,sep);
+   if(!s[i])return original;
+   s+=i+1;
+ }
+ unsigned n=s-original;
+ strncpy(out,original,n);
+ out[n]=0;
+ unsigned i=strcspn(s,sep);
+ if(i==0&&*s==0) return out;
+ s+=i+1;
+ strcat(out,s);
+ return out;
+}
+extern "C" const char* sub_004938B0(int a,int b,const char** args) {
+ return sub_00493740(args[1],atoi(args[2]),DAT_0073A264);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00493800 = Script::getWord (0x00493800, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -168249,7 +170539,99 @@ void __cdecl sub_00494590(void)
     Release(DAT_00816F38);
 }
 
-// [TODO] 0x00494630 sub_00494630 (257 B)
+// ============================================================================
+// [VERIFIED] sub_00494630 (0x00494630, 257 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Removes every hashed entry with the given key: unhooks each from its owner's list (bumping a global stamp when needed) and from its bucket, then frees it to the
+// ============================================================================
+// bin: pc
+// va: 0x00494630
+// what: Removes every hashed entry with the given key: unhooks each from its owner's list (bumping a global stamp when needed) and from its bucket, then frees it to the pool or the heap.
+// tool: claude-opus-5-5 (swarm2 T0 census)
+
+struct Owner_00494630;
+
+struct Node_00494630
+{
+    char m_pad00[0x8];
+    int m_Key;                        // +0x08
+    Owner_00494630* m_Owner;          // +0x0C
+    Node_00494630* m_OwnerNext;       // +0x10
+    Node_00494630* m_Next;            // +0x14
+};
+
+struct Owner_00494630
+{
+    char m_pad00[0x18];
+    Node_00494630* m_Nodes;           // +0x18
+    char m_pad1C[0x6];
+    unsigned short m_Stamp;           // +0x22
+};
+
+struct Pool_00494630
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05(Node_00494630*);
+    virtual bool vfunc_06(Node_00494630*);
+};
+
+static unsigned short DAT_00816F28;
+static Pool_00494630* DAT_00816F38;
+static Node_00494630** DAT_00816F3C;
+extern "C" void __cdecl sub_006DC520(Node_00494630*);
+
+void __cdecl sub_00494630(int key)
+{
+    if (!key)
+        return;
+    for (unsigned int i = 0; i < 512; i++) {
+        Node_00494630* prev = 0;
+        Node_00494630* n = DAT_00816F3C[i];
+        while (n) {
+            bool removed = false;
+            if (n->m_Key == key) {
+                Owner_00494630* o = n->m_Owner;
+                n->m_Key = 0;
+                if (o) {
+                    Node_00494630* p = 0;
+                    bool found = false;
+                    for (Node_00494630* m = o->m_Nodes; m; m = m->m_OwnerNext) {
+                        if (m == n) {
+                            if (p)
+                                p->m_OwnerNext = n->m_OwnerNext;
+                            else
+                                o->m_Nodes = n->m_OwnerNext;
+                            found = true;
+                        }
+                        p = m;
+                    }
+                    if (found && o->m_Stamp != DAT_00816F28)
+                        DAT_00816F28++;
+                    if (prev)
+                        prev->m_Next = n->m_Next;
+                    else
+                        DAT_00816F3C[i] = n->m_Next;
+                    removed = true;
+                }
+            }
+            Node_00494630* next = n->m_Next;
+            if (removed) {
+                if (DAT_00816F38->vfunc_06(n))
+                    DAT_00816F38->vfunc_05(n);
+                else
+                    sub_006DC520(n);
+            } else {
+                prev = n;
+            }
+            n = next;
+        }
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_00494740 = Namespace::Lookup (0x00494740, 80 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -171645,8 +174027,96 @@ Class_00498C00* Class_00498C00::sub_00498C00(int a1, int a2, int a3, int a4)
 }
 
 // [TODO] 0x00498C70 sub_00498C70 (172 B)
-// [TODO] 0x00498D20 sub_00498D20 (111 B)
-// [TODO] 0x00498D90 sub_00498D90 (111 B)
+// ============================================================================
+// [VERIFIED] sub_00498D20 (0x00498D20, 111 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Hash-table lookup: walks the key's bucket chain through the shared node pool and returns the matching entry's value from the first value pool (0 when absent).
+// ============================================================================
+// bin: pc
+// va: 0x00498D20
+// what: Hash-table lookup: walks the key's bucket chain through the shared node pool and returns the matching entry's value from the first value pool (0 when absent).
+// tool: claude-opus-5-5 (swarm2 T0 census)
+
+extern "C" int DAT_0081C6B8;   // node pool: element size
+extern "C" int DAT_0081C6BC;   // node pool: base
+extern "C" int DAT_0081C6C4;   // value pool: element size
+extern "C" int DAT_0081C6CC;   // value pool: base
+
+struct Node_00498D20
+{
+    unsigned short m_Value;  // +0x00
+    unsigned short m_Next;   // +0x02
+    unsigned int m_Key;      // +0x04
+};
+
+class Class_00498D20
+{
+public:
+    int sub_00498D20(unsigned int key, int a2, int a3);
+    Node_00498D20* m_Buckets;  // +0x00
+    unsigned int m_Count;      // +0x04
+};
+
+inline int NodeAt(unsigned short i) { int r; if (i == 0xFFFF) r = 0; else r = DAT_0081C6BC + i * DAT_0081C6B8; return r; }
+inline int ValueAt(unsigned short i) { return i == 0xFFFF ? 0 : i * DAT_0081C6C4 + DAT_0081C6CC; }
+
+int Class_00498D20::sub_00498D20(unsigned int key, int a2, int a3)
+{
+    int result = 0;
+    for (Node_00498D20* n = &m_Buckets[key % m_Count]; n; n = (Node_00498D20*)NodeAt(n->m_Next)) {
+        if (key == n->m_Key) {
+            result = ValueAt(n->m_Value);
+            break;
+        }
+    }
+    return result;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00498D90 (0x00498D90, 111 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Hash-table lookup: walks the key's bucket chain through the shared node pool and returns the matching entry's value from the second value pool (0 when absent).
+// ============================================================================
+// bin: pc
+// va: 0x00498D90
+// what: Hash-table lookup: walks the key's bucket chain through the shared node pool and returns the matching entry's value from the second value pool (0 when absent).
+// tool: claude-opus-5-5 (swarm2 T0 census)
+
+extern "C" int DAT_0081C6B8;   // node pool: element size
+extern "C" int DAT_0081C6BC;   // node pool: base
+extern "C" int DAT_0081C6D0;   // value pool: element size
+extern "C" int DAT_0081C6D8;   // value pool: base
+
+struct Node_00498D90
+{
+    unsigned short m_Value;  // +0x00
+    unsigned short m_Next;   // +0x02
+    unsigned int m_Key;      // +0x04
+};
+
+class Class_00498D90
+{
+public:
+    int sub_00498D90(unsigned int key, int a2, int a3);
+    Node_00498D90* m_Buckets;  // +0x00
+    unsigned int m_Count;      // +0x04
+};
+
+inline int NodeAt(unsigned short i) { int r; if (i == 0xFFFF) r = 0; else r = DAT_0081C6BC + i * DAT_0081C6B8; return r; }
+inline int ValueAt(unsigned short i) { return i == 0xFFFF ? 0 : i * DAT_0081C6D0 + DAT_0081C6D8; }
+
+int Class_00498D90::sub_00498D90(unsigned int key, int a2, int a3)
+{
+    int result = 0;
+    for (Node_00498D90* n = &m_Buckets[key % m_Count]; n; n = (Node_00498D90*)NodeAt(n->m_Next)) {
+        if (key == n->m_Key) {
+            result = ValueAt(n->m_Value);
+            break;
+        }
+    }
+    return result;
+}
+
 // [TODO] 0x00498E00 sub_00498E00 (366 B)
 // ============================================================================
 // [VERIFIED] sub_00498F70 (0x00498F70, 294 B)
@@ -176045,7 +178515,70 @@ Class_0049D670::~Class_0049D670()
     m_Field08 = 0;
 }
 
-// [TODO] 0x0049D780 sub_0049D780 (141 B)
+// ============================================================================
+// [VERIFIED] sub_0049D780 (0x0049D780, 141 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When on and its sound controller is idle, starts the sound once the given velocity is fast enough (setting a 300 delay) and pokes +0x7C when it is faster still.
+// ============================================================================
+// bin: pc
+// va: 0x0049D780
+// what: When on and its sound controller is idle, starts the sound once the given velocity is fast enough (setting a 300 delay) and pokes +0x7C when it is faster still.
+// tool: claude-opus-5-5 (swarm2 T7), by hand
+
+#include <math.h>
+
+struct Vector_0049D780
+{
+    float x, y, z;
+    float Length() const { return sqrtf(x * x + y * y + z * z); }
+};
+
+struct State_0049D780 { char m_pad00[0x28]; int m_Field28; };
+
+struct Controller_0049D780
+{
+    char m_pad00[0x4C];
+    State_0049D780* m_Field4C; // +0x4C
+    char m_pad50[0x24];
+    unsigned int m_Field74 : 4; // +0x74
+    bool sub_004A5D70(int* a1, int a2);
+};
+
+struct Field7C_0049D780 { void sub_00401490(); };
+
+class Class_0049D780
+{
+public:
+    void sub_0049D780(int a1, int a2, int a3, const Vector_0049D780* a4);
+    char m_pad00[0x38];
+    Controller_0049D780* m_Field38; // +0x38
+    char m_pad3C[0x10];
+    float m_Field4C; // +0x4C
+    char m_pad50[0x24];
+    int m_Field74; // +0x74
+    char m_pad78[0x4];
+    Field7C_0049D780 m_Field7C; // +0x7C
+    char m_pad7D[0xA];
+    bool m_Field87; // +0x87
+};
+
+void Class_0049D780::sub_0049D780(int a1, int a2, int a3, const Vector_0049D780* a4)
+{
+    if (!m_Field87) return;
+    Controller_0049D780* c = m_Field38;
+    if (!c) return;
+    if (0 != c->m_Field74) return;
+    float speed = a4->Length();
+    if (speed > 1.5f) {
+        State_0049D780* s = c->m_Field4C;
+        if (s && s->m_Field28) {
+            m_Field4C = 300.0f;
+            c->sub_004A5D70(&m_Field74, 1);
+        }
+        if (speed > 3.0f) m_Field7C.sub_00401490();
+    }
+}
+
 // [TODO] 0x0049D810 sub_0049D810 (197 B)
 // [TODO] 0x0049D8E0 sub_0049D8E0 (1676 B)
 // ============================================================================
@@ -176196,7 +178729,43 @@ void __cdecl sub_0049E120(int a1)
     sub_006EE890((int)DAT_007C5CC4, a1);
 }
 
-// [TODO] 0x0049E140 sub_0049E140 (104 B)
+// ============================================================================
+// [VERIFIED] sub_0049E140 (0x0049E140, 104 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets a mode and a duration once: mode 1 with a positive time keeps the inverse of the half time as a rate, any other mode the half time itself (mode 0 also rese
+// ============================================================================
+// bin: pc
+// va: 0x0049E140
+// what: Sets a mode and a duration once: mode 1 with a positive time keeps the inverse of the half time as a rate, any other mode the half time itself (mode 0 also resets +0x08 to 1).
+// tool: claude-opus-5-5 (swarm2 T7), by hand
+
+class Class_0049E140
+{
+public:
+    void sub_0049E140(float a1, int a2);
+    int m_Field00; // +0x00
+    char m_pad04[0x4];
+    float m_Field08; // +0x08
+    char m_pad0C[0x4];
+    float m_Field10; // +0x10
+    float m_Field14; // +0x14
+    bool m_Field18; // +0x18
+};
+
+void Class_0049E140::sub_0049E140(float a1, int a2)
+{
+    m_Field00 = a2;
+    if (!m_Field18) {
+        if (a2 == 1 && a1 > 0.0f) m_Field10 = 1.0f / (a1 * 0.5f);
+        else {
+            m_Field10 = a1 * 0.5f;
+            if (a2 == 0) m_Field08 = 1.0f;
+        }
+        m_Field18 = true;
+        m_Field14 = a1;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_0049E1B0 (0x0049E1B0, 155 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -176669,7 +179238,109 @@ float Class_0049E900::sub_0049E900()
     return DAT_0072F994;
 }
 
-// [TODO] 0x0049E970 sub_0049E970 (560 B)
+// ============================================================================
+// [VERIFIED] sub_0049E970 (0x0049E970, 560 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Looks up its named sub-parts (four found-or-default values and five more handles) under its owner's tree and caches the results in its fields.
+// ============================================================================
+// bin: pc
+// va: 0x0049E970
+// what: Looks up its named sub-parts (four found-or-default values and five more handles) under its owner's tree and caches the results in its fields.
+// tool: claude-opus-5-5 (swarm2 T0 census)
+
+// sub_0049E970 (PC 0x0049E970, 560 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Field70
+{
+    int sub_004A61A0(int);
+};
+
+struct Object
+{
+    int sub_004182B0(int);
+    int sub_006EB6D0();
+};
+
+// audio::SeqEventPlayTrack, written under the name that carries its destructor's address
+class Class_006EB9B0_and_006EBBD0
+{
+public:
+    Class_006EB9B0_and_006EBBD0(int);
+    ~Class_006EB9B0_and_006EBBD0();
+    int sub_006EB6D0();
+    char m_pad00[0xC];
+};
+
+extern "C" char DAT_0073AE68[];
+extern "C" char DAT_0073AEB8[];
+extern "C" char DAT_0073AEC0[];
+extern "C" char DAT_0073AEC8[];
+extern "C" char DAT_0073AED4[];
+extern "C" char DAT_0073AEE0[];
+extern "C" char DAT_0073AEF0[];
+extern "C" char DAT_0073AF04[];
+extern "C" char DAT_0073AF18[];
+extern "C" char DAT_0073AF1C[];
+int __cdecl sub_006DC190(int, int);
+
+class Class_0049E970
+{
+public:
+    void sub_0049E970();
+    bool sub_0049E250(int, int, int, int);
+    char m_pad00[0x64];
+    int m_Field64; // +0x64
+    char m_pad68[0x8];
+    Field70* m_Field70; // +0x70
+    Field70* m_Field74; // +0x74
+    int m_Field78; // +0x78
+    int m_Field7C; // +0x7C
+    int m_Field80; // +0x80
+    int m_Field84; // +0x84
+    int m_Field88; // +0x88
+    Field70* m_Field8C; // +0x8C
+    char m_pad90[0x54];
+    int m_FieldE4; // +0xE4
+    int m_FieldE8; // +0xE8
+    int m_FieldEC; // +0xEC
+    int m_FieldF0; // +0xF0
+    int m_FieldF4; // +0xF4
+};
+
+void Class_0049E970::sub_0049E970()
+{
+    int local_1C;
+
+    Class_006EB9B0_and_006EBBD0 local_18(m_Field64 + 40);
+    if (sub_0049E250((int)(&m_Field70), local_18.sub_006EB6D0(), (int)DAT_0073AF1C, (int)DAT_0073AF04)) {
+        m_FieldE4 = *(int*)m_Field70->sub_004A61A0((int)(&local_1C));
+    } else {
+        m_FieldE4 = *(int*)((Object*)((int)(&local_1C)))->sub_004182B0(((Object*)(m_Field64 + 52))->sub_006EB6D0());
+    }
+    if (sub_0049E250((int)(&m_Field74), local_18.sub_006EB6D0(), (int)DAT_0073AF1C, (int)DAT_0073AEF0)) {
+        m_FieldE8 = *(int*)m_Field74->sub_004A61A0((int)(&local_1C));
+    } else {
+        int t1 = ((Object*)(m_Field64 + 52))->sub_006EB6D0();
+        m_FieldE8 = sub_006DC190(t1, 0);
+    }
+    if (sub_0049E250((int)(&m_Field8C), local_18.sub_006EB6D0(), (int)DAT_0073AF1C, (int)DAT_0073AEE0)) {
+        m_FieldF4 = *(int*)m_Field8C->sub_004A61A0((int)(&local_1C));
+    } else {
+        int t2 = ((Object*)(m_Field64 + 52))->sub_006EB6D0();
+        m_FieldF4 = sub_006DC190(t2, 0);
+    }
+    sub_0049E250((int)(&m_Field78), local_18.sub_006EB6D0(), ((Object*)(m_Field64 + 52))->sub_006EB6D0(), (int)DAT_0073AE68);
+    sub_0049E250((int)(&m_Field7C), local_18.sub_006EB6D0(), (int)DAT_0073AF1C, (int)DAT_0073AED4);
+    sub_0049E250((int)(&m_Field80), local_18.sub_006EB6D0(), (int)DAT_0073AF1C, (int)DAT_0073AEC8);
+    sub_0049E250((int)(&m_Field84), local_18.sub_006EB6D0(), (int)DAT_0073AF1C, (int)DAT_0073AEC0);
+    sub_0049E250((int)(&m_Field88), local_18.sub_006EB6D0(), (int)DAT_0073AF1C, (int)DAT_0073AEB8);
+    m_FieldEC = *(int*)((Object*)((int)(&local_1C)))->sub_004182B0((int)DAT_0073AF18);
+    m_FieldF0 = *(int*)((Object*)((int)(&local_1C)))->sub_004182B0((int)DAT_0073AF18);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0049EBA0 (0x0049EBA0, 159 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -178105,8 +180776,13 @@ void Class_004A1810::sub_004A1810(int a1)
 
 // ============================================================================
 // [VERIFIED] sub_004A1840 = ConstructCopyInPlace (0x004A1840, 66 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_004A1840.cpp --bin pc --va 0x004A1840 --size 66 --match 'sub_004A1840' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004A1840
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // sub_004A1840 (PC 0x004A1840, 66 bytes)
 // Placement copy-construct helper (same shape as the STL's _Construct):
 // builds a copy of 'source' in the raw storage at 'destination'.
@@ -178129,10 +180805,12 @@ inline void operator delete(void*, void*) throw()
 // Named for the only property this code shows: it is copy-constructed
 // (the call at +2E). What it actually is, and its layout, are not
 // visible from here, so the name describes just that.
-struct CopyConstructible
+struct Class_00668370
 {
-    CopyConstructible(const CopyConstructible& other);   // sub_00668370
+    Class_00668370(const Class_00668370& other);
 };
+
+typedef Class_00668370 CopyConstructible;
 
 // destination: raw storage, used as 'this' for the constructor ([esp+0x14] -> ecx).
 // source: the object being copied, pushed as the constructor's argument (+29..+2D).
@@ -178984,24 +181662,28 @@ extern "C" void sub_004A30A0(int start,int end){
 
 // ============================================================================
 // [VERIFIED] sub_004A30E0 (0x004A30E0, 202 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 3 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Sorts an array of 4-byte records by their unsigned key, the standard library's quicksort loop.
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_004A30E0.cpp --va 0x004A30E0 --bin pc --match '?$_Sort@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// verify: python portal/verify.py reports/to_revise/pc_004A30E0.cpp --bin pc --va 0x004A30E0 --size 202 --match '?$_Sort@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x004A30E0
+// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py (original) / OpenAI Codex GPT-6 (PC reference corrections)
 // what: Sorts an array of 4-byte records by their unsigned key, the standard library's quicksort loop.
 // how: twin
 // unit: same source as xb 0x0007F600 (sub_0007F600): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
 
 #include <algorithm>
 
 // A 4-byte record ordered by an unsigned key. Its operator< is defined in another file
-// (sub_00242D50), so the sort calls it rather than inlining it.
+// (sub_006683A0 on PC, sub_00242D50 on Xbox), so the sort calls it rather than inlining it.
 class Class_004A30E0
 {
 public:
+    // The heap and partition helpers call out to copy and destroy records.
+    Class_004A30E0(const Class_004A30E0 &other);
+    Class_004A30E0 &operator=(const Class_004A30E0 &other);
+    ~Class_004A30E0();
     bool operator<(const Class_004A30E0 &other) const;
 
     unsigned int m_Key;
@@ -180915,7 +183597,62 @@ Class_004A5310::~Class_004A5310()
     m_Field08 = 0;
 }
 
-// [TODO] 0x004A53A0 sub_004A53A0 (152 B)
+// ============================================================================
+// [VERIFIED] sub_004A53A0 (0x004A53A0, 152 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Keeps a target's state in step with an on flag (switching it on with a handle or off after 200 when they disagree), hands it the fade level, and raises the fade
+// ============================================================================
+// bin: pc
+// va: 0x004A53A0
+// what: Keeps a target's state in step with an on flag (switching it on with a handle or off after 200 when they disagree), hands it the fade level, and raises the fade by 0.05 clamped to [0, 1].
+// tool: claude-opus-5-5 (swarm2 T7), by hand
+
+extern "C" int DAT_007C5DFC;
+
+class Handle_004A53A0
+{
+public:
+    Handle_004A53A0* sub_004182B0(int a1, int a2);
+    int m_Field00;
+};
+
+class Target_004A53A0
+{
+public:
+    void sub_004A5D70(Handle_004A53A0* a1);
+    void sub_004A54A0(int a1);
+    char m_pad00[0x54];
+    float m_Field54; // +0x54
+    char m_pad58[0x1C];
+    unsigned int m_Field74 : 4; // +0x74
+};
+
+class Class_004A53A0
+{
+public:
+    void sub_004A53A0(int a1);
+    char m_pad00[0x24];
+    Target_004A53A0* m_Field24; // +0x24
+    float m_Field28; // +0x28
+    bool m_Field2C; // +0x2C
+};
+
+void Class_004A53A0::sub_004A53A0(int a1)
+{
+    if (m_Field24) {
+        if (m_Field2C && 0 == m_Field24->m_Field74) {
+            Handle_004A53A0 h;
+            m_Field24->sub_004A5D70(h.sub_004182B0(DAT_007C5DFC, 1));
+        } else if (!m_Field2C && 0 != m_Field24->m_Field74) {
+            m_Field24->sub_004A54A0(200);
+        }
+        m_Field24->m_Field54 = m_Field28;
+        m_Field28 += 0.05f;
+        if (m_Field28 > 1.0f) m_Field28 = 1.0f;
+        else if (m_Field28 < 0.0f) m_Field28 = 0.0f;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] PlaneSoundPlayer::vfunc_00 (0x004A5440, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -199594,7 +202331,68 @@ bool Shape::sub_004B8F80(Vec*q){
  return false;
 }
 
-// [TODO] 0x004B9390 sub_004B9390 (165 B)
+// ============================================================================
+// [VERIFIED] sub_004B9390 (0x004B9390, 165 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: For every slot in the global list and each of this object's three item ids in that slot, tells the item to update (with a global flag) when the slot is active a
+// ============================================================================
+// bin: pc
+// va: 0x004B9390
+// what: For every slot in the global list and each of this object's three item ids in that slot, tells the item to update (with a global flag) when the slot is active and the item is accepted.
+// tool: claude-opus-5-5 (swarm2 T0 census)
+
+struct Slot_004B9390
+{
+    char m_pad00[0x54];
+    unsigned char m_Flags; // +0x54
+};
+
+struct Vec_004B9390
+{
+    Slot_004B9390** m_First;
+    Slot_004B9390** m_Last;
+};
+
+struct Object
+{
+    void sub_004B6830(bool);
+};
+
+struct Table_004B9390
+{
+    Object** m_Items;
+};
+
+extern "C" bool __cdecl sub_004B43F0(void);
+extern "C" Table_004B9390* __cdecl sub_004B4A60(int);
+extern "C" Vec_004B9390* __cdecl sub_004B4AB0(void);
+
+class Class_004B9390
+{
+public:
+    void sub_004B9390();
+    bool sub_004B8A80(Object*);
+    char m_pad00[0xC];
+    unsigned char m_Field0C[1][3]; // +0x0C, three per slot
+};
+
+void Class_004B9390::sub_004B9390()
+{
+    Vec_004B9390* v = sub_004B4AB0();
+    unsigned int count = v->m_Last - v->m_First;
+    for (unsigned int i = 0; i < count; i++) {
+        Slot_004B9390* slot = sub_004B4AB0()->m_First[i];
+        for (int j = 0; j < 3; j++) {
+            unsigned char id = m_Field0C[i][j];
+            if (id != 0xFF) {
+                Object* o = sub_004B4A60(1)->m_Items[id];
+                if (o && (slot->m_Flags & 1) && sub_004B8A80(o))
+                    o->sub_004B6830(sub_004B43F0());
+            }
+        }
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_004B9440 (0x004B9440, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -201280,7 +204078,138 @@ void sub_004BB270(O*p,const O*o){new(p)O(*o);}
 
 // [TODO] 0x004BB2C0 sub_004BB2C0 (346 B)
 // [TODO] 0x004BB420 sub_004BB420 (206 B)
-// [TODO] 0x004BB4F0 sub_004BB4F0 (305 B)
+// ============================================================================
+// [VERIFIED] sub_004BB4F0 = VarietySlotManager::~VarietySlotManager (0x004BB4F0, 305 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: VarietySlotManager's destructor: destroys its three slot tables (each a list on heap 15 of entries that own a list of their own), then runs FlowClient's destruc
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004BB4F0.cpp --va 0x004BB4F0 --bin pc --match '??1VarietySlotManager@@'
+// bin: pc
+// va: 0x004BB4F0
+// what: VarietySlotManager's destructor: destroys its three slot tables (each a list on heap 15 of entries that own a list of their own), then runs FlowClient's destructor.
+// tool: Claude Opus 5.5
+
+void __cdecl sub_006DC430(int heap, void* block);
+
+class Class_004BA9F0                    // 0x34 bytes
+{
+public:
+    ~Class_004BA9F0();
+    char m_pad00[0x34];
+};
+
+// A list on heap 15 of objects with a destructor.
+class List34
+{
+public:
+    ~List34()
+    {
+        Class_004BA9F0* last = m_Last;
+        for (Class_004BA9F0* p = m_First; p != last; ++p)
+            p->~Class_004BA9F0();
+        m_Last = m_First;
+        if (m_First)
+            sub_006DC430(0xF, m_First);
+    }
+    Class_004BA9F0* m_First;
+    Class_004BA9F0* m_Last;
+    Class_004BA9F0* m_End;
+};
+
+// A list of plain blocks on heap 15.
+class BlockList
+{
+public:
+    ~BlockList()
+    {
+        m_Last = m_First;
+        if (m_First)
+            sub_006DC430(0xF, m_First);
+    }
+    void* m_First;
+    void* m_Last;
+    void* m_End;
+};
+
+struct Entry14 { List34 m_List; char m_pad0C[0x8]; };      // 0x14 bytes
+struct Entry5C { BlockList m_List; char m_pad0C[0x50]; };  // 0x5C bytes
+struct Entry18 { BlockList m_List; char m_pad0C[0xC]; };   // 0x18 bytes
+
+// The table at +0x04 (the frame calls the compiler's copy of this destructor, 0x004BB1B0).
+class Class_004BB1B0
+{
+public:
+    ~Class_004BB1B0()
+    {
+        Entry18* last = m_Last;
+        for (Entry18* p = m_First; p != last; ++p)
+            p->~Entry18();
+        m_Last = m_First;
+        if (m_First)
+            sub_006DC430(0xF, m_First);
+    }
+    Entry18* m_First;
+    Entry18* m_Last;
+    Entry18* m_End;
+    int m_Field0C;
+};
+
+// The table at +0x14 (the frame calls the compiler's copy, 0x004BB1F0).
+class Class_004BB1F0
+{
+public:
+    ~Class_004BB1F0()
+    {
+        Entry5C* last = m_Last;
+        for (Entry5C* p = m_First; p != last; ++p)
+            p->~Entry5C();
+        m_Last = m_First;
+        if (m_First)
+            sub_006DC430(0xF, m_First);
+    }
+    Entry5C* m_First;
+    Entry5C* m_Last;
+    Entry5C* m_End;
+    int m_Field0C;
+};
+
+// The table at +0x24.
+class Table14
+{
+public:
+    ~Table14()
+    {
+        Entry14* last = m_Last;
+        for (Entry14* p = m_First; p != last; ++p)
+            p->~Entry14();
+        m_Last = m_First;
+        if (m_First)
+            sub_006DC430(0xF, m_First);
+    }
+    Entry14* m_First;
+    Entry14* m_Last;
+    Entry14* m_End;
+};
+
+class FlowClient
+{
+public:
+    virtual ~FlowClient();              // 0x00436590
+};
+
+class VarietySlotManager : public FlowClient
+{
+public:
+    virtual ~VarietySlotManager();
+    Class_004BB1B0 m_Field04;           // +0x04
+    Class_004BB1F0 m_Field14;           // +0x14
+    Table14 m_Field24;                  // +0x24
+};
+
+VarietySlotManager::~VarietySlotManager()
+{
+}
+
 // ============================================================================
 // [VERIFIED] sub_004BB630 (0x004BB630, 105 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -205435,7 +208364,73 @@ Class_004BEA60* Class_004BEA60::sub_004BEA60()
     return this;
 }
 
-// [TODO] 0x004BEA90 sub_004BEA90 (108 B)
+// ============================================================================
+// [VERIFIED] sub_004BEA90 (0x004BEA90, 108 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Initialises the object from a 60-byte block at a1 and the value a2: two 1.0 scales, cleared fields, then sub_004BE9F0 and sub_004BDDA0, and clears the eight wor
+// ============================================================================
+// bin: pc
+// va: 0x004BEA90
+// what: Initialises the object from a 60-byte block at a1 and the value a2: two 1.0 scales, cleared fields, then sub_004BE9F0 and sub_004BDDA0, and clears the eight words at +0x00..+0x1C.
+// tool: Claude Opus 5.5 (swarm2 T6)
+
+// sub_004BEA90 (PC 0x004BEA90, 108 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+#include <string.h>
+
+extern "C" void __cdecl sub_004BDDA0(int, int);
+
+class Class_004BEA90
+{
+public:
+    Class_004BEA90* sub_004BEA90(int a1, int a2);
+    void sub_004BE9F0(int);
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    int m_Field14; // +0x14
+    int m_Field18; // +0x18
+    int m_Field1C; // +0x1C
+    int m_Field20; // +0x20
+    char m_pad24[0x38];
+    int m_Field5C; // +0x5C
+    int m_Field60; // +0x60
+    int m_Field64; // +0x64
+    int m_Field68; // +0x68
+    int m_Field6C; // +0x6C
+    int m_Field70; // +0x70
+    int m_Field74; // +0x74
+};
+
+Class_004BEA90* Class_004BEA90::sub_004BEA90(int a1, int a2)
+{
+    memcpy(&m_Field20, (void*)a1, 60);
+    m_Field60 = 0x3F800000;
+    m_Field68 = 0x3F800000;
+    m_Field5C = 0;
+    m_Field64 = 0;
+    m_Field6C = 0;
+    int* p = &m_Field74;
+    *p = a2;
+    m_Field70 = 0;
+    sub_004BE9F0(a1);
+    m_Field6C = (int)this;
+    sub_004BDDA0((int)this, m_Field74);
+    m_Field10 = 0;
+    m_Field00 = 0;
+    m_Field14 = 0;
+    m_Field04 = 0;
+    m_Field18 = 0;
+    m_Field08 = 0;
+    m_Field1C = 0;
+    m_Field0C = 0;
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004BEB00 (0x004BEB00, 34 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -205639,7 +208634,37 @@ void choreo::sub_004BEC90(float angle, math::Vector& v)
     v.z = t + z * cosine;
 }
 
-// [TODO] 0x004BECF0 sub_004BECF0 (142 B)
+// ============================================================================
+// [VERIFIED] sub_004BECF0 (0x004BECF0, 142 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: A fast approximate arc tangent of y over x (a cubic in the ratio, per half plane), in radians.
+// ============================================================================
+// bin: pc
+// va: 0x004BECF0
+// what: A fast approximate arc tangent of y over x (a cubic in the ratio, per half plane), in radians.
+// tool: claude-opus-5-5 (swarm2 T7), by hand
+
+inline float Abs(float value)
+{
+    *(int*)&value &= 0x7FFFFFFF;
+    return value;
+}
+
+float __cdecl sub_004BECF0(float a1, float a2)
+{
+    float absY = Abs(a1) + 1e-9f;
+    float angle;
+    if (a2 >= 0.0f) {
+        float r = (a2 - absY) / (a2 + absY);
+        angle = 0.1963f * r * r * r - 0.9817f * r + 0.78539819f;
+    } else {
+        float r = (a2 + absY) / (absY - a2);
+        angle = 0.1963f * r * r * r - 0.9817f * r + 2.3561945f;
+    }
+    if (a1 < 0.0f) return -angle;
+    return angle;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004BED80 (0x004BED80, 117 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -207065,7 +210090,34 @@ template <> void CScript::Function1<math::Vector, math::Vector>::vfunc_00(int a1
     sub_004BFCD0(a1, a2, m_Field0C);
 }
 
-// [TODO] 0x004BFCD0 sub_004BFCD0 (113 B)
+// ============================================================================
+// [VERIFIED] sub_004BFCD0 (0x004BFCD0, 113 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: A script call helper: takes a vector off the argument stack, calls the given function with it and stores the vector it returns.
+// ============================================================================
+// bin: pc
+// va: 0x004BFCD0
+// what: A script call helper: takes a vector off the argument stack, calls the given function with it and stores the vector it returns.
+// tool: claude-opus-5-5 (swarm2 T7), by hand
+
+namespace math {
+struct Vector
+{
+    float x, y, z;
+    Vector& operator=(const Vector& p) { x = p.x; y = p.y; z = p.z; return *this; }
+};
+}
+
+extern "C" math::Vector* __cdecl sub_004BFB60(math::Vector* out);   // takes the next vector off the script's argument stack
+
+void __cdecl sub_004BFCD0(void* a1, math::Vector* result, math::Vector (__cdecl *function)(math::Vector))
+{
+    math::Vector first;
+    { math::Vector temp; first = *sub_004BFB60(&temp); }
+    math::Vector r = function(first);
+    *result = r;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004BFD50 (0x004BFD50, 103 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -234530,7 +237582,53 @@ void Class_004DD370::sub_004DD370() {
     }
 }
 
-// [TODO] 0x004DD3A0 sub_004DD3A0 (91 B)
+// ============================================================================
+// [VERIFIED] sub_004DD3A0 (0x004DD3A0, 91 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Looks a value up by index in two tables (0x4CC770 on the object at +0x08 of the one at +0x00, and on the one at +0x80) and returns their product, or the one tha
+// ============================================================================
+// bin: pc
+// va: 0x004DD3A0
+// what: Looks a value up by index in two tables (0x4CC770 on the object at +0x08 of the one at +0x00, and on the one at +0x80) and returns their product, or the one that exists, or the value at 0x72F994 (0.0) when neither does.
+// tool: claude (T5 swarm thread)
+
+class Class_004CC770
+{
+public:
+    float sub_004CC770(int index);
+    float m_Field00[30];
+};
+
+struct Struct_004DD3A0
+{
+    char m_pad00[8];
+    Class_004CC770* m_Field08; // +0x08
+};
+
+extern "C" float DAT_0072F994;
+
+class Class_004DD3A0
+{
+public:
+    float sub_004DD3A0(int index);
+    Struct_004DD3A0* m_Field00; // +0x00
+    char m_pad04[0x7C];
+    Class_004CC770* m_Field80; // +0x80
+};
+
+float Class_004DD3A0::sub_004DD3A0(int index)
+{
+    float value = DAT_0072F994;
+    if (m_Field00 && m_Field00->m_Field08) {
+        value = m_Field00->m_Field08->sub_004CC770(index);
+        if (m_Field80)
+            value *= m_Field80->sub_004CC770(index);
+    } else if (m_Field80) {
+        value = m_Field80->sub_004CC770(index);
+    }
+    return value;
+}
+
 // [TODO] 0x004DD400 sub_004DD400 (69 B)
 // ============================================================================
 // [VERIFIED] sub_004DD450 (0x004DD450, 9 B)
@@ -238667,7 +241765,37 @@ if(reset)value=0;else sub_004E1A90();
 }
 }
 
-// [TODO] 0x004E32F0 sub_004E32F0 (109 B)
+// ============================================================================
+// [VERIFIED] sub_004E32F0 (0x004E32F0, 109 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances an angle by its speed times the frame time and wraps it into (-2 pi, 2 pi), resetting it to zero if it is still out of range.
+// ============================================================================
+// bin: pc
+// va: 0x004E32F0
+// what: Advances an angle by its speed times the frame time and wraps it into (-2 pi, 2 pi), resetting it to zero if it is still out of range.
+// tool: claude-opus-5-5 (swarm2 T7), by hand
+
+struct Frame_004E32F0 { char m_pad00[0xC]; float m_Field0C; };
+
+inline float Abs_004E32F0(float x) { *(unsigned int*)&x &= 0x7FFFFFFF; return x; }
+
+class Class_004E32F0
+{
+public:
+    void sub_004E32F0(const Frame_004E32F0* a1);
+    char m_pad00[0x5C];
+    float m_Field5C; // +0x5C
+    float m_Field60; // +0x60
+};
+
+void Class_004E32F0::sub_004E32F0(const Frame_004E32F0* a1)
+{
+    m_Field5C += m_Field60 * a1->m_Field0C;
+    if (m_Field5C > 6.2831855f) m_Field5C -= 6.2831855f;
+    if (m_Field5C < -6.2831855f) m_Field5C += 6.2831855f;
+    if (Abs_004E32F0(m_Field5C) > 6.2831855f) m_Field5C = 0.0f;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004E3360 (0x004E3360, 230 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -248886,7 +252014,53 @@ bool Self::sub_004EBB60(V3* v, unsigned char big)
   return true;
 }
 
-// [TODO] 0x004EBC50 sub_004EBC50 (187 B)
+// ============================================================================
+// [VERIFIED] sub_004EBC50 (0x004EBC50, 187 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Tells whether any of the group's members is within a radius of a point (using each member's own position or the one it works out).
+// ============================================================================
+// bin: pc
+// va: 0x004EBC50
+// what: Tells whether any of the group's members is within a radius of a point (using each member's own position or the one it works out).
+// tool: claude-opus-5-5 (swarm2 T7), by hand
+
+struct Vector_004EBC50 { float x, y, z; };
+
+class Member_004EBC50
+{
+public:
+    Vector_004EBC50* sub_00442E10(Vector_004EBC50* a1);
+    char m_pad00[0x64];
+    Vector_004EBC50 m_Field64; // +0x64
+};
+
+struct Group_004EBC50 { char m_pad00[0x30]; Member_004EBC50** m_Field30; char m_pad34[0x4]; short m_Field38; };
+
+class Class_004EBC50
+{
+public:
+    bool sub_004EBC50(const Vector_004EBC50* a1, float a2, bool a3);
+    char m_pad00[0x40];
+    Group_004EBC50* m_Field40; // +0x40
+};
+
+bool Class_004EBC50::sub_004EBC50(const Vector_004EBC50* a1, float a2, bool a3)
+{
+    float r2 = a2 * a2;
+    bool found = false;
+    int count = m_Field40->m_Field38;
+    for (int i = 0; i < count; i++) {
+        Member_004EBC50* m = m_Field40->m_Field30[(short)i];
+        Vector_004EBC50 temp;
+        Vector_004EBC50 p = a3 ? *m->sub_00442E10(&temp) : m->m_Field64;
+        float dx = p.x - a1->x;
+        float dy = p.y - a1->y;
+        float dz = p.z - a1->z;
+        if (dx * dx + dy * dy + dz * dz < r2) { found = true; break; }
+    }
+    return found;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004EBD10 (0x004EBD10, 190 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -249189,7 +252363,90 @@ void Obj::sub_004EC2E0(unsigned char a, int b) {
 }
 
 // [TODO] 0x004EC520 sub_004EC520 (1523 B)
-// [TODO] 0x004ECB20 sub_004ECB20 (262 B)
+// ============================================================================
+// [VERIFIED] sub_004ECB20 = CVManager::~CVManager (0x004ECB20, 262 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: CVManager's destructor: shuts two systems down (0x0056F7E0, 0x00636460), frees its five buffers, clears the CVManager singleton (0xDDDDDDDD), shuts down 0x00603
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004ECB20.cpp --va 0x004ECB20 --bin pc --match '??1CVManager@@'
+// bin: pc
+// va: 0x004ECB20
+// what: CVManager's destructor: shuts two systems down (0x0056F7E0, 0x00636460), frees its five buffers, clears the CVManager singleton (0xDDDDDDDD), shuts down 0x00603580, then destroys its block lists (heap 9) and its two lists and runs FlowClient's destructor.
+// tool: Claude Opus 5.5
+
+void __cdecl sub_0056F7E0();
+void __cdecl sub_00636460();
+void __cdecl sub_00603580();
+void __cdecl sub_006DC430(int heap, void* block);
+
+extern "C" int DAT_00822AF8;            // the CVManager singleton
+
+// A list of blocks on heap 9. Its destructor is written in the class (the frame calls the compiler's copy, 0x004EA5B0).
+class Class_004EA5B0
+{
+public:
+    ~Class_004EA5B0()
+    {
+        m_Last = m_First;
+        if (m_First)
+            sub_006DC430(9, m_First);
+    }
+    void* m_First;                      // +0x00
+    void* m_Last;                       // +0x04
+    char m_pad08[0x8];
+};
+
+class Class_004C03D0
+{
+public:
+    ~Class_004C03D0();
+    void sub_004C0290();
+    char m_pad00[0x10];
+};
+
+// A list: its destructor is written in the class (the frame calls the compiler's copy, 0x004E8BF0).
+class Class_004E8BF0 : public Class_004C03D0
+{
+public:
+    ~Class_004E8BF0() { sub_004C0290(); }
+};
+
+class FlowClient
+{
+public:
+    virtual ~FlowClient();              // 0x00436590
+};
+
+class StreamClient
+{
+public:
+    virtual void vfunc_00();
+};
+
+class CVManager : public FlowClient, public StreamClient
+{
+public:
+    virtual ~CVManager();
+    Class_004EA5B0 m_Field08;           // +0x08
+    char m_pad18[0x4C];
+    char* m_Field64[5];                 // +0x64
+    char m_pad78[0x4];
+    Class_004E8BF0 m_Field7C;           // +0x7C
+    Class_004E8BF0 m_Field8C;           // +0x8C
+    char m_pad9C[0x384 - 0x9C];
+    Class_004EA5B0 m_Field384;          // +0x384
+};
+
+CVManager::~CVManager()
+{
+    sub_0056F7E0();
+    sub_00636460();
+    for (int i = 0; i < 5; i++)
+        delete m_Field64[i];
+    DAT_00822AF8 = 0xDDDDDDDD;
+    sub_00603580();
+}
+
 // ============================================================================
 // [VERIFIED] sub_004ECC30 (0x004ECC30, 154 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -251265,8 +254522,13 @@ extern "C" void __stdcall sub_004F0700(int a, unsigned char b)
 
 // ============================================================================
 // [VERIFIED] sub_004F0780 = PauseManager::PauseManager (0x004F0780, 115 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_004F0780.cpp --bin pc --va 0x004F0780 --size 115 --match 'sub_004F0780' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004F0780
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // sub_004F0780 - PC constructor (Xbox counterpart 0x0022C280).
 // The PC build has an exception frame: a base sub-object with a non-trivial
 // destructor is live (state 0) while the rest of the object is set up.
@@ -251287,12 +254549,12 @@ extern "C" char DAT_00822BF0[];
 extern "C" void __cdecl sub_00491A10(int, int, int);
 
 // Empty base: trivial construction, but it must be destroyed on unwind.
-struct Base_004F0780
+struct Class_00436590
 {
-    ~Base_004F0780();
+    ~Class_00436590();
 };
 
-class Class_sub_004F0780 : public Base_004F0780
+class Class_sub_004F0780 : public Class_00436590
 {
 public:
     Class_sub_004F0780();
@@ -261852,8 +265114,13 @@ bool Obj::sub_004F7E00(int mode){
 
 // ============================================================================
 // [VERIFIED] sub_004F7F00 = AIActionSendStimulus::~AIActionSendStimulus (0x004F7F00, 67 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_004F7F00.cpp --bin pc --va 0x004F7F00 --size 67 --match 'sub_004F7F00' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004F7F00
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // sub_004F7F00 (PC 0x004F7F00, 67 bytes)
 // Destructor of a non-polymorphic aggregate holding two members:
 //   +0x00 : a polymorphic object (vtable 0x0073E7E8) with an inline destructor
@@ -261861,9 +265128,9 @@ bool Obj::sub_004F7E00(int mode){
 // Members are destroyed in reverse order: +0x10 first (call), then +0x00
 // (inlined, just restores its vtable pointer).
 
-struct Field10
+struct Class_0052C290
 {
-    ~Field10(); // sub_0052C290
+    ~Class_0052C290(); // sub_0052C290
     int m_Field00;
 };
 
@@ -261883,7 +265150,7 @@ public:
     ~sub_004F7F00_Owner();
 
     Base_0073E7E8 m_Field00; // +0x00
-    Field10 m_Field10;       // +0x10
+    Class_0052C290 m_Field10;       // +0x10
 };
 
 sub_004F7F00_Owner::~sub_004F7F00_Owner()
@@ -265921,7 +269188,71 @@ void Self::sub_004FA8F0(int input,bool flag) {
 }
 
 // [TODO] 0x004FAA10 sub_004FAA10 (340 B)
-// [TODO] 0x004FAB70 sub_004FAB70 (106 B)
+// ============================================================================
+// [VERIFIED] sub_004FAB70 (0x004FAB70, 106 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Assignment operator: copies the two leading fields, copies the name text (an empty string when it has none), then copies the ten trailing fields.
+// ============================================================================
+// bin: pc
+// va: 0x004FAB70
+// what: Assignment operator: copies the two leading fields, copies the name text (an empty string when it has none), then copies the ten trailing fields.
+// tool: Claude Opus 5.5 (matching swarm)
+// verify: --match ??4Class_004FAB70
+
+struct Name_004FAB70
+{
+    char m_Text[0x24];
+    operator const char*() const { return m_Text; }
+    Name_004FAB70& operator=(const char* src)
+    {
+        const char* s = src ? src : "";
+        char* dst = m_Text;
+        char c;
+        do {
+            c = *s;
+            *dst = c;
+            ++s;
+            ++dst;
+        } while (c);
+        return *this;
+    }
+};
+
+class Class_004FAB70
+{
+public:
+    Class_004FAB70& operator=(const Class_004FAB70& other);
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    Name_004FAB70 m_Name; // +0x08
+    int m_Field2C; // +0x2C
+    int m_Field30; // +0x30
+    int m_Field34; // +0x34
+    int m_Field38; // +0x38
+    int m_Field3C; // +0x3C
+    int m_Field40; // +0x40
+    int m_Field44; // +0x44
+    int m_Field48; // +0x48
+    int m_Field4C; // +0x4C
+};
+
+Class_004FAB70& Class_004FAB70::operator=(const Class_004FAB70& other)
+{
+    m_Field00 = other.m_Field00;
+    m_Field04 = other.m_Field04;
+    m_Name = (const char*)other.m_Name;
+    m_Field2C = other.m_Field2C;
+    m_Field30 = other.m_Field30;
+    m_Field34 = other.m_Field34;
+    m_Field38 = other.m_Field38;
+    m_Field3C = other.m_Field3C;
+    m_Field40 = other.m_Field40;
+    m_Field44 = other.m_Field44;
+    m_Field48 = other.m_Field48;
+    m_Field4C = other.m_Field4C;
+    return *this;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004FABE0 (0x004FABE0, 76 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -269083,7 +272414,146 @@ void Class_005015B0::sub_005015B0() {
     }
 }
 
-// [TODO] 0x00501690 sub_00501690 (331 B)
+// ============================================================================
+// [VERIFIED] sub_00501690 (0x00501690, 331 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Resets the pending state: clears its flags, zeroes the vector at +0xDC, sets the one at +0xE8 to -1000, resets +0x2AC, clears other flags and counters.
+// ============================================================================
+// bin: pc
+// va: 0x00501690
+// what: Resets the pending state: clears its flags, zeroes the vector at +0xDC, sets the one at +0xE8 to -1000, resets +0x2AC, clears other flags and counters.
+// tool: Claude Opus 5.5 (the doctor's draft from the research swarm's census, finished in the near-miss archive pass: two vector members cleared z, y, x by an inline Clear and set by an inline Set)
+
+// sub_00501690 (PC 0x00501690, 331 bytes)
+// Written from the starter. The six stores at +0xDC..+0xF0 come out in the game's order (+0xE4, +0xE0,
+// +0xDC, +0xF0, +0xEC, +0xE8, then the three -1000s in x, y, z order) only as two vector members cleared
+// by an inline Clear (z, y, x) and the second set by an inline Set: a member struct written through its
+// own method keeps its place (COMPILER_NOTES, research swarm, "a store that keeps its place").
+
+struct Field2AC
+{
+    void sub_00509EF0();
+};
+
+struct Field9C
+{
+    bool sub_0044CBF0();
+};
+
+extern "C" int __cdecl sub_00443A00(int);
+extern "C" void __cdecl sub_0044F8E0(int);
+
+struct Vec3
+{
+    float x, y, z;
+    void Set(float v) { x = v; y = v; z = v; }
+    void Clear() { z = 0.0f; y = 0.0f; x = 0.0f; }
+};
+
+class Class_00501690
+{
+public:
+    void sub_00501690(int a1);
+    void sub_004FB5A0(int, bool);
+    void sub_004FF480(int);
+    char m_pad00[0x9C];
+    Field9C* m_Field9C; // +0x9C
+    bool m_FieldA0; // +0xA0
+    char m_padA1[0x3B];
+    Vec3 m_FieldDC; // +0xDC
+    Vec3 m_FieldE8; // +0xE8
+    int m_FieldF4; // +0xF4
+    int m_FieldF8; // +0xF8
+    char m_padFC[0x114];
+    int m_Field210; // +0x210
+    int m_Field214; // +0x214
+    int m_Field218; // +0x218
+    int m_Field21C; // +0x21C
+    char m_pad220[0x4];
+    int m_Field224; // +0x224
+    char m_pad228[0x84];
+    Field2AC m_Field2AC; // +0x2AC
+    char m_pad2AD[0x40];
+    bool m_Field2ED; // +0x2ED
+    char m_pad2EE[0x1];
+    bool m_Field2EF; // +0x2EF
+    char m_pad2F0[0x64];
+    int m_Field354; // +0x354
+    char m_pad358[0xDC];
+    bool m_Field434; // +0x434
+    bool m_Field435; // +0x435
+    char m_pad436[0x112];
+    bool m_Field548; // +0x548
+    bool m_Field549; // +0x549
+    char m_pad54A[0x2];
+    bool m_Field54C; // +0x54C
+    char m_pad54D[0x1];
+    unsigned char m_Field54E; // +0x54E
+    bool m_Field54F; // +0x54F
+    char m_pad550[0x1];
+    bool m_Field551; // +0x551
+    char m_pad552[0x3];
+    unsigned char m_Field555; // +0x555
+    bool m_Field556; // +0x556
+    char m_pad557[0x1];
+    unsigned char m_Field558; // +0x558
+    unsigned char m_Field559; // +0x559
+    bool m_Field55A; // +0x55A
+    char m_pad55B[0x11];
+    bool m_Field56C; // +0x56C
+};
+
+void Class_00501690::sub_00501690(int a1)
+{
+    bool t4, t8;
+
+    if (m_Field54E) {
+        m_Field549 = false;
+        m_Field551 = false;
+        m_Field54C = false;
+        m_FieldF4 = 0;
+        m_FieldF8 = 0;
+        if (m_Field9C->sub_0044CBF0()) {
+            sub_0044F8E0((int)m_Field9C);
+        }
+        m_FieldDC.Clear();
+        m_FieldE8.Clear();
+        m_Field548 = false;
+        m_FieldA0 = false;
+        m_FieldE8.Set(-1000.0f);
+        m_Field54E = 0;
+        m_Field2AC.sub_00509EF0();
+    }
+    if (m_Field555) {
+        m_Field556 = false;
+        m_Field555 = 0;
+    }
+    if (m_Field558) {
+        m_Field558 = 0;
+    }
+    t4 = m_Field55A;
+    m_Field2ED = false;
+    m_Field2EF = false;
+    if (m_Field55A) {
+        sub_004FB5A0(0, t4);
+    }
+    if (m_Field559) {
+        m_Field559 = 0;
+        m_Field210 = 0;
+        m_Field21C = 0;
+        m_Field218 = 0;
+        m_Field214 = 0;
+    }
+    m_Field56C = false;
+    m_Field354 = 0;
+    if (sub_00443A00(m_Field224)) {
+        sub_004FF480(0);
+    }
+    t8 = m_Field434;
+    m_Field54F = false;
+    m_Field435 = t8;
+}
+
 // ============================================================================
 // [VERIFIED] sub_005017E0 (0x005017E0, 100 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -289458,8 +292928,13 @@ int __cdecl sub_00518E00(int arg0, int arg1) {
 
 // ============================================================================
 // [VERIFIED] sub_00518E30 = GetInstance (0x00518E30, 90 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 8 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_00518E30.cpp --bin pc --va 0x00518E30 --size 90 --match 'sub_00518E30' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00518E30
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // sub_00518E30 (PC 0x00518E30, 90 bytes)
 // Accessor for a function-local static singleton.
 // The compiler emits the guard flag (0x008239DC), the constructor call
@@ -289470,15 +292945,16 @@ int __cdecl sub_00518E00(int arg0, int arg1) {
 // one instance of it lives in static storage, built on first use and handed
 // out by address. What it actually holds is not visible here, so the name
 // describes its role only.
-struct Singleton
+struct Class_00518AD0_and_00518BD0
 {
-    Singleton();   // 0x00518AD0, called once with ecx = 0x008238F8
-    ~Singleton();  // reached through the atexit thunk at 0x0072CE10
+    Class_00518AD0_and_00518BD0();   // 0x00518AD0, called once with ecx = 0x008238F8
+    ~Class_00518AD0_and_00518BD0();  // reached through the atexit thunk at 0x0072CE10
 
     // Contents unknown; only the size is known. 0xE4 bytes is the distance
     // from the static storage (0x008238F8) to its guard flag (0x008239DC).
     char m_Opaque[0xE4];
 };
+typedef Class_00518AD0_and_00518BD0 Singleton;
 
 Singleton* __cdecl sub_00518E30(void)
 {
@@ -296070,7 +299546,70 @@ int Class_0051EFF0::sub_0051EFF0() {
     return result;
 }
 
-// [TODO] 0x0051F010 sub_0051F010 (113 B)
+// ============================================================================
+// [VERIFIED] sub_0051F010 = PathGroup::PathGroup (0x0051F010, 113 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of PathGroup: builds the GameGroup part with the two values and the type words at 0x007BE7EC/0x007BE7F0, then sets +0x40 to 5.0 and zeroes the three
+// ============================================================================
+// bin: pc
+// va: 0x0051F010
+// what: Constructor of PathGroup: builds the GameGroup part with the two values and the type words at 0x007BE7EC/0x007BE7F0, then sets +0x40 to 5.0 and zeroes the three-word member at +0x44, the words at +0x54..+0x5C and the flag at +0x65.
+// tool: Claude Opus 5.5 (matching swarm)
+// verify: --match ??0PathGroup@@
+
+extern "C" short DAT_007BE7EC;
+extern "C" short DAT_007BE7F0;
+void __cdecl sub_006DC430(int p);
+
+// GameGroup, written under the names that carry its constructor's and destructor's addresses.
+class Class_00441A40_and_00441B90
+{
+public:
+    Class_00441A40_and_00441B90(int a1, int a2, int a3, short a4);
+    virtual ~Class_00441A40_and_00441B90();
+    char m_pad04[0x40 - 0x04];
+};
+
+class Class_0051EFF0
+{
+public:
+    Class_0051EFF0() : m_Field00(0), m_Field04(0), m_Field08(0) {}
+    ~Class_0051EFF0();
+    void Clear() { if (m_Field00) { sub_006DC430(m_Field00); m_Field00 = 0; } }
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+};
+
+class PathGroup : public Class_00441A40_and_00441B90
+{
+public:
+    PathGroup(int a1, int a2);
+    virtual ~PathGroup();
+    // Folded away in the constructor (m_Field54 is 0 there), but it keeps the exception frame with no state
+    // stores, as the game has (COMPILER_NOTES round 3, frames: a call the optimizer removes still counts).
+    // The callee is a stand-in: the call never reaches the bytes.
+    void Reset() { if (m_Field54) { sub_006DC430(m_Field54); m_Field54 = 0; } }
+    float m_Field40;
+    Class_0051EFF0 m_Field44;
+    int m_Field50;
+    int m_Field54;
+    int m_Field58;
+    int m_Field5C;
+    int m_Field60;
+    char m_Field64;
+    bool m_Field65;
+};
+
+PathGroup::PathGroup(int a1, int a2) : Class_00441A40_and_00441B90(a1, a2, DAT_007BE7EC, DAT_007BE7F0), m_Field40(5.0f)
+{
+    m_Field54 = 0;
+    m_Field58 = 0;
+    m_Field5C = 0;
+    m_Field65 = false;
+    Reset();
+}
+
 // ============================================================================
 // [VERIFIED] PathGroup::vfunc_00 (0x0051F090, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -322013,7 +325552,67 @@ int Class_0052EEE0::sub_0052EEE0(int a1)
 
 // [TODO] 0x0052EF30 sub_0052EF30 (780 B)
 // [TODO] 0x0052F240 AITask_AvoidIncomingCar::vfunc_48 (537 B)
-// [TODO] 0x0052F460 AITask_AvoidIncomingCar::vfunc_00 (205 B)
+// ============================================================================
+// [VERIFIED] AITask_AvoidIncomingCar::vfunc_00 (0x0052F460, 205 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: The AvoidIncomingCar task's slot-0 query on its +0x64 part: 0 asks the task itself (0x52EF30), 1 whether +0x20 is
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0052F460.cpp --va 0x0052F460 --bin pc --match 'vfunc_00@Class_0052F460'
+// bin: pc
+// va: 0x0052F460
+// what: The AvoidIncomingCar task's slot-0 query on its +0x64 part: 0 asks the task itself (0x52EF30), 1 whether +0x20 is
+// what: below a console float (parsed once into a static), 2 returns the +0x1C flag; anything else false.
+// tool: Claude Opus 5.5 (swarm2 T3)
+// how: `bool result = false; switch` (the `xor al,al` before the `sub ecx,0` chain); case 1 `result = a < s; return result;`
+// how: gives `mov al,1`/`xor al,al` exits (`return a < s;` gives `mov eax,1`); the owner reached as `this - 0x64`.
+
+// AITask_AvoidIncomingCar::vfunc_00 (PC 0x0052F460, 205 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_00742D38[];
+const char* __cdecl sub_00491F50(const char* name);        // the console's "get variable"
+float __cdecl sub_004C0880(const char* text);
+
+class AITask_AvoidIncomingCar;
+
+// The task's part at +0x64 (its own table, slot 0 here).
+class Class_0052F460
+{
+public:
+    virtual bool vfunc_00(int a1);
+    AITask_AvoidIncomingCar* Outer() { return (AITask_AvoidIncomingCar*)((char*)this - 0x64); }
+    char m_pad04[0x18];
+    bool m_Field1C; // +0x1C
+    char m_pad1D[0x3];
+    float m_Field20; // +0x20
+};
+
+class AITask_AvoidIncomingCar
+{
+public:
+    bool sub_0052EF30();
+};
+
+bool Class_0052F460::vfunc_00(int a1)
+{
+    bool result = false;
+    switch (a1) {
+    case 0:
+        result = Outer()->sub_0052EF30();
+        break;
+    case 1: {
+        static float s_008249BC = sub_004C0880(sub_00491F50(DAT_00742D38));
+        result = m_Field20 < s_008249BC;
+        return result;
+    }
+    case 2:
+        return m_Field1C;
+    }
+    return result;
+}
+
 // [TODO] 0x0052F530 AITask_NearlyHitByCar::vfunc_48 (407 B)
 // [TODO] 0x0052F6D0 AITask_NearlyHitByCar::vfunc_00 (462 B)
 // ============================================================================
@@ -325064,7 +328663,83 @@ int C::sub_00530FF0(int a){
  return(int)p;
 }
 
-// [TODO] 0x00531080 sub_00531080 (120 B)
+// ============================================================================
+// [VERIFIED] sub_00531080 (0x00531080, 120 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: True if the ped's key is already in the list at +0x2C; otherwise true only when the list is shorter than +0x20, flag +0x28 is clear or the global counter is bel
+// ============================================================================
+// bin: pc
+// va: 0x00531080
+// what: True if the ped's key is already in the list at +0x2C; otherwise true only when the list is shorter than +0x20, flag +0x28 is clear or the global counter is below +0x24, the global time has reached +0x1C, and sub_00530CB0 accepts the ped's position within 24 units.
+// tool: Claude Opus 5.5 (matching swarm)
+
+struct Vector
+{
+    float x, y, z;
+};
+
+struct Class_0080AC04
+{
+    char m_Pad00[0x28];
+    unsigned int m_Field28;
+    unsigned int m_Field2C;
+};
+
+extern "C" Class_0080AC04* DAT_0080AC04;
+
+struct Class_00531080_Ped
+{
+    char m_Pad00[0x10];
+    int m_Field10;
+    char m_Pad14[0x50];
+    Vector m_Field64;
+};
+
+struct Class_00531080_List
+{
+    int* m_First;
+    int* m_Last;
+    int size() const { return m_Last - m_First; }
+    int& operator[](int i) { return m_First[i]; }
+    bool Contains(int key)
+    {
+        int n = size();
+        for (int i = 0; i < n; i++)
+            if ((*this)[i] == key)
+                return true;
+        return false;
+    }
+};
+
+class Class_00531080
+{
+public:
+    bool sub_00530CB0(const Vector* position, float range);
+    bool sub_00531080(Class_00531080_Ped* ped, int a2);
+    char m_Pad00[0x1C];
+    unsigned int m_Field1C;
+    unsigned int m_Field20;
+    unsigned int m_Field24;
+    bool m_Field28;
+    Class_00531080_List m_Field2C;
+};
+
+bool Class_00531080::sub_00531080(Class_00531080_Ped* ped, int a2)
+{
+    int key = ped->m_Field10;
+    bool result = false;
+    if (m_Field2C.Contains(key))
+        return true;
+    if ((unsigned int)m_Field2C.size() < m_Field20) {
+        if (!m_Field28 || DAT_0080AC04->m_Field28 < m_Field24) {
+            result = false;
+            if ((int)(DAT_0080AC04->m_Field2C - m_Field1C) >= 0)
+                result = sub_00530CB0(&ped->m_Field64, 24.0f);
+        }
+    }
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00531100 (0x00531100, 58 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -329461,7 +333136,51 @@ int __cdecl sub_00533390(void) {
     return (int)DAT_00824A7C;
 }
 
-// [TODO] 0x005333D0 sub_005333D0 (138 B)
+// ============================================================================
+// [VERIFIED] sub_005333D0 (0x005333D0, 138 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Compares the kinds (+0xB0) of this object's handle target and the given handle's object, rock-paper-scissors style: 1 when ours beats theirs, 2 when theirs beat
+// ============================================================================
+// bin: pc
+// va: 0x005333D0
+// what: Compares the kinds (+0xB0) of this object's handle target and the given handle's object, rock-paper-scissors style: 1 when ours beats theirs, 2 when theirs beats ours, 0 otherwise (also for an unknown handle).
+// tool: Claude Opus 5.5 (matching swarm)
+
+struct Class_005333D0_Object
+{
+    char m_Pad00[0xB0];
+    int m_FieldB0;
+};
+
+Class_005333D0_Object* __cdecl LookUpHandle(int handle);
+
+class Class_005333D0
+{
+public:
+    int sub_005333D0(int handle);
+    char m_Pad00[0x20];
+    int m_Field20;
+};
+
+int Class_005333D0::sub_005333D0(int handle)
+{
+    Class_005333D0_Object* other = LookUpHandle(handle);
+    int result = 0;
+    if (other) {
+        int mine = LookUpHandle(m_Field20)->m_FieldB0;
+        int theirs = other->m_FieldB0;
+        bool wins = ((mine == 3 || mine == 1) && theirs == 0) || (mine == 2 && (theirs == 3 || theirs == 1));
+        if (wins) {
+            result = 1;
+        } else {
+            bool loses = mine == 0 ? (theirs == 3 || theirs == 1) : ((mine == 3 || mine == 1) && theirs == 2);
+            if (loses)
+                result = 2;
+        }
+    }
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00533460 (0x00533460, 50 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -342263,32 +345982,41 @@ void AICommandSequencer::Mod_CanUse50Cal()
 
 // ============================================================================
 // [VERIFIED] sub_0053DA10 = AddItemToCurrentGroup (0x0053DA10, 204 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 4 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_0053DA10.cpp --bin pc --va 0x0053DA10 --size 204 --match 'sub_0053DA10' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0053DA10
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // sub_0053DA10 (PC 0x0053DA10, 204 bytes)
 
 extern "C" int DAT_00824D10;                           // allocator id handed to the scope object
 extern "C" void* __cdecl OperatorNew(unsigned int size);  // raw allocation (known name, was sub_0043CE00)
 
 // Scoped object constructed with DAT_00824D10 around the allocation (sub_0043C710 / sub_0043C730)
-class AllocatorScope
+class Class_0043C710_and_0043C730
 {
 public:
-    AllocatorScope(int allocator);   // sub_0043C710
-    ~AllocatorScope();               // sub_0043C730
+    Class_0043C710_and_0043C730(int allocator);   // sub_0043C710
+    ~Class_0043C710_and_0043C730();               // sub_0043C730
 private:
     int m_Field00;                   // never touched here; stand-in kept
 };
+typedef Class_0043C710_and_0043C730 AllocatorScope;
 
-// 12-byte object created for every slot (constructor = sub_00542B30)
-class Item
+// The failed-construction cleanup calls the deallocator at 0x0043CE70.
+struct Class_0043CE70
 {
-public:
-    Item(int arg);                   // sub_00542B30
-
-    // class-level new forwards to the game's allocator: "push 0xc / call OperatorNew"
     static void* operator new(unsigned int size) { return OperatorNew(size); }
     static void operator delete(void* ptr);
+};
+
+// 12-byte object created for every slot (constructor = sub_00542B30)
+class Class_00542B30 : public Class_0043CE70
+{
+public:
+    Class_00542B30(int arg);                   // sub_00542B30
 
 private:
     // contents unknown from this function; stand-ins kept, only the 12-byte size is shown
@@ -342296,6 +346024,7 @@ private:
     int m_Field04;
     int m_Field08;
 };
+typedef Class_00542B30 Item;
 
 // 16-byte record, indexed by the current-group number (shl eax,4 / +0x54)
 struct Group
@@ -342351,8 +346080,13 @@ void Class_0053DA10::sub_0053DA10(int arg)
 
 // ============================================================================
 // [VERIFIED] sub_0053DAE0 = AllocateNextSlot (0x0053DAE0, 197 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 2 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_0053DAE0.cpp --bin pc --va 0x0053DAE0 --size 197 --match 'sub_0053DAE0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0053DAE0
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // sub_0053DAE0 (PC 0x0053DAE0, 197 bytes)
 // If enabled, a current entry is selected (> 0) and fewer than 60 slots are
 // in use: takes the next free slot, records it as the current entry's first
@@ -342366,37 +346100,32 @@ extern "C" void* __cdecl OperatorNew(unsigned int size);
 
 // Scoped helper built around DAT_00824D10 (looks like an allocator/heap scope,
 // but only the enter/leave pairing is visible here).
-struct ScopeImpl
+struct Class_0043C710_and_0043C730
 {
-    void sub_0043C710(int handle);  // called on scope entry with DAT_00824D10
-    void sub_0043C730();            // called on scope exit
-
+    Class_0043C710_and_0043C730(int value);
+    ~Class_0043C710_and_0043C730();
     int m_Field00;
 };
+typedef Class_0043C710_and_0043C730 AllocScope;
 
-// RAII wrapper: the constructor/destructor pair matches the EH state changes
-// around the allocation in the disassembly.
-struct AllocScope
+// The failed-construction cleanup calls the deallocator at 0x0043CE70.
+struct Class_0043CE70
 {
-    ScopeImpl m_impl;
-
-    AllocScope(int handle) { m_impl.sub_0043C710(handle); }
-    ~AllocScope() { m_impl.sub_0043C730(); }
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    static void operator delete(void* ptr);
 };
 
 // 8-byte object created per slot (push 8 before OperatorNew); its constructor
 // is sub_00542BA0. Field meanings are not visible in this function.
-class SlotObject
+class Class_00542BA0 : public Class_0043CE70
 {
 public:
-    SlotObject();   // sub_00542BA0
-
-    static void* operator new(unsigned int size) { return OperatorNew(size); }
-    static void operator delete(void* ptr);
+    Class_00542BA0();   // sub_00542BA0
 
     int m_Field00;
     int m_Field04;
 };
+typedef Class_00542BA0 SlotObject;
 
 // 16-byte record (index is shifted left by 4); only the byte at +0x0C is used here.
 struct Entry
@@ -390862,7 +394591,105 @@ bool Class_00569120::sub_00569120(int a1, int a2)
     return true;
 }
 
-// [TODO] 0x00569190 sub_00569190 (356 B)
+// ============================================================================
+// [VERIFIED] sub_00569190 (0x00569190, 356 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Places the camera target: finds the game object it follows, takes its position (or a joint's), adds the offset in one of four ways (plain, through the object's
+// ============================================================================
+// bin: pc
+// va: 0x00569190
+// what: Places the camera target: finds the game object it follows, takes its position (or a joint's), adds the offset in one of four ways (plain, through the object's matrix, through the joint's, or turned by the object's heading), and optionally hands back the object's matrix.
+// tool: claude-opus-5-5 (swarm2 T8)
+#include <string.h>
+
+struct Vector
+{
+    float x, y, z;
+    Vector& operator=(const Vector& o) { x = o.x; y = o.y; z = o.z; return *this; }
+};
+
+struct Matrix
+{
+    float m[16];
+    const Vector& Row(int i) const { return *(const Vector*)&m[i * 4]; }
+    void sub_00661260(const Vector* in, Vector* out) const;
+};
+
+class ScriptObject
+{
+public:
+    virtual void vfunc_00();
+};
+
+class GameObject : public ScriptObject
+{
+public:
+    Matrix* sub_00572410(int joint);
+    char m_pad04[0x30];
+    Matrix m_Matrix;      // +0x34
+};
+
+extern "C" ScriptObject* __cdecl sub_00443A30(const char* name, int a2);
+extern "C" float __cdecl sub_00561FF0(const float* p);
+extern "C" void __cdecl sub_005619E0(float angle, Vector* v);
+
+class Class_00569190
+{
+public:
+    void sub_00569190(Matrix* outMatrix, bool force);
+    bool m_Active;         // +0x00
+    const char* m_Name;    // +0x04
+    int m_Joint;           // +0x08
+    int m_Mode;            // +0x0C
+    Vector m_Offset;       // +0x10
+    Vector m_Pos;          // +0x1C
+};
+
+void Class_00569190::sub_00569190(Matrix* outMatrix, bool force)
+{
+    if (!m_Name)
+        return;
+    if (!m_Active && !force)
+        return;
+    ScriptObject* found = sub_00443A30(m_Name, 0);
+    GameObject* obj = dynamic_cast<GameObject*>(found);
+    if (!obj)
+        return;
+    m_Pos = obj->m_Matrix.Row(3);
+    Matrix* joint = 0;
+    if (m_Joint >= 0) {
+        joint = obj->sub_00572410(m_Joint);
+        m_Pos = joint->Row(3);
+    }
+    Vector v;
+    switch (m_Mode) {
+    case 0:
+        v = m_Offset;
+        break;
+    case 1:
+        obj->m_Matrix.sub_00661260(&m_Offset, &v);
+        break;
+    case 2:
+        if (joint)
+            joint->sub_00661260(&m_Offset, &v);
+        else
+            obj->m_Matrix.sub_00661260(&m_Offset, &v);
+        break;
+    case 3:
+        {
+            float angle = sub_00561FF0(&obj->m_Matrix.m[8]);
+            v = m_Offset;
+            sub_005619E0(angle, &v);
+        }
+        break;
+    }
+    m_Pos.x += v.x;
+    m_Pos.y += v.y;
+    m_Pos.z += v.z;
+    if (outMatrix)
+        *outMatrix = obj->m_Matrix;
+}
+
 // ============================================================================
 // [VERIFIED] NISCamera::vfunc_01 (0x00569300, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -391054,7 +394881,57 @@ void Class_00569320::sub_00569320()
     sub_005612D0(1, 0, 0, 0);
 }
 
-// [TODO] 0x005694C0 sub_005694C0 (92 B)
+// ============================================================================
+// [VERIFIED] sub_005694C0 = NISCamera::Extend (0x005694C0, 92 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Steps a small state machine: in states 0 and 3 it fails; in state 2 it copies the second state block over the first, resets the second and clears bits 2, 3 and
+// ============================================================================
+// bin: pc
+// va: 0x005694C0
+// what: Steps a small state machine: in states 0 and 3 it fails; in state 2 it copies the second state block over the first, resets the second and clears bits 2, 3 and 7 of the flags at +0xB4; in states 1 and 2 it sets the flag at +0xB8; returns true otherwise.
+// tool: Claude Opus 5.5 (compiler study cs3, puz2)
+// how: `m_FieldB8 = true; break;` written in BOTH arms (no fallthrough from case 2 into case 1). The two arms are merged after register allocation, which leaves EBX empty, so `this` goes to EBP.
+
+struct Class_005694C0_State
+{
+    void sub_005690D0();
+    int m_Field00[0x26];
+};
+
+class Class_005694C0
+{
+public:
+    bool sub_005694C0();
+    char m_Pad00[0xAC];
+    int m_FieldAC;
+    int m_FieldB0;
+    unsigned char m_FieldB4;
+    char m_PadB5[3];
+    bool m_FieldB8;
+    char m_PadB9[0xCC - 0xB9];
+    Class_005694C0_State m_FieldCC;
+    Class_005694C0_State m_Field164;
+};
+
+bool Class_005694C0::sub_005694C0()
+{
+    switch (m_FieldAC) {
+    case 0:
+    case 3:
+        return false;
+    case 2:
+        m_FieldCC = m_Field164;
+        m_Field164.sub_005690D0();
+        m_FieldB4 &= 0x73;
+        m_FieldB8 = true;
+        break;
+    case 1:
+        m_FieldB8 = true;
+        break;
+    }
+    return true;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00569520 (0x00569520, 123 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -393601,8 +397478,13 @@ void Class_0056B7C0::sub_0056B7C0()
 
 // ============================================================================
 // [VERIFIED] ActionState::vfunc_04 (0x0056B7D0, 91 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_0056B7D0.cpp --bin pc --va 0x0056B7D0 --size 91 --match 'vfunc_04@ActionState@@|vfunc_04@ActionState@' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0056B7D0
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // ActionState::vfunc_04 (PC 0x0056B7D0, 91 bytes)
 //
 // What the code shows:
@@ -393617,23 +397499,13 @@ void Class_0056B7C0::sub_0056B7C0()
 
 // 4-byte helper object that lives on the stack for the duration of the call.
 // Stand-in name kept: only its size and its two calls are visible here.
-struct Object
+struct Class_0043C710_and_0043C730
 {
-    int m_Field00;              // only field; never read here, purpose unknown
-
-    void sub_0043C710(int);     // called first, with 10
-    void sub_0043C730();        // called last, and on unwind
+    Class_0043C710_and_0043C730(int value);
+    ~Class_0043C710_and_0043C730();
+    int m_Field00;
 };
-
-// RAII wrapper: sub_0043C710 runs in the constructor and sub_0043C730 in the
-// destructor, so the pair brackets the body of the scope.
-struct ScopedObject
-{
-    Object m_Object;
-
-    ScopedObject(int value) { m_Object.sub_0043C710(value); }
-    ~ScopedObject() { m_Object.sub_0043C730(); }
-};
+typedef Class_0043C710_and_0043C730 ScopedObject;
 
 class ActionState
 {
@@ -396856,23 +400728,28 @@ CellPhoneState* CellPhoneState::vfunc_01(int a1)
 // [TODO] 0x0056F4A0 sub_0056F4A0 (278 B)
 // ============================================================================
 // [VERIFIED] sub_0056F5C0 (0x0056F5C0, 137 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_0056F5C0.cpp --bin pc --va 0x0056F5C0 --size 137 --match 'sub_0056F5C0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0056F5C0
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // sub_0056F5C0 - PC build. The temporary built from the string has a real
 // destructor here, so the function gets an exception frame.
 
 // 4-byte object constructed from a C string (ctor at 0x00668440, dtor at 0x005E1BB0)
-struct Object_00668440
+struct Class_00668440_and_005E1BB0
 {
-    Object_00668440(const char* text);   // sub_00668440
-    ~Object_00668440();                  // sub_005E1BB0
+    Class_00668440_and_005E1BB0(const char* text);   // sub_00668440
+    ~Class_00668440_and_005E1BB0();                  // sub_005E1BB0
     int m_Value;
 };
 
 struct Object
 {
     void sub_00572150();
-    void sub_005721B0(const Object_00668440& key);
+    void sub_005721B0(const Class_00668440_and_005E1BB0& key);
 };
 
 extern "C" char DAT_00747AF4[];
@@ -396892,7 +400769,7 @@ bool Class_0056F5C0::sub_0056F5C0()
 
     manager = DAT_00825A78;
     if (m_Field30) {
-        manager->sub_005721B0(Object_00668440(DAT_00747AF4));
+        manager->sub_005721B0(Class_00668440_and_005E1BB0(DAT_00747AF4));
         m_Field30 = 3;
         manager->sub_00572150();
         return true;
@@ -421728,7 +425605,170 @@ void Class_00582E90::sub_00582E90(int a1, int a2)
 }
 
 // [TODO] 0x00582EE0 sub_00582EE0 (561 B)
-// [TODO] 0x00583120 sub_00583120 (267 B)
+// ============================================================================
+// [VERIFIED] sub_00583120 (0x00583120, 267 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: ends the current item: tells the object at +0x8C to stop, reports it to the looked-up owner (event 21), refreshes the HUD when it is the current object, clears
+// ============================================================================
+// bin: pc
+// va: 0x00583120
+// what: ends the current item: tells the object at +0x8C to stop, reports it to the looked-up owner (event 21), refreshes the HUD when it is the current object, clears the fields and refreshes again
+// tool: Claude Opus 5.5 (swarm2 T1: census starter + permuter; the named local `id` is the fix)
+
+// sub_00583120 (PC 0x00583120, 267 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field8C
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31(int);
+    bool sub_005750D0();
+    void sub_005774C0(int);
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual int vfunc_39();
+    bool sub_004444E0(int);
+};
+
+extern "C" char DAT_0073A4A0[];
+extern "C" int DAT_00825A78;
+extern "C" unsigned char DAT_00825EB8;
+extern "C" int __cdecl sub_00443A00(int);
+extern "C" void __cdecl sub_004621D0(int, int);
+extern "C" void __cdecl sub_00492520(int, int, int, int);
+extern "C" int __cdecl sub_004C0CE0(int);
+extern "C" void __cdecl sub_004F65B0(int);
+extern "C" void __cdecl sub_0056F830(int);
+
+class Class_00583120
+{
+public:
+    void sub_00583120();
+    void sub_00582D70(int);
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    char m_pad08[0x84];
+    Field8C* m_Field8C; // +0x8C
+    int m_Field90; // +0x90
+    unsigned short m_Field94; // +0x94
+};
+
+void Class_00583120::sub_00583120()
+{
+    int r_ebp, r_edi, t1, t4, t10, t17;
+
+    t1 = DAT_00825A78;
+    if (DAT_00825A78) {
+        if ((int)m_Field8C != t1) goto L_29;
+        if (!DAT_00825EB8) goto L_29;
+        sub_004F65B0(10);
+        return;
+    }
+L_29:
+    m_Field8C->vfunc_31(0);
+    t4 = sub_00443A00(m_Field90);
+    r_ebp = (int)m_Field8C;
+    r_edi = t4;
+    if (r_edi) {
+        if (((Object*)r_edi)->sub_004444E0(21)) {
+            int id = *(int*)((int)m_Field8C + 16);
+            sub_00492520(r_edi, 2, (int)DAT_0073A4A0, sub_004C0CE0(id));
+        }
+        m_Field8C->sub_005774C0(0);
+        t10 = DAT_00825A78;
+        if (!DAT_00825A78) goto L_B3;
+        if ((int)m_Field8C != t10) goto L_B3;
+        sub_004621D0(((Object*)r_edi)->vfunc_39(), 0);
+    }
+L_B3:
+    if (m_Field8C->sub_005750D0()) {
+        sub_0056F830((int)m_Field8C);
+    }
+    sub_00582D70(0);
+    m_Field00 = 0;
+    m_Field04 = 0;
+    m_Field94 = 0;
+    t17 = DAT_00825A78;
+    if (DAT_00825A78) {
+        if (r_ebp != t17) goto L_107;
+        sub_004F65B0(10);
+    }
+L_107:
+    ;
+}
+
 // [TODO] 0x00583230 sub_00583230 (408 B)
 // [TODO] 0x005833D0 sub_005833D0 (214 B)
 // ============================================================================
@@ -427565,17 +431605,17 @@ int __cdecl sub_005882C0(int arg0) {
 
 // ============================================================================
 // [VERIFIED] sub_005882E0 = Script::CharacterObject_ApplyDamage (0x005882E0, 131 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 6 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CharacterObject ApplyDamage: damage information (0x5745C0 with 0) with argument 1 as a number at +0x10 goes to 0x578DB0.
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_005882E0.cpp --va 0x005882E0 --bin pc --match sub_005882E0
+// verify: python portal/verify.py reports/to_revise/pc_005882E0.cpp --bin pc --va 0x005882E0 --size 131 --match 'sub_005882E0' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x005882E0
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
 // what: Script command CharacterObject ApplyDamage: damage information (0x5745C0 with 0) with argument 1 as a number at +0x10 goes to 0x578DB0.
 // unit: PC build of xb 0x00178F20 (Script::CharacterObject_ApplyDamage): same statements; exception frame, real constructor, atoi through the import table
-// tool: claude-fable-5-2
 
-__declspec(dllimport) int __cdecl atoi(const char* text);
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
 
 // A four-byte member whose destructor is empty in the game (the shared one-byte function).
 struct Class_005745C0_Part
@@ -432427,20 +436467,26 @@ bool Class_0058B5A0::sub_0058B5A0() {
 
 // ============================================================================
 // [VERIFIED] sub_0058B5E0 (0x0058B5E0, 164 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_0058B5E0.cpp --bin pc --va 0x0058B5E0 --size 164 --match 'sub_0058B5E0' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0058B5E0
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // sub_0058B5E0 (PC 0x0058B5E0, 164 bytes)
 // The PC build keeps a temporary with a real constructor and destructor alive across the call,
 // which is what creates the exception frame.
 
 // 4-byte object built from a string; its real name is unknown.
-class NameKey
+class Class_00668440_and_005E1BB0
 {
 public:
-    NameKey(const char* text);      // 0x00668440
-    ~NameKey();                     // 0x005E1BB0
+    Class_00668440_and_005E1BB0(const char* text);      // 0x00668440
+    ~Class_00668440_and_005E1BB0();                     // 0x005E1BB0
     int m_Value;
 };
+typedef Class_00668440_and_005E1BB0 NameKey;
 
 struct Field08
 {
@@ -451059,8 +455105,13 @@ int NISStatePropStateTrack::vfunc_08(int a1)
 
 // ============================================================================
 // [VERIFIED] sub_00597D70 = NISStatePropStateTrack::NISStatePropStateTrack (0x00597D70, 97 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 4 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_00597D70.cpp --bin pc --va 0x00597D70 --size 97 --match 'sub_00597D70' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00597D70
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // sub_00597D70 (PC 0x00597D70, 97 bytes)
 // Constructor: runs the base constructor (0x00435D50), installs the vtable
 // (0x0074B1FC), then constructs two 4-byte members from the same constant
@@ -451069,11 +455120,11 @@ int NISStatePropStateTrack::vfunc_08(int a1)
 extern "C" char DAT_0072FC64[];
 
 // Base class whose constructor lives at 0x00435D50 (vptr + 0x10 bytes of data).
-class Base_00435D50
+class Class_00435D50_and_00435D70
 {
 public:
-    Base_00435D50();            // 0x00435D50
-    ~Base_00435D50();
+    Class_00435D50_and_00435D70();            // 0x00435D50
+    ~Class_00435D50_and_00435D70();
 
     virtual void VFunc00();
 
@@ -451081,22 +455132,22 @@ public:
 };
 
 // 4-byte object constructed from a constant; constructor at 0x00668440.
-class Member_00668440
+class Class_00668440_and_005E1BB0
 {
 public:
-    Member_00668440(const char* text);   // 0x00668440
-    ~Member_00668440();
+    Class_00668440_and_005E1BB0(const char* text);   // 0x00668440
+    ~Class_00668440_and_005E1BB0();
 
     int m_Field00;              // +0x00
 };
 
-class sub_00597D70_Class : public Base_00435D50
+class sub_00597D70_Class : public Class_00435D50_and_00435D70
 {
 public:
     sub_00597D70_Class();       // 0x00597D70
 
-    Member_00668440 m_Field14;  // +0x14
-    Member_00668440 m_Field18;  // +0x18
+    Class_00668440_and_005E1BB0 m_Field14;  // +0x14
+    Class_00668440_and_005E1BB0 m_Field18;  // +0x18
 };
 
 sub_00597D70_Class::sub_00597D70_Class()
@@ -453710,8 +457761,13 @@ int NISCameraAnimationTrack::vfunc_08(int a1)
 
 // ============================================================================
 // [VERIFIED] sub_00598CB0 = NISCameraAnimationTrack::NISCameraAnimationTrack (0x00598CB0, 79 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 2 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_00598CB0.cpp --bin pc --va 0x00598CB0 --size 79 --match 'sub_00598CB0' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00598CB0
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // NISCameraAnimationTrack::NISCameraAnimationTrack (PC 0x00598CB0, 79 bytes)
 // Default constructor. The base class has a non-trivial destructor, which is
 // why the compiler emits an exception-handling frame here.
@@ -453729,11 +457785,11 @@ struct Field14
 
 // Base class, constructed by sub_00435D50. Its real name is not on record
 // here, so the stand-in stays.
-class Class_sub_00435D50
+class Class_00435D50_and_00435D70
 {
 public:
-    Class_sub_00435D50();          // sub_00435D50
-    ~Class_sub_00435D50();
+    Class_00435D50_and_00435D70();          // sub_00435D50
+    ~Class_00435D50_and_00435D70();
 
     virtual void VirtualFunction0();
 
@@ -453743,7 +457799,7 @@ public:
 
 // Class name comes from the recorded name of this constructor.
 // Vtable at 0x0074B8E4.
-class NISCameraAnimationTrack : public Class_sub_00435D50
+class NISCameraAnimationTrack : public Class_00435D50_and_00435D70
 {
 public:
     NISCameraAnimationTrack();     // sub_00598CB0
@@ -457037,8 +461093,13 @@ void __cdecl sub_0059A110(void)
 
 // ============================================================================
 // [VERIFIED] sub_0059A1F0 = CreateCallbackOnZeroCount (0x0059A1F0, 146 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_0059A1F0.cpp --bin pc --va 0x0059A1F0 --size 146 --match 'sub_0059A1F0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0059A1F0
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // Same machine code as sub_0041BA50 (PC 0x0041BA50), which was matched first;
 // its addresses and names were swapped for this function's.
 // sub_0059A1F0 (PC 0x0059A1F0, 146 bytes)
@@ -457057,12 +461118,18 @@ extern "C" void __cdecl sub_0041F620(void);                          // function
 extern "C" void* __cdecl OperatorNew(unsigned int size);
 
 void __cdecl sub_006436B0(void* target, void* item, int count);      // may throw (C++ linkage)
-void __cdecl ReleaseMemory(void* ptr);   // only reached from the unwind funclet
 
 // Name rests on its use: the type of the parameterless __cdecl function stored at +8.
 typedef void (__cdecl *CallbackFunction)(void);
 
-struct Callback
+// The failed-construction cleanup calls the deallocator at 0x0043CE70.
+struct Class_0043CE70
+{
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    static void operator delete(void* ptr);
+};
+
+struct Callback : Class_0043CE70
 {
     void* m_VTable;                 // +0: set to DAT_0074C230 after the base initialiser runs
     int m_Field04;                  // +4: never touched here, purpose unknown, stand-in kept
@@ -457076,18 +461143,6 @@ struct Callback
         sub_00643750(name);
         m_VTable = DAT_0074C230;
         m_Function = function;
-    }
-
-    // Allocation goes through the game's allocator.
-    static void* operator new(unsigned int size)
-    {
-        return OperatorNew(size);
-    }
-
-    // Only used if the constructor throws (exception unwind path).
-    static void operator delete(void* ptr)
-    {
-        ReleaseMemory(ptr);
     }
 };
 
@@ -458575,8 +462630,13 @@ void __cdecl sub_0059B650(void)
 
 // ============================================================================
 // [VERIFIED] sub_0059B6F0 = CreateCallbackOnFirstCall (0x0059B6F0, 146 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_0059B6F0.cpp --bin pc --va 0x0059B6F0 --size 146 --match 'sub_0059B6F0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0059B6F0
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // Same machine code as sub_0041BA50 (PC 0x0041BA50), which was matched first;
 // its addresses and names were swapped for this function's.
 // sub_0059B6F0 (PC 0x0059B6F0, 146 bytes)
@@ -458595,12 +462655,18 @@ extern "C" void __cdecl sub_006E6420(void);                          // function
 extern "C" void* __cdecl OperatorNew(unsigned int size);
 
 void __cdecl sub_006436B0(void* target, void* item, int count);      // may throw (C++ linkage)
-void __cdecl ReleaseMemory(void* ptr);   // only reached from the unwind funclet
 
 // Name rests on its use: the type of the parameterless __cdecl function stored at +8.
 typedef void (__cdecl *CallbackFunction)(void);
 
-struct Callback
+// The failed-construction cleanup calls the deallocator at 0x0043CE70.
+struct Class_0043CE70
+{
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    static void operator delete(void* ptr);
+};
+
+struct Callback : Class_0043CE70
 {
     void* m_VTable;                 // +0: set to DAT_0074C54C after the base initialiser runs
     int m_Field04;                  // +4: never touched here, purpose unknown, stand-in kept
@@ -458614,18 +462680,6 @@ struct Callback
         sub_006438E0(name);
         m_VTable = DAT_0074C54C;
         m_Function = function;
-    }
-
-    // Allocation goes through the game's allocator.
-    static void* operator new(unsigned int size)
-    {
-        return OperatorNew(size);
-    }
-
-    // Only used if the constructor throws (exception unwind path).
-    static void operator delete(void* ptr)
-    {
-        ReleaseMemory(ptr);
     }
 };
 
@@ -459782,8 +463836,13 @@ FireObject* FireObject::vfunc_01(int a1)
 
 // ============================================================================
 // [VERIFIED] sub_0059C400 = FireTemplate::FireTemplate (0x0059C400, 95 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 3 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_0059C400.cpp --bin pc --va 0x0059C400 --size 95 --match 'sub_0059C400' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0059C400
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // sub_0059C400 (PC 0x0059C400, 95 bytes)
 // Constructor of a class derived (through an intermediate class with an inline
 // constructor) from the base whose constructor is at 0x00444D00. The member at
@@ -459796,13 +463855,13 @@ FireObject* FireObject::vfunc_01(int a1)
 //   3. installs this class's vtable and constructs the member object at +0x24
 
 // Base class, constructor at 0x00444D00
-class Base_sub_00444D00
+class Class_00444D00
 {
 public:
     // Parameter names: the only thing known is that the derived constructor
     // passes its two arguments straight through, in the same order.
-    Base_sub_00444D00(int baseArg0, int baseArg1);
-    ~Base_sub_00444D00();
+    Class_00444D00(int baseArg0, int baseArg1);
+    ~Class_00444D00();
 
     virtual void VirtualSlot0();
 
@@ -459810,9 +463869,9 @@ public:
 };
 
 // Member object type, constructor at 0x00436250
-struct Member_sub_00436250
+struct Class_00436250
 {
-    Member_sub_00436250();
+    Class_00436250();
 
     // Never touched by this function, so nothing shows its purpose:
     // left as an honest stand-in.
@@ -459820,22 +463879,24 @@ struct Member_sub_00436250
 };
 
 // Intermediate class whose constructor is inlined into the derived one
-class MidClass : public Base_sub_00444D00
+class Class_00619F60 : public Class_00444D00
 {
 public:
-    MidClass(int baseArg0, int baseArg1)
-        : Base_sub_00444D00(baseArg0, baseArg1)
+    Class_00619F60(int baseArg0, int baseArg1)
+        : Class_00444D00(baseArg0, baseArg1)
     {
-        m_wordInitFFFF = 0xFFFF;
-        m_flagInitFalse = false;
+        m_Field20 = 0xFFFF;
+        m_Field22 = false;
     }
 
-    // Named only after the value the constructor stores (mov word [esi+0x20], 0xFFFF);
-    // the meaning of the value is not visible here.
-    unsigned short m_wordInitFFFF;      // +0x20
-    // Named only after the value the constructor stores (mov [esi+0x22], al with al = 0).
-    bool m_flagInitFalse;               // +0x22
+    // Called when construction of the derived member fails.
+    ~Class_00619F60();
+
+    // The fields are only known by their offsets.
+    unsigned short m_Field20;      // +0x20
+    bool m_Field22;               // +0x22
 };
+typedef Class_00619F60 MidClass;
 
 class Class_sub_0059C400 : public MidClass
 {
@@ -459844,7 +463905,7 @@ public:
 
     // Member object default-constructed here through the constructor at
     // 0x00436250 (lea ecx,[esi+0x24] / call); its role is not shown.
-    Member_sub_00436250 m_constructedMember;    // +0x24
+    Class_00436250 m_constructedMember;    // +0x24
 };
 
 // baseArg0 / baseArg1: both are only forwarded to the base constructor.
@@ -463119,8 +467180,13 @@ void Root::sub_0059EE90(){
 
 // ============================================================================
 // [VERIFIED] sub_0059F120 = ExoticsHUD2::ExoticsHUDMenuItem::~ExoticsHUDMenuItem (0x0059F120, 106 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 2 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_0059F120.cpp --bin pc --va 0x0059F120 --size 106 --match 'sub_0059F120' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0059F120
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // sub_0059F120 (PC 0x0059F120, 106 bytes)
 // Destructor of a class derived from a polymorphic base: tears down and frees
 // the owned object at +0x08, clears the pointer, then the compiler runs the
@@ -463136,15 +467202,15 @@ struct OwnedObject
 // Name given by the task (was sub_0043CE70): the memory free routine.
 extern "C" void __cdecl OperatorDelete(void* ptr);
 
-class Base_sub_005C4910
+class Class_005C4910
 {
 public:
-    ~Base_sub_005C4910();           // sub_005C4910, called at the end of the derived destructor
+    ~Class_005C4910();           // sub_005C4910, called at the end of the derived destructor
     virtual void VirtualSlot0();    // only here to give the class a vtable pointer at +0x00
     int m_Field04;                  // +0x04, not touched by this function; purpose unknown
 };
 
-class Class_sub_0059F120 : public Base_sub_005C4910
+class Class_sub_0059F120 : public Class_005C4910
 {
 public:
     ~Class_sub_0059F120();          // sub_0059F120
@@ -463161,7 +467227,7 @@ Class_sub_0059F120::~Class_sub_0059F120()
         OperatorDelete(owned);
         m_pOwned = 0;
     }
-    // Base_sub_005C4910::~Base_sub_005C4910() runs implicitly here.
+    // Class_005C4910::~Class_005C4910() runs implicitly here.
 }
 
 // ============================================================================
@@ -468687,7 +472753,71 @@ void Class_005A37E0::sub_005A37E0()
     m_Field00 = (int)DAT_0074DD68;
 }
 
-// [TODO] 0x005A37F0 sub_005A37F0 (90 B)
+// ============================================================================
+// [VERIFIED] sub_005A37F0 = HUDElement2::HUDElement2 (0x005A37F0, 90 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of HUDElement2: builds the script element base with the two values, then sets +0x20 to -2 and +0x28 to -1 and zeroes the three pairs at +0x2C.
+// ============================================================================
+// bin: pc
+// va: 0x005A37F0
+// what: Constructor of HUDElement2: builds the script element base with the two values, then sets +0x20 to -2 and +0x28 to -1 and zeroes the three pairs at +0x2C.
+// tool: Claude Opus 5.5 (matching swarm)
+// verify: --match ??0HUDElement2@@
+
+class __declspec(novtable) Class_00444D00      // the script object base and the element fields it sets up
+{
+public:
+    Class_00444D00(int a1, int a2)
+    {
+        sub_00444D00(a1, a2);
+        m_Flag0 = 0; m_Flag1 = 0; m_Flag2 = 0; m_Flag3 = 0; m_Flag4 = 0; m_Flag5 = 0; m_Flag6 = 0;
+        m_Field24 = 0;
+        m_Field44 = 0;
+        m_Field4C = 0;
+        m_Field54 = 0;
+        m_Field58 = 0;
+        m_Field5C = 0;
+    }
+    void sub_00444D00(int a1, int a2);
+    virtual void vfunc_00();
+    char m_pad04[0x1C];
+    int m_Field20; // +0x20
+    int m_Field24; // +0x24
+    int m_Field28; // +0x28
+    int m_Field2C[3][2]; // +0x2C
+    int m_Field44; // +0x44
+    int m_Field48; // +0x48
+    int m_Field4C; // +0x4C
+    int m_Field50; // +0x50
+    int m_Field54; // +0x54
+    int m_Field58; // +0x58
+    int m_Field5C; // +0x5C
+    unsigned char m_Flag0 : 1; // +0x60
+    unsigned char m_Flag1 : 1;
+    unsigned char m_Flag2 : 1;
+    unsigned char m_Flag3 : 1;
+    unsigned char m_Flag4 : 1;
+    unsigned char m_Flag5 : 1;
+    unsigned char m_Flag6 : 1;
+};
+
+class HUDElement2 : public Class_00444D00
+{
+public:
+    HUDElement2(int a1, int a2);
+    virtual void vfunc_00();
+};
+
+HUDElement2::HUDElement2(int a1, int a2)
+    : Class_00444D00(a1, a2)
+{
+    m_Field20 = -2;
+    m_Field28 = -1;
+    for (int i = 0; i < 3; i++)
+        for (int j = 0; j < 2; j++)
+            m_Field2C[i][j] = 0;
+}
+
 // ============================================================================
 // [VERIFIED] HUDElement2::vfunc_00 (0x005A3850, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -499728,8 +503858,13 @@ void Self::sub_005BE580() {
 
 // ============================================================================
 // [VERIFIED] sub_005BE640 (0x005BE640, 140 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_005BE640.cpp --bin pc --va 0x005BE640 --size 140 --match 'sub_005BE640' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005BE640
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // sub_005BE640: PC build. Same logic as the Xbox version, but the 4-byte local
 // is a real object with a destructor, which gives the function its exception frame.
 //
@@ -499771,21 +503906,13 @@ struct Field28
 // KeyedHandle: 4-byte handle built from a single int key and released at scope exit.
 // Name rests on the usage: one 4-byte stack slot (push ecx), initialised by
 // sub_0043C710(key) and torn down by sub_0043C730() under the exception frame.
-struct KeyedHandle
+struct Class_0043C710_and_0043C730
 {
-    int m_value;                  // the only 4 bytes of the handle; meaning unknown
-
-    void sub_0043C710(int key);   // construct: called on the fresh local with the key
-    void sub_0043C730();          // destruct: called at scope exit (EH state -1)
+    Class_0043C710_and_0043C730(int value);
+    ~Class_0043C710_and_0043C730();
+    int m_Field00;
 };
-
-// RAII wrapper: pairs the construct and destruct calls above so the compiler
-// emits the exception frame around the handle's lifetime.
-struct ScopedKeyedHandle : public KeyedHandle
-{
-    ScopedKeyedHandle(int key) { sub_0043C710(key); }
-    ~ScopedKeyedHandle() { sub_0043C730(); }
-};
+typedef Class_0043C710_and_0043C730 ScopedKeyedHandle;
 
 struct Manager
 {
@@ -505203,7 +509330,63 @@ __forceinline int secondMap(int v){switch(v){case 0:return 0;case 1:return 3;cas
 struct Owner {char pad[0x6c];int a,b,c;int x,y,z;bool sub_005C16F0();};
 bool Owner::sub_005C16F0(){int one=x/3;a=one;int two=firstMap(y/3);b=two;int three=secondMap(z/3);c=three;if(one==two && two==three)return true;return false;}
 
-// [TODO] 0x005C17F0 sub_005C17F0 (184 B)
+// ============================================================================
+// [VERIFIED] sub_005C17F0 (0x005C17F0, 184 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When 0x5C16F0 says so: reports the 0x74C9D8 event (by its hashed name) to the object at +0x28 if the flag at +0x2C is on, sets the flag at +0x58 and passes m_Fi
+// ============================================================================
+// bin: pc
+// va: 0x005C17F0
+// what: When 0x5C16F0 says so: reports the 0x74C9D8 event (by its hashed name) to the object at +0x28 if the flag at +0x2C is on, sets the flag at +0x58 and passes m_Field54 * 100 to 0x431630 and 0x431840; otherwise passes -m_Field54 to 0x431840 and reports the 0x74C9E4 event. Then calls 0x5C1660.
+// tool: claude (T5 swarm thread)
+
+class Class_004182B0
+{
+public:
+    Class_004182B0(const char* text);
+    unsigned int m_Field00;
+};
+
+struct Struct_0049B020;
+
+extern "C" char DAT_0074C9D8[];
+extern "C" char DAT_0074C9E4[];
+extern "C" void __cdecl sub_00431630(int);
+extern "C" void __cdecl sub_00431840(int);
+extern "C" int __cdecl sub_0049AF50(Struct_0049B020* object, const Class_004182B0& name, bool value);
+extern "C" bool __cdecl sub_0049B020(Struct_0049B020* object);
+
+class Class_005C17F0
+{
+public:
+    void sub_005C17F0();
+    bool sub_005C16F0();
+    void sub_005C1660();
+    char m_pad00[0x28];
+    Struct_0049B020* m_Field28; // +0x28
+    bool m_Field2C; // +0x2C
+    char m_pad2D[0x27];
+    int m_Field54; // +0x54
+    bool m_Field58; // +0x58
+};
+
+void Class_005C17F0::sub_005C17F0()
+{
+    if (sub_005C16F0()) {
+        if (m_Field2C)
+            sub_0049AF50(m_Field28, Class_004182B0(DAT_0074C9D8), sub_0049B020(m_Field28));
+        m_Field58 = true;
+        sub_00431630(m_Field54 * 100);
+        sub_00431840(m_Field54 * 100);
+        sub_005C1660();
+        return;
+    }
+    sub_00431840(-m_Field54);
+    if (m_Field2C)
+        sub_0049AF50(m_Field28, Class_004182B0(DAT_0074C9E4), sub_0049B020(m_Field28));
+    sub_005C1660();
+}
+
 // [TODO] 0x005C18B0 sub_005C18B0 (444 B)
 // ============================================================================
 // [VERIFIED] sub_005C1A70 (0x005C1A70, 30 B)
@@ -509055,7 +513238,134 @@ void Obj::sub_005C30F0() {
     f8c->v39(buf, 0, 1);
 }
 
-// [TODO] 0x005C31B0 sub_005C31B0 (296 B)
+// ============================================================================
+// [VERIFIED] sub_005C31B0 (0x005C31B0, 296 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: builds a 256-byte name (a default text, then the entry's name from a table and up to two parents' names, each after a separator) and passes it to the object at
+// ============================================================================
+// bin: pc
+// va: 0x005C31B0
+// what: builds a 256-byte name (a default text, then the entry's name from a table and up to two parents' names, each after a separator) and passes it to the object at +0x88
+// tool: Claude Opus 5.5 (swarm2 T1: census starter + `!e ? 0 : *e`)
+
+// sub_005C31B0 (PC 0x005C31B0, 296 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field88
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39(int, int, int);
+};
+
+struct Object
+{
+    int sub_004B6D90();
+};
+
+extern "C" char DAT_0075345C[];
+extern "C" char DAT_00753460[];
+extern "C" int __cdecl sub_004B4A60(int);
+extern "C" int __cdecl sub_004B4AE0(void);
+extern "C" int __cdecl sub_004B6EE0(int, int);
+extern "C" void __cdecl sub_006DE9B0(int, int, int);
+extern "C" void __cdecl sub_006DEA00(int, int, int);
+
+class Class_005C31B0
+{
+public:
+    void sub_005C31B0();
+    char m_pad00[0x88];
+    Field88* m_Field88; // +0x88
+};
+
+void Class_005C31B0::sub_005C31B0()
+{
+    char local_100[256];
+    int r_eax, r_esi, t7;
+    bool t3, t9;
+
+    r_eax = (int)(&local_100);
+    sub_006DE9B0(r_eax, (int)DAT_00753460, 256);
+    r_eax = sub_004B4AE0();
+    r_esi = r_eax;
+    if (!r_esi) goto L_108;
+    t3 = *(bool*)(r_esi + 52);
+    if (*(bool*)(r_esi + 52) != 255) {
+        r_eax = sub_004B4A60(1);
+        r_eax = *(int*)(*(int*)r_eax + (((unsigned char)t3) * 4));
+        if (!r_eax) goto L_68;
+        r_eax = *(int*)r_eax;
+        if (!r_eax) goto L_68;
+        t7 = r_eax;
+        r_eax = (int)(&local_100);
+        sub_006DEA00(r_eax, t7, 256);
+    }
+L_68:
+    t9 = *(bool*)(r_esi + 52);
+    {
+        int* e = 0;
+        if (*(bool*)(r_esi + 52) != 255)
+            e = *(int**)(*(int*)sub_004B4A60(1) + (((unsigned char)t9) * 4));
+        r_eax = !e ? 0 : *e;
+    }
+    r_eax = sub_004B6EE0(r_eax, 1);
+    if (r_eax) {
+        r_eax = ((Object*)r_eax)->sub_004B6D90();
+        r_esi = r_eax;
+        if (!r_esi) goto L_108;
+        r_eax = (int)(&local_100);
+        sub_006DEA00(r_eax, (int)DAT_0075345C, 256);
+        sub_006DEA00((int)(&local_100), *(int*)r_esi, 256);
+        r_eax = ((Object*)r_esi)->sub_004B6D90();
+        r_esi = r_eax;
+        if (!r_esi) goto L_108;
+        r_eax = (int)(&local_100);
+        sub_006DEA00(r_eax, (int)DAT_0075345C, 256);
+        sub_006DEA00((int)(&local_100), *(int*)r_esi, 256);
+    }
+L_108:
+    m_Field88->vfunc_39((int)(&local_100), 0, 1);
+}
+
 // ============================================================================
 // [VERIFIED] HUDDebugInfo::vfunc_54 (0x005C32E0, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -516892,8 +521202,13 @@ void* HUDNPCHealthMeter::vfunc_00()
 
 // ============================================================================
 // [VERIFIED] HUDNPCHealthMeter::vfunc_59 (0x005C72B0, 249 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 2 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_005C72B0.cpp --bin pc --va 0x005C72B0 --size 249 --match 'vfunc_59@HUDNPCHealthMeter@@|vfunc_59@HUDNPCHealthMeter@' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005C72B0
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // HUDNPCHealthMeter::vfunc_59 (PC 0x005C72B0, 249 bytes)
 // The PC build does not inline the allocation: the meter object is created with a
 // class operator new (OperatorNew) and a real constructor (0x005A24A0), which is
@@ -516903,7 +521218,6 @@ extern "C" char DAT_0073A14C[];
 extern "C" char DAT_007543CC[];
 extern "C" int __cdecl sub_00438F20(int);
 extern "C" int __cdecl OperatorNew(int);       // 0x0043CE00, name given
-extern "C" void __cdecl OperatorDelete(int);   // 0x0043CE70, name given
 extern "C" int __cdecl sub_004C0D70(int, int, int);
 
 // The object sub_00438F20 returns for m_Field6C (named only for that: it is the
@@ -516950,10 +521264,16 @@ struct LookedUpObject
     virtual void vfunc_36(void* out0, void* out1);   // vtable +0x90
 };
 
-// 44-byte object created here; its constructor is the function at 0x005A24A0.
-struct MeterObject
+// The unwind path calls the game's OperatorDelete (0x0043CE70) directly.
+struct Class_0043CE70
 {
-    MeterObject();                       // 0x005A24A0
+    static void operator delete(void* ptr);
+};
+
+// 44-byte object created here; its constructor is the function at 0x005A24A0.
+struct Class_005A24A0 : public Class_0043CE70
+{
+    Class_005A24A0();
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -516974,13 +521294,11 @@ struct MeterObject
     {
         return (void*)OperatorNew((int)size);
     }
-    static void operator delete(void* ptr)
-    {
-        OperatorDelete((int)ptr);
-    }
 
     char m_pad04[0x28];
 };
+
+typedef Class_005A24A0 MeterObject;
 
 class HUDNPCHealthMeter
 {
@@ -566425,7 +570743,117 @@ void PauseMenuPageSerialize::vfunc_65() {
     sub_005E1E20();
 }
 
-// [TODO] 0x005E5760 PauseMenuPageSerialize::vfunc_63 (155 B)
+// ============================================================================
+// [VERIFIED] PauseMenuPageSerialize::vfunc_63 (0x005E5760, 155 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: PauseMenuPageSerialize: when not blocked and the current item is ready, on save screen 11 with a used slot and neither block bit set, starts the save and sends
+// ============================================================================
+// bin: pc
+// va: 0x005E5760
+// what: PauseMenuPageSerialize: when not blocked and the current item is ready, on save screen 11 with a used slot and neither block bit set, starts the save and sends request 4 for the item's slot.
+// tool: Claude Opus 5.5 (matching swarm)
+// verify: --match vfunc_63@PauseMenuPageSerialize@
+
+// PauseMenuPageSerialize::vfunc_63 (PC 0x005E5760, 155 bytes)
+
+struct Item
+{
+    bool sub_00401260();
+    char m_pad00[0x8];
+    int m_Field08; // +0x08
+};
+
+struct Field68
+{
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
+    virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06();
+    virtual Item* vfunc_07();
+};
+
+struct Class_00484EA0
+{
+    void sub_00485790(int, int);
+};
+
+struct Class_004F1010
+{
+    void sub_004F0D30();
+    char m_pad00[0x10];
+    int m_Field10; // +0x10
+};
+
+struct Class_005E14B0
+{
+    char m_pad00[0xA0];
+    bool m_FieldA0; // +0xA0
+};
+
+struct Class_0080AC04
+{
+    char m_pad00[0x44];
+    unsigned char m_Field44; // +0x44
+    char m_pad45[0x3];
+    unsigned char m_Field48; // +0x48
+};
+
+struct Slot
+{
+    bool IsUsed() const { return m_Field00 == 1; }
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+};
+
+extern "C" Class_0080AC04* DAT_0080AC04;
+Class_00484EA0* __cdecl sub_00484EA0(void);
+bool __cdecl sub_004F06B0(void);
+Class_004F1010* __cdecl sub_004F1010(void);
+Class_005E14B0* __cdecl sub_005E14B0(void);
+
+class PauseMenuPageSerialize
+{
+public:
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
+    virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06(); virtual void vfunc_07();
+    virtual void vfunc_08(); virtual void vfunc_09(); virtual void vfunc_10(); virtual void vfunc_11();
+    virtual void vfunc_12(); virtual void vfunc_13(); virtual void vfunc_14(); virtual void vfunc_15();
+    virtual void vfunc_16(); virtual void vfunc_17(); virtual void vfunc_18(); virtual void vfunc_19();
+    virtual void vfunc_20(); virtual void vfunc_21(); virtual void vfunc_22(); virtual void vfunc_23();
+    virtual void vfunc_24(); virtual void vfunc_25(); virtual void vfunc_26(); virtual void vfunc_27();
+    virtual void vfunc_28(); virtual void vfunc_29(); virtual void vfunc_30(); virtual void vfunc_31();
+    virtual void vfunc_32(); virtual void vfunc_33(); virtual void vfunc_34(); virtual void vfunc_35();
+    virtual void vfunc_36(); virtual void vfunc_37(); virtual void vfunc_38(); virtual void vfunc_39();
+    virtual void vfunc_40(); virtual void vfunc_41(); virtual void vfunc_42(); virtual void vfunc_43();
+    virtual void vfunc_44(); virtual void vfunc_45(); virtual void vfunc_46(); virtual void vfunc_47();
+    virtual void vfunc_48(); virtual void vfunc_49(); virtual void vfunc_50(); virtual void vfunc_51();
+    virtual void vfunc_52(); virtual void vfunc_53(); virtual void vfunc_54(); virtual void vfunc_55();
+    virtual void vfunc_56(); virtual void vfunc_57(); virtual void vfunc_58(); virtual void vfunc_59();
+    virtual void vfunc_60(); virtual void vfunc_61(); virtual void vfunc_62();
+    virtual void vfunc_63();
+    char m_pad04[0x64];
+    Field68* m_Field68; // +0x68
+    char m_pad6C[0x10];
+    Slot* m_Field7C; // +0x7C
+};
+
+void PauseMenuPageSerialize::vfunc_63()
+{
+    if (sub_004F06B0())
+        return;
+    if (sub_005E14B0()->m_FieldA0)
+        return;
+    if (!m_Field68)
+        return;
+    Item* item = m_Field68->vfunc_07();
+    Class_00484EA0* manager = sub_00484EA0();
+    bool ok = sub_004F1010()->m_Field10 == 11 ? (m_Field7C[item->m_Field08].m_Field00 == 1) : false;
+    ok = ok && !(DAT_0080AC04->m_Field48 & 0x40) && !(DAT_0080AC04->m_Field44 & 0x40);
+    if (item->sub_00401260() && ok) {
+        sub_004F1010()->sub_004F0D30();
+        manager->sub_00485790(4, item->m_Field08);
+    }
+}
+
 // ============================================================================
 // [VERIFIED] PauseMenuPageSerialize::vfunc_64 (0x005E5800, 72 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -573002,8 +577430,13 @@ void Class_005EAD20::sub_005EAD20()
 
 // ============================================================================
 // [VERIFIED] sub_005EAD80 = RainObject::~RainObject (0x005EAD80, 103 B)
-// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 3 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_005EAD80.cpp --bin pc --va 0x005EAD80 --size 103 --match 'sub_005EAD80' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005EAD80
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // RainObject::~RainObject (PC 0x005EAD80)
 // On PC this is the plain destructor with an exception frame; the deleting
 // wrapper is a separate function.
@@ -573021,10 +577454,11 @@ void Class_005EAD20::sub_005EAD20()
 // Name rests only on the code: the destructor does `lea ecx,[esi+0x114]` and
 // calls this type's destructor directly, so it is an embedded (by-value) member
 // with a non-trivial destructor. Its real purpose is not shown here.
-struct EmbeddedMember
+struct Class_005F11A0
 {
-    ~EmbeddedMember();      // 0x005F11A0
+    ~Class_005F11A0();      // 0x005F11A0
 };
+typedef Class_005F11A0 EmbeddedMember;
 
 // Left as a stand-in: a char array at 0x0075A49C, 16 bytes before the
 // RainObject vtable. Its contents are not visible from this function.
@@ -573034,13 +577468,14 @@ extern "C" char DAT_0075A49C[];
 // DAT_0075A49C. Nothing in this function shows what it does with it.
 void __cdecl sub_004A4500(int);
 
-class RainObjectBase
+class Class_00443450
 {
 public:
     virtual void vfunc_00();    // stand-in: only shows that the class has a vtable
-    ~RainObjectBase();          // 0x00443450
+    ~Class_00443450();          // 0x00443450
     char m_pad04[0x110];        // +0x004 .. +0x113, not touched here
 };
+typedef Class_00443450 RainObjectBase;
 
 class RainObject : public RainObjectBase
 {
@@ -594869,7 +599304,91 @@ void __cdecl sub_005FD790(int arg0) {
     } while (ptr_2 != ptr->unk04);
 }
 
-// [TODO] 0x005FD820 sub_005FD820 (225 B)
+// ============================================================================
+// [VERIFIED] sub_005FD820 (0x005FD820, 225 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: constructor: builds the base, clears its fields, sets defaults (-1.0f, a global, flags) and appends itself to a global list if there is room
+// ============================================================================
+// bin: pc
+// va: 0x005FD820
+// what: constructor: builds the base, clears its fields, sets defaults (-1.0f, a global, flags) and appends itself to a global list if there is room
+// tool: Claude Opus 5.5 (swarm2 T1 census starter)
+
+// sub_005FD820 (PC 0x005FD820, 225 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Field90
+{
+    void sub_004BF590(int);
+};
+
+static int DAT_0082BAE4;    // file-local: the game's instruction order needs it
+int __cdecl sub_005FD280(void);
+
+class __declspec(novtable) Class_00604340
+{
+public:
+    Class_00604340(int a1, int a2) { sub_00604520(a1, a2); }
+    void sub_00604520(int, int);
+    ~Class_00604340();
+    virtual void vfunc_00();
+};
+
+class Class_005FD820 : public Class_00604340
+{
+public:
+    Class_005FD820(int a1, int a2);
+    char m_pad04[0x74];
+    int m_Field78; // +0x78
+    int m_Field7C; // +0x7C
+    int m_Field80; // +0x80
+    int m_Field84; // +0x84
+    int m_Field88; // +0x88
+    int m_Field8C; // +0x8C
+    Field90 m_Field90; // +0x90
+    char m_pad91[0x3];
+    int m_Field94; // +0x94
+    int m_Field98; // +0x98
+    int m_Field9C; // +0x9C
+    int m_FieldA0; // +0xA0
+    bool m_FieldA4; // +0xA4
+    unsigned char m_FieldA5; // +0xA5
+};
+
+Class_005FD820::Class_005FD820(int a1, int a2)
+    : Class_00604340(a1, a2)
+{
+    int t2, t3, t4, t5;
+
+    m_Field78 = 0;
+    m_Field7C = 0;
+    m_Field80 = 0;
+    m_Field84 = 0;
+    m_Field88 = 0;
+    m_Field8C = 0;
+    m_Field90.sub_004BF590(0);
+    t2 = ((unsigned char)(m_FieldA5 & 249)) | 9;
+    t3 = DAT_0082BAE4;
+    m_Field94 = -0x40800000;
+    m_Field98 = t3;
+    m_Field9C = 0;
+    m_FieldA0 = 0;
+    m_FieldA4 = true;
+    m_FieldA5 = (unsigned char)t2;
+    t4 = sub_005FD280();
+    t5 = *(int*)(t4 + 4);
+    if ((unsigned int)*(int*)(t4 + 4) < (unsigned int)*(int*)(t4 + 8)) {
+        *(int*)(t4 + 4) = t5 + 4;
+        if (!t5) goto L_CE;
+        *(int*)t5 = (int)this;
+        return;
+    }
+L_CE:
+    ;
+}
+
 // ============================================================================
 // [VERIFIED] PropSpawnObject::vfunc_00 (0x005FD910, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -615429,7 +619948,60 @@ void StatePropObject::sub_0060A5B0(const void* frameTime)
     }
 }
 
-// [TODO] 0x0060A6C0 sub_0060A6C0 (114 B)
+// ============================================================================
+// [VERIFIED] sub_0060A6C0 (0x0060A6C0, 114 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns whether the given id is the object's current entry: asks the attached object at +0xC8 if there is one, otherwise looks the id up in the handle of the en
+// ============================================================================
+// bin: pc
+// va: 0x0060A6C0
+// what: Returns whether the given id is the object's current entry: asks the attached object at +0xC8 if there is one, otherwise looks the id up in the handle of the entity named by +0xC0 and compares the index with +0xD4.
+// tool: Claude Opus 5.5 (matching swarm)
+
+struct Object
+{
+    bool sub_004AE0E0(int);
+};
+
+struct Entity
+{
+    char m_pad00[0x48];
+    int m_Field48; // +0x48
+};
+
+Entity* __cdecl sub_00443A00(int);
+int __cdecl sub_004ADAA0(int, int);
+
+class Class_0060A6C0
+{
+public:
+    bool sub_0060A6C0(int a1);
+    char m_pad00[0xC0];
+    int m_FieldC0; // +0xC0
+    char m_padC4[0x4];
+    Object* m_FieldC8; // +0xC8
+    char m_padCC[0x8];
+    short m_FieldD4; // +0xD4
+};
+
+bool Class_0060A6C0::sub_0060A6C0(int a1)
+{
+    bool result = false;
+    if (m_FieldC8)
+        result = m_FieldC8->sub_004AE0E0(a1);
+    else if (sub_00443A00(m_FieldC0)) {
+        int handle = sub_00443A00(m_FieldC0)->m_Field48;
+        if (handle) {
+            int index = sub_004ADAA0(handle, a1);
+            if (index >= 0 && index == m_FieldD4)
+                result = true;
+            else
+                result = false;
+        }
+    }
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0060A740 (0x0060A740, 59 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -623427,7 +627999,149 @@ Vec3 Class_0060F710::sub_0060F710() {
 }
 
 // [TODO] 0x0060F7F0 sub_0060F7F0 (343 B)
-// [TODO] 0x0060F950 sub_0060F950 (198 B)
+// ============================================================================
+// [VERIFIED] sub_0060F950 (0x0060F950, 198 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When ready (0x60DAF0 or a positive count at +0x138) and virtual 74 accepts the arguments, hands the object of its handle either to 0x60EB80 (when it is the curr
+// ============================================================================
+// bin: pc
+// va: 0x0060F950
+// what: When ready (0x60DAF0 or a positive count at +0x138) and virtual 74 accepts the arguments, hands the object of its handle either to 0x60EB80 (when it is the current global one, then plays the sound for its owner's kind) or to 0x60D8D0; returns the result.
+// tool: Claude Opus 5.5 (matching swarm)
+
+struct Owner
+{
+    char m_pad00[0x24];
+    int m_Field24;
+    char m_pad28[0x9A];
+    bool m_FieldC2;
+};
+
+extern "C" int DAT_007DFD90[];
+extern "C" void* DAT_00825A78;
+extern "C" void* __cdecl LookUpHandle(int handle);
+extern "C" void __cdecl sub_0060D8D0(void*);
+extern "C" void __cdecl sub_006404A0(int);
+
+inline int KindOf(Owner* owner)
+{
+    int kind = 0;
+    if (owner)
+        kind = owner->m_Field24;
+    return kind;
+}
+
+class Class_0060F950
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual bool vfunc_74(int a1, int a2);
+    bool sub_0060F950(int a1, int a2);
+    bool sub_0060DAF0();
+    bool sub_0060EB80(void* object, int a2, int a3);
+    bool IsActive() { return m_Field138 > 0; }
+    char m_pad04[0x134];
+    int m_Field138; // +0x138
+    char m_pad13C[0x14];
+    Owner* m_Field150; // +0x150
+    int m_Field154; // +0x154
+};
+
+bool Class_0060F950::sub_0060F950(int a1, int a2)
+{
+    bool ready = sub_0060DAF0() ? true : IsActive();
+    if (!ready) {
+        return ready;
+    }
+    bool result = false;
+    if (vfunc_74(a1, a2)) {
+        void* object = LookUpHandle(m_Field154);
+        if (DAT_00825A78 && object == DAT_00825A78) {
+            result = sub_0060EB80(LookUpHandle(m_Field154), a2, 0);
+            if (!m_Field150->m_FieldC2) {
+                sub_006404A0(DAT_007DFD90[KindOf(m_Field150)]);
+            }
+        } else {
+            sub_0060D8D0(LookUpHandle(m_Field154));
+            result = true;
+        }
+    }
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0060FA20 (0x0060FA20, 54 B)
 // By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -691126,8 +695840,100 @@ void __cdecl sub_0063ECB0(void)
     ((Object*)DAT_00822AF8)->sub_0064F920(DAT_0082EDF8, 0);
 }
 
-// [TODO] 0x0063ECD0 sub_0063ECD0 (66 B)
-// [TODO] 0x0063ED20 sub_0063ED20 (66 B)
+// ============================================================================
+// [VERIFIED] sub_0063ECD0 (0x0063ECD0, 66 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: If flag bit 4 of 0x82F4CC (set by 0x63EC50) is on, clears it and three related flag bits, zeroes 0x82F4B8, sets 0x82EE01 and calls 0x5701E0 on the object at +0x
+// ============================================================================
+// bin: pc
+// va: 0x0063ECD0
+// what: If flag bit 4 of 0x82F4CC (set by 0x63EC50) is on, clears it and three related flag bits, zeroes 0x82F4B8, sets 0x82EE01 and calls 0x5701E0 on the object at +0xF8 of 0x825A78's object.
+// tool: claude (T5 swarm thread)
+
+struct Class_005701E0
+{
+    void sub_005701E0();
+};
+
+struct Class_00825A78
+{
+    char m_pad[0xF8];
+    Class_005701E0* m_FieldF8;
+};
+
+struct Flags_0082F4C4
+{
+    bool m_Bit00 : 1; bool m_Bit01 : 1; bool m_Bit02 : 1; bool m_Bit03 : 1; bool m_Bit04 : 1; bool m_Bit05 : 1; bool m_Bit06 : 1; bool m_Bit07 : 1;
+    char m_pad01[7];
+    bool m_Bit40 : 1; bool m_Bit41 : 1; bool m_Bit42 : 1; bool m_Bit43 : 1; bool m_Bit44 : 1; bool m_Bit45 : 1; bool m_Bit46 : 1; bool m_Bit47 : 1;
+    bool m_Bit48 : 1; bool m_Bit49 : 1; bool m_Bit4A : 1; bool m_Bit4B : 1; bool m_Bit4C : 1; bool m_Bit4D : 1; bool m_Bit4E : 1; bool m_Bit4F : 1;
+};
+
+extern "C" Class_00825A78* DAT_00825A78;
+extern "C" bool DAT_0082EE01;
+extern "C" int DAT_0082F4B8;
+extern "C" Flags_0082F4C4 DAT_0082F4C4;
+
+void __cdecl sub_0063ECD0(void)
+{
+    if (DAT_0082F4C4.m_Bit44) {
+        DAT_0082F4C4.m_Bit4C = DAT_0082F4C4.m_Bit44 = false;
+        DAT_0082F4C4.m_Bit40 = false;
+        DAT_0082F4C4.m_Bit05 = false;
+        DAT_0082F4B8 = 0;
+        Class_005701E0* object = DAT_00825A78->m_FieldF8;
+        DAT_0082EE01 = true;
+        object->sub_005701E0();
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0063ED20 (0x0063ED20, 66 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: If flag bit 4 of 0x82F4CC (set by 0x63EC50) is on, clears it and three related flag bits, zeroes 0x82F4B8, sets 0x82EE00 and calls 0x5701E0 on the object at +0x
+// ============================================================================
+// bin: pc
+// va: 0x0063ED20
+// what: If flag bit 4 of 0x82F4CC (set by 0x63EC50) is on, clears it and three related flag bits, zeroes 0x82F4B8, sets 0x82EE00 and calls 0x5701E0 on the object at +0xF8 of 0x825A78's object.
+// tool: claude (T5 swarm thread)
+
+struct Class_005701E0
+{
+    void sub_005701E0();
+};
+
+struct Class_00825A78
+{
+    char m_pad[0xF8];
+    Class_005701E0* m_FieldF8;
+};
+
+struct Flags_0082F4C4
+{
+    bool m_Bit00 : 1; bool m_Bit01 : 1; bool m_Bit02 : 1; bool m_Bit03 : 1; bool m_Bit04 : 1; bool m_Bit05 : 1; bool m_Bit06 : 1; bool m_Bit07 : 1;
+    char m_pad01[7];
+    bool m_Bit40 : 1; bool m_Bit41 : 1; bool m_Bit42 : 1; bool m_Bit43 : 1; bool m_Bit44 : 1; bool m_Bit45 : 1; bool m_Bit46 : 1; bool m_Bit47 : 1;
+    bool m_Bit48 : 1; bool m_Bit49 : 1; bool m_Bit4A : 1; bool m_Bit4B : 1; bool m_Bit4C : 1; bool m_Bit4D : 1; bool m_Bit4E : 1; bool m_Bit4F : 1;
+};
+
+extern "C" Class_00825A78* DAT_00825A78;
+extern "C" bool DAT_0082EE00;
+extern "C" int DAT_0082F4B8;
+extern "C" Flags_0082F4C4 DAT_0082F4C4;
+
+void __cdecl sub_0063ED20(void)
+{
+    if (DAT_0082F4C4.m_Bit44) {
+        DAT_0082F4C4.m_Bit4C = DAT_0082F4C4.m_Bit44 = false;
+        DAT_0082F4C4.m_Bit40 = false;
+        DAT_0082F4C4.m_Bit05 = false;
+        DAT_0082F4B8 = 0;
+        Class_005701E0* object = DAT_00825A78->m_FieldF8;
+        DAT_0082EE00 = true;
+        object->sub_005701E0();
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_0063ED70 (0x0063ED70, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -704860,7 +709666,32 @@ int __cdecl sub_006494F0(int a1, int a2, int a3)
     return a1;
 }
 
-// [TODO] 0x00649520 sub_00649520 (75 B)
+// ============================================================================
+// [VERIFIED] sub_00649520 (0x00649520, 75 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Appends a string to the end of another, stopping once the total length reaches a limit, terminates it and returns the destination.
+// ============================================================================
+// bin: pc
+// va: 0x00649520
+// tool: claude-opus-5-5
+// what: Appends a string to the end of another, stopping once the total length reaches a limit, terminates it and returns the destination.
+
+#include <string.h>
+
+char* __cdecl sub_00649520(char* dst, int limit, const char* src)
+{
+    int len = strlen(dst);
+    char* p = dst + len;
+    while (*src && len < limit)
+    {
+        *p++ = *src++;
+        len++;
+    }
+    if (limit > 0)
+        *p = 0;
+    return dst;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00649570 (0x00649570, 86 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -706370,7 +711201,118 @@ void d3dExtReadPixels::vfunc_01(int arg0, int arg1, int arg2) {
 
 } // namespace pure3d
 
-// [TODO] 0x00649D60 sub_00649D60 (332 B)
+// ============================================================================
+// [VERIFIED] sub_00649D60 = pure3d::d3dExtFramebufferEffects::~d3dExtFramebufferEffects (0x00649D60, 332 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /Zp4
+// What it does: d3dExtFramebufferEffects' destructor: releases its shaders and textures, its 8x2 render targets, its surfaces and buffers (clearing the pointers), frees the blo
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00649D60.cpp --va 0x00649D60 --bin pc --match '??1d3dExtFramebufferEffects@pure3d@@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x00649D60
+// what: d3dExtFramebufferEffects' destructor: releases its shaders and textures, its 8x2 render targets, its surfaces and buffers (clearing the pointers), frees the block at +0x1E8, then runs pddiExtension's destructor.
+// tool: Claude Opus 5.5
+
+struct IUnknownLike
+{
+    virtual long __stdcall QueryInterface(const void* id, void** object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+};
+
+template <class T> inline void SafeRelease(T*& p)
+{
+    if (p) {
+        p->Release();
+        p = 0;
+    }
+}
+
+__forceinline void ReleaseTargets(IUnknownLike* (*targets)[2])
+{
+    if (targets) {
+        for (int i = 0; i < 8; i++) {
+            for (int j = 0; j < 2; j++) {
+                targets[i][j]->Release();
+                targets[i][j] = 0;
+            }
+        }
+    }
+}
+
+class Object
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();            // drops a reference
+};
+
+void __cdecl sub_00655410(void* block);
+
+namespace pure3d {
+
+class pddiExtension
+{
+public:
+    virtual ~pddiExtension() {}
+};
+
+class pddiExtFramebufferEffects : public pddiExtension
+{
+};
+
+class d3dExtFramebufferEffects : public pddiExtFramebufferEffects
+{
+public:
+    virtual ~d3dExtFramebufferEffects();
+    char m_pad04[0x48];
+    Object* m_Field4C;                  // +0x4C
+    Object* m_Field50;                  // +0x50
+    IUnknownLike* m_Field54;            // +0x54
+    Object* m_Field58;                  // +0x58
+    IUnknownLike* m_Field5C;            // +0x5C
+    char m_pad60[0x10];
+    IUnknownLike* m_Field70[8][2];      // +0x70
+    char m_padB0[0x4];
+    IUnknownLike* m_FieldB4;            // +0xB4
+    char m_padB8[0x24];
+    IUnknownLike* m_FieldDC[4];         // +0xDC
+    IUnknownLike* m_FieldEC;            // +0xEC
+    IUnknownLike* m_FieldF0;            // +0xF0
+    IUnknownLike* m_FieldF4;            // +0xF4
+    IUnknownLike* m_FieldF8;            // +0xF8
+    IUnknownLike* m_FieldFC;            // +0xFC
+    IUnknownLike* m_Field100;           // +0x100
+    char m_pad104[0xE4];
+    char m_Field1E8[0x4];               // +0x1E8
+};
+
+d3dExtFramebufferEffects::~d3dExtFramebufferEffects()
+{
+    if (m_Field4C)
+        m_Field4C->vfunc_01();
+    if (m_Field50)
+        m_Field50->vfunc_01();
+    if (m_Field54)
+        m_Field54->Release();
+    if (m_Field58)
+        m_Field58->vfunc_01();
+    if (m_Field5C)
+        m_Field5C->Release();
+    ReleaseTargets(m_Field70);
+    SafeRelease(m_FieldB4);
+    for (int i = 0; i < 4; i++)
+        SafeRelease(m_FieldDC[i]);
+    SafeRelease(m_FieldF0);
+    SafeRelease(m_FieldEC);
+    m_FieldF4->Release();
+    SafeRelease(m_FieldFC);
+    SafeRelease(m_Field100);
+    SafeRelease(m_FieldF8);
+    sub_00655410(m_Field1E8);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtFramebufferEffects::vfunc_05 (0x00649EB0, 17 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -706869,7 +711811,141 @@ void Self::sub_0064A060()
 }
 
 // [TODO] 0x0064A260 sub_0064A260 (1885 B)
-// [TODO] 0x0064A9C0 sub_0064A9C0 (177 B)
+// ============================================================================
+// [VERIFIED] sub_0064A9C0 (0x0064A9C0, 177 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Once only: builds the render target set-up (sub_0064A260), reads the size and format of the texture's top surface and makes the matching target at +0xB4.
+// ============================================================================
+// bin: pc
+// va: 0x0064A9C0
+// what: Once only: builds the render target set-up (sub_0064A260), reads the size and format of the texture's top surface and makes the matching target at +0xB4.
+// tool: claude
+
+struct SurfaceDesc_0064A9C0          // D3DSURFACE_DESC
+{
+    int m_Format;
+    int m_Type;
+    int m_Usage;
+    int m_Pool;
+    int m_MultiSampleType;
+    int m_MultiSampleQuality;
+    int m_Width;
+    int m_Height;
+};
+
+struct Surface_0064A9C0
+{
+    virtual void __stdcall vfunc_00();
+    virtual void __stdcall vfunc_01();
+    virtual void __stdcall vfunc_02();
+    virtual void __stdcall vfunc_03();
+    virtual void __stdcall vfunc_04();
+    virtual void __stdcall vfunc_05();
+    virtual void __stdcall vfunc_06();
+    virtual void __stdcall vfunc_07();
+    virtual void __stdcall vfunc_08();
+    virtual void __stdcall vfunc_09();
+    virtual void __stdcall vfunc_10();
+    virtual void __stdcall vfunc_11();
+    virtual void __stdcall vfunc_12(SurfaceDesc_0064A9C0* desc);
+};
+
+struct Texture_0064A9C0
+{
+    virtual void __stdcall vfunc_00();
+    virtual void __stdcall vfunc_01();
+    virtual void __stdcall vfunc_02();
+    virtual void __stdcall vfunc_03();
+    virtual void __stdcall vfunc_04();
+    virtual void __stdcall vfunc_05();
+    virtual void __stdcall vfunc_06();
+    virtual void __stdcall vfunc_07();
+    virtual void __stdcall vfunc_08();
+    virtual void __stdcall vfunc_09();
+    virtual void __stdcall vfunc_10();
+    virtual void __stdcall vfunc_11();
+    virtual void __stdcall vfunc_12();
+    virtual void __stdcall vfunc_13();
+    virtual void __stdcall vfunc_14();
+    virtual void __stdcall vfunc_15();
+    virtual void __stdcall vfunc_16();
+    virtual void __stdcall vfunc_17();
+    virtual void __stdcall vfunc_18();
+    virtual void __stdcall vfunc_19();
+    virtual void __stdcall vfunc_20();
+    virtual void __stdcall vfunc_21();
+    virtual void __stdcall vfunc_22();
+    virtual void __stdcall vfunc_23();
+    virtual void __stdcall vfunc_24();
+    virtual void __stdcall vfunc_25();
+    virtual void __stdcall vfunc_26();
+    virtual void __stdcall vfunc_27();
+    virtual void __stdcall vfunc_28();
+    virtual void __stdcall vfunc_29();
+    virtual void __stdcall vfunc_30();
+    virtual void __stdcall vfunc_31();
+    virtual void __stdcall vfunc_32();
+    virtual void __stdcall vfunc_33();
+    virtual void __stdcall vfunc_34();
+    virtual void __stdcall vfunc_35();
+    virtual void __stdcall vfunc_36();
+    virtual void __stdcall vfunc_37();
+    virtual void __stdcall vfunc_38(int level, Surface_0064A9C0** surface);
+};
+
+struct Device_0064A9C0
+{
+    char m_pad00[0x10];
+    Texture_0064A9C0* m_Field10;
+};
+
+struct Object
+{
+    int sub_00652E50(void* target);
+};
+
+struct Context_0064A9C0
+{
+    char m_pad00[0x21C];
+    Object* m_Field21C;
+};
+
+extern "C" bool __cdecl sub_00655180(int width, int height, int a3, int a4, int format, void* target, float scale);
+
+class Class_0064A9C0
+{
+public:
+    void sub_0064A9C0();
+    bool sub_0064A260();
+    char m_pad00[0x48];
+    Context_0064A9C0* m_Field48; // +0x48
+    char m_pad4C[0x68];
+    char m_FieldB4[0x24]; // +0xB4
+    bool m_FieldD8; // +0xD8
+    bool m_FieldD9;
+    bool m_FieldDA; // +0xDA
+};
+
+void Class_0064A9C0::sub_0064A9C0()
+{
+    Texture_0064A9C0* texture = ((Device_0064A9C0*)m_Field48->m_Field21C)->m_Field10;
+    if (!m_FieldDA) {
+        m_FieldD8 = true;
+        m_FieldDA = true;
+        if (sub_0064A260()) {
+            Surface_0064A9C0* surface = 0;
+            SurfaceDesc_0064A9C0 desc;
+            texture->vfunc_38(0, &surface);
+            surface->vfunc_12(&desc);
+            surface->vfunc_02();
+            if (sub_00655180(desc.m_Width, desc.m_Height, 1, 1, desc.m_Format, m_FieldB4, 1.0f)) {
+                m_Field48->m_Field21C->sub_00652E50(m_FieldB4);
+                m_FieldD8 = false;
+            }
+        }
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_0064AA80 (0x0064AA80, 175 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -707094,7 +712170,343 @@ bool Class_0064AC60::sub_0064AC60()
     return m_Field21C->m_Field19D;
 }
 
-// [TODO] 0x0064AC70 sub_0064AC70 (1340 B)
+// ============================================================================
+// [VERIFIED] sub_0064AC70 (0x0064AC70, 1340 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /Zp4
+// What it does: Lists the texture formats the device can use (each D3D CheckDeviceFormat that succeeds is added to the -1 terminated list at +0x250), then makes the 0x164-byte
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064AC70.cpp --va 0x0064AC70 --bin pc --flags "/O2 /Ot /Oy /G7 /Gd /GR /Zp4"
+// bin: pc
+// va: 0x0064AC70
+// what: Lists the texture formats the device can use (each D3D CheckDeviceFormat that succeeds is added to the -1 terminated list at +0x250), then makes the 0x164-byte helper at +0x2D0 and refreshes.
+// tool: claude
+
+struct CreationParameters_0064AC70     // D3DDEVICE_CREATION_PARAMETERS
+{
+    int m_AdapterOrdinal;
+    int m_DeviceType;
+    void* m_FocusWindow;
+    int m_BehaviorFlags;
+};
+
+struct Info_0064AC70
+{
+    int m_Field00;
+    int m_Field04;
+    int m_Adapter;
+    int m_DeviceType;
+    int m_Field10;
+    int m_Field14;
+};
+
+struct Device_0064AC70
+{
+    virtual void __stdcall vfunc_00();
+    virtual void __stdcall vfunc_01();
+    virtual void __stdcall vfunc_02();
+    virtual void __stdcall vfunc_03();
+    virtual void __stdcall vfunc_04();
+    virtual void __stdcall vfunc_05();
+    virtual void __stdcall vfunc_06();
+    virtual void __stdcall vfunc_07();
+    virtual void __stdcall vfunc_08();
+    virtual int __stdcall vfunc_09(CreationParameters_0064AC70* params);
+};
+
+struct Direct3D_0064AC70
+{
+    virtual void __stdcall vfunc_00();
+    virtual void __stdcall vfunc_01();
+    virtual void __stdcall vfunc_02();
+    virtual void __stdcall vfunc_03();
+    virtual void __stdcall vfunc_04();
+    virtual void __stdcall vfunc_05();
+    virtual void __stdcall vfunc_06();
+    virtual void __stdcall vfunc_07();
+    virtual void __stdcall vfunc_08();
+    virtual void __stdcall vfunc_09();
+    virtual int __stdcall vfunc_10(int adapter, int deviceType, int adapterFormat, int usage, int resourceType, int checkFormat);
+};
+
+struct Display_0064AC70
+{
+    char m_pad00[0xC];
+    Direct3D_0064AC70* m_Field0C;
+    char m_pad10[0x170];
+    int m_Field180;
+};
+
+extern "C" int __cdecl sub_0043CE00(int);
+
+class Class_00657FB0
+{
+public:
+    Class_00657FB0(void* owner);
+    static void* operator new(unsigned int size) { return (void*)sub_0043CE00(size); }
+    char m_pad[0x164];
+};
+
+class Class_0064AC70
+{
+public:
+    bool sub_0064AC70();
+    void sub_0064AB30();
+    virtual void vfunc_00x();
+    virtual void vfunc_001();
+    virtual void vfunc_002();
+    virtual void vfunc_003();
+    virtual void vfunc_004();
+    virtual void vfunc_005();
+    virtual void vfunc_006();
+    virtual void vfunc_007();
+    virtual void vfunc_008();
+    virtual void vfunc_009();
+    virtual void vfunc_010();
+    virtual void vfunc_011();
+    virtual void vfunc_012();
+    virtual void vfunc_013();
+    virtual void vfunc_014();
+    virtual void vfunc_015();
+    virtual void vfunc_016();
+    virtual void vfunc_017();
+    virtual void vfunc_018();
+    virtual void vfunc_019();
+    virtual void vfunc_020();
+    virtual void vfunc_021();
+    virtual void vfunc_022();
+    virtual void vfunc_023();
+    virtual void vfunc_024();
+    virtual void vfunc_025();
+    virtual void vfunc_026();
+    virtual void vfunc_027();
+    virtual void vfunc_028();
+    virtual void vfunc_029();
+    virtual void vfunc_030();
+    virtual void vfunc_031();
+    virtual void vfunc_032();
+    virtual void vfunc_033();
+    virtual void vfunc_034();
+    virtual void vfunc_035();
+    virtual void vfunc_036();
+    virtual void vfunc_037();
+    virtual void vfunc_038();
+    virtual void vfunc_039();
+    virtual void vfunc_040();
+    virtual void vfunc_041();
+    virtual void vfunc_042();
+    virtual void vfunc_043();
+    virtual void vfunc_044();
+    virtual void vfunc_045();
+    virtual void vfunc_046();
+    virtual void vfunc_047();
+    virtual void vfunc_048();
+    virtual void vfunc_049();
+    virtual void vfunc_050();
+    virtual void vfunc_051();
+    virtual void vfunc_052();
+    virtual void vfunc_053();
+    virtual void vfunc_054();
+    virtual void vfunc_055();
+    virtual void vfunc_056();
+    virtual void vfunc_057();
+    virtual void vfunc_058();
+    virtual void vfunc_059();
+    virtual void vfunc_060();
+    virtual void vfunc_061();
+    virtual void vfunc_062();
+    virtual void vfunc_063();
+    virtual void vfunc_064();
+    virtual void vfunc_065();
+    virtual void vfunc_066();
+    virtual void vfunc_067();
+    virtual void vfunc_068();
+    virtual void vfunc_069();
+    virtual void vfunc_070();
+    virtual void vfunc_071();
+    virtual void vfunc_072();
+    virtual void vfunc_073();
+    virtual void vfunc_074();
+    virtual void vfunc_075();
+    virtual void vfunc_076();
+    virtual void vfunc_077();
+    virtual void vfunc_078();
+    virtual void vfunc_079();
+    virtual void vfunc_080();
+    virtual void vfunc_081();
+    virtual void vfunc_082();
+    virtual void vfunc_083();
+    virtual void vfunc_084();
+    virtual void vfunc_085();
+    virtual void vfunc_086();
+    virtual void vfunc_087();
+    virtual void vfunc_088();
+    virtual void vfunc_089();
+    virtual void vfunc_090();
+    virtual void vfunc_091();
+    virtual void vfunc_092();
+    virtual void vfunc_093();
+    virtual void vfunc_094();
+    virtual void vfunc_095();
+    virtual void vfunc_096();
+    virtual void vfunc_097();
+    virtual void vfunc_098();
+    virtual void vfunc_099();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void vfunc_106();
+    virtual void vfunc_107();
+    virtual void vfunc_108();
+    virtual void vfunc_109();
+    virtual void vfunc_110();
+    virtual void vfunc_111();
+    virtual void vfunc_112();
+    virtual void vfunc_113();
+    virtual void vfunc_114();
+    virtual void vfunc_115();
+    virtual void vfunc_116();
+    virtual void vfunc_117();
+    virtual void vfunc_118();
+    virtual void vfunc_119();
+    virtual void vfunc_120();
+    char m_pad04[0x218];
+    Display_0064AC70* m_Field21C; // +0x21C
+    char m_pad220[0x10];
+    Device_0064AC70* m_Field230; // +0x230
+    char m_pad234[0x1C];
+    int m_Formats[0x20]; // +0x250
+    Class_00657FB0* m_Field2D0; // +0x2D0
+};
+
+bool Class_0064AC70::sub_0064AC70()
+{
+    CreationParameters_0064AC70 params;
+    m_Field230->vfunc_09(&params);
+    Display_0064AC70* display = m_Field21C;
+    int adapterFormat = display->m_Field180;
+    int count = 0;
+    Info_0064AC70 info;
+    info.m_Adapter = params.m_AdapterOrdinal;
+    info.m_DeviceType = params.m_DeviceType;
+    if (display->m_Field0C->vfunc_10(info.m_Adapter, info.m_DeviceType, adapterFormat, 0, 3, 21) == 0) {
+        m_Formats[count] = 21;
+        m_Formats[count + 1] = -1;
+        count++;
+    }
+    if (display->m_Field0C->vfunc_10(info.m_Adapter, info.m_DeviceType, adapterFormat, 0, 3, 22) == 0) {
+        m_Formats[count] = 22;
+        m_Formats[count + 1] = -1;
+        count++;
+    }
+    if (display->m_Field0C->vfunc_10(info.m_Adapter, info.m_DeviceType, adapterFormat, 0, 3, 23) == 0) {
+        m_Formats[count] = 23;
+        m_Formats[count + 1] = -1;
+        count++;
+    }
+    if (display->m_Field0C->vfunc_10(info.m_Adapter, info.m_DeviceType, adapterFormat, 0, 3, 24) == 0) {
+        m_Formats[count] = 24;
+        m_Formats[count + 1] = -1;
+        count++;
+    }
+    if (display->m_Field0C->vfunc_10(info.m_Adapter, info.m_DeviceType, adapterFormat, 0, 3, 25) == 0) {
+        m_Formats[count] = 25;
+        m_Formats[count + 1] = -1;
+        count++;
+    }
+    if (display->m_Field0C->vfunc_10(info.m_Adapter, info.m_DeviceType, adapterFormat, 0, 3, 26) == 0) {
+        m_Formats[count] = 26;
+        m_Formats[count + 1] = -1;
+        count++;
+    }
+    if (display->m_Field0C->vfunc_10(info.m_Adapter, info.m_DeviceType, adapterFormat, 0, 3, 28) == 0) {
+        m_Formats[count] = 28;
+        m_Formats[count + 1] = -1;
+        count++;
+    }
+    if (display->m_Field0C->vfunc_10(info.m_Adapter, info.m_DeviceType, adapterFormat, 0, 3, 41) == 0) {
+        m_Formats[count] = 41;
+        m_Formats[count + 1] = -1;
+        count++;
+    }
+    if (display->m_Field0C->vfunc_10(info.m_Adapter, info.m_DeviceType, adapterFormat, 0, 3, 50) == 0) {
+        m_Formats[count] = 50;
+        m_Formats[count + 1] = -1;
+        count++;
+    }
+    if (display->m_Field0C->vfunc_10(info.m_Adapter, info.m_DeviceType, adapterFormat, 0, 3, 51) == 0) {
+        m_Formats[count] = 51;
+        m_Formats[count + 1] = -1;
+        count++;
+    }
+    if (display->m_Field0C->vfunc_10(info.m_Adapter, info.m_DeviceType, adapterFormat, 0, 3, 60) == 0) {
+        m_Formats[count] = 60;
+        m_Formats[count + 1] = -1;
+        count++;
+    }
+    if (display->m_Field0C->vfunc_10(info.m_Adapter, info.m_DeviceType, adapterFormat, 0, 3, 61) == 0) {
+        m_Formats[count] = 61;
+        m_Formats[count + 1] = -1;
+        count++;
+    }
+    if (display->m_Field0C->vfunc_10(info.m_Adapter, info.m_DeviceType, adapterFormat, 0, 3, 62) == 0) {
+        m_Formats[count] = 62;
+        m_Formats[count + 1] = -1;
+        count++;
+    }
+    if (display->m_Field0C->vfunc_10(info.m_Adapter, info.m_DeviceType, adapterFormat, 0, 3, 63) == 0) {
+        m_Formats[count] = 63;
+        m_Formats[count + 1] = -1;
+        count++;
+    }
+    if (display->m_Field0C->vfunc_10(info.m_Adapter, info.m_DeviceType, adapterFormat, 0, 3, 64) == 0) {
+        m_Formats[count] = 64;
+        m_Formats[count + 1] = -1;
+        count++;
+    }
+    if (display->m_Field0C->vfunc_10(info.m_Adapter, info.m_DeviceType, adapterFormat, 0, 3, 0x59565955) == 0) {
+        m_Formats[count] = 0x59565955;
+        m_Formats[count + 1] = -1;
+        count++;
+    }
+    if (display->m_Field0C->vfunc_10(info.m_Adapter, info.m_DeviceType, adapterFormat, 0, 3, 0x32595559) == 0) {
+        m_Formats[count] = 0x32595559;
+        m_Formats[count + 1] = -1;
+        count++;
+    }
+    if (display->m_Field0C->vfunc_10(info.m_Adapter, info.m_DeviceType, adapterFormat, 0, 3, 0x31545844) == 0) {
+        m_Formats[count] = 0x31545844;
+        m_Formats[count + 1] = -1;
+        count++;
+    }
+    if (display->m_Field0C->vfunc_10(info.m_Adapter, info.m_DeviceType, adapterFormat, 0, 3, 0x32545844) == 0) {
+        m_Formats[count] = 0x32545844;
+        m_Formats[count + 1] = -1;
+        count++;
+    }
+    if (display->m_Field0C->vfunc_10(info.m_Adapter, info.m_DeviceType, adapterFormat, 0, 3, 0x33545844) == 0) {
+        m_Formats[count] = 0x33545844;
+        m_Formats[count + 1] = -1;
+        count++;
+    }
+    if (display->m_Field0C->vfunc_10(info.m_Adapter, info.m_DeviceType, adapterFormat, 0, 3, 0x34545844) == 0) {
+        m_Formats[count] = 0x34545844;
+        m_Formats[count + 1] = -1;
+        count++;
+    }
+    if (display->m_Field0C->vfunc_10(info.m_Adapter, info.m_DeviceType, adapterFormat, 0, 3, 0x35545844) == 0) {
+        m_Formats[count] = 0x35545844;
+        m_Formats[count + 1] = -1;
+        count++;
+    }
+    m_Field2D0 = new Class_00657FB0(this);
+    vfunc_120();
+    sub_0064AB30();
+    return true;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_05 (0x0064B1B0, 43 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -714560,7 +719972,37 @@ bool Obj_00652A00::sub_00652A00(int key, int arg2) {
     return true;
 }
 
-// [TODO] 0x00652A60 sub_00652A60 (76 B)
+// ============================================================================
+// [VERIFIED] sub_00652A60 (0x00652A60, 76 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Appends an entry to a global table: copies the given name into the next 72-byte slot, stores two values after it and bumps the count.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00652A60.cpp --va 0x00652A60 --bin pc --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x00652A60
+// what: Appends an entry to a global table: copies the given name into the next 72-byte slot, stores two values after it and bumps the count.
+// tool: claude-opus-5-5
+
+#include <string.h>
+
+struct Class_00830A68
+{
+    char m_Name[64];  // +0x00
+    int m_Field40;    // +0x40
+    int m_Field44;    // +0x44
+};
+
+extern "C" int DAT_00830A60;
+extern "C" Class_00830A68 DAT_00830A68[];
+
+void __cdecl sub_00652A60(const char* name, int a2, int a3)
+{
+    strcpy(DAT_00830A68[DAT_00830A60].m_Name, name);
+    DAT_00830A68[DAT_00830A60].m_Field40 = a2;
+    DAT_00830A68[DAT_00830A60].m_Field44 = a3;
+    DAT_00830A60++;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00652AB0 (0x00652AB0, 135 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -763122,7 +768564,28 @@ int __cdecl sub_00676350(const unsigned short* input, unsigned char* output, int
     return 0;
 }
 
-// [TODO] 0x006763A0 sub_006763A0 (72 B)
+// ============================================================================
+// [VERIFIED] sub_006763A0 (0x006763A0, 72 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Widens a byte string into 16-bit codes, stopping at its end or the limit, terminates it and returns the count written.
+// ============================================================================
+// bin: pc
+// va: 0x006763A0
+// tool: claude-opus-5-5
+// what: Widens a byte string into 16-bit codes, stopping at its end or the limit, terminates it and returns the count written.
+
+int __cdecl sub_006763A0(const char* src, unsigned short* dst, int count)
+{
+    if (dst && src)
+    {
+        int i = 0;
+        while (src[i] && i < count - 1) { dst[i] = src[i] & 0xFF; i++; }
+        dst[i] = 0;
+        return i;
+    }
+    return 0;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006763F0 (0x006763F0, 186 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -770277,8 +775740,13 @@ Class_0067E8E0* Class_0067E8E0::sub_0067E8E0()
 
 // ============================================================================
 // [VERIFIED] sub_0067E920 = pure3d::Shader::Shader (0x0067E920, 501 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_0067E920.cpp --bin pc --va 0x0067E920 --size 501 --match 'sub_0067E920' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0067E920
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // sub_0067E920 (PC 0x0067E920, 501 bytes)
 // Constructor: builds the base, asks the global factory for a ref-counted
 // object by name, then classifies the name into a type code.
@@ -770311,16 +775779,16 @@ struct Factory
 extern "C" Factory* DAT_0083167C;
 
 // Base class; its constructor is sub_006683F0.
-class Base_006683F0
+class Class_006683F0
 {
 public:
-    Base_006683F0();
+    Class_006683F0();
     virtual void vfunc_00();
     int m_Field04; // +0x04
     int m_Field08; // +0x08
 };
 
-class Class_0067E920 : public Base_006683F0
+class Class_0067E920 : public Class_006683F0
 {
 public:
     Class_0067E920(const char* name, const char* arg2);
@@ -780400,7 +785868,36 @@ int TextureBuilder::vfunc_10() {
 
 } // namespace pure3d
 
-// [TODO] 0x0068ADE0 pure3d::TextureBuilder::vfunc_03 (40 B)
+// ============================================================================
+// [VERIFIED] pure3d::TextureBuilder::vfunc_03 (0x0068ADE0, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies the given bytes into the builder's buffer when it has one.
+// ============================================================================
+// bin: pc
+// va: 0x0068ADE0
+// tool: claude-opus-5-5
+// what: Copies the given bytes into the builder's buffer when it has one.
+
+#include <string.h>
+
+namespace pure3d {
+class TextureBuilder
+{
+public:
+    void sub_0068ADE0(const void* src, unsigned int size);
+    char m_Pad00[0x4];
+    int m_Field04;      // +0x04
+    char m_Pad08[0xC];
+    void* m_Field14;    // +0x14
+};
+
+void TextureBuilder::sub_0068ADE0(const void* src, unsigned int size)
+{
+    if (m_Field04)
+        memcpy(m_Field14, src, size);
+}
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::TextureBuilder::vfunc_05 (0x0068AE10, 22 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -786479,8 +791976,13 @@ VertexOffsetExpressionMixer* VertexOffsetExpressionMixer::vfunc_03(int a1)
 
 // ============================================================================
 // [VERIFIED] pure3d::VertexOffsetExpressionMixerLoader::vfunc_06 (0x00690D90, 446 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_00690D90.cpp --bin pc --va 0x00690D90 --size 446 --match 'vfunc_06@VertexOffsetExpressionMixerLoader@pure3d@@|vfunc_06@VertexOffsetExpressionMixerLoader@pure3d@' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00690D90
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // pure3d::VertexOffsetExpressionMixerLoader::vfunc_06, PC build (0x00690D90).
 // what: Loads a vertex-offset expression mixer: its name, its expression group and the skin whose
 // controller gets it, and hands it back with its name's id.
@@ -786606,12 +792108,14 @@ class ExpressionGroup : public Entity
 {
 };
 
-class VertexOffsetExpressionMixer : public Entity
+class Class_00690CC0 : public Entity
 {
 public:
-    VertexOffsetExpressionMixer(ExpressionGroup* group) throw();   // 0x690CC0
+    Class_00690CC0(ExpressionGroup* group) throw();   // 0x690CC0
     char m_pad0C[0x28];
 };
+
+typedef Class_00690CC0 VertexOffsetExpressionMixer;
 
 class ExpressionAnimationController : public core::IRefCount
 {
@@ -818214,18 +823718,39 @@ int __cdecl sub_006B7C10(int a1)
 
 // ============================================================================
 // [VERIFIED] sub_006B7ED0 = png_read_info (0x006B7ED0, 868 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 56 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Reads the signature and every chunk before the image data, handing each to its reader (libpng png_read_info).
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006B7ED0.cpp --va 0x006B7ED0 --bin pc --match '_png_read_info'
+// verify: python portal/verify.py reports/to_revise/pc_006B7ED0.cpp --bin pc --va 0x006B7ED0 --size 868 --match '_png_read_info' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x006B7ED0
+// tool: Claude Fable 5.2 (the public libpng 1.2.8 source, unchanged; SPEC-014 section 5) (the xb match), carried over by port_twins.py (original) / OpenAI Codex GPT-6 (PC reference corrections)
 // what: Reads the signature and every chunk before the image data, handing each to its reader (libpng png_read_info).
 // how: twin
 // unit: byte twin of xb 0x002B8E10 (sub_002B8E10): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Fable 5.2 (the public libpng 1.2.8 source, unchanged; SPEC-014 section 5) (the xb match), carried over by port_twins.py
 
 // libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+// PC 1.00.2 addresses of the chunk tags declared in png.h.
+#define png_IHDR DAT_0076C9FC
+#define png_IDAT DAT_0076CA04
+#define png_IEND DAT_0076CA0C
+#define png_PLTE DAT_0076CA14
+#define png_bKGD DAT_0076CA1C
+#define png_cHRM DAT_0076CA24
+#define png_gAMA DAT_0076CA2C
+#define png_hIST DAT_0076CA34
+#define png_iCCP DAT_0076CA3C
+#define png_oFFs DAT_0076CA4C
+#define png_pCAL DAT_0076CA54
+#define png_sCAL DAT_0076CA5C
+#define png_pHYs DAT_0076CA64
+#define png_sBIT DAT_0076CA6C
+#define png_sPLT DAT_0076CA74
+#define png_sRGB DAT_0076CA7C
+#define png_tEXt DAT_0076CA84
+#define png_tIME DAT_0076CA8C
+#define png_tRNS DAT_0076CA94
+#define png_zTXt DAT_0076CA9C
 #include "libpng-1.2.8/pngread.c"
 
 // ============================================================================
@@ -818246,18 +823771,22 @@ int __cdecl sub_006B7C10(int a1)
 
 // ============================================================================
 // [VERIFIED] sub_006B8290 = png_read_row (0x006B8290, 1172 B)
-// By: RRutherrfordd (Founder) | Flags: /TC /O2 /Ot /Oy /G6 /Gd /Zp4 | 36 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /TC /O2 /Ot /Oy /G6 /Gd /Zp4
 // What it does: Reads and decodes one row of the image: inflates it, undoes the filter, applies the transformations (libpng png_read_row).
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006B8290.cpp --va 0x006B8290 --bin pc --match '_png_read_row' --flags '/TC /O2 /Ot /Oy /G6 /Gd /Zp4'
+// verify: python portal/verify.py reports/to_revise/pc_006B8290.cpp --bin pc --va 0x006B8290 --size 1172 --match '_png_read_row' --flags '/TC /O2 /Ot /Oy /G6 /Gd /Zp4'
 // bin: pc
 // va: 0x006B8290
+// tool: Claude Fable 5.2 (the public libpng 1.2.8 source, unchanged; SPEC-014 section 5) (the xb match), carried over by port_twins.py (original) / OpenAI Codex GPT-6 (PC reference corrections)
 // what: Reads and decodes one row of the image: inflates it, undoes the filter, applies the transformations (libpng png_read_row).
 // how: twin
 // unit: byte twin of xb 0x002B91D0 (sub_002B91D0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Fable 5.2 (the public libpng 1.2.8 source, unchanged; SPEC-014 section 5) (the xb match), carried over by port_twins.py
 
 // libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+// PC 1.00.2 addresses of the chunk tags and Adam7 pass tables declared in png.h.
+#define png_IDAT          DAT_0076CA04
+#define png_pass_mask     DAT_0076CB14
+#define png_pass_dsp_mask DAT_0076CB30
 #include "libpng-1.2.8/pngread.c"
 
 // ============================================================================
@@ -819716,18 +825245,20 @@ int __cdecl sub_006BF3A0(int a1)
 
 // ============================================================================
 // [VERIFIED] sub_006BFBD0 = png_do_read_interlace (0x006BFBD0, 1106 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Spreads the pixels of an interlaced pass across the full row width (libpng png_do_read_interlace).
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006BFBD0.cpp --va 0x006BFBD0 --bin pc --match '_png_do_read_interlace'
+// verify: python portal/verify.py reports/to_revise/pc_006BFBD0.cpp --bin pc --va 0x006BFBD0 --size 1106 --match '_png_do_read_interlace' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x006BFBD0
+// tool: Claude Fable 5.2 (the public libpng 1.2.8 source, unchanged; SPEC-014 section 5) (the xb match), carried over by port_twins.py (original) / OpenAI Codex GPT-6 (PC reference corrections)
 // what: Spreads the pixels of an interlaced pass across the full row width (libpng png_do_read_interlace).
 // how: twin
 // unit: byte twin of xb 0x002C8DC0 (sub_002C8DC0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Fable 5.2 (the public libpng 1.2.8 source, unchanged; SPEC-014 section 5) (the xb match), carried over by port_twins.py
 
 // libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+// PC 1.00.2 address of the Adam7 pass increment table declared in png.h.
+#define png_pass_inc DAT_0076CAC0
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
@@ -819748,18 +825279,23 @@ int __cdecl sub_006BF3A0(int a1)
 
 // ============================================================================
 // [VERIFIED] sub_006C0210 = png_read_start_row (0x006C0210, 691 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 9 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up row reading: interlace pass sizes, the largest pixel depth needed, and the row buffers (libpng png_read_start_row).
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006C0210.cpp --va 0x006C0210 --bin pc --match '_png_read_start_row'
+// verify: python portal/verify.py reports/to_revise/pc_006C0210.cpp --bin pc --va 0x006C0210 --size 691 --match '_png_read_start_row' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x006C0210
+// tool: Claude Fable 5.2 (the public libpng 1.2.8 source, unchanged; SPEC-014 section 5) (the xb match), carried over by port_twins.py (original) / OpenAI Codex GPT-6 (PC reference corrections)
 // what: Sets up row reading: interlace pass sizes, the largest pixel depth needed, and the row buffers (libpng png_read_start_row).
 // how: twin
 // unit: byte twin of xb 0x002C9400 (sub_002C9400): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Fable 5.2 (the public libpng 1.2.8 source, unchanged; SPEC-014 section 5) (the xb match), carried over by port_twins.py
 
 // libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+// PC 1.00.2 addresses of the Adam7 pass tables declared in png.h.
+#define png_pass_start  DAT_0076CAA4
+#define png_pass_inc    DAT_0076CAC0
+#define png_pass_ystart DAT_0076CADC
+#define png_pass_yinc   DAT_0076CAF8
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
@@ -820276,34 +825812,42 @@ png_handle_sPLT(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
 
 // ============================================================================
 // [VERIFIED] sub_006C2820 = png_handle_unknown (0x006C2820, 341 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 11 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Reads a chunk libpng does not know: keeps it or passes it to the user's function, or skips it (libpng png_handle_unknown).
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006C2820.cpp --va 0x006C2820 --bin pc --match '_png_handle_unknown'
+// verify: python portal/verify.py reports/to_revise/pc_006C2820.cpp --bin pc --va 0x006C2820 --size 341 --match '_png_handle_unknown' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x006C2820
+// tool: Claude Fable 5.2 (the public libpng 1.2.8 source, unchanged; SPEC-014 section 5) (the xb match), carried over by port_twins.py (original) / OpenAI Codex GPT-6 (PC reference corrections)
 // what: Reads a chunk libpng does not know: keeps it or passes it to the user's function, or skips it (libpng png_handle_unknown).
 // how: twin
 // unit: byte twin of xb 0x002CBA00 (sub_002CBA00): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Fable 5.2 (the public libpng 1.2.8 source, unchanged; SPEC-014 section 5) (the xb match), carried over by port_twins.py
 
 // libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+// PC 1.00.2 address of the IDAT chunk tag declared in png.h.
+#define png_IDAT DAT_0076CA04
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
 // [VERIFIED] sub_006C2980 = png_read_finish_row (0x006C2980, 762 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 19 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Moves to the next row or interlace pass; after the last row it reads to the end of the image data (libpng png_read_finish_row).
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006C2980.cpp --va 0x006C2980 --bin pc --match '_png_read_finish_row'
+// verify: python portal/verify.py reports/to_revise/pc_006C2980.cpp --bin pc --va 0x006C2980 --size 762 --match '_png_read_finish_row' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x006C2980
+// tool: Claude Fable 5.2 (the public libpng 1.2.8 source, unchanged; SPEC-014 section 5) (the xb match), carried over by port_twins.py (original) / OpenAI Codex GPT-6 (PC reference corrections)
 // what: Moves to the next row or interlace pass; after the last row it reads to the end of the image data (libpng png_read_finish_row).
 // how: twin
 // unit: byte twin of xb 0x002CBB60 (sub_002CBB60): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Fable 5.2 (the public libpng 1.2.8 source, unchanged; SPEC-014 section 5) (the xb match), carried over by port_twins.py
 
 // libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+// PC 1.00.2 addresses of the chunk tags and Adam7 pass tables declared in png.h.
+#define png_IDAT        DAT_0076CA04
+#define png_pass_start  DAT_0076CAA4
+#define png_pass_inc    DAT_0076CAC0
+#define png_pass_ystart DAT_0076CADC
+#define png_pass_yinc   DAT_0076CAF8
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
@@ -829404,7 +834948,36 @@ void Class_006DC230::sub_006DC230()
     sub_006DC190();
 }
 
-// [TODO] 0x006DC240 sub_006DC240 (171 B)
+// ============================================================================
+// [VERIFIED] sub_006DC240 (0x006DC240, 171 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Fills a 256-entry table for a most-significant-bit-first CRC-32 (polynomial 0x04C11DB7) once, guarded by a flag.
+// ============================================================================
+// bin: pc
+// va: 0x006DC240
+// what: Fills a 256-entry table for a most-significant-bit-first CRC-32 (polynomial 0x04C11DB7) once, guarded by a flag.
+// tool: claude-opus-5-5
+
+extern "C" bool DAT_0085A230;
+extern "C" unsigned int DAT_00859E30[256];
+
+void __cdecl sub_006DC240()
+{
+    if (!DAT_0085A230) {
+        for (unsigned int i = 0; i < 256; i++) {
+            unsigned int c = i << 24;
+            for (int j = 0; j < 8; j++) {
+                if (c & 0x80000000)
+                    c = (c << 1) ^ 0x04C11DB7;
+                else
+                    c = c << 1;
+            }
+            DAT_00859E30[i] = c;
+        }
+        DAT_0085A230 = true;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_006DC2F0 (0x006DC2F0, 88 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 4 external relocation(s) unchecked
@@ -829853,16 +835426,16 @@ void __cdecl sub_006DC520(void* p)
 
 // ============================================================================
 // [VERIFIED] sub_006DC570 (0x006DC570, 102 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Takes a heap id out of the tree of heaps, lets go of its allocator and gives it the default allocator again.
 // ============================================================================
-// verify: python portal/verify.py reports/to_submit/pc_006DC570.cpp --va 0x006DC570 --bin pc --match 'sub_006DC570'
+// verify: python portal/verify.py reports/to_revise/pc_006DC570.cpp --bin pc --va 0x006DC570 --size 102 --match 'sub_006DC570' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
 // bin: pc
 // va: 0x006DC570
+// tool: Claude Opus 5.5 (from the bytes, with the examiner's roles) (the xb match), carried over by port_twins.py (original) / OpenAI Codex GPT-6 (PC reference corrections)
 // what: Takes a heap id out of the tree of heaps, lets go of its allocator and gives it the default allocator again.
 // how: twin
 // unit: byte twin of xb 0x00244630 (sub_00244630): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
-// tool: Claude Opus 5.5 (from the bytes, with the examiner's roles) (the xb match), carried over by port_twins.py
 
 // A heap allocator: the memory system calls it through its table.
 struct Allocator
@@ -829881,11 +835454,11 @@ struct HeapNode
 };
 
 extern "C" HeapNode DAT_0085AA50;          // the tree's root; its allocator is the default one
-extern "C" HeapNode g_heapTable[0x81];     // one node per heap id
+extern "C" HeapNode DAT_0085A240[0x81];     // one node per heap id
 
 void __cdecl sub_006DC570(int id)
 {
-    HeapNode* node = &g_heapTable[id];
+    HeapNode* node = &DAT_0085A240[id];
     HeapNode* parent = node->parent;
     HeapNode* previous = 0;
     for (HeapNode* child = parent->firstChild; child; child = child->nextSibling)
@@ -837120,7 +842693,40 @@ void GameMemorySegmentCollection::vfunc_00()
     m_Field0C += 1;
 }
 
-// [TODO] 0x006E0020 core::String::vfunc_05 (110 B)
+// ============================================================================
+// [VERIFIED] core::String::vfunc_05 (0x006E0020, 110 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Tells whether the stored text equals the given text; a null argument matches only when the top bit at +0x14 is set.
+// ============================================================================
+// bin: pc
+// va: 0x006E0020
+// verify: python portal/verify.py pc_006E0020.cpp --bin pc --va 0x006E0020 --match "?sub_006E0020@Class_006E0020@@"
+// what: Tells whether the stored text equals the given text; a null argument matches only when the top bit at +0x14 is set.
+// tool: claude-opus-5-5
+
+#include <string.h>
+#pragma intrinsic(strcmp)
+
+class Class_006E0020
+{
+public:
+    bool sub_006E0020(const char* s);
+    char m_pad00[0x10];
+    const char* m_Field10;
+    unsigned int m_Field14;
+    // inline reader of the top bit at +0x14 (as an inline it is read again on each path)
+    bool Field14Bit31() const { return (m_Field14 >> 31) & 1; }
+};
+
+bool Class_006E0020::sub_006E0020(const char* s)
+{
+    if (s != 0 && !Field14Bit31())
+        return strcmp(m_Field10, s) == 0;
+    if (s == 0 && Field14Bit31())
+        return true;
+    return false;
+}
+
 // ============================================================================
 // [VERIFIED] core::String::vfunc_04 (0x006E0090, 36 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -867716,7 +873322,37 @@ extern "C" void __fastcall sub_006EDDF0(char* self, int edx_unused, int a4, int 
     return;
 }
 
-// [TODO] 0x006EDE10 sub_006EDE10 (91 B)
+// ============================================================================
+// [VERIFIED] sub_006EDE10 (0x006EDE10, 91 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Formats a message into a 1024-byte buffer and hands the text and its length to the output object's write function.
+// ============================================================================
+// bin: pc
+// va: 0x006EDE10
+// what: Formats a message into a 1024-byte buffer and hands the text and its length to the output object's write function.
+// tool: claude-opus-5-5
+
+#include <stdarg.h>
+#include <string.h>
+
+extern "C" int (__cdecl* DAT_0072F134)(char*, int, const char*, va_list);
+
+struct Struct_006EDE10
+{
+    void* m_Field00;
+    void (__cdecl* m_Field04)(Struct_006EDE10*, const char*, unsigned int);
+};
+
+void __cdecl sub_006EDE10(Struct_006EDE10* out, const char* format, ...)
+{
+    char buffer[1024];
+    va_list args;
+    va_start(args, format);
+    DAT_0072F134(buffer, 1024, format, args);
+    buffer[1023] = 0;
+    out->m_Field04(out, buffer, strlen(buffer));
+}
+
 // ============================================================================
 // [VERIFIED] om::ContentStream::vfunc_00 (0x006EDE70, 45 B)
 // By: NoahBPeterson | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -896745,7 +902381,70 @@ void Obj::sub_00703B80() {
     ((Fn)(*(void***)o)[12])(o);
 }
 
-// [TODO] 0x00703BC0 pure3d::d3dPrimBuffer::vfunc_09 (85 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimBuffer::vfunc_09 (0x00703BC0, 85 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Locks the buffer object held at +0x2C, copies count 16-bit values from the source into it, unlocks it and stores the count at +0x24.
+// ============================================================================
+// bin: pc
+// va: 0x00703BC0
+// what: Locks the buffer object held at +0x2C, copies count 16-bit values from the source into it, unlocks it and stores the count at +0x24.
+// tool: claude-opus-5-5
+
+#include <string.h>
+
+class Class_00703BC0_Buffer
+{
+public:
+    virtual void __stdcall vfunc_00();
+    virtual void __stdcall vfunc_01();
+    virtual void __stdcall vfunc_02();
+    virtual void __stdcall vfunc_03();
+    virtual void __stdcall vfunc_04();
+    virtual void __stdcall vfunc_05();
+    virtual void __stdcall vfunc_06();
+    virtual void __stdcall vfunc_07();
+    virtual void __stdcall vfunc_08();
+    virtual void __stdcall vfunc_09();
+    virtual void __stdcall vfunc_10();
+    virtual int __stdcall vfunc_11(unsigned int offset, unsigned int size, void** data, unsigned int flags);
+    virtual int __stdcall vfunc_12();
+};
+
+extern "C" void __cdecl sub_005E1BB0(int result);
+
+namespace pure3d {
+
+class d3dPrimBuffer
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09(const unsigned short* src, int count);
+    char m_pad04[0x20];
+    int m_Field24;                     // +0x24
+    int m_Field28;                     // +0x28
+    Class_00703BC0_Buffer* m_Field2C;  // +0x2C
+};
+
+void d3dPrimBuffer::vfunc_09(const unsigned short* src, int count)
+{
+    void* dst;
+    sub_005E1BB0(m_Field2C->vfunc_11(0, count * 2, &dst, 0));
+    memcpy(dst, src, count * 2);
+    m_Field2C->vfunc_12();
+    m_Field24 = count;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_00703C20 (0x00703C20, 64 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4

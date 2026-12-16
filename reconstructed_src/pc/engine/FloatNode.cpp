@@ -1,13 +1,54 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FloatNode.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FloatNode.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 2 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] FloatNode::vfunc_04 (0x0048E520, 200 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Emits the bytecode that pushes a float constant: its two halves as an integer for one kind, or a two-word reference for the others.
+// ============================================================================
+// bin: pc
+// va: 0x0048E520
+// what: Emits the bytecode that pushes a float constant: its two halves as an integer for one kind, or a two-word reference for the others.
+// tool: claude-opus-5-5 (swarm2 T8)
+class FloatNode
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual unsigned int vfunc_04(unsigned short* buf, unsigned short i, int kind);
+    char m_pad04[0xC];
+    float m_Value;          // +0x10
+    unsigned short m_Field14; // +0x14
+};
+
+unsigned int FloatNode::vfunc_04(unsigned short* buf, unsigned short i, int kind)
+{
+    switch (kind) {
+    case 1:
+        buf[i++] = 0x45;
+        buf[i++] = (unsigned int)(int)m_Value >> 16;
+        buf[i++] = (unsigned short)m_Value;
+        break;
+    case 2:
+        buf[i++] = 0x46;
+        goto tail;
+    case 3:
+        buf[i++] = 0x48;
+    tail:
+        buf[i++] = 0;
+        buf[i++] = m_Field14;
+        break;
+    }
+    return i;
+}
 
 // ============================================================================
 // [VERIFIED] FloatNode::vfunc_03 (0x0048FAB0, 103 B)

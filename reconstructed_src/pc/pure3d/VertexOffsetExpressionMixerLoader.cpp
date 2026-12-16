@@ -9,8 +9,13 @@
 
 // ============================================================================
 // [VERIFIED] pure3d::VertexOffsetExpressionMixerLoader::vfunc_06 (0x00690D90, 446 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_00690D90.cpp --bin pc --va 0x00690D90 --size 446 --match 'vfunc_06@VertexOffsetExpressionMixerLoader@pure3d@@|vfunc_06@VertexOffsetExpressionMixerLoader@pure3d@' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00690D90
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // pure3d::VertexOffsetExpressionMixerLoader::vfunc_06, PC build (0x00690D90).
 // what: Loads a vertex-offset expression mixer: its name, its expression group and the skin whose
 // controller gets it, and hands it back with its name's id.
@@ -136,12 +141,14 @@ class ExpressionGroup : public Entity
 {
 };
 
-class VertexOffsetExpressionMixer : public Entity
+class Class_00690CC0 : public Entity
 {
 public:
-    VertexOffsetExpressionMixer(ExpressionGroup* group) throw();   // 0x690CC0
+    Class_00690CC0(ExpressionGroup* group) throw();   // 0x690CC0
     char m_pad0C[0x28];
 };
+
+typedef Class_00690CC0 VertexOffsetExpressionMixer;
 
 class ExpressionAnimationController : public core::IRefCount
 {

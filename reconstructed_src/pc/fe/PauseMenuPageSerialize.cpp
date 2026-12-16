@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageSerialize.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageSerialize.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 9 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -383,6 +381,117 @@ void PauseMenuPageSerialize::vfunc_65() {
         }
     }
     sub_005E1E20();
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageSerialize::vfunc_63 (0x005E5760, 155 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: PauseMenuPageSerialize: when not blocked and the current item is ready, on save screen 11 with a used slot and neither block bit set, starts the save and sends
+// ============================================================================
+// bin: pc
+// va: 0x005E5760
+// what: PauseMenuPageSerialize: when not blocked and the current item is ready, on save screen 11 with a used slot and neither block bit set, starts the save and sends request 4 for the item's slot.
+// tool: Claude Opus 5.5 (matching swarm)
+// verify: --match vfunc_63@PauseMenuPageSerialize@
+
+// PauseMenuPageSerialize::vfunc_63 (PC 0x005E5760, 155 bytes)
+
+struct Item
+{
+    bool sub_00401260();
+    char m_pad00[0x8];
+    int m_Field08; // +0x08
+};
+
+struct Field68
+{
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
+    virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06();
+    virtual Item* vfunc_07();
+};
+
+struct Class_00484EA0
+{
+    void sub_00485790(int, int);
+};
+
+struct Class_004F1010
+{
+    void sub_004F0D30();
+    char m_pad00[0x10];
+    int m_Field10; // +0x10
+};
+
+struct Class_005E14B0
+{
+    char m_pad00[0xA0];
+    bool m_FieldA0; // +0xA0
+};
+
+struct Class_0080AC04
+{
+    char m_pad00[0x44];
+    unsigned char m_Field44; // +0x44
+    char m_pad45[0x3];
+    unsigned char m_Field48; // +0x48
+};
+
+struct Slot
+{
+    bool IsUsed() const { return m_Field00 == 1; }
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+};
+
+extern "C" Class_0080AC04* DAT_0080AC04;
+Class_00484EA0* __cdecl sub_00484EA0(void);
+bool __cdecl sub_004F06B0(void);
+Class_004F1010* __cdecl sub_004F1010(void);
+Class_005E14B0* __cdecl sub_005E14B0(void);
+
+class PauseMenuPageSerialize
+{
+public:
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
+    virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06(); virtual void vfunc_07();
+    virtual void vfunc_08(); virtual void vfunc_09(); virtual void vfunc_10(); virtual void vfunc_11();
+    virtual void vfunc_12(); virtual void vfunc_13(); virtual void vfunc_14(); virtual void vfunc_15();
+    virtual void vfunc_16(); virtual void vfunc_17(); virtual void vfunc_18(); virtual void vfunc_19();
+    virtual void vfunc_20(); virtual void vfunc_21(); virtual void vfunc_22(); virtual void vfunc_23();
+    virtual void vfunc_24(); virtual void vfunc_25(); virtual void vfunc_26(); virtual void vfunc_27();
+    virtual void vfunc_28(); virtual void vfunc_29(); virtual void vfunc_30(); virtual void vfunc_31();
+    virtual void vfunc_32(); virtual void vfunc_33(); virtual void vfunc_34(); virtual void vfunc_35();
+    virtual void vfunc_36(); virtual void vfunc_37(); virtual void vfunc_38(); virtual void vfunc_39();
+    virtual void vfunc_40(); virtual void vfunc_41(); virtual void vfunc_42(); virtual void vfunc_43();
+    virtual void vfunc_44(); virtual void vfunc_45(); virtual void vfunc_46(); virtual void vfunc_47();
+    virtual void vfunc_48(); virtual void vfunc_49(); virtual void vfunc_50(); virtual void vfunc_51();
+    virtual void vfunc_52(); virtual void vfunc_53(); virtual void vfunc_54(); virtual void vfunc_55();
+    virtual void vfunc_56(); virtual void vfunc_57(); virtual void vfunc_58(); virtual void vfunc_59();
+    virtual void vfunc_60(); virtual void vfunc_61(); virtual void vfunc_62();
+    virtual void vfunc_63();
+    char m_pad04[0x64];
+    Field68* m_Field68; // +0x68
+    char m_pad6C[0x10];
+    Slot* m_Field7C; // +0x7C
+};
+
+void PauseMenuPageSerialize::vfunc_63()
+{
+    if (sub_004F06B0())
+        return;
+    if (sub_005E14B0()->m_FieldA0)
+        return;
+    if (!m_Field68)
+        return;
+    Item* item = m_Field68->vfunc_07();
+    Class_00484EA0* manager = sub_00484EA0();
+    bool ok = sub_004F1010()->m_Field10 == 11 ? (m_Field7C[item->m_Field08].m_Field00 == 1) : false;
+    ok = ok && !(DAT_0080AC04->m_Field48 & 0x40) && !(DAT_0080AC04->m_Field44 & 0x40);
+    if (item->sub_00401260() && ok) {
+        sub_004F1010()->sub_004F0D30();
+        manager->sub_00485790(4, item->m_Field08);
+    }
 }
 
 // ============================================================================

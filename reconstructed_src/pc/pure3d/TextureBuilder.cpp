@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/TextureBuilder.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/TextureBuilder.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 7 functions matched (42.86%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -112,6 +112,36 @@ int TextureBuilder::vfunc_10() {
 }
 
 } // namespace pure3d
+
+// ============================================================================
+// [VERIFIED] pure3d::TextureBuilder::vfunc_03 (0x0068ADE0, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies the given bytes into the builder's buffer when it has one.
+// ============================================================================
+// bin: pc
+// va: 0x0068ADE0
+// tool: claude-opus-5-5
+// what: Copies the given bytes into the builder's buffer when it has one.
+
+#include <string.h>
+
+namespace pure3d {
+class TextureBuilder
+{
+public:
+    void sub_0068ADE0(const void* src, unsigned int size);
+    char m_Pad00[0x4];
+    int m_Field04;      // +0x04
+    char m_Pad08[0xC];
+    void* m_Field14;    // +0x14
+};
+
+void TextureBuilder::sub_0068ADE0(const void* src, unsigned int size)
+{
+    if (m_Field04)
+        memcpy(m_Field14, src, size);
+}
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::TextureBuilder::vfunc_05 (0x0068AE10, 22 B)

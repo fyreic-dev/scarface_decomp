@@ -68,8 +68,13 @@ template <> int om::EntityType<CarSound>::vfunc_02()
 
 // ============================================================================
 // [VERIFIED] om::EntityType<CarSound>::vfunc_01 (0x00481870, 110 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 2 external relocation(s) unchecked
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
+// verify: python portal/verify.py reports/to_revise/pc_00481870.cpp --bin pc --va 0x00481870 --size 110 --match 'vfunc_01@?$EntityType@VCarSound@@@om@@|vfunc_01@?$EntityType@VCarSound@@@om@|vfunc_01@?$EntityType@UCarSound@@@om@' --flags '/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00481870
+// tool: claude-fable-5-2 (original) / OpenAI Codex GPT-6 (PC reference corrections)
+
 // om::EntityType<CarSound>::vfunc_01 (PC 0x00481870, 110 bytes)
 // Creates a CarSound; CarSound has a class-specific operator new that takes
 // its storage from the pool object pointed to by DAT_00811D84.
@@ -94,16 +99,29 @@ struct Pool : public PoolBase00, public PoolBase04
 extern "C" Pool* DAT_00811D84;
 extern "C" void* __cdecl sub_006EE870(PoolBase04* pool);
 
-class CarSound
+// Unwinding a failed construction calls the pool deallocator at 0x00481960.
+class Class_00481960
 {
 public:
-    CarSound(int a1);
+    static void operator delete(void* ptr);
+};
 
+// Keep the public CarSound type for the EntityType specialization.
+class CarSound : public Class_00481960
+{
+public:
     static void* operator new(size_t size)
     {
         return sub_006EE870(DAT_00811D84);
     }
-    static void operator delete(void* ptr);
+};
+
+// Name the constructor by its address while retaining CarSound as the
+// factory interface. The concrete type adds no fields or pointer adjustment.
+class Class_004818E0 : public CarSound
+{
+public:
+    Class_004818E0(int a1);
 };
 
 namespace om {
@@ -119,6 +137,6 @@ public:
 
 template <> CarSound* om::EntityType<CarSound>::vfunc_01(int a1)
 {
-    return new CarSound(a1);
+    return new Class_004818E0(a1);
 }
 

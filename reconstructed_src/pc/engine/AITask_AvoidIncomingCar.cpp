@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_AvoidIncomingCar.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_AvoidIncomingCar.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 11 functions matched (90.91%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -290,6 +290,67 @@ int Class_0052EEE0::sub_0052EEE0(int a1)
     ((Object*)a1)->sub_004015D0();
     r_eax = a1;
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_AvoidIncomingCar::vfunc_00 (0x0052F460, 205 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: The AvoidIncomingCar task's slot-0 query on its +0x64 part: 0 asks the task itself (0x52EF30), 1 whether +0x20 is
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0052F460.cpp --va 0x0052F460 --bin pc --match 'vfunc_00@Class_0052F460'
+// bin: pc
+// va: 0x0052F460
+// what: The AvoidIncomingCar task's slot-0 query on its +0x64 part: 0 asks the task itself (0x52EF30), 1 whether +0x20 is
+// what: below a console float (parsed once into a static), 2 returns the +0x1C flag; anything else false.
+// tool: Claude Opus 5.5 (swarm2 T3)
+// how: `bool result = false; switch` (the `xor al,al` before the `sub ecx,0` chain); case 1 `result = a < s; return result;`
+// how: gives `mov al,1`/`xor al,al` exits (`return a < s;` gives `mov eax,1`); the owner reached as `this - 0x64`.
+
+// AITask_AvoidIncomingCar::vfunc_00 (PC 0x0052F460, 205 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_00742D38[];
+const char* __cdecl sub_00491F50(const char* name);        // the console's "get variable"
+float __cdecl sub_004C0880(const char* text);
+
+class AITask_AvoidIncomingCar;
+
+// The task's part at +0x64 (its own table, slot 0 here).
+class Class_0052F460
+{
+public:
+    virtual bool vfunc_00(int a1);
+    AITask_AvoidIncomingCar* Outer() { return (AITask_AvoidIncomingCar*)((char*)this - 0x64); }
+    char m_pad04[0x18];
+    bool m_Field1C; // +0x1C
+    char m_pad1D[0x3];
+    float m_Field20; // +0x20
+};
+
+class AITask_AvoidIncomingCar
+{
+public:
+    bool sub_0052EF30();
+};
+
+bool Class_0052F460::vfunc_00(int a1)
+{
+    bool result = false;
+    switch (a1) {
+    case 0:
+        result = Outer()->sub_0052EF30();
+        break;
+    case 1: {
+        static float s_008249BC = sub_004C0880(sub_00491F50(DAT_00742D38));
+        result = m_Field20 < s_008249BC;
+        return result;
+    }
+    case 2:
+        return m_Field1C;
+    }
+    return result;
 }
 
 // ============================================================================
