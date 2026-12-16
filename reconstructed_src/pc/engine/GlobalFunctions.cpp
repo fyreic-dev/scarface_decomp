@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (15014 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (15015 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 15,014 of 16,952 functions matched (88.57%). NOT COMPLETE YET.
-// The 1,938 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 15,015 of 16,952 functions matched (88.57%). NOT COMPLETE YET.
+// The 1,937 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -19796,6 +19796,32 @@ int Self::sub_00415210(int a1, int a2, int a3) {
     p[1] = z;
     p[0] = z;
     return a3;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00415240 (0x00415240, 76 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the first value limited to the range between the second and third values.
+// ============================================================================
+// bin: pc
+// va: 0x00415240
+// what: Returns the first value limited to the range between the second and third values.
+// tool: GPT-6 Astra for fyreic
+
+extern "C" float sub_0040B330(float, float, float);
+
+float __cdecl sub_00415240(float a1, float a2, float a3, bool a4)
+{
+    if (a4) {
+        return sub_0040B330(a2, a3, a1);
+    }
+    if (a1 < a2) {
+        return a2;
+    }
+    if (a1 > a3) {
+        return a3;
+    }
+    return a1;
 }
 
 // ============================================================================
