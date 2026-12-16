@@ -4132,6 +4132,23 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
         released = release_reading(out[0])
         if released and released not in out:
             out.append(released)
+        # issue #435 s3.1: statics whose guard block the narrow main rewrite misses (EH state
+        # stores in the block, several statics under one packed guard byte, an indirect-call
+        # initializer, a first-use return) and float statics read as int. Variant readings only.
+        _game = "pc" if (va_label or "").startswith("PC ") else "proto" if (va_label or "").startswith("Proto ") else "xb"
+        try:
+            multi = static_locals_general(out[0], _game)
+        except Exception:
+            multi = out[0]
+        if multi != out[0] and multi not in out:
+            out.append(multi)
+        for base in list(out):
+            try:
+                floated = float_static_reading(base)
+            except Exception:
+                floated = base
+            if floated != base and floated not in out:
+                out.append(floated)
         if any(re.search(r"\| call 0x[0-9a-f]+$", a) and re.search(r"\| mov eax, ecx$", b)
                for a, b in zip(disasm, list(disasm)[1:])):
             for base in list(out):          # each reading, the member-order one too (0x004E5030)
@@ -4606,6 +4623,222 @@ def static_locals(cpp: str, game: str = "") -> str:
             return cpp
         at = heads[-1].start()
         out = out[:at] + "\n\n".join(dict.fromkeys(classes)) + "\n\n" + out[at:]
+    return out
+
+
+# --- issue #435 s3.1 (prototype, variant-gated): statics the narrow rewrite above misses. ---
+# Census (work/issue435/s31static/census.py): of 288 guard blocks in the static slice, the commonest
+# failing body is `<temp> = f(...); DAT_S = <temp>; local_4 = r_edi;` (58) and `DAT_S = f(...);
+# local_4 = r_edi;` (24): the EH state stores (`local_4 = <state-on-entry>; ... local_4 = -1;`) that
+# the compiler writes round a throwing initializer. Dropping a store whose variable nothing in the
+# block reads (and, for a register, nothing after the block reads either) leaves the shapes
+# static_locals already handles. A trailing `return <same value>;` is dropped only when the next
+# line returns the static itself (the compiler's first-use inline return, e.g. 0x005117C0).
+_STATIC_MULTI = re.compile(
+    r"(?P<i>[ \t]*)if \(!\((?P<G>DAT_[0-9A-F]{8}) & (?P<bit>\d+)\)\) \{\n"
+    r"(?P=i)    \*\(int\*\)&(?P=G) \|= (?P=bit);\n"
+    r"(?P<body>(?:(?P=i)    [^\n{}]*;\n){1,6})"
+    r"(?P=i)\}\n")
+
+_DEAD_STORE = re.compile(r"^(?P<v>(?:local_\w+|a\d+|r_\w+|t\d+)(?:\[\d+\])?) = (?P<rhs>r_\w+|-?\d+);$")
+_TEMPDEF = re.compile(r"^(?P<v>r_\w+|t\d+) = (?P<rhs>[^;]+);$")
+
+
+def _static_cleanup(lines: List[str], tail: str) -> List[str]:
+    """Drop EH state stores and dead guard-bit temps from a guard block's body: an assignment of a
+    register or a number to a variable no other line in the block reads. A register/temp is kept
+    when the text after the block reads it; a `local_N`/`aNN` slot is kept when any later line reads
+    it for anything but another such store."""
+    lines = list(lines)
+    changed = True
+    while changed:
+        changed = False
+        by_var: Dict[str, List[int]] = {}
+        for i, ln in enumerate(lines):
+            m = _DEAD_STORE.match(ln)
+            if m:
+                by_var.setdefault(m.group("v"), []).append(i)
+        for var, idxs in by_var.items():
+            needle = re.escape(var)
+            rest = "\n".join(ln for i, ln in enumerate(lines) if i not in idxs)
+            if re.search(r"\b" + needle + r"\b(?!\s*=(?!=))", rest):
+                continue            # read in the block: data, not a state store
+            if re.search(r"\b" + needle + r"\b(?!\s*=(?!=))", tail):
+                continue            # read after the block
+            lines = [ln for i, ln in enumerate(lines) if i not in idxs]
+            changed = True
+            break
+    return lines
+
+
+def _subst_temps(expr: str, tempdefs: Dict[str, str], cpp: str, block: str) -> Optional[str]:
+    """`expr` with each block-local temp replaced by its definition (parenthesised unless it is a
+    call or a plain name/number). A temp read anywhere outside this block keeps the block as it is."""
+    for var, rhs in tempdefs.items():
+        if not re.search(r"\b" + var + r"\b", expr):
+            continue
+        expr = re.sub(r"\b" + var + r"\b", rhs if re.fullmatch(r"[\w:.]+(\([^;]*\))?", rhs)
+                      or re.fullmatch(r"-?\d+", rhs) else f"({rhs})", expr)
+    return expr
+
+
+def static_locals_general(cpp: str, game: str = "") -> str:
+    """static_locals for the shapes it misses (variant reading only, issue #435 s3.1): guard bodies
+    carrying EH state stores, a temp-def feeding the initializer (`DAT_S = t + 1;`), an indirect
+    call through a register/global function pointer as the initializer, and several statics under
+    one packed guard byte. MSVC 7.1 keeps one guard symbol per function and sets its bits in
+    declaration order (measured: work/issue435/s31static/exp.py E1/E2/E4/E6), and the checker ties
+    each compiled static/guard by agreement to one data address, so the four spellings must stay
+    distinct statics under one guard. Anything not recognised is left exactly as it was."""
+    renames: List[Tuple[str, str, str]] = []
+    classes: List[str] = []
+    guards: Set[str] = set()
+
+    def fix(m):
+        ind = m["i"]
+        block = m.group(0)
+        lines = _static_cleanup([ln.strip() for ln in m["body"].splitlines()], cpp[m.end():])
+        # a trailing return of the stored value, with the static returned right after the block
+        a = re.fullmatch(r"(DAT_[0-9A-F]{8}) = ([^;]+);", lines[-1]) if lines else None
+        ret = re.fullmatch(r"return ([^;]+);", lines[-1]) if len(lines) >= 2 else None
+        if ret and a is None:
+            prev = re.fullmatch(r"(DAT_[0-9A-F]{8}) = ([^;]+);", lines[-2])
+            if prev and ret.group(1) == prev.group(2) and re.match(
+                    r"[ \t]*return " + prev.group(1) + r";", cpp[m.end():]):
+                lines = lines[:-1]
+                a = prev
+        if a is None and lines:
+            a = re.fullmatch(r"(DAT_[0-9A-F]{8}) = ([^;]+);", lines[-1])
+        tempdefs = {}
+        for ln in lines[:-1] if a else lines:
+            tm = _TEMPDEF.match(ln)
+            if tm:
+                if tm.group("v") in tempdefs:
+                    return m.group(0)          # defined twice in the block: not a plain feed
+                tempdefs[tm.group("v")] = tm.group("rhs")
+        if a and all(_TEMPDEF.match(ln) for ln in lines[:-1]):
+            if any("(" in rhs and not re.search(r"\b" + v + r"\b", a.group(2))
+                   for v, rhs in tempdefs.items()):
+                return m.group(0)              # a call whose result the static does not take
+            expr = _subst_temps(a.group(2), tempdefs, cpp, block)
+            if expr is None or (len(lines) > 1 and not tempdefs):
+                return m.group(0)
+            t = re.search(r'^extern "C" ([\w ]+?) ' + a.group(1) + r";$", cpp, re.M)
+            if not t:
+                return m.group(0)
+            renames.append((a.group(1), "s_" + a.group(1)[4:], ""))
+            guards.add(m["G"])
+            return f"{ind}static {t.group(1)} {renames[-1][1]} = {expr};\n"
+        # object static: [temp-defs feeding the ctor args,] DAT_S.sub_ctor(args); [atexit line]
+        # or the member-call spelling ((Object*)r_ecx)->sub_ctor(args); with r_ecx = (int)DAT_S;
+        info = None        # (DAT_S, ctor hex, args text, ctor line index, owner line index or -1)
+        for j, ln in enumerate(lines):
+            cm = re.fullmatch(r"(DAT_[0-9A-F]{8})\.sub_([0-9A-F]{8})\(([^;]*)\);", ln)
+            if cm:
+                info = (cm.group(1), cm.group(2), cm.group(3), j, -1)
+                break
+            mm = re.fullmatch(r"\(\(Object\*\)(?P<v>r_\w+)\)->sub_(?P<ctor>[0-9A-F]{8})\((?P<args>[^;]*)\);", ln)
+            if mm and j > 0:
+                owner = _TEMPDEF.match(lines[j - 1])
+                om = re.fullmatch(r"\(int\)(DAT_[0-9A-F]{8})", owner.group("rhs")) if owner else None
+                if om and owner.group("v") == mm.group("v") and re.search(
+                        r'^extern "C" (\w+) ' + om.group(1) + r";$", cpp, re.M):
+                    info = (om.group(1), mm.group("ctor"), mm.group("args"), j, j - 1)
+                    break
+        if not info:
+            return m.group(0)
+        _dat_s, _ctor_hex, _args0, cj, owner_i = info
+        pre = lines[:owner_i] if owner_i >= 0 else lines[:cj]
+        post = lines[cj + 1:]
+        if not all(_TEMPDEF.match(ln) for ln in pre):
+            return m.group(0)
+        tempdefs = { _TEMPDEF.match(ln).group("v"): _TEMPDEF.match(ln).group("rhs") for ln in pre }
+        if any("(" in rhs and not re.search(r"\b" + v + r"\b", _args0)
+               for v, rhs in tempdefs.items()):
+            return m.group(0)
+        args_s = _subst_temps(_args0, tempdefs, cpp, block) if _args0.strip() else ""
+        if args_s is None:
+            return m.group(0)
+        c = re.fullmatch(r"(DAT_[0-9A-F]{8})\.sub_([0-9A-F]{8})\(([^;]*)\);",
+                         f"{_dat_s}.sub_{_ctor_hex}({args_s});")
+        if not c or len(post) > 1:
+            return m.group(0)
+        t = re.search(r'^extern "C" (\w+) ' + c.group(1) + r";$", cpp, re.M)
+        if not t:
+            return m.group(0)
+        args = [x for x in _split_args(c.group(3)) if x.strip()]
+        ctor = int(c.group(2), 16)
+        name = "s_" + c.group(1)[4:]
+        if not post:
+            cls = f"Class_{ctor:08X}"
+            if not re.search(r"^class " + cls + r"\b", cpp, re.M):
+                classes.append("\n".join([f"class {cls}", "{", "public:", f"    {cls}({', '.join('int' for _ in args)});",
+                                          "    char m_pad00[0x4];", "};"]))
+        else:
+            reg = re.fullmatch(r"(?:r_\w+ = )?(sub_[0-9A-F]{8})\(\(int\)(sub_[0-9A-F]{8})\);", post[0])
+            # an atexit line whose argument was a temp-def, already substituted, still matches above
+            code = game_bytes(game, int(reg.group(2)[4:], 16), 10) if reg else None
+            if not reg or not code or code[0] != 0xB9 or code[5] != 0xE9:
+                return m.group(0)
+            dtor = (int(reg.group(2)[4:], 16) + 10 + struct.unpack_from("<i", code, 6)[0]) & 0xFFFFFFFF
+            cls = f"Class_{dtor:08X}"
+            params = ", ".join(f"int a{k + 1}" for k in range(len(args)))
+            calls = ", ".join(f"a{k + 1}" for k in range(len(args)))
+            if not re.search(r"^class " + cls + r"\b", cpp, re.M):
+                classes.append("\n".join([f"class {cls}", "{", "public:",
+                                          f"    {cls}({params}) {{ sub_{ctor:08X}({calls}); }}",
+                                          f"    void sub_{ctor:08X}({', '.join('int' for _ in args)});",
+                                          f"    ~{cls}();", "    char m_pad00[0x4];", "};"]))
+        renames.append((c.group(1), name, t.group(1)))
+        guards.add(m["G"])
+        return f"{ind}static {cls} {name}({', '.join(args)});\n" if args else f"{ind}static {cls} {name};\n"
+
+    out = _STATIC_MULTI.sub(fix, cpp)
+    if out == cpp:
+        return cpp
+    for dat, name, typ in renames:
+        out = re.sub(r'^extern "C" [\w ]+ ' + dat + r";\n", "", out, flags=re.M)
+        if typ:
+            out = re.sub(r"\b" + dat + r"\.", f"(({typ}*)&{name})->", out)
+            out = re.sub(r"&" + dat + r"\b", f"({typ}*)&{name}", out)
+        out = re.sub(r"\b" + dat + r"\b", name, out)
+    for g in guards:
+        if len(re.findall(r"\b" + g + r"\b", out)) == 1:
+            out = re.sub(r'^extern "C" [\w ]+ ' + g + r";\n", "", out, flags=re.M)
+    if classes:
+        heads = list(re.finditer(r"^[A-Za-z_][^\n;{}]*\)\n(?:    : [^\n]*\n)?\{\n", out, re.M))
+        if not heads:
+            return cpp
+        at = heads[-1].start()
+        out = out[:at] + "\n\n".join(dict.fromkeys(classes)) + "\n\n" + out[at:]
+    return out
+
+
+def float_static_reading(cpp: str) -> str:
+    """`static int s_X = (int)f(...);` where f is declared to return float is the lifter's int
+    reading of a float static (`static float s_X = f(...);`): the int spelling compiles to a
+    __ftol2 call and a mov store, the game does `fstp dword ptr [s]` (measured E3a/E3b). Plain
+    reads of the int slot become `*(int*)&s_X` (the bit copy, E5a); a `*(float*)&s_X` read stays
+    a float read. Variant reading only: the main reading is unchanged."""
+    out = cpp
+    todo = [(m.group(1), m.group(2)) for m in
+            re.finditer(r"static int (s_[0-9A-F]{8}) = \(int\)(\w+)\(", out)]
+    for name, callee0 in todo:
+        # find this name's own declaration (earlier names may already have been rewritten)
+        m = re.search(r"^(?P<i>[ \t]*)static int " + re.escape(name) + r" = \(int\)(?P<callee>\w+)\((?P<args>[^;]*)\);\n", out, re.M)
+        if not m:
+            continue
+        if not re.search(r"float[ \t\*]+(?:__cdecl[ \t]+)?" + m.group("callee") + r"\s*\(", out):
+            continue
+        dcl, hold, hold_addr = "\x00DCL\x00", "\x00FLOAT\x00", "\x00ADDR\x00"
+        out = out[:m.start()] + f"{m.group('i')}static float {dcl} = {m.group('callee')}({m.group('args')});\n" + out[m.end():]
+        out = out.replace(f"*(float*)&{name}", hold)
+        out = out.replace(f"(float*)&{name}", hold)
+        out = out.replace(f"&{name}", hold_addr)
+        out = re.sub(r"\b" + re.escape(name) + r"\b", f"*(int*)&{name}", out)
+        out = out.replace(hold, f"*(float*)&{name}")
+        out = out.replace(hold_addr, f"&{name}")
+        out = out.replace(dcl, name)
     return out
 
 
