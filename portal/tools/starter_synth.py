@@ -4634,10 +4634,15 @@ def static_locals(cpp: str, game: str = "") -> str:
 # block reads (and, for a register, nothing after the block reads either) leaves the shapes
 # static_locals already handles. A trailing `return <same value>;` is dropped only when the next
 # line returns the static itself (the compiler's first-use inline return, e.g. 0x005117C0).
+# s31static2 additions: the lifter also writes the guard as `!(*(int*)&G & bit)` (20 blocks in the
+# slice, census2.py), and some guard blocks end in an `} else {` whose body is only a load of the
+# static (`r_eax = DAT_S;`) or a repeat of a state-store line from the if-body. The else group is
+# optional; fix() only accepts an else body made of those two shapes (else_loads / identical-line).
 _STATIC_MULTI = re.compile(
-    r"(?P<i>[ \t]*)if \(!\((?P<G>DAT_[0-9A-F]{8}) & (?P<bit>\d+)\)\) \{\n"
-    r"(?P=i)    \*\(int\*\)&(?P=G) \|= (?P=bit);\n"
+    r"(?P<i>[ \t]*)if \(!\(?(?:\*\(int\*\)&(?P<Ga>DAT_[0-9A-F]{8})|(?P<G>DAT_[0-9A-F]{8})) & (?P<bit>\d+)\)\) \{\n"
+    r"(?P=i)    \*\(int\*\)&(?P<Gs>DAT_[0-9A-F]{8}) \|= (?P=bit);\n"
     r"(?P<body>(?:(?P=i)    [^\n{}]*;\n){1,6})"
+    r"(?:(?P=i)\} else \{\n(?P<elsebody>(?:(?P=i)    [^\n{}]*;\n){1,3}))?"
     r"(?P=i)\}\n")
 
 _DEAD_STORE = re.compile(r"^(?P<v>(?:local_\w+|a\d+|r_\w+|t\d+)(?:\[\d+\])?) = (?P<rhs>r_\w+|-?\d+);$")
@@ -4671,6 +4676,66 @@ def _static_cleanup(lines: List[str], tail: str) -> List[str]:
     return lines
 
 
+def _wrap_case_statics(text: str, names: Set[str]) -> str:
+    """Braces around a switch-case segment holding a converted static (s31static2).
+
+    MSVC rejects a static with an initializer declared directly in a switch body
+    (`error C2360: initialization ... is skipped by 'case' label`, measured exp4.py CASE2);
+    the same declaration inside its own braces compiles and emits the same guard code
+    (CASE3). The lifter drops the braces the original source had, so put one pair around
+    the segment from the first converted declaration to the next case/default label (or
+    the switch's closing brace). Only insertions are new lines; a declaration already
+    inside a nested block needs nothing. Brace depth is counted per line -- the guard
+    blocks handled here contain no braces in strings/comments."""
+    if not names:
+        return text
+    lines = text.splitlines()
+    depth_before = []
+    depth = 0
+    for ln in lines:
+        depth_before.append(depth)
+        depth += ln.count("{") - ln.count("}")
+    switches = []          # (header line, closing line, body depth)
+    for i, ln in enumerate(lines):
+        if re.search(r"\bswitch\s*\(", ln) and "{" in ln:
+            # body depth: braces before the header's opening brace, plus that brace
+            body_depth = depth_before[i] + ln[:ln.index("{")].count("{") - ln[:ln.index("{")].count("}") + 1
+            end = next((j for j in range(i + 1, len(lines)) if depth_before[j] < body_depth), len(lines))
+            switches.append((i, end, body_depth))
+    inserts: List[Tuple[int, str]] = []      # (line index to insert before, text)
+    wrapped = set()
+    for d, ln in enumerate(lines):
+        dm = re.match(r"^(?P<i>[ \t]*)static\b.*\b(?P<n>s_[0-9A-F]{8})\b\s*(?:[=;(])", ln)
+        if not dm or dm.group("n") not in names:
+            continue
+        span = None
+        for sw in switches:
+            if sw[0] < d < sw[1] and depth_before[d] == sw[2] and (span is None or sw[2] > span[2]):
+                span = sw
+        if not span:
+            continue
+        _hdr, _end, _bd = span
+        # segment: from the case/default label above the declaration to the next one (or the
+        # switch's closing line); wrap once per segment, from its first converted declaration
+        seg_label = _hdr
+        seg_end = _end
+        for j in range(_hdr + 1, _end):
+            if depth_before[j] == _bd and re.match(r"[ \t]*(?:case\b|default\b)", lines[j]):
+                if j < d:
+                    seg_label = j
+                elif j > d:
+                    seg_end = j
+                    break
+        if (span, seg_label) in wrapped:
+            continue
+        wrapped.add((span, seg_label))
+        inserts.append((d, dm.group("i") + "{"))
+        inserts.append((seg_end, dm.group("i") + "}"))
+    for at, txt in sorted(inserts, key=lambda x: -x[0]):
+        lines.insert(at, txt)
+    return "\n".join(lines) + ("\n" if text.endswith("\n") else "")
+
+
 def _subst_temps(expr: str, tempdefs: Dict[str, str], cpp: str, block: str) -> Optional[str]:
     """`expr` with each block-local temp replaced by its definition (parenthesised unless it is a
     call or a plain name/number). A temp read anywhere outside this block keeps the block as it is."""
@@ -4689,15 +4754,43 @@ def static_locals_general(cpp: str, game: str = "") -> str:
     one packed guard byte. MSVC 7.1 keeps one guard symbol per function and sets its bits in
     declaration order (measured: work/issue435/s31static/exp.py E1/E2/E4/E6), and the checker ties
     each compiled static/guard by agreement to one data address, so the four spellings must stay
-    distinct statics under one guard. Anything not recognised is left exactly as it was."""
+    distinct statics under one guard. Anything not recognised is left exactly as it was.
+    s31static2 extensions (same variant gate): address-only object DATs (`extern "C" char DAT_S[]`
+    with `r_ecx = (int)DAT_S; ((Object*)r_ecx)->sub_ctor(…);`), multi-store int-field blocks
+    replayed by a synthetic inline-constructor struct, `} else {` guard continuations whose else
+    body is only static loads or a repeated state-store line, and the `!(*(int*)&G & bit)` guard
+    spelling. Worked examples and compile experiments: work/issue435/s31static2/."""
     renames: List[Tuple[str, str, str]] = []
     classes: List[str] = []
     guards: Set[str] = set()
+    field_renames: List[Tuple[str, List[Tuple[str, int]]]] = []   # multi-store: (static name, [(DAT_, offset)])
 
     def fix(m):
         ind = m["i"]
         block = m.group(0)
-        lines = _static_cleanup([ln.strip() for ln in m["body"].splitlines()], cpp[m.end():])
+        guard_dat = m["Gs"]
+        if guard_dat != (m["Ga"] or m["G"]):
+            return m.group(0)
+        raw_lines = [ln.strip() for ln in m["body"].splitlines()]
+        # `} else {` continuation (s31static2): only loads of a DAT (emitted after the static
+        # declaration, validated per-branch) or a verbatim repeat of an if-body assignment (a
+        # dead EH-state reset, dropped with the else) are accepted; anything else stays.
+        else_loads: List[str] = []
+        if m.group("elsebody"):
+            for ln in [x.strip() for x in m["elsebody"].splitlines()]:
+                if re.fullmatch(r"(?:r_\w+|t\d+|local_\w+|a\d+) = DAT_[0-9A-F]{8};", ln):
+                    else_loads.append(ln)
+                elif ln in raw_lines and re.fullmatch(
+                        r"(?:r_\w+|t\d+|local_\w+|a\d+)(?:\[\d+\])? (?:=|\|=) [^;]+;", ln):
+                    pass
+                else:
+                    return m.group(0)
+        else_suffix = "".join(f"{ind}{ln}\n" for ln in else_loads)
+        lines = _static_cleanup(raw_lines, cpp[m.end():])
+        # `r_edi |= -1;` (all-ones) between the initializer call and its store is the lifter's
+        # EH-state restore in register form (census2: only 4FE060/58C670 guard bodies, in both
+        # branches); _static_cleanup's `v = ...` dead-store pattern cannot see `|=`.
+        lines = [ln for ln in lines if not re.fullmatch(r"r_\w+ \|= -1;", ln)]
         # a trailing return of the stored value, with the static returned right after the block
         a = re.fullmatch(r"(DAT_[0-9A-F]{8}) = ([^;]+);", lines[-1]) if lines else None
         ret = re.fullmatch(r"return ([^;]+);", lines[-1]) if len(lines) >= 2 else None
@@ -4726,28 +4819,107 @@ def static_locals_general(cpp: str, game: str = "") -> str:
             t = re.search(r'^extern "C" ([\w ]+?) ' + a.group(1) + r";$", cpp, re.M)
             if not t:
                 return m.group(0)
+            if any(re.search(r"\b(DAT_[0-9A-F]{8})\b", ln).group(1) != a.group(1) for ln in else_loads):
+                return m.group(0)
             renames.append((a.group(1), "s_" + a.group(1)[4:], ""))
-            guards.add(m["G"])
-            return f"{ind}static {t.group(1)} {renames[-1][1]} = {expr};\n"
+            guards.add(guard_dat)
+            return f"{ind}static {t.group(1)} {renames[-1][1]} = {expr};\n" + else_suffix
+        # multi-store static (s31static2): several int fields of one static, stored in one guard
+        # block with no reads between (`A=0; B=0; B=call(…);`, `A=call(…); B=0;`, all-zero triples).
+        # Measured (exp3.py): `static int s[2] = {0, f()}` emits no zero stores and a constant
+        # triple emits no guard at all, but a synthetic struct whose inline constructor replays
+        # the block's stores in order emits exactly the game's guard + stores (EB2/EB3/EB4).
+        # Narrow: fields are int DATs at consecutive +4 addresses, every RHS is a constant, a
+        # block temp-def, or a call over globals/constants after substitution (a live-in
+        # register/local RHS cannot be replayed in a constructor body and bails), and no field
+        # DAT is read in any RHS.
+        _da = [re.fullmatch(r"(DAT_[0-9A-F]{8}) = ([^;]+);", ln) for ln in lines]
+        if sum(x is not None for x in _da) >= 2 and all(
+                x is not None or _TEMPDEF.match(ln) for x, ln in zip(_da, lines)):
+            _distinct = sorted({x.group(1) for x in _da if x}, key=lambda d: int(d[4:], 16))
+            _addrs = [int(d[4:], 16) for d in _distinct]
+            _cast_words = {"int", "unsigned", "char", "short", "float", "bool", "void",
+                           "Object", "__cdecl", "__stdcall"}
+            if _addrs == [_addrs[0] + 4 * k for k in range(len(_addrs))] and all(
+                    re.search(r'^extern "C" int ' + d + r";$", cpp, re.M) for d in _distinct) and not any(
+                    re.search(r"\b(?:" + "|".join(_distinct) + r")\b", x.group(2)) for x in _da if x):
+                _used_temps: Set[str] = set()
+                _assigns: List[Tuple[int, str]] = []
+                _ok = True
+                for x in _da:
+                    if not x:
+                        continue
+                    _rhs0 = re.sub(r"0x[0-9A-Fa-f]+", "", x.group(2))
+                    for _tok in re.findall(r"[A-Za-z_]\w*", _rhs0):
+                        if _tok in tempdefs:
+                            _used_temps.add(_tok)
+                        elif _tok.startswith("DAT_") or _tok.startswith("sub_") or _tok in _cast_words:
+                            pass
+                        else:
+                            _ok = False
+                    _rhs = _subst_temps(x.group(2), tempdefs, cpp, block)
+                    if _rhs is None:
+                        _ok = False
+                    else:
+                        _assigns.append((int(x.group(1)[4:], 16) - _addrs[0], _rhs))
+                for _v, _rhs in tempdefs.items():
+                    if _v in _used_temps:
+                        continue
+                    if "(" in _rhs or re.search(r"\b" + re.escape(_v) + r"\b(?!\s*=(?!=))", cpp[m.end():]):
+                        _ok = False       # a dropped call, or a temp the tail still reads
+                if _ok and not any(re.search(r"\b(DAT_[0-9A-F]{8})\b", ln).group(1) not in _distinct
+                                   for ln in else_loads):
+                    _base = _distinct[0]
+                    _name = "s_" + _base[4:]
+                    _cls = f"StaticFields_{_base[4:]}"
+                    _body = "; ".join(f"m_Field{_off:02X} = {_rhs}" for _off, _rhs in _assigns)
+                    if not re.search(r"^(?:class|struct) " + _cls + r"\b", cpp, re.M):
+                        classes.append("\n".join(
+                            [f"class {_cls}", "{", "public:",
+                             f"    {_cls}() {{ {_body}; }}",
+                             *[f"    int m_Field{int(d[4:], 16) - _addrs[0]:02X};" for d in _distinct],
+                             "};"]))
+                    field_renames.append((_name, [(d, int(d[4:], 16) - _addrs[0]) for d in _distinct]))
+                    guards.add(guard_dat)
+                    return f"{ind}static {_cls} {_name};\n" + else_suffix
         # object static: [temp-defs feeding the ctor args,] DAT_S.sub_ctor(args); [atexit line]
         # or the member-call spelling ((Object*)r_ecx)->sub_ctor(args); with r_ecx = (int)DAT_S;
-        info = None        # (DAT_S, ctor hex, args text, ctor line index, owner line index or -1)
+        info = None        # (DAT_S, ctor hex, args text, ctor line index, owner line index or -1, extern type or "char[]")
         for j, ln in enumerate(lines):
             cm = re.fullmatch(r"(DAT_[0-9A-F]{8})\.sub_([0-9A-F]{8})\(([^;]*)\);", ln)
             if cm:
-                info = (cm.group(1), cm.group(2), cm.group(3), j, -1)
+                info = (cm.group(1), cm.group(2), cm.group(3), j, -1, "")
                 break
             mm = re.fullmatch(r"\(\(Object\*\)(?P<v>r_\w+)\)->sub_(?P<ctor>[0-9A-F]{8})\((?P<args>[^;]*)\);", ln)
             if mm and j > 0:
                 owner = _TEMPDEF.match(lines[j - 1])
-                om = re.fullmatch(r"\(int\)(DAT_[0-9A-F]{8})", owner.group("rhs")) if owner else None
-                if om and owner.group("v") == mm.group("v") and re.search(
-                        r'^extern "C" (\w+) ' + om.group(1) + r";$", cpp, re.M):
-                    info = (om.group(1), mm.group("ctor"), mm.group("args"), j, j - 1)
-                    break
+                om = re.fullmatch(r"\(int\)(&?)(DAT_[0-9A-F]{8})", owner.group("rhs")) if owner else None
+                if om and owner.group("v") == mm.group("v"):
+                    _dat0 = om.group(2)
+                    # Address-only DAT (extern "C" char DAT_S[]): the lifter only ever takes its
+                    # address (`(int)DAT_S`, `(int)&DAT_S`, `&DAT_S`); census2 counted 20 such
+                    # blocks. The receiver cast is the lifter's generic `Object`, which has no
+                    # constructor to initialise a static with, so the class synthesis below
+                    # (Class_<ctor>, or Class_<dtor> with an atexit line) is reused unchanged --
+                    # it is what the typed cases already compile to (exp2.py EA1/EA2). The
+                    # `(int)&DAT_S` owner form is accepted only here: with a scalar-typed DAT
+                    # (e.g. 0x004A4210's int fields) a bare DAT_ read is a value, not an object.
+                    if re.search(r'^extern "C" char ' + _dat0 + r"\[\];$", cpp, re.M):
+                        _rest = re.sub(r'^extern "C" char ' + _dat0 + r"\[\];\n", "", cpp, flags=re.M)
+                        _n_all = len(re.findall(r"\b" + _dat0 + r"\b", _rest))
+                        _n_addr = len(re.findall(
+                            r"\(int\)\(&" + _dat0 + r"\)|\(int\)&?" + _dat0 + r"\b|&" + _dat0 + r"\b", _rest))
+                        if _n_all == _n_addr:
+                            info = (_dat0, mm.group("ctor"), mm.group("args"), j, j - 1, "char[]")
+                    elif not om.group(1):
+                        _tm = re.search(r'^extern "C" (\w+) ' + _dat0 + r";$", cpp, re.M)
+                        if _tm:
+                            info = (_dat0, mm.group("ctor"), mm.group("args"), j, j - 1, _tm.group(1))
+                    if info:
+                        break
         if not info:
             return m.group(0)
-        _dat_s, _ctor_hex, _args0, cj, owner_i = info
+        _dat_s, _ctor_hex, _args0, cj, owner_i, _ext_typ = info
         pre = lines[:owner_i] if owner_i >= 0 else lines[:cj]
         post = lines[cj + 1:]
         if not all(_TEMPDEF.match(ln) for ln in pre):
@@ -4763,8 +4935,10 @@ def static_locals_general(cpp: str, game: str = "") -> str:
                          f"{_dat_s}.sub_{_ctor_hex}({args_s});")
         if not c or len(post) > 1:
             return m.group(0)
-        t = re.search(r'^extern "C" (\w+) ' + c.group(1) + r";$", cpp, re.M)
-        if not t:
+        t = re.search(r'^extern "C" (\w+) ' + c.group(1) + r";$", cpp, re.M) if not _ext_typ else None
+        if not _ext_typ and not t:
+            return m.group(0)
+        if any(re.search(r"\b(DAT_[0-9A-F]{8})\b", ln).group(1) != c.group(1) for ln in else_loads):
             return m.group(0)
         args = [x for x in _split_args(c.group(3)) if x.strip()]
         ctor = int(c.group(2), 16)
@@ -4789,19 +4963,35 @@ def static_locals_general(cpp: str, game: str = "") -> str:
                                           f"    {cls}({params}) {{ sub_{ctor:08X}({calls}); }}",
                                           f"    void sub_{ctor:08X}({', '.join('int' for _ in args)});",
                                           f"    ~{cls}();", "    char m_pad00[0x4];", "};"]))
-        renames.append((c.group(1), name, t.group(1)))
-        guards.add(m["G"])
-        return f"{ind}static {cls} {name}({', '.join(args)});\n" if args else f"{ind}static {cls} {name};\n"
+        renames.append((c.group(1), name, _ext_typ or t.group(1)))
+        guards.add(guard_dat)
+        return (f"{ind}static {cls} {name}({', '.join(args)});\n" if args
+                else f"{ind}static {cls} {name};\n") + else_suffix
 
     out = _STATIC_MULTI.sub(fix, cpp)
     if out == cpp:
         return cpp
     for dat, name, typ in renames:
-        out = re.sub(r'^extern "C" [\w ]+ ' + dat + r";\n", "", out, flags=re.M)
-        if typ:
+        out = re.sub(r'^extern "C" [\w ]+ ' + dat + r"(\[\])?;\n", "", out, flags=re.M)
+        if typ == "char[]":
+            # address-only object static (see above): every surviving use was checked to be an
+            # address form, so `(int)DAT_S`/`&DAT_S` become `(int)&s_S`/`&s_S` -- one compiled
+            # static symbol, tied by agreement to the old DAT_ address (msvc_verify.tie_static).
+            out = re.sub(r"\(int\)\(&" + dat + r"\)", f"(int)&{name}", out)
+            out = re.sub(r"\(int\)&?" + dat + r"\b", f"(int)&{name}", out)
+            out = re.sub(r"&" + dat + r"\b", f"&{name}", out)
+            out = re.sub(r"\b" + dat + r"\b", name, out)
+        elif typ:
             out = re.sub(r"\b" + dat + r"\.", f"(({typ}*)&{name})->", out)
             out = re.sub(r"&" + dat + r"\b", f"({typ}*)&{name}", out)
-        out = re.sub(r"\b" + dat + r"\b", name, out)
+            out = re.sub(r"\b" + dat + r"\b", name, out)
+        else:
+            out = re.sub(r"\b" + dat + r"\b", name, out)
+    for _base_name, _fields in field_renames:
+        for _dat, _off in _fields:
+            out = re.sub(r'^extern "C" [\w ]+ ' + _dat + r"(\[\])?;\n", "", out, flags=re.M)
+            out = re.sub(r"&" + _dat + r"\b", f"&{_base_name}.m_Field{_off:02X}", out)
+            out = re.sub(r"\b" + _dat + r"\b", f"{_base_name}.m_Field{_off:02X}", out)
     for g in guards:
         if len(re.findall(r"\b" + g + r"\b", out)) == 1:
             out = re.sub(r'^extern "C" [\w ]+ ' + g + r";\n", "", out, flags=re.M)
@@ -4811,7 +5001,7 @@ def static_locals_general(cpp: str, game: str = "") -> str:
             return cpp
         at = heads[-1].start()
         out = out[:at] + "\n\n".join(dict.fromkeys(classes)) + "\n\n" + out[at:]
-    return out
+    return _wrap_case_statics(out, {n for _d, n, _t in renames} | {b for b, _f in field_renames})
 
 
 def float_static_reading(cpp: str) -> str:
