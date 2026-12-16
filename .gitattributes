@@ -4,6 +4,7 @@
 *.py  linguist-vendored
 *.html linguist-vendored
 *.json linguist-generated
+submissions/batch.json -text -linguist-generated
 *.txt  linguist-documentation
 *.md   linguist-documentation
 reconstructed_src/CMakeLists.txt linguist-vendored

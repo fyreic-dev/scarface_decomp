@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Import the submissions people post as GitHub issues, for maintainers.
+Import submissions from GitHub issues or a selected batch pull request.
 
 A contributor without push rights presses Submit your work, gets a submission file and attaches it to a GitHub
 issue titled "Submission: ...". Until now a maintainer downloaded each file and pressed Import a submission in
@@ -11,6 +11,10 @@ the portal. This does the downloading and the pressing, for every open submissio
     python portal/scripts/import_issues.py --import --comment   # and says on each issue what was added
     python portal/scripts/import_issues.py --issue 401 --import
 
+For automated PC batches (docs/CONTRIBUTING.md), the contributor can generate the PR description with
+--pr-body submissions/batch.json. A maintainer previews one PR with --pr NUMBER and imports the reviewed
+file with --pr NUMBER --sha256 DIGEST --import. The issue queue never picks up PRs.
+
 Import a submission in the portal still works as before; this is the same thing for many files. The portal's
 dashboard does the same with one button for a signed-in maintainer (decomp_portal_server.github_import, which
 uses the functions here), commenting and closing each issue when a GitHub token is at hand (gh auth login or
@@ -19,9 +23,8 @@ GITHUB_TOKEN).
 What keeps it safe:
 * Nothing in a submission is trusted. Every function is compiled again by the portal and only exact matches
   are added, exactly as with the button (the same route, /api/import-submission). Nothing from a file is run.
-* Only .json attachments on GitHub's own attachment address are downloaded, at most MAX_BYTES each, and they
-  must be a Scarface portal submission. Issue text is read only to find those links, never followed as
-  instructions.
+* Only GitHub .json attachments or the single added batch blob on the selected PR are downloaded, at most
+  MAX_BYTES each. No PR branch is checked out. PR text supplies no URLs or commands.
 * It is a dry run unless --import is given. --import needs the portal running and a maintainer's handle and
   PIN (asked here, never shown, stored or printed).
 * It does not push. As after the button, press Submit your work in the portal to send the matches to GitHub.
@@ -53,6 +56,7 @@ FORMAT = "scarface-decomp-submission"       # decomp_portal_server.SUBMISSION_FO
 MAX_BYTES = 25 * 1024 * 1024
 MARK = "<!-- import_issues.py sha256="
 TITLE = re.compile(r"^\s*submission\b", re.I)
+BATCH_PATH = "submissions/batch.json"
 # GitHub's attachment links: https://github.com/user-attachments/files/<n>/<name>.json, and the older
 # https://github.com/<owner>/<repo>/files/<n>/<name>.json. Nothing else is downloaded.
 ATTACHMENT = re.compile(r"https://github\.com/(?:user-attachments|[\w.-]+/[\w.-]+)/files/\d+/[\w.@()+-]+\.json\b")
@@ -146,7 +150,7 @@ def attachments(text: str) -> List[str]:
     return seen
 
 
-def done_already(repo: str, number: int) -> set:
+def done_already(repo: str, number: int, *, maintainers_only: bool = False) -> set:
     """Fingerprints of files this script has already reported on in the issue's comments."""
     out = set()
     page = 1
@@ -155,6 +159,8 @@ def done_already(repo: str, number: int) -> set:
         if not isinstance(rows, list) or not rows:
             break
         for c in rows:
+            if maintainers_only and c.get("author_association") not in ("OWNER", "MEMBER", "COLLABORATOR"):
+                continue
             out.update(re.findall(re.escape(MARK) + r"([0-9a-f]{64})", str(c.get("body") or "")))
         if len(rows) < 100:
             break
@@ -228,6 +234,75 @@ def read_bundle(data: bytes) -> Tuple[Optional[dict], str]:
     if not isinstance(bundle.get("entries", {}), dict):
         return None, "its list of matches is not in the expected form"
     return bundle, ""
+
+
+def _unique_keys(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError("duplicate JSON key in batch")
+        obj[key] = value
+    return obj
+
+
+def batch_manifest(data: bytes) -> Tuple[dict, str, str]:
+    """Use the same checks when preparing a PR and reading one. Hash the exact bytes committed."""
+    if len(data) > MAX_BYTES:
+        raise ValueError("batch exceeds the file size limit")
+    bundle = json.loads(data.decode("utf-8"), object_pairs_hook=_unique_keys)
+    if (not isinstance(bundle, dict) or bundle.get("format") != FORMAT
+            or type(bundle.get("version")) is not int or bundle["version"] != 1):
+        raise ValueError("expected a version 1 portal submission")
+    entries = bundle.get("entries")
+    if not isinstance(entries, dict) or not entries:
+        raise ValueError("expected a non-empty batch of PC matches")
+    if any(bundle.get(k, {}) != {} for k in ("names", "descriptions", "revisions")):
+        raise ValueError("use a submission issue for bundles with separate names, descriptions or revisions")
+    if type(bundle.get("count")) is not int or bundle["count"] != len(entries):
+        raise ValueError("batch count does not match its entries")
+    for key, entry in entries.items():
+        if (not re.fullmatch(r"pc:0x[0-9A-F]{8}", key) or not isinstance(entry, dict)
+                or entry.get("bin") != "pc" or entry.get("va") != key[3:]
+                or not isinstance(entry.get("code"), str) or not entry["code"].strip()):
+            raise ValueError("expected PC address keys with matching bin, va and non-empty code")
+    sha = hashlib.sha256(data).hexdigest()
+    manifest = "\n".join(["```text", f"SHA-256: {sha}", f"Matches: {len(entries)}", *sorted(entries), "```"])
+    if len(manifest) > 65000:
+        raise ValueError("too many addresses for a PR description, split the batch")
+    return bundle, sha, manifest
+
+
+def batch_pr(repo: str, number: int, expected: Optional[str], again: bool) -> Tuple[dict, dict]:
+    """Read one open submission PR through the base repo. Ignore all contributor-supplied URLs."""
+    path = f"repos/{repo}/pulls/{number}"
+    pr = api(path)
+    if (not isinstance(pr, dict) or pr.get("number") != number or pr.get("state") != "open"
+            or pr.get("draft") is not False or (pr.get("base") or {}).get("ref") != "main"
+            or not str(pr.get("title") or "").lower().startswith("submission:")):
+        raise ValueError("expected an open, ready PR to main titled 'Submission: ...'")
+    head = (pr.get("head") or {}).get("sha")
+    if not re.fullmatch(r"[0-9a-f]{40}", head or "") or pr.get("changed_files") != 1:
+        raise ValueError(f"expected exactly one file, {BATCH_PATH}")
+    files = api(f"{path}/files?per_page=2")
+    if (not isinstance(files, list) or len(files) != 1 or not isinstance(files[0], dict)
+            or files[0].get("status") != "added" or files[0].get("filename") != BATCH_PATH
+            or not re.fullmatch(r"[0-9a-f]{40}", files[0].get("sha") or "")):
+        raise ValueError(f"the PR must only add {BATCH_PATH}")
+    blob = files[0]["sha"]
+    data = _get(f"https://api.github.com/repos/{repo}/git/blobs/{blob}", accept="application/vnd.github.raw+json")
+    bundle, sha, manifest = batch_manifest(data)
+    if expected is not None and expected != sha:
+        raise ValueError("the batch differs from the reviewed SHA-256, preview the PR again")
+    body = (pr.get("body") or "").replace("\r\n", "\n")
+    if body.split("\n\n", 1)[0].strip() != manifest:
+        raise ValueError("the PR hash, count or addresses differ, regenerate the description with --pr-body")
+    current = api(path)
+    if (not isinstance(current, dict) or (current.get("head") or {}).get("sha") != head
+            or (current.get("base") or {}).get("ref") != "main"
+            or any(current.get(k) != pr.get(k) for k in ("state", "draft", "title", "body", "changed_files"))):
+        raise ValueError("the PR changed during download, preview it again")
+    done = not again and sha in done_already(repo, number, maintainers_only=True)
+    return pr, {"name": BATCH_PATH, "sha": sha, "status": "done" if done else "new", "bundle": bundle}
 
 
 def summary(bundle: dict, registry: Dict[str, dict]) -> dict:
@@ -319,19 +394,46 @@ def close_issue(repo: str, number: int, token: str) -> None:
 # --------------------------------------------------------------------------- #
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="Import the submissions posted as GitHub issues (maintainers).")
+    ap = argparse.ArgumentParser(description="Import submission issues (default) or preview one batch PR.")
     ap.add_argument("--import", dest="do_import", action="store_true", help="import them (default: dry run)")
-    ap.add_argument("--comment", action="store_true", help="with --import: say on each issue what was added")
-    ap.add_argument("--issue", type=int, help="only this issue number")
+    ap.add_argument("--comment", action="store_true", help="with --import: report results on the issue or PR")
+    source = ap.add_mutually_exclusive_group()
+    source.add_argument("--issue", type=int, help="only this issue number")
+    source.add_argument("--pr", type=int, help="one submission PR number, never merged or closed")
+    source.add_argument("--pr-body", type=Path, metavar="FILE", help="print the PR description for a local batch")
+    ap.add_argument("--sha256", help="reviewed batch digest (required for --pr with --import)")
     ap.add_argument("--again", action="store_true", help="also files already reported on")
     ap.add_argument("--portal", default="http://127.0.0.1:8085", help="where your portal is running")
     ap.add_argument("--repo", default=REPO)
     args = ap.parse_args(argv)
 
+    if args.sha256 is not None and args.pr is None:
+        ap.error("--sha256 requires --pr")
+    if args.pr is not None and args.do_import and not args.sha256:
+        ap.error("preview with --pr NUMBER first, then supply --sha256 DIGEST with --import")
+    if args.pr_body is not None:
+        if args.do_import or args.comment or args.again:
+            ap.error("--pr-body only prepares a description")
+        try:
+            with args.pr_body.open("rb") as f:
+                _, _, manifest = batch_manifest(f.read(MAX_BYTES + 1))
+        except (OSError, ValueError, RecursionError) as e:
+            print(f"Invalid batch: {e}", file=sys.stderr)
+            return 1
+        print(manifest)
+        return 0
+
+    batch = None
     try:
-        issues = submission_issues(args.repo, args.issue)
-    except (OSError, ValueError) as e:
-        print(f"Couldn't read the issues on GitHub: {e}")
+        if args.pr is not None:
+            pr, batch = batch_pr(args.repo, args.pr, args.sha256, args.again)
+            issues = [pr]
+            print(f"PR #{args.pr} at {pr['head']['sha']}\nSHA-256: {batch['sha']}")
+            print("Addresses:", " ".join(sorted(batch["bundle"]["entries"])))
+        else:
+            issues = submission_issues(args.repo, args.issue)
+    except (OSError, ValueError, RecursionError) as e:
+        print(f"Couldn't read the submission on GitHub: {e}")
         return 1
     if not issues:
         print("No open submission issues.")
@@ -341,7 +443,7 @@ def main(argv=None) -> int:
     for issue in issues:
         n, who = issue["number"], (issue.get("user") or {}).get("login", "?")
         print(f"#{n} {issue.get('title', '')!s:.70} (opened by {who})")
-        rows = files_in(args.repo, issue, again=args.again)
+        rows = [batch] if batch else files_in(args.repo, issue, again=args.again)
         if not rows:
             print("    no submission file attached")
             continue
@@ -350,7 +452,7 @@ def main(argv=None) -> int:
             if row["status"] == "download":
                 print(f"    {name}: couldn't download it ({row['why']}). Download it by hand and use Import a submission.")
             elif row["status"] == "done":
-                print(f"    {name}: imported already (see the comment on the issue)")
+                print(f"    {name}: imported already (see the comment on #{n})")
             elif row["status"] == "bad":
                 print(f"    {name}: skipped, {row['why']}")
             else:
@@ -363,8 +465,15 @@ def main(argv=None) -> int:
         print("Nothing to import.")
         return 0
     if not args.do_import:
+        selector = f" --pr {args.pr} --sha256 {batch['sha']}" if batch else ""
+        if args.issue is not None:
+            selector = f" --issue {args.issue}"
+        if args.repo != REPO:
+            selector += f" --repo {args.repo}"
+        if args.again:
+            selector += " --again"
         print(f"\nDry run: {len(files)} file(s) to import. With the portal running: "
-              "python portal/scripts/import_issues.py --import --comment")
+              f"python portal/scripts/import_issues.py{selector} --import --comment")
         return 0
 
     from pin_prompt import ask_pin
@@ -383,6 +492,11 @@ def main(argv=None) -> int:
     for issue, name, sha, bundle, info in files:
         print(f"#{issue['number']} {name}: importing {info['matches']} matches...", flush=True)
         st = run_import(args.portal, user, pin, bundle)
+        if batch and not st.get("error"):
+            accounted = int(st.get("added") or 0) + int(st.get("already") or 0) + len(st.get("failed") or [])
+            if accounted != info["matches"]:
+                print("    Incomplete import status. Check the portal before reporting this batch.")
+                return 1
         if st.get("error") and "Only maintainers" in str(st["error"]):
             print("    " + st["error"])
             return 1
@@ -393,7 +507,12 @@ def main(argv=None) -> int:
             body = comment_body(st, info, sha)
             if not comment(args.repo, issue["number"], body):
                 print("    (couldn't comment: the gh command isn't signed in here. The comment to paste:)\n" + body)
+        if batch and (st.get("error") or st.get("failed")):
+            print("Review the import results before closing this PR. Use --again to retry a reported batch.")
+            return 1
     print(f"\n{total} match(es) added. Press Submit your work in the portal to send them to GitHub.")
+    if batch:
+        print("After publishing the accepted matches, close the batch PR without merging it.")
     return 0
 
 

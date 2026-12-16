@@ -56,6 +56,7 @@ claimed function and why it does or does not count.
 | What you have | Where to send it |
 | --- | --- |
 | Matches verified in the portal | Press **Submit your work** and [attach the downloaded JSON to an issue](https://github.com/scarface-decomp/scarface_decomp/issues/new?template=01-submit-matches.yml). Keep `Submission:` at the start of the title. |
+| Automated PC match batches | [Send one batch per submission PR](docs/CONTRIBUTING.md#automated-pc-batches). A maintainer imports the JSON and closes the PR without merging it. |
 | A 100% decomp.me scratch | [Send the scratch link](https://github.com/scarface-decomp/scarface_decomp/issues/new?template=02-decomp-me.yml) for portal verification. |
 | A bug, suggestion or research lead | [Open an issue](https://github.com/scarface-decomp/scarface_decomp/issues/new/choose). Discuss major changes to tools, verification or rules here first. |
 | A focused code change, test, documentation update or research write-up | [Open a pull request](https://github.com/scarface-decomp/scarface_decomp/compare) with your evidence or test results. |
