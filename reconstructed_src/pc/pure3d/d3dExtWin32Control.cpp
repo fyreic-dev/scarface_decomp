@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtWin32Control.cpp (41 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtWin32Control.cpp (42 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 41 of 43 functions matched (95.35%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 42 of 43 functions matched (97.67%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -1616,6 +1616,179 @@ void Class_0065E970::sub_0065E970(int a1) {
     ((Object *)value)->vfunc_70(1);
     DAT_00830A32 = false;
     DAT_00830A33 = false;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_47 (0x0065E9E0, 280 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Saves device state, applies shared resources and fixed rendering settings, enables the local state, and calls the next setup step.
+// ============================================================================
+// bin: pc
+// va: 0x0065E9E0
+// what: Saves device state, applies shared resources and fixed rendering settings, enables the local state, and calls the next setup step.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" void *memset(void *, int, unsigned);
+extern "C" void __cdecl sub_005E1BB0(int);
+extern "C" int DAT_00831620;
+extern "C" int DAT_00831624;
+
+struct PV {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual int s6(int a);
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+    virtual void s10();
+    virtual void s11();
+    virtual int s12(int a);
+};
+
+struct Unk_0065E9E0_5 {
+    char pad_00[0x94];                          /* off 0x0 */
+    int(__stdcall *field_94)(void *, int, int); /* off 0x94 */
+    int(__stdcall *field_98)(void *, int, int); /* off 0x98 */
+    int(__stdcall *field_9c)(void *, int);      /* off 0x9c */
+    int(__stdcall *field_a0)(void *, int);      /* off 0xa0 */
+    char pad_a4[0x40];                          /* off 0xa4 */
+    int(__stdcall *field_e4)(void *, int, int); /* off 0xe4 */
+    char pad_e8[0x88];                          /* off 0xe8 */
+    int(__stdcall *field_170)(void *, int);     /* off 0x170 */
+    char pad_174[0x38];                         /* off 0x174 */
+    int(__stdcall *field_1ac)(void *, int);     /* off 0x1ac */
+};
+
+struct Unk_0065E9E0_4 {
+    Unk_0065E9E0_5 *vtable; /* off 0x0 */
+};
+
+struct Unk_0065E9E0_3 {
+    char pad_00[0x10];        /* off 0x0 */
+    Unk_0065E9E0_4 *field_10; /* off 0x10 */
+};
+
+struct Unk_0065E9E0_2 {
+    char pad_00[0x21c];        /* off 0x0 */
+    Unk_0065E9E0_3 *field_21c; /* off 0x21c */
+};
+
+struct Unk_0065E9E0_6 {
+    char pad_00[0x48];                          /* off 0x0 */
+    int(__stdcall *field_48)(void *, int, int); /* off 0x48 */
+};
+
+struct Unk_0065E9E0_7 {
+    Unk_0065E9E0_6 *vtable; /* off 0x0 */
+};
+
+struct Unk_0065E9E0_8 {
+    Unk_0065E9E0_6 *vtable; /* off 0x0 */
+};
+
+struct Unk_0065E9E0 {
+    char pad_00[0x4];         /* off 0x0 */
+    Unk_0065E9E0_7 *field_04; /* off 0x4 */
+    char pad_08[0x8];         /* off 0x8 */
+    void *field_10;           /* off 0x10 */
+    char pad_14[0x4];         /* off 0x14 */
+    unsigned char field_18;   /* off 0x18 */
+    char pad_19[0x17];        /* off 0x19 */
+    int field_30;             /* off 0x30 */
+    int field_34;             /* off 0x34 */
+    Unk_0065E9E0_8 *field_38; /* off 0x38 */
+};
+
+class Class_0065E9E0 {
+  public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual void v41();
+    virtual void v42();
+    virtual void v43();
+    virtual void v44();
+    virtual void v45();
+    virtual void v46();
+    virtual void v47();
+    virtual void v48();
+    virtual void v49();
+    virtual void v50();
+    void sub_0065E9E0();
+};
+
+void Class_0065E9E0::sub_0065E9E0() {
+    Unk_0065E9E0 *self = (Unk_0065E9E0 *)this;
+    int valueA;
+    int valueB;
+
+    Unk_0065E9E0_2 *mgr = (Unk_0065E9E0_2 *)self->field_10;
+    Unk_0065E9E0_3 *x = mgr->field_21c;
+    Unk_0065E9E0_4 *obj = x->field_10;
+
+    obj->vtable->field_a0(obj, (int)&self->field_30);
+    obj->vtable->field_98(obj, 0, (int)&self->field_34);
+    self->field_38->vtable->field_48(self->field_38, 0, (int)&valueA);
+    self->field_04->vtable->field_48(self->field_04, 0, (int)&valueB);
+    obj->vtable->field_170(obj, DAT_00831620);
+    obj->vtable->field_1ac(obj, DAT_00831624);
+    sub_005E1BB0(obj->vtable->field_94(obj, 0, valueB));
+    sub_005E1BB0(obj->vtable->field_9c(obj, self->field_30));
+    int zero;
+    memset(&zero, 0, 4);
+    ((PV *)self->field_10)->s6(zero);
+    ((PV *)self->field_10)->s12(1);
+    obj->vtable->field_e4(obj, 0x1b, 1);
+    obj->vtable->field_e4(obj, 0x14, 6);
+    obj->vtable->field_e4(obj, 0x13, 5);
+    obj->vtable->field_e4(obj, 7, 1);
+    obj->vtable->field_e4(obj, 0xab, 1);
+    obj->vtable->field_e4(obj, 0xf, 1);
+    self->field_18 = 1;
+    ((Class_0065E9E0 *)this)->v50();
 }
 
 // ============================================================================

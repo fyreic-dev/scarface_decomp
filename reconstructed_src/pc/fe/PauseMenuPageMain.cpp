@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageMain.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageMain.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 7 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -107,6 +105,75 @@ unsigned char Class_005E3D80::sub_005E3D80(int a1, int a2, int a3)
     Obj_005E3D80* o = (Obj_005E3D80*)((int (__stdcall*)(int, int))sub_00430570)(0xd1, p);
     o->sub_004309D0();
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageMain::vfunc_44 (0x005E3DF0, 763 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Populates page labels with formatted statistics and a selected name, substituting fixed values when an override flag is enabled.
+// ============================================================================
+// bin: pc
+// va: 0x005E3DF0
+// what: Populates page labels with formatted statistics and a selected name, substituting fixed values when an override flag is enabled.
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" {
+extern char DAT_007546B8[],DAT_00758B7C[],DAT_007548F8[],DAT_007548DC[],DAT_007548C4[],DAT_007548AC[],DAT_00754894[],DAT_0075488C[],DAT_00754880[],DAT_007393E4[],DAT_0072FC64[],DAT_00758B78[],DAT_0075494C[],DAT_0074C928[];
+const char* sub_004922D0(const char*,bool,const char*,int,int);
+bool sub_004C05C0(const char*);
+void* sub_00438F20(const char*);
+const char* sub_004C0D70(const char*,...);
+void sub_0043CC30(const char*);
+const char* sub_00437A40(int,const char*,const char*);
+__declspec(dllimport) int __cdecl atoi(const char*);
+}
+struct Stats{int sub_00430580(int,int);};
+extern "C" Stats* sub_00430570();
+struct Obj{virtual void s0();virtual void s1();virtual void s2();virtual void s3();virtual void s4();virtual void s5();virtual void s6();virtual void s7();virtual void s8();virtual void s9();virtual void s10();virtual void s11();virtual void s12();virtual void s13();virtual void s14();virtual void s15();virtual void s16();virtual void s17();virtual void s18();virtual void s19();virtual void s20();virtual void s21();virtual void s22();virtual void s23();virtual void s24();virtual void s25();virtual void s26();virtual void s27();virtual void s28();virtual void s29();virtual void s30();virtual void s31();virtual void s32();virtual void s33();virtual void s34();virtual void s35();virtual void s36();virtual void s37();virtual void s38(); virtual void text(const char*,int,int);};
+struct Page{char pad[0x80];Obj*o80;Obj*o84;Obj*o88;Obj*o8c;Obj*o90;Obj*o94;bool sub_005E1C60(int);bool sub_005E3DF0(int);};
+bool Page::sub_005E3DF0(int a){
+ if(sub_005E1C60(a))return true;
+ bool cheat=sub_004C05C0(sub_004922D0(DAT_007546B8,0,0,0,-1));
+ Obj* ob=(Obj*)sub_00438F20(DAT_00758B7C);
+ if(ob){
+  int idx=atoi(sub_004922D0(DAT_007548F8,0,0,0,-1));
+  const char* names[4]={DAT_007548DC,DAT_007548C4,DAT_007548AC,DAT_00754894};
+  if(cheat)ob->text(DAT_0075488C,0,0);
+  else ob->text(sub_004C0D70(DAT_00754880,names[idx]),0,0);
+ }
+ sub_0043CC30(DAT_007393E4);
+ if(o80){
+  int total=0;for(int i=0;i<3;i++)total+=sub_00430570()->sub_00430580(0x57,i);
+  if(cheat)total=0x131aa06;
+  o80->text(sub_00437A40(total,DAT_0072FC64,DAT_0072FC64),0,1);
+ }
+ if(o84){
+  int total=sub_00430570()->sub_00430580(0x31,0);
+  if(cheat)total=0x45;
+  int extra=sub_00430570()->sub_00430580(0x30,0);
+  o84->text(sub_00437A40(total,DAT_0072FC64,sub_004C0D70(DAT_00758B78,extra)),0,1);
+ }
+ if(o88){
+  int total;
+  if(cheat)total=100;else total=atoi(sub_004922D0(DAT_0075494C,0,0,0,-1));
+  o88->text(sub_00437A40(total,DAT_0072FC64,DAT_0072FC64),0,1);
+ }
+ if(o8c){
+  int total=sub_00430570()->sub_00430580(0x4c,0);if(cheat)total=1000000;
+  o8c->text(sub_00437A40(total,DAT_0072FC64,DAT_0072FC64),0,1);
+ }
+ if(o90){
+  int total=sub_00430570()->sub_00430580(0x12,0);if(cheat)total=2500000;
+  o90->text(sub_00437A40(total,DAT_0072FC64,DAT_0072FC64),0,1);
+ }
+ if(o94){
+  int total=sub_00430570()->sub_00430580(0xe,0);
+  total+=sub_00430570()->sub_00430580(0xd,0);
+  if(cheat)total=0x3ed521f;
+  o94->text(sub_00437A40(total,DAT_0074C928,DAT_0072FC64),0,1);
+ }
+ return false;
 }
 
 // ============================================================================

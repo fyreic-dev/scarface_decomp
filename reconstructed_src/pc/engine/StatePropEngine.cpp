@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/StatePropEngine.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/StatePropEngine.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -129,6 +127,77 @@ public:
 void StatePropEngine::vfunc_00()
 {
     ((Object*)(int)this + -12)->sub_004AD6C0();
+}
+
+// ============================================================================
+// [VERIFIED] StatePropEngine::vfunc_00 (0x004AE570, 440 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Handles an indexed event by updating linked flags and text, activating an entity from adjusted bounds, and conditionally forwarding event data.
+// ============================================================================
+// bin: pc
+// va: 0x004AE570
+// what: Handles an indexed event by updating linked flags and text, activating an entity from adjusted bounds, and conditionally forwarding event data.
+// tool: gpt-6.2-sol
+// how: read
+
+extern "C" char DAT_0073BA2C[],DAT_0073BA20[];
+extern "C" float DAT_007652E4,DAT_0073EEC4;
+extern "C" __declspec(dllimport) int __cdecl sprintf(char*,const char*,...);
+struct Vec{float x,y,z;};struct Box{Vec min,max;};
+struct Character{char p[192];unsigned attached;void sub_00630CB0(Vec*);};
+extern "C" Character*sub_00443A00(unsigned);
+extern "C" void sub_0044E560(Vec*,bool);
+extern "C" const char*sub_004C0CE0(int);
+extern "C" void sub_00492520(Character*,int,const char*,...);
+struct NameObj{virtual void v0();virtual void v1();virtual int v2();};
+extern "C" void sub_004A6450(int,const char*);
+struct Rec{char p[8];Box box;};
+struct List{int unused;Rec*sub_004DCD30();bool sub_004DCD80();};
+struct Entity{void sub_004AFA40();};
+extern "C" Entity*__stdcall sub_0042A180(Vec*,Vec*,Rec*);
+extern "C" void sub_004AE010(int,Rec*,int);
+struct Matrix{char p[64];void sub_006612C0(int,Vec*,Vec*);};
+struct Link{char p[44];unsigned char flags;};
+struct Event{char p[60];int index;char p40[84];int f94;};
+struct Self{char p[84];Matrix matrix;char p94[36];unsigned handle;Link*link;NameObj*name;char pc4[12];List list;char pd4[125];unsigned char flags;void sub_004AE570(int,Event*);};
+void Self::sub_004AE570(int arg0, Event* arg1) {
+    if (!arg1) return;
+
+    if (flags & 8) {
+        Vec input, output;
+        int index = arg1->index;
+        Character* ptr = sub_00443A00(sub_00443A00(handle)->attached);
+        ptr->sub_00630CB0(&input);
+        matrix.sub_006612C0(1, &input, &output);
+        sub_0044E560(&output, index == 0);
+    }
+    if (flags & 4) {
+        Character* ptr = sub_00443A00(handle);
+        if (ptr) {
+            int index = arg1->index;
+            const char* value = sub_004C0CE0(index);
+            sub_00492520(ptr, 2, DAT_0073BA2C, value);
+        }
+    }
+    if (name && name->v2() && !(flags & 16)) {
+        char buffer[24];
+        sprintf(buffer, DAT_0073BA20, arg1->index + 1);
+        sub_004A6450(name->v2(), buffer);
+    } else {
+        flags &= ~16;
+    }
+
+    Rec* ptr = list.sub_004DCD30();
+    if (arg1->index > 0) {
+        if (!ptr) return;
+        Box value = ptr->box;
+        value.min.y = value.max.y - DAT_007652E4;
+        value.max.y += 1.75f;
+        sub_0042A180(&value.min, &value.max, ptr)->sub_004AFA40();
+    }
+    if (ptr && link && (link->flags & 2) && list.sub_004DCD80()) {
+        sub_004AE010(arg1->f94, ptr, arg1->index);
+    }
 }
 
 // ============================================================================

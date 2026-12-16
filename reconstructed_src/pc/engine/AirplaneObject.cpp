@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AirplaneObject.cpp (39 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AirplaneObject.cpp (40 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 39 of 41 functions matched (95.12%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 40 of 41 functions matched (97.56%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -3222,6 +3222,86 @@ void AirplaneObject::vfunc_38(float arg0) {
         return;
     }
     sub_00444DE0();
+}
+
+// ============================================================================
+// [VERIFIED] AirplaneObject::vfunc_68 (0x00639B20, 368 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Passes a selection to the linked object, conditionally notifies managers, and optionally updates flags and clears a related reference.
+// ============================================================================
+// bin: pc
+// va: 0x00639B20
+// what: Passes a selection to the linked object, conditionally notifies managers, and optionally updates flags and clears a related reference.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Obj {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual bool v25(Obj* a);
+    virtual void v26(); virtual void v27(); virtual void v28();
+    virtual void v29(int a);
+    virtual void v30(Obj* a);
+    virtual void v31();
+    void sub_006395C0(int a);
+    void sub_004D3C80(int a);
+    void sub_004D0DC0(int a);
+    Obj* sub_005759B0(Obj* a, int b);
+    void sub_00639B20(int a1, bool a2);
+};
+
+struct Flags {unsigned char main:1,updated:1,rest:6;};
+struct Mgr { Obj* sub_004BF5D0(int x); };
+struct Mgr2 { void sub_004BF5B0(Obj* x); };
+
+extern "C" Mgr DAT_0082ea88;
+extern "C" Mgr2 DAT_0082ea98;
+extern "C" int DAT_0082ea8c;
+extern "C" int DAT_00825a78;
+extern "C" Obj* __cdecl sub_00443A00(void* p);
+
+void Obj::sub_00639B20(int a1, bool a2)
+{
+    char* self = (char*)this;
+    Obj* r = 0;
+    if (*(int*)(self + 0xac) != 0) r = *(Obj**)(self + 0xc4);
+    r->sub_006395C0(a1);
+    if (*(int*)(self + 0xac) != 0) {
+        Obj* t = *(Obj**)(self + 0xc4);
+        if(t!=0){
+          Obj* e=(Obj*)((char*)t+0x48);
+          if(e && a2){
+            e->sub_004D3C80(0);
+            if (a1 == DAT_00825a78) e->sub_004D0DC0(0);
+          }
+        }
+    }
+    if (v25(DAT_0082ea88.sub_004BF5D0(DAT_0082ea8c))) {
+        for (int i = 0; i < 6; i++) {
+            Obj* e = sub_00443A00(*(void**)((char*)r + 0x624 + i * 4));
+            if (e != 0 && (int)e != a1) {
+                if (e->v25(DAT_0082ea88.sub_004BF5D0(DAT_0082ea8c))) goto done;
+            }
+        }
+        DAT_0082ea88.sub_004BF5D0(DAT_0082ea8c)->v30(this);
+    done:;
+    }
+    if (a2) {
+        *(unsigned char*)(self + 0xe9) |= 2;
+        DAT_0082ea98.sub_004BF5B0(this);
+        ((Flags*)(self+0xe9))->main=(a1==DAT_00825a78);
+        Obj* q = sub_00443A00(*(void**)(self + 0xd8));
+        if (q) {
+            q->v31();
+            *(int*)(self + 0xd8) = 0;
+            Obj* s = *(Obj**)(self + 0xc8);
+            Obj* res = ((Obj*)a1)->sub_005759B0(s, 0);
+            if (res != 0) res->v29(0);
+        }
+    }
 }
 
 // ============================================================================

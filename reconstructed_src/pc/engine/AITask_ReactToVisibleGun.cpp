@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ReactToVisibleGun.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ReactToVisibleGun.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 8 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -275,6 +273,46 @@ bool Class_00534E60::sub_00534E60()
         }
     }
     return r;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_ReactToVisibleGun::vfunc_48 (0x00534ED0, 253 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Builds combined dialogue and stimulus actions using stimulus code 29 and a randomized value, then wraps them with member-provided data.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00534ED0.cpp --va 0x00534ED0 --bin pc --match sub_00534ED0@Self
+// bin: pc
+// what: Builds combined dialogue and stimulus actions using stimulus code 29 and a randomized value, then wraps them with member-provided data.
+// va: 0x00534ED0
+// tool: floor-recovery
+// how: read
+
+extern "C" char DAT_00743EC8[];
+extern "C" int __cdecl sub_00511610(int,float);
+extern "C" float __cdecl sub_005709E0();
+struct Class_006EBBD0 { int a,b,c; void sub_006EBBD0(); ~Class_006EBBD0(){sub_006EBBD0();} };
+struct Package { Class_006EBBD0 first; int flag; Class_006EBBD0 second; int a,b,c,d; };
+extern "C" Package __cdecl sub_0049BBA0(const char*);
+struct Value { int a,b,c,d,e; };
+struct Arg {
+ int sub_005299A0(const Package&,int);
+ int sub_00529C70(int,int,int);
+ int sub_00529BE0(int,int);
+ int sub_00529600(int,int);
+ int sub_00529F10(const Value&,float,int);
+};
+struct Info { int a,b,c,d,e; };
+struct Part { int sub_0050C1F0(); Value sub_0050C430(); };
+struct Self { char pad[96]; Part part; Info* sub_0050D6B0(); int sub_00534ED0(Arg*); };
+int Self::sub_00534ED0(Arg* arg) {
+ int initial=sub_00511610(1000,0.5f);
+ Package p=sub_0049BBA0(DAT_00743EC8);
+ p.d=1;
+ int first=arg->sub_005299A0(p,0);
+ int info=sub_0050D6B0()->e;
+ int value=arg->sub_00529600(first,arg->sub_00529BE0(initial,arg->sub_00529C70(info,part.sub_0050C1F0(),29)));
+ const Value& vec=part.sub_0050C430();
+ return arg->sub_00529F10(vec,sub_005709E0(),value);
 }
 
 // ============================================================================

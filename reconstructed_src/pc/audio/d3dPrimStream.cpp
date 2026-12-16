@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/d3dPrimStream.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/d3dPrimStream.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 12 functions matched (91.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 12 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -517,5 +515,86 @@ void Class_00657D30::sub_00657D30(unsigned char flag) {
     } else {
         unk14 = 0;
     }
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimStream::vfunc_16 (0x00657E40, 356 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Issues virtual updates for eligible pending data, resolves a missing resource, advances the buffer index, and clears and deducts the count.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00657E40.cpp --va 0x00657E40 --bin pc --match sub_00657E40@Ctx
+// bin: pc
+// what: Issues virtual updates for eligible pending data, resolves a missing resource, advances the buffer index, and clears and deducts the count.
+// va: 0x00657E40
+// tool: gpt-6.1-sol
+// how: read
+
+extern "C" int DAT_007F01A0;
+extern "C" void* __cdecl sub_005E1BB0(void*);
+static __declspec(noinline) int sub_00703640(int sel,int v){switch(sel){case 0:return v/3;case 1:return v-2;case 2:return v/2;case 3:return v-1;case 4:return v;default:return 0;}}
+
+#define VT(o) (*(void***)(o))
+
+class Ctx
+{
+public:
+    char p0[0x4];
+    void sub_00657E40();
+    unsigned m_4;
+    char p1[0x14];
+    int m_1C;
+    char p2[0x108];
+    void* m_128;
+    void** m_12C;
+    void* m_130;
+    unsigned char m_134;
+    int m_138;
+    void* m_13C;
+    char p3[0x4];
+    int m_144;
+    char p4[0x10];
+    void* m_158;
+    int m_15C;
+};
+
+void Ctx::sub_00657E40()
+{
+    void* tmp;
+    if (m_134) {
+        void* o = m_130;
+        ((void (__stdcall*)(void*))VT(o)[0x30 / 4])(o);
+        m_134 = 0;
+    }
+    if (m_1C > 0) {
+        if (m_138 == 5 && m_1C <= 2) goto bail;
+        if (m_138 == 3 && m_1C <= 1) goto bail;
+        ((void (__stdcall*)(void*, void**))VT(m_128)[0x174 / 4])(m_128, &tmp);
+        ((void (__stdcall*)(void*, int))VT(m_128)[0x15c / 4])(m_128, *(int*)((char*)m_158 + 0x20));
+        int*tex=(int*)((char*)m_158+0x14);
+        if (*tex == 0 && *((char*)m_158 + 0x28) == 0) {
+            register void* a = *(void**)((char*)m_158 + 0x18);
+            void* c = *(void**)((char*)*(void**)((char*)a + 0x21c) + 0x10);
+            void* r = ((void* (__stdcall*)(void*, int, int*))VT(c)[0x16c / 4])(c, *(int*)((char*)m_158 + 0x24), tex);
+            sub_005E1BB0(r);
+        }
+        ((void (__stdcall*)(void*, int))VT(m_128)[0x170 / 4])(m_128, *tex);
+        ((void (__stdcall*)(void*, int, void*, int, int))VT(m_128)[0x190 / 4])(m_128, 0, m_130, 0, m_4);
+        {
+            ((void (__stdcall*)(void*, int, int, int))VT(m_128)[0x144 / 4])(m_128, m_138, 0, sub_00703640((int)m_13C,m_1C));
+        }
+        m_144 = m_144 + 1;
+        if (m_144 == DAT_007F01A0) m_144 = 0;
+        void* nx = m_12C[m_144];
+        m_15C -= m_1C;
+        m_130 = nx;
+        m_1C = 0;
+        if (tmp) {
+            ((void (__stdcall*)(void*))VT(tmp)[2])(tmp);
+        }
+        return;
+    }
+bail:
+    m_15C -= m_1C;
+    m_1C = 0;
 }
 

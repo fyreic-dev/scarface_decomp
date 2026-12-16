@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_CopChallenge.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_CopChallenge.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 11 functions matched (90.91%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 11 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -722,6 +720,90 @@ void AITask_CopChallenge::sub_00530410(int number)
         break;
     }
     }
+}
+
+// ============================================================================
+// [VERIFIED] AITask_CopChallenge::vfunc_48 (0x005305F0, 758 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Builds a composite AI action using context-dependent dialogue and position, owner modes 0 through 3, and a step with value 3000.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005305F0.cpp --va 0x005305F0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_005305F0@Owner
+// bin: pc
+// what: Builds a composite AI action using context-dependent dialogue and position, owner modes 0 through 3, and a step with value 3000.
+// va: 0x005305F0
+// tool: floor-recovery
+// how: read
+
+struct Text;
+extern "C" Text* __cdecl sub_0049BB10(Text*,const char*);
+struct Class_006EBBD0 {
+ char data[12];
+ void sub_006EB7A0(const char*,int);
+ void sub_006EB9D0(const Class_006EBBD0*);
+ void sub_006EBBD0();
+ Class_006EBBD0(){}
+ Class_006EBBD0(const char*s,int n){sub_006EB7A0(s,n);}
+ ~Class_006EBBD0(){sub_006EBBD0();}
+};
+struct Text { Class_006EBBD0 a; int f0c; Class_006EBBD0 b; char pad[12]; int f28;
+ Text(const char*s){sub_0049BB10(this,s);}
+};
+struct Ref {
+ int id,x,y,z; void*fn;
+ void sub_004015D0();
+ Ref(){}
+ Ref(int n,void*f=0){id=n;fn=f;}
+ const Ref& refresh(){sub_004015D0();return *this;}
+};
+struct Param { int a; float b; Param(int,float); };
+struct Scene {
+ int sub_00529840(const Ref*,float,Param*,int);
+ int sub_005299A0(const Text*,int);
+ int sub_00529DD0(void*,int);
+ int sub_00529BE0(int);
+ int sub_00529600(int,int,int);
+ int sub_00529F10(const Ref*,float,int);
+ int sub_00529710(int);
+ int sub_005296A0(int,int,int);
+};
+struct Manager {
+ char pad[16]; int id;
+ int sub_005755D0();
+ int sub_00575CE0();
+};
+extern "C" {
+ extern Manager* DAT_00825a78;
+ extern const char DAT_00743198[], DAT_00743184[], DAT_00743170[], DAT_00743160[], DAT_00743154[];
+ void sub_00530500();
+ Param __cdecl sub_005709A0(int,float);
+ float __cdecl sub_005709E0();
+}
+
+struct Owner {
+ int sub_005305F0(Scene*);
+ void* base(){return this?(char*)this+0x54:0;}
+ __forceinline void label(Text& caption){if(DAT_00825a78->sub_00575CE0()) {caption.a.sub_006EB9D0(&Class_006EBBD0(*((char*)this+0xce)?DAT_00743170:DAT_00743160,0));}else if(*((char*)this+0xce)){caption.a.sub_006EB9D0(&Class_006EBBD0(DAT_00743154,0));}}
+};
+int Owner::sub_005305F0(Scene* scene) {
+ int found=DAT_00825a78->sub_005755D0();
+ Text caption(DAT_00743198);
+ if(found) {caption.a.sub_006EB9D0(&Class_006EBBD0(DAT_00743184,0));} else {label(caption);}
+ Ref position=found ? Ref(0,(void*)sub_00530500).refresh() : Ref(DAT_00825a78->id).refresh();
+ 
+ int a0=scene->sub_00529840(&position,12.0f,&sub_005709A0(2,1.0f),1);
+ int a1=scene->sub_005299A0(&caption,0);
+ int a2=scene->sub_00529DD0(base(),1);
+ int a3=scene->sub_00529DD0(base(),0);
+ 
+ int a4=scene->sub_00529840(&position,2.5f,&sub_005709A0(2,1.0f),1);
+ int a5=scene->sub_00529DD0(base(),2);
+ int a6=scene->sub_00529BE0(3000);
+ int c1=scene->sub_00529600(a1,a2,a3);
+ int c2=scene->sub_00529600(c1,a4,a5);
+ int c3=scene->sub_00529600(a0,c2,a6);
+ int c4=scene->sub_00529F10(&Ref(DAT_00825a78->id).refresh(),sub_005709E0(),c3);
+ int c5=scene->sub_00529710(scene->sub_00529DD0(base(),3));
+ return scene->sub_005296A0(c4,c5,2);
 }
 
 // ============================================================================

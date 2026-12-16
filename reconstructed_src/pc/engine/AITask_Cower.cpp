@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_Cower.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_Cower.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -266,6 +266,48 @@ void Self::sub_00534BB0()
         unsigned char* q = this->sub_0050D6B0(&loc);
         ((Mem_00571F50*)q)->sub_00571F50();
     }
+}
+
+// ============================================================================
+// [VERIFIED] AITask_Cower::vfunc_48 (0x00535380, 258 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Selects a type using status checks, builds the corresponding value, and creates a record linking it to this object's base with code 2.
+// ============================================================================
+// bin: pc
+// va: 0x00535380
+// what: Selects a type using status checks, builds the corresponding value, and creates a record linking it to this object's base with code 2.
+// tool: floor-recovery
+// how: read
+
+extern "C" char DAT_00743FA0[],DAT_00743F88[];
+int __cdecl sub_004920B0(const char*,int);
+struct State {
+ int sub_00529DD0(void*,int);
+ int sub_00529710(int);
+ void sub_005296A0(int,int,int);
+};
+struct Child { bool sub_00573200(); };
+struct Base { char p[1]; };
+struct Obj : Base {
+ char pad[0x57];
+ Base base;
+ Child* sub_0050D6B0();
+ bool sub_0050F040();
+ int sub_00534B40(State*,int);
+ int sub_005351A0(State*,int);
+ void sub_00535380(State*);
+};
+void Obj::sub_00535380(State* state) {
+ static int DAT_00824B5C=sub_004920B0(DAT_00743FA0,0);
+ static int DAT_00824B58=sub_004920B0(DAT_00743F88,0);
+ int type=DAT_00824B5C;
+ if(sub_0050D6B0()->sub_00573200() || sub_0050F040()) type=DAT_00824B58;
+ int value;
+ if(sub_0050F040()) value=sub_00534B40(state,type);
+ else value=sub_005351A0(state,type);
+ Base* b=this?&base:0;
+ int key=state->sub_00529710(state->sub_00529DD0(b,0));
+ state->sub_005296A0(value,key,2);
 }
 
 // ============================================================================

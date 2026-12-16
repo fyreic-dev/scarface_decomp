@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BoatLocomotion.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BoatLocomotion.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -232,5 +232,133 @@ int BoatLocomotion::vfunc_04()
         result = m_Field0C.sub_004DD8F0(result);
     }
     return result;
+}
+
+// ============================================================================
+// [VERIFIED] BoatLocomotion::vfunc_01 (0x004C8DD0, 310 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Runs linked movement updates, applies conditional corrections, and completes the vehicle locomotion update.
+// ============================================================================
+// bin: pc
+// va: 0x004C8DD0
+// what: Runs linked movement updates, applies conditional corrections, and completes the vehicle locomotion update.
+// tool: gpt-6.1-sol
+// how: read
+
+// sub_004C8DD0 first draft (thiscall, 1 arg, ret 4)
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Unk_004C8DD0_5 {
+    void sub_006C82C0(Vec3 *);
+};
+
+struct Unk_004C8DD0_4 {
+    char pad_00[0x24]; /* off 0x0 */
+    int field_24;      /* off 0x24 */
+};
+
+struct Unk_004C8DD0_3 {
+    void sub_004C9080(int, int, int, int, int, int);
+};
+
+struct Unk_004C8DD0_2 {
+    char pad_00[0x2c];       /* off 0x0 */
+    Unk_004C8DD0_3 field_2C; /* off 0x2c */
+    Unk_004C8DD0_4 *sub_004C6B90();
+};
+
+struct Unk_004C8DD0 {
+    char pad_00[0x28];        /* off 0x0 */
+    Unk_004C8DD0_5 *field_28; /* off 0x28 */
+    char pad_2C[4];           /* off 0x2c */
+    char field_30;            /* off 0x30 */
+    char pad_31[0x589];       /* off 0x31 */
+    char field_5BA;           /* off 0x5ba */
+    float *sub_004D0920();
+};
+
+extern "C" void __cdecl sub_004D7820(Unk_004C8DD0 *, int);
+extern "C" float DAT_0073c4e0;
+
+class Class_004C8DD0 {
+  public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9(int);
+
+    void sub_004C8DD0(int a);
+    float sub_004C71B0();
+    void sub_004C7940(Unk_004C8DD0_5 *, int);
+    void sub_004C8640(int, Unk_004C8DD0_5 *);
+    void sub_004C7AF0(Unk_004C8DD0_5 *);
+    void sub_004C7340(Unk_004C8DD0_5 *, int);
+    bool sub_004C73D0(int, Unk_004C8DD0_5 *);
+    void sub_004C7530(Unk_004C8DD0_5 *);
+    void sub_004C7E80(int, Unk_004C8DD0_5 *);
+    void sub_004C8120(Unk_004C8DD0_5 *);
+    void sub_004C78B0(Unk_004C8DD0_5 *, int);
+    void sub_004D6A80(int);
+
+    Unk_004C8DD0 *m_Field04;   /* off 0x4 */
+    Unk_004C8DD0_2 *m_Field08; /* off 0x8 */
+};
+
+void Class_004C8DD0::sub_004C8DD0(int a) {
+    if (!m_Field04 || !m_Field08)
+        return;
+    int original = a;
+    this->vf9(original);
+    Unk_004C8DD0_5 *ptr = m_Field04->field_28;
+    if (ptr) {
+        *(float *)&a = sub_004C71B0();
+        int value = a;
+        sub_004C7940(ptr, value);
+        sub_004C8640(original, ptr);
+        sub_004C7AF0(ptr);
+        sub_004C7340(ptr, value);
+        bool r = sub_004C73D0(original, ptr);
+        *(bool *)&a = r;
+        if (!r) {
+            Unk_004C8DD0_3 *sub = &m_Field08->field_2C;
+            sub->sub_004C9080(original, 0, 0, 0, 0, 0);
+        }
+        sub_004C7530(ptr);
+        sub_004C7E80(original, ptr);
+        sub_004C8120(ptr);
+        if (m_Field04->field_5BA) {
+            sub_004C78B0(ptr, a);
+        }
+        Unk_004C8DD0_4 *p = m_Field08->sub_004C6B90();
+        if (p) {
+            int q = p->field_24;
+            if (q)
+                sub_004D7820(m_Field04, q);
+        }
+        if (!m_Field04->field_30) {
+            float g;
+            if (m_Field04->sub_004D0920()) {
+                g = *m_Field04->sub_004D0920();
+            } else {
+                g = DAT_0073c4e0;
+            }
+            Vec3 v;
+            v.x = 0;
+            v.y = g;
+            v.z = 0;
+            ptr->sub_006C82C0(&v);
+        }
+    }
+    sub_004D6A80(original);
 }
 

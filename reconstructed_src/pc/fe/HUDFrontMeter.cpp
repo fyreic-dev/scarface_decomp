@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDFrontMeter.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDFrontMeter.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 8 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -372,6 +370,97 @@ void Class_005C70D0::sub_005C70D0(int a1, Arg_005C70D0* a2)
         return;
     }
     sub_005C6480(a1, a2);
+}
+
+// ============================================================================
+// [VERIFIED] HUDFrontMeter::vfunc_60 (0x005C7140, 249 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Passes the input or zero to one of two methods, marks state changed, updates an optional object, and invokes threshold-dependent actions.
+// ============================================================================
+// bin: pc
+// va: 0x005C7140
+// what: Passes the input or zero to one of two methods, marks state changed, updates an optional object, and invokes threshold-dependent actions.
+// tool: gemini-4 (high effort)
+// how: read
+
+extern "C" float DAT_0072F994;
+extern "C" float DAT_007495EC;
+extern "C" char DAT_00754298[];
+extern "C" char DAT_00754288[];
+extern "C" char DAT_0075427C[];
+extern "C" void __cdecl sub_004A4500(const char*);
+extern "C" bool __cdecl IsNonEmptyNonExcludedName(const char*);
+namespace Con { const char* __cdecl evaluate(const char*, int, int, int, int); }
+
+struct VT {
+    virtual void v0();
+    virtual void v1(int);
+    virtual void v2(int);
+    virtual float v3();
+    virtual void v4();
+    virtual float v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32(int);
+};
+
+class Class_005C7140 {
+public:
+    void sub_005C7140(float f, bool b);
+    char m_pad00[0x60];
+    unsigned char m_60;
+    char m_pad61[0x7];
+    VT* m_68;
+    char m_pad6C[0x4];
+    VT* m_70;
+};
+
+void Class_005C7140::sub_005C7140(float f, bool b)
+{
+    VT* O = m_70;
+    if (f >= DAT_0072F994) {
+        if (O) O->v32(0xff);
+        int bits = *(int*)&f;
+        if (b) m_68->v2(bits); else m_68->v1(bits);
+        m_60 |= 1;
+        if (m_68->v3() > DAT_0072F994) {
+            float s = m_68->v3() / m_68->v5();
+            if (s <= DAT_007495EC) {
+                const char* nm = Con::evaluate(DAT_00754298, 0, 0, 0, -1);
+                if (IsNonEmptyNonExcludedName(nm))
+                    sub_004A4500(DAT_00754288);
+            }
+        }
+    } else {
+        if (O) O->v32(0x78);
+        if (b) m_68->v2(0); else m_68->v1(0);
+        m_60 |= 1;
+        sub_004A4500(DAT_0075427C);
+    }
 }
 
 // ============================================================================

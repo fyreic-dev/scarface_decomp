@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/VehicleSpawnObject.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/VehicleSpawnObject.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 10 functions matched (90.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 10 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -172,6 +170,63 @@ void VehicleSpawnObject::vfunc_13() {
             *ptr = sub_007027CC(sub_004447B0(*ptr), 0, (int)DAT_007B8C70, (int)DAT_007BF710, 0);
         }
     }
+}
+
+// ============================================================================
+// [VERIFIED] VehicleSpawnObject::vfunc_49 (0x00604D60, 656 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Selects an object and point, rejects nearby occupied points or excessive target distance, and publishes accepted selection identifiers.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00604D60.cpp --va 0x00604D60 --bin pc --match sub_00604D60@Actor
+// bin: pc
+// what: Selects an object and point, rejects nearby occupied points or excessive target distance, and publishes accepted selection identifiers.
+// va: 0x00604D60
+// tool: gpt-6-luna
+// how: read
+
+extern "C" {
+extern const char DAT_0075D0F4[],DAT_0075D0E4[];
+unsigned sub_00401330(unsigned,unsigned);
+int sub_006DC190(const char*,int) throw(...);
+}
+struct V { float x,y,z; V(){} V(float a,float b,float c):x(a),y(b),z(c){} V operator-(const V&b)const {return V(x-b.x,y-b.y,z-b.z);} float length2()const {return x*x+y*y+z*z;} };
+struct Obj { char pad[16]; int id; int sub_0051EC70(); int sub_0051ECA0(int); V* sub_0051EF50(int,int); };
+struct Manager { bool sub_004EBD10(V*,float,int); };
+extern "C" Manager *DAT_00822AF8;
+template<class T> struct Vec { T* begin,*end; unsigned size()const{return end-begin;} T& operator[](unsigned i){return begin[i];} };
+struct Actor {
+ virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11(); virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15(); virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19(); virtual void f20(); virtual void f21(); virtual void f22(); virtual void f23(); virtual void f24(); virtual void f25(); virtual void f26(); virtual void f27(); virtual void f28(); virtual bool send(const V&); char p04[96]; V position; char p70[108]; float radius; char pe0[280]; Vec<Obj*> objects; char p200[8]; int selected,requested,point;
+ void sub_00445090(int,int,int);
+ void sub_00604D60(const V*);
+};
+void Actor::sub_00604D60(const V *target) {
+ if(objects.size()>0) {
+  if(selected<0) {
+   selected=sub_00401330(0,objects.size()-1);
+   Obj *obj=objects[selected];
+   int chosen=requested;
+   if(chosen<0) { int max=obj->sub_0051ECA0(obj->sub_0051EC70()); chosen=(int)sub_00401330(0,(unsigned)(max+0xffffffffu)); }
+   point=chosen;
+   V *p=obj->sub_0051EF50(obj->sub_0051EC70(),chosen);
+   if(!DAT_00822AF8->sub_004EBD10(p,50.0f,1) && !DAT_00822AF8->sub_004EBD10(p,100.0f,0)) { typedef bool (__fastcall *SendFn)(Actor*, void**, const V*); void **vt=*(void***)this; ((SendFn)vt[29])(this,vt,p); }
+   else {selected=-1;point=-1;}
+   if(radius>0) {
+    float distance=(*target-position).length2();
+    float bound=radius+100.0f;
+    if(distance>bound*bound) {selected=-1;point=-1;}
+   }
+   if(selected>=0) {
+    static int DAT_0082C040=sub_006DC190(DAT_0075D0F4,0);
+    static int DAT_0082C03C=sub_006DC190(DAT_0075D0E4,0);
+    sub_00445090(DAT_0082C040,0,objects[*(volatile int*)&selected]->id);
+    sub_00445090(DAT_0082C03C,0,*(volatile int*)&point);
+   }
+  } else if(radius>0) {
+   V d=*target-position;
+   float bound=radius+100.0f;
+   if(d.length2() > (radius+100.0f)*(radius+100.0f)) {selected=-1;point=-1;}
+  }
+ }
 }
 
 // ============================================================================

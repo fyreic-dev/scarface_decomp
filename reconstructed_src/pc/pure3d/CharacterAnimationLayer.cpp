@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/CharacterAnimationLayer.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/CharacterAnimationLayer.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 9 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -388,6 +386,52 @@ extern "C" int __fastcall sub_0066BEB0(char* value, int unused, int obj, int obj
     *(int*)obj = ((VObject*)ptr)->Unk_1B();
     *(float*)obj2 = (float)((VObject2*)ptr)->Unk_0F();
     return obj2;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::CharacterAnimationLayer::vfunc_10 (0x0066C4F0, 331 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates the receiver's main value and per-record group weights under separate flags, using the input or values mapped from the target group.
+// ============================================================================
+// bin: pc
+// va: 0x0066C4F0
+// what: Updates the receiver's main value and per-record group weights under separate flags, using the input or values mapped from the target group.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Out;
+struct Group{double sub_0066E0F0(int,int,int);bool sub_0066E030(float,int,Out*,int*);};
+struct Rec{int a,id;char rest[16];};
+struct Source{char pad[0x40];Rec*begin;Rec*end;};
+struct Header{char pad[8];Source*source;};
+struct Receiver{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void set(float);virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual int value();Header* sub_004434E0();Group* sub_0066CDB0(int);void sub_0066CC40(int,float,int);};
+struct Out{int a;float fallback;};
+extern "C" bool __stdcall sub_0066E030(float,int,Out*,int*);
+struct Self{char pad[0x28];Receiver receiver;char rest[0x100-0x2c];bool f100,f101;float sub_0066BF20(Group*,float,int);void sub_0066C4F0(Group*,float);};
+void Self::sub_0066C4F0(Group* target,float input){
+if(f100){
+Receiver* r=&receiver;
+int v=r->value();
+float weight=sub_0066BF20(target,input,v);
+r->set(weight);
+}
+if(f101){
+int index=0;
+Source*source=receiver.sub_004434E0()->source;
+Receiver*r=&receiver;
+Group*g=r->sub_0066CDB0(0);
+while(g){
+unsigned n=source->end-source->begin;
+for(unsigned j=0;j<n;++j){
+Rec* rec=source->begin+j;
+int id=rec->id;float weight;
+if(target==g)weight=input;
+else{Out out;int b;out.fallback=0.0f;weight=target->sub_0066E030(input,id,&out,&b)?g->sub_0066E0F0(out.a,b,id):out.fallback;}
+r->sub_0066CC40(rec->id,weight,index);
+}
+g=r->sub_0066CDB0(++index);
+}
+}
 }
 
 // ============================================================================

@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BoatAITask_CallForBoat.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BoatAITask_CallForBoat.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -154,6 +152,48 @@ void BoatAITask_CallForBoat::vfunc_31() {
         ptr->unk74 = false;
     }
     sub_0054B140();
+}
+
+// ============================================================================
+// [VERIFIED] BoatAITask_CallForBoat::vfunc_33 (0x0054B1D0, 358 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: While enabled, sets a horizontal destination and direction at speed 35 when beyond a target radius, or sets speed to zero.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0054B1D0.cpp --va 0x0054B1D0 --bin pc --match sub_0054B1D0@Self
+// bin: pc
+// what: While enabled, sets a horizontal destination and direction at speed 35 when beyond a target radius, or sets speed to zero.
+// va: 0x0054B1D0
+// tool: claude-haiku
+// how: read
+
+struct Vec2{float x,z;Vec2(){}Vec2(const float& a,const float& b):x(a),z(b){}};
+struct Vec3{float x,y,z;Vec3(){}Vec3(float a,float b,float c):x(a),y(b),z(c){}Vec3 operator-(const Vec3& v)const{return Vec3(x-v.x,y-v.y,z-v.z);}float sub_006605D0();};
+struct Range{float* sub_004D0B10();};
+struct State{char pad[0x20];int target;char pad24[4];float speed;char p2c[0x30];Vec2 point,dir;char p6c[8];bool set;};
+struct Obj{char pad[0x64];Vec3 pos;bool sub_00572E30();Range* sub_00636740();};
+extern "C" {Obj* __cdecl sub_00443A00(int);extern unsigned char DAT_007CE06D;extern Obj* DAT_00825A78;extern float DAT_007CE010;}
+struct Self{char pad[0x2c];int handle;int p30;Vec2 point,dir;void sub_00438400(int);void sub_0054B1D0(int);};
+void Self::sub_0054B1D0(int arg){
+ State* state=(State*)sub_00443A00(handle);
+ bool moved=false;
+ if(DAT_007CE06D){
+  if(DAT_00825A78->sub_00572E30()){
+   Obj* target=sub_00443A00(state->target);
+   Vec3 d=DAT_00825A78->pos-target->pos;
+   float len=d.sub_006605D0();
+   dir=Vec2(d.x,d.z);
+   float radius=DAT_007CE010+*sub_00443A00(state->target)->sub_00636740()->sub_004D0B10();
+   if(len>radius){
+    register Vec3 p=DAT_00825A78->pos;
+    Vec2 scaled(d.x*radius,d.z*radius);
+    point=Vec2(p.x-scaled.x,p.z-scaled.z);
+    state->point=point;state->dir=dir;state->set=true;state->speed=35.0f;
+    moved=true;
+   }
+  }
+  if(!moved) state->speed=0.0f;
+ }
+ sub_00438400(arg);
 }
 
 // ============================================================================

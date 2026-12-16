@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_RunToAssistCorpse.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_RunToAssistCorpse.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -296,6 +296,49 @@ extern "C" int __fastcall sub_00531440(char *value, int unused) {
     int result = (int)self->unk58;
     self->unk5c = ((Unk_00531440_2 *)result)->unk4c;
     return result;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_RunToAssistCorpse::vfunc_48 (0x005314B0, 355 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Builds a composite AI action using a stored point, a list-size-dependent choice, a strengthened condition, and a game-time wait.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005314B0.cpp --va 0x005314B0 --bin pc --match sub_005314B0@Self
+// bin: pc
+// what: Builds a composite AI action using a stored point, a list-size-dependent choice, a strengthened condition, and a game-time wait.
+// va: 0x005314B0
+// tool: floor-recovery
+// how: read
+
+struct Obj{virtual void add();virtual void release();};
+struct Handle;struct Class_004F8050;
+struct Class_004F8050{Obj*p;Class_004F8050(const Class_004F8050&r):p(0){Obj*q=r.p;if(q){q->add();if(p)p->release();}p=q;}~Class_004F8050(){if(p)p->release();}};
+struct Handle{int id;float xyz[3];int callback;void sub_004015D0();Handle(int i):id(i),callback(0){sub_004015D0();}};
+extern "C" Class_004F8050 sub_0052E960(Handle*,void*,float);
+struct Pair{int a;float b;Pair(const Pair&p):a(p.a),b(p.b){}};
+extern "C" Pair sub_005709A0(int,float);
+extern "C" float sub_005709E0();
+extern "C" char DAT_00743330[];
+struct List{int*begin;int*end;unsigned short count;unsigned size(){return end-begin;}};struct Data{int a;char p[40];List list;};
+struct Owner{char p[16];int id;};
+struct Engine{
+int sub_00529840(void*,float,const Pair&);int sub_0052AF50(int,int);
+int sub_0052ABA0(const char*,int);int sub_0052A2E0();
+int sub_00529F10(void*,float,int);int sub_0052A6F0(int,Class_004F8050);
+int sub_005297D0(int,int);int sub_0052A250();int sub_0052AF70(int,int,int);
+int sub_005296A0(int,int,int);
+};
+struct Self{char p[88];Data*d;Owner*sub_0050D6B0();int sub_005314B0(Engine*);};
+int Self::sub_005314B0(Engine*e){
+void*initial=(char*)d+4;
+int first=e->sub_0052AF50(e->sub_00529840(initial,2.0f,sub_005709A0(2,0.8f)),1);
+Class_004F8050 r=sub_0052E960(&Handle(sub_0050D6B0()->id),(char*)d+4,2.0f);
+int choice;
+if(d->list.size()<2)choice=e->sub_0052ABA0(DAT_00743330,0);else choice=e->sub_0052A2E0();
+void*point=(char*)d+4;int mid=e->sub_00529F10(point,sub_005709E0(),choice);
+int second=e->sub_005297D0(first,e->sub_0052A6F0(mid,r));
+int third=e->sub_0052AF70(0,2000,e->sub_0052A250());
+return e->sub_005296A0(second,third,2);
 }
 
 // ============================================================================

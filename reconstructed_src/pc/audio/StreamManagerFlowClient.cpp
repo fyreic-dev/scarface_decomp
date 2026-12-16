@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/StreamManagerFlowClient.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/StreamManagerFlowClient.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -117,6 +115,120 @@ void Class_004B5E60::sub_004B5E60(int a1,int a2,int a3){
 sub_005E1BB0(13);
 body(a1,a2);
 sub_005E1BB0();
+}
+
+// ============================================================================
+// [VERIFIED] StreamManagerFlowClient::vfunc_03 (0x004B5EE0, 413 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances pending work according to request and state flags, polls callbacks, and returns a code indicating the next action.
+// ============================================================================
+// bin: pc
+// va: 0x004B5EE0
+// what: Advances pending work according to request and state flags, polls callbacks, and returns a code indicating the next action.
+// tool: gpt-6-astra
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004B5EE0.cpp --va 0x004B5EE0 --bin pc --match '?sub_004B5EE0@Mgr@@QAEHPAXH@Z'
+
+struct Range { int* b; int* e; };
+
+struct Obj {
+    void sub_004B4630();
+    bool sub_004B8A00();
+};
+
+struct Mgr {
+    int sub_004B5EE0(void* a1, int a2);
+};
+
+extern "C" {
+void sub_005E1BB0(...);
+void sub_004B56F0(void);
+bool sub_004B4D90(void);
+void sub_004B5850(void);
+void sub_004B5920(void);
+void sub_004B5BD0(void* a);
+bool sub_004B5AB0(void* a);
+void sub_004B4E00(void);
+void sub_0047F310(float);
+bool sub_004B4B70(void);
+
+extern int DAT_0081d634;
+extern Range* DAT_0081d5f0;
+extern char* DAT_0080ac04;
+extern char* DAT_008234f4;
+extern Obj* DAT_0081d5ec;
+}
+
+int Mgr::sub_004B5EE0(void* a1, int a2) {
+    sub_005E1BB0(0xd);
+    int st = *(int*)(DAT_0080ac04 + 0x48);
+    if (st & 0x80000000u) {
+        if (DAT_0081d634 == 0) {
+            sub_004B56F0();
+            DAT_0081d634 += 1;
+        }
+        if (DAT_0081d634 == 1) {
+            if (sub_004B4D90()) {
+                sub_005E1BB0();
+                return 1;
+            }
+        }
+        sub_004B5850();
+        sub_004B5920();
+        Range* r = DAT_0081d5f0;
+        int* p = r->b;
+        int* e = r->e;
+        for (; p != e; ++p)
+            ((Obj*)*p)->sub_004B4630();
+        sub_004B5BD0(a1);
+        sub_005E1BB0();
+        return 2;
+    }
+    if (a2 & 0x80) {
+        sub_005E1BB0();
+        return 1;
+    }
+    if (st & 0x80) {
+        if (!sub_004B5AB0(a1)) {
+            sub_005E1BB0();
+            return 2;
+        }
+        sub_005E1BB0();
+        return 1;
+    }
+    if (a2 == 8) {
+        sub_004B5850();
+        sub_004B5920();
+        sub_004B4E00();
+        sub_004B5BD0(a1);
+        if(DAT_0081d5ec){
+            if(DAT_0081d5ec->sub_004B8A00()){
+                if(*(DAT_008234f4+0x90)==0)sub_0047F310(5.0f);
+                sub_005E1BB0();return 1;
+            }
+        }else ((int*)this)[1]++;
+        sub_005E1BB0();return 2;
+    }
+    if (a2 == 0x40 && (st & 0x30)) {
+        if (!sub_004B4B70()) {
+            sub_004B4E00();
+            sub_004B5BD0(a1);
+            sub_005E1BB0();
+            return 2;
+        }
+    }
+    if (!(a2 & 0xb0)) {
+        sub_005E1BB0();
+        return 1;
+    }
+    sub_004B5850();
+    if (a2 != 0x20)
+        sub_004B5920();
+    sub_004B5920();
+    sub_004B4E00();
+    sub_004B5BD0(a1);
+    sub_005E1BB0();
+    return 4;
 }
 
 // ============================================================================

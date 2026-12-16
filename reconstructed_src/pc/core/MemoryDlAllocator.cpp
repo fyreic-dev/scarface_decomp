@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/MemoryDlAllocator.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/MemoryDlAllocator.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 11 functions matched (90.91%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -37,6 +37,78 @@ void MemoryDlAllocator::vfunc_00()
     m_Field3C += 1;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] core::MemoryDlAllocator::vfunc_11 (0x006E0940, 159 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Clears a buffer and its data while preserving the data pointer, optionally initializes processing state and flags, and resets three counters.
+// ============================================================================
+// bin: pc
+// va: 0x006E0940
+// what: Clears a buffer and its data while preserving the data pointer, optionally initializes processing state and flags, and resets three counters.
+// tool: floor-recovery
+// how: read
+
+extern "C" void* __cdecl memset(void*, int, unsigned int);
+extern "C" void __cdecl sub_006E0680(void*);
+extern "C" {static int DAT_0085cd3c;}
+extern "C" {static int DAT_0085cd40;}
+extern "C" {static int DAT_0085cd44;}
+extern "C" {static int DAT_0085cd48;}
+extern "C" {static int DAT_0085cd4c;}
+extern "C" {static int DAT_0085cd50;}
+extern "C" {static int DAT_0085cd54;}
+
+struct Buf {
+  int w0;
+  int data;
+  char rest[0x450 - 8];
+};
+
+struct Self {
+  char p0[0xc];
+  int f0c;
+  int f10;
+  int f14;
+  int f18;
+  int f1c;
+  int f20;
+  Buf* p24;
+  int f28;
+  int f2c;
+  int f30;
+  int f34;
+  char p38[0x44 - 0x38];
+  unsigned char b44;
+  void sub_006E0940();
+};
+
+void Self::sub_006E0940() {
+  f1c = f0c;
+  int d = p24->data;
+  memset(p24, 0, 0x450);
+  p24->data = d;
+  memset((void*)p24->data, 0, f20 * 4);
+  if (b44 != 0) {
+    int v10=f10,v14=f14;
+    Buf* b=p24;
+    DAT_0085cd40=v10;
+    int v34=f34;
+    DAT_0085cd48=v14;
+    int v20=f20;
+    DAT_0085cd4c=(int)&f1c;
+    int v18=f18;
+    DAT_0085cd3c=(int)b;
+    DAT_0085cd44=v18;
+    DAT_0085cd50=v34;
+    DAT_0085cd54=v20;
+    sub_006E0680(b);
+    b->w0 = (b->w0 & 2) | 9;
+  }
+  f28 = 0;
+  f2c = 0;
+  f30 = 0;
 }
 
 // ============================================================================

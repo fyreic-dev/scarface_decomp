@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDHeatMeter.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDHeatMeter.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 11 functions matched (90.91%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -82,6 +82,76 @@ public:
 void HUDHeatMeter::vfunc_29()
 {
     sub_005C6260();
+}
+
+// ============================================================================
+// [VERIFIED] HUDHeatMeter::vfunc_59 (0x005C6C10, 339 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Creates and configures an object, resolves a related object, and allocates a helper using its alpha and fixed range settings.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005C6C10.cpp --va 0x005C6C10 --bin pc --match sub_005C6C10@Owner
+// bin: pc
+// what: Creates and configures an object, resolves a related object, and allocates a helper using its alpha and fixed range settings.
+// va: 0x005C6C10
+// tool: floor-recovery
+// how: read
+
+struct Class_005A2390;
+struct Cfg40 { Class_005A2390* obj;int a;float half;int low,high,alpha;float x,y,z,w; };
+struct Class_005A2390;
+struct Raw { Class_005A2390* Class_005A2390(); };
+struct Class_005A2390 {
+ Class_005A2390();
+ char pad[32];
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8();
+    virtual void f9(int a);
+    virtual void f10(int a);
+    virtual void f11(int a, int b, int c);
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38();
+    virtual void f39(void* b);
+};
+struct Class_005DAF90 { char bytes[64];Class_005DAF90(Cfg40); };
+extern "C" void* __cdecl OperatorNew(unsigned int n);
+extern "C" void __cdecl OperatorDelete(void* p);
+extern "C" char DAT_007BD914;
+extern char DAT_007B8C70;
+int __cdecl sub_00438F20(int a);
+Class_005A2390* __cdecl sub_007027CC(void* a, int b, char* c, char* d, int e);
+struct Owner {
+    char pad[0x68];
+    Class_005A2390* o68;
+    int i6c;
+    char pad2[0x18];
+    int i88;
+    int i8c;
+    int i90;
+    int i94;
+    Class_005A2390* p98;
+    void* p9c;
+    void sub_005C6C10();
+};
+
+inline void* operator new(unsigned n){return OperatorNew(n);}
+inline void operator delete(void* p){OperatorDelete(p);}
+void Owner::sub_005C6C10() {
+ Class_005A2390* p=new Class_005A2390;
+ p->f9(i6c);p->f10(i88);p->f11(i8c,i90,i94);
+ o68=p;
+ p98=sub_007027CC((void*)sub_00438F20(i6c),0,&DAT_007B8C70,&DAT_007BD914,0);
+ Cfg40 cfg;cfg.a=0;
+ unsigned char alpha;
+ p98->f39(&alpha);
+ cfg.obj=p98;cfg.half=.5f;cfg.low=alpha-50;cfg.high=255;cfg.alpha=alpha;
+ cfg.x=0;cfg.y=0;cfg.z=0;cfg.w=1;
+ p9c=new Class_005DAF90(cfg);
 }
 
 // ============================================================================

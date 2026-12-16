@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/WakePrimitive.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/WakePrimitive.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -24,6 +22,49 @@
 int __cdecl sub_0047AAA0()
 {
     return 0x80000;
+}
+
+// ============================================================================
+// [VERIFIED] renderer::WakePrimitive::vfunc_08 (0x0047AB90, 372 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Renders 156 indexed triangles at a shared height with per-vertex alpha and texture coordinates when enabled and a resource is present.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0047AB90.cpp --va 0x0047AB90 --bin pc --match sub_0047AB90@Self
+// bin: pc
+// what: Renders 156 indexed triangles at a shared height with per-vertex alpha and texture coordinates when enabled and a resource is present.
+// va: 0x0047AB90
+// tool: floor-recovery
+// how: read
+
+struct UV {float u,v;};
+struct Vec {float x,y,z;Vec(float a,float b,float c):x(a),y(b),z(c){} void set(float a,float b,float c){x=a;y=b;z=c;}};
+struct Stream {
+virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();
+virtual void emit(const Vec*,unsigned,const UV*);
+};
+struct Renderer {
+virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();
+virtual Stream* begin(void*,int,int,int,int);
+virtual void end(Stream*);
+};
+extern "C" Renderer* DAT_00831684;
+inline Stream* begin(void* obj){return DAT_00831684->begin(obj,0,0x2021,0x1d4,0);}
+struct Res {char pad[12];void* obj;};
+struct Self {
+char pad[0x498];float x[120],z[120];unsigned char alpha[120];UV uv[120];unsigned char idx[468];Res* res;char pade68[0x24];float y;unsigned char flags;
+void sub_0047AB90();
+};
+void Self::sub_0047AB90(){
+if(!(flags&2)||!res)return;
+Stream* s=begin(res->obj);
+for(int t=0;t<156;++t){
+unsigned i=idx[t*3],j=idx[t*3+1],k=idx[t*3+2];
+unsigned ci=(unsigned(alpha[i])<<24)|0xffffff,cj=(unsigned(alpha[j])<<24)|0xffffff,ck=(unsigned(alpha[k])<<24)|0xffffff;
+Vec v(x[i],y,z[i]);s->emit(&v,ci,&uv[i]);
+v.set(x[j],y,z[j]);s->emit(&v,cj,&uv[j]);
+v.set(x[k],y,z[k]);s->emit(&v,ck,&uv[k]);
+}
+DAT_00831684->end(s);
 }
 
 // ============================================================================

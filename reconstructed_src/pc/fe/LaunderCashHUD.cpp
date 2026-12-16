@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/LaunderCashHUD.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/LaunderCashHUD.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 8 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -572,6 +570,130 @@ bool Obj_005A4D90::sub_005A4D90(int a1, int a2, int a3) {
   void* p2 = this != 0 ? (void*)((char*)this + 0x64) : (void*)0;
   Res_005A4D90* r2 = (Res_005A4D90*)((void*(__stdcall*)(int, void*))sub_00430570)(0xdd, p2);
   r2->sub_004309D0();
+  return false;
+}
+
+// ============================================================================
+// [VERIFIED] LaunderCashHUD::vfunc_44 (0x005A4E00, 442 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Initializes HUD state and controls, conditionally removes manager entries, and displays a message according to settings and status checks.
+// ============================================================================
+// bin: pc
+// va: 0x005A4E00
+// what: Initializes HUD state and controls, conditionally removes manager entries, and displays a message according to settings and status checks.
+// tool: gpt-6.2-sol
+// how: read
+
+extern "C" float DAT_0072F994;
+extern "C" char DAT_0074E01C[];
+extern "C" char DAT_0074E0DC[];
+extern "C" char DAT_0074C928[];
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_0074E0CC[];
+extern "C" char DAT_0073E32C[];
+extern "C" char DAT_0073940C[];
+extern "C" char DAT_0074E078[];
+extern "C" char DAT_0074E0B4[];
+extern "C" char DAT_0073D620[];
+struct VObj;
+extern "C" VObj* DAT_00827508;
+
+extern "C" __declspec(dllimport) int __cdecl _strcmpi(const char* a, const char* b);
+extern "C" void* __cdecl sub_00438F20(const char* s);
+extern "C" void* __cdecl sub_0043CE20(int size, int tag);
+extern "C" void* __stdcall sub_00430570(int a, int b);
+extern "C" void* __cdecl sub_005D9BA0();
+extern "C" const char* __cdecl sub_004922D0(const char* s, int a, int b, int c, int d);
+extern "C" void* __stdcall sub_00484EA0(int a);
+
+struct VObj {
+  virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
+  virtual void f4(int a);
+  virtual void f5(); virtual void f6();
+  virtual void f7(const char* a, const char* b, const char* c);
+  virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11();
+  virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15(); virtual void f16();
+  virtual void f17(int a);
+  virtual void f18(); virtual void f19(); virtual void f20(); virtual void f21(); virtual void f22();
+  virtual void f23(); virtual void f24(); virtual void f25(); virtual void f26(); virtual void f27();
+  virtual void f28(); virtual void f29(); virtual void f30(); virtual void f31(); virtual void f32();
+  virtual void f33(); virtual void f34(); virtual void f35(); virtual void f36(); virtual void f37();
+  virtual void f38();
+  virtual void f39(const char* a, int b, int c);
+  void* sub_005A6CE0();
+  void sub_005A3D90(void* a, int b);
+  void sub_005A6BF0(int a);
+  void* sub_00430580();
+  void sub_005A5940(int a);
+  bool sub_00485140();
+};
+
+struct HUDElement2 {
+  bool ActivateElement(void* arg);
+};
+
+struct Class_005A4E00 : HUDElement2 {
+  char pad0[0x68];
+  VObj* p68;
+  VObj* p6c;
+  VObj* p70;
+  VObj* p74;
+  VObj* p78;
+  VObj* p7c;
+  char pad80[8];
+  float f88;
+  unsigned char b8c;
+  char pad8d[3];
+  int i90;
+  int i94;
+
+  bool sub_005A4E00(void* arg);
+};
+
+bool Class_005A4E00::sub_005A4E00(void* arg) {
+  if (ActivateElement(arg)) return true;
+  if (f88 < DAT_0072F994) {
+    void* o = sub_00438F20(DAT_0074E01C);
+    ((VObj*)this)->sub_005A3D90(o, 0);
+    i94 = 3;
+    b8c = 1;
+  } else {
+    if (p70 == 0) {
+      void* o = sub_0043CE20(0x60, 0x17);
+      VObj* setting = (VObj*)(o ? ((VObj*)o)->sub_005A6CE0() : 0);
+      p70 = setting;
+      setting->f7(DAT_0074E0DC, DAT_0074C928, DAT_0072FC64);
+    }
+    p74->f17(0);
+    p78->f17(0);
+    p7c->f17(0);
+    p68->f17(0);
+    p6c->f17(0);
+    if (p70) {
+      p70->sub_005A6BF0(0);
+      void* a = sub_00430570(0xd, 0);
+      int id = (int)((VObj*)a)->sub_00430580();
+      p70->f4(id);
+    }
+    i94 = 0;
+    b8c = 0;
+    i90 = 0;
+    if (!(((unsigned char*)sub_005D9BA0())[0x60] & 8)) {
+      sub_004922D0(DAT_0073940C, 0, 0, 0, -1);
+    }
+  }
+  VObj* o2 = (VObj*)sub_00438F20(DAT_0074E0CC);
+  if (_strcmpi(sub_004922D0(DAT_0073E32C, 0, 0, 0, -1), DAT_0074E078) != 0) {
+    VObj* manager = DAT_00827508;
+    manager->sub_005A5940(0xf);
+    manager->sub_005A5940(0x10);
+    void* q = sub_00484EA0(2);
+    if (((VObj*)q)->sub_00485140()) {
+      o2->f39(DAT_0074E0B4, 0, 0);
+      return false;
+    }
+  }
+  o2->f39(DAT_0073D620, 0, 0);
   return false;
 }
 

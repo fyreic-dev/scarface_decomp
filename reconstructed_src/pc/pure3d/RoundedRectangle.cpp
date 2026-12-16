@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/RoundedRectangle.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/RoundedRectangle.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 4 functions matched (50.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -51,6 +51,43 @@ void Cls::sub_006A3E90() {
     }
     v12();
     if (DAT_00859CA0 != 0) ((Q*)DAT_00831684)->v33(m3c);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::frontend::RoundedRectangle::vfunc_08 (0x006A3F00, 311 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets a position from summed coordinates, creates or updates a table entry using object flags and bytes, and calls renderer state methods.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006A3F00.cpp --va 0x006A3F00 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_006A3F00@8
+// bin: pc
+// what: Sets a position from summed coordinates, creates or updates a table entry using object flags and bytes, and calls renderer state methods.
+// va: 0x006A3F00
+// tool: floor-recovery
+// how: read
+
+struct Self;
+union Byte { unsigned char value; int word; }; inline int makeByte(unsigned char v){Byte b;b.value=v;return b.word;}
+struct Text { int sub_00679E90(int,bool,Self*,unsigned,int); void sub_0067A010(int,int,bool,unsigned,int); };
+struct Provider { Text* sub_00678D50(); };
+struct Renderer { virtual void f0(int); virtual void f1(int); virtual void f2(int); virtual void f3(int); virtual void f4(int); virtual void f5(int); virtual void f6(int); virtual void f7(int); virtual void f8(int); virtual void f9(int); virtual void f10(int); virtual void f11(int); virtual void f12(int); virtual void f13(int); virtual void f14(int); virtual void f15(int); virtual void f16(int); virtual void f17(int); virtual void f18(int); };
+struct Manager { Renderer* renderer; void sub_00683E00(float,float,float); };
+struct Self {
+char p[0x11]; unsigned char first,second; char q[0x19]; unsigned flags; signed id:24; unsigned reserved:8;
+float sub_00673700(); float sub_006736E0(); float sub_00673710(); float sub_006736F0(); bool sub_006A3050();
+};
+extern "C" { extern Manager* DAT_00831688; Provider* __cdecl sub_00678E30();
+void __fastcall sub_006A3F00(Self* s,int) {
+float a=s->sub_00673700(); float x=s->sub_006736E0()+a;
+float b=s->sub_00673710(); float y=s->sub_006736F0()+b;
+DAT_00831688->renderer->f17(0); DAT_00831688->renderer->f15(0);
+DAT_00831688->sub_00683E00(x,y,0);
+if(s->id==-1) {
+s->id=sub_00678E30()->sub_00678D50()->sub_00679E90(makeByte(s->first),s->sub_006A3050() && (s->flags&0x40),s,s->second,1);
+} else {
+sub_00678E30()->sub_00678D50()->sub_0067A010(makeByte(s->first),s->id,s->sub_006A3050() && (s->flags&0x40),s->second,1);
+}
+DAT_00831688->renderer->f18(0);
+}
 }
 
 // ============================================================================

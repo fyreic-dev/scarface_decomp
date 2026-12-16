@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PokerHUD.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PokerHUD.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -145,6 +145,164 @@ void Class_005BE4D0::sub_005BE4D0() {
         break;
     }
     }
+}
+
+// ============================================================================
+// [VERIFIED] PokerHUD::vfunc_29 (0x005BECC0, 782 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Initializes interface controls, hides and positions elements, clears slot flags and values, sets a duration, and resets the display state.
+// ============================================================================
+// bin: pc
+// va: 0x005BECC0
+// what: Initializes interface controls, hides and positions elements, clears slot flags and values, sets a duration, and resets the display state.
+// tool: gpt-6.2-sol
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_005BECC0.cpp --va 0x005BECC0 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+
+extern "C" {
+extern char DAT_0075240C[];
+extern char DAT_0074CAF8[];
+extern char DAT_007523FC[];
+extern char DAT_007523F0[];
+extern char DAT_0073DDFC[];
+extern char DAT_0072FC64[];
+extern char DAT_0074C928[];
+extern char DAT_007523E0[];
+extern char DAT_007523D0[];
+extern char DAT_007523BC[];
+extern char DAT_007523A8[];
+extern char DAT_00752394[];
+extern char DAT_00752288[];
+extern char DAT_00752388[];
+extern char DAT_00752378[];
+extern char DAT_0075236C[];
+extern char DAT_00752360[];
+extern char DAT_00752350[];
+extern char DAT_00752348[];
+extern char DAT_0074CAA4[];
+extern char DAT_0074C934[];
+extern char DAT_00752330[];
+struct UI;
+UI* sub_00438F20(const char*);
+char* sub_004C0D70(const char*,...);
+int sub_0043CC30(const char*);
+void* sub_0043CE20(unsigned,int);
+bool IsNonEmptyNonExcludedName(const char*);
+void sub_0049CD30(int,const void*,int,int);
+}
+namespace Con {const char* evaluate(const char*,int,int,int,int);}
+struct UI {
+virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void set(int);
+virtual void v5();
+virtual void v6();
+virtual void name(const char*,const char*,const char*);
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void show(int);
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual void v24();
+virtual void v25();
+virtual void v26();
+virtual void v27();
+virtual void v28();
+virtual void v29();
+virtual void v30();
+virtual void v31();
+virtual void v32();
+virtual void pos(short,short);
+ UI* sub_005A6CE0();
+};
+struct FloatUI {
+ virtual void a0();virtual void a1();virtual void a2();virtual void a3();virtual void value(float);
+};
+struct Key {int x,y;Key* sub_0043FEE0(const char*);};
+struct Owner {
+ char p00[0x28];
+ UI *root,*panel,*other,*item,*small[9],*labels[5],*title,*text,*button;
+ FloatUI scalar;
+ char p80[0x20];UI *extraA,*extraB,*icons[5],*states[5],*controlA,*controlB;
+ char pd8[9];char used[5],extra[5],peb;
+ int id;char pf0[8];int valueA,valueB;char p100[0x24];int values[5];
+ void sub_005AF720();
+ void sub_005BE6D0(int);
+ void sub_005BECC0();
+};
+#define F(o,T) (*(T*)((char*)this+(o)))
+void Owner::sub_005BECC0(){
+ sub_005AF720();
+ root=sub_00438F20(DAT_0075240C);
+ root->show(1);
+ panel=sub_00438F20(DAT_0074CAF8);
+ other=sub_00438F20(DAT_007523FC);
+ item=sub_00438F20(DAT_007523F0);
+ int heap=sub_0043CC30(DAT_0073DDFC);
+ void* mem=sub_0043CE20(0x60,heap);
+ controlA=mem?((UI*)mem)->sub_005A6CE0():0;
+ controlA->name(DAT_007523E0,DAT_0074C928,DAT_0072FC64);
+ controlA->set(valueA);
+ mem=sub_0043CE20(0x60,heap);
+ controlB=mem?((UI*)mem)->sub_005A6CE0():0;
+ controlB->name(DAT_007523D0,DAT_0074C928,DAT_0072FC64);
+ controlB->set(valueB);
+ int smallIndex=0;
+ UI** dest=small;
+ for(;smallIndex<9;++smallIndex){*dest=sub_00438F20(sub_004C0D70(DAT_007523BC,smallIndex));++dest;}
+ extraA=sub_00438F20(DAT_007523A8);
+ extraB=sub_00438F20(DAT_00752394);
+ int row=0;
+ dest=icons;
+ for(;row<4;++row){
+  for(int j=0;j<13;++j){
+   *dest=sub_00438F20(sub_004C0D70(DAT_00752288,row,j+1));
+   (*dest)->show(0);
+  }
+ }
+ for(int i=1;i-1<5;++i){
+  *dest=sub_00438F20(sub_004C0D70(DAT_00752388,i));
+  (*dest)->pos(95*i-57,95);
+  (*dest)->show(0);
+  dest[5]=sub_00438F20(sub_004C0D70(DAT_00752378,i));
+  dest[-19]=sub_00438F20(sub_004C0D70(DAT_0075236C,i));
+  ++dest;
+  used[i-1]=0;
+ }
+ struct Cursor {char* flags; int index; UI** label;};
+ Cursor cursor = {extra,1,labels};
+ for(int remaining=5;remaining;--remaining){
+  cursor.label[24]=sub_00438F20(sub_004C0D70(DAT_00752378,cursor.index));
+  *cursor.label=sub_00438F20(sub_004C0D70(DAT_0075236C,cursor.index));
+  cursor.flags[-5]=0;
+  *cursor.flags=0;
+  *(int*)((char*)cursor.label+0xc8)=0;
+  ++cursor.label;
+  ++cursor.index;
+  ++cursor.flags;
+ }
+ title=sub_00438F20(DAT_00752360);
+ text=sub_00438F20(DAT_00752350);
+ button=sub_00438F20(DAT_00752348);
+ {Key key;key.sub_0043FEE0(DAT_0074CAA4);sub_0049CD30(id,&key,0,0);}
+ int duration=5000;
+ if(IsNonEmptyNonExcludedName(Con::evaluate(DAT_0074C934,0,0,0,-1)))duration=50000;
+ scalar.value((float)duration);
+ Con::evaluate(DAT_00752330,0,0,0,-1);
+ sub_005BE6D0(0);
 }
 
 // ============================================================================

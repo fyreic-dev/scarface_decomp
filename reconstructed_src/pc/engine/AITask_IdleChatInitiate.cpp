@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_IdleChatInitiate.cpp (13 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_IdleChatInitiate.cpp (14 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13 of 14 functions matched (92.86%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 14 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -683,6 +681,115 @@ public:
 int AITask_IdleChatInitiate::vfunc_62()
 {
     return 1500;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_IdleChatInitiate::vfunc_48 (0x00533B50, 328 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns a composite built from a virtual name and parameters, two other action results, the handle's cached position, and value 15000.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00533B50.cpp --va 0x00533B50 --bin pc --match sub_00533B50@Self
+// bin: pc
+// what: Returns a composite built from a virtual name and parameters, two other action results, the handle's cached position, and value 15000.
+// va: 0x00533B50
+// tool: floor-recovery
+// how: read
+
+struct Class_006EBBD0 {
+ char data[12];
+ void sub_006EB7A0(const char*,int);void sub_006EBBD0();void sub_006EB9D0(const Class_006EBBD0&);
+ Class_006EBBD0(const char* s,int n){sub_006EB7A0(s,n);}~Class_006EBBD0(){sub_006EBBD0();}
+};
+struct Class_0041A5A0 {
+ Class_006EBBD0 a;int count;Class_006EBBD0 b;int f1c,f20,f24,f28;
+ Class_0041A5A0();
+};
+struct Vec{float x,y,z;};
+struct Manager;
+struct Pos{int handle;Vec pos;int callback;void sub_004015D0();Pos(int h){handle=h;callback=0;sub_004015D0();} int apply(Manager*,int) const;};
+struct Manager {
+ int sub_0052B120(int,const Class_0041A5A0*,int,int,int);
+ int sub_00529BE0(int);int sub_005296A0(int,int,int);int sub_00529590(int,int);
+ int sub_00529F10(const Vec*,float);int sub_00529FB0(int,int);
+};
+extern "C" float __stdcall sub_005709E0(int);
+inline int Pos::apply(Manager* m,int r)const { int p=m->sub_00529F10(&pos,sub_005709E0(r));return m->sub_00529FB0(15000,p);}
+struct Self {
+virtual void f0();
+virtual void f1();
+virtual void f2();
+virtual void f3();
+virtual void f4();
+virtual void f5();
+virtual void f6();
+virtual void f7();
+virtual void f8();
+virtual void f9();
+virtual void f10();
+virtual void f11();
+virtual void f12();
+virtual void f13();
+virtual void f14();
+virtual void f15();
+virtual void f16();
+virtual void f17();
+virtual void f18();
+virtual void f19();
+virtual void f20();
+virtual void f21();
+virtual void f22();
+virtual void f23();
+virtual void f24();
+virtual void f25();
+virtual void f26();
+virtual void f27();
+virtual void f28();
+virtual void f29();
+virtual void f30();
+virtual void f31();
+virtual void f32();
+virtual void f33();
+virtual void f34();
+virtual void f35();
+virtual void f36();
+virtual void f37();
+virtual void f38();
+virtual void f39();
+virtual void f40();
+virtual void f41();
+virtual void f42();
+virtual void f43();
+virtual void f44();
+virtual void f45();
+virtual void f46();
+virtual void f47();
+virtual void f48();
+virtual void f49();
+virtual void f50();
+virtual void f51();
+virtual void f52();
+virtual void f53();
+virtual void f54();
+virtual void f55();
+virtual void f56();
+virtual void f57();
+virtual void f58();
+virtual const char* name();
+virtual int a();
+virtual int b();
+virtual int c();
+ char pad4[84];int handle;
+ int sub_00533730(Manager*,int);int sub_00533B50(Manager*);
+};
+int Self::sub_00533B50(Manager* m){
+ int h=handle;
+ Class_0041A5A0 info;
+ info.a.sub_006EB9D0(Class_006EBBD0(name(),1));
+ info.count=0;info.f28=1;
+ int x=m->sub_0052B120(h,&info,a(),b(),0);
+ int y=m->sub_00529BE0(c());
+ int r=m->sub_00529590(x,m->sub_005296A0(y,sub_00533730(m,h),2));
+ return Pos(h).apply(m,r);
 }
 
 // ============================================================================

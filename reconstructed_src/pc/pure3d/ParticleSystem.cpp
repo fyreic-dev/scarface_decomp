@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ParticleSystem.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ParticleSystem.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 9 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -284,6 +282,115 @@ extern "C" int __fastcall sub_0067D990(char* value, int unused, int value2)
     value2 = value3;
     return (int)((C_00683630*)(int)value)->sub_00683630((unsigned int)value2);
     return result;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::ParticleSystem::vfunc_10 (0x0067D9B0, 302 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Processes entries by notifying them with optional value remapping, or invokes a callback for each entry with its matrix.
+// ============================================================================
+// bin: pc
+// va: 0x0067D9B0
+// what: Processes entries by notifying them with optional value remapping, or invokes a callback for each entry with its matrix.
+// tool: gpt-6.2-sol
+// how: read
+
+struct Obj {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual unsigned v4(unsigned);
+    virtual unsigned v5(unsigned);
+    virtual void v6();
+    virtual void v7();
+    virtual void v8(void*,unsigned,void*,unsigned);
+    virtual unsigned v9();
+    virtual void v10(unsigned);
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18(int);
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25(int,void*);
+    virtual void v26();
+    virtual void v27();
+    virtual void v28(void*);
+};
+extern "C" Obj** DAT_00831688;
+extern "C" void _ReadWriteBarrier();
+struct Ent {
+    Obj* item;
+    char pad[12];
+    void sub_00683340();
+};
+union Output {Obj* callback;void** table;};
+struct Self {
+    char pad[0xc];
+    Obj* values;
+    char pad10[0x34];
+    Ent* begin;
+    Ent* end;
+    char pad4C[0xc];
+    char matrix[0x40];
+    Obj* parent;
+    void sub_0067D9B0(Output,unsigned);
+};
+void Self::sub_0067D9B0(Output out,unsigned count)
+{
+    (*DAT_00831688)->v25(0,matrix);
+    if(parent)parent->v9();
+    if(!out.callback){
+        int bytes=(char*)end-(char*)begin;
+        if(values){
+            unsigned turns=bytes>>4;
+            if(turns) {
+                unsigned offset=0;
+                count=turns;
+                do {
+                    Obj* item=((Ent*)((char*)begin+offset))->item;
+                    item->v10(values->v4(item->v9()));
+                    ((Ent*)((char*)begin+offset))->sub_00683340();
+                    item->v10(values->v5(item->v9()));
+                    offset+=sizeof(Ent);
+                }while(--count);
+            }
+        }else{
+            int turns=bytes>>4;
+            if(turns){
+                unsigned offset=0;
+                unsigned left=turns;
+                do {
+                    ((Ent*)((char*)begin+offset))->sub_00683340();
+                    offset+=sizeof(Ent);
+                }while(--left);
+            }
+        }
+    }else{
+        _ReadWriteBarrier();
+        unsigned n=end-begin;
+        unsigned index=0;
+        if(n){
+            unsigned offset=0;
+            do{
+                char matrixCopy[64];
+                ((Ent*)((char*)begin+offset))->item->v28(matrixCopy);
+                (*(Obj* volatile*)&out.callback)->v8(this,index,matrixCopy,count);
+                ++index;
+                offset+=sizeof(Ent);
+            }while(index<n);
+        }
+    }
+    (*DAT_00831688)->v18(0);
 }
 
 // ============================================================================

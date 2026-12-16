@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ChallengeTony.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ChallengeTony.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 7 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -207,6 +205,89 @@ int Obj::sub_0050E130(){
   }
  }
  return 0;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_ChallengeTony::vfunc_41 (0x0050E230, 618 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets a movement target ahead of the player, then conditionally updates animation and query state with a 5000-tick cooldown.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0050E230.cpp --va 0x0050E230 --bin pc --match sub_0050E230@Owner
+// bin: pc
+// what: Sets a movement target ahead of the player, then conditionally updates animation and query state with a 5000-tick cooldown.
+// va: 0x0050E230
+// tool: floor-recovery
+// how: read
+
+extern "C" char DAT_0073F328[],DAT_0072FC64[],DAT_0073F2F8[],DAT_0073F2EC[],DAT_0073F2E0[];
+struct Vec {
+ float x,y,z;
+ Vec(){} Vec(float a,float b,float c):x(a),y(b),z(c){}
+ Vec(const Vec&r):x(r.x),y(r.y),z(r.z){}
+ Vec operator+(const Vec&r)const{return Vec(x+r.x,y+r.y,z+r.z);}
+};
+struct Pair {int a;float b;Pair* sub_00570980(bool,bool,float);};
+struct Config {Pair pair;float radius;char pad[32];Config* sub_004FA510();Config(){sub_004FA510();}};
+struct Class_005E1BB0 {int v;Class_005E1BB0* sub_00668440(const char*);void sub_005E1BB0();Class_005E1BB0(const char*p){sub_00668440(p);}~Class_005E1BB0(){sub_005E1BB0();}};
+struct Class_0041A6E0 {char pad[44];void sub_0041A6E0();~Class_0041A6E0(){sub_0041A6E0();}};
+struct CharacterObject {
+ char pad[84]; Vec dir;int p60;Vec pos;
+ void sub_00501A30(const Vec&,const Config&);
+ int sub_005723F0(int);unsigned sub_005723B0(int);
+ int sub_00572250();void sub_00574990(int);
+ void PlayAnimation(const Class_005E1BB0&,float,int);
+ void sub_00571F50(const Class_0041A6E0&);
+};
+struct Clock {char pad[40];unsigned now;};
+extern "C" CharacterObject *DAT_00825A78;
+extern "C" Clock* DAT_0080AC04;
+extern "C" CharacterObject* __cdecl sub_00443A00(int);
+int __cdecl sub_004920B0(const char*,int);
+extern "C" const char* __cdecl sub_00491A70(const char*,...);
+extern "C" const char* __cdecl sub_00491F50(const char*);
+extern "C" const char* __cdecl sub_00533460();
+extern "C" Class_0041A6E0 __cdecl sub_0049BA80(const char*);
+struct Owner {
+ char pad[32];int handle;char p24[40];int state;unsigned next;
+ CharacterObject* sub_0050D6C0();
+ const char* sub_00673C00();
+ void sub_0050E230();
+};
+void Owner::sub_0050E230() {
+ CharacterObject* ch=sub_00443A00(handle);
+ CharacterObject* player=DAT_00825A78;
+ CharacterObject* move=sub_0050D6C0();
+ {
+  Vec position=player->pos;
+  Vec sum=position+player->dir;
+  Config conf;
+  Pair pair;
+  pair.sub_00570980(true,false,0.5f);
+  conf.pair=pair;conf.radius=2.0f;
+  move->sub_00501A30(sum,conf);
+ }
+ if(player->sub_005723B0(player->sub_005723F0(25))>0) return;
+ unsigned now=DAT_0080AC04->now;
+ if(now<next)return;
+ static int DAT_008237D4=sub_004920B0(DAT_0073F328,0);
+ if(state==0) {
+  if(ch->sub_00572250()>=DAT_008237D4) {
+   ch->sub_00574990(0);
+   sub_00491A70(DAT_0073F2F8,sub_00673C00()?sub_00673C00():DAT_0072FC64);
+   const char* name=sub_00491F50(DAT_0073F2EC);
+   if(!name||!*name)name=DAT_0073F2E0;
+   Class_005E1BB0 hash(name);
+   ch->PlayAnimation(hash,*(float*)&DAT_008237D4,0);
+  }
+  { Class_0041A6E0 query=sub_0049BA80(sub_00533460());
+  ch->sub_00571F50(query); }
+  state=1;
+ } else if(state==1) {
+  if(ch->sub_00572250()>=DAT_008237D4)ch->sub_00574990(0);
+  { Class_0041A6E0 query=sub_0049BA80(sub_00533460());
+  ch->sub_00571F50(query); }
+ } else return;
+ next=now+5000;
 }
 
 // ============================================================================

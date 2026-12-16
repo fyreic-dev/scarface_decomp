@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AirplaneControlFeedbackTemplate.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AirplaneControlFeedbackTemplate.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -214,5 +212,56 @@ AirplaneControlFeedbackTemplate* AirplaneControlFeedbackTemplate::vfunc_01(int a
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] AirplaneControlFeedbackTemplate::vfunc_31 (0x0062BA10, 179 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When enabled and required queries succeed, creates a helper using the queried value and member pointers and attaches it to the input object.
+// ============================================================================
+// bin: pc
+// va: 0x0062BA10
+// what: When enabled and required queries succeed, creates a helper using the queried value and member pointers and attaches it to the input object.
+// tool: floor-recovery
+// how: read
+
+struct Mid { int sub_004D0880(); };
+struct Obj { void sub_00636590(int); };
+extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
+extern "C" char DAT_007e92d0[];
+extern "C" char DAT_007e92f4[];
+
+class Class_0062B910 {
+public:
+    Class_0062B910(int a, void* b, void* c);
+    int v[4];
+};
+
+class X {
+public:
+    void F(Obj* a1);
+    char pad0[0x4c];
+    int m4c;
+};
+
+void X::F(Obj* a1) {
+    if (a1) {
+        if (m4c) {
+            Mid* p = (Mid*)((char*)a1 + 0x48);
+            if (p) {
+                int edi = p->sub_004D0880();
+                if (edi) {
+                    int t = sub_007027CC((int)a1, 0, (int)DAT_007e92d0, (int)DAT_007e92f4, 0);
+                    if (t) {
+                        char* esi = (char*)t + 0x660;
+                        if (esi) {
+                            Class_0062B910* n = new Class_0062B910(edi, (char*)this + 0x24, esi + 0x40);
+                            a1->sub_00636590((int)n);
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 

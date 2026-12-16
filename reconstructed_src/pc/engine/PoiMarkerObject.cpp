@@ -1,13 +1,59 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/PoiMarkerObject.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/PoiMarkerObject.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] PoiMarkerObject::vfunc_04 (0x005E7300, 283 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Initializes object state, resolves two missing object references, and passes a resource name hash to the first resolved object.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005E7300.cpp --va 0x005E7300 --bin pc --match sub_005E7300@Obj
+// bin: pc
+// what: Initializes object state, resolves two missing object references, and passes a resource name hash to the first resolved object.
+// va: 0x005E7300
+// tool: gemini-4 (high effort)
+// how: read
+
+struct Target {void sub_0060A780(void*);};
+extern "C" Target* __cdecl sub_00443A00(int);
+extern "C" void* __cdecl sub_00443A30(int,int);
+extern "C" void* __cdecl sub_007027CC(void*,int,const void*,const void*,int);
+extern "C" void* __cdecl sub_006DC190(int,int);
+extern "C" char DAT_007b8c70[],DAT_007b8c8c[],DAT_007ba6c8[];
+struct Slot {int id;Target* get()const{return sub_00443A00(id);}void sub_004BF5B0(void*);};
+struct V {float x,y,z;void sub_006607E0();};
+struct Obj {char pad[168];int a;Slot sa;int b;Slot sb;char gap[12];V v;int resource;
+ void sub_004430D0(int);void sub_005E7300(int);
+};
+void Obj::sub_005E7300(int arg){
+ sub_004430D0(arg);
+ if(a!=0){
+  if(sa.get()==0){
+   int id = a;
+   void* base = sub_00443A30(id, 0);
+   sa.sub_004BF5B0(sub_007027CC(base, 0, DAT_007b8c70, DAT_007ba6c8, 0));
+  }
+ }
+ if(b!=0){
+  if(sb.get()==0){
+   int id = b;
+   void* base = sub_00443A30(id, 0);
+   sb.sub_004BF5B0(sub_007027CC(base, 0, DAT_007b8c70, DAT_007b8c8c, 0));
+  }
+  if(b!=0)v.sub_006607E0();
+ }
+ if(resource!=0){
+  if(sa.get()!=0){
+   void* p=sub_006DC190(resource,0);
+   if(sa.get()!=0)sa.get()->sub_0060A780(p);
+  }
+ }
+}
 
 // ============================================================================
 // [VERIFIED] PoiMarkerObject::vfunc_09 (0x005E7420, 263 B)

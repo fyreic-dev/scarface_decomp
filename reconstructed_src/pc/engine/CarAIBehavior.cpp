@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CarAIBehavior.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CarAIBehavior.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 10 functions matched (90.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 10 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -1356,6 +1354,120 @@ public:
 void* CarAIBehavior::vfunc_00()
 {
     return DAT_00824EA8;
+}
+
+// ============================================================================
+// [VERIFIED] CarAIBehavior::vfunc_19 (0x00550970, 1127 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Switches object activation, saves or rebuilds path state, updates position and direction, and resets body motion when reactivating.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00550970.cpp --va 0x00550970 --bin pc --match sub_00550970@Self
+// bin: pc
+// what: Switches object activation, saves or rebuilds path state, updates position and direction, and resets body motion when reactivating.
+// va: 0x00550970
+// tool: floor-recovery
+// how: read
+
+extern "C" {extern int DAT_007CE090;extern float DAT_00746620,DAT_00746234,DAT_00730C8C;
+void sub_0054C0C0(const void*,float);bool sub_004251E0(const void*,float*,int,float);}
+struct Vec{float x,y,z;void scale(const volatile float& s){x=(const volatile float&)x*s;y=(const volatile float&)y*s;z=(const volatile float&)z*s;}void sub_004012A0(Vec*,const Vec*);void sub_00660640();};
+struct Path;
+struct Data{void sub_0044C320(Path*,int,int,int,int);void* sub_00449190(int);};
+struct Elem{Vec v;Data*data;int extra;};
+struct Path{int h;Elem*first;int p8;short count;short pe;char p10[12];int offsetA;char p20[8];int offsetB;char p2c[16];Data*dataA;
+bool sub_0044D460();void sub_0044D820(int);void sub_0044D580(int*);
+Data*last(){return first[(short)(count-1)].data;}
+};
+struct Timer{void sub_004BF5B0(int);void sub_0055F0E0(void*);};
+struct Body{void sub_006C7BF0(void*);void sub_006C8030();};
+struct Vehicle{char pad[0x28];Body*body;void sub_004D15F0();};
+struct Object{
+virtual void f0();
+virtual void f1();
+virtual void f2();
+virtual void f3();
+virtual void f4();
+virtual void f5();
+virtual void f6();
+virtual void f7();
+virtual void f8();
+virtual void f9();
+virtual void f10();
+virtual void f11();
+virtual void f12();
+virtual void f13();
+virtual void f14();
+virtual void f15();
+virtual void f16();
+virtual void f17();
+virtual void f18();
+virtual void f19();
+virtual void f20();
+virtual void f21();
+virtual void f22();
+virtual void f23();
+virtual void f24();
+virtual void f25();
+virtual void f26();
+virtual void f27();
+virtual void f28();
+virtual void setPos(Vec*);
+virtual void setDir(Vec*);
+virtual void f31();
+virtual void f32();
+virtual void f33();
+virtual void f34();
+virtual void f35();
+virtual void f36();
+virtual void f37();
+virtual void f38();
+virtual void f39();
+virtual void f40();
+virtual void f41();
+virtual void enable(int);
+char pad4[0x30];char mat[0x20];Vec dir;int pad60;Vec pos;
+};
+struct Manager{bool sub_004552F0(Data*,int,int*);void sub_00454220(Vec*,int);bool sub_004541A0(int,Data**,int*);};
+struct Self{char pad[0x34];Path path;char pad74[0x20];Object*object;Vehicle*vehicle;int p9c,pa0;Timer timer;int state;char padac[0x14];int index;char padc4[0x54];int v118;char pad11c[0x10];int v12c;char pad130[0x18];int keyA,keyB,tick;char pad154[0x1d];unsigned char bits;
+Manager*sub_00454250();bool sub_0054C140();bool sub_0054DFA0();bool sub_0054D110(Vec*,int,int*,float*,Vec*,float*);bool sub_00550970(bool);
+};
+bool Self::sub_00550970(bool enabled){static int DAT_00824D90=0;
+struct Work{float height;int nodeB,nodeA;Data*dataA;int step;Data*dataB;float param;Vec calc,dir,pos,tmp;}w;
+Manager*m=sub_00454250();
+if(!m||!vehicle||!object){v118=0;v12c=0;state=1;return false;}
+if(enabled){
+vehicle->sub_004D15F0();object->enable(0);
+if(state==6||state==3){
+if(state==6&&sub_0054C140()&&!sub_0054DFA0()){state=1;v118=0;v12c=0;return false;}
+if(!path.sub_0044D460()){v118=0;v12c=0;state=1;return false;}
+m->sub_004552F0(path.dataA,path.offsetA,&keyA);
+m->sub_004552F0(path.last(),path.offsetB,&keyB);
+m->sub_00454220(&w.tmp,keyB);object->setPos(&w.tmp);
+}
+}else{
+w.pos=object->pos;w.dir=object->dir;
+if(state!=6&&state!=3){
+path.sub_0044D820(0);index=0;DAT_00824D90=DAT_00824D90%8+1;
+if(DAT_00824D90){w.calc=w.dir;w.calc.scale(DAT_00746620);sub_0054C0C0(&w.calc,(float)DAT_00824D90*DAT_00746234);}
+}else{
+path.sub_0044D820(0);index=0;
+if(!m->sub_004541A0(keyA,&w.dataA,&w.nodeA))return false;
+if(!m->sub_004541A0(keyB,&w.dataB,&w.nodeB))return false;
+w.dataA->sub_0044C320(&path,w.nodeA,w.nodeB,-1,1);
+if(!path.sub_0044D460())return false;
+w.step=1;path.sub_0044D580(&w.step);
+index=0;sub_0054D110(&object->pos,path.count,&index,&w.param,&w.tmp,(float*)&w.step);
+timer.sub_004BF5B0(0);
+if(path.sub_0044D460()){int offset=*(volatile int*)&path.offsetB;timer.sub_0055F0E0(path.last()->sub_00449190(offset));}
+path.first[(short)(index+1)].v.sub_004012A0(&w.calc,&path.first[(short)index].v);w.calc.sub_00660640();
+w.pos=w.tmp;w.dir=w.calc;
+}
+w.height=0;if(sub_004251E0(&w.pos,&w.height,1,3.0f))w.pos.y=(const volatile float&)w.height+DAT_00730C8C;
+object->setPos(&w.pos);object->setDir(&w.dir);
+vehicle->body->sub_006C7BF0(object->mat);vehicle->sub_004D15F0();vehicle->body->sub_006C8030();object->enable(1);
+tick=DAT_007CE090;keyA=-1;keyB=-1;
+}
+bits=(bits&0x7f)|((unsigned char)enabled<<7);return true;
 }
 
 // ============================================================================

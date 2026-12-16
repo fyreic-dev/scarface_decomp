@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Animation360Action.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Animation360Action.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 9 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -39,6 +37,135 @@ void Animation360Action::vfunc_01()
     if (m_Field04 < 1) {
         vfunc_03(1);
     }
+}
+
+// ============================================================================
+// [VERIFIED] Animation360Action::vfunc_07 (0x00414E30, 307 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets a state flag and links two objects to a retained lookup result, returning false if either required linked object is missing.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00414E30.cpp --va 0x00414E30 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_00414E30@Self
+// bin: pc
+// what: Sets a state flag and links two objects to a retained lookup result, returning false if either required linked object is missing.
+// va: 0x00414E30
+// tool: gpt-6.1-sol
+// how: read
+
+struct VT {
+virtual void s0();
+virtual void s1();
+virtual void s2();
+virtual void s3();
+virtual void s4();
+virtual void s5();
+virtual void s6();
+virtual void s7();
+virtual void s8(int,int);
+virtual void s9();
+virtual void s10(int);
+virtual void s11();
+virtual VT* s12();
+virtual void s13();
+virtual void s14();
+virtual void s15();
+virtual void s16();
+virtual void s17();
+virtual void s18();
+virtual void s19();
+virtual void s20();
+virtual void s21();
+virtual void s22();
+virtual void s23();
+virtual void s24();
+virtual void s25();
+virtual void s26();
+virtual void s27();
+virtual void s28();
+virtual void s29();
+virtual void s30();
+virtual void s31();
+virtual void s32();
+virtual void s33();
+virtual void s34();
+virtual void s35();
+virtual void s36();
+virtual void s37();
+virtual void s38();
+virtual void s39();
+virtual void s40();
+virtual void s41();
+virtual void s42();
+virtual void s43();
+virtual void s44();
+virtual float s45();
+};
+struct Ref {VT* ptr; void set(VT* p){p->s0();if(ptr)ptr->s1();ptr=p;}};
+struct X { int sub_004E6DA0(); };
+struct Y { bool sub_004019A0(); };
+struct D { char p0[0xc]; VT* n0c; VT* n10; };
+struct C {
+ char p0[0xc];
+ D* d0c;
+ VT* sub_0040D400(int);
+ void sub_0040AA50();
+ float sub_0040A9F0();float sub_0040A720();
+};
+extern "C" {
+ float __cdecl sub_0040A9F0();
+ float __cdecl sub_0040A720();
+ VT* __cdecl sub_00443A00(int);
+ extern float DAT_0072F994;
+}
+struct Self {
+ virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
+ virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+ char p4[4];
+ virtual void s12(int);
+ unsigned long p8;
+ VT* pc;
+ C* p10;
+ int pad14;
+ Ref p18;
+ VT* p1c;
+ VT* p20;
+ unsigned p24;
+ bool sub_00414E30(int);
+};
+bool Self::sub_00414E30(int arg) {
+ p24 = 1;
+ if (p10) {
+ int a = ((X*)p8)->sub_004E6DA0();
+ register VT* edi = p10->sub_0040D400(a);
+ if (edi) {
+ p18.set(edi);
+ VT* aa=0;
+ if(p10->d0c)aa=p10->d0c->n10;
+ p1c=aa;
+ VT* bb=0;
+ if(p10->d0c)bb=p10->d0c->n0c;
+ p20=bb;
+ if (p1c && p20) {
+ if (p10->sub_0040A9F0() < DAT_0072F994) sub_0040A720();
+ VT* t = p20->s12();
+ if(t)t->s10(0);
+ t=p1c->s12();
+ if(t)t->s10(0);
+ VT* r = sub_00443A00((int)pc);
+ if (r) {
+  Y* y = (Y*)sub_00443A00((int)pc);
+  if (!y->sub_004019A0()) {
+   VT* w = sub_00443A00((int)pc);
+   w->s45();
+  }
+ }
+ p1c->s8((int)p18.ptr, 0);
+ p20->s8((int)p18.ptr, 0);
+ s12(0);
+ p10->sub_0040AA50();
+ } else return false;
+ }
+ }
+ return true;
 }
 
 // ============================================================================

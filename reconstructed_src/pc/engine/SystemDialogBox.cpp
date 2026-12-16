@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/SystemDialogBox.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/SystemDialogBox.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -179,5 +177,59 @@ SystemDialogBox* SystemDialogBox::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] SystemDialogBox::vfunc_54 (0x005DA900, 477 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates an active system dialog, handles cancellation or enabled option selection, and closes it on selection or timeout.
+// ============================================================================
+// bin: pc
+// va: 0x005DA900
+// what: Updates an active system dialog, handles cancellation or enabled option selection, and closes it on selection or timeout.
+// tool: floor-recovery
+// how: read
+
+struct Time {char pad[8];float dt;};
+struct Game {int sub_0042C740(int);};
+struct Helper {void sub_005C48F0(Time*);};
+struct Log {int sub_004310C0(int,int,int);};
+extern "C" Log* sub_00430570();
+extern "C" Game* DAT_0082A2A4;
+extern "C" float DAT_0072F994;
+extern "C" char DAT_007363A4[],DAT_007503C8[];
+int sub_006DC190(const char*,int);
+extern "C" void FrontendPlaySound(const char*);
+struct Slot {int a;unsigned char enabled;char p[3];int b,key,value;};
+struct Self {char pad[0xe8];Slot slots[4];int result,f13c,selected,keys[2];unsigned char f14c,ready,f14e,special;float elapsed,limit;
+ void sub_005D9DB0(int);void sub_005DA7F0(bool);void sub_005DA900(Time*);
+};
+void Self::sub_005DA900(Time* dt) {
+ if(!(*((unsigned char*)this+0x60)&8))return;
+ if(!DAT_0082A2A4) {
+  if(limit>DAT_0072F994)elapsed+=dt->dt;
+  if(result || elapsed>limit)goto success;
+ }
+ sub_005D9DB0(0);
+ ((Helper*)((char*)this+0x64))->sub_005C48F0(dt);
+ if(ready) {
+  if(special) {
+   static int DAT_0082A2AC=sub_006DC190(DAT_007363A4,0);
+   if(DAT_0082A2A4->sub_0042C740(DAT_0082A2AC)==2) {
+    sub_00430570()->sub_004310C0(0xe2,0,0);sub_005DA7F0(false);return;
+   }
+  }
+  if(result) {
+   for(int i=0;i<2;++i) {
+    if(DAT_0082A2A4->sub_0042C740(keys[i])==2) {
+     for(int j=0;j<4;++j)if(slots[j].enabled && slots[j].key==keys[i]) {
+      FrontendPlaySound(DAT_007503C8);selected=j;result=slots[j].value;goto success;
+     }
+    }
+   }
+  }
+ }else if(DAT_0082A2A4)ready=1;
+ return;
+success:sub_005DA7F0(true);
 }
 

@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_PedTraffic.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_PedTraffic.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -42,6 +40,51 @@ int AITask_PedTraffic::vfunc_39()
 {
     Class_005115E0_Owner* owner = sub_0050D6B0();
     return owner->m_Field1B0.sub_00570BC0();
+}
+
+// ============================================================================
+// [VERIFIED] AITask_PedTraffic::vfunc_40 (0x005117C0, 278 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns zero for invalid handles or a state above four, otherwise a cached setting selected by an object check, adding one when true.
+// ============================================================================
+// bin: pc
+// va: 0x005117C0
+// what: Returns zero for invalid handles or a state above four, otherwise a cached setting selected by an object check, adding one when true.
+// tool: floor-recovery
+// how: read
+
+extern "C" void* __cdecl memset(void*,int,unsigned);
+struct Obj { bool sub_004FA490(); };
+struct Rec { char pad[0xac]; int m_ac; };
+
+extern "C" char DAT_0073F87C[];
+extern "C" char DAT_0073F9C0[];
+extern "C" Rec* __cdecl sub_00443A00(int);
+int __cdecl sub_004920B0(char*, int);
+
+class Class_005117C0 {
+public:
+    int sub_005117C0();
+    Obj* sub_0050D6C0();
+    char m_pad00[0x20];
+    int m_Field20;
+    int m_Field24;
+};
+
+int Class_005117C0::sub_005117C0()
+{
+ int zero;memset(&zero,0,4);
+
+        if (sub_00443A00(m_Field24) && sub_00443A00(m_Field20) && sub_00443A00(m_Field20)->m_ac <= 4) {
+        Obj* o = sub_0050D6C0();
+        if (o->sub_004FA490()) {
+            static int DAT_0082381C = sub_004920B0(DAT_0073F87C, zero) + 1;
+            return DAT_0082381C;
+        }
+        static int DAT_00823818 = sub_004920B0(DAT_0073F9C0, zero);
+        return DAT_00823818;
+        }
+ return zero;
 }
 
 // ============================================================================

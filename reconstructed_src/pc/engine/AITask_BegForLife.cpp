@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_BegForLife.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_BegForLife.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -178,6 +178,58 @@ void Class_0050D7A0::sub_0050D7A0() {
     m_Field144 = 0;
     m_Field148 = 0;
     m_Field14D = false;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_BegForLife::vfunc_41 (0x0050D840, 454 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets a reference when facing alignment is below a threshold; otherwise starts an animation and notifies a manager once after 3000 time units.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0050D840.cpp --va 0x0050D840 --bin pc --match sub_0050D840@Self
+// bin: pc
+// what: Sets a reference when facing alignment is below a threshold; otherwise starts an animation and notifies a manager once after 3000 time units.
+// va: 0x0050D840
+// tool: floor-recovery
+// how: read
+
+struct Vec{float x,y,z;Vec(){}Vec(float a,float b,float c):x(a),y(b),z(c){}float sub_006605D0();__forceinline Vec operator-(const Vec&v)const{return Vec(x-v.x,y-v.y,z-v.z);}};
+struct Ref{unsigned handle;Vec pos;void*callback;void sub_004015D0();__forceinline Ref(unsigned h):handle(h),callback(0){sub_004015D0();}};
+struct NameBase{void sub_00668440(const char*);void sub_005E1BB0();};
+struct Class_005E1BB0:NameBase{unsigned value;__forceinline Class_005E1BB0(const char*s){sub_00668440(s);}__forceinline ~Class_005E1BB0(){sub_005E1BB0();}};
+struct CharacterObject{char p[16];unsigned handle;char p14[64];Vec facing;char p60[4];Vec pos;void sub_004FB550(Ref*,int);void sub_00574990(int);void PlayAnimation(Class_005E1BB0*,int,int);};
+extern "C" CharacterObject* sub_00443A00(unsigned);
+extern "C" CharacterObject* DAT_00825A78;
+extern "C" float DAT_0073C724;
+extern "C" char DAT_0073F1E4[];
+struct Clock{char p[44];unsigned now;};extern "C" Clock*DAT_0080AC04;
+struct Manager{void sub_005E86D0(CharacterObject*,int);};extern "C" Manager*sub_005E8350();
+struct Self{char p[32];unsigned handle20,handle24;char p28[0x11c];unsigned stamp;int f148;bool flag14c,flag14d;void sub_0050D840();};
+void Self::sub_0050D840(){
+ if(flag14c == 0){
+  {
+   Vec facing=sub_00443A00(handle20)->facing;
+   CharacterObject* target=sub_00443A00(handle20);
+   Vec diff(DAT_00825A78->pos.x-target->pos.x,DAT_00825A78->pos.y-target->pos.y,DAT_00825A78->pos.z-target->pos.z);
+   diff.sub_006605D0();
+   float dot=diff.x*facing.x+diff.y*facing.y+diff.z*facing.z;
+   if(dot<DAT_0073C724){
+    Ref ref(DAT_00825A78->handle);
+    sub_00443A00(handle24)->sub_004FB550(&ref,1);
+    return;
+   }
+  }
+  sub_00443A00(handle20)->sub_00574990(0);
+  {
+   Class_005E1BB0 name(DAT_0073F1E4);
+   sub_00443A00(handle20)->PlayAnimation(&name,20,0);
+  }
+  flag14c=1;
+  stamp=DAT_0080AC04->now;
+ }else if(!flag14d && DAT_0080AC04->now-stamp>3000){
+  Manager* manager=sub_005E8350();
+  manager->sub_005E86D0(sub_00443A00(handle20),1);
+  flag14d=1;
+ }
 }
 
 // ============================================================================

@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_CarjackingResponse.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_CarjackingResponse.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 7 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -241,6 +239,47 @@ public:
 void AITask_CarjackingResponse::vfunc_50()
 {
     ((Object*)sub_00443A00(m_Field24))->sub_004FB480(1, 0);
+}
+
+// ============================================================================
+// [VERIFIED] AITask_CarjackingResponse::vfunc_48 (0x00536FB0, 352 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Builds and returns combined AI actions, optionally adding actor-name or default dialogue according to actor and object state.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00536FB0.cpp --va 0x00536FB0 --bin pc --match sub_00536FB0@Self
+// bin: pc
+// what: Builds and returns combined AI actions, optionally adding actor-name or default dialogue according to actor and object state.
+// va: 0x00536FB0
+// tool: floor-recovery
+// how: read
+
+struct Actor {int sub_00575CE0();const char* sub_00576E10();};
+extern "C" Actor* DAT_00825A78;
+extern "C" char DAT_00744A2C[];
+struct Class_0049B310_and_0041A6E0 {char bytes[44];Class_0049B310_and_0041A6E0(const char*,int,int,int);~Class_0049B310_and_0041A6E0();void sub_0041A6E0();};
+typedef Class_0049B310_and_0041A6E0 Str;
+struct State {int sub_00517A10();};
+struct Large {char pad[0x51c];State state;State&get(){return state;}};
+struct Receiver {int sub_00529DD0(void*,bool);int sub_0052A120();int sub_00529590(int,int);int sub_00529600(int,int,int);int sub_005299A0(const Str*,bool);};
+struct Self {Large* sub_0050D6C0();Actor* sub_0050D6B0();int sub_00536FB0(Receiver*);};
+int Self::sub_00536FB0(Receiver* r) {
+ if(DAT_00825A78->sub_00575CE0()) {
+  int a=r->sub_00529DD0(this?(char*)this+0x54:0,true);
+  int b=r->sub_0052A120();
+  return r->sub_00529590(a,b);
+ }
+ if(sub_0050D6C0()->get().sub_00517A10()>=2) {
+  Str str(sub_0050D6B0()->sub_00576E10(),1,1,1);
+  int a=r->sub_005299A0(&str,true);
+  int b=r->sub_00529DD0(this?(char*)this+0x54:0,true);
+  int c=r->sub_0052A120();
+  return r->sub_00529600(a,b,c);
+ } else {
+  Str str(DAT_00744A2C,1,1,0);
+  int a=r->sub_005299A0(&str,false);
+  int b=r->sub_00529DD0(this?(char*)this+0x54:0,false);
+  return r->sub_00529590(a,b);
+ }
 }
 
 // ============================================================================

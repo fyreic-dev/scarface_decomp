@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtFramebufferEffects.cpp (12 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtFramebufferEffects.cpp (14 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12 of 17 functions matched (70.59%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 14 of 17 functions matched (82.35%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -417,5 +417,444 @@ d3dExtFramebufferEffects* d3dExtFramebufferEffects::vfunc_00(int a1)
     return this;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtFramebufferEffects::vfunc_18 (0x0064DFD0, 1978 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies the render target into a texture, draws it across the display and restores selected rendering state when the texture exists.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064DFD0.cpp --va 0x0064DFD0 --bin pc --match sub_0064DFD0@Effect
+// bin: pc
+// what: Copies the render target into a texture, draws it across the display and restores selected rendering state when the texture exists.
+// va: 0x0064DFD0
+// tool: gpt-6.3-astra
+// how: read
+
+typedef unsigned U;
+extern "C" void sub_005E1BB0(int);
+extern "C" U DAT_007EC388,DAT_007EC384;
+extern "C" float DAT_007644EC;
+struct Resource {
+ virtual int __stdcall slot0();
+ virtual int __stdcall slot1();
+ virtual int __stdcall Release();
+ virtual int __stdcall slot3();
+ virtual int __stdcall slot4();
+ virtual int __stdcall slot5();
+ virtual int __stdcall slot6();
+ virtual int __stdcall slot7();
+ virtual int __stdcall slot8();
+ virtual int __stdcall slot9();
+ virtual int __stdcall slot10();
+ virtual int __stdcall slot11();
+ virtual int __stdcall slot12();
+ virtual int __stdcall slot13();
+ virtual int __stdcall slot14();
+ virtual int __stdcall slot15();
+ virtual int __stdcall slot16();
+ virtual int __stdcall slot17();
+ virtual int __stdcall GetSurfaceLevel(U,Resource**);
+};
+struct Device {
+ virtual int __stdcall slot0();
+ virtual int __stdcall slot1();
+ virtual int __stdcall slot2();
+ virtual int __stdcall slot3();
+ virtual int __stdcall slot4();
+ virtual int __stdcall slot5();
+ virtual int __stdcall slot6();
+ virtual int __stdcall slot7();
+ virtual int __stdcall slot8();
+ virtual int __stdcall slot9();
+ virtual int __stdcall slot10();
+ virtual int __stdcall slot11();
+ virtual int __stdcall slot12();
+ virtual int __stdcall slot13();
+ virtual int __stdcall slot14();
+ virtual int __stdcall slot15();
+ virtual int __stdcall slot16();
+ virtual int __stdcall slot17();
+ virtual int __stdcall slot18();
+ virtual int __stdcall slot19();
+ virtual int __stdcall slot20();
+ virtual int __stdcall slot21();
+ virtual int __stdcall slot22();
+ virtual int __stdcall slot23();
+ virtual int __stdcall slot24();
+ virtual int __stdcall slot25();
+ virtual int __stdcall slot26();
+ virtual int __stdcall slot27();
+ virtual int __stdcall slot28();
+ virtual int __stdcall slot29();
+ virtual int __stdcall slot30();
+ virtual int __stdcall slot31();
+ virtual int __stdcall slot32();
+ virtual int __stdcall slot33();
+ virtual int __stdcall StretchRect(Resource*,void*,Resource*,void*,U);
+ virtual int __stdcall slot35();
+ virtual int __stdcall slot36();
+ virtual int __stdcall SetRenderTarget(U,Resource*);
+ virtual int __stdcall GetRenderTarget(U,Resource**);
+ virtual int __stdcall SetDepthStencilSurface(Resource*);
+ virtual int __stdcall GetDepthStencilSurface(Resource**);
+ virtual int __stdcall slot41();
+ virtual int __stdcall slot42();
+ virtual int __stdcall slot43();
+ virtual int __stdcall slot44();
+ virtual int __stdcall slot45();
+ virtual int __stdcall slot46();
+ virtual int __stdcall slot47();
+ virtual int __stdcall slot48();
+ virtual int __stdcall slot49();
+ virtual int __stdcall slot50();
+ virtual int __stdcall slot51();
+ virtual int __stdcall slot52();
+ virtual int __stdcall slot53();
+ virtual int __stdcall slot54();
+ virtual int __stdcall slot55();
+ virtual int __stdcall slot56();
+ virtual int __stdcall SetRenderState(U,U);
+ virtual int __stdcall GetRenderState(U,U*);
+ virtual int __stdcall slot59();
+ virtual int __stdcall slot60();
+ virtual int __stdcall slot61();
+ virtual int __stdcall slot62();
+ virtual int __stdcall slot63();
+ virtual int __stdcall slot64();
+ virtual int __stdcall SetTexture(U,Resource*);
+ virtual int __stdcall GetTextureStageState(U,U,U*);
+ virtual int __stdcall SetTextureStageState(U,U,U);
+ virtual int __stdcall GetSamplerState(U,U,U*);
+ virtual int __stdcall SetSamplerState(U,U,U);
+ virtual int __stdcall slot70();
+ virtual int __stdcall slot71();
+ virtual int __stdcall slot72();
+ virtual int __stdcall slot73();
+ virtual int __stdcall slot74();
+ virtual int __stdcall slot75();
+ virtual int __stdcall slot76();
+ virtual int __stdcall slot77();
+ virtual int __stdcall slot78();
+ virtual int __stdcall slot79();
+ virtual int __stdcall slot80();
+ virtual int __stdcall slot81();
+ virtual int __stdcall slot82();
+ virtual int __stdcall DrawPrimitiveUP(U,U,void*,U);
+ virtual int __stdcall slot84();
+ virtual int __stdcall slot85();
+ virtual int __stdcall slot86();
+ virtual int __stdcall slot87();
+ virtual int __stdcall slot88();
+ virtual int __stdcall SetFVF(U);
+ virtual int __stdcall slot90();
+ virtual int __stdcall slot91();
+ virtual int __stdcall SetVertexShader(Resource*);
+ virtual int __stdcall GetVertexShader(Resource**);
+ virtual int __stdcall slot94();
+ virtual int __stdcall slot95();
+ virtual int __stdcall slot96();
+ virtual int __stdcall slot97();
+ virtual int __stdcall slot98();
+ virtual int __stdcall slot99();
+ virtual int __stdcall slot100();
+ virtual int __stdcall slot101();
+ virtual int __stdcall slot102();
+ virtual int __stdcall slot103();
+ virtual int __stdcall slot104();
+ virtual int __stdcall slot105();
+ virtual int __stdcall slot106();
+ virtual int __stdcall SetPixelShader(Resource*);
+ virtual int __stdcall GetPixelShader(Resource**);
+};
+struct Display {
+ virtual int slot0();
+ virtual int slot1();
+ virtual int slot2();
+ virtual int slot3();
+ virtual int slot4();
+ virtual int slot5();
+ virtual int slot6();
+ virtual int slot7();
+ virtual int slot8();
+ virtual int slot9();
+ virtual int slot10();
+ virtual int slot11();
+ virtual int slot12();
+ virtual int height();
+ virtual int width();
+ char pad[12];Device*device;
+};
+struct Renderer {
+ virtual int slot0();
+ virtual int slot1();
+ virtual int slot2();
+ virtual int slot3();
+ virtual int slot4();
+ virtual int slot5();
+ virtual int slot6();
+ virtual int slot7();
+ virtual int slot8();
+ virtual int slot9();
+ virtual int slot10();
+ virtual int slot11();
+ virtual int slot12();
+ virtual int slot13();
+ virtual int slot14();
+ virtual int slot15();
+ virtual int slot16();
+ virtual int slot17();
+ virtual int slot18();
+ virtual int slot19();
+ virtual int slot20();
+ virtual int slot21();
+ virtual int slot22();
+ virtual int slot23();
+ virtual int slot24();
+ virtual int slot25();
+ virtual int mode(U);
+ virtual int slot27();
+ virtual int slot28();
+ virtual int slot29();
+ virtual int slot30();
+ virtual int slot31();
+ virtual int slot32();
+ virtual int slot33();
+ virtual int slot34();
+ virtual int slot35();
+ virtual int slot36();
+ virtual int slot37();
+ virtual int slot38();
+ virtual int slot39();
+ virtual int slot40();
+ virtual int slot41();
+ virtual int slot42();
+ virtual int slot43();
+ virtual int slot44();
+ virtual int slot45();
+ virtual int slot46();
+ virtual int slot47();
+ virtual int slot48();
+ virtual int slot49();
+ virtual int slot50();
+ virtual int slot51();
+ virtual int slot52();
+ virtual int slot53();
+ virtual int slot54();
+ virtual int slot55();
+ virtual int slot56();
+ virtual int slot57();
+ virtual int slot58();
+ virtual int slot59();
+ virtual int slot60();
+ virtual int slot61();
+ virtual int slot62();
+ virtual int slot63();
+ virtual int mask(U,U,U,U);
+ virtual int slot65();
+ virtual int slot66();
+ virtual int slot67();
+ virtual int slot68();
+ virtual int slot69();
+ virtual int depth(U);
+ virtual int slot71();
+ virtual int blend(U);
+ virtual int slot73();
+ virtual int setting(U);
+ virtual int slot75();
+ virtual int slot76();
+ virtual int slot77();
+ virtual int slot78();
+ virtual int slot79();
+ virtual int slot80();
+ virtual int slot81();
+ virtual int stage(U,U,U);
+ char pad[0x218];Display*display;
+};
+struct Vec4{float x,y,z,w;
+ void set(float a,float b,float c,float d){x=a;y=b;z=c;w=d;}
+ void copy(const Vec4&p){((U*)this)[0]=((const U*)&p)[0];((U*)this)[1]=((const U*)&p)[1];((U*)this)[2]=((const U*)&p)[2];((U*)this)[3]=((const U*)&p)[3];}
+};
+struct Vertex{Vec4 p;float u,v;};
+struct Effect{char pad[0x48];Renderer*r;char gap[0x19c];Resource*texture;void sub_0064DFD0();};
+void Effect::sub_0064DFD0(){
+ Device*d=r->display->device;
+ Vec4 t;
+ struct State{Resource*target,*depth,*ps,*surface,*vs;float width;U rs[5],gap[2],light,saved[12],pad[5];Vertex verts[4];}s;
+ s.target=0;s.depth=0;
+ d->GetRenderTarget(0,&s.target);
+ d->GetDepthStencilSurface(&s.depth);
+ if(!texture)return;
+ texture->GetSurfaceLevel(0,&s.surface);
+ sub_005E1BB0(d->StretchRect(s.target,0,s.surface,0,2));
+ s.surface->Release();
+ d->GetVertexShader(&s.vs);
+ d->GetPixelShader(&s.ps);
+ d->GetRenderState(15,&s.rs[0]);
+ d->GetRenderState(27,&s.rs[1]);
+ d->GetRenderState(22,&s.rs[2]);
+ d->GetRenderState(25,&s.rs[3]);
+ d->GetRenderState(24,&s.rs[4]);
+ d->GetRenderState(137,&s.light);
+ d->GetSamplerState(0,1,&s.saved[0]);
+ d->GetSamplerState(0,2,&s.saved[1]);
+ d->GetSamplerState(1,1,&s.saved[2]);
+ d->GetSamplerState(1,2,&s.saved[3]);
+ d->GetTextureStageState(0,2,&s.saved[4]);
+ d->GetTextureStageState(0,1,&s.saved[5]);
+ d->GetTextureStageState(0,5,&s.saved[6]);
+ d->GetTextureStageState(0,4,&s.saved[7]);
+ d->GetSamplerState(0,6,&s.saved[8]);
+ d->GetSamplerState(1,6,&s.saved[9]);
+ d->GetTextureStageState(1,1,&s.saved[10]);
+ d->GetTextureStageState(1,4,&s.saved[11]);
+ s.width=(float)r->display->width();
+ float height=(float)r->display->height();
+ t.set(-0.5f,-0.5f,1,1);s.verts[0].p.copy(t);
+ t.set(s.width-DAT_007644EC,-0.5f,1,1);s.verts[1].p.copy(t);
+ t.set(-0.5f,height-DAT_007644EC,1,1);s.verts[2].p.copy(t);
+ t.set(s.width-DAT_007644EC,height-DAT_007644EC,1,1);s.verts[3].p.copy(t);
+ s.verts[0].u=0;s.verts[0].v=0;s.verts[1].u=1;s.verts[1].v=0;
+ s.verts[2].u=0;s.verts[2].v=1;s.verts[3].u=1;s.verts[3].v=1;
+ d->SetRenderState(22,1);d->SetRenderState(7,0);d->SetRenderState(15,1);
+ d->SetRenderState(25,3);d->SetRenderState(24,0);d->SetRenderState(27,0);d->SetRenderState(8,3);
+ d->SetTexture(0,texture);
+ d->SetTextureStageState(0,1,2);d->SetTextureStageState(0,2,2);
+ d->SetTextureStageState(0,4,2);d->SetTextureStageState(0,5,2);
+ d->SetSamplerState(0,1,3);d->SetSamplerState(0,2,3);
+ d->SetTextureStageState(0,11,0);d->SetTextureStageState(1,1,1);d->SetTextureStageState(1,4,1);
+ d->SetSamplerState(0,6,DAT_007EC388);d->SetSamplerState(0,5,DAT_007EC384);
+ d->SetTexture(1,0);d->SetTexture(2,0);d->SetTexture(3,0);
+ d->SetVertexShader(0);d->SetFVF(0x104);d->SetPixelShader(0);
+ r->mask(0,0,0,0);r->depth(0);r->blend(1);r->stage(0,0,3);r->setting(1);r->mode(2);
+ d->DrawPrimitiveUP(5,2,s.verts,sizeof(Vertex));
+ d->SetRenderState(7,1);
+ d->SetTexture(0,0);d->SetTexture(1,0);d->SetTexture(2,0);d->SetTexture(3,0);
+ d->SetRenderState(15,s.rs[0]);
+ d->SetRenderState(27,s.rs[1]);
+ d->SetRenderState(22,s.rs[2]);
+ d->SetRenderState(25,s.rs[3]);
+ d->SetRenderState(24,s.rs[4]);
+ d->SetRenderState(137,s.light);
+ d->SetSamplerState(0,1,s.saved[0]);
+ d->SetSamplerState(0,2,s.saved[1]);
+ d->SetSamplerState(1,1,s.saved[2]);
+ d->SetSamplerState(1,2,s.saved[3]);
+ d->SetTextureStageState(0,2,s.saved[4]);
+ d->SetTextureStageState(0,1,s.saved[5]);
+ d->SetTextureStageState(0,5,s.saved[6]);
+ d->SetTextureStageState(0,4,s.saved[7]);
+ d->SetSamplerState(0,6,s.saved[8]);
+ d->SetSamplerState(0,5,s.saved[8]);
+ d->SetSamplerState(1,6,s.saved[9]);
+ d->SetTextureStageState(1,1,s.saved[10]);
+ d->SetTextureStageState(1,4,s.saved[11]);
+ d->SetRenderTarget(0,s.target);
+ d->SetDepthStencilSurface(s.depth);
+ d->SetVertexShader(s.vs);d->SetPixelShader(s.ps);
+ r->mode(0);r->mask(1,1,1,1);r->blend(0);r->depth(1);
+ if(s.vs)s.vs->Release();
+ if(s.ps)s.ps->Release();
+ s.target->Release();
+ s.depth->Release();
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtFramebufferEffects::vfunc_13 (0x0064F4B0, 565 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Converts packed RGB to scaled color values and derives clamped opacity, adjustment and brightness parameters, using a lookup for brightness.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064F4B0.cpp --va 0x0064F4B0 --bin pc --match sub_0064F4B0@Obj
+// bin: pc
+// what: Converts packed RGB to scaled color values and derives clamped opacity, adjustment and brightness parameters, using a lookup for brightness.
+// va: 0x0064F4B0
+// tool: gpt-6.2-sol
+// how: read
+
+extern "C" {
+    extern float DAT_007359b0, DAT_0073ca60, DAT_0072fa40, DAT_0072fa30, DAT_00763ffc, DAT_0072f994, DAT_007644ec;
+    extern float DAT_00767240[];
+}
+
+struct Sub {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
+    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
+    virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+    virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69();
+    virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64();
+    virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
+    virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84();
+    virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
+    virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74();
+    virtual void v85(); virtual void v86(); virtual void v87(); virtual void v88(); virtual void v89();
+    virtual void v90(); virtual void v91(); virtual void v92(); virtual void v93(); virtual void v94();
+    virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103(); virtual void v104();
+    virtual void v95(); virtual void v96(); virtual void v97(); virtual void v98(); virtual void v99();
+    virtual void v105(); virtual void v106(); virtual void v107(); virtual void v108(); virtual void v109();
+    virtual float m1b8();
+};
+
+struct Color3 {
+    float r, g, b;
+    Color3() {}
+    Color3(unsigned color) {
+        r = (float)(int)((color >> 16) & 0xff) * DAT_007359b0;
+        g = (float)(int)((color >> 8) & 0xff) * DAT_007359b0;
+        b = (float)(int)(color & 0xff) * DAT_007359b0;
+    }
+    Color3& operator=(const Color3& source) {
+        *reinterpret_cast<unsigned*>(&b) = *reinterpret_cast<const volatile unsigned*>(&source.b);
+        r = source.r;
+        g = source.g;
+        return *this;
+    }
+};
+
+struct Obj {
+    char pad0[0x48];
+    Sub* f48;
+    char pad4c[0x6c];
+    float fb8;
+    float fbc;
+    float fc0;
+    float fc4;
+    float fc8;
+    Color3 col; // +0xcc, +0xd0, +0xd4
+    void sub_0064F4B0(float, float, float, float, unsigned);
+};
+
+__forceinline float clampf(float x, const float& lo, const float& hi) {
+    return (x >= lo && x <= hi) ? x : ((x > hi) ? hi : lo);
+}
+
+void Obj::sub_0064F4B0(float a1, float a2, float a3, float a4, unsigned color) {
+    col = Color3(color);
+    fb8 = clampf(a1, DAT_0073ca60, DAT_0072fa40) * DAT_0072fa30 + DAT_00763ffc;
+    fbc = clampf(a3, DAT_0073ca60, DAT_0072fa40);
+    float opacity = clampf(a4, DAT_0072f994, DAT_00763ffc);
+    Sub* sub = *reinterpret_cast<Sub* volatile*>(&f48);
+    fc0 = opacity;
+    float adjustment = sub->m1b8() + a2;
+    fc4 = clampf(adjustment, DAT_0073ca60, DAT_0072fa40) * DAT_007359b0;
+    if (fbc < DAT_0072f994) {
+        float brightness = fbc;
+        brightness *= *reinterpret_cast<volatile float*>(&DAT_0072fa30);
+        fbc = brightness + DAT_00763ffc;
+        fb8 *= fbc;
+    } else {
+        float brightness = fbc;
+        brightness += *reinterpret_cast<volatile float*>(&DAT_007644ec);
+        int index = (int)brightness;
+        fbc = DAT_00767240[index];
+    }
+    fc8 = ((fbc < DAT_00763ffc) ? fbc : DAT_00763ffc) * fb8;
 }
 

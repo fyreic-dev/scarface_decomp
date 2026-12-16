@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_DealerAttractTony.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_DealerAttractTony.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 8 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -303,6 +301,134 @@ bool Cls_005320F0::sub_005320F0()
         bl = (edi == v54());
     }
     return bl;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_DealerAttractTony::vfunc_48 (0x00532130, 287 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Builds an AI action chain with a game-time wait, a virtual action and owner mode 0, then wraps it using the global owner reference.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00532130.cpp --va 0x00532130 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_00532130@Cls
+// bin: pc
+// what: Builds an AI action chain with a game-time wait, a virtual action and owner mode 0, then wraps it using the global owner reference.
+// va: 0x00532130
+// tool: floor-recovery
+// how: read
+
+struct Class_0052C290{int x;void sub_0052C240(int);void sub_0052C290();Class_0052C290(int v){sub_0052C240(v);}~Class_0052C290(){sub_0052C290();}};
+struct Val{int owner;int p[3];int state;void sub_004015D0();Val(int v):owner(v),state(0){sub_004015D0();}void Init(int v){owner=v;state=0;sub_004015D0();}};
+struct Ctx{
+ int sub_0052A0B0(Class_0052C290*,void*);int sub_0052AD90(Class_0052C290*);
+ int sub_00529590(int,int);int sub_00529DD0(void*,int);
+ int sub_00529600(int,int,int);int sub_00529710(int);
+ int sub_0052ACD0(Val*,float);int sub_00529F10(Val*,float,int);
+};
+struct Global{char p[16];int owner;};
+extern "C" Global* DAT_00825A78;
+extern "C" float sub_005709E0();
+struct Cls{
+ virtual int v0();
+virtual int v1();
+virtual int v2();
+virtual int v3();
+virtual int v4();
+virtual int v5();
+virtual int v6();
+virtual int v7();
+virtual int v8();
+virtual int v9();
+virtual int v10();
+virtual int v11();
+virtual int v12();
+virtual int v13();
+virtual int v14();
+virtual int v15();
+virtual int v16();
+virtual int v17();
+virtual int v18();
+virtual int v19();
+virtual int v20();
+virtual int v21();
+virtual int v22();
+virtual int v23();
+virtual int v24();
+virtual int v25();
+virtual int v26();
+virtual int v27();
+virtual int v28();
+virtual int v29();
+virtual int v30();
+virtual int v31();
+virtual int v32();
+virtual int v33();
+virtual int v34();
+virtual int v35();
+virtual int v36();
+virtual int v37();
+virtual int v38();
+virtual int v39();
+virtual int v40();
+virtual int v41();
+virtual int v42();
+virtual int v43();
+virtual int v44();
+virtual int v45();
+virtual int v46();
+virtual int v47();
+virtual int v48();
+virtual int v49();
+virtual int v50();
+virtual int v51();
+virtual int v52(Ctx*);
+ char p[0x50];int field54,field58;
+ void* Get(){return this?&field54:0;}
+ int sub_00532130(Ctx*);
+};
+int Cls::sub_00532130(Ctx*c){
+ Class_0052C290 scope(0);
+ int a=c->sub_0052A0B0(&scope,&field58);
+ int b=c->sub_0052AD90(&scope);
+ int result=c->sub_00529590(a,b);
+ result=c->sub_00529600(result,v52(c),c->sub_00529DD0(Get(),0));
+ result=c->sub_00529710(result);
+ int owner=DAT_00825A78->owner;
+ Val v(owner);result=c->sub_00529590(c->sub_0052ACD0(&v,0.15f),result);
+ v.Init(owner);
+ return c->sub_00529F10(&v,sub_005709E0(),result);
+}
+
+// ============================================================================
+// [VERIFIED] AITask_DealerAttractTony::vfunc_52 (0x00532250, 299 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns an action built from a title selected by whether the actor's counter is at least two, plus text formatted for the owner.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00532250.cpp --va 0x00532250 --bin pc --match sub_00532250@Obj
+// bin: pc
+// what: Returns an action built from a title selected by whether the actor's counter is at least two, plus text formatted for the owner.
+// va: 0x00532250
+// tool: floor-recovery
+// how: read
+
+struct Class_006EBBD0{char bytes[12];void sub_006EBBD0();~Class_006EBBD0(){sub_006EBBD0();}};
+struct Msg{Class_006EBBD0 a;int pad0;Class_006EBBD0 b;int pad1,f20,f24,f28;};
+extern "C" Msg __cdecl sub_0049BBA0(const char*);
+extern "C" char DAT_0072fc64[],DAT_00743570[];
+extern "C" char* __cdecl strcpy(char*,const char*);
+struct Text {char value[36];void set(const char*s){strcpy(value,s?s:DAT_0072fc64);}};
+extern "C" const Text* __cdecl sub_00533390();
+extern "C" const char* __cdecl sub_00535B50(Text*);
+extern "C" const char* __cdecl sub_00492520(void*,int,const char*);
+struct Counter{int sub_00517A10();};
+struct Actor{char pad[0x51c];Counter c;Counter& value(){return *(Counter*)((char*)this+0x51c);}};
+struct Manager{int sub_0052B210(Msg*,const char*,int,int);};
+struct Obj{Actor*sub_0050D6C0();void*sub_0050D6B0();int sub_00532250(Manager*);};
+int Obj::sub_00532250(Manager*mgr){
+ Text title=*sub_00533390();
+ if(sub_0050D6C0()->value().sub_00517A10()>=2){Text temp;title.set(sub_00535B50(&temp));}
+ Text other;
+ other.set(sub_00492520(sub_0050D6B0(),1,DAT_00743570));
+ Msg msg=sub_0049BBA0(title.value);
+ return mgr->sub_0052B210(&msg,other.value,0,0);
 }
 
 // ============================================================================

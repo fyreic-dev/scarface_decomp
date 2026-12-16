@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ShaderAnimationController.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ShaderAnimationController.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -36,6 +34,81 @@ bool __stdcall sub_006A27E0(int a1) {
         }
     }
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::ShaderAnimationController::vfunc_09 (0x006A2810, 461 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Samples each supported typed channel at the current time and assigns its value to the target property identified by the channel key.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006A2810.cpp --va 0x006A2810 --bin pc --match sub_006A2810@Obj
+// bin: pc
+// what: Samples each supported typed channel at the current time and assigns its value to the target property identified by the channel key.
+// va: 0x006A2810
+// tool: floor-recovery
+// how: read
+
+typedef unsigned U32;
+extern "C" void _ReadWriteBarrier();
+struct Vec {float x,y,z;};struct Mat{float f[16];};
+struct Data{
+ virtual void f0();virtual void f1();virtual U32 type();virtual void f3();virtual void getVec(U32,Vec*);virtual void f5();virtual void getMat(U32,Mat*);
+ int pad;int key;
+ void sub_0066F180(U32,int*);
+ void sub_0066FDC0(U32,void**);
+ void sub_0066FFC0(U32,U32*);
+ void sub_0066FE00(U32,bool*);
+ void sub_0066F280(U32,float*);
+};
+namespace pure3d{struct Expression{char pad[12];int count;Data* sub_0066DF10(int);};}
+struct Source{pure3d::Expression* sub_0066DF70(int);};
+struct Target{
+ virtual void f0();virtual void f1();virtual void f2();virtual void f3();virtual void f4();
+ virtual void setObj(int,void*);virtual void setInt(int,int);virtual void setFloat(int,float);virtual void setColor(int,U32);virtual void setVec(int,const Vec&);virtual void setMat(int,const Mat&);
+};
+struct CastResult{char pad[12];void* data;};
+struct Holder{char pad[12];Target* target;CastResult* last;
+ __forceinline void setInt(int key,int value){target->setInt(key,value);}
+ __forceinline void setFloat(int key,float value){target->setFloat(key,value);}
+ __forceinline void setVec(int key,const Vec& value){target->setVec(key,value);}
+ __forceinline void setMat(int key,const Mat& value){target->setMat(key,value);}
+ __forceinline void setColor(int key,U32 value){target->setColor(key,value);}
+ __forceinline void* convert(CastResult*r){if(r){_ReadWriteBarrier();return r->data;}return 0;}
+ __forceinline void setPointer(int key,CastResult*r){last=r;target->setObj(key,convert(r));}
+};
+extern "C" char DAT_007C0260[],DAT_007B9190[];
+extern "C" CastResult* __cdecl sub_007027CC(void*,int,void*,void*,int);
+struct Obj{
+ char pad[40];U32 time;int pad2;Source* source;Holder* holder;
+ void sub_006A2810();
+};
+void Obj::sub_006A2810(){
+ pure3d::Expression* expr=source->sub_0066DF70(0);
+ bool b;int integer;void* pointer;U32 color;float scalar;Vec vec;Mat mat;
+ for(int i=0;i<expr->count;++i){
+ Data* d=expr->sub_0066DF10(i);
+ switch(d->type()){
+ case 0x544E49:
+ d->sub_0066F180(time,&integer);
+ holder->setInt(d->key,integer);break;
+ case 0x544E45:{
+ d->sub_0066FDC0(time,&pointer);
+ int key=d->key;
+ CastResult* r=sub_007027CC(pointer,0,DAT_007B9190,DAT_007C0260,0);
+ holder->setPointer(key,r);
+ break;}
+ case 0x524C43:
+ d->sub_0066FFC0(time,&color);holder->setColor(d->key,color);break;
+ case 0x544F52:
+ d->getMat(time,&mat);holder->setMat(d->key,mat);break;
+ case 0x54434556:
+ d->getVec(time,&vec);holder->setVec(d->key,vec);break;
+ case 0x4C4F4F42:
+ d->sub_0066FE00(time,&b);holder->setInt(d->key,b);break;
+ case 0x31544C46:
+ d->sub_0066F280(time,&scalar);holder->setFloat(d->key,scalar);break;
+ }
+ }
 }
 
 // ============================================================================

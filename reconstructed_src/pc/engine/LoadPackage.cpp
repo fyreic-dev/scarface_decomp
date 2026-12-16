@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/LoadPackage.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/LoadPackage.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -133,6 +131,40 @@ public:
 void* LoadPackage::vfunc_00()
 {
     return DAT_0082A300;
+}
+
+// ============================================================================
+// [VERIFIED] LoadPackage::vfunc_00 (0x005DCD70, 284 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Answers a requested state check using manager membership and local flags, removing the indexed entry for request nine.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005DCD70.cpp --va 0x005DCD70 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_005DCD70@Self
+// bin: pc
+// what: Answers a requested state check using manager membership and local flags, removing the indexed entry for request nine.
+// va: 0x005DCD70
+// tool: gpt-6.1-sol
+// how: read
+
+typedef volatile int vint;
+struct Inner { char p[0x1c]; short index; };
+struct Manager { unsigned char sub_005DDA10(void*); void* sub_005DDA30(); };
+struct Other { int pad; void* value; };
+struct Self { char p[12]; Inner* inner; int field; unsigned char flags; int test6();int test3();unsigned char sub_005DCD70(int,int); };
+extern "C" { extern Manager* DAT_0082A2C4; extern Other* DAT_0082A2C0; void __cdecl sub_005E9880(short); }
+__forceinline int Self::test6(){if(!DAT_0082A2C4->sub_005DDA10((char*)this-64)) { int yes=1;if(flags&yes) return yes; } return 0;}
+__forceinline int Self::test3(){void*base=(char*)this-64;return DAT_0082A2C4->sub_005DDA30()==base && DAT_0082A2C0->value!=base;}
+unsigned char Self::sub_005DCD70(int code,int unused) {
+switch(code) {
+case 9:
+sub_005E9880(inner ? inner->index : (short)-1);{unsigned char r=flags;r&=1;return r;}
+case 2: return DAT_0082A2C4->sub_005DDA10((char*)this-64) ? 0:1;
+case 12: {int f=*(vint*)&field;unsigned char b=(unsigned char)f;b&=3;return b ? 1:0;}
+case 5: return DAT_0082A2C4->sub_005DDA10((char*)this-64);
+case 6:return test6();
+case 11: return !DAT_0082A2C4->sub_005DDA10((char*)this-64);
+case 3:return test3();
+default: return true;
+}
 }
 
 // ============================================================================

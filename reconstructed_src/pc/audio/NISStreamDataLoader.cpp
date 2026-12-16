@@ -1,13 +1,54 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/NISStreamDataLoader.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/NISStreamDataLoader.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] NISStreamDataLoader::vfunc_06 (0x004413E0, 460 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Allocates a record, hashes the first streamed name as its ID, and reads a second name, four unsigned values, and a float into it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004413E0.cpp --va 0x004413E0 --bin pc --match sub_004413E0
+// bin: pc
+// what: Allocates a record, hashes the first streamed name as its ID, and reads a second name, four unsigned values, and a float into it.
+// va: 0x004413E0
+// tool: floor-recovery
+// how: read
+
+void* __cdecl operator new(unsigned);
+void __cdecl operator delete(void*);
+extern "C" unsigned __cdecl sub_006DC230(const char*,unsigned);
+struct Stream {void sub_006EB050(void*,unsigned,unsigned,unsigned);};
+template<class T> __forceinline T read(Stream*s){T value;s->sub_006EB050(&value,1,sizeof(T),1);return value;}
+struct Loader {char p[0x284];Stream* stream;};
+struct Class_00668440_and_005E1BB0 {
+ unsigned value;
+ Class_00668440_and_005E1BB0(const char*s);
+ ~Class_00668440_and_005E1BB0();
+ Class_00668440_and_005E1BB0* sub_00668440(const char*);
+ void sub_005E1BB0();
+};
+struct Field {char p[8];void sub_00668370(const Class_00668440_and_005E1BB0&);};
+struct Class_004412E0 {unsigned a;Field name;unsigned c,d,e,f;float g;Class_004412E0();};
+void __stdcall sub_004413E0(Class_004412E0**out,unsigned*uid,Loader*loader,int unused) {
+ char buffer[256]={0};
+ Class_004412E0* item=new Class_004412E0;
+ unsigned n=read<unsigned char>(loader->stream);
+ loader->stream->sub_006EB050(buffer,n,1,1);buffer[n]=0;
+ *uid=sub_006DC230(buffer,0);*out=item;
+ n=read<unsigned char>(loader->stream);
+ loader->stream->sub_006EB050(buffer,n,1,1);buffer[n]=0;
+ item->name.sub_00668370(Class_00668440_and_005E1BB0(buffer));
+ item->c=read<unsigned>(loader->stream);
+ item->d=read<unsigned>(loader->stream);
+ item->e=read<unsigned>(loader->stream);
+ item->f=read<unsigned>(loader->stream);
+ item->g=read<float>(loader->stream);
+}
 
 // ============================================================================
 // [VERIFIED] NISStreamDataLoader::vfunc_03 (0x005F7A30, 30 B)

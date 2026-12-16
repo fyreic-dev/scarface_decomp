@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/TextureBuilder.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/TextureBuilder.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -34,6 +34,79 @@ int Class_0068A6F0::sub_0068A6F0(int a1)
 {
     m_Field28 = a1;
     return a1;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::TextureBuilder::vfunc_02 (0x0068AC40, 375 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When enabled, converts one row of palette indices to 4-, 8-, 16-, or 32-bit output, then advances the destination and row count.
+// ============================================================================
+// bin: pc
+// va: 0x0068AC40
+// what: When enabled, converts one row of palette indices to 4-, 8-, 16-, or 32-bit output, then advances the destination and row count.
+// tool: floor-recovery
+// how: read
+
+extern "C" void* memcpy(void* d, const void* s, unsigned int n);
+
+struct _pddiLockInfo {
+    int width;
+    int u04;
+    int bpp;
+    int u0c;
+    int u10;
+    int u14;
+    int f18;
+    int f1c;
+    int f20;
+    int f24;
+    int f28;
+    int f2c;
+    int f30;
+    int f34;
+    unsigned int sub_0068A4D0(unsigned int c);
+};
+
+struct CopyCtx {
+    int u0;
+    int enable;
+    unsigned int* palette;
+    _pddiLockInfo* info;
+    int stride;
+    unsigned char* dst;
+    int rows;
+    void sub_0068AC40(unsigned char* src);
+};
+
+void CopyCtx::sub_0068AC40(unsigned char* src) {
+    if (enable == 0) return;
+    if (info->bpp == 0x10) {
+        unsigned short* d = (unsigned short*)dst;
+        for (int x = 0; x < info->width; x++) {
+            unsigned int p = palette[*src];
+            unsigned int v = ((p & 0xff) >> info->f30) << info->f20;
+            v |= ((p & 0xff0000) >> info->f28) << info->f18;
+            v |= ((p & 0xff000000) >> info->f34) << info->f24;
+            v |= ((p & 0xff00) >> info->f2c) << info->f1c;
+            *d++ = (unsigned short)v;
+            src++;
+        }
+    } else if (info->bpp == 0x20) {
+        unsigned int* d = (unsigned int*)dst;
+        for (int x = 0; x < info->width; x++) {
+            *d++ = info->sub_0068A4D0(palette[*src++]);
+        }
+    } else if (info->bpp == 8) {
+        memcpy(dst, src, info->width);
+    } else if (info->bpp == 4) {
+        unsigned char* d = dst;
+        for (int x = 0; x < info->width; x += 2) {
+            *d++ = (unsigned char)((src[1] << 4) | (src[0] & 0xf));
+            src += 2;
+        }
+    }
+    dst += stride;
+    rows++;
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dContext.cpp (112 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dContext.cpp (114 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 112 of 122 functions matched (91.80%). NOT COMPLETE YET.
-// The 10 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 114 of 122 functions matched (93.44%). NOT COMPLETE YET.
+// The 8 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -3735,6 +3735,51 @@ namespace pure3d
 void* pure3d::d3dContext::sub_0064BD30()
 {
     return m_Field2D4->sub_00656C50();
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_100 (0x0064BE30, 284 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the stored context value for a recognized key, otherwise delegates to a fallback that returns zero for key 256 or a global value.
+// ============================================================================
+// bin: pc
+// va: 0x0064BE30
+// what: Returns the stored context value for a recognized key, otherwise delegates to a fallback that returns zero for key 256 or a global value.
+// tool: floor-recovery
+// how: read
+
+namespace pure3d
+{
+class pddiBaseContext
+{
+public:
+    int sub_00659EA0(unsigned int key);
+    int sub_0064BE30(unsigned int key);
+};
+}
+
+#define PF(off) (*(int*)((char*)this + (off)))
+
+int pure3d::pddiBaseContext::sub_0064BE30(unsigned int key) {
+ switch(key) {
+ case 0x101:return PF(0x4f8);
+ case 0x102:return PF(0x4f4);
+ case 0x106:return PF(0x508);
+ case 0x103:return PF(0x50c);
+ case 0x104:return PF(0x51c);
+ case 0x107:return PF(0x510);
+ case 0x10b:return PF(0x524);
+ case 0x108:return PF(0x52c);
+ case 0x200200:return PF(0x520);
+ case 0x200300:return PF(0x518);
+ case 0x400001:return PF(0x534);
+ case 0x400002:return PF(0x514);
+ case 0x500001:return PF(0x4fc);
+ case 0x500004:return PF(0x500);
+ case 0x500005:return PF(0x504);
+ case 0x500006:return PF(0x528);
+ default:return sub_00659EA0(key);
+ }
 }
 
 // ============================================================================
@@ -15447,6 +15492,87 @@ extern "C" int __fastcall sub_0065AA00(char *value, int unused) {
     int value24 = result + value23;
     self->unk15c = value24;
     return result;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_98 (0x0065AB20, 409 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances the flag-selected record stacks, copies fields from their previous entries, and updates the current entry pointers.
+// ============================================================================
+// bin: pc
+// va: 0x0065AB20
+// what: Advances the flag-selected record stacks, copies fields from their previous entries, and updates the current entry pointers.
+// tool: gpt-6.2-sol
+// how: read
+
+struct Hdr { int u0; int u4; int count; char* data; };
+
+struct Ctl {
+    char pad[0x138];
+    Hdr* p138;
+    Hdr* p13c;
+    Hdr* p140;
+    Hdr* p144;
+    Hdr* p148;
+    char* e14c;
+    char* e150;
+    char* e154;
+    char* e158;
+    char* e15c;
+
+    void sub_0065AB20(unsigned char flags);
+};
+
+struct Small{char data[52];void sub_0065A2D0(const Small*);};
+struct Large{char data[1004];void sub_0065A330(const Large*);};
+extern "C" void __fastcall sub_0065A7A0(Hdr* h);
+
+void Ctl::sub_0065AB20(unsigned char flags) {
+    unsigned one = 1;
+    if (flags & one) {
+        sub_0065A7A0(p13c);
+        e150 = p13c->data + p13c->count * 28;
+    }
+    if (flags & 2) {
+        Hdr* h=p138;
+        h->count+=one;
+        Small* now=(Small*)h->data+h->count;
+        now->sub_0065A2D0(now-1);
+        e14c = p138->data + p138->count * 52;
+    }
+    if (flags & 4) {
+        Hdr* h = p140;
+        h->count += one;
+        Large* now=(Large*)h->data+h->count;
+        now->sub_0065A330(now-1);
+        e154 = p140->data + p140->count * 1004;
+    }
+    if (flags & 8) {
+        Hdr* h = p144;
+        h->count += one;
+        char* e = h->data + h->count * 20;
+        char* prev = e - 20;
+        e[4] = prev[4];
+        *(int*)(e + 8) = *(int*)(prev + 8);
+        *(int*)(e + 12) = *(int*)(prev + 12);
+        *(int*)(e + 16) = *(int*)(prev + 16);
+        e158 = p144->data + p144->count * 20;
+    }
+    if (flags & 0x10) {
+        Hdr* h = p148;
+        h->count += one;
+        char* e = h->data + h->count * 36;
+        char* prev = e - 36;
+        e[4] = prev[4];
+        *(int*)(e + 8) = *(int*)(prev + 8);
+        *(int*)(e + 12) = *(int*)(prev + 12);
+        *(int*)(e + 16) = *(int*)(prev + 16);
+        *(int*)(e + 20) = *(int*)(prev + 20);
+        *(int*)(e + 24) = *(int*)(prev + 24);
+        *(int*)(e + 28) = *(int*)(prev + 28);
+        *(int*)(e + 32) = *(int*)(prev + 32);
+        e15c = p148->data + p148->count * 36;
+    }
 }
 
 // ============================================================================

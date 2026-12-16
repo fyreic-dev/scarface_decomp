@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ImageFont.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ImageFont.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -271,6 +271,75 @@ void Owner::Func(Obj* a1, int a2, int a3, const short* a4, int a5) {
     } while (str[i] != 0);
   }
   a1->s1();
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::ImageFont::vfunc_19 (0x006996F0, 376 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Draws text up to the first newline with glyph widths and spacing, optional centering, and font settings copied for sinks of kind 8.
+// ============================================================================
+// bin: pc
+// va: 0x006996F0
+// what: Draws text up to the first newline with glyph widths and spacing, optional centering, and font settings copied for sinks of kind 8.
+// tool: gpt-6.2-sol
+// how: read
+
+struct Font;
+struct Base {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13();
+    virtual void draw(Font*, int, int, int, int, int, int);
+    virtual void v15();
+    virtual int count();
+    virtual void set(int, int);
+    virtual int width(const unsigned short*);
+    virtual int get(int);
+};
+struct Font : Base {};
+struct Sink : Base { char pad[0x10]; int kind; };
+struct Rec { unsigned short w0, w1, w2, w3, w4, w5; };
+
+struct Self : Base {
+    char pad0[0x10];
+    int height, ascent;
+    char pad1[8];
+    Font* font;
+    int fallback;
+    char pad2[4];
+    Rec* glyphs;
+    int sub_006995F0(unsigned short ch);
+    void sub_006996F0(Sink*, int, int, const unsigned short*, int);
+};
+
+void Self::sub_006996F0(Sink* sink, int y, int x, const unsigned short* text, int flags)
+{
+    if (!text || *text == 0 || *text == 10) return;
+    if (sink->kind == 8) {
+        Font* source = font;
+        int n = source->count();
+        for (int i = 0; i < n; ++i) sink->set(i, source->get(i));
+    }
+    int adjustment = (flags & 1) ? -(width(text) / 2) : 0;
+    y += adjustment;
+    x += height - ascent;
+    unsigned short ch = *text;
+    if (!ch) return;
+    *reinterpret_cast<const unsigned short* volatile*>(&text) = text;
+    do {
+        if (ch == 10) break;
+        int idx = sub_006995F0(ch);
+        if (!idx) idx = fallback;
+        unsigned offset=idx*sizeof(Rec);
+        sink->draw(font, 0, 0, ((Rec*)((char*)glyphs+offset))->w1, height, y, x);
+        y += ((Rec*)((char*)glyphs+offset))->w1;
+        sink->draw(font, ((Rec*)((char*)glyphs+offset))->w0, 0, ((Rec*)((char*)glyphs+offset))->w3, height, y, x);
+        y += ((Rec*)((char*)glyphs+offset))->w3;
+        sink->draw(font, 0, 0, ((Rec*)((char*)glyphs+offset))->w2, height, y, x);
+        y += ((Rec*)((char*)glyphs+offset))->w2;
+        ch = *++text;
+    } while (ch != 0);
 }
 
 // ============================================================================

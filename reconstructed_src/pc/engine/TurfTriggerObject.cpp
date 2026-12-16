@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/TurfTriggerObject.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/TurfTriggerObject.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -59,5 +57,90 @@ TurfTriggerObject* TurfTriggerObject::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] TurfTriggerObject::vfunc_04 (0x00642A00, 414 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as VisibilityTriggerObject::vfunc_04 (PC 0x00642D10), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00642A00
+// what: When enabled, rebuilds a registered object from up to 20 vector properties and a float, links it to this object, and clears processed properties.
+// tool: gpt-6.2-sol
+// how: read
+
+struct Vec3 { int x, y, z; };
+
+extern "C" {
+void __cdecl sub_004BDBA0(void*);
+void* __cdecl sub_004C11A0(void*, const char*);
+float __cdecl sub_004C0880(const char*);
+void* __cdecl sub_004BDB10(int, Vec3*, unsigned, void*);
+unsigned __cdecl strlen(const char*);
+void sub_006429B0();
+extern const char DAT_0075cfe8[];
+extern const char DAT_0075cfe0[];
+extern const char DAT_007637a8[];
+extern const char DAT_0075a118[];
+extern "C" __declspec(dllimport) int __cdecl sprintf(char*, const char*, ...);
+}
+
+struct Class_00642A00 {
+    void sub_00642A00(bool flag);
+    void sub_004444D0(bool);
+    const char* sub_00444310(const char*, int);
+    void sub_004453D0(const char*, int, int);
+    char pad[0x20];
+    void* field20;
+};
+
+void Class_00642A00::sub_00642A00(bool flag)
+{
+    sub_004444D0(flag);
+    if (!flag) return;
+    if (field20) {
+        sub_004BDBA0(field20);
+        field20 = 0;
+    }
+    int n = 0;
+    volatile bool ok = true;
+    union { unsigned bits; float value; } m;
+    m.bits = n;
+    volatile unsigned storedLength;
+    Vec3 out;
+    char buf[256];
+    Vec3 arr[20];
+    Vec3* p = arr;
+    do {
+        if (n>=20) break;
+        sprintf(buf, DAT_0075cfe8, n);
+        const char* s = sub_00444310(buf, 0);
+        if (s) {
+            unsigned len = strlen(s);
+            storedLength=len;
+            if (len) {
+                register Vec3* dst = p;
+                n += 1;
+                p++;
+                *dst = *(Vec3*)sub_004C11A0(&out, s);
+            } else ok = false;
+        } else ok = false;
+        sub_004453D0(buf, 0, 0);
+    } while (ok);
+    const char* s = sub_00444310(DAT_0075cfe0, 0);
+    if (s) {
+        unsigned len = strlen(s);
+        storedLength=len;
+        if (len) m.value=sub_004C0880(s);
+    }
+    sub_004453D0(DAT_0075cfe0, 0, 0);
+    if (n > 0) {
+        field20 = sub_004BDB10(n, arr, m.bits, (void*)sub_006429B0);
+    }
+    if (field20) *(Class_00642A00**)field20 = this;
+    if (sub_00444310(DAT_007637a8, 0)) sub_004453D0(DAT_007637a8, 0, 0);
+    if (sub_00444310(DAT_0075a118, 0)) sub_004453D0(DAT_0075a118, 0, 0);
 }
 

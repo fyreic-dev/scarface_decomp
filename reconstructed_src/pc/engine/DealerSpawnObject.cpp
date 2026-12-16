@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DealerSpawnObject.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DealerSpawnObject.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 9 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -326,6 +324,122 @@ DealerSpawnObject* DealerSpawnObject::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] DealerSpawnObject::vfunc_38 (0x005F8010, 1087 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Loads four resources, expires saved points, searches for a nearby point clear of actors and saved points, and refreshes or disables the object.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005F8010.cpp --va 0x005F8010 --bin pc --match sub_005F8010@Self
+// bin: pc
+// what: Loads four resources, expires saved points, searches for a nearby point clear of actors and saved points, and refreshes or disables the object.
+// va: 0x005F8010
+// tool: gpt-6.2-sol
+// how: read
+
+struct Vec{float x,y,z;Vec(){}Vec(float a,float b,float c):x(a),y(b),z(c){} Vec operator-(const Vec&v)const{return Vec(x-v.x,y-v.y,z-v.z);}float square()const{return x*x+y*y+z*z;}void zero(){x=0;y=0;z=0;}};
+struct Actor{char pad[0x64];Vec position;};
+struct Query{void sub_0063CF90(float);void sub_0063CFA0(float);bool sub_0063E7C0(int,int,const Vec*,Vec*,Vec*,int,int);};
+struct Factory{void*sub_006027F0(const char*,int);};
+extern "C" Factory* DAT_0082C020;
+extern "C" bool DAT_0082BA84;
+extern "C" char DAT_0075BCF4[],DAT_0075BCE4[],DAT_0075BCD4[],DAT_0075BCC4[];
+extern "C" float DAT_0075BBCC,DAT_0074811C,DAT_0075BCC0,DAT_0075BCBC,DAT_00746124;
+extern "C" bool sub_0063ED90();
+extern "C" Query*sub_0063CEB0();
+extern "C" bool sub_006043D0(int*,float);
+struct Self{virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17();
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual void v24();
+virtual void v25();
+virtual void v26();
+virtual void v27();
+virtual void v28();
+virtual void v29();
+virtual void v30();
+virtual void v31();
+virtual void v32();
+virtual void v33();
+virtual void v34();
+virtual void v35();
+virtual void v36();
+virtual void disable();
+virtual void v38();
+virtual void v39();
+virtual void v40();
+virtual void v41();
+virtual bool active();
+char p4[0x73];unsigned char flags;bool ready;char p79[3];void*a,*b,*c,*d;int p8c,capacity,count,state;Actor*a0,*a1,*a2;Vec points[20];int times[20];
+void sub_005F8010(const Vec*);void sub_005F7E50();void sub_005F7EB0(const Vec*,const Vec*);
+};
+void Self::sub_005F8010(const Vec* origin){
+ if(!ready){
+ a=DAT_0082C020->sub_006027F0(DAT_0075BCF4,2);
+ b=DAT_0082C020->sub_006027F0(DAT_0075BCE4,2);
+ c=DAT_0082C020->sub_006027F0(DAT_0075BCD4,2);
+ d=DAT_0082C020->sub_006027F0(DAT_0075BCC4,2);
+ if(a&&b&&c&&d){ready=true;capacity=4;}
+ }
+ if((flags&1)&&DAT_0082BA84&&!sub_0063ED90()){
+ for(int i=0;i<20;++i){if(sub_006043D0(&times[i],600.f))points[i].zero();}
+ if(state<3){
+ /* @region R0104 */
+ Query*query=sub_0063CEB0();
+ if(query){
+ query->sub_0063CF90(35.f);query->sub_0063CFA0(80.f);
+ Vec best;best.zero();float scratch;float nearest=1.e12f;
+ int types[3];types[0]=4;types[1]=5;types[2]=6;
+ int costs[3];costs[0]=3000;costs[1]=6000;costs[2]=10000;
+ /* @endregion */
+ for(int i=0;i<3;++i){
+ if(costs[i]>0){
+ Vec point,extra;
+ if(query->sub_0063E7C0(types[i],0,origin,&point,&extra,0,1)){
+ float clearance=DAT_0075BBCC;
+ if(a0){scratch=(point-a0->position).square();if(scratch<DAT_0075BBCC)clearance=scratch;}
+ if(a1){scratch=(point-a1->position).square();if(scratch<clearance)clearance=scratch;}
+ if(a2){scratch=(point-a2->position).square();if(scratch<clearance)clearance=scratch;}
+ bool near=false;
+ for(int j=0;j<20;++j){if(times[j]!=-1&&(point-points[j]).square()<DAT_0074811C){near=true;break;}}
+ scratch=(point-*origin).square();
+ if(scratch<nearest&&scratch>=DAT_0075BCC0&&clearance>DAT_0075BCBC&&!near){best=point;nearest=scratch;}
+ }
+ }
+ }
+ if(nearest<=DAT_00746124&&nearest>=DAT_0075BCC0){
+ sub_005F7E50();
+ if(count>0&&!active()){Vec direction(0,0,-1);sub_005F7EB0(&best,&direction);}
+ goto refresh;
+ }
+ }
+ }
+ if(state==0){disable();return;}
+ refresh:
+ sub_005F7E50();
+ }else disable();
 }
 
 // ============================================================================

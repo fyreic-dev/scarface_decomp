@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AirplaneLocomotion.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AirplaneLocomotion.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 8 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -370,5 +368,41 @@ void Obj::sub_004C2B20(int a1) {
       }
     }
   }
+}
+
+// ============================================================================
+// [VERIFIED] AirplaneLocomotion::vfunc_01 (0x004C3270, 340 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates movement state and handlers for a valid actor and controller, tracks fast motion, and conditionally offsets the body's position.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004C3270.cpp --va 0x004C3270 --bin pc --match sub_004C3270@Owner
+// bin: pc
+// what: Updates movement state and handlers for a valid actor and controller, tracks fast motion, and conditionally offsets the body's position.
+// va: 0x004C3270
+// tool: floor-recovery
+// how: read
+
+extern "C" float DAT_0072F994,DAT_0073CB48;
+namespace math {struct Vector {float x,y,z;Vector(float a,float b,float c):x(a),y(b),z(c){} float sub_00401880()const;};}
+struct Frame {char pad[0xc];float dt;};
+struct Body {unsigned flags;char pad[0x48];math::Vector velocity;void sub_006C82C0(const math::Vector*);};
+struct Actor {char pad[0x28];Body* body;char pad2[0x154];unsigned flags;float sub_004D0AB0();const float* sub_004D0920();};
+struct Controller {bool sub_005137E0();};
+struct Filter {float x,y,z;void sub_004D6D60();};
+__forceinline float square(float x){return x*x;}
+struct Owner {int pad;Actor* actor;Controller* controller;Filter first,second;char pad2[0x2c];bool state;char pad3[3];float time;void sub_004C29D0(Frame*);void sub_004C28E0();void sub_004C2070();void sub_004C3190(Frame*);void sub_004C1D40();void sub_004C27A0(Body*);void sub_004D6A80(Frame*);void sub_004C3270(Frame*);};
+void Owner::sub_004C3270(Frame* f) {
+if(f->dt<=DAT_0072F994 || !actor || !controller)return;
+if(actor->sub_004D0AB0()<DAT_0073CB48)return;
+Body* b=actor->body;if(!b)return;
+sub_004C29D0(f);first.sub_004D6D60();second.sub_004D6D60();
+static float DAT_008223E4=square(20.0f);
+bool fast=b->velocity.sub_00401880()>DAT_008223E4;
+sub_004C28E0();
+if(actor->flags&1) {if(fast){if(time>1.0f)state=false;else time+=f->dt;}else state=false;}else {state=fast;time=0;}
+sub_004C2070();if(!controller->sub_005137E0())sub_004C3190(f);
+sub_004C1D40();sub_004C27A0(b);
+if(!(b->flags&1)){const float* p=actor->sub_004D0920();math::Vector v(0,*p,0);b->sub_006C82C0(&v);}
+sub_004D6A80(f);
 }
 

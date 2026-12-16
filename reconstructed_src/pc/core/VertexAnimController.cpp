@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/VertexAnimController.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/VertexAnimController.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -40,6 +38,36 @@ bool __stdcall sub_006A16D0(DriveObject_006A16D0* drive)
         return drive->m_Field18 == 0x58545256;
     }
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::VertexAnimController::vfunc_09 (0x006A1700, 170 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets a controller from the lower key's integer value and, when a distinct upper key exists, passes its value, blend fraction, and track mode.
+// ============================================================================
+// bin: pc
+// va: 0x006A1700
+// what: Sets a controller from the lower key's integer value and, when a distinct upper key exists, passes its value, blend fraction, and track mode.
+// tool: floor-recovery
+// how: read
+
+struct Track {int pad,mode;void sub_0066F060(float,int*,int*);void sub_0066F150(int,float*,int*);};
+struct Node {Track*sub_0066DF20();};
+struct Finder {Node*sub_0066DF70(int,unsigned,unsigned);};
+struct Controller {void sub_006AA280(int,int);void sub_006AA300(int,float,int);};
+struct Root {char pad[40];float frame;int pad2c;Finder*finder;Controller*controller;void sub_006A1700();};
+void Root::sub_006A1700() {
+ Track*t=finder->sub_0066DF70(0,0x58545256,0x544e49)->sub_0066DF20();
+ if(t) {
+ int lower,upper,value1,value2;float time1,time2;
+ t->sub_0066F060(frame,&lower,&upper);
+ t->sub_0066F150(lower,&time1,&value1);
+ controller->sub_006AA280(value1,1);
+ if(lower!=upper) {
+ t->sub_0066F150(upper,&time2,&value2);
+ controller->sub_006AA300(value2,(frame-time1)/(time2-time1),t->mode);
+ }
+ }
 }
 
 // ============================================================================

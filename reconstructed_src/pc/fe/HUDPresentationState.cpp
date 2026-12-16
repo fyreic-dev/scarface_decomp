@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDPresentationState.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDPresentationState.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 10 functions matched (70.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 10 functions matched (90.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -173,6 +173,94 @@ int HUDPresentationState::vfunc_05() {
 }
 
 // ============================================================================
+// [VERIFIED] HUDPresentationState::vfunc_06 (0x004F2820, 340 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When two context fields match, creates heaps, updates context state and ID, conditionally adds a list entry, and advances its own state to 4.
+// ============================================================================
+// bin: pc
+// va: 0x004F2820
+// what: When two context fields match, creates heaps, updates context state and ID, conditionally adds a list entry, and advances its own state to 4.
+// tool: floor-recovery
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004F2820.cpp --va 0x004F2820 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_004F2820
+
+extern "C" char DAT_0073DC14;
+struct Context { char p[0x5c]; int state; short id; };
+extern "C" Context* DAT_00822C18;
+extern "C" unsigned int DAT_007C7D80;
+extern "C" unsigned int DAT_007BE330;
+extern "C" unsigned int DAT_007BE33C;
+extern "C" unsigned int DAT_007BE338;
+extern "C" unsigned int DAT_007BE344;
+extern "C" unsigned int DAT_007BE348;
+extern "C" int DAT_007C7D6C;
+extern "C" int DAT_007C7D70;
+extern "C" int DAT_007C7D5C;
+extern "C" int DAT_007C7D58;
+extern "C" int DAT_007C7D50;
+static volatile int DAT_007C7D4C;
+extern "C" int DAT_007C7D78;
+extern "C" void* DAT_00827508;
+extern "C" void* DAT_0080AC04;
+
+struct MemoryManager
+{
+    static void* CreateGameHeap(int, int, int, int);
+};
+
+struct Thing827508
+{
+    void* sub_005A52B0(int);
+};
+
+extern "C" short __cdecl sub_0047E690(int);
+extern "C" int __cdecl sub_004B7E80(int);
+extern "C" void __cdecl sub_004BBBC0();
+extern "C" int __cdecl CreateAndAppendToList(int, int, int, int, int);
+extern "C" void __cdecl sub_00438C90(int);
+
+struct Con
+{
+    static int evaluate(int, int, int, int, int);
+};
+
+class Class_004F2820
+{
+public:
+    void sub_004F2820();
+};
+
+void Class_004F2820::sub_004F2820()
+{
+    char* o = (char*)DAT_00822C18;
+    if (*(int*)(o + 0x14) != *(int*)(o + 0x18)) return;
+
+    MemoryManager::CreateGameHeap(DAT_007C7D6C, (int)(DAT_007BE330 >> 1), DAT_007C7D80, 0x10);
+    MemoryManager::CreateGameHeap(DAT_007C7D70, (int)(DAT_007BE330 >> 1), DAT_007C7D80, 0x10);
+    MemoryManager::CreateGameHeap(DAT_007C7D5C, (int)DAT_007BE33C, DAT_007C7D80, 0x10);
+    MemoryManager::CreateGameHeap(DAT_007C7D58, DAT_007BE338, DAT_007C7D80, 0x10);
+    MemoryManager::CreateGameHeap(DAT_007C7D50, (int)DAT_007BE344, (int)DAT_007C7D80, 0x10);
+
+    Context*ctx=DAT_00822C18;
+    ctx->state=3;
+    short ax=sub_0047E690(DAT_007C7D4C);
+    if(ctx->id==-1)ctx->id=ax;
+
+    char* eax = (char*)((Thing827508*)DAT_00827508)->sub_005A52B0(0x4f);
+    register char* p = (char*)DAT_0080AC04;
+    if (*(int*)(p+0x4c)!=0x40 || (eax && (*(char*)(eax+0x7c)!=0 || *(char*)(eax+0x71)!=0))) {
+        if (!sub_004B7E80(DAT_007C7D78)) {
+            do { CreateAndAppendToList(DAT_007C7D78, DAT_007BE348, 1, DAT_007C7D80, 0); } while (0);
+            sub_004BBBC0();
+        }
+    }
+
+    sub_00438C90(DAT_007C7D58);
+    Con::evaluate((int)&DAT_0073DC14, 0, 0, 0, -1);
+    *(int*)((char*)this + 8) = 4;
+}
+
+// ============================================================================
 // [VERIFIED] HUDPresentationState::vfunc_07 (0x004F2980, 63 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Probably checks if a counter reached its target, and if so shows a message, sets state 5 and starts a follow-up.
@@ -313,6 +401,85 @@ void Class_004F2A30::sub_004F2A30()
         ((Object*)sub_004F1010())->sub_004F0F40();
         return;
     }
+}
+
+// ============================================================================
+// [VERIFIED] HUDPresentationState::vfunc_13 (0x004F2AE0, 301 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: After readiness checks, either calls a handler with zero or processes seven name lookups, sets a status to 2 and clears two fields.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004F2AE0.cpp --va 0x004F2AE0 --bin pc --match sub_004F2AE0@Cls
+// bin: pc
+// what: After readiness checks, either calls a handler with zero or processes seven name lookups, sets a status to 2 and clears two fields.
+// va: 0x004F2AE0
+// tool: gemini-4 (high effort)
+// how: read
+
+extern "C" void* DAT_0080ac04;
+extern "C" void* DAT_00827514;
+extern "C" void* DAT_00822c18;
+extern "C" int DAT_007c7d78;
+extern "C" int DAT_007c7d50;
+extern "C" char DAT_0072f928[];
+static char* volatile DAT_007c7d5c = DAT_0072f928;
+extern "C" int DAT_007c7d54;
+extern "C" int DAT_007c7d58;
+extern "C" int DAT_007c7d60;
+extern "C" int DAT_007c7d6c;
+extern "C" int DAT_007c7d70;
+extern "C" int DAT_007c7d80;
+
+extern "C" int __cdecl sub_00438CD0();
+extern "C" void __cdecl sub_00438C90(int);
+extern "C" void __cdecl sub_004BBC00();
+extern "C" void __cdecl sub_004B8210(int);
+extern "C" int __cdecl sub_0043CC30(int);
+extern "C" void __cdecl sub_0043CEC0(int);
+extern "C" void __cdecl sub_005E1BB0(int);
+
+class Cls {
+public:
+  void sub_004F2AE0();
+  int m_f0;
+  int m_f4;
+  int m_f8;
+};
+
+__forceinline bool Ready() {
+ char* q;
+ if(*(int*)((char*)DAT_0080ac04+0x50)==1) {
+  char* p=(char*)DAT_00827514;
+  if(!p || *(int*)(p+0x9c)!=1) {
+   q=(char*)DAT_00822c18;
+   return *(int*)(q+0x24)==*(int*)(q+0x28);
+  }
+ }
+ q=(char*)DAT_00822c18;
+ return *(int*)(q+0x24)==*(int*)(q+0x28) && *(int*)(q+0x34)==*(int*)(q+0x38);
+}
+void Cls::sub_004F2AE0() {
+ if(!Ready())return;
+ char* q;
+  if (sub_00438CD0() != 7) {
+    sub_00438C90(0);
+    return;
+  }
+  if (*(int*)((char*)DAT_0080ac04 + 0x50) != 1) {
+    sub_004BBC00();
+    sub_004B8210(DAT_007c7d78);
+  }
+  sub_0043CEC0(sub_0043CC30(DAT_007c7d50));
+  q = (char*)DAT_00822c18;
+  *(int*)(q + 0x5c) = 2;
+  sub_0043CEC0(sub_0043CC30((int)DAT_007c7d5c));
+  sub_0043CEC0(sub_0043CC30(DAT_007c7d54));
+  sub_0043CEC0(sub_0043CC30(DAT_007c7d58));
+  sub_0043CEC0(sub_0043CC30(DAT_007c7d60));
+  sub_0043CEC0(sub_0043CC30(DAT_007c7d6c));
+  sub_0043CEC0(sub_0043CC30(DAT_007c7d70));
+  sub_005E1BB0(DAT_007c7d80);
+  m_f8 = 0;
+  m_f4 = 0;
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/FightBettingHUD.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/FightBettingHUD.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 8 functions matched (62.50%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -30,6 +30,68 @@ public:
 void* FightBettingHUD::vfunc_00()
 {
     return DAT_00827D74;
+}
+
+// ============================================================================
+// [VERIFIED] FightBettingHUD::vfunc_29 (0x0059FE10, 479 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Finds named HUD elements, enables one, configures a meter limit, and creates and links a supporting object.
+// ============================================================================
+// bin: pc
+// va: 0x0059FE10
+// what: Finds named HUD elements, enables one, configures a meter limit, and creates and links a supporting object.
+// tool: gpt-6-astra
+// how: read
+
+extern "C" char DAT_0074d384[];
+extern "C" char DAT_0074d36c[];
+extern "C" char DAT_0074d350[];
+extern "C" char DAT_0074d334[];
+extern "C" char DAT_0074d318[];
+extern "C" char DAT_0074d2fc[];
+extern "C" char DAT_0074d2e0[];
+extern "C" char DAT_0074d2d0[];
+extern "C" char DAT_0074d2c0[];
+extern "C" char DAT_0074d2ac[];
+extern "C" char DAT_0074d298[];
+extern "C" char DAT_0074d280[];
+extern "C" char DAT_0074d268[];
+extern "C" char DAT_0074d254[];
+extern "C" char DAT_0074d23c[];
+extern "C" char DAT_0074d228[];
+extern "C" char DAT_0074d208[];
+extern "C" char DAT_0074c934[];
+extern "C" char DAT_0073ddfc[];
+
+struct UI {virtual void f0();virtual void f1();virtual void f2();virtual void f3();virtual void f4();virtual void f5();virtual void f6();virtual void f7();virtual void f8();virtual void f9();virtual void f10();virtual void f11();virtual void f12();virtual void f13();virtual void f14();virtual void f15();virtual void f16();virtual void f17(int);};
+struct Meter {virtual void f0();virtual void f1();virtual void f2();virtual void f3();virtual void f4(float);};
+struct Object {Object*sub_005C45F0();void sub_005C4670(int,int,int);void sub_005C4700(void*);};
+extern "C" {UI*sub_00438F20(const char*);const char*sub_004C0D70(const char*,int);bool IsNonEmptyNonExcludedName(const char*);int sub_0043CC30(const char*);void*sub_0043CE20(unsigned,int);}
+namespace Con{const char*evaluate(const char*,int,int,int,int);}
+struct Self {char pad[0x28];int f28;Meter meter;char pad30[0x128];Object*object;UI* p15c;UI*p160,*p164,*p168,*p16c,*p170;UI*first[2];UI*second[2];UI*p184,*p188,*p18c,*p190,*p194,*p198,*p19c,*p1a0;void sub_005AF720();void sub_0059FE10();};
+void Self::sub_0059FE10(){
+ sub_005AF720();
+p160=sub_00438F20(DAT_0074d384);
+p164=sub_00438F20(DAT_0074d36c);
+p168=sub_00438F20(DAT_0074d350);
+p16c=sub_00438F20(DAT_0074d334);
+p170=sub_00438F20(DAT_0074d318);
+p194=sub_00438F20(DAT_0074d2fc);
+p198=sub_00438F20(DAT_0074d2e0);
+p184=sub_00438F20(DAT_0074d2d0);
+p188=sub_00438F20(DAT_0074d2c0);
+p18c=sub_00438F20(DAT_0074d2ac);
+p190=sub_00438F20(DAT_0074d298);
+p19c=sub_00438F20(DAT_0074d280);
+p1a0=sub_00438F20(DAT_0074d268);
+ for(int i=0;i<2;++i){first[i]=sub_00438F20(sub_004C0D70(DAT_0074d254,i+1));second[i]=sub_00438F20(sub_004C0D70(DAT_0074d23c,i+1));}
+ p15c=sub_00438F20(DAT_0074d228);p15c->f17(1);
+ Con::evaluate(DAT_0074d208,0,0,0,-1);
+ int n=25000;if(IsNonEmptyNonExcludedName(Con::evaluate(DAT_0074c934,0,0,0,-1)))n=250000;
+ meter.f4((float)n);
+ Object*p=(Object*)sub_0043CE20(0x4c,sub_0043CC30(DAT_0073ddfc));
+ if(p)p=p->sub_005C45F0();else p=0;
+ object=p;p->sub_005C4670(1,1,0);object->sub_005C4700(&f28);
 }
 
 // ============================================================================

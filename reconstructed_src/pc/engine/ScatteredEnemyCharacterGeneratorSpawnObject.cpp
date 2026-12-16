@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ScatteredEnemyCharacterGeneratorSpawnObject.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ScatteredEnemyCharacterGeneratorSpawnObject.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -236,5 +234,86 @@ ScatteredEnemyCharacterGeneratorSpawnObject* ScatteredEnemyCharacterGeneratorSpa
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] ScatteredEnemyCharacterGeneratorSpawnObject::vfunc_38 (0x005FEB20, 274 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Adjusts child counters on proximity transitions and conditionally submits pending requests, clearing the pending flag when the count is exhausted.
+// ============================================================================
+// bin: pc
+// va: 0x005FEB20
+// what: Adjusts child counters on proximity transitions and conditionally submits pending requests, clearing the pending flag when the count is exhausted.
+// tool: gemini-4 (high effort)
+// how: read
+
+extern "C" float DAT_0072f994;
+
+struct Callee {
+  void sub_005F76A0(int a);
+  void sub_005F7980(int a);
+  void sub_005FE950();
+};
+
+struct V {
+  virtual bool v0();  virtual bool v1();  virtual bool v2();  virtual bool v3();  virtual bool v4();
+  virtual bool v5();  virtual bool v6();  virtual bool v7();  virtual bool v8();  virtual bool v9();
+  virtual bool v10(); virtual bool v11(); virtual bool v12(); virtual bool v13(); virtual bool v14();
+  virtual bool v15(); virtual bool v16(); virtual bool v17(); virtual bool v18(); virtual bool v19();
+  virtual bool v20(); virtual bool v21(); virtual bool v22(); virtual bool v23(); virtual bool v24();
+  virtual bool v25(); virtual bool v26(); virtual bool v27(); virtual bool v28(); virtual bool v29();
+  virtual bool v30(); virtual bool v31(); virtual bool v32(); virtual bool v33(); virtual bool v34();
+  virtual bool v35(); virtual bool v36(); virtual bool v37(); virtual bool v38(); virtual bool v39();
+  virtual bool v40(); virtual bool v41(); virtual bool v42(); virtual bool v43(); virtual bool v44();
+};
+
+struct S {
+  char p0[0x64];
+  float f64, f68, f6c;
+  char p1[8];
+  void* arr[10];
+  float fa0;
+  char p2[8];
+  int cnt;
+  int b0;
+  char p4[0x16];
+  unsigned char ca;
+  unsigned char cb;
+
+  void sub_005FEB20(const float* v);
+};
+
+void S::sub_005FEB20(const float* v) {
+  float dx = v[0] - f64;
+  float dy = v[1] - f68;
+  float dz = v[2] - f6c;
+  bool inB = false;
+  if (fa0 < DAT_0072f994) {
+    inB = true;
+  } else {
+    float len2 = (dz * dz + dx * dx) + dy * dy;
+    if (len2 < fa0 * fa0) {
+      inB = true;
+    } else {
+      if (ca) {
+        for (int i = 0; i < cnt; ++i) ((Callee*)arr[i])->sub_005F76A0(0x40);
+        ca = 0;
+      }
+    }
+  }
+  if (inB) {
+    if (!ca) {
+      for (int i = 0; i < cnt; ++i) ((Callee*)arr[i])->sub_005F7980(0x40);
+      ca = 1;
+    }
+  }
+  bool run = true;
+  while (run && cb) {
+    run = false;
+    if (!((V*)this)->v44()) break;
+    if (((V*)this)->v42()) break;
+    ((Callee*)this)->sub_005FE950();
+    if (b0 <= 0) cb = 0;
+  }
 }
 
