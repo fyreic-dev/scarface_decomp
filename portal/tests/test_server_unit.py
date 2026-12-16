@@ -264,6 +264,27 @@ def described(S, monkeypatch):
     return reg, tasks
 
 
+def test_verified_task_shows_compiler_and_match_credit_without_changing_queue(S, described, monkeypatch):
+    reg, tasks = described
+    task = dict(tasks[0], id="pc_00401000", bin="pc", va="0x00401000", fva_int=0x00401000,
+                flags=S.MV.PC_G6)
+    entry = dict(reg["entries"]["xb:0x00011000"], bin="pc", va=task["va"], flags=S.MV.PC_G7,
+                 what="Turns the lights on.", what_by="Bob", revised_by="Carol")
+    reg["entries"][S.task_key(task)] = entry
+    monkeypatch.setattr(S, "target_bytes", lambda t: b"\x90" * 6)
+    before = dict(task)
+    shown = S.live_task(task)
+    assert shown["verified_by"] == "Alice" and shown["what_by"] == "Bob"
+    assert shown["flags"] == S.MV.PC_G7 and task == before
+    assert shown["starter_cpp"] == entry["code"]
+    entry.pop("flags")
+    assert S.live_task(task)["flags"] == S.MV.PC_G6
+    reg["entries"].pop(S.task_key(task))
+    opened = S.live_task(dict(task, status="UNCLAIMED", starter_cpp="void f() {}"))
+    assert "verified_by" not in opened
+    assert opened["compiler_label"].startswith(S.MV.PC_G7) and "/G6" in opened["compiler_label"]
+
+
 def test_what_is_one_short_line(S):
     assert S.clean_what("  Turns the\n headlights\x00 on  ") == "Turns the headlights on"
     assert len(S.clean_what("x" * 500)) == S.WHAT_MAX

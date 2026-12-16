@@ -3288,7 +3288,8 @@
       $('wb-lease-info').textContent = 'Claimed by ' + t.claimed_by + ' (' + formatRemainingSec(rem) + ')';
     } else {
       claimCountdownEnd = 0;
-      $('wb-lease-info').textContent = t.status === 'CLAIMED' ? 'Claimed by ' + (t.claimed_by || '?') : (t.status === 'VERIFIED' ? 'Verified' : 'Unclaimed');
+      const verified = t.verified_by ? 'Verified by ' + t.verified_by : 'Verified';
+      $('wb-lease-info').textContent = t.status === 'CLAIMED' ? 'Claimed by ' + (t.claimed_by || '?') : (t.status === 'VERIFIED' ? verified : 'Unclaimed');
     }
     if (t.status !== 'CLAIMED') myClaims.delete(t.id);
 
