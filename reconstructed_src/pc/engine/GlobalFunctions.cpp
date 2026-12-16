@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (15485 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (15492 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 15,485 of 16,952 functions matched (91.35%). NOT COMPLETE YET.
-// The 1,467 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 15,492 of 16,952 functions matched (91.39%). NOT COMPLETE YET.
+// The 1,460 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -265807,6 +265807,58 @@ sub_0052D1A0_Owner::~sub_0052D1A0_Owner()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0052D2E0 = AIActionBroadcastStimulus::AIActionBroadcastStimulus (0x0052D2E0, 124 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0052D2E0
+// tool: claude-opus-5-5 + OpenAI Codex GPT-6 (address fixes)
+// verify: --match '??0AIActionBroadcastStimulus@@'
+class Class_0052C290
+{
+public:
+    ~Class_0052C290();
+    int m_Field00;
+};
+
+struct Class_0052C260
+{
+    Class_0052C260(const Class_0052C290& s);
+    int m_Field00;
+};
+
+class AIAction
+{
+public:
+    AIAction();
+    virtual ~AIAction();
+    int m_Field04;
+};
+
+class Class_0052C550 : public AIAction
+{
+public:
+    Class_0052C550(int a1) : m_Field08(a1) {}
+    virtual ~Class_0052C550();
+    int m_Field08;
+};
+
+class AIActionBroadcastStimulus : public Class_0052C550
+{
+public:
+    AIActionBroadcastStimulus(int a1, bool a2, int a3, Class_0052C290 a4);
+    virtual ~AIActionBroadcastStimulus();
+    bool m_Field0C;
+    int m_Field10;
+    Class_0052C260 m_Field14;
+};
+
+AIActionBroadcastStimulus::AIActionBroadcastStimulus(int a1, bool a2, int a3, Class_0052C290 a4)
+    : Class_0052C550(a1), m_Field0C(a2), m_Field10(a3), m_Field14(a4)
+{
+}
+
+// ============================================================================
 // [VERIFIED] sub_0052D380 = AIActionBroadcastStimulus::~AIActionBroadcastStimulus (0x0052D380, 67 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -352861,6 +352913,54 @@ NISStatePropSpawnAction::~NISStatePropSpawnAction()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0058EF70 (0x0058EF70, 354 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Waits for a scaled time threshold, then creates and registers a named NIS object using the linked object's transformed pose.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0058EF70.cpp --va 0x0058EF70 --bin pc --match sub_0058EF70@8
+// bin: pc
+// what: Waits for a scaled time threshold, then creates and registers a named NIS object using the linked object's transformed pose.
+// va: 0x0058EF70
+// tool: gpt-6.1-sol + OpenAI Codex GPT-6 (verified call targets)
+// how: read
+
+struct V { float x,y,z;V(){}V(const V&o){*this=o;} };
+namespace math { struct Matrix { float m[16]; void sub_006608C0(); void sub_00660C90(const V&); void sub_00660D10(const V&,const V&); void sub_006614D0(const Matrix&,const Matrix&);Matrix& operator*=(const Matrix&other){sub_006614D0(*this,other);return *this;} }; }
+struct B { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11(); virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15(); virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19(); virtual void f20(); virtual void f21(); virtual void f22(); virtual float value(); char pad[208]; V position; V direction; V getPosition()const{return position;} V getDirection()const{return direction;} };
+struct C { float sub_00440FA0(); };
+struct W { char pad[168]; C timer; math::Matrix* sub_0043E020(); void sub_0043F250(void*); };
+struct O { char pad[8]; B* obj; };
+extern "C" W* DAT_0080ECF4;
+extern "C" float DAT_0076B4C0;
+extern "C" int sub_006DC190(const char*,int);
+extern "C" void* sub_005EA010(int);
+extern "C" void* sub_004AFDB0(const char*,math::Matrix*,int,const char*,int);
+extern "C" char* strcpy(char*,const char*);
+extern "C" char* strcat(char*,const char*);
+extern "C" bool __fastcall sub_0058EF70(O* self,void*) {
+ float limit=self->obj->value()*DAT_0076B4C0;
+ if(DAT_0080ECF4->timer.sub_00440FA0()>=limit) {
+  math::Matrix m;
+  m.sub_006608C0();
+  V p=self->obj->getPosition();
+  m.sub_00660C90(p);
+  p.x=0;p.y=1;p.z=0;
+  V dir=self->obj->getDirection();
+  m.sub_00660D10(dir,p);
+  m*=*DAT_0080ECF4->sub_0043E020();
+  if(sub_005EA010(sub_006DC190((char*)self->obj+84,0))) {
+   char buf[256];
+   strcpy(buf,(char*)self->obj+20);
+   strcat(buf,"_NIS");
+   void* result=sub_004AFDB0((char*)self->obj+84,&m,1,buf,0);
+   if(result) DAT_0080ECF4->sub_0043F250(result);
+  }
+  return false;
+ }
+ return true;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0058F0E0 = NISStatePropStateAction::NISStatePropStateAction (0x0058F0E0, 84 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of NISStatePropStateAction: base fight action, then keeps and takes hold of the object given at +0x08.
@@ -434362,6 +434462,43 @@ void Class_005F11E0::sub_005F11E0() {
     m_Field74 = 0;
     m_Field78 = 0;
     sub_00442C20();
+}
+
+// ============================================================================
+// [VERIFIED] sub_005F1240 (0x005F1240, 308 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Selects an enabled object allowed by the requested mode and radius, preferring lower priority values and then nearer candidates.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005F1240.cpp --va 0x005F1240 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_005F1240
+// bin: pc
+// what: Selects an enabled object allowed by the requested mode and radius, preferring lower priority values and then nearer candidates.
+// va: 0x005F1240
+// tool: gpt-6.1-sol + OpenAI Codex GPT-6 (verified call targets)
+// how: read
+
+namespace math{struct Vector{float x,y,z;Vector(){} Vector(float a,float b,float c):x(a),y(b),z(c){} Vector operator-(const Vector&o)const{return Vector(x-o.x,y-o.y,z-o.z);} float sqr()const{return x*x+(y*y+z*z);}float sub_00401880();};}
+using math::Vector;
+struct Obj{char pad[0x24];int i24;float f28;int i2c,i30;};
+struct Node{Node*next;int pad4;Obj*obj;Vector*vec;unsigned char flag;};
+struct Unk_005F1240{Obj*volatile unk0;/* off 0x0 */};
+extern "C" float DAT_0072F994;
+extern "C" Node* DAT_0082B9C0;
+extern "C" void sub_0049A860(Vector*);
+extern "C" Obj* sub_005F1240(unsigned char mode){
+ Vector pos;sub_0049A860(&pos);
+ Node*best=0;
+ for(Node*n=DAT_0082B9C0;n;n=n->next){
+ Obj*o=n->obj;if(!o)continue;if(n->flag==0)continue;
+ if(mode){if(o->i2c)goto accept;continue;}else if(!o->i30)continue;accept:;
+ float dist=0;
+ if(o->f28>=DAT_0072F994 && n->vec){Vector delta=pos-*n->vec;dist=delta.sqr();float radius=((Unk_005F1240*)&n->obj)->unk0->f28;if(dist>radius*radius)continue;}
+ if(!best){best=n;continue;}
+ if(o->i24<best->obj->i24){best=n;continue;}
+ if(o->i24!=best->obj->i24||!best->vec)continue;
+ Vector delta;Vector*v=best->vec;delta.x=pos.x-v->x;delta.y=pos.y-v->y;delta.z=pos.z-v->z;
+ if(delta.sub_00401880()>dist)best=n;
+ }
+ if(best)return best->obj;return 0;
 }
 
 // ============================================================================
@@ -544967,6 +545104,130 @@ o->x30=s->read4();
 extern "C" void wrapper(Out*o,Stream*s){sub_0068CB50(s,o);}
 
 // ============================================================================
+// [VERIFIED] sub_0068CCF0 (0x0068CCF0, 338 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Reads a 16-color palette, makes it opaque, expands packed four-bit pixel rows, and writes them while skipping row padding.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0068CCF0.cpp --va 0x0068CCF0 --bin pc --match sub_0068CCF0
+// bin: pc
+// what: Reads a 16-color palette, makes it opaque, expands packed four-bit pixel rows, and writes them while skipping row padding.
+// va: 0x0068CCF0
+// tool: gpt-6-astra + OpenAI Codex GPT-6 (verified call targets)
+// how: read
+
+extern "C" void* memset(void*,int,unsigned);
+struct Color{union{unsigned u;struct{unsigned char b,g,r,a;};};Color& alpha(unsigned char n){u|=(unsigned)n<<24;return*this;}Color&operator=(const Color&c){u=c.u;return*this;}};
+struct Hdr {
+    char _0[8];
+    int f8;
+    int fc;
+    int f10;
+    int f14;
+    char _18[0x14];
+    int f2c;
+};
+
+struct IBlob {
+    virtual void v0(int, int, int, int, void*, int) = 0;
+    virtual void v1() = 0;
+    virtual void v2(void*) = 0;
+    virtual void v3() = 0;
+    virtual void v4() = 0;
+    virtual void v5() = 0;
+    virtual void v6() = 0;
+    virtual void v7() = 0;
+    virtual void v8() = 0;
+    virtual void v9() = 0;
+    virtual int v10() = 0;
+};
+
+struct Stream {
+    int sub_0066E150();
+    void sub_006EB050(void* p, int n, int a, int b);
+    void sub_006EAFA0(int n);
+};
+
+extern "C" void* sub_006DC390(unsigned int size, int align);
+extern "C" void sub_006DC520(void* p);
+
+extern "C" int sub_0068CCF0(Stream* s, Hdr* h, IBlob* a3) {
+    Color buf[16];memset(buf,0,sizeof(buf));
+    int n = h->f2c;
+    if (n == 0) n = 16;
+    s->sub_006EB050(buf, n, 4, 1);
+    for (int i = 0; i < n; ++i) {
+        buf[i]=buf[i].alpha(255);
+    }
+    a3->v0(h->f10, h->f14, 4, 1, buf, 0x40);
+    unsigned long r = s->sub_0066E150();
+    s->sub_006EAFA0(h->f8 - r);
+    int width=h->f10;
+    int half = width / 2;
+    int pad = 0;
+    if (half & 3) pad = 4 - ((unsigned)(h->f10/2) % 4);
+    unsigned char* A = (unsigned char*)sub_006DC390(1, half);
+    unsigned char* B = (unsigned char*)sub_006DC390(1, width);
+    for (int j = 0; j < h->f14; ++j) {
+        s->sub_006EB050(A, half, 1, 1);
+        for (int k = 0; k < half; ++k) {
+            B[k * 2] = A[k] >> 4;
+            B[k * 2 + 1] = A[k] & 0xf;
+        }
+        a3->v2(B);
+        s->sub_006EAFA0(pad);
+    }
+    sub_006DC520(A);
+    sub_006DC520(B);
+    return a3->v10();
+}
+
+// ============================================================================
+// [VERIFIED] sub_0068CE50 (0x0068CE50, 294 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Reads an opaque 256-color palette and eight-bit pixel rows into the output image, skipping row padding and finishing the image.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0068CE50.cpp --va 0x0068CE50 --bin pc --match sub_0068CE50
+// bin: pc
+// what: Reads an opaque 256-color palette and eight-bit pixel rows into the output image, skipping row padding and finishing the image.
+// va: 0x0068CE50
+// tool: gpt-6.1-sol + OpenAI Codex GPT-6 (verified call targets)
+// how: read
+
+struct Pixel {union {unsigned value; struct {unsigned r:8,g:8,b:8,a:8;};};Pixel& operator=(const Pixel&p){value=*(const volatile unsigned*)&p.value;return*this;} };
+struct Info {char pad0[8];int offset;int padC;unsigned width;int height;char pad18[20];int colors;};
+struct Reader {void sub_006EB050(void*,int,int,int);int sub_0066E150();void sub_006EAFA0(int);};
+struct Writer {
+ virtual void create(unsigned,int,int,int,void*,int);
+ virtual void f1();
+ virtual void row(void*);
+ virtual void f3();virtual void f4();virtual void f5();virtual void f6();virtual void f7();virtual void f8();virtual void f9();
+ virtual void finish();
+};
+extern "C" void* __cdecl sub_006DC390(int,unsigned);
+extern "C" void __cdecl sub_006DC520(void*);
+static __declspec(noinline) void __cdecl sub_0068CE50(Reader*reader,Info*info,Writer* w) {
+ Pixel colors[256]={};
+ int n=info->colors;
+ if(!n)n=256;
+ reader->sub_006EB050(colors,n,4,1);
+ for(int i=0;i<n;i++){colors[i].a=255;colors[i]=colors[i];}
+ w->create(info->width,info->height,8,1,colors,1024);
+ reader->sub_006EAFA0(info->offset-reader->sub_0066E150());
+ unsigned width=info->width;
+ unsigned skip=0;
+ if((unsigned short)width&3)skip=4-(width&3);
+ register void* data=sub_006DC390(1,width);
+ for(int y=0;y<info->height;y++) {
+  reader->sub_006EB050(data,width,1,1);
+  w->row(data);
+  reader->sub_006EAFA0(skip);
+ }
+ sub_006DC520(data);
+ w->finish();
+}
+extern "C" void Caller(Reader*r,Info*i,Writer*w){sub_0068CE50(r,i,w);}
+
+// ============================================================================
 // [VERIFIED] sub_0068D260 (0x0068D260, 883 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Copies a bordered image region, extends edge pixels into missing border areas, and creates and activates a texture for the selected slot.
@@ -559808,6 +560069,71 @@ void Class_006AC780::sub_006AC780() {
     }
     m_Field00 = (int)DAT_0076C73C;
     Base_0043D6E0::sub_0043D6E0();
+}
+
+// ============================================================================
+// [VERIFIED] sub_006AC810 (0x006AC810, 79 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006AC810
+// tool: claude-opus-5-5 + OpenAI Codex GPT-6 (address fixes)
+// verify: --match '??0ParticlePlaneGenerator@pure3d@@'
+namespace pure3d {
+
+struct Vector2
+{
+    Vector2(float x, float y) : m_X(x), m_Y(y) {}
+    float m_X;
+    float m_Y;
+};
+
+class Entity
+{
+public:
+    Entity();
+    virtual ~Entity();
+    int m_Field04;
+    int m_Field08;
+};
+
+class ParticleGenerator : public Entity
+{
+public:
+    ParticleGenerator() : m_Field0C(false), m_Field10(0), m_Field14(0), m_Field18(0), m_Field1C(0), m_Field20(0) {}
+    bool m_Field0C;
+    int m_Field10;
+    int m_Field14;
+    int m_Field18;
+    int m_Field1C;
+    int m_Field20;
+};
+
+class ParticlePlaneGenerator : public ParticleGenerator
+{
+public:
+    ParticlePlaneGenerator();
+    virtual ~ParticlePlaneGenerator();
+    Vector2 m_Field24;
+    int m_Field2C;
+    float m_Field30;
+    float m_Field34;
+    float m_Field38;
+    float m_Field3C;
+    float m_Field40;
+    float m_Field44;
+    float m_Field48;
+    float m_Field4C;
+    float m_Field50;
+    float m_Field54;
+};
+
+ParticlePlaneGenerator::ParticlePlaneGenerator()
+    : m_Field24(0.0f, 0.0f), m_Field30(1.0f), m_Field34(1.0f), m_Field38(0.0f), m_Field3C(0.0f), m_Field40(0.0f),
+      m_Field44(1.0f), m_Field48(1.0f), m_Field4C(1.0f), m_Field50(1.0f), m_Field54(1.0f)
+{
+}
+
 }
 
 // ============================================================================
@@ -598935,6 +599261,35 @@ void __cdecl sub_006F7CA0(void)
     }
     second.sub_006EBBD0();
     first.sub_006EBBD0();
+}
+
+// ============================================================================
+// [VERIFIED] sub_006F7D20 = audio::SeqEventWaitBeat::SeqEventWaitBeat (0x006F7D20, 86 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006F7D20
+// tool: claude-opus-5-5 + OpenAI Codex GPT-6 (address fixes)
+// verify: --match '??0SeqEventWaitBeat@audio@@'
+extern "C" char DAT_00773028[];
+extern "C" int sub_006DC190(int x, int y);
+struct Loc { int v; int w; int u; void sub_006EB7A0(char* s, int n); int sub_006EB6D0(); void sub_006EBBD0(); };
+namespace audio {
+class SeqEvent { public: SeqEvent(); virtual void vfunc_00(); int m_Field04; };
+struct Pair { int a; int b; Pair() : a(0), b(0) {} };
+class SeqEventWaitBeat : public SeqEvent {
+public:
+  SeqEventWaitBeat();
+  virtual void vfunc_00();
+  Pair m_Field08; int m_Field10;
+};
+SeqEventWaitBeat::SeqEventWaitBeat() {
+  Loc a;
+  a.sub_006EB7A0(DAT_00773028, 0);
+  int x = a.sub_006EB6D0();
+  m_Field10 = sub_006DC190(x, 0);
+  a.sub_006EBBD0();
+}
 }
 
 // ============================================================================

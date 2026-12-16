@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ParamEnumConstList_DirectionalGetHitCondition_.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ParamEnumConstList_DirectionalGetHitCondition_.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -117,6 +115,51 @@ template <> int fight::ParamEnumConstList<DirectionalGetHitCondition>::vfunc_05(
         return ((int *)m_Field08)[index];
     }
     return (int)DAT_0072FC64;
+}
+
+// ============================================================================
+// [VERIFIED] fight::ParamEnumConstList<DirectionalGetHitCondition>::vfunc_04 (0x00643950, 265 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Reads a text value, selects its matching named option, and reports an error when no option matches.
+// ============================================================================
+// bin: pc
+// va: 0x00643950
+// what: Reads a text value, selects its matching named option, and reports an error when no option matches.
+// tool: gpt-6.1-sol + OpenAI Codex GPT-6 (verified call targets)
+// how: read
+
+namespace choreo{struct ScriptReader;} typedef choreo::ScriptReader Reader;
+extern "C" int strcmp(const char*,const char*);
+extern "C" char DAT_00766250[];
+extern "C" void __cdecl sub_006465A0(Reader*, const char*, const char*, int);
+
+struct choreo::ScriptReader {
+ virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+ virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10();
+ virtual void v11(int, char*, int, int);
+ char pad[12];
+ unsigned char flag;
+ void sub_00646620();
+};
+
+struct Node {
+ virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+ virtual char* v5(int, int);
+ virtual int v6(int);
+ virtual void v7(int, int);
+ int id;
+ void sub_00643950(int a1, Reader* r);
+};
+
+void Node::sub_00643950(int a1,Reader*r){
+ char buf[0x400]={0};
+ r->v11(id,buf,0x400,0);
+ if(!r->flag && buf[0]){
+ int n=v6(a1),i;
+ for(i=0;i<n;++i){if(!strcmp(buf,v5(a1,i))){v7(a1,i);break;}}
+ if(i>=n){sub_006465A0(r,DAT_00766250,buf,id);r->sub_00646620();return;}
+ }
+ r->sub_00646620();
 }
 
 // ============================================================================
