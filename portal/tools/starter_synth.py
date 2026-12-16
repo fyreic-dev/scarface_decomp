@@ -1264,6 +1264,7 @@ class Lifter:
         self.locals: Dict[str, str] = {}
         self.local_addr: Set[str] = set()       # locals whose address is taken (lea)
         self.local_direct: Set[str] = set()     # locals read or written as values
+        self.indexed_slots: Set[int] = set()    # slots reached only indexed ([esp+reg*4+N])
         self.arg_types: Dict[int, str] = {}
         self.max_arg = 0
         self.temps = 0
@@ -1847,6 +1848,15 @@ class Lifter:
     # ---- memory ----
     def stack_slot(self, m: Mem) -> Optional[int]:
         if m.index is not None:
+            # An indexed access still names a frame slot (its base): record it so grouping and buffer
+            # room can see the slot exists (issue #435 3.2). Rendering goes through mem_indexed.
+            slot = None
+            if m.base == "esp" and self.stack_ok:
+                slot = m.disp - self.depth
+            elif m.base == "ebp" and self.frame is not None:
+                slot = m.disp - self.frame
+            if slot is not None and slot < 0:
+                self.indexed_slots.add(slot)
             return None
         if m.base == "esp":
             return m.disp - self.depth if self.stack_ok else None
@@ -1858,6 +1868,8 @@ class Lifter:
         if m.seg:
             return None
         if m.base in ("esp", "ebp") and (m.base == "esp" or self.frame is not None):
+            if m.index is not None:
+                return self.mem_indexed(m, kind, field_kind)
             slot = self.stack_slot(m)
             if slot is None:
                 return None
@@ -1896,6 +1908,27 @@ class Lifter:
             return Field(off, size, field_kind or kind)
         addr = self.addr_expr(m, base)
         return Deref(addr, size, kind) if addr is not None else None
+
+    def mem_indexed(self, m: Mem, kind: str, field_kind: Optional[str] = None) -> Optional[E]:
+        """An indexed access to a frame slot (`[esp+ecx*4]`, `[ebp+eax*4+8]`): an element of the local
+        at the base slot (issue #435 3.2). Recorded as an array object through its address, so the
+        declaration reserves the elements; unaligned bases keep the old TODO behaviour."""
+        if m.base == "esp" and self.stack_ok:
+            slot = m.disp - self.depth
+        elif m.base == "ebp" and self.frame is not None:
+            slot = m.disp - self.frame
+        else:
+            return None
+        if slot >= 0 or slot % 4:
+            return None
+        self.indexed_slots.add(slot)
+        name = f"local_{-slot:X}"
+        self.locals.setdefault(name, kind if m.size != 1 else "uchar")
+        self.local_addr.add(name)
+        idx = self.reg_val(m.index)
+        if m.scale != 1:
+            idx = Bin("*", idx, Num(m.scale))
+        return Deref(Bin("+", Cast("int", AddrOf(Local(name))), idx), m.size, kind)
 
     def addr_expr(self, m: Mem, base: Optional[E] = None) -> Optional[E]:
         if m.seg:
