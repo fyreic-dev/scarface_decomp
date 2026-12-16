@@ -33,7 +33,7 @@ def server():
 
 
 GF_FLAGS = ("gf_missing", "gf_interrupted", "no_blender", "no_ffmpeg", "model_error", "partial_city", "cant_show", "bad_glb",
-            "porting", "no_fog", "update", "gh_waiting", "gh_token")
+            "porting", "no_fog", "update", "gh_waiting", "gh_token", "gh_rejected")
 
 
 def reset(lease_sec=900, no_login=False, legacy_claim=False, dme_browser_fail=False, **delays):
@@ -825,6 +825,56 @@ def test_maintainers_push_and_import(page, tmp_path):
     assert "Added 1 function from Alice" in text and "core::Bad" in text and "Submit your work" in text
 
 
+def test_personal_work_and_local_proposals(page):
+    def configured(route):
+        state = route.fetch().json()
+        route.fulfill(json=dict(state, default_handle="Founder", my_work_available=True))
+
+    events = []
+    files = [dict(id="pc_00401100", size=6, digest="first"), dict(id="pc_00401200", size=6, digest="second")]
+
+    def local(route):
+        body = route.request.post_data_json
+        endpoint = urlsplit(route.request.url).path
+        events.append((endpoint, body))
+        if endpoint == "/api/my-work":
+            row = dict(id="pc_00401100", va="0x00401100", bin="pc", title="First", status="published", size=6)
+            ready = dict(items=files, skipped=0, blocked=[])
+            route.fulfill(json=dict(ok=True, user="Founder", count=2, bytes=10, pc_count=1, pc_bytes=6,
+                                    pending_count=0, pending_bytes=0, total=1, limit=25, offset=0, rows=[row], ready=ready))
+        elif endpoint == "/api/verify":
+            ok = body["ready_digest"] == "first"
+            route.fulfill(json=dict(ok=True, verified=ok, newly_promoted=ok, total_bytes=6, matched_bytes=6,
+                                    reloc_checked=1, verification_error="" if ok else "1 unchecked relocation"))
+        else:
+            route.fulfill(json={"ok": True, "renewed": False})
+
+    page.route("**/api/state", configured)
+    for endpoint in ("my-work", "verify", "claim", "cancel"):
+        page.route("**/api/" + endpoint, local)
+    page.reload()
+    wait_until_loaded(page)
+    assert page.input_value("#contrib-name") == "Founder" and not events
+    sign_in(page, "Founder")
+    page.click("#nav-dashboard")
+    page.wait_for_selector("#ready-count:has-text('2 ready')")
+    assert "10 bytes" in page.text_content("#my-stats")
+    page.click("#my-browse summary")
+    page.fill("#my-query", "00401100")
+    page.press("#my-query", "Enter")
+    page.wait_for_function("!document.querySelector('#my-refresh').disabled")
+    assert events[-1][1]["query"] == "00401100"
+    assert "First" in page.text_content("#my-rows")
+    page.click("#ready-run")
+    page.wait_for_selector("#ready-progress:has-text('1 verified')")
+    assert "1 failed" in page.text_content("#ready-progress") and "unchecked" in page.text_content("#ready-log")
+    assert [p for p, _ in events if p != "/api/my-work"] == [
+        "/api/claim", "/api/verify", "/api/claim", "/api/verify", "/api/cancel"]
+    assert not calls("/api/submit") and not calls("/api/github-import")
+    page.evaluate("signOutContributor()")
+    assert not page.is_visible("#my-work") and not page.text_content("#ready-log")
+
+
 def test_github_submissions_are_not_shown_to_contributors(page):
     """Only a maintainer's page asks about the GitHub issues: a contributor sees no count and no Import."""
     reset(gh_waiting=2)
@@ -834,50 +884,86 @@ def test_github_submissions_are_not_shown_to_contributors(page):
     assert not page.is_visible("#gh-strip") and not calls("/api/github-submissions")
 
 
-def test_github_submissions_hidden_when_github_does_not_answer(page):
-    reset()                                           # gh_waiting None: the portal couldn't read GitHub
+def test_maintainer_refreshes_unavailable_github_queue_and_cancels_import(page):
+    """An unavailable cache is distinct from an empty queue. Refresh can recover every issue."""
+    reset(gh_waiting=89)
+    page.route("**/api/github-submissions", lambda r: r.fulfill(json={"ok": True, "available": False, "checked": 1}))
     sign_in(page, user="Founder")
     page.click("#nav-dashboard")
-    assert wait_for_calls("/api/github-submissions")
-    page.wait_for_timeout(200)
-    assert not page.is_visible("#gh-strip")
+    page.wait_for_selector("#gh-strip-count:has-text('Submissions unavailable')")
+    assert page.is_disabled("#btn-gh-import")
+    page.click("#btn-gh-refresh")
+    page.wait_for_selector("#gh-strip-count:has-text('89 submissions')")
+    assert calls("/api/github-refresh")[0][1] == {"user": "Founder", "pin": "1234"}
+    assert page.locator("#gh-strip-list li").count() == 89
+    assert "#488 Submission: 3 new matches from Alice88" in page.text_content("#gh-strip-list")
+    page.click("#btn-gh-import")
+    assert "89 issues" in page.text_content("#sd-body")
+    page.click("#sd-actions button:has-text('Cancel')")
+    assert not calls("/api/github-import")
 
 
 def test_maintainer_imports_github_submissions_and_gets_the_comments_to_paste(page):
-    """A signed-in maintainer sees how many submissions wait on GitHub and imports them with one press: the PIN
-    the page already has is sent, nothing is typed again. Without a GitHub sign-in the comments are given to
-    paste, each with the file's fingerprint."""
+    """Confirm before importing. Without a GitHub sign-in, provide comments with each file's fingerprint."""
     reset(gh_waiting=2)
     sign_in(page, user="Founder", pin="1234")
     page.click("#nav-dashboard")
-    page.wait_for_selector("#gh-strip", state="visible")
+    page.wait_for_selector("#gh-strip-count:has-text('2 submissions')")
     assert page.text_content("#gh-strip-count") == "2 submissions"
     assert "#400 Submission: 3 new matches from Alice0" in page.text_content("#gh-strip-list")
     assert "comment to paste" in page.text_content("#gh-strip-progress")
     page.click("#btn-gh-import")
+    assert "No GitHub sign-in" in page.text_content("#sd-body")
+    page.click("#sd-actions button.primary")
     page.wait_for_function("document.getElementById('gh-strip-progress').textContent.includes('1 of 3 checked, 1 added (issue 1 of 2)')")
     assert page.is_disabled("#btn-gh-import")                # in the background, with its progress on the page
-    page.wait_for_function("document.getElementById('sd-title').textContent.includes('Submissions from GitHub imported')")
+    page.wait_for_selector("#sd-title:has-text('GitHub verification results')")
     sent = calls("/api/github-import")
-    assert len(sent) == 1 and sent[0][1] == {"user": "Founder", "pin": "1234"}
+    assert len(sent) == 1 and sent[0][1] == {"user": "Founder", "pin": "1234", "report": False}
     text = page.text_content("#sd-body")
     assert "Added 4 functions from 2 issues" in text and "#400" in text and "Comment for #401" in text
     boxes = page.eval_on_selector_all("#sd-body textarea", "els => els.map(e => e.value)")
     assert len(boxes) == 2 and all("<!-- import_issues.py sha256=" in b for b in boxes)
     page.click("#sd-actions button")
-    page.wait_for_selector("#gh-strip", state="hidden")      # nothing waits any more
+    assert page.text_content("#gh-strip-count") == "2 submissions"  # local verification leaves GitHub untouched
+    assert page.is_enabled("#btn-gh-refresh")
+    page.click("#btn-gh-results")
+    assert "Comment for #401" in page.text_content("#sd-body")
 
 
 def test_maintainer_import_comments_and_closes_with_a_github_sign_in(page):
     reset(gh_waiting=1, gh_token=True)
     sign_in(page, user="Founder")
     page.click("#nav-dashboard")
-    page.wait_for_selector("#btn-gh-import", state="visible")
+    page.wait_for_selector("#gh-strip-count:has-text('1 submission')")
     assert page.text_content("#gh-strip-count") == "1 submission"
     page.click("#btn-gh-import")
-    page.wait_for_function("document.getElementById('sd-title').textContent.includes('Submissions from GitHub imported')")
+    text = page.text_content("#sd-body")
+    assert "byte-for-byte" in text and "post results on GitHub and close accepted issues" in text
+    assert not calls("/api/github-import")
+    page.click("#sd-actions button:has-text('Verify & report')")
+    page.wait_for_selector("#sd-title:has-text('GitHub verification results')")
+    assert calls("/api/github-import")[0][1]["report"] is True
     assert "Commented and closed." in page.text_content("#sd-body")
     assert not page.query_selector("#sd-body textarea")
+    page.click("#sd-actions button")
+    page.wait_for_selector("#gh-strip-progress:has-text('No submission issues are waiting')")
+    assert page.is_disabled("#btn-gh-import") and page.is_enabled("#btn-gh-refresh")
+
+
+def test_maintainer_sees_github_rejections_and_issue_stays_open(page):
+    reset(gh_waiting=1, gh_token=True, gh_rejected=True)
+    sign_in(page, user="Founder")
+    page.click("#nav-dashboard")
+    page.click("#btn-gh-import")
+    page.click("#sd-actions button.primary")
+    page.wait_for_selector("#sd-title:has-text('GitHub verification results')")
+    text = page.text_content("#sd-body")
+    assert "1 rejected" in text and "One function did not match" in text and "Issue left open." in text
+    assert "core::Bad" in text and "4 of 12 bytes match" in text
+    assert not page.query_selector("#sd-body textarea")
+    page.click("#sd-actions button")
+    assert page.text_content("#gh-strip-count") == "1 submission"
 
 
 def test_the_ai_key_is_hidden_but_not_a_password_field(page):

@@ -145,10 +145,14 @@
     .submit-strip[hidden] { display: none; }
     .submit-strip p { font-size: 0.92rem; color: var(--text-secondary); max-width: 60em; }
     .submit-strip strong { color: var(--text); }
-    .gh-strip { margin: 0 0 14px; }
-    .gh-strip ul { list-style: none; margin: 4px 0 0; padding: 0; font-size: 0.84rem; color: var(--muted); }
-    .gh-strip ul a { color: var(--text-secondary); }
-    .gh-strip .gh-progress { display: block; margin-top: 4px; font-size: 0.84rem; color: var(--muted); }
+    .gh-strip { margin: 0 0 14px; gap: 8px; }
+    .gh-strip [hidden] { display: none; }
+    .gh-strip .gh-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .gh-strip ul { flex: 1 0 100%; list-style: none; min-width: 0; max-height: 17rem; overflow-y: auto; font-size: 0.87rem; }
+    .gh-strip li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 6px 0; border-top: 1px solid var(--border); color: var(--muted); }
+    .gh-strip li a { color: var(--text-secondary); overflow-wrap: anywhere; }
+    .gh-strip .gh-progress { flex: 1 0 100%; font-size: 0.84rem; color: var(--muted); }
+    .gh-failures, .gh-result { overflow-wrap: anywhere; }
     .gh-comment { width: 100%; min-height: 120px; margin-top: 6px; font-family: var(--mono, monospace); font-size: 0.78rem; background: var(--bg, #000); color: var(--text); border: 1px solid var(--border); border-radius: 2px; padding: 6px; }
     .sd-dialog { margin: auto; width: min(560px, calc(100vw - 32px)); background: var(--bg-card); color: var(--text); border: 1px solid var(--border); border-top: 3px solid var(--blood); border-radius: 2px; padding: 24px 26px 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6); }
     .sd-dialog::backdrop { background: rgba(0, 0, 0, 0.65); }
@@ -439,6 +443,20 @@
     .you-row:hover { border-color: var(--accent, #b3171d); }
     .you-sym { font-family: var(--mono, monospace); font-size: 0.86rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .you-meta { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
+    #my-work [hidden] { display: none; }
+    #my-work .you-row { flex-wrap: wrap; gap: 5px 12px; }
+    #my-work .you-meta { white-space: normal; }
+    #my-work div.you-row { cursor: default; }
+    .my-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 14px; }
+    .my-stats div, .my-line { color: var(--muted); font-size: 0.9rem; }
+    .my-stats strong { display: block; font-size: 1.23rem; font-weight: 500; color: var(--text); font-variant-numeric: tabular-nums; }
+    .my-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .my-actions .input-box { flex: 1; min-width: min(180px, 100%); }
+    #my-work summary { cursor: pointer; margin-top: 12px; font-size: 0.9rem; }
+    #ready-box { border-top: 1px solid var(--border); padding-top: 4px; margin-top: 14px; }
+    #ready-log, #ready-blocked { max-height: 12rem; overflow: auto; list-style: none; }
+    #ready-box li { padding-top: 5px; overflow-wrap: anywhere; font-size: 0.85rem; }
+    #ready-box .failed { color: var(--error); }
     .you-last { margin-bottom: 6px; }
     .you-empty .btn-sm { margin-left: 6px; }
     .wb-what label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 3px; }
@@ -1014,14 +1032,53 @@
             </div>
           </div>
 
-          <div class="submit-strip gh-strip" id="gh-strip" hidden>
-            <div>
-              <p><strong id="gh-strip-count">Submissions</strong> waiting on GitHub. Import compiles every function again
-                and keeps only exact matches, credited to whoever made them.</p>
-              <ul id="gh-strip-list"></ul>
-              <span class="gh-progress" id="gh-strip-progress" role="status"></span>
+          <div class="card" id="my-work" hidden>
+            <div class="card-hdr">
+              <h3 class="card-title">My matches</h3>
+              <span id="my-handle" class="hdr-note"></span>
+              <button type="button" class="btn-sm" id="my-refresh" onclick="loadMyWork()">Refresh my work</button>
             </div>
-            <button type="button" class="btn primary" id="btn-gh-import" onclick="importFromGithub()">Import</button>
+            <div id="my-status" class="my-line" role="status"></div>
+            <div id="my-data" hidden>
+              <div class="my-stats" id="my-stats"></div>
+              <details id="my-browse">
+                <summary>Browse my matches</summary>
+                <form class="my-actions" onsubmit="event.preventDefault(); loadMyWork(0);">
+                  <input type="search" id="my-query" class="input-box" aria-label="Find my matches" placeholder="Function name or address" maxlength="160" />
+                  <button type="submit" class="btn-sm">Search</button>
+                  <button type="button" class="btn-sm" onclick="$('my-query').value = ''; loadMyWork(0)">Clear</button>
+                </form>
+                <div class="my-actions">
+                  <button type="button" class="btn-sm" id="my-prev">Previous</button>
+                  <span class="my-line" id="my-range" role="status"></span>
+                  <button type="button" class="btn-sm" id="my-next">Next</button>
+                </div>
+                <div id="my-rows"></div>
+              </details>
+              <div id="ready-box" hidden>
+                <div class="my-actions">
+                  <strong id="ready-count"></strong>
+                  <button type="button" class="btn-sm solid-gold" id="ready-run" onclick="verifyReady()">Verify proposals</button>
+                  <button type="button" class="btn-sm" id="ready-stop" onclick="MY.stop = true; this.disabled = true" hidden>Stop after this file</button>
+                  <button type="button" class="btn-sm" id="my-submit" onclick="submitWork()" hidden>Submit your work</button>
+                </div>
+                <p class="my-line" id="ready-note"></p>
+                <ul id="ready-blocked"></ul>
+                <p role="status" id="ready-progress"></p>
+                <ul id="ready-log" aria-label="Proposal results"></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="submit-strip gh-strip" id="gh-strip" hidden>
+            <p>GitHub · <strong id="gh-strip-count">Checking submissions…</strong></p>
+            <div class="gh-actions">
+              <button type="button" class="btn-sm" id="btn-gh-results" onclick="showGithubImportResults(GH.last)" hidden>Last results</button>
+              <button type="button" class="btn-sm" id="btn-gh-refresh" onclick="pollGithubSubmissions(true)">Refresh</button>
+              <button type="button" class="btn-sm solid-gold" id="btn-gh-import" onclick="importFromGithub()" disabled>Verify &amp; import</button>
+            </div>
+            <ul id="gh-strip-list" aria-label="Submission issues waiting on GitHub"></ul>
+            <span class="gh-progress" id="gh-strip-progress" role="status"></span>
           </div>
 
           <div class="card" id="you-card">
@@ -2240,6 +2297,9 @@
     STATE.porting = Number(s.porting) || 0;
     if (Array.isArray(s.maintainers)) STATE.maintainers = s.maintainers;
     STATE.export_available = s.export_available === true;
+    STATE.my_work_available = s.my_work_available === true;
+    if (s.default_handle && !session.user && !$('contrib-name').value) $('contrib-name').value = s.default_handle;
+    watchMyWork();
     if (s.update) renderUpdate(s.update);
     updateSubmitUI();
   }
@@ -2537,6 +2597,7 @@
     $('contrib-label').hidden = session.signedIn;
     $('auth-user-label').textContent = session.signedIn ? session.user : '';
     updateSubmitUI();
+    watchMyWork();
     renderYouCard();
   }
 
@@ -2586,7 +2647,7 @@
   }
 
   function signOutContributor() {
-    if (isBusy) { toast('Stop the current run before signing out.', 'warn'); return; }
+    if (isBusy || MY.running) { toast('Stop the current run before signing out.', 'warn'); return; }
     session.pin = '';
     session.signedIn = false;
     myClaims.clear();
@@ -3630,6 +3691,7 @@
 
       const matched = Number(data.matched_bytes) || 0;
       const bestNow = data.task ? Number(data.task.best_matched_bytes) || 0 : 0;
+      if (data.verification_error || data.verified === false) data.is_exact = false;
       if (data.is_exact || matched >= bestNow) markEditorSaved();
 
       // Full state refresh only when something visible changed; skipped on every AI attempt to save bandwidth.
@@ -3660,6 +3722,8 @@
       } else if (onlyReferencesDiffer(data)) {
         // only when everything else lines up: in code shaped differently, "the address the original has here" is just whatever bytes sit there
         setStatus(data.matched_bytes + ' / ' + data.total_bytes + ' bytes, but a reference points somewhere else than in the original: ' + data.reloc_mismatch[0], 'warn');
+      } else if (data.verification_error) {
+        setStatus('Not verified. ' + data.verification_error, 'warn');
       } else {
         setStatus(data.matched_bytes + ' / ' + data.total_bytes + ' bytes matched (' + fmtPct(data.match_percent) + '%).', 'warn');
       }
@@ -4453,6 +4517,145 @@
    * =================================================================== */
   const DISCORD_URL = 'https://discord.gg/azvrtGBvau';
 
+  const MY = { request: 0, snapshot: '', items: [], running: false, stop: false };
+
+  function watchMyWork() {
+    if (!session.signedIn || !STATE.my_work_available) {
+      MY.request++;
+      MY.snapshot = '';
+      MY.items = [];
+      $('my-work').hidden = $('my-data').hidden = true;
+      $('my-browse').open = false;
+      $('my-query').value = '';
+      for (const id of ['my-rows', 'my-handle', 'my-stats', 'ready-progress', 'ready-log', 'ready-blocked']) $(id).replaceChildren();
+      return;
+    }
+    const key = JSON.stringify([session.user, STATE.pending, STATE.porting, STATE.leaderboard_bytes?.[session.user]]);
+    if (MY.snapshot !== key && !MY.running) {
+      MY.snapshot = key;
+      loadMyWork();
+    }
+  }
+
+  async function loadMyWork(offset = 0) {
+    if (!session.signedIn || !STATE.my_work_available || MY.running) return;
+    const req = ++MY.request;
+    $('my-work').hidden = false;
+    $('my-refresh').disabled = true;
+    $('my-status').textContent = 'Checking your matches…';
+    let data;
+    try {
+      data = await postJson('/api/my-work', { ...creds(), query: $('my-query').value, offset });
+    } catch (e) { data = { error: e.message }; }
+    if (req !== MY.request) return;
+    $('my-refresh').disabled = false;
+    $('my-data').hidden = !data.ok;
+    $('my-status').textContent = data.ok ? '' : data.error || 'Could not load your matches.';
+    if (!data.ok) return;
+    $('my-handle').textContent = data.user;
+    const stats = $('my-stats');
+    stats.replaceChildren();
+    for (const [label, count, bytes] of [['All versions', data.count, data.bytes], ['PC', data.pc_count, data.pc_bytes],
+      ['Pending here', data.pending_count, data.pending_bytes]]) {
+      const box = el('div', label);
+      box.append(el('strong', fmtInt(count) + (count === 1 ? ' function' : ' functions')), fmtInt(bytes) + ' bytes');
+      stats.appendChild(box);
+    }
+    $('my-range').textContent = data.total ? fmtInt(data.offset + 1) + '–' + fmtInt(data.offset + data.rows.length) + ' of ' + fmtInt(data.total) : 'No matches found';
+    $('my-prev').disabled = !data.offset;
+    $('my-prev').onclick = () => loadMyWork(Math.max(0, data.offset - data.limit));
+    $('my-next').disabled = data.offset + data.limit >= data.total;
+    $('my-next').onclick = () => loadMyWork(data.offset + data.limit);
+    const list = $('my-rows');
+    list.replaceChildren();
+    for (const item of data.rows) {
+      const row = el(item.id ? 'button' : 'div', '', 'you-row');
+      if (item.id) { row.type = 'button'; row.onclick = () => resumeTask(item.id); }
+      const status = {pending: 'Pending', published: 'In project', archived: 'Archived', local: 'Local'}[item.status];
+      row.append(el('span', item.title, 'you-sym'), el('span', item.bin.toUpperCase() + ' ' + item.va + ' · ' +
+        fmtInt(item.size) + ' B · ' + status, 'you-meta'));
+      list.appendChild(row);
+    }
+    const ready = data.ready;
+    $('ready-box').hidden = !ready;
+    MY.items = ready ? ready.items : [];
+    if (!ready) return;
+    const bytes = ready.items.reduce((sum, f) => sum + f.size, 0);
+    $('ready-count').textContent = fmtInt(ready.items.length) + ' ready to verify · ' + fmtInt(bytes) + ' bytes';
+    $('ready-note').textContent = ready.error || (ready.skipped ? fmtInt(ready.skipped) + ' already recorded. ' : '') +
+      'Verify compiles each local file and checks every byte and address against your PC game. Matches stay here until you submit.';
+    $('ready-blocked').replaceChildren(...ready.blocked.map(f => el('li', f.id + ' · ' + f.error, 'failed')));
+    $('ready-run').disabled = !ready.items.length;
+    $('my-submit').hidden = !data.pending_count;
+  }
+
+  async function verifyReady() {
+    if (!isMaintainer() || MY.running || !MY.items.length || $('my-refresh').disabled) return;
+    if (isBusy || GH.importing || GH.info?.import?.running) {
+      toast('Wait for the current run to finish.', 'warn');
+      return;
+    }
+    const files = MY.items.slice();
+    const progress = $('ready-progress'), log = $('ready-log');
+    MY.running = true;
+    MY.stop = false;
+    $('ready-run').disabled = $('my-refresh').disabled = true;
+    $('ready-stop').hidden = $('ready-stop').disabled = false;
+    log.replaceChildren();
+    let added = 0, checked = 0, skipped = 0, failed = 0, bytes = 0;
+    try {
+      for (const file of files) {
+        if (MY.stop || !isMaintainer()) break;
+        const body = { ...creds(), id: file.id };
+        progress.textContent = 'Checking ' + (++checked) + ' of ' + files.length + ' · ' + file.id;
+        let release = false;
+        try {
+          const claim = await postJson('/api/claim', body);
+          if (!claim.ok && claim.task?.status === 'VERIFIED') {
+            skipped++;
+            log.prepend(el('li', file.id + ' · Already verified'));
+            continue;
+          }
+          if (!claim.ok) throw new Error(claim.error || 'Claim failed.');
+          release = !claim.renewed;
+          const r = await postJson('/api/verify', { ...body, ready_digest: file.digest, batch: true });
+          if (!r.ok || !r.verified || !r.newly_promoted) {
+            throw new Error(r.verification_error || r.compiler_error || r.error || 'No verified match was recorded.');
+          }
+          release = false;
+          added++;
+          bytes += r.total_bytes;
+          log.prepend(el('li', file.id + ' · Verified ' + r.matched_bytes + '/' + r.total_bytes +
+            ' bytes · ' + fmtInt(r.reloc_checked) + ' references checked'));
+        } catch (e) {
+          failed++;
+          log.prepend(el('li', file.id + ' · ' + e.message, 'failed'));
+          if (e.status === 0) MY.stop = true;
+        } finally {
+          if (release) {
+            try {
+              const result = await postJson('/api/cancel', body);
+              if (!result.ok) throw new Error(result.error);
+            } catch (e) {
+              log.prepend(el('li', file.id + ' · Check your claim. ' + e.message, 'failed'));
+              MY.stop = true;
+            }
+          }
+        }
+      }
+    } finally {
+      MY.running = false;
+      MY.snapshot = '';
+      MY.items = [];
+      $('ready-stop').hidden = true;
+      $('my-refresh').disabled = false;
+      progress.textContent = (checked < files.length ? 'Stopped. ' : '') + added + ' verified · ' + fmtInt(bytes) +
+        ' bytes · ' + failed + ' failed · ' + skipped + ' already recorded · ' + (files.length - checked) + ' remaining';
+      await refreshSideState();
+      renderYouCard();
+    }
+  }
+
   function isMaintainer() {
     return !!session.signedIn && Array.isArray(STATE.maintainers) && STATE.maintainers.indexOf(session.user) !== -1;
   }
@@ -4478,12 +4681,9 @@
     watchGithubSubmissions();
   }
 
-  /* Submissions waiting on GitHub (maintainers only). The portal reads the open "Submission" issues when this
-   * page first asks and every ten minutes after (portal/scripts/import_issues.py); GitHub not answering just
-   * hides the strip. Import runs the same import as Import a submission for every waiting file, in the
-   * background, with the handle and PIN this page already has, then comments on each issue and closes it, or,
-   * without a GitHub sign-in on that computer, gives the comment to paste. */
-  const GH = { timer: null, polling: false, importing: false };
+  /* Maintainers can read the cached queue or request a new check. Ignore replies from an
+   * earlier session or a poll superseded by a manual refresh. */
+  const GH = { timer: null, polling: false, importing: false, request: 0, info: null, last: null };
   const GH_POLL_MS = 60 * 1000;
 
   function watchGithubSubmissions() {
@@ -4494,16 +4694,29 @@
       if (GH.timer) clearTimeout(GH.timer);
       GH.timer = null;
       GH.polling = false;
+      GH.request++;
+      GH.importing = false;
+      GH.info = GH.last = null;
+      $('gh-strip-list').textContent = '';
       return;
     }
     if (!GH.polling) { GH.polling = true; pollGithubSubmissions(); }
   }
 
-  async function pollGithubSubmissions() {
-    if (GH.timer) { clearTimeout(GH.timer); GH.timer = null; }
+  async function pollGithubSubmissions(refresh = false) {
     if (!isMaintainer()) { GH.polling = false; return; }
-    let info = null;
-    try { info = await apiFetchJson('/api/github-submissions'); } catch (e) { info = null; }
+    if (refresh && $('btn-gh-refresh').disabled) return;
+    if (GH.timer) { clearTimeout(GH.timer); GH.timer = null; }
+    const request = ++GH.request;
+    if (refresh) {
+      $('btn-gh-refresh').disabled = $('btn-gh-import').disabled = true;
+      $('gh-strip-progress').textContent = 'Refreshing the list from GitHub…';
+    }
+    let info;
+    try {
+      info = refresh ? await postJson('/api/github-refresh', creds()) : await apiFetchJson('/api/github-submissions');
+    } catch (e) { info = { ok: false, error: e.message }; }
+    if (request !== GH.request || !isMaintainer()) return;
     renderGithubSubmissions(info);
     const imp = (info && info['import']) || {};
     const soon = info && info.ok && !info.off && (imp.running || info.checking || !info.checked);
@@ -4511,56 +4724,91 @@
   }
 
   function renderGithubSubmissions(info) {
-    const strip = $('gh-strip');
+    GH.info = info;
     const imp = (info && info['import']) || {};
-    const n = info && info.ok && info.available ? Number(info.waiting) || 0 : 0;
-    if (GH.importing && info && info.ok && !imp.running) {       // the import this page started has finished
+    const available = info && info.ok && !info.off && info.available;
+    const checking = info && info.ok && !info.off && (info.checking || !info.checked);
+    const n = available ? Number(info.waiting) || 0 : 0;
+    if (info && info.ok && !imp.running && (imp.error || (imp.results || []).length)) GH.last = imp;
+    if (GH.importing && info && info.ok && imp.running === false) {
       GH.importing = false;
       showGithubImportResults(imp);
       refreshSideState();
       if (typeof loadQueuePage === 'function') loadQueuePage();
     }
-    strip.hidden = !isMaintainer() || !(n > 0 || imp.running || GH.importing);
-    $('gh-strip-count').textContent = fmtInt(n) + ' submission' + (n === 1 ? '' : 's');
+    $('gh-strip').hidden = !isMaintainer();
+    $('gh-strip-count').textContent = available ? fmtInt(n) + ' submission' + (n === 1 ? '' : 's')
+      : checking ? 'Checking submissions…' : info && info.off ? 'Checks disabled' : 'Submissions unavailable';
     const list = $('gh-strip-list');
     list.innerHTML = '';
-    ((info && info.issues) || []).slice(0, 8).forEach((i) => {
+    (available && info.issues || []).forEach((i) => {
       const li = el('li');
       const a = el('a', '#' + i.number + ' ' + i.title);
       a.href = i.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-      li.append(a, ' from ' + i.user);
+      li.append(a, el('span', '@' + i.user + ' · ' + fmtInt(i.files) + (i.files === 1 ? ' file' : ' files')));
       list.appendChild(li);
     });
+    list.hidden = !list.childElementCount;
+    $('btn-gh-results').hidden = !GH.last || !!imp.running;
+    $('btn-gh-refresh').disabled = !!(imp.running || checking || (info && info.off));
     const btn = $('btn-gh-import');
-    btn.disabled = !!imp.running;
-    btn.textContent = imp.running ? 'Importing…' : 'Import';
+    btn.disabled = !!(imp.running || checking || !n || GH.importing);
+    btn.textContent = imp.running ? 'Verifying…' : 'Verify & import';
     let prog = '';
     if (imp.running) {
       prog = imp.phase || 'Importing';
       if (imp.file && imp.file.total) prog += ': ' + fmtInt(imp.file.done) + ' of ' + fmtInt(imp.file.total) + ' checked, ' + fmtInt(imp.file.added) + ' added';
       if (imp.issues_total) prog += ' (issue ' + fmtInt(Math.min(imp.issues_done + 1, imp.issues_total)) + ' of ' + fmtInt(imp.issues_total) + ')';
-    } else if (info && info.ok && info.available && n && !info.can_comment) {
-      prog = 'No GitHub sign-in on this computer: you will get each issue\'s comment to paste.';
+    } else if (checking) {
+      prog = 'Checking open submission issues for JSON attachments…';
+    } else if (info && info.off) {
+      prog = 'GitHub checks are turned off on this computer.';
+    } else if (!available) {
+      prog = (info && info.error || 'Could not read submission issues from GitHub.') + ' Press Refresh to try again.';
+    } else {
+      if (!n) prog = 'No submission issues are waiting.';
+      else if (!info.can_comment) prog = 'No GitHub sign-in. You will get each accepted issue’s comment to paste.';
+      else prog = 'Review the issues above before verifying all pending files.';
+      if (info.checked) prog += ' Last checked ' + new Date(info.checked * 1000).toLocaleTimeString() + '.';
     }
     $('gh-strip-progress').textContent = prog;
   }
 
-  async function importFromGithub() {
+  function importFromGithub() {
+    if (MY.running) { toast('Finish local verification before importing.', 'warn'); return; }
+    const info = GH.info;
+    if ($('btn-gh-import').disabled || !isMaintainer() || !info) return;
+    const count = fmtInt(info.waiting) + (info.waiting === 1 ? ' issue' : ' issues');
+    const actions = [{ label: 'Cancel' }];
+    if (info.can_comment) actions.push({ label: 'Verify & report on GitHub', onClick: () => startGithubImport(true) });
+    actions.push({ label: 'Verify locally', primary: true, onClick: () => startGithubImport(false) });
+    showDialog('Verify & import from GitHub?', [
+      'Last check found ' + count + '. The portal will fetch all waiting files and recompile each new function. It saves only byte-for-byte matches here, credited to their contributors.',
+      info.can_comment
+        ? 'Choose Verify & report to post results on GitHub and close accepted issues. Issues with rejected work stay open.'
+        : 'No GitHub sign-in was detected. You will get comments to paste for accepted issues.',
+      'Verify locally leaves all issues open. Publishing saved changes to the repository is a separate step.'
+    ], actions);
+  }
+
+  async function startGithubImport(report) {
     const btn = $('btn-gh-import');
     if (btn.disabled || !isMaintainer()) return;
-    btn.disabled = true;
+    const request = ++GH.request;
+    clearTimeout(GH.timer);
+    btn.disabled = $('btn-gh-refresh').disabled = true;
     btn.textContent = 'Starting…';
     let res;
     try {
-      res = await postJson('/api/github-import', creds());
+      res = await postJson('/api/github-import', { ...creds(), report });
     } catch (e) {
       res = { ok: false, error: 'Error: ' + e.message };
     }
+    if (request !== GH.request || !isMaintainer()) return;
     if (!res.ok) {
-      btn.disabled = false;
-      btn.textContent = 'Import';
       if (/PIN/.test(String(res.error || ''))) signOutAfterAuthError(res.error);
       showDialog('Could not import', [res.error || 'Import failed.']);
+      pollGithubSubmissions();
       return;
     }
     GH.importing = true;
@@ -4569,29 +4817,46 @@
   }
 
   function showGithubImportResults(imp) {
-    if (imp.error) { showDialog('Could not import', [imp.error]); return; }
+    if (!isMaintainer() || !imp) return;
     const results = imp.results || [];
+    if (imp.error && !results.length) { showDialog('Could not import', [imp.error]); return; }
     if (!results.length) { showDialog('Nothing to import', ['No open submission issue has a file attached.']); return; }
     const parts = ['Added ' + fmtInt(imp.added || 0) + ' function' + (imp.added === 1 ? '' : 's') + ' from ' + fmtInt(results.length) + ' issue' + (results.length === 1 ? '' : 's') + ', each compiled again and credited to whoever made it.'];
+    if (imp.error) parts.push(imp.error);
     const toPaste = [];
     results.forEach((r) => {
-      const p = el('p');
+      const p = el('p', '', 'gh-result');
       const a = el('a', '#' + r.number);
       a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
       const said = (r.files || []).map((f) => {
-        if (f.status === 'imported') return f.name + ': ' + fmtInt(f.added) + ' of ' + fmtInt(f.matches) + ' added' + (f.failed ? ', ' + fmtInt(f.failed) + ' did not match' : '');
+        if (f.status === 'imported') return f.name + ' · ' + fmtInt(f.added) + ' of ' + fmtInt(f.matches) + ' added'
+          + (f.already ? ', ' + fmtInt(f.already) + ' already matched' : '')
+          + (f.failed ? ', ' + fmtInt(f.failed) + ' rejected' : '')
+          + (f.finished === false ? ' · ' + (f.error || 'Verification incomplete') : '');
         if (f.status === 'done') return f.name + ': imported before';
-        return f.name + ': not imported (' + (f.why || f.status) + ')';
+        return f.name + ': not imported (' + (f.error || f.why || f.status) + ')';
       });
-      p.append(a, ' (' + r.user + '): ' + said.join('; ') + '.' + (r.closed ? ' Commented and closed.' : '') + (r.close_error ? ' ' + r.close_error : ''));
+      p.append(a, ' (' + r.user + ') · ' + said.join('. ') + '.' + (r.closed ? ' Commented and closed.' : ' Issue left open.') + (r.close_error ? ' ' + r.close_error : ''));
       parts.push(p);
-      (r.files || []).forEach((f) => { if (f.comment) toPaste.push({ issue: r, file: f }); });
+      (r.files || []).forEach((f) => {
+        if (f.comment && !f.failed && f.finished !== false) toPaste.push({ issue: r, file: f });
+        if (f.failures && f.failures.length) {
+          const reasons = el('ul', '', 'gh-failures');
+          for (const failure of f.failures) {
+            const item = el('li');
+            if (r.files.length > 1) item.append(f.name + ' · ');
+            item.append(el('code', failure.symbol || 'Unknown function'), ' · ' + (failure.reason || 'Verification failed'));
+            reasons.appendChild(item);
+          }
+          parts.push(reasons);
+        }
+      });
     });
     toPaste.forEach((x) => {
       const p = el('p', x.file.comment_error ? x.file.comment_error + ' ' : '', 'small');
       const a = el('a', 'Comment for #' + x.issue.number);
       a.href = x.issue.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-      p.append(a, ' (paste it there, then close the issue):');
+      p.append(a, ' · Review before posting. Leave issues with rejected work open.');
       const box = el('textarea', undefined, 'gh-comment');
       box.readOnly = true;
       box.value = x.file.comment;
@@ -4604,8 +4869,8 @@
       });
       parts.push(p, box, copy);
     });
-    if (imp.added) parts.push('Press Submit your work to send them to GitHub.');
-    showDialog('Submissions from GitHub imported', parts);
+    if (imp.added) parts.push('Accepted functions are saved locally. Use Submit your work to publish them to GitHub.');
+    showDialog('GitHub verification results', parts);
   }
 
   function el(tag, text, cls) {
@@ -6614,6 +6879,7 @@
   function repoBase() { return String(STATE.repo_url || 'https://github.com/scarface-decomp/scarface_decomp').replace(/\/+$/, ''); }
 
   function submitWork() {
+    if (MY.running || GH.importing) { toast('Finish verifying before submitting.', 'warn'); return; }
     const btn = $('btn-git-sync');
     if (btn.disabled) return;
     if (!session.signedIn) {

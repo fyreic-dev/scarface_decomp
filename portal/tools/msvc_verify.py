@@ -760,6 +760,45 @@ class CompareResult:
         }
 
 
+def verification_error(result: dict, expected_size: int) -> str:
+    """Why a fresh PC comparison cannot be accepted. An empty string means every byte is accounted for.
+
+    compare_function also scores candidates. Its score includes unresolved relocation slots and can
+    exclude a final padding byte. Neither is enough to verify the full extent requested by the task.
+    """
+    if not result.get("ok"):
+        return result.get("compiler_error") or result.get("error") or "Compilation failed."
+    total, compiled = result.get("total_bytes"), result.get("compiled_size")
+    if total is None or compiled is None:
+        return "Missing function sizes in the comparison result."
+    if expected_size <= 0 or total != expected_size or compiled != expected_size:
+        return (f"Expected {expected_size} bytes, compiled {compiled}, compared {total}. "
+                "Check the function boundaries.")
+    if result.get("reloc_mismatch"):
+        return f"Relocation mismatch: {result['reloc_mismatch'][0]}"
+    if result.get("matched_bytes") != expected_size:
+        return f"{result.get('matched_bytes', 0)} of {expected_size} bytes match."
+    if result.get("hardcoded_addresses"):
+        return f"Hard-coded address: {result['hardcoded_addresses'][0]}"
+    if result.get("reloc_unverified"):
+        count = result["reloc_unverified"]
+        return (f"{count} unchecked relocation{'s' if count != 1 else ''}. Use sub_XXXXXXXX, DAT_XXXXXXXX "
+                "or a name tied to the original address in reports/names.json.")
+    if (result.get("is_exact") is not True or result.get("reloc_unverified") != 0
+            or result.get("reloc_mismatch") != [] or result.get("hardcoded_addresses") != []):
+        return "The verifier did not confirm an exact match with every address checked."
+    return ""
+
+
+def apply_pc_verdict(result: dict, size: int) -> None:
+    """Keep the raw byte score for diagnostics, but only mark a fully checked result exact."""
+    result["verification_error"] = verification_error(result, size)
+    sizes_match = result.get("compiled_size") == result.get("total_bytes") == result.get("matched_bytes") == size
+    result["bytes_exact"] = bool(result.get("ok") and result.get("is_exact") and sizes_match
+                                 and not result.get("reloc_mismatch"))
+    result["is_exact"] = result["verified"] = not result["verification_error"]
+
+
 REGISTRY_FILE = ROOT / "reports" / "verified_registry.json"
 _REGISTRY_LOCK = threading.Lock()
 _REGISTRY_CACHE: Dict[str, object] = {"stamp": None, "by_file": {}}
@@ -1932,14 +1971,14 @@ def verify_submission(cpp_code: str, target: bytes, flags: str, match_substr: st
                       known_names: Optional[Dict[str, int]] = None) -> dict:
     """Returns {"ok": False, "compiler_error": ...} or {"ok": True, ...CompareResult fields, compiled_sym, compiled_hex}.
     Flags with /GL: built the way the PC game was, with link-time code generation (ltcg_verify.py)."""
+    lost = _lost(target, fn_va, image)
+    if lost:
+        return lost
     if "/GL" in flags.split():
         import ltcg_verify
         return ltcg_verify.verify_ltcg(cpp_code, target, flags, match_substr, fn_va=fn_va, image=image,
                                        known_symbols=known_symbols, include_dirs=include_dirs, bin_dir=bin_dir,
                                        known_names=known_names)
-    lost = _lost(target, fn_va, image)
-    if lost:
-        return lost
     cr = compile_cpp(cpp_code, flags, include_dirs=include_dirs, bin_dir=bin_dir)
     return _verify_compiled(cr, target, match_substr, fn_va, image, known_symbols, known_names)
 

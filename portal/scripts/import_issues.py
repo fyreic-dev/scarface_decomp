@@ -348,8 +348,7 @@ def run_import(base: str, user: str, pin: str, bundle: dict, wait: float = 2.0, 
 def report(st: dict, info: dict) -> str:
     if st.get("error"):
         return f"The file could not be imported: {st['error']}"
-    lines = [f"Imported with `portal/scripts/import_issues.py`: every function was compiled again and only exact "
-             f"matches were added, credited to whoever made them.", "",
+    lines = ["The portal recompiled new functions and credited each exact match to its contributor.", "",
              f"* **{st.get('added', 0)}** of {info['matches']} matches added"
              + (f", {st.get('already', 0)} were already matched" if st.get("already") else "")]
     for k, label in (("described", "descriptions kept"), ("named", "names kept"), ("revised", "better texts kept")):
@@ -369,9 +368,16 @@ def report(st: dict, info: dict) -> str:
     return "\n".join(lines)
 
 
+def complete(st: dict, info: dict) -> bool:
+    """Only a complete import may carry a fingerprint that suppresses future retries."""
+    return (not any(st.get(k) for k in ("running", "error", "failed", "refused", "truncated"))
+            and int(st.get("added") or 0) + int(st.get("already") or 0) == info["matches"]
+            and st.get("done", info["matches"]) == info["matches"])
+
+
 def comment_body(st: dict, info: dict, sha: str) -> str:
     """The comment for one imported file, ending with its fingerprint so a later run skips the file."""
-    return report(st, info) + f"\n\n{MARK}{sha} -->"
+    return report(st, info) + (f"\n\n{MARK}{sha} -->" if complete(st, info) else "")
 
 
 def comment(repo: str, number: int, body: str) -> bool:
@@ -489,6 +495,7 @@ def main(argv=None) -> int:
     if not user:
         return 1
     total = 0
+    incomplete = False
     for issue, name, sha, bundle, info in files:
         print(f"#{issue['number']} {name}: importing {info['matches']} matches...", flush=True)
         st = run_import(args.portal, user, pin, bundle)
@@ -503,14 +510,18 @@ def main(argv=None) -> int:
         total += int(st.get("added") or 0)
         print(f"    {st.get('added', 0)} added, {st.get('already', 0)} already matched, "
               f"{len(st.get('failed') or [])} not added" + (f" ({st['error']})" if st.get("error") else ""))
-        if args.comment and not st.get("error"):
+        if not complete(st, info):
+            incomplete = True
+            print("    Import incomplete. Review these results before retrying. No completion comment was sent.")
+            print(report(st, info))
+            continue
+        if args.comment:
             body = comment_body(st, info, sha)
             if not comment(args.repo, issue["number"], body):
                 print("    (couldn't comment: the gh command isn't signed in here. The comment to paste:)\n" + body)
-        if batch and (st.get("error") or st.get("failed")):
-            print("Review the import results before closing this PR. Use --again to retry a reported batch.")
-            return 1
     print(f"\n{total} match(es) added. Press Submit your work in the portal to send them to GitHub.")
+    if incomplete:
+        return 1
     if batch:
         print("After publishing the accepted matches, close the batch PR without merging it.")
     return 0

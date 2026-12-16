@@ -10,6 +10,8 @@ Environment variables:
     SCARFACE_PORT         port (default 8085)
     SCARFACE_MAINTAINERS  comma-separated handles allowed to use "Sync to GitHub"
     SCARFACE_NO_BROWSER   set to 1 to not open a browser on start
+    SCARFACE_DEFAULT_HANDLE  editable sign-in suggestion for a personal portal
+    SCARFACE_READY_FOLDER    trusted local PC proposals for a maintainer on 127.0.0.1
     SCARFACE_REPO_URL     GitHub page linked from the site (default: this checkout's "origin" remote)
 
 Verification rules live in portal/tools/msvc_verify.py and are shared with portal/verify.py and
@@ -28,6 +30,7 @@ import os
 import queue as queue_mod
 import re
 import secrets
+import stat
 import struct
 import subprocess
 import sys
@@ -69,6 +72,8 @@ import web_security as WS  # noqa: E402
 sys.path.insert(0, str(PORTAL_DIR / "scripts"))
 import extract_scripts as ES  # noqa: E402
 import import_issues as II  # noqa: E402
+import submit_matches as SM  # noqa: E402
+import maintainer_work as MW  # noqa: E402
 import registry_outputs as RO  # noqa: E402
 from registry_outputs import replace_file, temporary_for, write_outputs  # noqa: E402
 from sf_binaries import BinaryImage  # noqa: E402
@@ -1478,7 +1483,7 @@ def queue_matches(t: dict, q: str) -> bool:
 def flag_options(t: dict) -> List[str]:
     """The flag sets to try for t (MV.flag_options: the task's own first, then /G7 on PC and
     /arch:SSE for Xbox functions that use SSE). The re-verifier uses the same list."""
-    return MV.flag_options(t["bin"], t["flags"], target_bytes(t))
+    return MV.flag_options(t["bin"], t["flags"], target_bytes(t), va=t.get("fva_int"))
 
 
 NO_COMPILER_HELP = ("The 2003 compiler is not installed on this computer yet, so it can't verify here.\n"
@@ -1648,6 +1653,9 @@ def run_verify(t: dict, cpp_code: str, object_b64: str = "", slug: str = "") -> 
     if tb is None:
         return {"ok": False, "compiler_unavailable": True,
                 "compiler_error": f"binaries/{BINARIES[t['bin']].name} is missing, so there is nothing to compare against."}
+    size = int(t["size"])
+    if t["bin"] == "pc" and (not tb or len(tb) != size):
+        return {"ok": False, "compiler_error": f"Expected {size} target bytes, read {len(tb)}. Check the function boundaries."}
     best: Optional[dict] = None
     tried: List[str] = []
     for flags in flag_options(t):
@@ -1658,10 +1666,16 @@ def run_verify(t: dict, cpp_code: str, object_b64: str = "", slug: str = "") -> 
         tried.append(flags)
         if not res.get("ok"):
             # A compile error or policy rejection does not depend on the flag set.
-            return best or res
-        res["verified"] = bool(res["is_exact"] and not res.get("hardcoded_addresses"))
-        res["bytes_exact"] = res["is_exact"]
-        res["is_exact"] = res["verified"]       # the page treats is_exact as "counts as verified"
+            if best is None:
+                res["flags_tried"] = tried
+                return res
+            break
+        if t["bin"] == "pc":
+            MV.apply_pc_verdict(res, size)
+        else:
+            res["verified"] = bool(res["is_exact"] and not res.get("hardcoded_addresses"))
+            res["bytes_exact"] = res["is_exact"]
+            res["is_exact"] = res["verified"]       # the page treats is_exact as "counts as verified"
         if best is None or res["verified"] or res.get("matched_bytes", 0) > best.get("matched_bytes", 0):
             best = res
         if res["verified"]:
@@ -1715,6 +1729,18 @@ def clean_what(text) -> str:
     return one_line(text)[:WHAT_MAX]
 
 
+def _recording_error(t: dict, res: dict) -> str:
+    """Require evidence of a local PC comparison even if a caller supplies a success flag."""
+    if t["bin"] == "pc":
+        why = res.get("verification_error") or MV.verification_error(res, int(t["size"]))
+        if why:
+            return why
+    if not res.get("ok") or not res.get("verified"):
+        return (res.get("compiler_error") or res.get("error") or
+                f"{res.get('matched_bytes', 0)} of {res.get('total_bytes', t['size'])} bytes match.")
+    return ""
+
+
 def record_verified(t: dict, cpp_code: str, user: str, tool: str, res: dict, ported_from: str = "",
                     write: bool = True, what: str = "", how: str = "") -> None:
     key = task_key(t)
@@ -1723,6 +1749,10 @@ def record_verified(t: dict, cpp_code: str, user: str, tool: str, res: dict, por
     if key in NEVER_QUEUED:
         raise ValueError(f"{key} is listed as not a function to match (reports/queue_exclusions.json or "
                          "reports/reopened_matches.json), so no match of it is recorded")
+    if t["bin"] == "pc":
+        why = _recording_error(t, res)
+        if why:
+            raise ValueError(f"{key}: {why}")
     REGISTRY["entries"][key] = {
         "bin": t["bin"], "va": f"0x{t['fva_int']:08X}", "size": int(t["size"]), "symbol": t["symbol"],
         "match": t.get("match_substr", ""),
@@ -1779,8 +1809,9 @@ def revise_verified(t: dict, cpp_code: str, user: str, res: dict, clearer: bool 
     e = REGISTRY["entries"].get(task_key(t))
     if not e or e.get("source") != "portal" or e.get("excerpt"):
         return "This function's text comes from a source file, so it is changed there."
-    if not res.get("verified"):
-        return "It no longer compiles to the same bytes."
+    why = _recording_error(t, res)
+    if why:
+        return why
     new = cpp_code.strip()
     if not new or new == (e.get("code") or "").strip():
         return "Nothing changed."
@@ -1793,6 +1824,14 @@ def revise_verified(t: dict, cpp_code: str, user: str, res: dict, clearer: bool 
             return f"It leaves {now} thing(s) to name; the stored text leaves {was}."
     e.update(code=new, revised_by=user, revised_at=stamp(),
              compiler=(res.get("compiler") or PV.COMPILER) if PO.is_ps2(t["bin"]) else compiler_build())
+    if t["bin"] == "pc":
+        e.update(flags=res.get("flags") or t["flags"], match=t.get("match_substr", ""))
+        if _unchecked(e):
+            e["note"] = ""
+        if res.get("ref"):
+            e["ref"] = res["ref"]
+        else:
+            e.pop("ref", None)
     if write:
         save_registry()
     return ""
@@ -3089,6 +3128,8 @@ def import_submission(bundle: dict, importer: str) -> dict:
         if not isinstance(bundle, dict) or bundle.get("format") != SUBMISSION_FORMAT or not isinstance(entries, dict):
             st["error"] = "That file is not a submission from the Scarface portal."
             return st
+        st["truncated"] = any(isinstance(bundle.get(k), dict) and len(bundle[k]) > IMPORT_MAX
+                              for k in ("entries", "revisions", "names", "descriptions"))
         with STATE_LOCK:
             by_key = {task_key(t): t for t in ALL_TASKS}
         added = 0
@@ -3120,10 +3161,9 @@ def import_submission(bundle: dict, importer: str) -> dict:
                 st["failed"].append({"symbol": t["symbol"], "reason": bad[:200]})
                 continue
             res = run_verify(tv, code)
-            if not (res.get("ok") and res.get("verified")):
-                why = (res.get("compiler_error") or res.get("error") or "").strip().splitlines()
-                st["failed"].append({"symbol": t["symbol"], "reason": why[0][:200] if why else
-                                     f"{res.get('matched_bytes', 0)} of {res.get('total_bytes', t['size'])} bytes match"})
+            why = _recording_error(tv, res)
+            if why:
+                st["failed"].append({"symbol": t["symbol"], "reason": why.splitlines()[0][:200]})
                 continue
             with STATE_LOCK:
                 if t["status"] == "VERIFIED":
@@ -3171,10 +3211,15 @@ def import_submission(bundle: dict, importer: str) -> dict:
             code = e.get("code") if isinstance(e, dict) and isinstance(e.get("code"), str) else ""
             if t is None or t["status"] != "VERIFIED" or not code.strip() or len(code) > 200_000:
                 continue
-            res = run_verify(t, code)
+            tv, bad = submission_task(t, {"cpp_code": code})
+            res = run_verify(tv, code) if not bad else {}
             with STATE_LOCK:
-                if res.get("ok") and not revise_verified(t, code, str(e.get("revised_by") or who_sent)[:64], res,
-                                                         write=False):
+                why = bad or revise_verified(tv, code, str(e.get("revised_by") or who_sent)[:64], res, write=False)
+                if why:
+                    st["failed"].append({"kind": "revision", "symbol": t["symbol"], "reason": why.splitlines()[0][:200]})
+                else:
+                    if tv is not t:
+                        t["match_substr"] = tv.get("match_substr", "")
                     revised += 1
                     st["revised"] = revised
                     if revised % 250 == 0:          # a crash part way loses at most a few minutes of compiles
@@ -3225,6 +3270,55 @@ _GH_WATCHER: List[threading.Thread] = []
 GH_IMPORT: Dict[str, object] = {"running": False}
 
 
+def ready_folder(user: str) -> Optional[Path]:
+    folder = os.environ.get("SCARFACE_READY_FOLDER")
+    if HOST == "127.0.0.1" and folder and user in MAINTAINERS:
+        return Path(folder)
+    return None
+
+
+def read_ready(folder: Path, tid: str) -> Tuple[dict, str]:
+    """Only exact task filenames directly inside the operator's trusted proposal directory."""
+    if not re.fullmatch(r"pc_[0-9A-F]{8}", tid):
+        raise ValueError("Invalid PC task ID.")
+    path = folder / (tid + ".cpp")
+    meta = path.lstat()
+    if (not stat.S_ISREG(meta.st_mode) or getattr(meta, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+            or path.resolve().parent != folder.resolve() or meta.st_size > 200_000):
+        raise ValueError("Expected a regular local file up to 200,000 bytes.")
+    data = path.read_bytes()
+    fields, code = SM.read_proposal(data.decode("utf-8-sig"))
+    if SM.task_id(fields) != tid:
+        raise ValueError("The bin and va headers must match the filename.")
+    return SM.proposal_payload(fields, code), hashlib.sha256(data).hexdigest()
+
+
+def ready_summary(user: str) -> Optional[dict]:
+    folder = ready_folder(user)
+    if folder is None:
+        return None
+    out = {"items": [], "skipped": 0, "blocked": []}
+    try:
+        ids = sorted(p.stem for p in folder.iterdir() if re.fullmatch(r"pc_[0-9A-F]{8}\.cpp", p.name))
+    except OSError:
+        return dict(out, error="Cannot read the configured proposal folder.")
+    for tid in ids:
+        with STATE_LOCK:
+            t = TASK_BY_ID.get(tid)
+            if t and t["status"] == "VERIFIED":
+                out["skipped"] += 1
+                continue
+        try:
+            if not t:
+                raise ValueError("Missing from this PC queue. Check for updates.")
+            _, digest = read_ready(folder, tid)
+            out["items"].append({"id": tid, "size": t["size"], "digest": digest})
+        except (OSError, ValueError) as e:
+            message = str(e) if isinstance(e, ValueError) else "Cannot read this file."
+            out["blocked"].append({"id": tid, "error": message})
+    return out
+
+
 def github_issues_off() -> bool:
     return os.environ.get("SCARFACE_GITHUB_ISSUES", "").strip().lower() in ("0", "off", "no")
 
@@ -3243,10 +3337,12 @@ def github_submissions() -> dict:
 def check_github_submissions() -> dict:
     """Ask GitHub which submission issues are waiting. Anything going wrong hides the count (available False)."""
     with GH_WATCH_LOCK:
+        if GH_WATCH.get("checking"):
+            return dict(GH_WATCH)
         GH_WATCH["checking"] = True
     try:
         issues = II.waiting(github_repo())
-        found = {"available": True, "waiting": len(issues), "issues": issues[:50]}
+        found = {"available": True, "waiting": len(issues), "issues": issues}
     except Exception as e:  # noqa: BLE001 - offline, rate-limited, GitHub down: say nothing on the page
         print(f"[!] Couldn't read the submission issues on GitHub: {type(e).__name__}: {e}")
         found = {"available": False, "waiting": 0, "issues": []}
@@ -3291,7 +3387,7 @@ def _github_import_fresh(user: str) -> dict:
             "issue": 0, "added": 0, "results": [], "error": "", "can_comment": False, "started": time.time()}
 
 
-def start_github_import(user: str) -> dict:
+def start_github_import(user: str, report: bool = False) -> dict:
     """Start importing every waiting submission issue, as `user` (a maintainer, already checked)."""
     with UPDATE_LOCK:                   # apply_update checks GH_IMPORT under the same lock: never both at once
         if UPDATE["running"]:
@@ -3300,7 +3396,7 @@ def start_github_import(user: str) -> dict:
             return {"ok": False, "error": "A submission is already being imported."}
         GH_IMPORT.clear()
         GH_IMPORT.update(_github_import_fresh(user))
-    threading.Thread(target=github_import, args=(user,), name="issue-import", daemon=True).start()
+    threading.Thread(target=github_import, args=(user, report), name="issue-import", daemon=True).start()
     return {"ok": True, "started": True}
 
 
@@ -3308,7 +3404,7 @@ def _needs_compiler(bundle: dict) -> bool:
     return any(isinstance(bundle.get(k), dict) and bundle.get(k) for k in ("entries", "revisions"))
 
 
-def github_import(user: str) -> dict:
+def github_import(user: str, report: bool = False) -> dict:
     """Import the files attached to every open submission issue (import_issues.py's reading of GitHub, this
     portal's import_submission), then comment on each issue and close it, or keep the comment for the page.
     A file already reported on (its fingerprint is in a comment) is skipped. Progress is in GH_IMPORT."""
@@ -3317,7 +3413,7 @@ def github_import(user: str) -> dict:
         st.update(_github_import_fresh(user))
     repo = github_repo()
     try:
-        token = II.github_token()
+        token = II.github_token() if report else ""
         st["can_comment"] = bool(token)
         issues = [i for i in II.submission_issues(repo) if II.attachments(i.get("body") or "")]
         st["issues_total"] = len(issues)
@@ -3357,6 +3453,14 @@ def github_import(user: str) -> dict:
                          failed=len(out.get("failed") or []), described=int(out.get("described") or 0),
                          named=int(out.get("named") or 0), revised=int(out.get("revised") or 0))
                 st["added"] = int(st.get("added") or 0) + int(f["added"])
+                if not II.complete(out, info):
+                    # Keep successes, but never stamp a partial file as done or close its issue.
+                    finished = False
+                    problems = (out.get("failed") or []) + (out.get("refused") or [])
+                    f.update(finished=False, error="Incomplete. Review and retry this file.",
+                             failures=[{"symbol": x.get("symbol") or x.get("key"), "reason": x.get("reason")}
+                                       for x in problems[:100]])
+                    continue
                 body = II.comment_body(out, info, row["sha"])
                 if token:
                     try:
@@ -4011,6 +4115,7 @@ class Handler(BaseHTTPRequestHandler):
                                    "proto_in_retail": {"same_code": copies["code"], "same_method": copies["method"]},
                                    "pending": pending_count(), "porting": porting_left(),
                                    "maintainers": sorted(MAINTAINERS), "export_available": True, "publish_main": True,
+                                   "my_work_available": True, "default_handle": os.environ.get("SCARFACE_DEFAULT_HANDLE", ""),
                                    "update": update_summary()})
         if u.path == "/api/source":
             name = q1("name")
@@ -4237,6 +4342,7 @@ class Handler(BaseHTTPRequestHandler):
             "/api/submit": self.post_submit, "/api/import-submission": self.post_import,
             "/api/export-submission": self.post_export,
             "/api/github-import": self.post_github_import,
+            "/api/github-refresh": self.post_github_refresh, "/api/my-work": self.post_my_work,
             "/api/update": self.post_update,
             "/api/decompme": self.post_decompme, "/api/easy-pass": self.post_easy_pass, "/api/ps2-easy-pass": self.post_ps2_easy_pass, "/api/ps2-probe": self.post_ps2_probe, "/api/name": self.post_name,
             "/api/game-files/start": self.post_game_files_start, "/api/game-files/stop": self.post_game_files_stop,
@@ -4281,6 +4387,27 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"ok": False, "error": msg}, 403)
             return None
         return body["user"].strip()
+
+    def post_my_work(self, body):
+        user = self._auth(body)
+        if not user:
+            return
+        with STATE_LOCK:
+            entries = REGISTRY["entries"].copy()
+        work = MW.matches(entries, published_keys(), user, str(body.get("query") or "")[:160],
+                          body.get("offset", 0), names=community_names())
+        return self._json(dict(work, ok=True, ready=ready_summary(user)))
+
+    def post_github_refresh(self, body):
+        user = self._auth(body)
+        if not user:
+            return
+        if user not in MAINTAINERS:
+            return self._json({"ok": False, "error": "Only maintainers can refresh submissions."}, 403)
+        if not github_issues_off() and not GH_IMPORT.get("running"):
+            check_github_submissions()
+        return self._json(dict(github_submissions(), ok=True, off=github_issues_off(), repo=github_repo(),
+                               **{"import": github_import_status()}))
 
     def post_name(self, body):
         """A name for a function, with what shows it: kept in reports/names.json under the contributor's handle."""
@@ -4405,11 +4532,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json({"ok": False, "error": "Already verified.", "task": live_task(t)})
             if t["status"] == "CLAIMED" and t.get("claimed_by") != user and now_ts() < t.get("claim_expires_at", 0):
                 return self._json({"ok": False, "error": f"Claimed by {t['claimed_by']}.", "task": live_task(t)})
+            renewed = t["status"] == "CLAIMED" and t.get("claimed_by") == user
             t["status"] = "CLAIMED"
             t["claimed_by"] = user
             t["claim_expires_at"] = now_ts() + int(t.get("lease_minutes", 30)) * 60
             save_overlay(t)
-            return self._json({"ok": True, "task": live_task(t)})
+            return self._json({"ok": True, "task": live_task(t), "renewed": renewed})
 
     def post_cancel(self, body):
         user = self._auth(body)
@@ -4448,6 +4576,18 @@ class Handler(BaseHTTPRequestHandler):
         user = self._auth(body)
         if not user:
             return
+        from_ready = "ready_digest" in body
+        if from_ready:
+            folder = ready_folder(user)
+            if folder is None:
+                return self._json({"ok": False, "error": "Local proposals are unavailable."}, 403)
+            try:
+                proposal, digest = read_ready(folder, str(body.get("id") or ""))
+            except (OSError, ValueError):
+                return self._json({"ok": False, "error": "Cannot read this proposal. Refresh the list."}, 400)
+            if digest != body["ready_digest"]:
+                return self._json({"ok": False, "error": "Proposal changed. Refresh before verifying."}, 409)
+            body = dict(proposal, pin=body["pin"], user=user)
         code = body.get("cpp_code") or ""
         tool = (body.get("tool_used") or "").strip()[:120]
         with STATE_LOCK:
@@ -4457,6 +4597,10 @@ class Handler(BaseHTTPRequestHandler):
             if archived(t):
                 return self._json({"ok": False, "archived": True, "error": ARCHIVED_HELP}, 403)
             already = t["status"] == "VERIFIED"
+            if from_ready and already:
+                return self._json({"ok": False, "error": "Already verified. Refresh the list."}, 409)
+            if from_ready and t.get("claim_expires_at", 0) <= now_ts():
+                return self._json({"ok": False, "error": "Claim the function before compiling."}, 403)
             if not already and (t["status"] != "CLAIMED" or t.get("claimed_by") != user):
                 return self._json({"ok": False, "error": "Claim the function before compiling."}, 403)
         tv, bad = submission_task(t, body)
@@ -4467,7 +4611,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(res)
         newly = False
         with STATE_LOCK:
-            if not already and (t["status"] != "CLAIMED" or t.get("claimed_by") != user):
+            if not already and (t["status"] != "CLAIMED" or t.get("claimed_by") != user
+                                or (from_ready and t.get("claim_expires_at", 0) <= now_ts())):
                 return self._json({"ok": False, "error": "Your claim expired or was released while compiling."}, 409)
             if not already and res["matched_bytes"] > t.get("best_matched_bytes", 0):
                 t.update(best_matched_bytes=res["matched_bytes"], best_pct=res["match_percent"], best_by=user,
@@ -4487,8 +4632,10 @@ class Handler(BaseHTTPRequestHandler):
                 print(f"[+] VERIFIED by {user}: {t['symbol']} ({t['va']}) -> {len(REGISTRY['entries'])} total")
             revised, not_kept = False, ""
             if already and body.get("keep_revision"):
-                not_kept = revise_verified(t, code, user, res, clearer=bool(body.get("only_if_clearer")))
+                not_kept = revise_verified(tv, code, user, res, clearer=bool(body.get("only_if_clearer")))
                 revised = not not_kept
+                if revised and tv is not t:
+                    t["match_substr"] = tv.get("match_substr", "")
             if revised:
                 append_audit({"time": stamp(), "user": user, "action": "REVISED", "symbol": t["symbol"], "va": t["va"]})
             described = bool(already and res["verified"] and describe_if_missing(t, body.get("what"), user))
@@ -5055,7 +5202,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         if user not in MAINTAINERS:
             return self._json({"ok": False, "error": "Only maintainers can import submissions."}, 403)
-        res = start_github_import(user)
+        res = start_github_import(user, report=body.get("report") is True)
         self._json(res, 200 if res.get("ok") else 409)
 
     def post_upload(self, body):
