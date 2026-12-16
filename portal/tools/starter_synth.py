@@ -764,9 +764,13 @@ class Call(E):
 
 class NewExpr(Call):
     """`new Class_<constructor>(args)`: an allocation, a null test and a constructor call in the code."""
-    def __init__(self, cls: str, ctor: Call, extra: List[E]):
+    def __init__(self, cls: str, ctor: Call, extra: List[E], size_expr: Optional[E] = None):
         Call.__init__(self, ctor.callee, None, ctor.args)
         self.cls, self.extra = cls, extra
+        # the lifted allocation's size expression, when it was not a literal: threaded through so the
+        # fold can prove it constant (see _eh_const_size); the compiler computes sizeof(T) itself, so
+        # the expression is not rendered and not counted as a use
+        self.size_expr = size_expr
 
     def t(self, cx):
         return "ptr:" + self.cls
@@ -1278,6 +1282,7 @@ class Lifter:
         self.eh_local: Dict[str, dict] = {}     # local name -> its object in the frame's record
         self.eh_types: Dict[str, dict] = {}     # class name -> what is known of it
         self.eh_new_slots: Dict[int, int] = {}  # where memory from `new` waits while its constructor runs -> what frees it
+        self.eh_deletes: Dict[int, List[dict]] = {}  # kind=delete records by stack slot (issue #435 3.1): one slot may hold several (states 0, 1, ...)
         self.eh_news: Dict[str, dict] = {}      # class name -> its new-expression's allocator and size
         self.eh_args: Dict[int, dict] = {}      # argument number -> a class object passed by value
         self.cdtor: Optional[str] = None        # "ctor" / "dtor": a constructor or destructor with a frame
@@ -2025,6 +2030,14 @@ class Lifter:
                 if d is not None and isinstance(d.value, Call):
                     d.eh_new = self.eh_new_slots[slot]   # memory from operator new, kept for the clean-up code
                     return True
+                if d is None and isinstance(v, Var):
+                    # `r_eax = Alloc(n); r_esi = r_eax; [slot] = r_esi`: mark the allocation for the
+                    # new-expression fold, but keep the slot store in the body for now. eh_new_fold
+                    # drops it only when the fold proves out; anything unproved stays the raw call.
+                    ast = self._eh_var_alloc_stmt(v.name)
+                    if ast is not None and ((isinstance(ast, SAssign) and isinstance(ast.rhs, Call)) or
+                                            (isinstance(ast, SDef) and isinstance(ast.value, Call))):
+                        ast.eh_new = self.eh_new_slots[slot]
             elif slot is not None and slot == self.eh_ptr_slot and self.cdtor:
                 v = self.get_reg(ops[1])
                 if isinstance(v, This):          # `this`, kept where the clean-up code looks for it
@@ -2256,6 +2269,12 @@ class Lifter:
                         # the clean-up hands the pointer kept there to a function: memory from `new`, freed
                         # when the constructor throws (the game's operator delete or a library's own)
                         self.eh_new_slots[self.eh_state_slot + 4 + int(o["at"], 16)] = int(o["calls"], 16)
+                    if o.get("kind") == "delete" and "at" in o and "member" not in o and "calls" in o:
+                        # `x = new T(args)` whose constructor may throw: the pointer waits in this slot
+                        # while the constructor runs, and the clean-up frees it with `calls` (operator
+                        # delete). No class operator new/delete is declared for these (issue #435 3.1).
+                        slot = self.eh_state_slot + 4 + int(o["at"], 16)
+                        self.eh_deletes.setdefault(slot, []).append(o)
                     if self.cdtor and o.get("kind") == "pointer" and not o.get("then"):
                         self.eh_ptr_slot = self.eh_state_slot + 4 + int(o["at"], 16)
                         if "member" in o:
@@ -2387,6 +2406,36 @@ class Lifter:
                 if any(isinstance(e, Var) and e.name == obj.name for e in walk(e0)):
                     return False
         return True
+
+    def _eh_var_alloc_stmt(self, var_name: str) -> Optional[S]:
+        """The statement that allocated the value a register variable now holds, when it is
+        `r_x = Alloc(n)` possibly through `r_y = r_x` copies with no barrier since (issue #435 3.1):
+        the allocation result stored into a delete object's slot to feed the exception clean-up.
+        None: the variable was set to anything else, or a label/block/call intervenes."""
+        cur = var_name
+        for k in range(len(self.stmts) - 1, -1, -1):
+            st = self.stmts[k]
+            if isinstance(st, SAssign) and isinstance(st.lhs, Var) and st.lhs.name == cur:
+                if st.op != "=":
+                    return None
+                if isinstance(st.rhs, Call):
+                    return st
+                if isinstance(st.rhs, Var):
+                    cur = st.rhs.name
+                    continue
+                if isinstance(st.rhs, Temp) and isinstance(st.rhs.d, SDef):
+                    # `r_eax = t1` where t1 is the allocation: the SDef is the allocation statement
+                    if isinstance(st.rhs.d.value, Call):
+                        return st.rhs.d
+                    if isinstance(st.rhs.d.value, Var):
+                        cur = st.rhs.d.value.name
+                        continue
+                return None
+            if isinstance(st, (SLabel, SCase, SBlock, SIf, SGoto, SRet, SCtor, SScopeEnd, SInit)):
+                return None
+            if isinstance(st, SDef) and isinstance(st.value, Call):
+                return None
+        return None
 
     def _eh_drop_var_addr(self, obj: E) -> None:
         """Drop the `r_ecx = (int)&local_10;` behind a folded constructor/destructor call on r_ecx."""
@@ -4725,7 +4774,7 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
     stmts = structure(stmts)
     if not getattr(lf, "switch_goto", False):
         stmts = switch_bodies(stmts)
-    if lf.eh_new_slots:
+    if lf.eh_new_slots or lf.eh_deletes:
         stmts = eh_new_fold(lf, stmts)
         if rt == "int" and any(isinstance(st, SRet) and isinstance(st.val, NewExpr) for st in stmts):
             rt = "ptr:void"
@@ -4942,6 +4991,46 @@ def _tests(cond: E, d: SDef) -> bool:
         and isinstance(cond.b, Num) and cond.b.v == 0
 
 
+def _eh_const_size(lf, stmts: List[S], k: int, e: E, depth: int = 0) -> Optional[int]:
+    """The constant an allocation size expression proves to be, or None (issue #435 3.1 delete).
+
+    A literal proves itself. A register variable or temporary proves itself only when the statements
+    before the block define it from constants alone (`r_ecx = 16 * 4`): the scan stops at a label or
+    block (a value could arrive from another path) and at any reassignment to a non-constant. A size
+    that depends on a parameter is an array allocation, not a plain `new T`, and stays raw."""
+    if depth > 8 or e is None:
+        return None
+    if isinstance(e, Num):
+        return e.v & 0xFFFFFFFF
+    if isinstance(e, Cast):
+        return _eh_const_size(lf, stmts, k, e.a, depth + 1)
+    if isinstance(e, Un) and e.op == "-":
+        v = _eh_const_size(lf, stmts, k, e.a, depth + 1)
+        return None if v is None else (-v) & 0xFFFFFFFF
+    if isinstance(e, Bin) and e.op in ("+", "-", "*", "<<", ">>", "&", "|", "^"):
+        a = _eh_const_size(lf, stmts, k, e.a, depth + 1)
+        b = _eh_const_size(lf, stmts, k, e.b, depth + 1)
+        if a is None or b is None:
+            return None
+        r = {"+" : a + b, "-": a - b, "*": a * b, "<<": a << b, ">>": a >> b,
+             "&": a & b, "|": a | b, "^": a ^ b}[e.op]
+        return r & 0xFFFFFFFF
+    if isinstance(e, Temp):
+        d = e.d
+        return _eh_const_size(lf, stmts, k, d.value, depth + 1) if isinstance(d, SDef) else None
+    if isinstance(e, Var):
+        for j in range(min(k, len(stmts)) - 1, -1, -1):
+            st = stmts[j]
+            if isinstance(st, SAssign) and isinstance(st.lhs, Var) and st.lhs.name == e.name:
+                if st.op != "=":
+                    return None
+                return _eh_const_size(lf, stmts, j, st.rhs, depth + 1)
+            if isinstance(st, (SLabel, SCase, SBlock, SIf, SGoto, SRet, SCtor, SScopeEnd, SInit)):
+                return None
+        return None
+    return None
+
+
 def eh_new_fold(lf, stmts: List[S]) -> List[S]:
     """`p = Alloc(n); if (p) x = p->Ctor(args); else x = 0;` with the memory kept for the exception frame's
     clean-up code is the game's `x = new T(args)`: one expression, whose class says how it allocates."""
@@ -4954,15 +5043,41 @@ def eh_new_fold(lf, stmts: List[S]) -> List[S]:
             if st.other:
                 st.other = eh_new_fold(lf, st.other)
         got = None
-        if isinstance(st, SDef) and getattr(st, "eh_new", None) and i + 1 < len(stmts):
+        if isinstance(st, (SDef, SAssign)) and getattr(st, "eh_new", None) and i + 1 < len(stmts):
+            # the allocation, then the copies of it into registers and into the exception frame's
+            # slot for the delete object (`r_esi = r_eax; local_10 = r_esi;`), then the block that
+            # tests it. The slot store is dropped only if the fold below proves out.
+            alias: Set[str] = {st.lhs.name} if isinstance(st, SAssign) and isinstance(st.lhs, Var) else set()
+            between: List[S] = []
             k = i + 1
-            while k < len(stmts) and isinstance(stmts[k], SAssign) and isinstance(stmts[k].lhs, Var) \
-                    and isinstance(stmts[k].rhs, Temp) and stmts[k].rhs.d is st:
-                k += 1                       # r_eax = t1: the register copy of the allocation
+            while k < len(stmts) and isinstance(stmts[k], SAssign) and stmts[k].op == "=":
+                nx = stmts[k]
+                rhs = nx.rhs
+                is_copy = (isinstance(rhs, Temp) and isinstance(st, SDef) and rhs.d is st) \
+                    or (isinstance(rhs, Var) and rhs.name in alias)
+                is_slot = isinstance(nx.lhs, Local) and re.fullmatch(r"local_[0-9A-F]+", nx.lhs.name) \
+                    and (-int(nx.lhs.name[6:], 16)) in getattr(lf, "eh_deletes", {}) and is_copy
+                if is_copy or is_slot:
+                    if isinstance(nx.lhs, Var):
+                        alias.add(nx.lhs.name)
+                    k += 1
+                    continue
+                # an unrelated plain assignment between the allocation and its test (`r_edi = 0`):
+                # it is not part of the new-expression, but it must stay in the body, before it
+                if isinstance(nx.lhs, Var) and nx.lhs.name not in alias \
+                        and not any(isinstance(n2, Call) for n2 in walk(rhs)) \
+                        and not any((isinstance(n2, Var) and n2.name in alias) or
+                                    (isinstance(n2, Temp) and isinstance(st, SDef) and n2.d is st)
+                                    for n2 in walk(rhs)):
+                    between.append(nx)
+                    k += 1
+                    continue
+                break
             if k < len(stmts):
                 got = _new_at(lf, st, stmts, k)
         if got:
             new_stmts, upto = got
+            new_stmts = between + list(new_stmts)
             drop = getattr(lf, "eh_new_drop", None)
             if drop is not None:
                 out[:] = [x for x in out if x is not drop]
@@ -4975,20 +5090,29 @@ def eh_new_fold(lf, stmts: List[S]) -> List[S]:
     return out
 
 
-def _new_at(lf, d: SDef, stmts: List[S], k: int):
+def _new_at(lf, d, stmts: List[S], k: int):
     blk = stmts[k]
-    alloc = d.value
+    alloc = d.value if isinstance(d, SDef) else d.rhs
     if not (isinstance(blk, SBlock) and blk.kind in ("if", "ifelse") and isinstance(alloc, Call)
-            and alloc.callee.kind == "func" and alloc.args and isinstance(alloc.args[0], Num)):
+            and alloc.callee.kind == "func" and alloc.args and len(alloc.args) == 1):
+        return None
+    # The allocation size need not be a literal in the lifted body (issue #435 3.1 delete): thread
+    # the size expression through and fold only when it proves constant from the statements above
+    # (`r_ecx = 64` then `Alloc(r_ecx)`). A parameter-dependent size is an array allocation, never a
+    # plain `new T`, so it stays the raw call.
+    size_expr = alloc.args[0]
+    size_val = _eh_const_size(lf, stmts, k, size_expr)
+    if size_val is None:
         return None
     cond = blk.cond
     if isinstance(cond, Cmp) and cond.op == "!=" and isinstance(cond.a, Var) and isinstance(cond.b, Num) and cond.b.v == 0:
         cond = cond.a
     if isinstance(cond, Var):                # if (r_eax): the copy
-        prev = stmts[k - 1]
-        if not (isinstance(prev, SAssign) and isinstance(prev.lhs, Var) and prev.lhs.name == cond.name):
+        di = next((j for j, s in enumerate(stmts) if s is d), k - 1)
+        if not any(isinstance(s, SAssign) and isinstance(s.lhs, Var) and s.lhs.name == cond.name
+                   for s in stmts[di:k]):
             return None
-    elif not _tests(cond, d):
+    elif not (isinstance(d, SDef) and _tests(cond, d)):
         return None
 
     alias: Set[str] = {cond.name} if isinstance(cond, Var) else set()
@@ -5008,6 +5132,60 @@ def _new_at(lf, d: SDef, stmts: List[S], k: int):
     c = body[0] if body and isinstance(body[0], SDef) and isinstance(body[0].value, Call) \
         and body[0].value.callee.kind == "method" and body[0].value.obj is not None and is_obj(body[0].value.obj) else None
     if c is None:
+        # Inline constructor (issue #435 3.1 delete): no call on the new object; the block only stores
+        # constants into it. Only that plain-stores shape folds, to a class with an inline constructor
+        # holding those stores, named for the clean-up's free function as eh_new_decl names its bases.
+        # Anything else (an inner allocation, a call, a branch) stays the raw allocation.
+        def inline_of(e):
+            if not isinstance(e, Deref):
+                return None
+            if is_obj(e.addr):
+                return 0, e.size
+            if isinstance(e.addr, Bin) and e.addr.op == "+" and is_obj(e.addr.a) and isinstance(e.addr.b, Num):
+                return e.addr.b.v, e.size
+            return None
+        oth = (blk.other or [None])[0] if blk.kind == "ifelse" and len(blk.other or []) == 1 else None
+        if body and oth is not None and isinstance(oth, SAssign) and oth.op == "=" \
+                and _eh_const_size(lf, stmts, k, oth.rhs) == 0 \
+                and all(isinstance(x, SAssign) and x.op == "=" and inline_of(x.lhs) \
+                        and isinstance(x.rhs, (Num, GlobAddr)) for x in body):
+            free = getattr(d, "eh_new", None)
+            if free:
+                cls2 = f"Class_{free:08X}"
+                sets2 = [(inline_of(x.lhs)[0], "int", conv(lf, x.rhs, "int")) for x in body]
+                if len({o for o, _t, _e in sets2}) != len(sets2):
+                    return None
+                prev2 = lf.eh_news.get(cls2)
+                if prev2 is not None and prev2.get("inline_sets") != sets2:
+                    return None
+                lf.eh_news[cls2] = {"ctor": None, "types": [], "alloc": alloc.callee.name,
+                                    "size": size_val, "free": free, "derived": {},
+                                    "inline_sets": sets2, "size_expr": size_expr}
+                alloc.callee.used = True
+                alloc.callee.new_only = True
+                return [SAssign(oth.lhs, NewExpr(cls2, Call(alloc.callee, None, []), [], size_expr))], k + 1
+        if body and blk.kind == "if" and len(body) >= 2 and isinstance(body[-1], SRet) \
+                and isinstance(body[-1].val, E) and is_obj(body[-1].val) \
+                and k + 1 < len(stmts) and isinstance(stmts[k + 1], SRet) \
+                and isinstance(stmts[k + 1].val, Num) and stmts[k + 1].val.v == 0 \
+                and all(isinstance(x, SAssign) and x.op == "=" and inline_of(x.lhs) \
+                        and isinstance(x.rhs, (Num, GlobAddr)) for x in body[:-1]):
+            # if (p) { stores; return p; } return 0; : the same inline constructor, returned
+            free = getattr(d, "eh_new", None)
+            if free:
+                cls2 = f"Class_{free:08X}"
+                sets2 = [(inline_of(x.lhs)[0], "int", conv(lf, x.rhs, "int")) for x in body[:-1]]
+                if len({o for o, _t, _e in sets2}) != len(sets2):
+                    return None
+                prev2 = lf.eh_news.get(cls2)
+                if prev2 is not None and prev2.get("inline_sets") != sets2:
+                    return None
+                lf.eh_news[cls2] = {"ctor": None, "types": [], "alloc": alloc.callee.name,
+                                    "size": size_val, "free": free, "derived": {},
+                                    "inline_sets": sets2, "size_expr": size_expr}
+                alloc.callee.used = True
+                alloc.callee.new_only = True
+                return [SRet(NewExpr(cls2, Call(alloc.callee, None, []), [], size_expr), None)], k + 2
         return None
     m = re.fullmatch(r"sub_([0-9A-Fa-f]{8})", c.value.callee.name)
     if not m:
@@ -5041,7 +5219,7 @@ def _new_at(lf, d: SDef, stmts: List[S], k: int):
             rest = rest[1:]
         made = f"Derived_{m.group(1).upper()}" + ("".join(f"_{(a.sym[-8:] if isinstance(a, GlobAddr) else '%X' % (a.v & 0xFFFFFFFF))}"
                                                            for _o, _t, a in sets) if sets else "")
-    expr = NewExpr(made, c.value, [])
+    expr = NewExpr(made, c.value, [], size_expr)
 
     def zero(x, lhs=None):
         return isinstance(x, SAssign) and x.op == "=" and isinstance(x.rhs, Num) and x.rhs.v == 0 \
@@ -5057,6 +5235,21 @@ def _new_at(lf, d: SDef, stmts: List[S], k: int):
         k0 = k - 1                           # r = Alloc(n) before it: the same variable
         if isinstance(stmts[k0], SAssign) and isinstance(stmts[k0].lhs, Var) and stmts[k0].lhs.name == cond.name:
             lf.eh_new_drop = stmts[k0]
+    elif not rest and blk.kind == "ifelse" and len(other) == 1 and vt is None and not c.uses \
+            and isinstance(other[0], SAssign) and other[0].op == "=" \
+            and _eh_const_size(lf, stmts, k, other[0].rhs) == 0:
+        # if (p) { p->Ctor(args); } else { x = 0; }: the result lands in x (the exception slot's
+        # variable), not in the tested copy (issue #435 3.1 delete); the zero may be a variable
+        # holding 0 (`r_edi = 0` above), which _eh_const_size proves
+        res = [SAssign(other[0].lhs, expr)]
+    elif blk.kind == "ifelse" and len(other) == 1 and vt is None and rest and all(
+            isinstance(x, SAssign) and x.op == "=" and isinstance(x.lhs, Var) for x in rest) \
+            and isinstance(rest[0].rhs, Temp) and rest[0].rhs.d is c \
+            and all(isinstance(rest[j].rhs, Var) and _same(lf, rest[j].rhs, rest[j - 1].lhs)
+                    for j in range(1, len(rest))) and zero(other[0], rest[-1].lhs):
+        # if (p) { x = p->Ctor(args); y = x; } else { y = 0; }: the constructor's result copied
+        # through a register on its way to y (issue #435 3.1 delete)
+        res = [SAssign(rest[-1].lhs, expr)]
     elif len(rest) == 1 and isinstance(rest[0], SAssign) and rest[0].op == "=" and isinstance(rest[0].rhs, Temp) \
             and rest[0].rhs.d is c and blk.kind == "ifelse" and len(other) == 1 and zero(other[0], rest[0].lhs):
         res = [SAssign(rest[0].lhs, expr)]
@@ -5076,13 +5269,11 @@ def _new_at(lf, d: SDef, stmts: List[S], k: int):
     if res is None:
         return None
     types = list(c.value.callee.arg_types or [])
-    if len(alloc.args) != 1:
-        return None
     n = lf.eh_news.setdefault(cls, {"ctor": int(m.group(1), 16), "types": types, "alloc": alloc.callee.name,
-                                    "size": alloc.args[0].v, "free": d.eh_new, "derived": {}})
+                                    "size": size_val, "free": d.eh_new, "derived": {}, "size_expr": size_expr})
     if vt is not None:
         n["derived"][made] = [(o, t, conv(lf, a, "int")) for o, t, a in sets]
-        n["size"] = max(n["size"], alloc.args[0].v)
+        n["size"] = max(n["size"], size_val)
     # Another call to this method may survive the fold. Prune only after rendering.
     c.value.callee.folded = True
     alloc.callee.used = True
@@ -5096,6 +5287,22 @@ def eh_new_decl(cls: str, n: dict, done: Set[int]) -> List[str]:
     pair is a class's own: a base class named for where its operator delete is (the clean-up code calls it
     as a function, and that name is how the checker finds it), with an inline operator new that calls on."""
     lines: List[str] = []
+    if n.get("inline_sets") is not None:
+        # an inline constructor made only of stores into the object (issue #435 3.1 delete): the
+        # class is named for the clean-up's free function and declares no allocator of its own
+        sets = n["inline_sets"]
+        body = " ".join(f"m_Field{o:02X} = {e};" for o, _t, e in sets)
+        lines += [f"class {cls}", "{", "public:", f"    {cls}() {{ {body} }}" if body else f"    {cls}();"]
+        pos = 0
+        for o, _t, _e in sorted(sets):
+            if o > pos:
+                lines.append(f"    char m_pad{pos:02X}[0x{o - pos:X}];")
+            lines.append(f"    int m_Field{o:02X}; // +0x{o:02X}")
+            pos = o + 4
+        if n["size"] > pos:
+            lines.append(f"    char m_pad{pos:02X}[0x{n['size'] - pos:X}];")
+        lines.append("};")
+        return lines
     base = ""
     if (n["alloc"], n["free"]) != ("sub_0043CE00", 0x0043CE70):
         base = f"Class_{n['free']:08X}"
