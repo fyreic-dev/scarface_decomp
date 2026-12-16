@@ -896,6 +896,16 @@ class SBlock(S):
     def exprs(self):
         return [self.cond]
 
+class SFor(SBlock):
+    """`for (counter = 0; cond; counter++) { body }`, folded from the goto loop by fold_loopcounter:
+    the game's `mov reg, 0` between the count's `sub`/`sar` and the guarding `je` is this loop's own
+    init, hoisted above the guard where the flags are live (docs/COMPILER_NOTES.md, 0x004B9390)."""
+
+    def __init__(self, counter: str, cond: E, body: List[S]):
+        super().__init__("for", cond, body)
+        self.counter = counter
+
+
 
 def walk(e: E):
     yield e
@@ -3341,6 +3351,196 @@ def label_refs(stmts: List[S], out: Optional[Dict[str, int]] = None) -> Dict[str
     return out
 
 
+def _lc_name(e: E) -> Optional[str]:
+    return e.name if isinstance(e, (Var, Local)) else None
+
+
+def _lc_refs(st: S, name: str) -> bool:
+    return any(isinstance(n, (Var, Local)) and n.name == name
+               for e in st.exprs() for n in walk(e))
+
+
+def _lc_guard_count(lf, cond: E) -> Optional[E]:
+    """The expression a guard tests against zero (`count == 0`), or None when the condition is not
+    that shape. The lifter also writes the count's own arithmetic: `(count + k) == k` from a temporary
+    that still held the count before it was zeroed is the same test."""
+    if isinstance(cond, Un) and cond.op == "!":
+        return cond.a
+    if not (isinstance(cond, Cmp) and cond.op == "=="):
+        return None
+    if isinstance(cond.b, Num) and cond.b.v == 0:
+        return cond.a
+    if isinstance(cond.a, Num) and cond.a.v == 0:
+        return cond.b
+
+    def resolve(e: E) -> E:
+        while isinstance(e, Temp) and not e.d.inline:
+            e = e.d.value
+        return e
+
+    ra, rb = resolve(cond.a), resolve(cond.b)
+    for x, y in ((ra, rb), (rb, ra)):
+        if isinstance(x, Bin) and x.op == "+":
+            if _same(lf, x.a, y):
+                return x.b
+            if _same(lf, x.b, y):
+                return x.a
+    return None
+
+
+def _lc_count_match(lf, gc: E, count: E, stmts: List[S], guard: int) -> bool:
+    """The guard's zero test is about the back-edge's count: the same variable, or a variable the
+    count was assigned from / assigned the tested expression before the guard (`local_4 = (..) >> 2`
+    then `if (!(.. >> 2)) goto end`)."""
+    if _lc_name(gc) is not None and _lc_name(gc) == _lc_name(count) and type(gc) is type(count):
+        return True
+    for st in stmts[:guard]:
+        if isinstance(st, SAssign) and st.op == "=" and _lc_name(st.lhs) == _lc_name(count) \
+                and type(st.lhs) is type(count) and _same(lf, st.rhs, gc):
+            return True
+    return False
+
+
+def _lc_walkptr(counter: str, pre: List[S], body: List[S], pos: Dict[str, int],
+                bodypos: List[int]) -> Tuple[List[S], List[S]]:
+    """A pointer set up between the guard and the loop and stepped once per turn (`p = base + 12; ..
+    p += 3` at the end) is written in the game as the address recomputed from the counter inside the
+    loop: left before the `for`, the compiler lifts the lea above the count's `sar` and the hoisted
+    `mov reg, 0` is no longer between `sub` and `sar` (0x004B9390). Narrowly: one such assignment, one
+    unconditional step, the pointer otherwise only read."""
+    for pi, ps in enumerate(pre):
+        if not (isinstance(ps, SAssign) and ps.op == "=" and isinstance(ps.lhs, (Var, Local))):
+            continue
+        p = _lc_name(ps.lhs)
+        if p is None or any(isinstance(n, (Var, Local)) and n.name in (counter, p)
+                            for n in walk(ps.rhs)):
+            continue
+        steps = [k for k, s in enumerate(body) if isinstance(s, SAssign) and s.op == "+="
+                 and _lc_name(s.lhs) == p and isinstance(s.rhs, Num) and s.rhs.v > 0]
+        if len(steps) != 1:
+            continue
+        if any(isinstance(s, SAssign) and _lc_name(s.lhs) == p and k != steps[0]
+               for k, s in enumerate(body)):
+            continue
+        if any(_lc_refs(s, p) for k, s in enumerate(pre) if k != pi):
+            continue
+        step_stmt = body[steps[0]]
+        step_at = bodypos[steps[0]]
+        if any(isinstance(s, (SIf, SGoto)) and pos.get(s.label, -1) > step_at for s in body):
+            continue                    # a branch may skip the step: recomputing would move it
+        body = [s for k, s in enumerate(body) if k != steps[0]]
+        pre = [s for k, s in enumerate(pre) if k != pi]
+        step = Bin("*", Var(counter), Num(step_stmt.rhs.v))
+        recompute = SAssign(ps.lhs, step if isinstance(ps.rhs, Num) and ps.rhs.v == 0
+                            else Bin("+", ps.rhs, step))
+        return pre, [recompute] + body
+    return pre, body
+
+
+def fold_loopcounter(stmts: List[S], lf) -> List[S]:
+    """`i = 0; <count>; if (!count) goto end; <pre> L: body; i += 1; if ((unsigned)i < (unsigned)count)
+    goto L; end:` becomes `for (i = 0; (unsigned)i < (unsigned)count; i++) { body }` (issue #435 §3.7).
+    Only the unsigned back-edge against a variable count folds: written as a `for`, the compiler sets
+    the counter with `mov reg, 0` (5 bytes) above the guard's `sar`/`shr` and `je`, where a plain
+    `i = 0;` before the count computation comes out as `xor` and every later byte shifts. The counter
+    stays the register variable declared at the top, assigned in the init, so a use after the loop
+    (a returned count) still compiles."""
+    for _ in range(50):
+        folded = _lc_fold_once(stmts, lf)
+        if folded is None:
+            break
+        stmts = folded
+    return [_lc_recurse(s, lf) for s in stmts]
+
+
+def _lc_recurse(st: S, lf) -> S:
+    if isinstance(st, SBlock):
+        st.body = fold_loopcounter(st.body, lf)
+        st.other = fold_loopcounter(st.other, lf)
+    return st
+
+
+def _lc_fold_once(stmts: List[S], lf) -> Optional[List[S]]:
+    pos = {}
+    for i, st in enumerate(stmts):
+        if isinstance(st, SLabel):
+            pos.setdefault(st.name, i)
+    for a, st in enumerate(stmts):
+        if not (isinstance(st, SAssign) and st.op == "=" and isinstance(st.lhs, Var)
+                and st.lhs.typ == "int" and isinstance(st.rhs, Num) and st.rhs.v == 0):
+            continue
+        counter = st.lhs.name
+        guard = gcount = None
+        for g in range(a + 1, min(a + 11, len(stmts))):
+            s = stmts[g]
+            if isinstance(s, SRet) or _lc_refs(s, counter):
+                break
+            if isinstance(s, SIf):
+                gcount = _lc_guard_count(lf, s.cond)
+                if gcount is not None:
+                    guard = g
+                break
+        if guard is None:
+            continue
+        lend = stmts[guard].label
+        lab = None
+        for l in range(guard + 1, min(guard + 11, len(stmts))):
+            s = stmts[l]
+            if isinstance(s, SRet):
+                break
+            if isinstance(s, SLabel) and s.name != lend:
+                lab = l
+                break
+        if lab is None or lend not in pos:
+            continue
+        lloop = stmts[lab].name
+        inc = back = None
+        for i in range(lab + 1, len(stmts)):
+            s = stmts[i]
+            if isinstance(s, SRet):
+                break
+            if inc is None and isinstance(s, SAssign) and s.op == "+=" \
+                    and isinstance(s.lhs, Var) and s.lhs.name == counter \
+                    and isinstance(s.rhs, Num) and s.rhs.v == 1:
+                inc = i
+                continue
+            if inc is not None and i > inc + 8:
+                break
+            if inc is not None and isinstance(s, SIf) and isinstance(s.cond, Cmp) \
+                    and s.cond.op == "<" and s.cond.unsigned and isinstance(s.cond.a, Var) \
+                    and s.cond.a.name == counter and isinstance(s.cond.b, (Var, Local)) \
+                    and s.label == lloop:
+                back = i
+                break
+            if inc is not None and isinstance(s, (SIf, SGoto, SLabel, SSwitch)):
+                break
+        if inc is None or back is None:
+            continue
+        if not _lc_count_match(lf, gcount, stmts[back].cond.b, stmts, guard):
+            continue
+        body_idx = list(range(lab + 1, inc)) + list(range(inc + 1, back))
+        if not body_idx or any(isinstance(stmts[i], SRet) for i in body_idx):
+            continue
+        if any(isinstance(stmts[i], SAssign) and _lc_name(stmts[i].lhs) == counter
+               for i in body_idx):
+            continue                    # the counter is set inside the loop: not this loop's counter
+        refs_ok = True
+        for i, s in enumerate(stmts):
+            if isinstance(s, (SIf, SGoto)) and s.label == lloop and i != back \
+                    and not (guard < i < lab and isinstance(s, SGoto)):
+                refs_ok = False
+                break
+        if not refs_ok:
+            continue
+        pre = [s for s in stmts[guard + 1:lab]
+               if not (isinstance(s, SGoto) and s.label == lloop)]
+        body = [stmts[i] for i in body_idx]
+        pre, body = _lc_walkptr(counter, pre, body, pos, body_idx)
+        loop = SFor(counter, stmts[back].cond, body)
+        return stmts[:a] + stmts[a + 1:guard] + pre + [loop] + stmts[back + 1:]
+    return None
+
+
 def structure(stmts: List[S]) -> List[S]:
     for _ in range(200):
         refs = label_refs(stmts)
@@ -4096,6 +4296,14 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
             continue
         if code not in out:
             out.append(code)
+    for flip, pass_this in ((False, False), (True, False), (False, True)):
+        try:                            # the loop-counter reading (issue #435 3.7): a `for` whose init the
+            code = synthesize(symbol, va_label, target, disasm, relocs, flip_value=flip,  # compiler hoists above the guard as `mov reg, 0`
+                              pass_this=pass_this, loopcounter=True)
+            if code not in out:
+                out.append(code)
+        except Exception:
+            continue
     if out and re.search(r"^Class_\w+::Class_\w+\(|^\w+::\w+\(.*\)\n(?:    : .*\n)?\{", out[0], re.M) \
             and "exception frame" in out[0]:
         k = 1
@@ -4389,7 +4597,7 @@ def member_order(cpp: str) -> str:
 def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str], relocs=None,
                flip_value: bool = False, pass_this: bool = False, switch_goto: bool = False,
                ctor_inits: bool = False, base_stores: bool = False, real_ctors: bool = False,
-               use_shapes: bool = False) -> str:
+               use_shapes: bool = False, loopcounter: bool = False) -> str:
     m = re.search(r"0x([0-9A-Fa-f]+)", va_label or "")
     va = int(m.group(1), 16) if m else None
     thunk = adjustor_thunk(target, va)
@@ -4414,6 +4622,7 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
         lf.base_stores = base_stores
         lf.real_ctors = real_ctors
         lf.use_shapes = use_shapes
+        lf.loopcounter = loopcounter
         lf.game = game
         lf.eh = eh_frame_for(lf.game, va)
         lf.has_vptr = lf.own_slot is not None
@@ -4722,6 +4931,8 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
         recursive = own_calls.get(names["meth"])
         if recursive and recursive.used:
             rt = recursive.ret
+    if getattr(lf, "loopcounter", False):
+        stmts = fold_loopcounter(stmts, lf)
     stmts = structure(stmts)
     if not getattr(lf, "switch_goto", False):
         stmts = switch_bodies(stmts)
@@ -5341,6 +5552,10 @@ def render_body(lf: Lifter, stmts: List[S], rt: str) -> List[str]:
                     lines.append(f"{ind[:-4]}default:")
                 for v in s.values or []:
                     lines.append(f"{ind[:-4]}case {v}:")
+            elif isinstance(s, SFor):
+                lines.append(f"{ind}for ({s.counter} = 0; {s.cond.r(lf)}; {s.counter}++) {{")
+                emit(s.body, ind + "    ", False)
+                lines.append(f"{ind}}}")
             elif isinstance(s, SBlock) and s.kind == "scope":
                 lines.append(ind + "{")
                 emit(s.body, ind + "    ", False)
