@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/TargaHandler.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/TargaHandler.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 8 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -192,6 +190,94 @@ public:
 int Class_0068A1D0::sub_0068A1D0(int value)
 {
     return value == 0x2;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::TargaHandler::vfunc_10 (0x0068A430, 157 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Reads and validates a TGA header, skips its image ID, and streams supported indexed or true-color image rows into a sink.
+// ============================================================================
+// bin: pc
+// va: 0x0068A430
+// what: Reads and validates a TGA header, skips its image ID, and streams supported indexed or true-color image rows into a sink.
+// tool: gpt-6.3-astra
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_0068A430.cpp --va 0x0068A430 --bin pc --match sub_0068A430
+
+struct Stream { void sub_006EB050(void*,unsigned,unsigned,unsigned); void sub_006EAFA0(int); };
+struct Record {unsigned char a,b,c,pad;unsigned short d,e;unsigned char f,pad9;unsigned short g,h,i,j;unsigned char k,l;};
+template<class T> __forceinline T read(Stream*s) {T value;s->sub_006EB050(&value,1,sizeof(T),1);return value;}
+static __declspec(noinline) void sub_00689E20(Stream*s,Record*r) {
+ r->a=read<unsigned char>(s);
+ r->b=read<unsigned char>(s);
+ r->c=read<unsigned char>(s);
+ r->d=read<unsigned short>(s);
+ r->e=read<unsigned short>(s);
+ r->f=read<unsigned char>(s);
+ r->g=read<unsigned short>(s);
+ r->h=read<unsigned short>(s);
+ r->i=read<unsigned short>(s);
+ r->j=read<unsigned short>(s);
+ r->k=read<unsigned char>(s);
+ r->l=read<unsigned char>(s);
+}
+struct Sink{virtual void init(int,int,int,int,const void*,int);virtual void v1(void*);virtual void row(const void*);virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void finish();};
+extern "C" {void*memset(void*,int,unsigned);void*radMemoryAlloc(int,unsigned);void sub_006DC520(void*);}
+inline int flip(unsigned char x){x>>=5;x=~x;return x&1;}
+static __declspec(noinline) void sub_0068A2E0(Record*h,Stream*s,Sink*volatile sink){
+unsigned colors[256];
+int n=h->e;
+if(n<256)memset(colors+n,0,4*(256-n));
+if(h->f==24){
+for(int i=0;i<n;++i){unsigned char b,g,r;
+s->sub_006EB050(&b,1,1,1);s->sub_006EB050(&g,1,1,1);s->sub_006EB050(&r,1,1,1);
+colors[i]=(((0xffffff00|(unsigned)r)<<8)|g)<<8|b;
+}
+}else s->sub_006EB050(colors,n*4,1,1);
+sink->init(h->i,h->j,8,flip(h->l),colors,1024);
+void*buf=radMemoryAlloc(1,h->i);
+for(int i=0;i<h->j;++i){s->sub_006EB050(buf,h->i,1,1);sink->row(buf);}
+sub_006DC520(buf);sink->finish();
+}
+static __declspec(noinline) void sub_0068A080(Sink*r,Record*h,Stream*volatile s) {
+ r->init(h->i,h->j,h->k,flip(h->l),0,0);
+ register unsigned char* buf=(unsigned char*)radMemoryAlloc(1,h->i*4);
+ if(h->k==32) {
+  for(int y=0;y<h->j;++y) {
+   s->sub_006EB050(buf,h->i,4,1);
+   r->v1(buf);
+  }
+ } else {
+  for(int y=0;y<h->j;++y) {
+   volatile unsigned long n=h->i;
+   register unsigned char*p=buf;
+   do {
+    *p++=read<unsigned char>(s);
+    *p++=read<unsigned char>(s);
+    *p++=read<unsigned char>(s);
+    *p++=255;
+   }while(--n);
+   r->v1(buf);
+  }
+ }
+ do { sub_006DC520(buf); } while (0);
+ r->finish();
+}
+
+extern "C" void __stdcall sub_0068A430(Stream* arg0, Sink* arg1) {
+    Record value;
+    sub_00689E20(arg0, &value);
+    if ((value.c == 1 || value.c == 2) &&
+        (value.b == 0 || value.b == 1) &&
+        (value.k == 32 || value.k == 24 || value.k == 8) &&
+        value.i <= 4096 && value.j <= 4096) {
+        arg0->sub_006EAFA0(value.a);
+        if (value.c == 1) {
+            sub_0068A2E0(&value, arg0, arg1);
+        } else if (value.c == 2) {
+            sub_0068A080(arg1, &value, arg0);
+        }
+    }
 }
 
 // ============================================================================

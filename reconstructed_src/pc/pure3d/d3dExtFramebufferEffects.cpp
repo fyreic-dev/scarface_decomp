@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtFramebufferEffects.cpp (15 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtFramebufferEffects.cpp (16 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 15 of 17 functions matched (88.24%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 16 of 17 functions matched (94.12%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -928,5 +928,237 @@ void Obj::sub_0064F4B0(float a1, float a2, float a3, float a4, unsigned color) {
         fbc = DAT_00767240[index];
     }
     fc8 = ((fbc < DAT_00763ffc) ? fbc : DAT_00763ffc) * fb8;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtFramebufferEffects::vfunc_14 (0x00651330, 1150 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies the render target to a texture, invokes processing with temporary graphics settings, and restores saved shaders and states.
+// ============================================================================
+// bin: pc
+// va: 0x00651330
+// what: Copies the render target to a texture, invokes processing with temporary graphics settings, and restores saved shaders and states.
+// tool: gpt-6.3-astra
+// how: read
+
+struct Dev{
+virtual void __stdcall f0();
+virtual void __stdcall f1();
+virtual void __stdcall release();
+virtual void __stdcall f3();
+virtual void __stdcall f4();
+virtual void __stdcall f5();
+virtual void __stdcall f6();
+virtual void __stdcall f7();
+virtual void __stdcall f8();
+virtual void __stdcall f9();
+virtual void __stdcall f10();
+virtual void __stdcall f11();
+virtual void __stdcall f12();
+virtual void __stdcall f13();
+virtual void __stdcall f14();
+virtual void __stdcall f15();
+virtual void __stdcall f16();
+virtual void __stdcall info(int,void*);
+virtual void* __stdcall surface(int,void*);
+virtual void __stdcall f19();
+virtual void __stdcall f20();
+virtual void __stdcall f21();
+virtual void __stdcall f22();
+virtual void __stdcall f23();
+virtual void __stdcall f24();
+virtual void __stdcall f25();
+virtual void __stdcall f26();
+virtual void __stdcall f27();
+virtual void __stdcall f28();
+virtual void __stdcall f29();
+virtual void __stdcall f30();
+virtual void __stdcall f31();
+virtual void __stdcall f32();
+virtual void __stdcall f33();
+virtual void* __stdcall copy(void*,int,void*,int,int);
+virtual void __stdcall f35();
+virtual void __stdcall f36();
+virtual void __stdcall f37();
+virtual void* __stdcall rt(int,void*);
+virtual void __stdcall f39();
+virtual void __stdcall f40();
+virtual void __stdcall f41();
+virtual void __stdcall f42();
+virtual void __stdcall f43();
+virtual void __stdcall f44();
+virtual void __stdcall f45();
+virtual void __stdcall f46();
+virtual void __stdcall f47();
+virtual void __stdcall f48();
+virtual void __stdcall f49();
+virtual void __stdcall f50();
+virtual void __stdcall f51();
+virtual void __stdcall f52();
+virtual void __stdcall f53();
+virtual void __stdcall f54();
+virtual void __stdcall f55();
+virtual void __stdcall f56();
+virtual void __stdcall set(int,int);
+virtual void __stdcall get(int,void*);
+virtual void __stdcall f59();
+virtual void __stdcall f60();
+virtual void __stdcall f61();
+virtual void __stdcall f62();
+virtual void __stdcall f63();
+virtual void __stdcall f64();
+virtual void __stdcall texture(int,void*);
+virtual void __stdcall getStage(int,int,void*);
+virtual void __stdcall setStage(int,int,int);
+virtual void __stdcall f68();
+virtual void __stdcall f69();
+virtual void __stdcall f70();
+virtual void __stdcall f71();
+virtual void __stdcall f72();
+virtual void __stdcall f73();
+virtual void __stdcall f74();
+virtual void __stdcall f75();
+virtual void __stdcall f76();
+virtual void __stdcall f77();
+virtual void __stdcall f78();
+virtual void __stdcall f79();
+virtual void __stdcall f80();
+virtual void __stdcall f81();
+virtual void __stdcall f82();
+virtual void __stdcall f83();
+virtual void __stdcall f84();
+virtual void __stdcall f85();
+virtual void __stdcall f86();
+virtual void __stdcall f87();
+virtual void __stdcall f88();
+virtual void __stdcall f89();
+virtual void __stdcall f90();
+virtual void __stdcall f91();
+virtual void __stdcall setVS(void*);
+virtual void __stdcall getVS(void*);
+virtual void __stdcall f94();
+virtual void __stdcall f95();
+virtual void __stdcall f96();
+virtual void __stdcall f97();
+virtual void __stdcall f98();
+virtual void __stdcall f99();
+virtual void __stdcall f100();
+virtual void __stdcall f101();
+virtual void __stdcall f102();
+virtual void __stdcall f103();
+virtual void __stdcall f104();
+virtual void __stdcall f105();
+virtual void __stdcall f106();
+virtual void __stdcall setPS(void*);
+virtual void __stdcall getPS(void*);
+};
+struct Obj {
+    void sub_00651330();
+    void sub_0064A9C0();
+    void sub_00650EA0(void* a, int b, int c, void* d, int e, float f, int g,int h,int w,int height);
+};
+
+extern "C" void __cdecl sub_005E1BB0(void* p);
+extern "C" float DAT_007644ec;
+
+void Obj::sub_00651330()
+{
+    char* self = (char*)this;
+    if (self[0xd8]) return;
+    void* esi = *(void**)(*(char**)(*(char**)(self + 0x48) + 0x21c) + 0x10);
+    this->sub_0064A9C0();
+    if (*(void**)(self + 0xb4) == 0) return;
+    if (self[0xd8]) return;
+
+    void* L1;
+    void* r = ((Dev*)esi)->rt(0, &L1);
+    sub_005E1BB0(r);
+    void* L2 = 0;
+    void* b4 = *(void**)(self + 0xb4);
+    r = ((Dev*)b4)->surface(0, &L2);
+    sub_005E1BB0(r);
+    r = ((Dev*)esi)->copy(L1, 0, L2, 0, 2);
+    sub_005E1BB0(r);
+    ((Dev*)L2)->release();
+    ((Dev*)L1)->release();
+
+    int states[10];
+    ((Dev*)esi)->get(0x89, &states[0]);
+    ((Dev*)esi)->get(8, &states[1]);
+    ((Dev*)esi)->get(0xf, &states[2]);
+    ((Dev*)esi)->get(7, &states[3]);
+    ((Dev*)esi)->get(0x34, &states[4]);
+    ((Dev*)esi)->get(0x1c, &states[5]);
+    ((Dev*)esi)->get(0x1b, &states[6]);
+    ((Dev*)esi)->get(0xab, &states[7]);
+    ((Dev*)esi)->get(0x13, &states[8]);
+    ((Dev*)esi)->get(0x14, &states[9]);
+
+    ((Dev*)esi)->set(0x89, 0);
+    ((Dev*)esi)->set(8, 3);
+    ((Dev*)esi)->set(0xf, 0);
+    ((Dev*)esi)->set(7, 0);
+    ((Dev*)esi)->set(0x34, 0);
+    ((Dev*)esi)->set(0x1c, 0);
+    ((Dev*)esi)->set(0x1b, 0);
+    ((Dev*)esi)->set(0xab, 1);
+    ((Dev*)esi)->set(0x13, 2);
+    ((Dev*)esi)->set(0x14, 1);
+
+    float vec[3];int stage[5];
+    ((Dev*)esi)->getStage(0, 1, &stage[0]);
+    ((Dev*)esi)->getStage(0, 2, &stage[1]);
+    ((Dev*)esi)->getStage(0, 4, &stage[2]);
+    ((Dev*)esi)->getStage(1, 1, &stage[3]);
+    ((Dev*)esi)->getStage(1, 4, &stage[4]);
+
+    ((Dev*)esi)->texture(0, *(void**)(self + 0xb4));
+    ((Dev*)esi)->setStage(0, 1, 2);
+    ((Dev*)esi)->setStage(0, 2, 2);
+    ((Dev*)esi)->setStage(0, 4, 1);
+    ((Dev*)esi)->setStage(1, 1, 1);
+    ((Dev*)esi)->setStage(1, 4, 1);
+
+    void* L14;
+    void* L18;
+    ((Dev*)esi)->getPS(&L14);
+    ((Dev*)esi)->getVS(&L18);
+
+    int v3c[8];
+    vec[0] = 0.25f;
+    vec[1] = 0.625f;
+    vec[2] = 0.125f;
+    void* b4c = *(void**)(self + 0xb4);
+    ((Dev*)b4c)->info(0, v3c);
+
+    void* p21c = *(void**)(*(char**)(self + 0x48) + 0x21c);
+    struct Context{
+       virtual void a();virtual void b();virtual void c();virtual void d();virtual void e();virtual void f();virtual void g();virtual void h();virtual void i();virtual void j();virtual void k();virtual void l();virtual void m();
+       virtual int get();virtual int apply();
+    };
+    Context *ctx=(Context*)p21c;
+    this->sub_00650EA0(vec, *(int*)(self + 0xc4), *(int*)(self + 0xbc), self + 0xcc, *(int*)(self + 0xc0), *(float*)(self+0xc8)*0.5f,ctx->apply(),ctx->get(),v3c[6],v3c[7]);
+
+    ((Dev*)esi)->setPS(L14);
+    ((Dev*)esi)->setVS(L18);
+    if (L14) ((Dev*)L14)->release();
+    if (L18) ((Dev*)L18)->release();
+
+    ((Dev*)esi)->setStage(0, 1, stage[0]);
+    ((Dev*)esi)->setStage(0, 2, stage[1]);
+    ((Dev*)esi)->setStage(0, 4, stage[2]);
+    ((Dev*)esi)->setStage(1, 1, stage[3]);
+    ((Dev*)esi)->setStage(1, 4, stage[4]);
+
+    ((Dev*)esi)->set(0x89, states[0]);
+    ((Dev*)esi)->set(8, states[1]);
+    ((Dev*)esi)->set(0xf, states[2]);
+    ((Dev*)esi)->set(7, states[3]);
+    ((Dev*)esi)->set(0x34, states[4]);
+    ((Dev*)esi)->set(0x1c, states[5]);
+    ((Dev*)esi)->set(0x1b, states[6]);
+    ((Dev*)esi)->set(0xab, states[7]);
+    ((Dev*)esi)->set(0x13, states[8]);
+    ((Dev*)esi)->set(0x14, states[9]);
 }
 

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/FightBettingHUD.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/FightBettingHUD.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -121,6 +121,76 @@ FightBettingHUD* FightBettingHUD::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] FightBettingHUD::vfunc_00 (0x005A0630, 282 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: If the state is one, resets it to zero and applies fixed colors and coordinates to the referenced objects.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005A0630.cpp --va 0x005A0630 --bin pc --match sub_005A0630@X
+// bin: pc
+// what: If the state is one, resets it to zero and applies fixed colors and coordinates to the referenced objects.
+// va: 0x005A0630
+// tool: claude-haiku
+// how: read
+
+struct Color { unsigned char b, g, r, a; };
+extern "C" Color DAT_007D3ED4, DAT_007D3EDC;
+struct V {
+virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17();
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual void v24();
+virtual void v25();
+virtual void v26();
+virtual void v27();
+virtual void v28();
+virtual void v29();
+virtual void v30();
+virtual void v31(unsigned char,unsigned char,unsigned char);
+virtual void v32();
+virtual void v33(int,int);
+void sub_00438600(int,int);
+void SetColor(Color c) { v31(c.r, c.g, c.b); }
+};
+struct X {char pad[0x140];V*a140,*a144,*a148;char gap[16];V*a15c,*a160,*a164,*a168,*a16c,*a170,*a174,*a178;char gap2[16];int state;void sub_005A0630();};
+void X::sub_005A0630(){
+ if(state==1){
+  state=0;
+  a174->SetColor(DAT_007D3ED4);
+  a178->SetColor(DAT_007D3EDC);
+  a140->v31(255,255,255);
+  a144->v31(192,192,192);
+  a16c->v33(43,241);
+  a170->v33(50,240);
+  a148->v33(135,345);
+  a15c->sub_00438600(251,300);
+  a160->sub_00438600(99,300);
+  a164->sub_00438600(251,130);
+  a168->sub_00438600(99,130);
+ }
 }
 
 // ============================================================================

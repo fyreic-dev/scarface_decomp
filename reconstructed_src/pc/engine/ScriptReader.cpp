@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ScriptReader.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ScriptReader.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 11 functions matched (90.91%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -357,6 +357,109 @@ void ScriptReader::vfunc_09()
     vfunc_08();
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] fight::ScriptReader::vfunc_10 (0x006473F0, 750 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Registers a named float output, parses its value and optional integer metadata, and reports duplicate names, capacity limits or syntax errors.
+// ============================================================================
+// bin: pc
+// va: 0x006473F0
+// what: Registers a named float output, parses its value and optional integer metadata, and reports duplicate names, capacity limits or syntax errors.
+// tool: gpt-6.3-astra
+// how: read
+
+namespace choreo {
+struct ScriptReader {
+    int sub_00646760(char*);
+    int sub_006466F0(char*);
+    void sub_00646560(const char* s);
+    void sub_00646530();
+};
+}
+extern "C" unsigned __cdecl strlen(const char*);
+extern "C" int __cdecl strcmp(const char*,const char*);
+extern "C" void sub_006494F0(char*,unsigned,const char*);
+extern "C" void sub_00649520(char*,unsigned,const char*);
+
+extern "C" __declspec(dllimport) double __cdecl atof(const char*);
+extern "C" char DAT_00733980[];
+extern "C" char DAT_00766c38[];
+extern "C" char DAT_00766c0c[];
+extern "C" char DAT_00766bd4[];
+extern "C" char DAT_007662a4[];
+extern "C" char DAT_00766a7c[];
+extern "C" char DAT_00766a50[];
+
+extern "C" void __cdecl sub_006465E0(choreo::ScriptReader*, int, const char*, int*);
+extern "C" void __cdecl sub_006465A0(choreo::ScriptReader*, const char*, ...);
+
+extern "C" void __fastcall sub_006473F0(choreo::ScriptReader* self, void*, const char* name, float* outf, int* outi)
+{
+    char buf[0x100];
+
+    char* s = (char*)self;
+    if (*(unsigned char*)(s + 0x10)) return;
+    sub_006494F0(buf, 0x100, s + 0x220);
+    int length=strlen(buf);
+    if (*(volatile int*)&length) sub_00649520(buf, 0x100, (const char*)&DAT_00733980);
+    sub_00649520(buf, 0x100, name);
+    long r = self->sub_00646760(buf);
+    if (r >= 0) {
+        sub_006465E0(self, *(int*)(s + r * 0x208 + 0x644), (const char*)&DAT_00766c38, (int*)buf);
+        return;
+    }
+    r = self->sub_006466F0(buf);
+    if (0 <= r) {
+        sub_006465E0(self, *(int*)(s + r * 0x10c + 0x434), (const char*)&DAT_00766c38, (int*)buf);
+        return;
+    }
+    int count = *(int*)(s + 0x648);
+    if (0x40 <= count) {
+        self->sub_00646560((const char*)&DAT_00766c0c);
+        return;
+    }
+    char* rec = s + 0x650 + count * 0x110;
+    *(int*)rec = *(int*)(s + 0x21c);
+    sub_006494F0(rec + 4, 0x100, name);
+    *(float**)(rec + 0x104) = outf;
+    *(int**)(rec + 0x108) = outi;
+    rec[0x10c] = 0;
+    int total=++*(int*)(s+0x648);
+    if(*(int*)(s+0x64c)<total) *(int*)(s+0x64c)=total;
+
+    if (*(unsigned char*)(s + 0x320) == 0) {
+        if (*(int*)(s + 0x118) == 3) {
+            *outf = (float)atof(s + 0x11c);
+            if (*(int**)(rec + 0x108)) **(int**)(rec + 0x108) = *(int*)(s + 0xc);
+            rec[0x10c] = 1;
+            self->sub_00646530();
+            return;
+        }
+        if (*(int*)(s + 0x118) != 5) {
+            sub_006465A0(self, (const char*)&DAT_00766bd4, s + 0x11c);
+            self->sub_00646530();
+            return;
+        }
+        self->sub_00646530();
+        *(unsigned char*)(s + 0x320) = 1;
+    }
+    if (*(int*)(s + 0x118) != 2 || strcmp(s+0x11c,name)) {
+        sub_006465A0(self, (const char*)&DAT_007662a4, s + 0x11c, name);
+        return;
+    }
+    self->sub_00646530();
+    if (*(int*)(s + 0x118) != 3) {
+        sub_006465A0(self, (const char*)&DAT_00766a7c, s + 0x11c);
+        self->sub_00646530();
+        return;
+    }
+    *outf = (float)atof(s + 0x11c);
+    if (*(int**)(rec + 0x108)) **(int**)(rec + 0x108) = *(int*)(s + 0xc);
+    rec[0x10c] = 1;
+    self->sub_00646530();
+    if (*(int*)(s + 0x118) != 9){ sub_006465A0(self, (const char*)&DAT_00766a50, s + 0x11c);} self->sub_00646530();
 }
 
 // ============================================================================

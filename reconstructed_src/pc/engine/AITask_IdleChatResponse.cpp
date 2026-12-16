@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_IdleChatResponse.cpp (15 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_IdleChatResponse.cpp (16 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 15 of 16 functions matched (93.75%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 16 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -636,6 +634,43 @@ bool CFoo::sub_00533630(void) {
         }
     }
     return bl;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_IdleChatResponse::vfunc_48 (0x00533850, 272 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns a result using a handle-based AI action, a 1500-valued object, refreshed coordinates, and a final call with 15000.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00533850.cpp --va 0x00533850 --bin pc --match sub_00533850@Obj
+// bin: pc
+// what: Returns a result using a handle-based AI action, a 1500-valued object, refreshed coordinates, and a final call with 15000.
+// va: 0x00533850
+// tool: claude-haiku
+// how: read
+
+extern "C" char DAT_00743054[];
+struct Class_006EBBD0{int data[3];~Class_006EBBD0();};
+struct Root:Class_006EBBD0{int x;Class_006EBBD0 b;char pad[12];int y;};
+Root __cdecl sub_0049BA80(int);
+extern "C" float __cdecl sub_005709E0();
+struct Loc{int value,xyz[3],callback;void sub_004015D0();};
+struct Handle{int sub_0050C1F0();};
+struct Builder{
+ int sub_0052B120(int,const Root&,int,const char*,int);
+ int sub_00529BE0(int);int sub_005296A0(int,int,int);int sub_00529590(int,int);
+ int sub_00529F10(Loc*,float,int);int sub_00529FB0(int,int);
+};
+struct Obj{char pad[0x60];Handle handle;int sub_005333D0(int);int sub_005334A0(int);int sub_00533730(Builder*,int);int sub_00533850(Builder*);};
+int Obj::sub_00533850(Builder*b){
+ int h=handle.sub_0050C1F0();
+ Root root=sub_0049BA80(sub_005334A0(sub_005333D0(h)));
+ int a=b->sub_0052B120(h,root,24,DAT_00743054,0);
+ int wait=b->sub_00529BE0(1500);
+ int t=b->sub_005296A0(wait,sub_00533730(b,h),2);
+ int item=b->sub_00529590(a,t);
+ Loc loc;loc.value=h;loc.callback=0;loc.sub_004015D0();
+ int u=b->sub_00529F10(&loc,sub_005709E0(),item);
+ return b->sub_00529FB0(15000,u);
 }
 
 // ============================================================================

@@ -1,14 +1,14 @@
 {
   "schema": "scarface_progress_v1",
-  "updated_at": "2026-12-16 15:54:01",
+  "updated_at": "2026-12-16 16:08:01",
   "compiler": "Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86",
   "verified": {
-    "pc": 22057,
+    "pc": 22220,
     "xb": 13803,
     "proto": 12758,
     "ps2": 3793,
-    "total": 35860,
-    "bytes": 2770752,
+    "total": 36023,
+    "bytes": 2819223,
     "ps2_bytes": 36032,
     "stubs": 2230
   },
@@ -21,10 +21,10 @@
   },
   "source": {
     "member_functions": {
-      "pc": 6529,
+      "pc": 6560,
       "xb": 4996,
       "proto": 4794,
-      "total": 11525
+      "total": 11556
     },
     "shared_class": {
       "pc": 159,
@@ -33,21 +33,21 @@
       "total": 3032
     },
     "named": {
-      "pc": 6338,
+      "pc": 6346,
       "xb": 2928,
       "proto": 2395,
-      "total": 9266
+      "total": 9274
     }
   },
   "described": {
-    "pc": 9288,
+    "pc": 9451,
     "xb": 4056,
     "proto": 2121,
     "ps2": 0,
-    "total": 13344,
+    "total": 13507,
     "how": {
       "human": 5645,
-      "read": 4361,
+      "read": 4524,
       "bound": 0,
       "shape": 2032,
       "twin": 1306
@@ -56,21 +56,21 @@
   "size_buckets": {
     "1-9 B": 3657,
     "10-19 B": 4288,
-    "20-39 B": 10623,
-    "40-79 B": 8034,
-    "80+ B": 9258
+    "20-39 B": 10627,
+    "40-79 B": 8043,
+    "80+ B": 9408
   },
   "contributors": {
     "RRutherrfordd (Founder)": 39920,
     "NoahBPeterson": 6198,
-    "dnb4ever": 5848,
+    "dnb4ever": 6011,
     "fyreic": 166,
     "xRostro": 157,
     "lemiur": 122
   },
   "contributor_bytes": {
     "RRutherrfordd (Founder)": 2020009,
-    "dnb4ever": 975977,
+    "dnb4ever": 1024448,
     "NoahBPeterson": 272592,
     "fyreic": 23971,
     "xRostro": 22567,
@@ -78,64 +78,27 @@
   },
   "unattributed": 0,
   "queue": {
-    "pc": 1762,
+    "pc": 1599,
     "xb": 0,
     "proto": 0,
     "ps2": 0,
-    "total": 1762,
+    "total": 1599,
     "tiers": {
       "TIER_1_QUICK": 5,
-      "TIER_2_SMALL": 11,
-      "TIER_3_MEDIUM": 40,
-      "TIER_4_LARGE": 1706
+      "TIER_2_SMALL": 7,
+      "TIER_3_MEDIUM": 31,
+      "TIER_4_LARGE": 1556
     },
-    "bytes": 1015845,
+    "bytes": 967374,
     "stubs": 0
   },
-  "good_first": [
-    {
-      "id": "pc_006ED660",
-      "bin": "pc",
-      "va": "PC 0x006ED660",
-      "symbol": "om::TRbTree<audio::SeqTrack, 0>::Comp<audio::SeqTrack, 0, om::Name<om::CaseSensitive32BitKey>>::vfunc_00",
-      "size": 29,
-      "why": "the game's class information names it",
-      "kind": "named"
-    },
-    {
-      "id": "pc_006ED680",
-      "bin": "pc",
-      "va": "PC 0x006ED680",
-      "symbol": "om::TRbTree<audio::SeqBuss, 0>::Comp<audio::SeqBuss, 0, om::Name<om::CaseSensitive32BitKey>>::vfunc_00",
-      "size": 29,
-      "why": "the game's class information names it",
-      "kind": "named"
-    },
-    {
-      "id": "pc_006EE420",
-      "bin": "pc",
-      "va": "PC 0x006EE420",
-      "symbol": "om::TRbTree<audio::MixerBuss, 0>::Comp<audio::MixerBuss, 0, om::Name<om::CaseSensitive32BitKey>>::vfunc_00",
-      "size": 29,
-      "why": "the game's class information names it",
-      "kind": "named"
-    },
-    {
-      "id": "pc_006F0E10",
-      "bin": "pc",
-      "va": "PC 0x006F0E10",
-      "symbol": "om::TRbTree<audio::SeqPlayerLayer, 0>::Comp<audio::SeqPlayerLayer, 0, om::Name<om::CaseSensitive32BitKey>>::vfunc_00",
-      "size": 29,
-      "why": "the game's class information names it",
-      "kind": "named"
-    }
-  ],
+  "good_first": [],
   "pc_game": {
-    "verified": 22057,
+    "verified": 22220,
     "functions": 23819,
-    "verified_bytes": 2075725,
+    "verified_bytes": 2124196,
     "bytes": 3091570,
-    "described": 9288,
+    "described": 9451,
     "readable": 226
   },
   "archived": {

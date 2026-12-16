@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/BlendFrameController.cpp (15 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/BlendFrameController.cpp (16 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 15 of 19 functions matched (78.95%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 16 of 19 functions matched (84.21%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -1385,6 +1385,77 @@ void BlendFrameController::vfunc_25()
     m_Field10 = 1.0f;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::BlendFrameController::vfunc_32 (0x0066B290, 255 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Removes the first entry by shifting later entries down, manages object references, decrements the count, and resets the vacated entry.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0066B290.cpp --va 0x0066B290 --bin pc --match sub_0066B290@Owner
+// bin: pc
+// what: Removes the first entry by shifting later entries down, manages object references, decrements the count, and resets the vacated entry.
+// va: 0x0066B290
+// tool: claude-opus
+// how: read
+
+struct Obj { virtual void v0(); virtual void v1(); char pad[8]; float f0c; };
+struct Ref {
+    Obj* p;
+    void Release() { if (p) p->v1(); p = 0; }
+};
+struct Ent {
+    unsigned long a0, a1;
+    float f8;
+    unsigned long a3, a4;
+    float f14, f18;
+    unsigned long a7, a8;
+    unsigned char b24;
+    Ref r;
+};
+extern "C" float DAT_00763FFC;
+extern "C" float DAT_0072F994;
+struct Owner {
+    unsigned char pad[0x1c];
+    unsigned count;
+    Ent ents[16];
+    void sub_0066B290();
+};
+
+void Owner::sub_0066B290() {
+    for (unsigned i = 1; i < count; ++i) {
+        Ent* cur = &ents[i - 1];
+        Ent* nxt = &ents[i];
+        Obj* np = nxt->r.p;
+        if (np) np->v0();
+        if (cur->r.p) cur->r.p->v1();
+        cur->r.p = np;
+        cur->a0 = nxt->a0; cur->a1 = nxt->a1; cur->f8 = nxt->f8;
+        cur->a3 = nxt->a3; cur->a4 = nxt->a4; cur->f14 = nxt->f14; cur->f18 = nxt->f18;
+        cur->a7 = nxt->a7; cur->a8 = nxt->a8; cur->b24 = nxt->b24;
+    }
+    if (count > 0) {
+        --count;
+        ents[count].r.Release();
+        Ent* e = &ents[count];
+        e->a0 = 0;
+        e->a1 = 0;
+        float v;
+        if (e->r.p) {
+            float d = e->r.p->f0c - DAT_00763FFC;
+            v = (d < DAT_0072F994) ? DAT_0072F994 : d;
+        } else {
+            v = DAT_0072F994;
+        }
+        e->f8 = v;
+        e->a3 = 0;
+        e->a4 = 0;
+        e->f14 = 1.0f;
+        e->f18 = 3.402823466e+38F;
+        e->a7 = 0;
+        e->a8 = 0;
+        e->b24 = 1;
+    }
 }
 
 // ============================================================================

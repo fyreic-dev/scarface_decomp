@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_Cower.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_Cower.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 7 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -266,6 +264,37 @@ void Self::sub_00534BB0()
         unsigned char* q = this->sub_0050D6B0(&loc);
         ((Mem_00571F50*)q)->sub_00571F50();
     }
+}
+
+// ============================================================================
+// [VERIFIED] AITask_Cower::vfunc_02 (0x00535220, 207 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the global object's location when within a squared-distance threshold, otherwise the local position minus 20 times its direction.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00535220.cpp --va 0x00535220 --bin pc --match sub_00535220@Root
+// bin: pc
+// what: Returns the global object's location when within a squared-distance threshold, otherwise the local position minus 20 times its direction.
+// va: 0x00535220
+// tool: claude-haiku
+// how: read
+
+extern "C" float DAT_0073CD80;
+struct Vec {float x,y,z;Vec(){}Vec(float a,float b,float c):x(a),y(b),z(c){}
+ Vec operator-(const Vec&v)const{return Vec(x-v.x,y-v.y,z-v.z);}
+ Vec operator+(const Vec&v)const{return Vec(x+v.x,y+v.y,z+v.z);}
+ Vec operator*(float f)const{return Vec(x*f,y*f,z*f);}
+ float sq()const{return (z*z+x*x)+y*y;}
+};
+struct Obj {char pad[16];int id;char pad14[64];Vec dir;int pad60;Vec pos;};
+extern "C" Obj*DAT_00825A78;
+struct Result {int id;Vec pos;int flag;Result(int x):id(x),flag(0){sub_004015D0();}Result(const Vec&v):id(0),pos(v),flag(0){}void sub_004015D0();};
+struct Base {Obj*sub_0050D6B0();};
+struct Root {Result sub_00535220();};
+Result Root::sub_00535220() {
+ Obj*p=((Base*)((char*)this-84))->sub_0050D6B0();
+ Vec d=DAT_00825A78->pos-p->pos;
+ if(d.sq()<DAT_0073CD80)return Result(DAT_00825A78->id);
+ return Result(p->dir*-20.0f+p->pos);
 }
 
 // ============================================================================

@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/EffectsObject.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/EffectsObject.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -59,6 +57,72 @@ EffectsObject* EffectsObject::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] EffectsObject::vfunc_04 (0x005E8C60, 285 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates the base mode, resolves a missing object reference, and, when enabled, replaces a resource and passes it a data block from a table search.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005E8C60.cpp --va 0x005E8C60 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_005E8C60@Self
+// bin: pc
+// what: Updates the base mode, resolves a missing object reference, and, when enabled, replaces a resource and passes it a data block from a table search.
+// va: 0x005E8C60
+// tool: claude-opus
+// how: read
+
+struct Blk { int d[16]; };
+struct Obj { char pad[0x28]; int f28; int f2c; };
+extern "C" int __cdecl sub_00443A00(int);
+extern "C" int __cdecl sub_00444540(int, int);
+extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
+extern "C" void __cdecl sub_00462340(int*);
+extern "C" int __cdecl sub_00465840(int, int, int);
+extern "C" void __cdecl sub_004623D0(int, Blk*);
+extern "C" char DAT_007B8C70[];
+extern "C" char DAT_007D9B90[];
+extern "C" char DAT_007D9BB0[];
+struct Ent { char pad[0x34]; Blk blk; };
+struct Tbl { char pad[0x30]; Ent** arr; char pad2[4]; short count; Ent* Get(short i){ return arr[i]; } };
+struct Mgr { char pad[0x40]; Tbl* tbl; };
+extern "C" Mgr* DAT_00822AF8;
+extern "C" Ent* DAT_00825A78;
+struct Dc { void sub_004BF5B0(int); };
+struct Self {
+  char pad[0xa8]; int m_a8; char pad1[0xdc-0xac]; int m_dc; unsigned char m_e0; char p3[3]; int m_e4; int m_e8;
+  void sub_004430D0(int);
+  void sub_005E8C60(int);
+};
+void Self::sub_005E8C60(int a1){
+  Blk S;
+  sub_004430D0(a1);
+  if (m_a8) {
+    int* pf = &m_dc;
+    if (!sub_00443A00(*pf)) {
+      int fa8 = m_a8;
+      int r = sub_00444540(fa8, 0);
+      int x = sub_007027CC(r, 0, (int)DAT_007B8C70, (int)DAT_007D9B90, 0);
+      ((Dc*)pf)->sub_004BF5B0(x);
+    }
+  }
+  if (m_e0) {
+    int fe4 = m_e4;
+    int r = sub_00444540(fe4, 0);
+    Obj* t = (Obj*)sub_007027CC(r, 0, (int)DAT_007B8C70, (int)DAT_007D9BB0, 0);
+    if (t) {
+      int* dst = &m_e8;
+      if (*dst) sub_00462340(dst);
+      int rv = sub_00465840(t->f28, t->f2c, 1);
+      *dst = rv;
+      Tbl* tb = DAT_00822AF8->tbl;
+      int n = tb->count;
+      for (int i = 0; i < n; i++) {
+        Ent* e = tb->Get(i);
+        if (DAT_00825A78 && e == DAT_00825A78) { S = e->blk; break; }
+      }
+      sub_004623D0(rv, &S);
+    }
+  }
 }
 
 // ============================================================================

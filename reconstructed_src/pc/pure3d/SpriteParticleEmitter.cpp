@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/SpriteParticleEmitter.cpp (16 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/SpriteParticleEmitter.cpp (17 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 16 of 17 functions matched (94.12%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 17 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -522,6 +520,132 @@ extern "C" int __fastcall sub_00686D10(char* value, int unused, int obj)
     ((C_006614d0*)(int)&v_l64)->sub_006614D0((unsigned int)((int)value + 56), (unsigned int)((int)value + 232));
     memcpy((void*)obj, (void*)(int)&v_l64, (unsigned int)64);
     return obj;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::SpriteParticleEmitter::vfunc_20 (0x00687E40, 567 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Takes a pooled node, initializes its position, randomized velocity and other properties, appends it to the active list, and returns success.
+// ============================================================================
+// bin: pc
+// va: 0x00687E40
+// what: Takes a pooled node, initializes its position, randomized velocity and other properties, appends it to the active list, and returns success.
+// tool: gpt-6.2-sol
+// how: read
+
+struct Vec3 { float x, y, z; };
+struct Node {
+    Vec3 position, zero;
+    int color;
+    float f1c, f20;
+    unsigned char b24, b25;
+    unsigned short w26;
+    float f28;
+    Vec3 velocity;
+    float f38;
+    int i3c, i40, i44;
+    unsigned short w48;
+    unsigned char b4a;
+};
+
+struct Pool {
+    unsigned h0, h4, count;
+    Node** items;
+};
+
+class Class_00859BA0 {
+public:
+    float sub_0060D800();
+    unsigned char sub_00686E00(int, int);
+    int sub_004012D0(int, int);
+};
+extern "C" {
+    extern Class_00859BA0 DAT_00859BA0;
+    extern const float DAT_0076C368;
+    int* sub_006A7EE0(int* out, int value, unsigned char channel);
+    int* sub_006A7FA0(int* out, int value, unsigned char channel);
+}
+union VectorArgument {
+    const Vec3* vector;
+    float factor;
+    int color;
+};
+
+struct Obj {
+    bool sub_00687E40(VectorArgument direction, VectorArgument position, int flag);
+};
+
+#define FLD(T, off) (*(T*)((char*)this + (off)))
+
+bool Obj::sub_00687E40(VectorArgument direction, VectorArgument position, int flag) {
+    /* @region R0000 */
+    if (FLD(unsigned, 0x148) < (unsigned)(FLD(Node**, 0x1c8) - FLD(Node**, 0x1c4))) {
+        Pool* pool = FLD(Pool*, 0x7c);
+        if (pool->count > 0) {
+            unsigned index = --pool->count;
+            Node* node = pool->items[index];
+            pool->items[index] = 0;
+            if (node != 0) {
+                const Vec3* input = position.vector;
+                node->position.x = input->x;
+                node->position.y = input->y;
+                node->position.z = input->z;
+                node->zero.x = 0;
+                node->zero.y = 0;
+                node->zero.z = 0;
+                node->i44 = 0;
+                position.factor = FLD(float, 0x16c);
+                float base = FLD(float, 0x168);
+                float v = DAT_00859BA0.sub_0060D800() * position.factor + base;
+                node->velocity.x = v * direction.vector->x;
+                node->velocity.y = v * direction.vector->y;
+                node->velocity.z = v * direction.vector->z;
+                /* @endregion */
+                /* @region R00D5 */
+                position.factor = FLD(float, 0x198);
+                direction.factor = FLD(float, 0x194);
+                float w = DAT_00859BA0.sub_0060D800() * position.factor + direction.factor;
+                node->w48 = (unsigned short)(DAT_0076C368 * w);
+
+                position.factor = FLD(float, 0x178);
+                direction.factor = FLD(float, 0x174);
+                float x = DAT_00859BA0.sub_0060D800() * position.factor + direction.factor;
+                node->f1c = x;
+                node->w26 = (unsigned short)(x * 256.0f);
+
+                position.factor = FLD(float, 0x18c);
+                direction.factor = FLD(float, 0x188);
+                node->f28 = DAT_00859BA0.sub_0060D800() * position.factor + direction.factor;
+
+                position.factor = FLD(float, 0x184);
+                node->f20 = DAT_00859BA0.sub_0060D800() * position.factor + FLD(float, 0x180);
+
+                position.factor = FLD(float, 0x160);
+                direction.factor = FLD(float, 0x15c);
+                float product = DAT_00859BA0.sub_0060D800() * position.factor;
+                int mode = flag;
+                float size = product + *(const volatile float*)&direction.factor;
+                *(volatile int*)&node->i3c = mode;
+                *(volatile int*)&node->i40 = 0;
+                node->f38 = size;
+
+                node->b4a = DAT_00859BA0.sub_00686E00(0, FLD(signed char, 0x1b4));
+                node->b24 = DAT_00859BA0.sub_00686E00(0, FLD(signed char, 0x1b5));
+                /* @endregion */
+                /* @region R01D1 */
+                node->color = *sub_006A7EE0(&position.color, FLD(int, 0x1b0), node->b4a);
+                node->color = *sub_006A7FA0(&position.color, node->color, node->b24);
+                node->b25 = DAT_00859BA0.sub_004012D0(0, FLD(Pool*, 0x1b8)->count - 1);
+                FLD(Node**, 0x1c4)[FLD(unsigned, 0x148)] = node;
+                ++FLD(unsigned, 0x148);
+                return true;
+            }
+        }
+    }
+    /* @endregion */
+    /* @region R022E */
+    return false;
+    /* @endregion */
 }
 
 // ============================================================================
