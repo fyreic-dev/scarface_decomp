@@ -3341,6 +3341,205 @@ def label_refs(stmts: List[S], out: Optional[Dict[str, int]] = None) -> Dict[str
     return out
 
 
+def _i64_key(e: E):
+    if isinstance(e, Temp):
+        return ("Temp", e.d.name)
+    if isinstance(e, Var):
+        return ("Var", e.name)
+    if isinstance(e, Local):
+        return ("Local", e.name)
+    if isinstance(e, Arg):
+        return ("Arg", e.i)
+    if isinstance(e, Num):
+        return ("Num", e.v)
+    if isinstance(e, Field):
+        return ("Field", e.off)
+    if isinstance(e, This):
+        return ("This",)
+    if isinstance(e, Bin):
+        return ("Bin", e.op, _i64_key(e.a), _i64_key(e.b))
+    if isinstance(e, Cast):
+        return ("Cast", e.typ, _i64_key(e.a))
+    return (type(e).__name__, getattr(e, "name", ""))
+
+
+def _i64_half(e: E):
+    """(tag, base key, offset, node) for one 32-bit half of a pair, else None."""
+    if isinstance(e, Deref) and e.size == 4:
+        if isinstance(e.addr, Bin) and e.addr.op == "+" and isinstance(e.addr.b, Num):
+            return ("deref", _i64_key(e.addr.a), e.addr.b.v, e)
+        return ("deref", _i64_key(e.addr), 0, e)
+    if isinstance(e, Field) and e.size == 4:
+        return ("field", None, e.off, e)
+    return None
+
+
+def _i64_wide(node: E) -> E:
+    if isinstance(node, Deref):
+        return Deref(node.addr, 8, "__int64")
+    return Field(node.off, 8, "__int64")
+
+
+def _i64_pair(h1, h2) -> bool:
+    return h1 is not None and h2 is not None and h1[0] == h2[0] and h1[1] == h2[1] and h2[2] == h1[2] + 4
+
+
+def _i64_unwrap_shift(e: E) -> E:
+    """`1 << (unsigned char)x` as the lifter writes a shift count: the cast is the `cl` read, not source."""
+    if isinstance(e, Bin) and e.op == "<<" and isinstance(e.b, Cast) and e.b.typ == "uchar":
+        return Bin("<<", e.a, e.b.a)
+    if isinstance(e, Cast) and e.typ == "uchar":
+        return e.a
+    return e
+
+
+def _i64_zero_test(cond: E):
+    """(op, expr) for `expr op 0`, or None. op is "==" or "!="."""
+    if isinstance(cond, Cmp) and cond.op in ("==", "!="):
+        if isinstance(cond.b, Num) and cond.b.v == 0:
+            return cond.op, cond.a
+        if isinstance(cond.a, Num) and cond.a.v == 0:
+            return cond.op, cond.b
+    if isinstance(cond, Un) and cond.op == "!":
+        return "==", cond.a
+    if isinstance(cond, Bin):
+        return "!=", cond
+    return None
+
+
+def _i64_and_sides(e: E):
+    if not (isinstance(e, Bin) and e.op == "&"):
+        return None
+    halves = [s for s in (e.a, e.b) if _i64_half(s) is not None]
+    others = [s for s in (e.a, e.b) if _i64_half(s) is None]
+    return halves, others
+
+
+def _i64_fold_once(stmts: List[S]):
+    """One `0 != (x & m)` fold (issue #435 3.7): a `__int64` ANDed in halves, then tested low-then-high
+    against zero (`test eax,eax; jne T; test edx,edx; je F`, docs/COMPILER_NOTES.md 0x004444E0). Every other
+    spelling of a 64-bit zero test compiles to `or eax,edx; je`, so the saved pair of tests is rewritten as
+    the one spelling, constant on the left, that reproduces them. Returns (stmts, fired)."""
+    refs = label_refs(stmts)
+    for i, st in enumerate(stmts):
+        if not isinstance(st, SDef) or getattr(st, "uses", 0) != 1:
+            continue
+        hi_sides = _i64_and_sides(st.value)
+        if hi_sides is None or len(hi_sides[0]) != 1 or len(hi_sides[1]) != 1:
+            continue
+        half_hi = _i64_half(hi_sides[0][0]); other_hi = hi_sides[1][0]
+        lo_i = i + 1
+        while lo_i < len(stmts) and isinstance(stmts[lo_i], SComment):
+            lo_i += 1
+        if lo_i >= len(stmts) or not isinstance(stmts[lo_i], SIf):
+            continue
+        zt = _i64_zero_test(stmts[lo_i].cond)
+        if zt is None:
+            continue
+        lo_op, lo_expr = zt
+        lo_sides = _i64_and_sides(lo_expr)
+        if lo_sides is None:
+            continue
+        lo_halves, lo_others = lo_sides
+        x_wide = mask_expr = None
+        if len(lo_halves) == 1 and len(lo_others) == 1:
+            half_lo = _i64_half(lo_halves[0])
+            if not _i64_pair(half_lo, half_hi):
+                continue
+            x_wide = _i64_wide(lo_halves[0])
+            if isinstance(other_hi, Unknown):
+                # the high mask half is the `cdq` sign extension of the low one: the mask is the
+                # 32-bit expression promoted to __int64 (how `1 << bit` reaches the AND)
+                mask_expr = _i64_unwrap_shift(lo_others[0])
+            else:
+                continue
+        elif len(lo_halves) == 2 and len(lo_others) == 0:
+            # both operands are memory pairs: one base is x, the other is the mask
+            h0, h1 = _i64_half(lo_halves[0]), _i64_half(lo_halves[1])
+            other_hi_half = _i64_half(other_hi)
+            if _i64_pair(h0, half_hi) and _i64_pair(h1, other_hi_half):
+                x_wide, mask_expr = _i64_wide(lo_halves[0]), _i64_wide(lo_halves[1])
+            elif _i64_pair(h1, half_hi) and _i64_pair(h0, other_hi_half):
+                x_wide, mask_expr = _i64_wide(lo_halves[1]), _i64_wide(lo_halves[0])
+            else:
+                continue
+        else:
+            continue
+        hi_i = lo_i + 1
+        if hi_i >= len(stmts) or not isinstance(stmts[hi_i], SIf):
+            continue
+        zt2 = _i64_zero_test(stmts[hi_i].cond)
+        if zt2 is None:
+            continue
+        hi_op, hi_expr = zt2
+        if not ((isinstance(hi_expr, Temp) and hi_expr.d is st) or hi_expr is st.value):
+            continue
+        lo_target = stmts[lo_i].label if lo_op == "!=" else None
+        lo_false = stmts[lo_i].label if lo_op == "==" else None
+        hi_target = stmts[hi_i].label if hi_op == "!=" else None
+        hi_false = stmts[hi_i].label if hi_op == "==" else None
+        trues = {t for t in (lo_target, hi_target) if t}
+        falses = {t for t in (lo_false, hi_false) if t}
+        if len(trues) > 1 or len(falses) > 1:
+            continue
+        fall = stmts[hi_i + 1].name if hi_i + 1 < len(stmts) and isinstance(stmts[hi_i + 1], SLabel) else None
+        true_label = next(iter(trues), fall)
+        false_label = next(iter(falses), fall)
+        if not true_label or not false_label or true_label == false_label:
+            continue
+        if fall not in (true_label, false_label):
+            continue
+        exp_true = (1 if lo_target == true_label else 0) + (1 if hi_target == true_label else 0)
+        exp_false = (1 if lo_false == false_label else 0) + (1 if hi_false == false_label else 0)
+        if refs.get(true_label, 0) != exp_true or refs.get(false_label, 0) != exp_false:
+            continue
+        comb_bin = Bin("&", x_wide, mask_expr)
+        comb = Cmp("!=", Num(0), comb_bin)
+        comb.explicit = True
+        start = i
+        if start > 0 and isinstance(stmts[start - 1], SComment) and "cdq" in stmts[start - 1].text:
+            start -= 1                      # the `cdq` the fold has now taken over
+        # return shape: fallthrough block and the other block are `return 1;` / `return 0;`
+        j = hi_i + 1
+        if (j < len(stmts) and isinstance(stmts[j], SLabel) and stmts[j].name == fall and j + 3 < len(stmts)
+                and isinstance(stmts[j + 1], SRet) and isinstance(stmts[j + 2], SLabel)
+                and isinstance(stmts[j + 3], SRet)
+                and {stmts[j].name, stmts[j + 2].name} == {true_label, false_label}):
+            def ret_num(s):
+                return s.val.v if isinstance(s, SRet) and isinstance(s.val, Num) else None
+            v_fall, v_other = ret_num(stmts[j + 1]), ret_num(stmts[j + 3])
+            v_true = v_fall if fall == true_label else v_other
+            v_false = v_fall if fall == false_label else v_other
+            if v_true == 1 and v_false == 0:
+                out = stmts[:start] + [SRet(comb, None)] + stmts[j + 4:]
+                # `t1 = m_Field14; if (!m_Field14) goto ...` written as the guard on t1 itself
+                k = start - 1
+                while k >= 0 and isinstance(out[k], SComment):
+                    k -= 1
+                if k >= 1 and isinstance(out[k], SIf) and isinstance(out[k - 1], SDef):
+                    zt0 = _i64_zero_test(out[k].cond)
+                    if zt0 is not None and zt0[0] == "==" and _i64_key(zt0[1]) == _i64_key(out[k - 1].value):
+                        out[k].cond = Cmp("==", Temp(out[k - 1]), Num(0))
+                return out, True
+        # guard shape: one combined test, falling through to whichever block is next
+        if fall == true_label:
+            new = [SIf(comb, true_label), SGoto(false_label)]
+        else:
+            neg_comb = Cmp("==", Num(0), comb_bin)
+            neg_comb.explicit = True
+            new = [SIf(neg_comb, false_label)]
+        return stmts[:start] + new + stmts[hi_i + 1:], True
+    return stmts, False
+
+
+def fold_int64_zero(stmts: List[S]) -> List[S]:
+    for _ in range(20):
+        stmts, fired = _i64_fold_once(stmts)
+        if not fired:
+            return stmts
+    return stmts
+
+
 def structure(stmts: List[S]) -> List[S]:
     for _ in range(200):
         refs = label_refs(stmts)
@@ -4096,6 +4295,14 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
             continue
         if code not in out:
             out.append(code)
+    for flip, pass_this in ((False, False), (True, False), (False, True)):
+        try:                            # a __int64 tested against zero in halves (issue #435 3.7): written
+            code = synthesize(symbol, va_label, target, disasm, relocs, flip_value=flip,  # `0 != (x & m)`
+                              pass_this=pass_this, int64test=True)
+            if code not in out:
+                out.append(code)
+        except Exception:
+            continue
     if out and re.search(r"^Class_\w+::Class_\w+\(|^\w+::\w+\(.*\)\n(?:    : .*\n)?\{", out[0], re.M) \
             and "exception frame" in out[0]:
         k = 1
@@ -4389,7 +4596,7 @@ def member_order(cpp: str) -> str:
 def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str], relocs=None,
                flip_value: bool = False, pass_this: bool = False, switch_goto: bool = False,
                ctor_inits: bool = False, base_stores: bool = False, real_ctors: bool = False,
-               use_shapes: bool = False) -> str:
+               use_shapes: bool = False, int64test: bool = False) -> str:
     m = re.search(r"0x([0-9A-Fa-f]+)", va_label or "")
     va = int(m.group(1), 16) if m else None
     thunk = adjustor_thunk(target, va)
@@ -4414,6 +4621,7 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
         lf.base_stores = base_stores
         lf.real_ctors = real_ctors
         lf.use_shapes = use_shapes
+        lf.int64test = int64test
         lf.game = game
         lf.eh = eh_frame_for(lf.game, va)
         lf.has_vptr = lf.own_slot is not None
@@ -4698,6 +4906,8 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
     stmts = lf.stmts
     forward_float_returns(lf)
     inline_temps(stmts)
+    if getattr(lf, "int64test", False):
+        stmts = lf.stmts = fold_int64_zero(stmts)
 
     def note_whole(ss):
         for st in ss:
