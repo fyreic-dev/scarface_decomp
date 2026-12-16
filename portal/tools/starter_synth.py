@@ -1276,6 +1276,7 @@ class Lifter:
         self.eh_state_slot: Optional[int] = None
         self.eh_state = -1
         self.eh_local: Dict[str, dict] = {}     # local name -> its object in the frame's record
+        self.eh_slot_reuse = False              # variant reading (issue #435 3.1): one slot, several objects over time
         self.eh_types: Dict[str, dict] = {}     # class name -> what is known of it
         self.eh_new_slots: Dict[int, int] = {}  # where memory from `new` waits while its constructor runs -> what frees it
         self.eh_news: Dict[str, dict] = {}      # class name -> its new-expression's allocator and size
@@ -2246,12 +2247,23 @@ class Lifter:
                     # `at` counts from where ebp would be: the state is at ebp-4
                     if o.get("kind") == "local" and "member" not in o and "calls" in o and "at" in o:
                         slot = self.eh_state_slot + 4 + int(o["at"], 16)
+                        base = None
                         if slot < 0:
-                            self.eh_local[f"local_{-slot:X}"] = dict(o, built=False, slot=slot)
+                            base = f"local_{-slot:X}"
                         elif slot >= 4 and slot % 4 == 0:
                             # in an argument's place: a class passed by value (the callee destroys it), or a
                             # local the compiler put where a parameter it no longer needs was
-                            self.eh_local[f"a{slot // 4}"] = dict(o, built=False, slot=slot)
+                            base = f"a{slot // 4}"
+                        if base is not None:
+                            taken = base in self.eh_local or (getattr(self, "eh_slot_reuse", False)
+                                                              and any(v.get("varname") == base
+                                                                      for v in self.eh_local.values()))
+                            if getattr(self, "eh_slot_reuse", False) and taken \
+                                    and self.eh_local.get(base, {}).get("state") != o.get("state"):
+                                self.eh_local[f"{base}#{o.get('state')}"] = dict(o, built=False, slot=slot,
+                                                                                 varname=base)
+                            else:
+                                self.eh_local[base] = dict(o, built=False, slot=slot)
                     if o.get("then") == "call" and "at" in o and "member" not in o and "calls" in o:
                         # the clean-up hands the pointer kept there to a function: memory from `new`, freed
                         # when the constructor throws (the game's operator delete or a library's own)
@@ -2263,7 +2275,11 @@ class Lifter:
                         else:
                             self.eh_base = dict(o)
                 for name in getattr(self, "skip_locals", ()):
-                    self.eh_local.pop(name, None)
+                    if getattr(self, "eh_slot_reuse", False):
+                        for k in [k for k, v in self.eh_local.items() if v.get("varname", k) == name]:
+                            self.eh_local.pop(k, None)
+                    else:
+                        self.eh_local.pop(name, None)
         elif tag == "restore_load":
             self.set_reg(x.ops[0].parent, Unknown(x.ops[0].parent))
         return True
@@ -2288,7 +2304,8 @@ class Lifter:
             else:
                 self.base["stores"] = []
         for name, o in self.eh_local.items():
-            if o["built"] or o.get("state") != new or o["slot"] >= 0 or name in self.local_addr:
+            if o["built"] or o.get("state") != new or o["slot"] >= 0 \
+                    or o.get("varname", name) in self.local_addr:
                 continue
             code = game_bytes(getattr(self, "game", ""), int(o["calls"], 16), 5)
             if not code or code[0] != 0xE9:
@@ -2324,8 +2341,8 @@ class Lifter:
                                                            for a in call.args]))
             self.callee(o["tail"], "func").note_args([])
             o["type"] = cls
-            o["var"] = name
-            self.stmts.append(SCtor(o, name, call.args))
+            o["var"] = o.get("varname", name)
+            self.stmts.append(SCtor(o, o["var"], call.args))
             if self.reg.get("eax") is not None and isinstance(self.reg["eax"], Temp) and self.reg["eax"].d is last:
                 self.reg["eax"] = None
 
@@ -2334,18 +2351,60 @@ class Lifter:
         called once the frame's state has left the guard's."""
         for name, o in self.eh_local.items():
             if o.get("tail") and x.ext == o["tail"] and self.eh_state < o["state"] and not o.get("ended"):
-                self.stmts.append(SScopeEnd(o, name))
+                self.stmts.append(SScopeEnd(o, o.get("varname", name)))
                 self._after_hidden_call()
                 return True
         return False
 
     def _eh_addr_key(self, e: E) -> str:
-        """The eh_local key for `&local` / `&arg` ("" when e is not the address of one)."""
-        if isinstance(e, AddrOf) and isinstance(e.e, Local) and e.e.name in self.eh_local:
+        """The eh_local key for `&local` / `&arg` ("" when e is not the address of one). With slot reuse
+        on, this is the slot's plain name; `_eh_resolve` picks which of its objects is meant."""
+        if isinstance(e, AddrOf) and isinstance(e.e, Local) \
+                and (e.e.name in self.eh_local
+                     or (getattr(self, "eh_slot_reuse", False)
+                         and any(v.get("varname") == e.e.name for v in self.eh_local.values()))):
             return e.e.name
-        if isinstance(e, AddrOf) and isinstance(e.e, Arg) and f"a{e.e.i}" in self.eh_local:
+        if isinstance(e, AddrOf) and isinstance(e.e, Arg) \
+                and (f"a{e.e.i}" in self.eh_local
+                     or (getattr(self, "eh_slot_reuse", False)
+                         and any(v.get("varname") == f"a{e.e.i}" for v in self.eh_local.values()))):
             return f"a{e.e.i}"
         return ""
+
+    def _eh_entries(self, base: str) -> List[Tuple[str, dict]]:
+        """All eh_local entries for one slot name, in record order (slot reuse: several)."""
+        return [(k, o) for k, o in self.eh_local.items() if o.get("varname", k) == base]
+
+    def _eh_resolve(self, base: str, to: Optional[int] = None) -> str:
+        """Which entry of slot `base` a call/address means. A call to a built object's destructor ends
+        that object; a call to an unbuilt object's destructor is left alone (its constructor was inline);
+        a construction call builds the earliest unbuilt entry (the one the current state names, if any)
+        once no earlier entry of the slot is still live; anything else is on the live entry."""
+        ents = self._eh_entries(base)
+        if not ents:
+            return ""
+        if to is not None:
+            for k, o in ents:
+                if o.get("built") and not o.get("ended") and int(o["calls"], 16) == to:
+                    return k
+            for k, o in ents:
+                if not o.get("built") and int(o["calls"], 16) == to:
+                    return k
+            live = [(k, o) for k, o in ents if o.get("built") and not o.get("ended")]
+            if live:
+                return live[-1][0]
+            unb = [(k, o) for k, o in ents if not o.get("built")]
+            if unb:
+                for k, o in unb:
+                    if o.get("state") == self.eh_state:
+                        return k
+                return unb[0][0]
+            return ents[-1][0]
+        live = [(k, o) for k, o in ents if o.get("built") and not o.get("ended")]
+        if live:
+            return live[-1][0]
+        built = [(k, o) for k, o in ents if o.get("built")]
+        return (built or ents)[-1][0] if built else ents[0][0]
 
     def _eh_var_local(self, var_name: str) -> Tuple[str, Optional[int]]:
         """(eh_local key, stmt index) when `var_name` was last set to `&eh_local` with nothing that
@@ -2366,6 +2425,11 @@ class Lifter:
 
     def eh_local_name(self, obj: E) -> str:
         """The key in eh_local of the object whose address obj is ("" when it is none of them)."""
+        if getattr(self, "eh_slot_reuse", False):
+            base = self._eh_addr_key(obj)
+            if not base and isinstance(obj, Var):
+                base = self._eh_var_local(obj.name)[0]
+            return self._eh_resolve(base) if base else ""
         key = self._eh_addr_key(obj)
         if key:
             return key
@@ -2412,23 +2476,32 @@ class Lifter:
         """A call on a local object the exception frame knows. Its first is its constructor
         (`ScopedHeap local_10(6);`) and a call to its destructor is the end of its scope: neither is a call in
         the source. None: an ordinary method call."""
-        name = self.eh_local_name(obj)
-        o = self.eh_local[name]
         m = re.fullmatch(r"sub_([0-9A-Fa-f]{8})", x.ext or "")
         to = int(m.group(1), 16) if m else None
+        if getattr(self, "eh_slot_reuse", False):
+            base = self._eh_addr_key(obj) or (self._eh_var_local(obj.name)[0] if isinstance(obj, Var) else "")
+            name = self._eh_resolve(base, to)
+            if not name:
+                return None
+        else:
+            name = self.eh_local_name(obj)
+        o = self.eh_local[name]
+        vn = o.get("varname", name)
         dtor = int(o["calls"], 16)
         if o["built"] and to != dtor:
             return None
         if not self._eh_var_foldable(obj):
             return None
         self.flush()
-        is_arg = (isinstance(obj, AddrOf) and isinstance(obj.e, Arg)) or not name.startswith("local_")
+        is_arg = (isinstance(obj, AddrOf) and isinstance(obj.e, Arg)) or not vn.startswith("local_")
         if not o["built"] and is_arg and (to == dtor or self.eh_state >= o["state"]):
             # alive before any constructor ran here: the caller built it. A class passed by value.
-            self.eh_by_value(o, int(name[1:]))
+            self.eh_by_value(o, int(vn[1:]))
             if to != dtor:
                 return None
             self._eh_drop_var_addr(obj)
+            if getattr(self, "eh_slot_reuse", False):
+                o["ended"] = True
             self.stmts.append(SScopeEnd(o, name))
             self._after_hidden_call()
             return True
@@ -2441,12 +2514,60 @@ class Lifter:
                                                "aka": aka})
             t["ctors"].setdefault(len(args), (to, ["double" if a.t(self) in ("float", "double") else "int" for a in args]))
             o["type"] = cls
-            o["var"] = name if name.startswith("local_") else f"local_{name}"
+            o["var"] = vn if vn.startswith("local_") else f"local_{vn}"
             self._eh_drop_var_addr(obj)
             self.stmts.append(SCtor(o, o["var"], args))
         else:
             self._eh_drop_var_addr(obj)
+            if getattr(self, "eh_slot_reuse", False):
+                o["ended"] = True
             self.stmts.append(SScopeEnd(o, name))
+        self.calls_made += 1
+        self.last_call = None
+        self.ecx_set = False
+        for r in ("eax", "ecx", "edx"):
+            if r not in self.vars:
+                self.reg[r] = None
+            else:
+                self.var_val[r] = None
+        return True
+
+    def eh_local_free_call(self, x: Insn, args: List[E]) -> Optional[bool]:
+        """Slot reuse variant only: a free call whose first argument is `&local` of an unbuilt frame
+        object is that object's constructor (`sub_0049BA80(&local_38, a)` builds the local the record
+        lists at that slot; the `_eh_resolve` guards keep an ordinary call on a live object, and a call
+        to an object's own destructor, exactly as they are). The remaining arguments are the
+        constructor's. None: an ordinary free call."""
+        if not getattr(self, "eh_slot_reuse", False) or not args:
+            return None
+        m = re.fullmatch(r"sub_([0-9A-Fa-f]{8})", x.ext or "")
+        if not m:
+            return None
+        to = int(m.group(1), 16)
+        base = self._eh_addr_key(args[0])
+        if not base and isinstance(args[0], Var):
+            base = self._eh_var_local(args[0].name)[0]
+        if not base or not base.startswith("local_"):
+            return None
+        name = self._eh_resolve(base, to)
+        if not name:
+            return None
+        o = self.eh_local[name]
+        vn = o.get("varname", name)
+        dtor = int(o["calls"], 16)
+        if o["built"] or to == dtor:
+            return None
+        self.flush()
+        o["built"] = True
+        rest = args[1:]
+        ns, cls, named, aka = eh_class(getattr(self, "game", ""), to, dtor, getattr(self, "real_ctors", False))
+        t = self.eh_types.setdefault(cls, {"ns": ns, "named": named, "dtor": dtor, "ctors": {}, "size": 0,
+                                           "aka": aka})
+        t["ctors"].setdefault(len(rest), (to, ["double" if a.t(self) in ("float", "double") else "int"
+                                               for a in rest]))
+        o["type"] = cls
+        o["var"] = vn
+        self.stmts.append(SCtor(o, o["var"], rest))
         self.calls_made += 1
         self.last_call = None
         self.ecx_set = False
@@ -3014,6 +3135,9 @@ class Lifter:
         if self.cdtor and x.ext and isinstance(op, Imm) and not tail and method_obj is not None \
                 and self.cdtor_call(x, method_obj, args):
             return True
+        if getattr(self, "eh_slot_reuse", False) and method_obj is None and x.ext \
+                and isinstance(op, Imm) and args and not tail and self.eh_local_free_call(x, args):
+            return True
         if x.ext and isinstance(op, Imm) and method_obj is not None and self.eh_local_name(method_obj) and not tail:
             done = self.eh_local_call(x, method_obj, args)
             if done is not None:
@@ -3406,6 +3530,8 @@ def scope_locals(lf, stmts: List[S]) -> None:
     """
     refs = label_refs(stmts)
     objects = {name for name, o in lf.eh_local.items() if o.get("built") and not o.get("by_value")}
+    vobjs = {o.get("varname", name) for name, o in lf.eh_local.items()
+             if o.get("built") and not o.get("by_value")}
     lf.plain_locals = set()
 
     def visit(ss, live):
@@ -3413,12 +3539,13 @@ def scope_locals(lf, stmts: List[S]) -> None:
         for i, st in enumerate(ss):
             for expr in st.exprs():
                 for e in walk(expr):
-                    if isinstance(e, Local) and e.name in objects and e.name not in live:
+                    if isinstance(e, Local) and e.name in vobjs and e.name not in live:
                         lf.plain_locals.add(e.name)
                     if isinstance(e, Call) and e.obj is not None:
                         name = lf.eh_local_name(e.obj)
-                        if name in objects and name not in live:
-                            lf.plain_locals.add(name)
+                        vn = lf.eh_local[name].get("varname", name) if name in lf.eh_local else name
+                        if vn in vobjs and vn not in live:
+                            lf.plain_locals.add(vn)
             if isinstance(st, SBlock):
                 visit(st.body, live)
                 visit(st.other, live)
@@ -3433,6 +3560,14 @@ def scope_locals(lf, stmts: List[S]) -> None:
                 if stop == end:
                     break
                 end = stop
+            if getattr(lf, "eh_slot_reuse", False):
+                # a second object at the same slot: this declaration's scope ends where the next begins
+                vn0 = st.obj.get("varname", st.name)
+                nxt = next((j for j in range(i + 1, end)
+                            if isinstance(ss[j], SCtor)
+                            and ss[j].obj.get("varname", ss[j].name) == vn0), None)
+                if nxt is not None:
+                    end = nxt
             if end < len(ss):
                 # Prefer the observed cleanup if it occurs before the join.
                 end = next((j + 1 for j in range(i + 1, end)
@@ -3441,13 +3576,14 @@ def scope_locals(lf, stmts: List[S]) -> None:
                 ss[i:end] = [block]
                 visit(block.body, live)
             else:
-                live.add(next(name for name, o in lf.eh_local.items() if o is st.obj))
+                k = next(name for name, o in lf.eh_local.items() if o is st.obj)
+                live.add(lf.eh_local[k].get("varname", k) if getattr(lf, "eh_slot_reuse", False) else k)
 
     visit(stmts, set())
-    for name in (objects & lf.local_direct) - lf.plain_locals:
+    for name in (vobjs & lf.local_direct) - lf.plain_locals:
         # Access at offset zero of a live object reads its first field, not
         # the whole class. An access before construction means slot reuse.
-        t = lf.eh_types[lf.eh_local[name]["type"]]
+        t = lf.eh_types[eh_object(lf, name)["type"]]
         if lf.locals[name] == "int" and not t.get("inner"):
             t["first_word"] = True
         else:
@@ -3457,7 +3593,13 @@ def scope_locals(lf, stmts: List[S]) -> None:
 def eh_object(lf, name: str) -> Optional[dict]:
     """The exception frame's object a local is, once its constructor has been seen."""
     o = lf.eh_local.get(name)
-    return o if o and o.get("built") else None
+    if o and o.get("built"):
+        return o
+    if getattr(lf, "eh_slot_reuse", False):
+        for v in lf.eh_local.values():
+            if v.get("varname") == name and v.get("built"):
+                return v
+    return None
 
 
 def eh_sizes(lf) -> None:
@@ -4118,6 +4260,16 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
                     out.append(code)
             except Exception:
                 pass
+    if out and "exception frame" in out[0]:
+        # one slot holding successive objects (issue #435 3.1): per-state frame entries, so the second
+        # declaration is not lost when the first is keyed by the same local name
+        for kw in ({}, {"real_ctors": True}, {"flip_value": True}):
+            try:
+                code = synthesize(symbol, va_label, target, disasm, relocs, eh_slot_reuse=True, **kw)
+                if code not in out:
+                    out.append(code)
+            except Exception:
+                pass
     if out and "    switch (" in out[0]:
         try:                                # the switch with its cases as gotos, as before
             code = synthesize(symbol, va_label, target, disasm, relocs, switch_goto=True)
@@ -4389,7 +4541,7 @@ def member_order(cpp: str) -> str:
 def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str], relocs=None,
                flip_value: bool = False, pass_this: bool = False, switch_goto: bool = False,
                ctor_inits: bool = False, base_stores: bool = False, real_ctors: bool = False,
-               use_shapes: bool = False) -> str:
+               use_shapes: bool = False, eh_slot_reuse: bool = False) -> str:
     m = re.search(r"0x([0-9A-Fa-f]+)", va_label or "")
     va = int(m.group(1), 16) if m else None
     thunk = adjustor_thunk(target, va)
@@ -4414,6 +4566,7 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
         lf.base_stores = base_stores
         lf.real_ctors = real_ctors
         lf.use_shapes = use_shapes
+        lf.eh_slot_reuse = eh_slot_reuse
         lf.game = game
         lf.eh = eh_frame_for(lf.game, va)
         lf.has_vptr = lf.own_slot is not None
