@@ -1353,6 +1353,12 @@ def live_task(t: dict) -> dict:
     if pn:
         out["patch_note"] = pn
     entry = REGISTRY["entries"].get(task_key(t)) if t.get("status") == "VERIFIED" else None
+    if entry:
+        # Show the original match credit, even if a later contributor improved the description.
+        import contributors
+        out["verified_by"] = contributors.canonical(entry.get("verified_by") or "")
+        if t["bin"] == "pc" and entry.get("flags"):
+            out["flags"] = entry["flags"]  # display only, leave the queue's allowed flags intact
     if entry and entry.get("code"):
         out["readable"] = readable_grade(task_key(t), entry["code"])
         out["can_rename"] = entry.get("source") == "portal" and not entry.get("excerpt")
@@ -1377,6 +1383,10 @@ def live_task(t: dict) -> dict:
         out["compiler_label"] = f"{PV.COMPILER} on decomp.me ({PV.FLAGS})"
     else:
         out["disasm_lines"] = disassemble(tb) if tb else ["(binary not present in binaries/)"]
+        if t["bin"] == "pc" and t["status"] != "VERIFIED" and t.get("flags") == MV.PC_G6:
+            options = MV.flag_options("pc", t["flags"], tb, va=t.get("fva_int"), automatic=True)
+            if options == [MV.PC_G7, MV.PC_G6]:
+                out["compiler_label"] = f"{options[0]} (tries /G6 on a miss)"
         called = matched_callees(t, tb) if t["status"] != "VERIFIED" else []
         if called:
             out["callees"] = called
