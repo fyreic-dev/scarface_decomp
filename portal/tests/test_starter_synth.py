@@ -105,6 +105,7 @@ def test_a_frame_pointer_and_a_jump_means_the_arguments_are_handed_on(tmp_path):
     assert "vfunc_01(int a1)" in cpp and "sub_00011100(a1);" in cpp
 
 
+@needs_compiler
 def test_an_untouched_middle_slot_is_part_of_the_group(tmp_path):
     """sub esp,0xC; mov eax, a1; mov [esp+8], eax; lea ecx, [esp]; push ecx; call; ...; mov eax, [esp+8]:
     slot 1 of the 3-slot local is never touched, but the group spans it (issue #435 3.2, the 0x00513340
@@ -124,6 +125,7 @@ def test_an_untouched_middle_slot_is_part_of_the_group(tmp_path):
     assert res.get("ok"), res.get("compiler_error") or res.get("error")
 
 
+@needs_compiler
 def test_a_group_spans_gaps_between_its_touched_slots(tmp_path):
     """sub esp,0x18; mov [esp+4], a1; lea ecx, [esp+4]; push ecx; call; mov [esp+0x14], eax; mov eax, [esp+0x14]:
     only the first and last slots of the group are touched; the three between them are part of it."""
@@ -142,6 +144,7 @@ def test_a_group_spans_gaps_between_its_touched_slots(tmp_path):
     assert res.get("ok"), res.get("compiler_error") or res.get("error")
 
 
+@needs_compiler
 def test_a_buffer_room_stops_at_the_top_of_the_frame(tmp_path):
     """push ebx; push esi; sub esp,0x14; lea ecx, [esp]; push ecx; call; ...: the address-only local is
     the whole 0x14 frame the sub created (depth already 8 from the pushes), not everything up to offset
