@@ -213,6 +213,38 @@ def test_scoreboard_and_progress(site, browser):
     ctx.close()
 
 
+def test_refresh_credits_without_reloading_the_page(site, browser):
+    """Moving one match changes the credits even when totals and updated_at stay the same."""
+    _, url = site
+    ctx, pg = open_page(browser, url)
+    pg.wait_for_function("document.getElementById('data-status').textContent.includes('latest deploy')")
+    sizes = {"First": 100, "Second": 80, **{f"user{i}": 12 - i for i in range(10)}, "1": 1}
+    counts = dict.fromkeys(sizes, 1)
+    counts["First"] = 2
+    prog = dict(PROG, contributor_bytes=sizes, contributors=counts,
+                good_first=[dict(symbol="example", bin="pc", size=12, why="named")])
+    pg.route("**/data/progress.json?refresh=*", lambda route: route.fulfill(json=prog))
+    pg.click("#refresh-progress")
+    pg.wait_for_function("document.querySelector('#refresh-result').textContent.includes('Checked')")
+    assert pg.locator("#leaders .nm").all_text_contents() == list(sizes)
+    assert "2 functions" in pg.text_content("#leaders li")
+    assert "locally" in pg.text_content("#contrib-note")
+
+    sizes.update(First=79, Second=101)
+    counts.update(First=1, Second=2)
+    pg.click("#refresh-progress")
+    pg.wait_for_function("document.querySelector('#leaders .nm').textContent === 'Second'")
+    assert "101 bytes" in pg.text_content("#leaders li")
+    assert pg.locator("#good-first li").count() == 1
+
+    prog.clear()
+    pg.click("#refresh-progress")
+    pg.wait_for_function("document.querySelector('#refresh-result').textContent.includes('Could not')")
+    assert "101 bytes" in pg.text_content("#leaders li")
+    assert not pg.errors, pg.errors
+    ctx.close()
+
+
 def test_the_main_page_has_no_code_list(site, browser):
     """The code is on GitHub; the main page has the numbers, the chart and how to help, not a list of functions."""
     _, url = site

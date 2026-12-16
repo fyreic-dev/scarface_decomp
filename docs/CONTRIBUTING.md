@@ -158,11 +158,23 @@ project folder and the portal sets it up the first time it starts ([README](../R
 No compiler installed, or it's acting up? You can still do steps 1 to 4 with decomp.me. Post the 100% decomp.me link in a
 [verification issue](https://github.com/scarface-decomp/scarface_decomp/issues/new?template=02-decomp-me.yml) or in #help on [Discord](https://discord.gg/azvrtGBvau), and a maintainer verifies it with the portal and credits you.
 
-Maintainers (`SCARFACE_MAINTAINERS`): **Submit your work** commits and pushes the verified functions to GitHub.
-It needs a folder that git knows about, made with `git clone`. To add a contributor's file, press **Import a
-submission** (under it, shown to maintainers only): every function in the file is compiled again, only exact
-matches are added, credited to whoever made them, and a list shows what did not match. Then press Submit your
-work to push them.
+### Publishing as a maintainer
+
+Sign in under a handle listed in `SCARFACE_MAINTAINERS`. Use a clone on `main` tracking `origin/main`
+with Git push access to the project. Choose **Submit your work → Publish to GitHub**. No issue is needed
+for your own work. This publishes all saved changes in the portal, including any imported submissions.
+The portal regenerates the website data and the source listings from the same registry before it pushes.
+Local credits include unpublished work. The public site shows published credits after GitHub updates.
+
+**Download JSON** saves a copy without pushing. If you're on a development branch, download there and
+use **Import a submission** in your main clone. The portal recompiles each function, credits the original
+author and lists any failures. Publish from that clone. If a push failed after the commit, fix Git access
+and choose **Publish to GitHub** again.
+
+For a folder of prepared proposals, start the maintainer portal and run
+`python portal/scripts/submit_matches.py --keep --publish`. The script leaves the files in place, skips
+verified functions and asks for confirmation before publishing. Review the pending count, which includes
+earlier work. Press Enter to keep everything local. Failed proposals stay available for another try.
 
 Submissions posted as GitHub issues ("Submission: ..." with the file attached) can be imported all at once.
 Signed in as a maintainer, the portal's dashboard says how many are waiting on GitHub (checked when the page

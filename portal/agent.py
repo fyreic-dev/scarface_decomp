@@ -688,7 +688,8 @@ def selection(t: dict, text: str, match: str = "", flags: str = "") -> tuple:
     the usual ones."""
     import msvc_verify as MV
     line = MV.verify_line_options(text)
-    pick = match or line.get("match") or t.get("match_substr") or f"sub_{t['fva_int']:08X}"
+    pick = (match or line.get("match") or MV.slot_address_match(t, text)
+            or t.get("match_substr") or f"sub_{t['fva_int']:08X}")
     asked = flags or line.get("flags", "")
     if asked:
         bad = MV.allowed_flags(t.get("flags") or DEFAULT_FLAGS, asked)

@@ -298,7 +298,10 @@
   function renderGoodFirst(prog) {
     var picks = (prog && prog.good_first) || [];
     var list = $('good-first');
-    if (!list || !picks.length) return;
+    if (!list) return;
+    list.textContent = '';
+    $('good-first-box').hidden = !picks.length;
+    if (!picks.length) return;
     picks.slice(0, 8).forEach(function (p) {
       var li = document.createElement('li');
       var code = document.createElement('code');
@@ -312,7 +315,6 @@
       li.appendChild(code); li.appendChild(size); li.appendChild(why);
       list.appendChild(li);
     });
-    $('good-first-box').hidden = false;
   }
 
   function renderProgress(prog, reg) {
@@ -337,11 +339,14 @@
       $('sb-size-pct').textContent = fmtPct(bySize) + '%';
       $('sb-count-pct').textContent = fmtPct(byCount) + '%';
     }
-    if (q || pcg) {
-      $('sb-pct').textContent = fmtPct(p) + '%';
-      if (p >= 100) $('claim').textContent = 'The world is yours.';
+    if ((q || pcg) && p < 100) {
+      // A fallback headline has no percentage span. Restore it on the next successful read.
+      var share = document.createElement('span');
+      share.id = 'sb-pct';
+      share.textContent = fmtPct(p) + '%';
+      $('claim').replaceChildren('The world is ', share, ' yours.');
     } else {
-      $('claim').textContent = 'The world is becoming yours.';
+      $('claim').textContent = p >= 100 ? 'The world is yours.' : 'The world is becoming yours.';
     }
     $('claim').classList.add('on');
     // let the browser paint the empty line first, so it visibly fills (the page's one animation)
@@ -450,8 +455,9 @@
     leaders.textContent = '';
     var counts = (prog && prog.contributors) || {};
     var sizes = prog && prog.contributor_bytes;
-    var people = sizes ? Object.entries(sizes) : Object.entries(counts);
-    people.slice(0, 12).forEach(function (kv) {
+    // Numeric handles are enumerated first by JS even when the generator sorts by bytes.
+    var people = Object.entries(sizes || counts).sort(function (a, b) { return b[1] - a[1]; });
+    people.forEach(function (kv) {
       var li = document.createElement('li');
       var w = document.createElement('span'); w.className = 'who';
       var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = kv[0]; w.appendChild(nm);
@@ -469,7 +475,8 @@
     });
     var un = (prog && prog.unattributed) || 0;
     $('contrib-note').textContent = people.length
-      ? 'Everyone who rebuilds a function through the portal is credited here' + (sizes ? ', by the bytes of the game\'s code they rebuilt: a long function counts for more than a short one.' : '.') + (un ? ' The first ' + fmt(un) + ' came from early bulk work and have no name on them.' : '')
+      ? 'Matches published on GitHub across all versions' + (sizes ? ', ranked by the bytes rebuilt.' : '.') +
+        ' The portal also counts work saved locally.' + (un ? ' ' + fmt(un) + ' early matches have no recorded author.' : '')
       : 'Nobody yet. Your name could be first.';
     if (prog && prog.updated_at) $('updated').textContent = 'Numbers updated ' + prog.updated_at.replace('T', ' ').replace('Z', ' UTC');
   }
@@ -558,21 +565,54 @@
     }
   })();
 
-  // The scoreboard first (a small file), then the chart of matches over time, which doesn't hold it up.
-  var progress = getJson('progress.json').then(function (prog) {
+  // Check the small public summary again on demand or when a tab has been away for five minutes.
+  // A credit correction can leave both the overall count and latest match timestamp unchanged.
+  var refresh = $('refresh-progress'), result = $('refresh-result'), lastCheck = Date.now();
+  var hasSummary = false, historyError = null;
+  function showSummary(prog) {
+    if (!prog || !prog.verified || !prog.contributors) throw new Error('Incomplete summary');
     renderProgress(prog, null);
     renderGoodFirst(prog);
-    return prog;
-  }, function () { return null; });
+    hasSummary = true;
+  }
+  function showStatus() {
+    if (historyError) return showUnavailable(historyError, hasSummary);
+    $('data-status').textContent = 'Live numbers from ' + CFG.owner + '/' + CFG.repo +
+      (!hasSummary || activeSource === 'data/' ? ' (latest deploy)' : ' on GitHub') +
+      (hasSummary ? '' : '; the summary file is missing, so only the chart is shown') + '.';
+  }
+  function refreshProgress() {
+    if (refresh.disabled) return;
+    refresh.disabled = true;
+    lastCheck = Date.now();
+    result.textContent = 'Checking GitHub…';
+    getJson('progress.json?refresh=' + lastCheck).then(function (prog) {
+      showSummary(prog);
+      showStatus();
+      result.textContent = 'Checked at ' + new Date().toLocaleTimeString() + '.';
+    }).catch(function () {
+      result.textContent = 'Could not refresh totals. Try again later.';
+    }).finally(function () { refresh.disabled = false; });
+  }
+  if (refresh) {
+    refresh.addEventListener('click', refreshProgress);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && Date.now() - lastCheck >= 5 * 60 * 1000) refreshProgress();
+    });
+  }
+
+  // The scoreboard first (a small file), then the chart of matches over time, which doesn't hold it up.
+  var progress = getJson('progress.json').then(showSummary).catch(function () {
+    // The chart can still supply the count if the summary is missing.
+  }).finally(function () { if (refresh) refresh.disabled = false; });
   getJson('functions.json', CFG.site).then(function (reg) {
-    return progress.then(function (prog) {
-      if (!prog) renderProgress(null, reg);
+    return progress.then(function () {
+      if (!hasSummary) renderProgress(null, reg);
       renderHistory(reg);
-      $('data-status').textContent = 'Live numbers from ' + CFG.owner + '/' + CFG.repo +
-        (!prog || activeSource === 'data/' ? ' (latest deploy)' : ' on GitHub') +
-        (prog ? '' : '; the summary file is missing, so only the chart is shown') + '.';
+      showStatus();
     });
   }, function (err) {
-    progress.then(function (prog) { showUnavailable(err, !!prog); });
+    historyError = err;
+    progress.then(showStatus);
   });
 })();

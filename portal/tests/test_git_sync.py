@@ -43,6 +43,84 @@ def test_a_zip_download_gets_told_how_to_connect(S, tmp_path):
     assert not res["ok"] and "downloaded as a ZIP" in res["error"] and "CONTRIBUTING" in res["error"]
 
 
+@pytest.fixture()
+def local_main(tmp_path, monkeypatch):
+    """Real index and tracking refs. These tests need no push access or local git transport."""
+    git(tmp_path, "init", "-q", "-b", "main")
+    git(tmp_path, "config", "user.email", "t@example.invalid")
+    git(tmp_path, "config", "user.name", "t")
+    (tmp_path / "reports").mkdir()
+    (tmp_path / "reports/verified_registry.json").write_text('{"entries":{}}')
+    git(tmp_path, "add", ".")
+    git(tmp_path, "commit", "-qm", "start")
+    git(tmp_path, "remote", "add", "origin", str(tmp_path / "offline.git"))
+    git(tmp_path, "update-ref", "refs/remotes/origin/main", "HEAD")
+    git(tmp_path, "branch", "-u", "origin/main")
+    monkeypatch.setenv("SCARFACE_NO_AUTO_UPDATE", "1")
+    return tmp_path
+
+
+def test_feature_branch_or_unrelated_staging_offers_download(S, local_main):
+    work = local_main
+    (work / "reports/verified_registry.json").write_text('{"entries":{"one":{}}}')
+    git(work, "switch", "-qc", "tools/changes")
+    res = S.git_sync("owner", work)
+    assert not res["ok"] and res["can_export"] and "tools/changes" in res["error"]
+    assert not git(work, "diff", "--cached", "--name-only")
+    git(work, "switch", "-q", "main")
+    (work / "notes.txt").write_text("unfinished")
+    git(work, "add", "notes.txt")
+    res = S.git_sync("owner", work)
+    assert not res["ok"] and "staged" in res["error"]
+    assert git(work, "diff", "--cached", "--name-only").strip() == "notes.txt"
+    assert git(work, "rev-parse", "HEAD") == git(work, "rev-parse", "origin/main")
+
+
+def test_generation_failure_stops_before_staging(S, local_main, monkeypatch):
+    monkeypatch.setattr(S, "BASE_DIR", local_main)
+    monkeypatch.setattr(S, "REGISTRY", {"entries": {"one": {}}})
+    monkeypatch.setitem(S.UPDATE, "restart", False)
+
+    def fail():
+        raise OSError("website file locked")
+
+    monkeypatch.setattr(S, "save_registry", fail)
+    res = S.git_sync("owner", local_main)
+    assert not res["ok"] and "website file locked" in res["error"]
+    assert not git(local_main, "diff", "--cached", "--name-only")
+
+
+def test_failed_push_stays_pending_and_retries_without_a_second_commit(S, local_main, monkeypatch):
+    work = local_main
+    monkeypatch.setattr(S, "_PUBLISHED", {"head": None})
+    monkeypatch.setattr(S, "announce_on_discord", lambda: None)
+    (work / "reports/verified_registry.json").write_text('{"entries":{"one":{}}}')
+    (work / "reports/progress.json").write_text("{}")
+    (work / "docs").mkdir()
+    (work / "docs/functions.json").write_text("{}")
+    pushes = []
+    run = subprocess.run
+
+    def send(args, **kwargs):
+        if args[:2] != ["git", "push"]:
+            return run(args, **kwargs)
+        pushes.append(args)
+        if len(pushes) == 1:
+            return subprocess.CompletedProcess(args, 1, "", "offline")
+        git(work, "update-ref", "refs/remotes/origin/main", "HEAD")
+        return subprocess.CompletedProcess(args, 0, "", "")
+
+    monkeypatch.setattr(subprocess, "run", send)
+    res = S.git_sync("owner", work)
+    assert not res["ok"] and "offline" in res["error"]
+    assert "one" not in S.published_keys(work)
+    assert set(git(work, "diff", "--name-only", "origin/main", "HEAD").splitlines()) == {
+        "reports/verified_registry.json", "reports/progress.json", "docs/functions.json"}
+    assert S.git_sync("owner", work)["ok"]
+    assert "one" in S.published_keys(work)
+    assert len(pushes) == 2 and git(work, "rev-list", "--count", "HEAD").strip() == "2"
+
+
 def test_a_folder_inside_another_repo_is_not_used(S, tmp_path):
     hub, work = make_clone(tmp_path)
     inner = work / "copy"

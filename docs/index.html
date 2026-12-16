@@ -180,6 +180,12 @@
     .build-row .sub a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
     .side + .side { margin-top: 44px; }
     .side p { color: var(--grey); font-size: 0.94rem; margin-bottom: 14px; }
+    .credit-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    #refresh-progress { font: inherit; font-size: .875rem; color: var(--red); cursor: pointer;
+      border: 0; background: transparent; text-decoration: underline; text-underline-offset: 4px; padding: 4px 0; }
+    #refresh-progress:hover { color: var(--hot); }
+    #refresh-progress:disabled { color: var(--grey); cursor: wait; }
+    #refresh-result:empty { display: none; }
     .buckets { display: grid; gap: 9px; }
     .bucket { display: grid; grid-template-columns: 96px minmax(0, 1fr) 56px; align-items: center; gap: 12px; font-size: 0.92rem; }
     .bucket .lbl { color: var(--grey); font-variant-numeric: tabular-nums; }
@@ -453,8 +459,12 @@
               <div class="buckets" id="buckets"></div>
             </div>
             <div class="side">
-              <h3>People who helped</h3>
-              <p id="contrib-note">Everyone who rebuilds a function through the portal is credited here.</p>
+              <div class="credit-heading">
+                <h3>People who helped</h3>
+                <button type="button" id="refresh-progress" disabled>Refresh totals</button>
+              </div>
+              <p id="contrib-note">Credits include matches published on GitHub across all versions.</p>
+              <p id="refresh-result" role="status"></p>
               <ul class="leaders" id="leaders"></ul>
             </div>
           </div>

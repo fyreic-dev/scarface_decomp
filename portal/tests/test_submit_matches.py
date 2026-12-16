@@ -25,6 +25,46 @@ def test_a_proposal_says_which_function_it_is():
     assert S.task_id({"va": "0x10"}) is None and S.task_id({"bin": "xb", "va": "what"}) is None
 
 
+def test_keeps_copies_and_shows_what_was_actually_recorded(tmp_path, monkeypatch, capsys):
+    for name in ("a", "b", "c"):
+        (tmp_path / (name + ".cpp")).write_text(FILE)
+    monkeypatch.setattr(S, "call", lambda *a: {})
+    monkeypatch.setattr(S, "queued_here", lambda: set())
+    monkeypatch.setattr(S, "ask_pin", lambda *_: "test")
+    monkeypatch.setattr(S, "check_name", lambda *a: a[1])
+    replies = iter([(True, "verified"), (True, "already verified"), (False, "try again")])
+    monkeypatch.setattr(S, "submit", lambda *a: next(replies))
+    monkeypatch.setattr(S, "offer_publish", lambda *a: sys.exit("must not publish partial results"))
+    assert S.main(["--folder", str(tmp_path), "--revise-folder", str(tmp_path / "none"),
+                   "--keep", "--handle", "Owner", "--publish"]) == 1
+    assert "1 newly verified here, 1 already verified, 1 to retry" in capsys.readouterr().out
+    assert len(list(tmp_path.glob("*.cpp"))) == 3
+
+
+def test_publish_requires_a_ready_maintainer_and_confirmation(monkeypatch):
+    state = {"pending": 2, "maintainers": ["Owner"], "publish_main": True}
+    sent = []
+
+    def route(base, path, body=None):
+        if path == "/api/state":
+            return state
+        sent.append(path)
+        return {"ok": True, "mode": "pushed", "message": "Published."}
+
+    monkeypatch.setattr(S, "call", route)
+    monkeypatch.setattr("builtins.input", lambda _: "")
+    assert S.offer_publish("local", "Owner", "test") == 0
+    monkeypatch.setattr("builtins.input", lambda _: "PUBLISH")
+    assert S.offer_publish("local", "Other", "test") == 1
+    state["porting"] = 1
+    assert S.offer_publish("local", "Owner", "test") == 1
+    state.update(porting=0, publish_main=False)
+    assert S.offer_publish("local", "Owner", "test") == 1
+    state["publish_main"] = True
+    assert not sent and S.offer_publish("local", "Owner", "test") == 0
+    assert sent == ["/api/submit"]
+
+
 def test_one_proposal_goes_through_claim_and_verify(tmp_path, monkeypatch):
     path = tmp_path / "xb_00243FA0.cpp"
     path.write_text(FILE, encoding="utf-8")

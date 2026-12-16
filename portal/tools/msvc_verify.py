@@ -597,11 +597,63 @@ def is_adjustor_thunk(name: str) -> bool:
     return name.startswith("?") and bool(_THUNK.search(name))
 
 
+def slot_address_match(task: dict, code: str) -> str:
+    """Offer an address-named member as a second choice for a queued virtual method.
+    The source only opts into the check. The compiled symbol must prove the full scope and address.
+    Return ordinary decorated fragments so the portal can save and replay the choice."""
+    va = task.get("fva_int")
+    symbol = task.get("symbol") or ""
+    if not isinstance(va, int) or not re.fullmatch(r"(?:[A-Za-z_]\w*::)+vfunc_\d+", symbol):
+        return ""
+    owner, slot = symbol.rsplit("::", 1)
+    scope = "@".join(reversed(owner.split("::"))) + "@@"
+    requested = f"{slot}@{scope}"
+    hint = task.get("match_substr") or ""
+    address = f"sub_{va:08X}"
+    if address not in code or re.search(r"^//\s*verify:.*\s--match\b", code, re.M):
+        return ""
+    # A named queue entry may predate the contributor's address-named placeholder class.
+    # Both the class and the method must encode the exact same target address.
+    placeholder = f"Class_{va:08X}"
+    if re.fullmatch(r"\?[A-Za-z_]\w*@(?:[A-Za-z_]\w*@)+@?", hint) and re.search(
+            rf"\b{placeholder}\s*::\s*{address}\s*\(", code):
+        return f"{hint}|?{address}@{placeholder}@@"
+    if not all(part in (requested, requested[:-1]) for part in hint.split("|")):
+        return ""
+    cls = owner.split("::")[-1]
+    if not re.search(rf"\b{cls}\s*::\s*{address}\s*\(", code):
+        return ""
+    return f"?{requested}|?{address}@{scope}"
+
+
+_SLOT_ADDRESS = re.compile(
+    r"\?vfunc_\d+@((?:[A-Za-z_]\w*@)+@)\|\?sub_[0-9A-F]{8}@\1"
+    r"|\?[A-Za-z_]\w*@(?:[A-Za-z_]\w*@)+@?\|\?sub_([0-9A-F]{8})@Class_\2@@")
+
+
+def is_slot_address_match(match: str) -> bool:
+    """This ordered selector must be resolved as a unit, including during registry rechecks."""
+    return bool(_SLOT_ADDRESS.fullmatch(match or ""))
+
+
 def select_function(funcs: List[ObjFunction], match_substr: str = "",
                     own_name: str = "") -> Tuple[Optional[ObjFunction], str]:
     """Pick the target function out of an .obj. match_substr may list alternatives separated by '|';
     the first alternative that picks out exactly one function wins. own_name: the C++ name on record
     for the address being checked, if it has one."""
+    if is_slot_address_match(match_substr):
+        # A slot definition has priority. Never guess between overloads, take a thunk or let
+        # the single-function fallback hide a different owner or a different address.
+        for index, prefix in enumerate(match_substr.split("|")):
+            hits = [f for f in funcs if f.name.startswith(prefix) and not is_adjustor_thunk(f.name)]
+            if index:
+                # x86 MSVC non-static members only. A namespace function could have the same prefix.
+                hits = [f for f in hits if f.name[len(prefix):].startswith(("A", "E", "I", "M", "Q", "U"))]
+            if len(hits) == 1:
+                return hits[0], ""
+            if hits:
+                return None, f"Several functions match '{prefix}'. Specify the exact symbol with --match."
+        return None, f"No function matches '{match_substr}'. Check the class, namespace and address."
     if "|" in match_substr:
         last = (None, "")
         for alt in [a for a in match_substr.split("|") if a]:

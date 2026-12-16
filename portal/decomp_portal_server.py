@@ -1679,9 +1679,11 @@ def submission_task(t: dict, body: dict) -> Tuple[dict, str]:
     a file that says which function it is checks the same from the Verify button as from the command line."""
     match = body.get("match")
     flags = body.get("flags")
-    if not match and not flags:
-        line = MV.verify_line_options(str(body.get("cpp_code") or ""))
-        match, flags = line.get("match"), line.get("flags")
+    if not match:
+        code = str(body.get("cpp_code") or "")
+        line = MV.verify_line_options(code)
+        match = line.get("match") or MV.slot_address_match(t, code)
+        flags = flags or line.get("flags")
     if not match and not flags:
         return t, ""
     t2 = dict(t)
@@ -1845,12 +1847,8 @@ def refresh_outputs() -> None:
     """Rewrite the generated files as this version of the portal writes them, before they are committed. They
     are otherwise written when a match is saved, so right after an update the ones on disk are still the
     older portal's: committing those failed the check on GitHub (a file the update added, such as
-    docs/sitemap.xml, missing or out of date). A problem here never stops the push."""
-    try:
-        _write_outputs_now()
-    except Exception:  # noqa: BLE001
-        import traceback
-        traceback.print_exc()
+    docs/sitemap.xml, missing or out of date). Let a failure stop publication."""
+    _write_outputs_now()
 
 
 # =========================================================================== #
@@ -2689,38 +2687,71 @@ def git_sync(user: str, base: Path = BASE_DIR) -> dict:
             return {"ok": False, "error": NOT_A_CLONE}
         if base == BASE_DIR and UPDATE.get("restart"):
             return {"ok": False, "error": RESTART_FIRST}
+        # Never stage a maintainer's work on a development branch or push an unrelated index.
+        rc, branch = run(["symbolic-ref", "--quiet", "--short", "HEAD"])
+        linked, upstream = run(["rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}"])
+        if rc or branch != "main" or linked or upstream != "origin/main":
+            return {"ok": False, "can_export": True, "error":
+                    "Publishing needs main tracking origin/main. This folder is on "
+                    + (branch if not rc else "a detached commit") + ". Download JSON here, then use "
+                    "Import a submission in your main checkout. Nothing was staged or pushed."}
+        excluded = [":(exclude)" + path for path in GIT_PATHS]
+        if run(["diff", "--cached", "--quiet", "--", "."] + excluded)[0]:
+            return {"ok": False, "can_export": True, "error":
+                    "Other files are staged for commit. Finish that work first or download JSON. Nothing was pushed."}
         # GitHub moved on since this folder was updated: bring its changes in first (keeping everything saved
         # here), so the push below goes straight on top instead of being turned away.
-        if not SU.disabled() and SU.status(base, fetch=True)["state"] == "behind":
+        state = SU.status(base, fetch=True)
+        if state["state"] == "diverged":
+            return {"ok": False, "error": PUSH_BEHIND, "can_export": True}
+        if state["state"] not in ("current", "behind", "ahead", "off"):
+            return {"ok": False, "error": state["message"], "can_export": True}
+        if state["state"] == "behind":
             up = apply_update(base)
             if not up.get("ok"):
                 return {"ok": False, "error": "GitHub has newer changes, and they couldn't be brought in first. "
                         + str(up.get("message", ""))}
             if up.get("portal_changed") and base == BASE_DIR:
                 return {"ok": False, "error": UPDATED_RESTART}
+        # A failed push leaves a local commit. Retry it even if no new files have changed.
+        rc, ahead = run(["log", "--format=%s", "origin/main..HEAD"])
+        if rc or any(not re.fullmatch(r"Verified functions: \d+ total \(synced from portal by .+\)", title)
+                     for title in ahead.splitlines()):
+            return {"ok": False, "error": "This copy has unpublished commits outside the portal. "
+                    "Review them in Git before publishing.", "can_export": True}
         # Background runs (look-alikes, the easy pass) record matches in memory and save in batches. Write the
         # registry and everything generated from it together, and stage them before anything else is recorded,
         # or the commit can hold generated files that are one match ahead of the registry.
         with STATE_LOCK:
             if base == BASE_DIR and REGISTRY.get("entries"):
-                save_registry()
+                try:
+                    save_registry()   # also writes the website and portal totals, once, after updating
+                    if _OUTPUTS["stale"]:
+                        refresh_outputs()
+                except Exception as exc:
+                    return {"ok": False, "can_export": True, "error":
+                            "Could not save the registry and website together. Nothing was pushed. " + str(exc)[:240]}
             rc, out = run(["add", "--"] + [p for p in GIT_PATHS if (base / p).exists()])
         if rc:
             return {"ok": False, "error": "git add failed: " + out[-400:]}
         rc, out = run(["diff", "--cached", "--quiet"])
-        if rc == 0:
-            return {"ok": True, "message": "Nothing new to commit; GitHub is up to date."}
+        if rc not in (0, 1):
+            return {"ok": False, "error": "Could not check staged changes. Nothing was pushed."}
+        if rc == 0 and not ahead:
+            return {"ok": True, "message": "Nothing new to commit. GitHub is up to date."}
         n = len(REGISTRY.get("entries", {}))
-        rc, out = run(["commit", "-m", f"Verified functions: {n} total (synced from portal by {user})"])
-        if rc:
-            return {"ok": False, "error": "git commit failed: " + out[-400:]}
-        rc, out = run(["push"], timeout=300)
+        if rc == 1:
+            rc, out = run(["commit", "-m", f"Verified functions: {n} total (synced from portal by {user})"])
+            if rc:
+                return {"ok": False, "error": "git commit failed: " + out[-400:]}
+        rc, out = run(["push", "origin", "HEAD:refs/heads/main"], timeout=300)
         if rc and ("fetch first" in out or "non-fast-forward" in out):
             return {"ok": False, "error": PUSH_BEHIND}
         if rc:
-            return {"ok": False, "error": "Committed locally, but git push failed: " + out[-400:]}
+            return {"ok": False, "error": "Saved locally. Check Git access, then try Publish to GitHub again. "
+                    + out[-400:], "can_export": True}
         threading.Thread(target=announce_on_discord, name="discord", daemon=True).start()
-        return {"ok": True, "message": f"Pushed {n} verified functions to GitHub."}
+        return {"ok": True, "message": "Published the registry, reconstructed source and website data together."}
     except FileNotFoundError:
         return {"ok": False, "error": "git is not installed or not on PATH."}
     except subprocess.TimeoutExpired:
@@ -2919,37 +2950,46 @@ _PUBLISHED: Dict[str, object] = {"head": None, "keys": frozenset(), "what": {}, 
 IMPORT_STATUS: Dict[str, object] = {"running": False}
 
 
-def _git_head(base: Path = BASE_DIR) -> Optional[str]:
+def _git_head(base: Path = BASE_DIR, *, published: bool = False) -> Optional[str]:
     """The checked-out commit, read from .git without running git (cheap enough for every page refresh)."""
     g = base / ".git"
     try:
         head = (g / "HEAD").read_text(encoding="utf-8").strip()
         if not head.startswith("ref: "):
             return head or None
-        ref = head[5:]
-        if (g / ref).exists():
-            return (g / ref).read_text(encoding="utf-8").strip() or None
-        if (g / "packed-refs").exists():
-            for line in (g / "packed-refs").read_text(encoding="utf-8").splitlines():
-                if line.endswith(" " + ref):
-                    return line.split(" ", 1)[0]
+        refs = [head[5:]]
+        if published and refs[0] == "refs/heads/main":
+            # A failed push moves local main but leaves origin/main where it was.
+            refs.insert(0, "refs/remotes/origin/main")
+        for ref in refs:
+            if (g / ref).exists():
+                return (g / ref).read_text(encoding="utf-8").strip() or None
+            if (g / "packed-refs").exists():
+                for line in (g / "packed-refs").read_text(encoding="utf-8").splitlines():
+                    if line.endswith(" " + ref):
+                        return line.split(" ", 1)[0]
     except OSError:
         pass
     return None
 
 
 def published_keys(base: Path = BASE_DIR) -> frozenset:
-    """Matches already on GitHub: the registry as of this folder's last commit."""
+    """Use the last known published snapshot on main, or the checkout's base elsewhere."""
     head = _git_head(base)
     if head is None:
         return frozenset()
-    if _PUBLISHED["head"] != head:
+    remote = _git_head(base, published=True)
+    snapshot = (head, remote)
+    if _PUBLISHED["head"] != snapshot:
+        # A fetch alone must not make upstream edits look like local revisions.
+        if remote and remote != head and SU._git(base, "merge-base", "--is-ancestor", remote, head)[0] == 0:
+            head = remote
         keys: frozenset = frozenset()
         what: Dict[str, str] = {}
         code: Dict[str, str] = {}
         names: Dict[str, dict] = {}
         try:
-            p = subprocess.run(["git", "show", "HEAD:reports/verified_registry.json"], cwd=base,
+            p = subprocess.run(["git", "show", head + ":reports/verified_registry.json"], cwd=base,
                                capture_output=True, timeout=60)
             if p.returncode == 0:
                 entries = json.loads(p.stdout.decode("utf-8")).get("entries", {})
@@ -2959,12 +2999,12 @@ def published_keys(base: Path = BASE_DIR) -> frozenset:
         except (OSError, ValueError, subprocess.TimeoutExpired):
             pass
         try:
-            p = subprocess.run(["git", "show", "HEAD:reports/names.json"], cwd=base, capture_output=True, timeout=60)
+            p = subprocess.run(["git", "show", head + ":reports/names.json"], cwd=base, capture_output=True, timeout=60)
             got = json.loads(p.stdout.decode("utf-8")).get("names", {}) if p.returncode == 0 else {}
             names = got if isinstance(got, dict) else {}
         except (OSError, ValueError, subprocess.TimeoutExpired):
             pass
-        _PUBLISHED.update(head=head, keys=keys, what=what, code=code, names=names)
+        _PUBLISHED.update(head=snapshot, keys=keys, what=what, code=code, names=names)
     return _PUBLISHED["keys"]  # type: ignore[return-value]
 
 
@@ -3970,7 +4010,8 @@ class Handler(BaseHTTPRequestHandler):
                                    "archived": sorted(RS.archived_groups(REGISTRY_JSON)),
                                    "proto_in_retail": {"same_code": copies["code"], "same_method": copies["method"]},
                                    "pending": pending_count(), "porting": porting_left(),
-                                   "maintainers": sorted(MAINTAINERS), "update": update_summary()})
+                                   "maintainers": sorted(MAINTAINERS), "export_available": True, "publish_main": True,
+                                   "update": update_summary()})
         if u.path == "/api/source":
             name = q1("name")
             p = (RECON_DIR / name).resolve()
@@ -4194,6 +4235,7 @@ class Handler(BaseHTTPRequestHandler):
             "/api/verify": self.post_verify, "/api/fast-synthesize": self.post_synth, "/api/ai-proxy": self.post_ai,
             "/api/git-sync": self.post_git, "/api/upload-script": self.post_upload,
             "/api/submit": self.post_submit, "/api/import-submission": self.post_import,
+            "/api/export-submission": self.post_export,
             "/api/github-import": self.post_github_import,
             "/api/update": self.post_update,
             "/api/decompme": self.post_decompme, "/api/easy-pass": self.post_easy_pass, "/api/ps2-easy-pass": self.post_ps2_easy_pass, "/api/ps2-probe": self.post_ps2_probe, "/api/name": self.post_name,
@@ -4507,20 +4549,27 @@ class Handler(BaseHTTPRequestHandler):
         if user not in MAINTAINERS:
             return self._json({"ok": False, "error": "Only maintainers can push to GitHub. To share your matches, open a pull request (docs/CONTRIBUTING.md) or post them in #help on Discord."}, 403)
         with STATE_LOCK:
-            refresh_outputs()
             res = git_sync(user)
         self._json(res)
+
+    def post_export(self, body):
+        """Authenticated local download. This endpoint never invokes git_sync, even for maintainers."""
+        user = self._auth(body)
+        if user:
+            self.send_submission_file(user)
 
     def post_submit(self, body):
         """Maintainers: commit and push. Everyone else: one file with the matches not on GitHub yet."""
         user = self._auth(body)
         if not user:
             return
-        if user in MAINTAINERS:
+        if user in MAINTAINERS and not body.get("export_only"):
             with STATE_LOCK:
-                refresh_outputs()
                 res = git_sync(user)
             return self._json(dict(res, mode="pushed", pending=pending_count()))
+        self.send_submission_file(user)
+
+    def send_submission_file(self, user):
         bundle = make_submission(user)
         if not bundle["count"]:
             return self._json({"ok": True, "mode": "nothing", "pending": 0,

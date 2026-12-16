@@ -19,6 +19,9 @@ It asks for your handle and PIN (the PIN isn't shown, stored or printed), claims
 portal verify it, and deletes the files the portal accepted. A file the portal doesn't accept is left
 where it is, with the reason. Standard library only.
 
+Use --keep to leave the originals in place. On a maintainer checkout, --publish offers to send the
+verified work to GitHub after a successful batch. Publication always needs a separate confirmation.
+
 Better text for a function that is already matched (real names in place of sub_..., m_Field08, same bytes)
 goes in reports/to_revise/ with the same header. The same run sends those too: the portal compiles each
 one again and keeps it in place of the stored text only when it still matches with no more unchecked
@@ -226,15 +229,47 @@ def check_name(portal: str, user: str, pin: str) -> str:
     return ""
 
 
-def main() -> int:
+def offer_publish(portal: str, user: str, pin: str) -> int:
+    """Publish only after a deliberate choice, using the same local portal as the browser."""
+    state = call(portal, "/api/state")
+    if not state.get("publish_main") or user not in (state.get("maintainers") or []):
+        print("Direct publishing needs an updated maintainer portal. Use Submit your work there.")
+        return 1
+    if state.get("porting"):
+        print("The portal is still checking look-alikes. Use Submit your work when it finishes.")
+        return 1
+    pending = state.get("pending")
+    if not isinstance(pending, int):
+        print("Cannot tell how much is pending. Review Submit your work in the portal.")
+        return 1
+    if not pending:
+        print("No pending changes to publish.")
+        return 0
+    print(f"This will publish all {pending} pending change(s) in this portal, including earlier work,")
+    print("and refresh the website data. No GitHub issue is needed.")
+    if input("Type PUBLISH to push to origin/main, or press Enter to keep it local: ").strip() != "PUBLISH":
+        print("Saved locally. Nothing was pushed.")
+        return 0
+    res = call(portal, "/api/submit", {"user": user, "pin": pin})
+    if not res.get("ok") or res.get("mode") != "pushed":
+        print(res.get("error") or "Publication was not confirmed. Check the portal.")
+        return 1
+    print(res["message"])
+    return 0
+
+
+def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--portal", default="http://127.0.0.1:8085", help="where your portal is running")
     ap.add_argument("--folder", default=str(FOLDER))
     ap.add_argument("--revise-folder", default=str(REVISE_FOLDER), help="better text for functions already matched")
-    args = ap.parse_args()
+    ap.add_argument("--keep", action="store_true", help="leave accepted proposal and revision files in place")
+    ap.add_argument("--handle", help="your portal handle (the PIN is always entered locally)")
+    ap.add_argument("--publish", action="store_true", help="maintainers: offer to publish after a successful batch")
+    args = ap.parse_args(argv)
     files = sorted(Path(args.folder).glob("*.cpp"))
     better = sorted(Path(args.revise_folder).glob("*.cpp"))
-    if not files and not better:
+    if not files and not better and not args.publish:
         print("Nothing to send: no .cpp files in", args.folder, "or", args.revise_folder)
         return 0
     try:
@@ -246,19 +281,24 @@ def main() -> int:
     if wrong:
         print(wrong)
         return 1
-    user = input("Your handle: ").strip()
+    user = (args.handle or input("Your handle: ")).strip()
+    if args.handle:
+        print("Portal handle:", user)
     pin = ask_pin("Your PIN: ")
     user = check_name(args.portal, user, pin)
     if not user:
         return 1
-    failed = 0
-    for path in files:
+    failed = already = 0
+    for i, path in enumerate(files, 1):
         ok, said = submit(args.portal, user, pin, path)
-        print(("  ok   " if ok else "  NO   ") + path.name + ": " + said)
+        print(f"[{i}/{len(files)}] " + ("ok  " if ok else "NO  ") + path.name + ": " + said)
         if ok:
-            path.unlink()
+            already += said.startswith("already verified")
+            if not args.keep:
+                path.unlink()
         else:
             failed += 1
+    print(f"{len(files) - failed - already} newly verified here, {already} already verified, {failed} to retry.")
     if better:
         print(f"Better text for {len(better)} function(s) already matched:")
     kept = 0
@@ -267,14 +307,23 @@ def main() -> int:
         print(("  ok   " if ok else "  NO   ") + path.name + ": " + said)
         if ok:
             kept += said.startswith("kept")
-            path.unlink()
+            if not args.keep:
+                path.unlink()
         else:
             failed += 1
     if better:
         print(f"{kept} of {len(better)} kept in place of the stored text.")
-    files = files + better
-    print(f"{len(files) - failed} of {len(files)} recorded. Wait half a minute (the portal writes its lists a moment after the last match), then commit reports/ and reconstructed_src/ as the portal left them.")
-    return 1 if failed else 0
+    if failed:
+        print("Retry the files marked NO. This run did not publish anything.")
+        return 1
+    if args.publish:
+        try:
+            return offer_publish(args.portal, user, pin)
+        except (OSError, ValueError):
+            print("Lost contact with the portal. Check GitHub and the portal before trying again.")
+            return 1
+    print("Saved locally. Open", args.portal, "and choose Submit your work to share it.")
+    return 0
 
 
 if __name__ == "__main__":
