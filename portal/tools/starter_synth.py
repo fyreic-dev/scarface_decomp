@@ -2916,6 +2916,7 @@ class Lifter:
         free = [p for p in self.pushes if id(p) not in used]
         avail = len(free)
         n = avail if cleanup is None else min(cleanup, avail)
+        takes_kept = False
         if cleanup is None and avail:
             popped = callee_pops(getattr(self, "game", ""), x.ext)
             ecx = self.reg.get("ecx")
@@ -2929,16 +2930,26 @@ class Lifter:
                 popped = None
             if popped is None and cleanup is None and self._args_for_next(self.i, avail):
                 popped = 0                    # `push 0.5; push 1000.0; call [eax+9Ch]; push eax; call f; add esp, 0Ch`
-            elif popped is None and cleanup is None and self._cleanup_covers(self.i, avail) \
-                    and self._later_cleanup(self.i):
+            elif popped is None and cleanup is None and self._later_cleanup(self.i) \
+                    and (self._cleanup_covers(self.i, avail)
+                         or (getattr(self, "eh_depth_fix", False)
+                             and self._cleanup_covers(self.i, len(self.pushes)))):
                 # a callee that cannot be read (`call edi`) whose pushes the next `add esp` takes off with the next
-                # call's: two cdecl calls sharing one clean-up (0x00493480)
+                # call's: two cdecl calls sharing one clean-up (0x00493480). The `add esp` may also take off
+                # pushes an earlier cdecl call kept (0x00587F80: `add esp,20h` covering 2 kept + 5 + 1)
                 cleanup = n = avail
             if popped is not None:
                 # the callee's own `ret N` says how many of the pushes are its arguments: a value pushed
                 # before a call that takes none belongs to the call after it (`Get()->Put(x)` pushes x first)
                 n = min(popped // 4, avail)
-        taken = free[len(free) - n:] if n else []
+                if getattr(self, "eh_depth_fix", False) and popped // 4 > avail and len(self.pushes) > avail:
+                    # `ret N` pops the top N bytes whatever they are: when N tops the free pushes, the rest
+                    # are kept pushes an earlier cdecl call took (`push edi; call g; ...; call f`, f's `ret 12`
+                    # takes edi's kept slot as its third argument, 0x00533850) -- take those too, or the
+                    # depth keeps their bytes and every later stack slot is off by that much
+                    n = min(popped // 4, len(self.pushes))
+                    takes_kept = True
+        taken = self.pushes[-n:] if takes_kept else (free[len(free) - n:] if n else [])
         args = [e for _s, e in reversed(taken)]
         # a value pushed for a later call and read from memory was read before this call: give it a
         # temporary here, or the compiler reads it after the call (`push [esi+10h]; ... call Get; mov ecx, eax;
@@ -2967,6 +2978,8 @@ class Lifter:
         if cleanup is None:                                  # the callee pops them
             gone = {id(p) for p in taken}
             self.pushes = [p for p in self.pushes if id(p) not in gone]
+            if takes_kept:
+                self.used_pushes = [p for p in getattr(self, "used_pushes", []) if id(p) not in gone]
             self.depth -= 4 * n
         else:
             self.used_pushes = kept + list(taken)
@@ -4150,6 +4163,17 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
         vector = vector_return_reading(out[0], disasm)
         if vector and vector not in out:
             out.append(vector)
+        if "exception frame" in out[0]:
+            # kept pushes an earlier cdecl call took, consumed by a later call's clean-up: a callee
+            # whose `ret N` tops the free pushes pops kept ones too, and an unreadable callee is
+            # caller-cleaned when a later `add esp` covers every pending push (0x00533850, 0x00587F80)
+            for kw in ({}, {"real_ctors": True}, {"flip_value": True}):
+                try:
+                    code = synthesize(symbol, va_label, target, disasm, relocs, eh_depth_fix=True, **kw)
+                    if code not in out:
+                        out.append(code)
+                except Exception:
+                    pass
     return out
 
 
@@ -4389,7 +4413,7 @@ def member_order(cpp: str) -> str:
 def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str], relocs=None,
                flip_value: bool = False, pass_this: bool = False, switch_goto: bool = False,
                ctor_inits: bool = False, base_stores: bool = False, real_ctors: bool = False,
-               use_shapes: bool = False) -> str:
+               use_shapes: bool = False, eh_depth_fix: bool = False) -> str:
     m = re.search(r"0x([0-9A-Fa-f]+)", va_label or "")
     va = int(m.group(1), 16) if m else None
     thunk = adjustor_thunk(target, va)
@@ -4414,6 +4438,7 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
         lf.base_stores = base_stores
         lf.real_ctors = real_ctors
         lf.use_shapes = use_shapes
+        lf.eh_depth_fix = eh_depth_fix
         lf.game = game
         lf.eh = eh_frame_for(lf.game, va)
         lf.has_vptr = lf.own_slot is not None
