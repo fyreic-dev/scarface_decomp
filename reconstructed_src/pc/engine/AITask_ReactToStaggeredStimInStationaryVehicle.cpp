@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ReactToStaggeredStimInStationaryVehicle.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ReactToStaggeredStimInStationaryVehicle.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -79,6 +77,36 @@ void Class_005128F0::sub_005128F0()
     if (sub_0050EFD0()) {
         ((Object*)sub_0050F020())->sub_0054FFF0(0);
     }
+}
+
+// ============================================================================
+// [VERIFIED] AITask_ReactToStaggeredStimInStationaryVehicle::vfunc_40 (0x00512920, 157 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns a cached configured integer when the readiness and target checks pass, otherwise zero.
+// ============================================================================
+// bin: pc
+// va: 0x00512920
+// what: Returns a cached configured integer when the readiness and target checks pass, otherwise zero.
+// tool: floor-recovery
+// how: read
+
+extern "C" void _ReadWriteBarrier(void);
+extern "C" char DAT_0073FCD0[];
+int __cdecl sub_004920B0(const char*,int);
+struct Ready{bool sub_0050B3A0();};
+struct Global{char pad[0x3ec];Ready ready;};
+
+struct Object{bool sub_005775F0();};
+struct Self{int sub_0050D6C0();Object*sub_0050D6B0();int sub_00512920();};
+int Self::sub_00512920(){
+ int result=0;
+ int p=sub_0050D6C0();
+ _ReadWriteBarrier();
+ if(((Ready*)(p+0x3ec))->sub_0050B3A0()){
+  static int id=sub_004920B0(DAT_0073FCD0,0);
+  result=sub_0050D6B0()->sub_005775F0()?id:0;
+ }
+ return result;
 }
 
 // ============================================================================

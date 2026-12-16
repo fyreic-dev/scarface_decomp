@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GameOverHUD.cpp (14 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GameOverHUD.cpp (15 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 14 of 15 functions matched (93.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 15 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -691,6 +689,169 @@ public:
 void* GameOverHUD::vfunc_00()
 {
     return DAT_00827E24;
+}
+
+// ============================================================================
+// [VERIFIED] GameOverHUD::vfunc_54 (0x005A1CC0, 780 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances an active sequence through camera setup, timed waits, child updates, notifications, and a final manager flag reset.
+// ============================================================================
+// bin: pc
+// va: 0x005A1CC0
+// what: Advances an active sequence through camera setup, timed waits, child updates, notifications, and a final manager flag reset.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Upd { char pad[0xc]; float dt; };
+
+struct IFace {
+    virtual void v0(); virtual void v1(void*); virtual bool v2(); virtual void v3();
+    virtual void v4(void*); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(int); virtual void v18(); virtual void v19();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(int, int);
+};
+
+struct Mgr  { bool sub_00572C90(); };
+struct Mgr2 { void* sub_0055EFB0(); };
+struct Mgr3 { bool sub_00562440(); };
+struct Mgr4 { void sub_004366C0(int, int); };
+struct Mgr5 { int sub_00430580(); };
+struct Con { static void evaluate(int, int, int, int, int); };
+
+extern "C" void __stdcall sub_005A3990(void*);
+extern "C" bool sub_00492080(int, int);
+extern "C" int __stdcall sub_00430570(int, int);
+extern "C" void* DAT_00827508;
+extern float DAT_00763e28;
+extern float DAT_0072f990;
+extern void* DAT_00825a78;
+extern void* DAT_008251a8;
+extern void* DAT_0080ac04;
+extern int DAT_0074d954;
+extern int DAT_0074d920;
+extern int DAT_007396a8;
+extern int DAT_0074d938;
+
+struct Self {
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
+    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
+    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
+    virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31();
+    virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
+    virtual void s36(int, int);
+
+    char p4[0x5c];
+    unsigned char f60;
+    char p61[7];
+    int f68;
+    IFace* f6c;
+    char p70[0x20];
+    IFace* f90;
+    IFace* f94;
+    float f98;
+    char p9c[0xe];
+    unsigned char faa;
+
+    void sub_005A19E0();
+    void sub_005A1730();
+    void sub_005A1A20();
+    void sub_005A1AC0();
+    void sub_005A1B00();
+    void sub_005A1B40();
+    void sub_005A1940(int);
+    void sub_005A1CC0(Upd* u);
+};
+
+void Self::sub_005A1CC0(Upd* u)
+{
+    if (!(f60 & 1)) return;
+    sub_005A3990(u);
+    if (f90) f90->v1(u);
+    if (f94) f94->v1(u);
+    void* g = DAT_008251a8;
+    if (f68 >= 2 && g) {
+        void* o = ((Mgr2*)g)->sub_0055EFB0();
+        if (((Mgr3*)o)->sub_00562440()) {
+            ((Mgr4*)DAT_0080ac04)->sub_004366C0(1, (int)&DAT_0074d954);
+        }
+    }
+    switch (f68) {
+    case 0:
+        if (faa) { f98 = 9.0f; } else { sub_005A1730(); }
+        f68 = 1;
+        return;
+    case 1:
+        f98 = f98 + u->dt;
+        if (!(((Mgr*)DAT_00825a78)->sub_00572C90() || f98 > DAT_00763e28)) return;
+        f68 = 2;
+        f98 = 0.0f;
+        Con::evaluate((int)&DAT_007396a8, 0, 0, 0, -1);
+        Con::evaluate((int)&DAT_0074d938, 0, 0, 0, -1);
+        return;
+    case 2:
+        f6c->v17(1);
+        f68 = sub_00492080((int)&DAT_0074d920, 0) ? 9 : 3;
+        f90->v4(0);
+        f94->v4(0);
+        return;
+    case 3: {
+        int r = ((Mgr5*)sub_00430570(0x18, 0))->sub_00430580();
+        if (r != -1) { sub_005A1940(r); f68 = 4; return; }
+        else {f68 = 6; return;}
+    }
+    case 4:
+        if (f90->v2()) return;
+        if (f94->v2()) return;
+        f68 = 5;
+        return;
+    case 5:
+        f98 = f98 + u->dt;
+        if (!(f98 > DAT_0072f990)) return;
+        sub_005A19E0();
+        f68 = 6;
+        f98 = 0.0f;
+        f90->v4(0);
+        f94->v4(0);
+        return;
+    case 6:
+        sub_005A1A20();
+        f68 = 7;
+        return;
+    case 7:
+        if (f90->v2()) return;
+        if (f94->v2()) return;
+        f68 = 8;
+        return;
+    case 8:
+        f98 = f98 + u->dt;
+        if (!(f98 > DAT_0072f990)) return;
+        sub_005A1AC0();
+        f68 = 9;
+        f98 = 0.0f;
+        return;
+    case 9:
+        sub_005A1B00();
+        f68 = 10;
+        return;
+    case 10:return;
+    case 11:
+        ((unsigned char*)DAT_00827508)[0x59] &= 0x7f;
+        sub_005A1B40();
+        s36(0, 1);
+        return;
+    default:
+        return;
+    }
 }
 
 // ============================================================================

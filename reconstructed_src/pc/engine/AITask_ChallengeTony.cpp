@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ChallengeTony.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ChallengeTony.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -174,6 +174,39 @@ void Class_0050E0F0::sub_0050E0F0() {
         ((Object *)value)->sub_00577040(2, 0);
     }
     ((Object *)sub_0050D6C0())->sub_004F9C80(1);
+}
+
+// ============================================================================
+// [VERIFIED] AITask_ChallengeTony::vfunc_40 (0x0050E130, 253 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns a configured integer when the shared object's slot 25 value is zero and its distance is within strict bounds, otherwise returns 0.
+// ============================================================================
+// bin: pc
+// va: 0x0050E130
+// what: Returns a configured integer when the shared object's slot 25 value is zero and its distance is within strict bounds, otherwise returns 0.
+// tool: floor-recovery
+// how: read
+
+struct Vec3{float x,y,z;};
+struct Other{char pad[0x64];Vec3 pos;unsigned sub_005723B0(int);int sub_005723F0(int);};
+extern "C" Other* DAT_00825A78;
+extern "C" Other* __cdecl sub_00443A00(int);
+extern "C" float __cdecl sub_004BF9A0(Vec3,Vec3);
+extern "C" int __cdecl sub_004920B0(const char*,int) throw(...);
+extern "C" char DAT_0073F2C8[];
+extern "C" float DAT_00746164,DAT_00763FFC;
+struct Obj{char pad[0x20];int id;int sub_0050E130();};
+int Obj::sub_0050E130(){
+ Other* other=sub_00443A00(id);
+ Other* p=DAT_00825A78;
+ if(p){
+  float distance=sub_004BF9A0(other->pos,p->pos);
+  if(p->sub_005723B0(p->sub_005723F0(25))<=0u && distance<DAT_00746164 &&distance>DAT_00763FFC){
+   static int result=sub_004920B0(DAT_0073F2C8,0);
+   return result;
+  }
+ }
+ return 0;
 }
 
 // ============================================================================

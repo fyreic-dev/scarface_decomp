@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/IntimidationHUD.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/IntimidationHUD.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 11 functions matched (90.91%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -198,6 +198,114 @@ public:
 void IntimidationHUD::vfunc_47()
 {
     sub_005A3C00();
+}
+
+// ============================================================================
+// [VERIFIED] IntimidationHUD::vfunc_29 (0x005A7330, 1165 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Looks up HUD widgets, creates a text widget, computes a segment count, and configures widget positions, sizes, colors, and visibility.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005A7330.cpp --va 0x005A7330 --bin pc --match sub_005A7330@Self
+// bin: pc
+// what: Looks up HUD widgets, creates a text widget, computes a segment count, and configures widget positions, sizes, colors, and visibility.
+// va: 0x005A7330
+// tool: floor-recovery
+// how: read
+
+extern "C" void* OperatorNew(unsigned);
+extern "C" void OperatorDelete(void*);
+struct Widget {
+virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4(float);
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9(const char*);
+virtual void v10(int);
+virtual void v11(int,int,int);
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17();
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual void v24();
+virtual void v25();
+virtual void v26();
+virtual void v27();
+virtual void v28();
+virtual void v29(unsigned char);
+virtual void v30();
+virtual void v31(unsigned char,unsigned char,unsigned char);
+virtual void v32();
+virtual void v33(short,short);
+virtual void v34(short*,short*);
+virtual void v35(short,short);
+virtual void v36(short*,int*);
+ void sub_00438190(int);
+};
+struct Class_0043CE70 : Widget { static void* operator new(unsigned n){return OperatorNew(n);} static void operator delete(void*); };
+struct Class_005A2390 : public Class_0043CE70 {
+ char pad[0x20];
+ Class_005A2390();
+ 
+ 
+};
+extern "C" Widget* sub_00438F20(const char*);
+extern "C" { extern const char DAT_0074EBD4[]; extern const char DAT_0074EBBC[]; extern const char DAT_0074EBA0[]; extern const char DAT_0074EB88[]; extern const char DAT_0074EB70[]; extern const char DAT_0074EB58[]; extern const char DAT_0074EB3C[]; extern const char DAT_0074EB1C[]; extern const char DAT_0074EB04[]; extern const char DAT_0074EAE8[]; extern const char DAT_0074EACC[]; extern const char DAT_0074EAB0[]; extern const char DAT_0074EA90[]; extern const char DAT_0074EA70[]; extern const char DAT_0074EA50[]; extern const char DAT_0074EA34[]; extern const char DAT_0074EA18[]; extern const char DAT_0074EA00[]; extern const char DAT_0074E9E8[]; extern const char DAT_0074E9D0[]; extern const char DAT_0074E9B4[]; extern const char DAT_0074E9A0[]; extern const char DAT_0074E988[]; }
+struct Self {
+ char pad[0x64];
+ Widget*f64,*f68,*f6c,*f70,*f74,*f78,*f7c,*f80;
+ Class_005A2390*f84;
+ Widget*f88,*f8c,*f90,*f94,*f98,*f9c,*fa0,*fa4,*fa8;
+ Widget*extra[4];Widget*fbc;
+ unsigned char c0,c1,c2,c3,c4;char pc5[15];
+ short x,y,width,height,pdc,count;volatile short span;short leftWidth,middleWidth,rightWidth;
+ int pe8,typeL,typeM,pf4,enabled;
+ void sub_005A3870();void sub_005A7330();
+};
+void Self::sub_005A7330(){
+ short w,x0,y0;int h;
+ sub_005A3870();
+ f64=sub_00438F20(DAT_0074EBD4);f68=sub_00438F20(DAT_0074EBBC);f6c=sub_00438F20(DAT_0074EBA0);
+ f74=sub_00438F20(DAT_0074EB88);f70=sub_00438F20(DAT_0074EB70);f78=sub_00438F20(DAT_0074EB58);
+ f88=sub_00438F20(DAT_0074EB3C);f80=sub_00438F20(DAT_0074EB1C);
+ f84=new Class_005A2390;
+ f84->v9(DAT_0074EB04);
+ f8c=sub_00438F20(DAT_0074EAE8);f90=sub_00438F20(DAT_0074EACC);f94=sub_00438F20(DAT_0074EAB0);
+ Widget** p=extra;
+ *p=sub_00438F20(DAT_0074EA90);extra[1]=sub_00438F20(DAT_0074EA70);extra[2]=sub_00438F20(DAT_0074EA50);extra[3]=sub_00438F20(DAT_0074EA34);
+ f7c=sub_00438F20(DAT_0074EA18);f98=sub_00438F20(DAT_0074EA00);f9c=sub_00438F20(DAT_0074E9E8);fa0=sub_00438F20(DAT_0074E9D0);
+ fa4=sub_00438F20(DAT_0074E9B4);fa8=sub_00438F20(DAT_0074E9A0);fbc=sub_00438F20(DAT_0074E988);
+ f7c->v29(255);
+ f88->v36(&w,&h);f88->v34(&x0,&y0);f88->v29(c0);
+ x=x0;y=y0;width=w;height=(short)h;
+ f80->v35(0,(short)h);f80->v29(255);f80->v31(c2,c4,c3);
+ int right=x;right+=span;
+ f78->v36(&w,&h);f78->v29(c1);
+ int q=span/w;count=(short)q;
+ if(enabled==0)count=0;
+ else {
+  if(typeL==3)count=(short)(q+leftWidth/16);
+  if(typeM==3)count+=(short)(middleWidth/16);
+ }
+ f8c->v33((short)right,y);f8c->v35(leftWidth,height);f8c->v29(255);
+ right+=leftWidth;
+ f90->v33((short)right,y);f90->v35(middleWidth,height);f90->v29(255);
+ f94->v33((short)(right+middleWidth),y);f94->v35(rightWidth,height);f94->v29(255);
+ f84->v10(0);f84->v11(192,192,192);f84->v4((float)width);
+ for(int n=4;n;--n,++p)(*p)->v29(255);
+ extra[3]->sub_00438190(0);fa4->v29(0);fbc->v29(0);
 }
 
 // ============================================================================

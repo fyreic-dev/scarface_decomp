@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 21,476 of 23,819 functions matched (90.16%). NOT COMPLETE YET.
-// The 2,343 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 21,520 of 23,819 functions matched (90.35%). NOT COMPLETE YET.
+// The 2,299 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -45827,7 +45827,23 @@ void __cdecl sub_00424260()
     DAT_00801768 = 0;
 }
 
-// [TODO] 0x004242A0 sub_004242A0 (72 B)
+// ============================================================================
+// [VERIFIED] sub_004242A0 (0x004242A0, 72 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Registers an object reference when fewer than 300 are queued, resets its value and state flags, or calls a fallback.
+// ============================================================================
+// bin: pc
+// va: 0x004242A0
+// what: Registers an object reference when fewer than 300 are queued, resets its value and state flags, or calls a fallback.
+// tool: floor-recovery
+// how: read
+
+struct Obj{char pad[0x14];float value;char gap[10];unsigned short flags;int sub_00420110(int);};
+static int DAT_00801768;
+static Obj** DAT_008012B8[300];
+extern "C" void sub_004233E0();
+void sub_004242A0(Obj**p){int n=DAT_00801768;if(n<300){Obj*o=*p;DAT_008012B8[n]=p;DAT_00801768=n+1;o->value=0.0f;o->sub_00420110(0);o->flags=(*(char*)&o->flags &255)|0x400;return;}sub_004233E0();}
+
 // ============================================================================
 // [VERIFIED] sub_004242F0 (0x004242F0, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -79311,7 +79327,108 @@ int Class_0043EE40::sub_0043EE40(int arg0) {
     return (int)ptr;
 }
 
-// [TODO] 0x0043EE70 sub_0043EE70 (368 B)
+// ============================================================================
+// [VERIFIED] sub_0043EE70 (0x0043EE70, 368 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Resets an unlisted object's linked state and flags, then appends the object to the list if space remains.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0043EE70.cpp --va 0x0043EE70 --bin pc --match sub_0043EE70@Node
+// bin: pc
+// what: Resets an unlisted object's linked state and flags, then appends the object to the list if space remains.
+// va: 0x0043EE70
+// tool: gemini-4 (high effort)
+// how: read
+
+#define PTR(p, o) (*(char**)((char*)(p) + (o)))
+#define BYTE(p, o) (*(unsigned char*)((char*)(p) + (o)))
+
+extern "C" void _ReadWriteBarrier();
+extern "C" char DAT_007c7274[];
+extern "C" char DAT_0072f7a8[];
+extern "C" float __cdecl sub_005709D0(void);
+extern "C" int __cdecl sub_006DC230(char* a, int b);
+extern "C" void __cdecl sub_00463340(int a, int b);
+extern "C" void __cdecl sub_004635D0(int a, int b);
+
+struct Iter {
+    char** p;
+    Iter(char** q) : p(q) {}
+    bool operator!=(const Iter& o) const { return p != o.p; }
+    Iter& operator++() { ++p; return *this; }
+    char*& operator*() const { return *p; }
+};
+
+struct Node {
+    void sub_005722A0(int a);
+    void sub_0040BA00(int a);
+    void sub_00401DE0(int a);
+    void sub_004022A0(int a, char* b, float c);
+    unsigned char sub_00572880();
+    int sub_005755D0();
+    void sub_00583A20(int a, int b, int c);
+    void sub_004032C0(int a);
+    void sub_00402280(int a);
+    int sub_00668780(int a);
+    void sub_0043EE70(char* arg);
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(int);
+};
+
+inline Iter find(Iter first, Iter last, char* const& arg) {
+    for (; first != last; ++first)
+        if (*first == arg)
+            return first;
+    return last;
+}
+
+void Node::sub_0043EE70(char* arg) {
+    char* self = (char*)this;
+    Iter begin((char**)PTR(self, 0x154));
+    Iter end((char**)PTR(self, 0x158));
+    Iter p = find(begin, end, arg);
+    _ReadWriteBarrier();
+    if (end != p) return;
+
+    char* e = PTR(arg, 0x1ac);
+    if (e) {
+        ((Node*)arg)->sub_005722A0(1);
+        ((Node*)PTR(e, 0x178))->sub_0040BA00(0);
+        ((Node*)e)->sub_00401DE0(0);
+        ((Node*)e)->sub_004022A0(0, DAT_007c7274, sub_005709D0());
+        if (((Node*)PTR(e, 0x50))->sub_00572880() && ((Node*)PTR(e, 0x50))->sub_005755D0()) {
+            ((Node*)(PTR(e, 0x50) + 0x2e8))->sub_00583A20(0, 0, 1);
+        }
+        ((Node*)e)->sub_004032C0(0);
+        char* ebp = PTR(e, 0x178);
+        if (PTR(ebp, 0xc) && PTR(PTR(ebp, 0xc), 0x10)) {
+            BYTE(PTR(PTR(ebp, 0xc), 0x10), 0x24) = 0;
+        }
+        if (PTR(ebp, 0xc)) {
+            register char* edi = PTR(PTR(ebp, 0xc), 0xc);
+            if (edi) {
+                BYTE(edi, 0x24) = 1;
+                char* ebx = PTR(ebp, 0x13c);
+                int r = sub_006DC230(DAT_0072f7a8, 0);
+                register unsigned m = ((Node*)ebx)->sub_00668780(r);
+                void** vt = *(void***)edi;
+                ((Node*)edi)->v7(m);
+            }
+        }
+        ((Node*)e)->sub_00402280(0);
+        ebp = PTR(ebp, 0xc);
+        if (ebp && PTR(ebp, 0x14)) {
+            BYTE(PTR(ebp, 0x14), 0x24) = 0;
+        }
+        sub_00463340((int)PTR(e, 0xac), 1);
+        sub_004635D0((int)PTR(e, 0xb0), 1);
+    }
+    char** pend = (char**)PTR(self, 0x158);
+    if (pend < (char**)PTR(self, 0x15c)) {
+        PTR(self, 0x158) = (char*)(pend + 1);
+        if (pend) *pend = arg;
+    }
+}
+
 // [TODO] 0x0043EFE0 sub_0043EFE0 (394 B)
 // ============================================================================
 // [VERIFIED] sub_0043F170 (0x0043F170, 99 B)
@@ -101926,7 +102043,103 @@ void Class_00451E80::sub_00451E80(unsigned short low, unsigned short high)
     }
 }
 
-// [TODO] 0x00451EF0 sub_00451EF0 (246 B)
+// ============================================================================
+// [VERIFIED] sub_00451EF0 = PathManager::PathManagerFlowClient::~PathManagerFlowClient (0x00451EF0, 246 B)
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the path handles, deletes the shared list, releases four cached objects and the path manager, then destroys the flow client.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00451EF0.cpp --va 0x00451EF0 --bin pc --match '??1PathManagerFlowClient@PathManager@@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00451EF0
+// what: Returns the path handles, deletes the shared list, releases four cached objects and the path manager, then destroys the flow client.
+// tool: Claude Opus 5.5 | OpenAI Codex GPT-6 (review and naming)
+
+class Object
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();            // drops a reference
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05(int handle);
+};
+
+template <class T> inline void Release(T*& p)
+{
+    if (p) {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+void __cdecl sub_006DC430(int heap, void* block);
+
+// A list of blocks on heap 11.
+class BlockList
+{
+public:
+    ~BlockList()
+    {
+        void* first = m_First;
+        m_Last = first;
+        if (first)
+            sub_006DC430(0xB, first);
+    }
+    int m_Field00;
+    void* m_First;                      // +0x04
+    void* m_Last;                       // +0x08
+};
+
+struct PathEntry                        // 40 bytes
+{
+    int m_Handle;
+    char m_pad04[0x24];
+};
+
+extern "C" PathEntry* DAT_007BF5FC;     // the paths
+extern "C" short DAT_007BF604;          // their count
+extern "C" Object* DAT_0080FC44[4];
+extern "C" Object* DAT_0080FC58;        // the path manager
+extern "C" BlockList* DAT_0080FC5C;
+
+inline PathEntry& GetPath(short i) { return DAT_007BF5FC[i]; }
+
+class FlowClient
+{
+public:
+    virtual ~FlowClient();              // 0x00436590
+};
+
+namespace PathManager {
+
+class PathManagerFlowClient : public FlowClient
+{
+public:
+    virtual ~PathManagerFlowClient();
+};
+
+PathManagerFlowClient::~PathManagerFlowClient()
+{
+    int count = DAT_007BF604;
+    for (int i = 0; i < count; i++) {
+        int handle = GetPath(i).m_Handle;
+        DAT_0080FC58->vfunc_05(handle);
+    }
+    delete DAT_0080FC5C;
+    DAT_0080FC5C = 0;
+    for (int j = 0; j < 4; j++) {
+        if (DAT_0080FC44[j]) {
+            Object* object = DAT_0080FC44[j];
+            DAT_0080FC44[j] = 0;
+            object->vfunc_01();
+        }
+    }
+    Release(DAT_0080FC58);
+}
+
+}
+
 // [TODO] 0x00451FF0 sub_00451FF0 (379 B)
 // ============================================================================
 // [VERIFIED] PathManager::PathManagerFlowClient::vfunc_00 (0x00452170, 30 B)
@@ -105264,7 +105477,59 @@ void Class_004581F0::sub_004581F0(int a1) {
     }
 }
 
-// [TODO] 0x00458210 sub_00458210 (200 B)
+// ============================================================================
+// [VERIFIED] sub_00458210 = renderer::Canvas::Canvas (0x00458210, 200 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Initializes default fields and colors, creates a viewport with unit bounds, enables its mode, and sets its value to zero and color to black.
+// ============================================================================
+// bin: pc
+// va: 0x00458210
+// what: Initializes default fields and colors, creates a viewport with unit bounds, enables its mode, and sets its value to zero and color to black.
+// tool: floor-recovery
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00458210.cpp --va 0x00458210 --bin pc --match '??0Root@@QAE@XZ'
+
+extern "C" void __cdecl sub_006DC520(void*);
+inline void __cdecl operator delete(void* p) { if (p) sub_006DC520(p); }
+void* __cdecl sub_0043CE00(unsigned int);
+__forceinline void* __cdecl operator new(unsigned int n) { return (void*)sub_0043CE00(n); }
+extern "C" void _ReadWriteBarrier();
+
+
+struct Class_0067E330 {
+ virtual void v0();
+ Class_0067E330();
+ void sub_0067E500(int,int,float,float);
+ void sub_0067E2F0(int);
+ char pad[0x1c];
+ int color;
+ char pad24[8];
+ int value;
+ char pad30[0x120];
+};
+extern "C" int DAT_007376E8;
+struct Root{
+ void* vt;
+ Class_0067E330* p;
+ int f8;
+ bool fc;char pad[3];
+ int f10,f14,f18;
+ float f1c,f20;
+ int f24;
+ Root();
+};
+Root::Root(){
+ vt=&DAT_007376E8;p=0;f8=0;fc=true;f10=0xff191919;f14=0;f18=0xff808080;
+ _ReadWriteBarrier();
+ f1c=100.0f;f20=1000.0f;f24=200;
+ p=new Class_0067E330;
+ p->v0();
+ p->sub_0067E500(0,0,1.0f,1.0f);
+ p->sub_0067E2F0(1);
+ p->value=0;
+ p->color=0xff000000;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004582E0 (0x004582E0, 13 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -111024,7 +111289,189 @@ shape->obj->Set(0);
 };
 void Target::sub_0045C590(){A();B();C();}
 
-// [TODO] 0x0045C800 sub_0045C800 (740 B)
+// ============================================================================
+// [VERIFIED] sub_0045C800 (0x0045C800, 740 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Draws eligible nodes from five scene lists with their matrices, wrapping three lists in distinct rendering passes.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0045C800.cpp --va 0x0045C800 --bin pc --match sub_0045C800@Self
+// bin: pc
+// what: Draws eligible nodes from five scene lists with their matrices, wrapping three lists in distinct rendering passes.
+// va: 0x0045C800
+// tool: gpt-6-luna
+// how: read
+
+struct Camera{};struct Data{char bytes[0x48];};
+struct Drawable{virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void draw();};
+struct Wrapper{Drawable*drawable;};
+struct Node{Node*next;int unknown;Data data;Wrapper*wrapper;};
+struct Pass{virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void begin1();
+virtual void end1();
+virtual void begin2();
+virtual void end2();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void begin3();
+virtual void end3();};
+struct Query{virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17();
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual void v24();
+virtual void v25();
+virtual void v26();
+virtual void v27();
+virtual void v28();
+virtual void v29();
+virtual void v30();
+virtual void v31();
+virtual void v32();
+virtual void v33();
+virtual void v34();
+virtual void v35();
+virtual void v36();
+virtual void v37();
+virtual void v38();
+virtual void v39();
+virtual void v40();
+virtual void v41();
+virtual void v42();
+virtual void v43();
+virtual void v44();
+virtual void v45();
+virtual void v46();
+virtual void v47();
+virtual void v48();
+virtual void v49();
+virtual void v50();
+virtual void v51();
+virtual void v52();
+virtual void v53();
+virtual void v54();
+virtual void v55();
+virtual void v56();
+virtual void v57();
+virtual void v58();
+virtual void v59();
+virtual void v60();
+virtual void v61();
+virtual void v62();
+virtual void v63();
+virtual void v64();
+virtual void v65();
+virtual void v66();
+virtual void v67();
+virtual void v68();
+virtual void v69();
+virtual void v70();
+virtual void v71();
+virtual void v72();
+virtual void v73();
+virtual void v74();
+virtual void v75();
+virtual void v76();
+virtual void v77();
+virtual void v78();
+virtual void v79();
+virtual void v80();
+virtual void v81();
+virtual void v82();
+virtual void v83();
+virtual void v84();
+virtual void v85();
+virtual void v86();
+virtual void v87();
+virtual void v88();
+virtual void v89();
+virtual void v90();
+virtual void v91();
+virtual void v92();
+virtual void v93();
+virtual void v94();
+virtual void v95();
+virtual void v96();
+virtual void v97();
+virtual void v98();
+virtual void v99();
+virtual Pass* query(int); };
+struct Device{virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+virtual void v10();
+virtual void v11();
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void begin(int);
+virtual void end(int);
+virtual void matrix(int,Data*);};
+struct Manager{void sub_0046B930(int);};struct Root{char pad[0x1c];Manager*manager;};
+extern "C" Root* DAT_008111D0;
+extern "C" Query* DAT_00831684;
+extern "C" Device** DAT_00831688;
+extern "C" Camera* sub_00461AD0();
+struct Scene{char pad[0xfc];Node*first;char p100[0x44];Node*second;char p148[8];Node*third;char p154[0x50];Node*fourth;char p1a8[0x5c];Node*fifth;};
+struct Self{char pad[0x30];Scene*scene;bool sub_0045B110(Camera*,Wrapper*,Data*);void sub_0045C070(int);void sub_0045C800(int);
+__forceinline void render(Camera*camera,Node*node){
+ Wrapper*wrapper=node->wrapper;Drawable*drawable=wrapper->drawable;Data*data=&node->data;
+ if(sub_0045B110(camera,wrapper,data)){
+ (*DAT_00831688)->begin(0);(*DAT_00831688)->matrix(0,data);drawable->draw();(*DAT_00831688)->end(0);
+ }
+}
+};
+void Self::sub_0045C800(int){
+ DAT_008111D0->manager->sub_0046B930(1);
+ {Camera*camera=sub_00461AD0();Node*node=scene->first;if(node){Pass*pass=DAT_00831684->query(0x10b);pass->begin1();do{render(camera,node);node=node->next;}while(node);pass->end1();}}
+ sub_0045C070(0);
+ {Camera*camera=sub_00461AD0();Node*node=scene->second;if(node){DAT_00831684->query(0x10b);do{render(camera,node);node=node->next;}while(node);}}
+ {Camera*camera=sub_00461AD0();Node*node=scene->third;if(node){Pass*pass=DAT_00831684->query(0x10b);pass->begin2();do{render(camera,node);node=node->next;}while(node);pass->end2();}}
+ {Camera*camera=sub_00461AD0();Node*node=scene->fourth;if(node){Pass*pass=DAT_00831684->query(0x10b);pass->begin3();do{render(camera,node);node=node->next;}while(node);pass->end3();}}
+ {Camera*camera=sub_00461AD0();Node*node=scene->fifth;if(node){DAT_00831684->query(0x10b);do{render(camera,node);node=node->next;}while(node);}}
+}
+
 // ============================================================================
 // [VERIFIED] sub_0045CAF0 (0x0045CAF0, 479 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -112988,7 +113435,55 @@ L_155:
     *(bool*)(r_edi + 12) = true;
 }
 
-// [TODO] 0x0045FE10 sub_0045FE10 (372 B)
+// ============================================================================
+// [VERIFIED] sub_0045FE10 (0x0045FE10, 372 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Routes values by kind to reference handlers, source lists with virtual calls, or a list of newly constructed objects.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0045FE10.cpp --va 0x0045FE10 --bin pc --match sub_0045FE10@Self
+// bin: pc
+// what: Routes values by kind to reference handlers, source lists with virtual calls, or a list of newly constructed objects.
+// va: 0x0045FE10
+// tool: floor-recovery
+// how: read
+
+extern "C" void sub_004147A0(void*,void*);
+extern "C" void* OperatorNew(unsigned);
+extern "C" void OperatorDelete(void*);
+struct Source {virtual void v0();int pad4;int f8;int getF8()const{return f8;}};
+struct Class_0043CE70 { static __forceinline void*operator new(unsigned n){return OperatorNew(n);} static void operator delete(void*); };
+struct Class_0045F750 : public Class_0043CE70 {
+ char d[140];
+ Class_0045F750(int,Source*);
+ 
+ 
+};
+template<class T>struct Array{
+ T**begin,**end,**cap;int pad;
+ void push(T*p){T**q=end;if(q<cap){end=q+1;if(q)*q=p;}}
+};
+struct Input{char p[12];int limit,count;Source**items;};
+struct Self{
+ Array<Source>a,b;Source*r20,*r24;char p28[32];Array<Class_0045F750>c;
+ void sub_0045FE10(void*,unsigned);
+};
+void Self::sub_0045FE10(void*value,unsigned kind){
+ switch(kind){
+ case 0: sub_004147A0(&r20,value);return;
+ case 1: sub_004147A0(&r24,value);return;
+ case 2: a.push((Source*)value);((Source*)value)->v0();return;
+ case 3: b.push((Source*)value);((Source*)value)->v0();return;
+ case 4:{
+  Input*input=(Input*)value;
+  for(int i=0;i<input->count;++i){
+   Source*source=i<input->limit?input->items[i]:0;
+   Class_0045F750*object=new Class_0045F750(source->getF8(),source);
+   c.push(object);
+  }
+ }
+ }
+}
+
 // [TODO] 0x0045FF90 sub_0045FF90 (412 B)
 // [TODO] 0x00460130 sub_00460130 (580 B)
 // ============================================================================
@@ -113357,7 +113852,70 @@ Class_00461860* Class_00461860::sub_00461860()
     return this;
 }
 
-// [TODO] 0x00461870 sub_00461870 (81 B)
+// ============================================================================
+// [VERIFIED] sub_00461870 (0x00461870, 81 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Retains the new renderable, releases the old one, copies a value, marks the renderable as held and increments two counters.
+// ============================================================================
+// verify: python portal/verify.py x --match '??0RenderableHandle@renderer@@'
+// renderer::RenderableHandle::RenderableHandle (PC 0x00461870, 81 bytes)
+// A handle constructor: holds a reference to the renderable (AddRef new, Release old),
+// marks it as held (bit 3 at +0x80) and bumps two global counters.
+// The counters are file-local statics (COMPILER_NOTES: an extern global's update holds the
+// member store back).
+
+static int DAT_008110A4;
+static int DAT_008110AC;
+
+struct Renderable
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    char m_pad04[0x60];
+    int m_Field64; // +0x64
+    char m_pad68[0x18];
+    unsigned char m_Flags80; // +0x80
+};
+
+template <class T>
+struct Ref
+{
+    Ref& operator=(T* p)
+    {
+        p->vfunc_00();
+        if (m_Ptr) {
+            m_Ptr->vfunc_01();
+        }
+        m_Ptr = p;
+        return *this;
+    }
+    T* operator->() const { return m_Ptr; }
+    T* m_Ptr;
+};
+
+namespace renderer {
+
+class RenderableHandle
+{
+public:
+    RenderableHandle(Renderable* r);
+    virtual void vfunc_00();
+    Ref<Renderable> m_Renderable; // +0x04
+    int m_Field08; // +0x08
+};
+
+RenderableHandle::RenderableHandle(Renderable* r)
+{
+    m_Renderable.m_Ptr = 0;
+    m_Field08 = r->m_Field64;
+    m_Renderable = r;
+    m_Renderable->m_Flags80 |= 8;
+    DAT_008110A4 += 1;
+    DAT_008110AC += 1;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_004618D0 (0x004618D0, 76 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -129828,7 +130386,38 @@ void InstanceRenderable::vfunc_10()
 
 }
 
-// [TODO] 0x00470820 sub_00470820 (217 B)
+// ============================================================================
+// [VERIFIED] sub_00470820 = renderer::OceanPrimitive::OceanPrimitive (0x00470820, 217 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Creates and retains a helper; when the first two inputs exist, retains all three inputs and forwards them through the helper.
+// ============================================================================
+// bin: pc
+// va: 0x00470820
+// what: Creates and retains a helper; when the first two inputs exist, retains all three inputs and forwards them through the helper.
+// tool: floor-recovery
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00470820.cpp --va 0x00470820 --bin pc --match '??0X@'
+
+struct I {virtual void add();virtual void release();};
+extern "C" char DAT_0073807C[];
+extern "C" void* OperatorNew(unsigned);
+inline void* operator new(unsigned n){return OperatorNew(n);}
+struct Class_00689AF0:I {char pad[0x40];Class_00689AF0();void sub_00689790(I*,I*,I*);};
+struct Class_00685F70_and_00685FB0:I {char data[0x34];Class_00685F70_and_00685FB0();~Class_00685F70_and_00685FB0();};
+struct Ref{Class_00689AF0*p;void set(Class_00689AF0*q){if(q)q->add();if(p)p->release();p=q;}};
+struct X:Class_00685F70_and_00685FB0{virtual void add();virtual void release();Ref ptr;I*a,*b,*c;X(I*,I*,I*);};
+X::X(I*x,I*y,I*z):Class_00685F70_and_00685FB0(){
+ ptr.p=0;a=0;b=0;c=0;
+ *(int*)((char*)this+0xc)=0x1b;
+ ptr.set(new Class_00689AF0);
+ if(x&&y){
+ a=x;x->add();
+ b=y;y->add();
+ c=z;z->add();
+ ptr.p->sub_00689790(x,y,z);
+ }
+}
+
 // ============================================================================
 // [VERIFIED] sub_00470900 = renderer::OceanPrimitive::~OceanPrimitive (0x00470900, 134 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -130419,7 +131008,40 @@ void sub_00470CD0_Obj::sub_00470CD0() {
     }
 }
 
-// [TODO] 0x00470D70 sub_00470D70 (198 B)
+// ============================================================================
+// [VERIFIED] sub_00470D70 = renderer::ParticleEffectRenderable::ParticleEffectRenderable (0x00470D70, 198 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Initializes mode 4, two indices to -1 and a unit vector, stores the reference and supplied flag, and caches the reference's flag bit 2.
+// ============================================================================
+// bin: pc
+// va: 0x00470D70
+// what: Initializes mode 4, two indices to -1 and a unit vector, stores the reference and supplied flag, and caches the reference's flag bit 2.
+// tool: floor-recovery
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00470D70.cpp --va 0x00470D70 --bin pc --match '??0Class_00470D70@@QAE@PAURef@@_N@Z'
+
+extern "C" char DAT_0073810C[];
+__forceinline int init(void*p){*(void*volatile*)p=DAT_0073810C;return -1;}
+struct Ref{virtual void v0();virtual void v1();unsigned char sub_0069CE30();};
+struct Class_00474930{virtual~Class_00474930();char pad4[0x50];int mode;char pad58[0x2c];};
+struct Class_00474BA0_and_00474930:Class_00474930{Class_00474BA0_and_00474930(int);__forceinline~Class_00474BA0_and_00474930(){}};
+struct Vec4{float x,y,z,w;Vec4(float a,float b,float c,float d):x(a),y(b),z(c),w(d){}};
+struct Class_00470D70:Class_00474BA0_and_00474930{
+ volatile int i84,i88;unsigned char flag8c;Vec4 vec;bool flagA0;Ref*refA4;
+ Class_00470D70(Ref*,bool);
+ virtual void v0();
+};
+Class_00470D70::Class_00470D70(Ref*p,bool flag):Class_00474BA0_and_00474930(0),i84(init(this)),i88(-1),vec(1,1,1,1){
+ flag8c=0;
+ flagA0=flag;
+ refA4=0;
+ mode=4;
+ if(p)p->v0();
+ if(refA4)refA4->v1();
+ refA4=p;
+ flag8c=p->sub_0069CE30();
+}
+
 // ============================================================================
 // [VERIFIED] sub_00470E40 = renderer::ParticleEffectRenderable::~ParticleEffectRenderable (0x00470E40, 125 B)
 // By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -133402,7 +134024,44 @@ bool Class_00474790::sub_00474790(unsigned int n, int value)
 }
 
 // [TODO] 0x004747F0 sub_004747F0 (308 B)
-// [TODO] 0x00474930 sub_00474930 (244 B)
+// ============================================================================
+// [VERIFIED] sub_00474930 = renderer::Renderable::~Renderable (0x00474930, 244 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Calls each list entry with the second held object when present, releases both held objects, and destroys the list and its references.
+// ============================================================================
+// bin: pc
+// va: 0x00474930
+// what: Calls each list entry with the second held object when present, releases both held objects, and destroys the list and its references.
+// tool: floor-recovery
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00474930.cpp --va 0x00474930 --bin pc --match '??1sub_00474930@@UAE@XZ'
+
+extern "C" void OperatorDelete(void*);
+struct Obj{virtual void v0();virtual void v1();virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();virtual void v23(Obj*);};
+struct Ref{char data[36];Obj*sub_006E9820();void sub_00458CC0();};
+struct Elem{char pad[12];Ref ref;};
+struct Class_004746C0{Elem*begin;Elem*volatile end;Elem*capacity;unsigned size()const{return end-begin;} Elem& operator[](unsigned i){return begin[i];} ~Class_004746C0(){if(begin){Elem*p=begin;Elem*last=end;for(;p!=last;++p)p->ref.sub_00458CC0();unsigned raw=(unsigned)begin;OperatorDelete((void*)raw);}}};
+struct Class_0043D6E0 {
+ virtual ~Class_0043D6E0();
+ char pad[8];Obj*p0c;Obj*p10;char pad14[0x44];
+};
+struct sub_00474930:Class_0043D6E0{
+ Class_004746C0 vec;volatile int state;
+ ~sub_00474930();
+};
+sub_00474930::~sub_00474930(){
+ state=-1;
+ int n=vec.size();
+ if(p10&&n>0){
+  for(int i=0;i<n;++i){
+   Obj*p=vec[i].ref.sub_006E9820();
+   p->v23(p10);
+  }
+ }
+ if(p0c){p0c->v1();p0c=0;}
+ if(p10){p10->v1();p10=0;}
+}
+
 // ============================================================================
 // [VERIFIED] sub_00474A30 (0x00474A30, 102 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -136391,7 +137050,85 @@ extern "C" bool __fastcall sub_00477E10(char* value, int unused)
 }
 
 // [TODO] 0x00477E60 sub_00477E60 (524 B)
-// [TODO] 0x00478070 renderer::StatePropRenderable::vfunc_09 (225 B)
+// ============================================================================
+// [VERIFIED] renderer::StatePropRenderable::vfunc_09 (0x00478070, 225 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Forwards an input value to list objects under the first entry's flags, calls follow-up methods, and optionally updates its retained reference.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00478070.cpp --va 0x00478070 --bin pc --match sub_00478070@Class_00478070
+// bin: pc
+// what: Forwards an input value to list objects under the first entry's flags, calls follow-up methods, and optionally updates its retained reference.
+// va: 0x00478070
+// tool: floor-recovery
+// how: read
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08(int, int);
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    void sub_0043C710(int);
+    void sub_0043C730();
+};
+
+extern "C" char DAT_0070D338[];
+struct Class_0043C730 {int value; void sub_0043C710(int); void sub_0043C730(); Class_0043C730(int n){sub_0043C710(n);} ~Class_0043C730(){sub_0043C730();}};
+
+class Class_00478070
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    void sub_00478070(int a1);
+    Object* sub_00473FC0(int);
+    void sub_00473CC0();
+    int sub_00473FE0();
+    char m_pad04[0x84];
+    bool sub_00477E10();
+    bool m_Field88; // +0x88
+    char m_pad89[0x7];
+    bool m_Field90; // +0x90
+};
+
+void Class_00478070::sub_00478070(int a1){
+ if(m_Field88){
+  Object*p=sub_00473FC0(0);
+  if(sub_00477E10()){
+   {Class_0043C730 lock(8);p->vfunc_08(*(int*)(a1+8),0);}
+   vfunc_14();
+   int count=sub_00473FE0();
+   for(int i=1;i<count;++i){Object*q=sub_00473FC0(i);if(q)q->vfunc_08(*(int*)(a1+8),0);}
+   p->vfunc_14();
+  }
+ }
+ if(m_Field90)sub_00473CC0();
+}
+
 // ============================================================================
 // [VERIFIED] sub_00478160 (0x00478160, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -136543,7 +137280,29 @@ void Class_00478430::sub_00478430(int a1) {
     }
 }
 
-// [TODO] 0x00478490 sub_00478490 (170 B)
+// ============================================================================
+// [VERIFIED] sub_00478490 = renderer::TraceFireRenderable::TraceFireRenderable (0x00478490, 170 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets the field at offset 0x54 to 2, allocates the requested number of entries, and initializes each entry's float to 1 and integer to 0.
+// ============================================================================
+// bin: pc
+// va: 0x00478490
+// what: Sets the field at offset 0x54 to 2, allocates the requested number of entries, and initializes each entry's float to 1 and integer to 0.
+// tool: floor-recovery
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00478490.cpp --va 0x00478490 --bin pc --match Class_00478490
+
+extern "C" void* __cdecl OperatorNew(unsigned) throw(...);
+struct Class_00474BA0_and_00474930 {Class_00474BA0_and_00474930(int);~Class_00474BA0_and_00474930();virtual void v0();char pad[0x80];};
+struct Entry {float f;char p[0x44];int n;};
+struct Class_00478490:Class_00474BA0_and_00474930 {Class_00478490(int);virtual void v0();Entry*arr;int count;};
+Class_00478490::Class_00478490(int n):Class_00474BA0_and_00474930(0),arr(0){
+ *(int*)((char*)this+0x54)=2;
+ count=n;
+ arr=(Entry*)OperatorNew(n*sizeof(Entry));
+ for(int i=0;i<count;++i){arr[i].f=1.0f;arr[i].n=0;}
+}
+
 // ============================================================================
 // [VERIFIED] renderer::TraceFireRenderable::vfunc_03 (0x00478540, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -178579,7 +179338,36 @@ void Class_0049D780::sub_0049D780(int a1, int a2, int a3, const Vector_0049D780*
     }
 }
 
-// [TODO] 0x0049D810 sub_0049D810 (197 B)
+// ============================================================================
+// [VERIFIED] sub_0049D810 (0x0049D810, 197 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns 1 if the timer check succeeds, its value is within the cached limit, and squared distance is below the threshold; otherwise returns 0.
+// ============================================================================
+// bin: pc
+// va: 0x0049D810
+// what: Returns 1 if the timer check succeeds, its value is within the cached limit, and squared distance is below the threshold; otherwise returns 0.
+// tool: floor-recovery
+// how: read
+
+int __cdecl sub_00535FE0();
+extern "C" float DAT_007495F0;
+struct V {float x,y,z;};
+struct Timer {bool sub_00401260();int sub_00401240();};
+struct Self {char pad[12];V pos;char p18[100];Timer timer;int sub_0049D810(const V*);};
+int Self::sub_0049D810(const V*v){
+ static int limit=sub_00535FE0();
+ if(timer.sub_00401260()){
+  if(timer.sub_00401240()>limit)return 0;
+  V d;
+  d.x=v->x-pos.x;d.y=v->y-pos.y;d.z=v->z-pos.z;
+  float sum=d.z*d.z;
+  sum+=d.x*d.x;
+  sum+=d.y*d.y;
+  if(sum<DAT_007495F0)return 1;
+ }
+ return 0;
+}
+
 // [TODO] 0x0049D8E0 sub_0049D8E0 (1676 B)
 // ============================================================================
 // [VERIFIED] sub_0049DF70 (0x0049DF70, 30 B)
@@ -203804,7 +204592,28 @@ void operator delete(void*,void*);
 struct Obj {void sub_004BA700(int);Obj(int a){sub_004BA700(a);}};
 void sub_004BAA80(void* p,int a) {new(p) Obj(a);}
 
-// [TODO] 0x004BAAD0 sub_004BAAD0 (120 B)
+// ============================================================================
+// [VERIFIED] sub_004BAAD0 (0x004BAAD0, 120 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Copy constructs an object at the destination, copying base state, sixteen integers, two additional integers, and three bytes.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004BAAD0.cpp --va 0x004BAAD0 --bin pc --match sub_004BAAD0
+// bin: pc
+// what: Copy constructs an object at the destination, copying base state, sixteen integers, two additional integers, and three bytes.
+// va: 0x004BAAD0
+// tool: floor-recovery
+// how: read
+
+extern "C" void* memcpy(void*,const void*,unsigned);
+struct Obj{
+ char base[0x10];int data[16];int a,b;char x,y,z;
+ void sub_004BA5D0(Obj*);
+ Obj(const Obj&r){sub_004BA5D0((Obj*)&r);memcpy(data,r.data,64);a=r.a;b=r.b;x=r.x;y=r.y;z=r.z;}
+ static void*operator new(unsigned,void*p){return p;}
+ static void operator delete(void*,void*);
+};
+void sub_004BAAD0(Obj*dest,Obj*src){new(dest)Obj(*src);}
+
 // ============================================================================
 // [VERIFIED] sub_004BAB50 (0x004BAB50, 52 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -204077,7 +204886,26 @@ struct O:B{int value;O(const O&o):B(o),value(o.value){}};
 void sub_004BB270(O*p,const O*o){new(p)O(*o);}
 
 // [TODO] 0x004BB2C0 sub_004BB2C0 (346 B)
-// [TODO] 0x004BB420 sub_004BB420 (206 B)
+// ============================================================================
+// [VERIFIED] sub_004BB420 = VarietySlotManager::VarietySlotManager (0x004BB420, 206 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the virtual table and initializes three empty buffers with allocated capacities of 24, 276 and 800 bytes.
+// ============================================================================
+// bin: pc
+// va: 0x004BB420
+// what: Sets the virtual table and initializes three empty buffers with allocated capacities of 24, 276 and 800 bytes.
+// tool: floor-recovery
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004BB420.cpp --va 0x004BB420 --bin pc --match '??0Root@@'
+
+extern "C" char DAT_0073BFCC[];
+extern "C" void* __cdecl sub_006DC390(int,unsigned) throw(...);
+struct Class_00436590{void*vt;Class_00436590(){}~Class_00436590();};
+struct Class_004BB1B0{char*data,*end,*cap;int pad;Class_004BB1B0(unsigned n){data=(char*)sub_006DC390(15,n);if(data){end=data;cap=data+n;}else{end=0;cap=0;}}~Class_004BB1B0();};
+struct Class_004BB1F0{char*data,*end,*cap;int pad;Class_004BB1F0(unsigned n){data=(char*)sub_006DC390(15,n);if(data){end=data;cap=data+n;}else{end=0;cap=0;}}~Class_004BB1F0();};
+struct Root:Class_00436590{Class_004BB1B0 a;Class_004BB1F0 b,c;Root();};
+Root::Root():a((vt=DAT_0073BFCC,24)),b(276),c(800){}
+
 // ============================================================================
 // [VERIFIED] sub_004BB4F0 = VarietySlotManager::~VarietySlotManager (0x004BB4F0, 305 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -230348,7 +231176,103 @@ float Class_004D2230::sub_004D2230() {
 }
 
 // [TODO] 0x004D2280 sub_004D2280 (173 B)
-// [TODO] 0x004D2330 sub_004D2330 (386 B)
+// ============================================================================
+// [VERIFIED] sub_004D2330 (0x004D2330, 386 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores an identified entry with an optional indexed transform, updates a linked vehicle's state, and refreshes the six referenced objects.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004D2330.cpp --va 0x004D2330 --bin pc --match sub_004D2330@Self
+// bin: pc
+// what: Stores an identified entry with an optional indexed transform, updates a linked vehicle's state, and refreshes the six referenced objects.
+// va: 0x004D2330
+// tool: floor-recovery
+// how: read
+
+struct Vec3 { float x, y, z; };
+struct Matrix {
+    unsigned d[16];
+    void sub_006614D0(const Matrix&, const Matrix&);
+};
+extern "C" Matrix DAT_007F1BF0;
+
+struct Class_005E1BB0 { ~Class_005E1BB0(); };
+
+struct Class_00409180_and_005E1BB0 : Class_005E1BB0 {
+    int m00;
+    int m04;
+    Matrix m08;
+    bool m48;
+    Class_00409180_and_005E1BB0();
+    void sub_00409CF0(int);
+    void sub_004C0380(int);
+    void sub_00409130(const Matrix&);
+    void sub_00408DA0(const Class_00409180_and_005E1BB0&);
+    void sub_00408F20(void*, Matrix*);
+};
+
+struct Anim {
+    int sub_004CCEC0(int, int);
+    void sub_004CCF10(int, Matrix*);
+};
+struct B { Anim* a; };
+struct A { B* b; };
+
+struct Iface {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(int); virtual void v7();
+    virtual void v8(); virtual void v9(int);
+};
+
+extern "C" Iface* __cdecl sub_00462B30(void*);
+extern "C" void __cdecl sub_004091C0(Vec3*, Vec3*, Matrix*);
+
+struct Self {
+    char pad0[0xc];
+    A* m0C;
+    char pad10[4];
+    void* m14;
+    char pad18[0x34 - 0x18];
+    Matrix m34;
+    char pad74[0x2ac - 0x74];
+    Class_00409180_and_005E1BB0 m2AC[6];
+
+    int FindIndex(int name) {
+        int r = -1;
+        if (m0C && m0C->b && m0C->b->a)
+            r = m0C->b->a->sub_004CCEC0(name, 1);
+        return r;
+    }
+    void sub_004D2330(int a1, int a2, Vec3* pos, Vec3* dir);
+};
+
+void Self::sub_004D2330(int a1, int a2, Vec3* pos, Vec3* dir)
+{
+    Class_00409180_and_005E1BB0 e;
+    e.sub_00409CF0(a1);
+    int idx = 0;
+    if (a2) idx = FindIndex(a2);
+    e.sub_004C0380(idx);
+    if (idx >= 0) {
+        static Matrix m = DAT_007F1BF0;
+        sub_004091C0(pos, dir, &m);
+        static Matrix m2 = DAT_007F1BF0;
+        if (m0C && m0C->b && m0C->b->a) {
+            m0C->b->a->sub_004CCF10(idx, &m2);
+            m.sub_006614D0(m, m2);
+        }
+        e.sub_00409130(m);
+    }
+    m2AC->sub_00408DA0(e);
+    if (m14) {
+        Iface* o = sub_00462B30(m14);
+        if (o) {
+            o->v9(1);
+            o->v6(0);
+        }
+    }
+    m2AC->sub_00408F20(0, &m34);
+}
+
 // ============================================================================
 // [VERIFIED] sub_004D24C0 (0x004D24C0, 90 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -234971,7 +235895,95 @@ void Class_004DBCC0::sub_004DBCC0(int unused)
     ((Class_00473D40*)q)->sub_00473D40(((Class_004DA940*)w4)->sub_004DA940());
 }
 
-// [TODO] 0x004DBD50 sub_004DBD50 (194 B)
+// ============================================================================
+// [VERIFIED] sub_004DBD50 = VehicleZoneControlBehaviour::~VehicleZoneControlBehaviour (0x004DBD50, 194 B)
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Frees the vehicle zone controller buffer, deletes its three owned objects, clears their pointers and destroys the embedded member.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004DBD50.cpp --va 0x004DBD50 --bin pc --match '??1VehicleZoneControlBehaviour@@'
+// bin: pc
+// va: 0x004DBD50
+// what: Frees the vehicle zone controller buffer, deletes its three owned objects, clears their pointers and destroys the embedded member.
+// tool: Claude Opus 5.5 | OpenAI Codex GPT-6 (review and naming)
+
+void __cdecl sub_004D07C0();
+
+class Class_004DE490
+{
+public:
+    ~Class_004DE490();
+    char m_pad00[0x4];
+};
+
+class Class_004DEE20
+{
+public:
+    ~Class_004DEE20();
+    char m_pad00[0x4];
+};
+
+class Class_004DE970
+{
+public:
+    ~Class_004DE970();
+    char m_pad00[0x4];
+};
+
+// The member at +0x84: its destructor is written in the class (the frame calls the compiler's copy, 0x004DA2E0).
+class Class_004DA2E0
+{
+public:
+    ~Class_004DA2E0() {}
+    Class_004DE970 m_Field00;
+};
+
+class IFlappingJointListener
+{
+public:
+    virtual void vfunc_00();
+};
+
+class IDamageListener
+{
+public:
+    virtual void vfunc_00();
+};
+
+class VehicleZoneControlBehaviour : public IFlappingJointListener, public IDamageListener
+{
+public:
+    virtual void vfunc_00();
+    virtual ~VehicleZoneControlBehaviour();
+    char m_pad08[0x2C];
+    Class_004DE490* m_Field34;          // +0x34
+    char* m_Field38;                    // +0x38
+    Class_004DEE20* m_Field3C;          // +0x3C
+    Class_004DEE20* m_Field40;          // +0x40
+    char m_pad44[0x40];
+    Class_004DA2E0 m_Field84;           // +0x84
+};
+
+VehicleZoneControlBehaviour::~VehicleZoneControlBehaviour()
+{
+    if (m_Field38) {
+        delete m_Field38;
+        m_Field38 = 0;
+    }
+    if (m_Field34) {
+        sub_004D07C0();
+        delete m_Field34;
+        m_Field34 = 0;
+    }
+    if (m_Field3C) {
+        delete m_Field3C;
+        m_Field3C = 0;
+    }
+    if (m_Field40) {
+        delete m_Field40;
+        m_Field40 = 0;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_004DBE20 (0x004DBE20, 275 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -256064,7 +257076,142 @@ void Class_004F1980::sub_004F1980() {
     }
 }
 
-// [TODO] 0x004F1A90 sub_004F1A90 (364 B)
+// ============================================================================
+// [VERIFIED] sub_004F1A90 (0x004F1A90, 364 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Dispatches the current save state to its handler, validating slot indices and honoring blocking dialog and operation flags.
+// ============================================================================
+// bin: pc
+// va: 0x004F1A90
+// what: Dispatches the current save state to its handler, validating slot indices and honoring blocking dialog and operation flags.
+// tool: gpt-6-astra
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004F1A90.cpp --va 0x004F1A90 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_004F1A90
+
+// unit: same source as xb 0x0022C550 (sub_0022C550): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// sub_004F1A90 (0x0022C550, 370 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_00484FE0();
+    void sub_00485020(int);
+    void sub_00486400(int);
+    void sub_004873D0(int);
+    char pad_00[0x3c]; // +0x00
+    int m_Field3C;     // +0x3C
+};
+
+struct Unk_004F1A90
+{
+    char pad_00[0x60]; // +0x00
+    int field_60;      // +0x60
+};
+
+extern "C" char DAT_0073D778[];
+extern "C" char DAT_0073D78C[];
+extern "C" bool DAT_00822C14;
+extern "C" void __cdecl sub_00491A70(int, int);
+extern "C" void __cdecl sub_004F1590(void);
+
+class Class_004F1A90
+{
+public:
+    void sub_004F1A90(int a1);
+    __declspec(noinline) bool sub_004F0D50(int);
+    void sub_004F0E20();
+    void sub_004F1090();
+    void sub_004F1130();
+    void sub_004F1890();
+    void sub_004F1980();
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    bool m_Field0C; // +0x0C
+    char m_pad0D[0x3];
+    int m_Field10; // +0x10
+    char m_pad14[0x18];
+    int m_Field2C; // +0x2C
+    char m_pad30[0x1];
+    bool m_Field31; // +0x31
+};
+
+bool Class_004F1A90::sub_004F0D50(int n){if(n>=0&&n<=4)return true;return false;}
+
+void Class_004F1A90::sub_004F1A90(int a1)
+{
+    bool valid;
+
+    Unk_004F1A90* ptr = (Unk_004F1A90*)m_Field2C;
+    if (!ptr)
+        return;
+    if (ptr->field_60 & 8)
+        return;
+    if (m_Field31)
+        return;
+    sub_004F1590();
+    Object* obj = (Object*)m_Field00;
+    if (obj->m_Field3C)
+        return;
+    switch (m_Field10) {
+    case 3:
+        obj->sub_00484FE0();
+        return;
+    case 4:
+        obj->sub_004873D0(1);
+        return;
+    case 5:
+        m_Field0C = true;
+        return;
+    case 6:
+        valid = sub_004F0D50(m_Field04);
+        m_Field0C = valid;
+        if (!valid)
+            return;
+        obj->sub_00485020(m_Field04);
+        return;
+    case 8:
+        obj->sub_00486400(0);
+        return;
+    case 9:
+        if (!m_Field0C)
+            return;
+        valid = sub_004F0D50(m_Field04);
+        m_Field0C = valid;
+        if (!valid)
+            return;
+        if (DAT_00822C14)
+            return;
+        sub_00491A70((int)DAT_0073D78C, m_Field04);
+        return;
+    case 10:
+        valid = sub_004F0D50(m_Field08);
+        m_Field0C = valid;
+        if (!valid)
+            return;
+        sub_00491A70((int)DAT_0073D778, m_Field08);
+        return;
+    case 7:
+        sub_004F1130();
+        return;
+    case 12:
+        sub_004F1890();
+        return;
+    case 13:
+        sub_004F1980();
+        return;
+    case 14:
+        sub_004F1090();
+        return;
+    case 15:
+        sub_004F0E20();
+        return;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_004F1C00 (0x004F1C00, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -260190,7 +261337,74 @@ extern "C" void __cdecl sub_004F41A0(int a, int b, Src* p) {
 }
 
 // [TODO] 0x004F4200 sub_004F4200 (485 B)
-// [TODO] 0x004F43F0 sub_004F43F0 (201 B)
+// ============================================================================
+// [VERIFIED] sub_004F43F0 = PresentationManager::~PresentationManager (0x004F43F0, 201 B)
+// By: xRostro | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Deletes the four objects held by the presentation manager, clears their slots, frees the three lists and destroys the flow client.
+// ============================================================================
+// verify: python portal/verify.py x --match '??1PresentationManager@@'
+// PresentationManager::~PresentationManager (PC 0x004F43F0, 201 bytes)
+// Exception frame: FlowClient base (state 0), three arrays at +0x14/+0x24/+0x34 (states 1-3).
+
+void __cdecl sub_006DC430(int heap, void* block);      // the allocator's free
+
+// The engine's dynamic array with the front-end heap (7), named for its destructor's address.
+class Class_005A2DD0
+{
+public:
+    ~Class_005A2DD0()
+    {
+        m_End = m_Begin;
+        if (m_Begin)
+            sub_006DC430(7, m_Begin);
+    }
+    int* m_Begin;
+    int* m_End;
+    int* m_Capacity;
+    int m_Field0C;
+};
+
+class Class_00436590          // FlowClient, named for its destructor's address
+{
+public:
+    Class_00436590() {}
+    virtual ~Class_00436590();
+};
+
+class SubscriberInterface
+{
+public:
+    virtual void vfunc_00();
+};
+
+class Presentation
+{
+public:
+    virtual ~Presentation();
+};
+
+class PresentationManager : public Class_00436590, public SubscriberInterface
+{
+public:
+    virtual ~PresentationManager();
+    char m_pad08[0xC];
+    Class_005A2DD0 m_Field14; // +0x14
+    Class_005A2DD0 m_Field24; // +0x24
+    Class_005A2DD0 m_Field34; // +0x34
+    char m_pad44[0x8];
+    Presentation* m_Presentations[4]; // +0x4C
+};
+
+PresentationManager::~PresentationManager()
+{
+    for (int i = 0; i < 4; i++) {
+        if (m_Presentations[i]) {
+            delete m_Presentations[i];
+            m_Presentations[i] = 0;
+        }
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_004F44C0 (0x004F44C0, 182 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -265648,7 +266862,35 @@ AIActionTreeCreatingTask* AIActionTreeCreatingTask::vfunc_01(int a1)
     return this;
 }
 
-// [TODO] 0x004F8770 sub_004F8770 (167 B)
+// ============================================================================
+// [VERIFIED] sub_004F8770 = AIActionTreeCreatingTask::~AIActionTreeCreatingTask (0x004F8770, 167 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Destroys the contained helper objects and base classes, resetting the two embedded view tables during cleanup.
+// ============================================================================
+// bin: pc
+// va: 0x004F8770
+// what: Destroys the contained helper objects and base classes, resetting the two embedded view tables during cleanup.
+// tool: floor-recovery
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_004F8770.cpp --va 0x004F8770 --bin pc --match '??1Root@@'
+
+extern "C" void* DAT_0073E800[];
+struct View{void**vtable;};
+struct Adjust{
+ int x;View v;char pad[0x54];
+ ~Adjust(){View*p=this?&v:0;p->vtable=DAT_0073E800;}
+};
+struct Class_00445550{char pad[0x38];void sub_00445550(); ~Class_00445550() { sub_00445550(); }};
+struct Class_004F8590{char pad[0x24];~Class_004F8590();};
+struct Class_0052C290{char pad[4];~Class_0052C290();};
+struct Class_00529090{char pad[0x30];void sub_00529090(); ~Class_00529090() { sub_00529090(); }};
+struct Mid:Class_00445550 {Class_004F8590 a;__forceinline ~Mid(){}};
+struct Root:Mid{
+ Class_0052C290 b;Adjust c;Class_00529090 d;Adjust e;Class_00529090 f;
+ ~Root();
+};
+Root::~Root(){}
+
 // ============================================================================
 // [VERIFIED] PedestriansSmartCollection::vfunc_01 (0x004F8820, 19 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -266287,7 +267529,35 @@ int CheckOutToeToHead::vfunc_07()
     return 0;
 }
 
-// [TODO] 0x004F8CA0 CheckOutToeToHead::vfunc_09 (185 B)
+// ============================================================================
+// [VERIFIED] CheckOutToeToHead::vfunc_09 (0x004F8CA0, 185 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns 1 when the direction check passes and the target test returns a value other than 1, otherwise returns 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004F8CA0.cpp --va 0x004F8CA0 --bin pc --match sub_004F8CA0@Self
+// bin: pc
+// what: Returns 1 when the direction check passes and the target test returns a value other than 1, otherwise returns 0.
+// va: 0x004F8CA0
+// tool: floor-recovery
+// how: read
+
+extern "C" void _ReadWriteBarrier();
+void __cdecl sub_0050F090(float*,float);
+extern "C" bool __cdecl sub_0050EE50(void*,void*,float,int);
+struct Value{float x;Value(){sub_0050F090(&x,0.87266463f);}};
+struct Temp{char data[24];void sub_004014A0(void*);};
+struct Arg{int sub_00572FE0(void*);};
+struct Self{int pad;char*p;int sub_004F8CA0(Arg*,void*);};
+int Self::sub_004F8CA0(Arg*a1,void*a2){
+ static Value v;
+ Temp t;t.sub_004014A0(p);
+ if(sub_0050EE50(&t,a2,v.x,0)){
+  char* q=p; _ReadWriteBarrier();
+  if(a1->sub_00572FE0(q+100)!=1)return 1;
+ }
+ return 0;
+}
+
 // [TODO] 0x004F8D60 GlanceAtVehicle::vfunc_09 (432 B)
 // ============================================================================
 // [VERIFIED] GlanceAtOvertakingPed::vfunc_03 (0x004F8F10, 32 B)
@@ -276289,7 +277559,47 @@ int Class_0050C7C0::sub_0050C7C0()
     return 0;
 }
 
-// [TODO] 0x0050C7E0 sub_0050C7E0 (211 B)
+// ============================================================================
+// [VERIFIED] sub_0050C7E0 = AIStimulusTable::~AIStimulusTable (0x0050C7E0, 211 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Deletes all list entries, frees two auxiliary buffers and vector storage, and destroys the list and base object.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0050C7E0.cpp --va 0x0050C7E0 --bin pc --match sub_0050C7E0
+// bin: pc
+// what: Deletes all list entries, frees two auxiliary buffers and vector storage, and destroys the list and base object.
+// va: 0x0050C7E0
+// tool: floor-recovery
+// how: read
+
+extern "C" { extern char DAT_0073F07C[]; void OperatorDelete(void*); }
+struct Class_00445550 {char p[0x20]; void sub_00445550(); __forceinline ~Class_00445550(){sub_00445550();}};
+struct Class_004C03D0 {void sub_004C03D0(); __forceinline ~Class_004C03D0(){sub_004C03D0();}};
+struct List:Class_004C03D0 {
+ void** start; int x; short count; char rest[6];
+ void sub_004C03E0(void*);
+ void sub_004C0290();
+ __forceinline ~List(){sub_004C0290();}
+};
+struct Vector {
+ void* data; int x; short a,b,c,d;
+ __forceinline ~Vector(){void* v=data; OperatorDelete(v); data=0; a=0; b=0; d=0;}
+};
+struct sub_0050C7E0:Class_00445550 { List list; Vector vec; void* p40; void* p44; ~sub_0050C7E0(); };
+sub_0050C7E0::~sub_0050C7E0() {
+ *(void* volatile*)this=DAT_0073F07C;
+ short n=*(volatile short*)&list.count;
+ if(n>0) {
+  do {
+   void* p=*list.start;
+   list.sub_004C03E0(p);
+   OperatorDelete(p);
+  } while(list.count>0);
+ }
+ void* q=p40;
+ OperatorDelete(q);
+ if(p44) OperatorDelete(p44);
+}
+
 // ============================================================================
 // [VERIFIED] AIStimulusTable::vfunc_00 (0x0050C8C0, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -278048,7 +279358,39 @@ void Class_0050E0F0::sub_0050E0F0() {
     ((Object *)sub_0050D6C0())->sub_004F9C80(1);
 }
 
-// [TODO] 0x0050E130 AITask_ChallengeTony::vfunc_40 (253 B)
+// ============================================================================
+// [VERIFIED] AITask_ChallengeTony::vfunc_40 (0x0050E130, 253 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns a configured integer when the shared object's slot 25 value is zero and its distance is within strict bounds, otherwise returns 0.
+// ============================================================================
+// bin: pc
+// va: 0x0050E130
+// what: Returns a configured integer when the shared object's slot 25 value is zero and its distance is within strict bounds, otherwise returns 0.
+// tool: floor-recovery
+// how: read
+
+struct Vec3{float x,y,z;};
+struct Other{char pad[0x64];Vec3 pos;unsigned sub_005723B0(int);int sub_005723F0(int);};
+extern "C" Other* DAT_00825A78;
+extern "C" Other* __cdecl sub_00443A00(int);
+extern "C" float __cdecl sub_004BF9A0(Vec3,Vec3);
+extern "C" int __cdecl sub_004920B0(const char*,int) throw(...);
+extern "C" char DAT_0073F2C8[];
+extern "C" float DAT_00746164,DAT_00763FFC;
+struct Obj{char pad[0x20];int id;int sub_0050E130();};
+int Obj::sub_0050E130(){
+ Other* other=sub_00443A00(id);
+ Other* p=DAT_00825A78;
+ if(p){
+  float distance=sub_004BF9A0(other->pos,p->pos);
+  if(p->sub_005723B0(p->sub_005723F0(25))<=0u && distance<DAT_00746164 &&distance>DAT_00763FFC){
+   static int result=sub_004920B0(DAT_0073F2C8,0);
+   return result;
+  }
+ }
+ return 0;
+}
+
 // [TODO] 0x0050E230 AITask_ChallengeTony::vfunc_41 (618 B)
 // ============================================================================
 // [VERIFIED] sub_0050E4A0 = AITask_ChallengeTony::AITask_ChallengeTony (0x0050E4A0, 40 B)
@@ -280675,7 +282017,88 @@ void* AITask_FleeWhenOutGunned::vfunc_00()
     return DAT_008245B0;
 }
 
-// [TODO] 0x0050FF00 sub_0050FF00 (249 B)
+// ============================================================================
+// [VERIFIED] sub_0050FF00 = AITask_FleeFromExplodingCar::AITask_FleeFromExplodingCar (0x0050FF00, 249 B)
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets up the task for fleeing an exploding car, connects two helpers, clears state and flags, and initializes a timing field.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0050FF00.cpp --va 0x0050FF00 --bin pc --match '??0AITask_FleeFromExplodingCar@@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0050FF00
+// what: Sets up the task for fleeing an exploding car, connects two helpers, clears state and flags, and initializes a timing field.
+// tool: Claude Opus 5.5 (swarm2 T1 census starter, cleaned) | OpenAI Codex GPT-6 (review and naming)
+
+// Note: it has a C++ exception frame for 3 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct FieldB8
+{
+    void sub_004BF590(int);
+};
+
+class Class_005290F0_and_004F7B50
+{
+public:
+    Class_005290F0_and_004F7B50(int, int, int);
+    ~Class_005290F0_and_004F7B50();
+    char m_pad00[0x1];
+};
+
+class Class_005293F0_and_00513730
+{
+public:
+    Class_005293F0_and_00513730(int);
+    ~Class_005293F0_and_00513730();
+    char m_pad00[0x1];
+};
+
+extern "C" float DAT_007644EC;
+float __cdecl sub_004C10F0(void);
+
+class Class_0050F440_and_004F85F0
+{
+public:
+    Class_0050F440_and_004F85F0(int, int);
+    ~Class_0050F440_and_004F85F0();
+    virtual void vfunc_00();
+};
+
+class AITask_FleeFromExplodingCar : public Class_0050F440_and_004F85F0
+{
+public:
+    AITask_FleeFromExplodingCar(int a1, int a2);
+    char m_pad04[0x48];
+    Class_005293F0_and_00513730 m_Field4C; // +0x4C
+    char m_pad4D[0x5B];
+    Class_005290F0_and_004F7B50 m_FieldA8; // +0xA8
+    char m_padA9[0xF];
+    FieldB8 m_FieldB8; // +0xB8
+    char m_padB9[0x3];
+    int m_FieldBC; // +0xBC
+    int m_FieldC0; // +0xC0
+    int m_FieldC4; // +0xC4
+    int m_FieldC8; // +0xC8
+    int m_FieldCC; // +0xCC
+    int m_FieldD0; // +0xD0
+    int m_FieldD4; // +0xD4
+    bool m_FieldD8; // +0xD8
+    bool m_FieldD9; // +0xD9
+};
+
+AITask_FleeFromExplodingCar::AITask_FleeFromExplodingCar(int a1, int a2)
+    : Class_0050F440_and_004F85F0(a1, a2), m_Field4C((int)this), m_FieldA8(27, (int)this, (int)(&m_Field4C))
+{
+    m_FieldB8.sub_004BF590(0);
+    m_FieldBC = 0;
+    m_FieldC0 = 0;
+    m_FieldC4 = 0;
+    m_FieldC8 = 0;
+    m_FieldCC = 0;
+    m_FieldD0 = 0;
+    m_FieldD8 = false;
+    m_FieldD9 = false;
+    m_FieldD4 = (int)(sub_004C10F0() - DAT_007644EC) * 3000;
+}
+
 // ============================================================================
 // [VERIFIED] AITask_FleeFromExplodingCar::vfunc_00 (0x00510000, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -284905,7 +286328,36 @@ void Class_005128F0::sub_005128F0()
     }
 }
 
-// [TODO] 0x00512920 AITask_ReactToStaggeredStimInStationaryVehicle::vfunc_40 (157 B)
+// ============================================================================
+// [VERIFIED] AITask_ReactToStaggeredStimInStationaryVehicle::vfunc_40 (0x00512920, 157 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns a cached configured integer when the readiness and target checks pass, otherwise zero.
+// ============================================================================
+// bin: pc
+// va: 0x00512920
+// what: Returns a cached configured integer when the readiness and target checks pass, otherwise zero.
+// tool: floor-recovery
+// how: read
+
+extern "C" void _ReadWriteBarrier(void);
+extern "C" char DAT_0073FCD0[];
+int __cdecl sub_004920B0(const char*,int);
+struct Ready{bool sub_0050B3A0();};
+struct Global{char pad[0x3ec];Ready ready;};
+
+struct Object{bool sub_005775F0();};
+struct Self{int sub_0050D6C0();Object*sub_0050D6B0();int sub_00512920();};
+int Self::sub_00512920(){
+ int result=0;
+ int p=sub_0050D6C0();
+ _ReadWriteBarrier();
+ if(((Ready*)(p+0x3ec))->sub_0050B3A0()){
+  static int id=sub_004920B0(DAT_0073FCD0,0);
+  result=sub_0050D6B0()->sub_005775F0()?id:0;
+ }
+ return result;
+}
+
 // ============================================================================
 // [VERIFIED] AITask_ReactToStaggeredStimInStationaryVehicle::vfunc_41 (0x005129C0, 42 B)
 // By: dnb4ever | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -290317,7 +291769,52 @@ void AITask_WaitWhenTonyIsNear::vfunc_39() {
     ptr2->sub_004FB480(1, 0);
 }
 
-// [TODO] 0x00517400 AITask_WaitWhenTonyIsNear::vfunc_40 (324 B)
+// ============================================================================
+// [VERIFIED] AITask_WaitWhenTonyIsNear::vfunc_40 (0x00517400, 324 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Clears the timer after its wait check and returns a configured integer if blocking, state, distance and score checks pass, otherwise zero.
+// ============================================================================
+// bin: pc
+// va: 0x00517400
+// what: Clears the timer after its wait check and returns a configured integer if blocking, state, distance and score checks pass, otherwise zero.
+// tool: floor-recovery
+// how: read
+
+struct Vec { float x,y,z;  };
+struct Actor {
+ virtual void v0()=0;virtual void v1()=0;virtual void v2()=0;virtual void v3()=0;virtual void v4()=0;virtual void v5()=0;virtual void v6()=0;virtual void v7()=0;virtual void v8()=0;virtual void v9()=0;virtual void v10()=0;virtual void v11()=0;virtual void v12()=0;virtual void v13()=0;virtual void v14()=0;virtual void v15()=0;virtual void v16()=0;virtual void v17()=0;virtual bool blocked()=0;
+ char pad4[0x60]; Vec pos; char pad70[0x3c]; int state;
+};
+struct World { char pad[0x2c]; unsigned time; };
+struct Check { int sub_004FECD0(Actor*); };
+extern "C" Actor* DAT_00825A78;
+extern "C" World* DAT_0080AC04;
+extern "C" float DAT_00737760,DAT_00764544;
+extern "C" char DAT_00740C5C[];
+extern "C" Actor* sub_00443A00(int);
+extern "C" float sub_004BF9A0(Vec,Vec);
+int sub_004920B0(const char*,int);
+struct Self {
+ char pad[0x20]; int id; char pad24[0x2c]; unsigned time;
+ Check* sub_0050D6C0();
+ int sub_00517400();
+};
+int Self::sub_00517400(){
+ if(DAT_00825A78->blocked()) return 0;
+ Actor* actor=sub_00443A00(id);
+ unsigned now=DAT_0080AC04->time;
+ if(now<time && time-now<1000000) return 0;
+ time=0;
+ Check* check=sub_0050D6C0();
+ if(actor->state>=3) return 0;
+ float dist=sub_004BF9A0(actor->pos,DAT_00825A78->pos);
+ if((check->sub_004FECD0(DAT_00825A78)>-2000 && dist<DAT_00737760) || dist<DAT_00764544) {
+  static int DAT_008238DC=sub_004920B0(DAT_00740C5C,0);
+  return DAT_008238DC;
+ }
+ return 0;
+}
+
 // [TODO] 0x00517550 AITask_WaitWhenTonyIsNear::vfunc_41 (649 B)
 // ============================================================================
 // [VERIFIED] sub_005177E0 = AITask_WaitWhenTonyIsNear::~AITask_WaitWhenTonyIsNear (0x005177E0, 82 B)
@@ -298172,8 +299669,87 @@ void Class_0051D3E0::sub_0051D3E0(volatile int a1, const char* a2, int a3)
     }
 }
 
-// [TODO] 0x0051D490 sub_0051D490 (386 B)
-// [TODO] 0x0051D620 sub_0051D620 (165 B)
+// ============================================================================
+// [VERIFIED] sub_0051D490 (0x0051D490, 386 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Resolves an object's named property, uses a fallback ID if zero, and when lookup succeeds invokes updates and stores the resolved object's name.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0051D490.cpp --va 0x0051D490 --bin pc --match sub_0051D490@Manager
+// bin: pc
+// what: Resolves an object's named property, uses a fallback ID if zero, and when lookup succeeds invokes updates and stores the resolved object's name.
+// va: 0x0051D490
+// tool: floor-recovery
+// how: read
+
+struct Object {
+ char pad[0x2ac];
+ void sub_00572760(Object**,int,int);
+ const char* sub_00444130(int,int);
+ void sub_00444EA0(int,int,const char*);
+ void sub_0058DB80();
+ const char* sub_00673C00();
+};
+extern "C" {
+ extern char DAT_0073AC68[],DAT_0073CF08[],DAT_00741164[];
+ int sub_004317D0();
+ Object* sub_004447B0(int);
+
+}
+int sub_006DC230(const char*,int);
+struct Key { int v; Key(const char* s) { v=sub_006DC230(s,0); } operator int()const{return v;} };
+struct Manager {
+ void sub_0051D490(Object* a);
+ bool sub_0051C850(const char*);
+ int sub_0051D050(int,const char*);
+ void sub_0051CD80(Object*,Object*);
+};
+void Manager::sub_0051D490(Object* a) {
+ static Key DAT_00823A98(DAT_0073CF08);
+ const char* str=a->sub_00444130(DAT_00823A98,0);
+ int id;
+ if(sub_0051C850(str)) {int context=sub_004317D0(); id=sub_0051D050(context,str);}
+ else id=sub_006DC230(str,0);
+ static Key DAT_00823A94(DAT_0073AC68);
+ if(id!=DAT_00823A94) {
+  if(!id) {
+   static Key DAT_00823A90(DAT_00741164);
+   id=DAT_00823A90;
+  }
+  Object* obj=sub_004447B0(id);
+  if(obj) {
+   a->sub_00572760(&obj,0,0);
+   ((Object*)((char*)a+0x2ac))->sub_0058DB80();
+   sub_0051CD80(a,obj);
+   const char* name=obj->sub_00673C00(); a->sub_00444EA0(DAT_00823A98,0,name);
+  }
+ } else a->sub_00444EA0(DAT_00823A98,0,DAT_0073AC68);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0051D620 (0x0051D620, 165 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Resolves digit-only names through the current context and other names directly, returning null when the result matches the empty identifier.
+// ============================================================================
+// bin: pc
+// va: 0x0051D620
+// what: Resolves digit-only names through the current context and other names directly, returning null when the result matches the empty identifier.
+// tool: floor-recovery
+// how: read
+
+extern "C" void _ReadWriteBarrier();
+extern "C" char DAT_0073AC68[];
+extern "C" int __cdecl sub_004317D0();
+extern "C" void* __cdecl sub_006DC230(const char*,int) throw(...);
+struct C{bool sub_0051C850(const char*);void* sub_0051D050(int,const char*);void* sub_0051D620(const char*);};
+void* C::sub_0051D620(const char*name){
+ void*r;
+ if(sub_0051C850(name)){int x=sub_004317D0();r=sub_0051D050(x,name);}
+ else r=sub_006DC230(name,0);
+ static void* empty=sub_006DC230(DAT_0073AC68,0);
+ if(r==empty){_ReadWriteBarrier();return 0;}
+ return r;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0051D6D0 (0x0051D6D0, 74 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -330710,7 +332286,50 @@ void AITask_FollowActor::vfunc_39()
     m_Field5A = false;
 }
 
-// [TODO] 0x005326B0 AITask_FollowActor::vfunc_40 (264 B)
+// ============================================================================
+// [VERIFIED] AITask_FollowActor::vfunc_40 (0x005326B0, 264 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns a configured integer for an existing target when distance checks are disabled or the adjusted radius is exceeded, otherwise zero.
+// ============================================================================
+// bin: pc
+// va: 0x005326B0
+// what: Returns a configured integer for an existing target when distance checks are disabled or the adjusted radius is exceeded, otherwise zero.
+// tool: floor-recovery
+// how: read
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+extern "C" char DAT_00743790[];
+extern "C" float DAT_00743788;
+const char* __cdecl sub_00491F50(const char*);
+struct V {float x,y,z;};
+struct Entity {char pad[100];V pos;};
+extern "C" Entity* __cdecl sub_00443A00(int);
+struct Obj {
+ char pad[32];int other;char pad24[40];int target;float radius;char pad54[4];bool f58;char f59;bool f5a;
+ bool sub_0050D660();
+ int sub_005326B0();
+};
+int Obj::sub_005326B0() {
+ static int value=atoi(sub_00491F50(DAT_00743790));
+ Entity* obj=sub_00443A00(target);
+ if(obj) {
+  if(!f58) {
+   const V& p=sub_00443A00(other)->pos;
+   float dx=p.x-obj->pos.x;
+   float dy=p.y-obj->pos.y;
+   float dz=p.z-obj->pos.z;
+   float d2=dz*dz+dy*dy+dx*dx;
+   float r;
+   if(sub_0050D660() && !f5a) r=radius;
+   else r=radius+1.0f;
+   float r2=r*r;
+   if(!(d2>r2)) return 0;
+  }
+  return value;
+ }
+ return 0;
+}
+
 // [TODO] 0x005327C0 AITask_FollowActor::vfunc_41 (554 B)
 // ============================================================================
 // [VERIFIED] AITask_FollowActor::vfunc_37 (0x005329F0, 55 B)
@@ -333651,12 +335270,155 @@ int Class_005335D0::sub_005335D0(ObjB0 *a1) {
     return 1;
 }
 
-// [TODO] 0x00533630 AITask_IdleChatResponse::vfunc_45 (243 B)
+// ============================================================================
+// [VERIFIED] AITask_IdleChatResponse::vfunc_45 (0x00533630, 243 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: On passing state and character checks, invokes callbacks, sets state to one and returns a random threshold test; otherwise returns false.
+// ============================================================================
+// bin: pc
+// va: 0x00533630
+// what: On passing state and character checks, invokes callbacks, sets state to one and returns a random threshold test; otherwise returns false.
+// tool: floor-recovery
+// how: read
+
+struct CGlob { char p[0xac]; int f_ac; };
+extern "C" CGlob* __cdecl sub_0050D6B0(void);
+extern "C" bool __cdecl sub_00401410(int);
+extern "C" float __cdecl sub_004C10F0(void);
+extern "C" float __cdecl sub_00492110(const char*, int) throw(...);
+extern "C" int DAT_00824af8;
+extern "C" float DAT_00824af4;
+extern "C" char DAT_00743a4c;
+
+class CA {
+public:
+    char p[8];
+    bool sub_005292E0(int);
+    int sub_0050C1F0(void);
+    bool sub_0050C2A0(void);
+    void sub_00673C00(void);
+};
+
+class CFoo {
+public:
+    virtual void v0(){} virtual void v1(){} virtual void v2(){} virtual void v3(){}
+    virtual void v4(){} virtual void v5(){} virtual void v6(){} virtual void v7(){}
+    virtual void v8(){} virtual void v9(){} virtual void v10(){} virtual void v11(){}
+    virtual void v12(){} virtual void v13(){} virtual void v14(){} virtual void v15(){}
+    virtual void v16(){} virtual void v17(){} virtual void v18(){} virtual void v19(){}
+    virtual void v20(){} virtual void v21(){} virtual void v22(){} virtual void v23(){}
+    virtual void v24(){} virtual void v25(){} virtual void v26(){} virtual void v27(){}
+    virtual void v28(){} virtual void v29(){} virtual void v30(){} virtual void v31(){}
+    virtual void v32(){} virtual void v33(){} virtual void v34(){} virtual void v35(){}
+    virtual void v36(){} virtual void v37(){} virtual void v38(){} virtual void v39(){}
+    virtual void v40(){} virtual void v41(){} virtual void v42(){} virtual void v43(){}
+    virtual void v44(){} virtual void v45(){} virtual void v46(){} virtual void v47(){}
+    virtual void v48(){} virtual void v49(){} virtual void v50(){} virtual void v51(){}
+    virtual void vf52(int);
+    char p1[0x58 - 4];
+    CA a58;
+    CA a60;
+    char p2[0xb0 - 0x68];
+    int fb0;
+    void sub_0050D6C0(void);
+    bool sub_00533630(void);
+};
+
+bool CFoo::sub_00533630(void) {
+    bool bl = false;
+    if (sub_0050D6B0()->f_ac <= 2) {
+        if (a58.sub_005292E0(0x5dc)) {
+            if (sub_00401410(a60.sub_0050C1F0()) && a60.sub_0050C2A0()) {
+                sub_0050D6C0();
+                a60.sub_00673C00();
+                sub_0050D6C0();
+                static float DAT_00824AF4 = sub_00492110(&DAT_00743a4c, 0);
+                if (sub_004C10F0() < DAT_00824AF4) {
+                    bl = true;
+                    sub_0050D6C0();
+                }
+                vf52(1);
+                fb0 = 1;
+            }
+        }
+    }
+    return bl;
+}
+
 // [TODO] 0x00533730 sub_00533730 (281 B)
 // [TODO] 0x00533850 AITask_IdleChatResponse::vfunc_48 (272 B)
 // [TODO] 0x00533960 sub_00533960 (494 B)
 // [TODO] 0x00533B50 AITask_IdleChatInitiate::vfunc_48 (328 B)
-// [TODO] 0x00533CA0 sub_00533CA0 (301 B)
+// ============================================================================
+// [VERIFIED] sub_00533CA0 (0x00533CA0, 301 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns a shared named handle, creating and initializing its object if missing and passing it to a second named object when available.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00533CA0.cpp --va 0x00533CA0 --bin pc --match sub_00533CA0
+// bin: pc
+// what: Returns a shared named handle, creating and initializing its object if missing and passing it to a second named object when available.
+// va: 0x00533CA0
+// tool: floor-recovery
+// how: read
+
+int __cdecl sub_006DC230(const char*,int);
+extern "C" void* __cdecl sub_0043CE20(unsigned int,int);
+extern "C" char DAT_00743A84[],DAT_00743A70[];
+extern "C" short DAT_007BE7EC,DAT_007BE7F0;
+struct Obj {
+virtual void f0();
+virtual void f1();
+virtual void f2();
+virtual void f3();
+virtual void f4();
+virtual void f5();
+virtual void f6();
+virtual void f7();
+virtual void f8();
+virtual void f9();
+virtual void f10();
+virtual void f11();
+virtual void f12();
+virtual void f13();
+virtual void f14();
+virtual void f15();
+virtual void f16();
+virtual void f17();
+virtual void f18();
+virtual void f19();
+virtual void f20();
+virtual void f21();
+virtual void f22();
+virtual void f23();
+virtual void f24();
+virtual void f25();
+virtual void f26();
+virtual void f27();
+virtual void f28();
+virtual void f29(Obj*);
+};
+struct Class_00442410: Obj {
+  char bytes[60];
+  Class_00442410(const char*,int,int,short);
+  static void* operator new(unsigned int n,int h){return sub_0043CE20(n,h);}
+};
+struct Handle {
+  int a,id;
+  Handle(const char*name):a(0),id(0){id=sub_006DC230(name,0);}
+  Obj* sub_004BF5D0(int);
+  Obj* Get(){return sub_004BF5D0(id);}
+};
+Handle* sub_00533CA0() {
+  static Handle one(DAT_00743A84);
+  if(!one.Get()) {
+    Class_00442410* obj=new(10) Class_00442410(DAT_00743A84,10,DAT_007BE7EC,DAT_007BE7F0);
+    obj->f7();
+    static Handle two(DAT_00743A70);
+    if(two.Get()) two.Get()->f29(obj);
+  }
+  return &one;
+}
+
 // ============================================================================
 // [VERIFIED] AITask_IdleChatResponse::vfunc_44 (0x00533DD0, 59 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -336228,7 +337990,29 @@ int AITask_PossibleMildInterest::vfunc_47()
     return id;
 }
 
-// [TODO] 0x00534CE0 AITask_PossibleMildInterest::vfunc_48 (156 B)
+// ============================================================================
+// [VERIFIED] AITask_PossibleMildInterest::vfunc_48 (0x00534CE0, 156 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Looks up a cached setting with a default of 0.5, then passes the processed result and controller values to the context.
+// ============================================================================
+// bin: pc
+// va: 0x00534CE0
+// what: Passes a controller value, a float and a newly allocated object derived from a configured value to the context.
+// tool: floor-recovery
+// how: read
+
+extern "C" char DAT_00743F3C[];
+extern "C" int __cdecl sub_004920B0(const char*,int) throw(...);
+extern "C" int __cdecl sub_00511610(int,float);
+extern "C" float __cdecl sub_005709D0();
+class Context{public:int sub_00529BE0(int);void sub_00529F10(int,float,int);};
+class Value{public:int sub_0050C210();};
+class Class_00534CE0{public:char pad[0x5c];Value val;void sub_00534CE0(Context*);};
+void Class_00534CE0::sub_00534CE0(Context* c){
+static int id=sub_004920B0(DAT_00743F3C,0);
+c->sub_00529F10(val.sub_0050C210(),sub_005709D0(),c->sub_00529BE0(sub_00511610(id,0.5f)));
+}
+
 // ============================================================================
 // [VERIFIED] sub_00534D80 (0x00534D80, 101 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -338060,7 +339844,57 @@ void Class_00535DC0::sub_00535DC0()
     m_Field10->sub_00535D40()->sub_00519060(m_Field10);
 }
 
-// [TODO] 0x00535DE0 AITask_RecognizeTony::vfunc_45 (249 B)
+// ============================================================================
+// [VERIFIED] AITask_RecognizeTony::vfunc_45 (0x00535DE0, 249 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks eligibility and expiry, applies a configured random threshold, and sets a 60000-unit expiry after the unit check passes.
+// ============================================================================
+// bin: pc
+// va: 0x00535DE0
+// what: Checks eligibility and expiry, applies a configured random threshold, and sets a 60000-unit expiry after the unit check passes.
+// tool: floor-recovery
+// how: read
+
+extern "C" char DAT_00744464,DAT_006CD7C0;
+float sub_00492110(char*,int);
+struct Result {char pad[20];int value;};
+struct Manager {Result* sub_006E8E00(void*,int*);void sub_005190D0(int,int);};
+struct Clock {float sub_00418F80();};
+struct Glob {char pad[44];int value;};
+struct Unit {bool sub_005747B0();};
+extern "C" Manager* sub_00535D40();
+extern "C" void* sub_00535B50(void*);
+extern "C" Glob* DAT_0080AC04;
+extern "C" Clock* DAT_00831660;
+struct Obj {
+ char pad[16];int id;
+ bool sub_00535DE0();
+ bool sub_0050D690();
+ bool sub_00535A60();
+ Unit* sub_0050D6B0(void*);
+};
+bool Obj::sub_00535DE0() {
+ bool result=false;
+ static float DAT_00824B90=sub_00492110(&DAT_00744464,0);
+ if(sub_0050D690()) {
+ int key=id;
+ Manager* manager=sub_00535D40();
+ Result* r=manager->sub_006E8E00(&DAT_006CD7C0,&key);
+ if(!r || DAT_0080AC04->value>r->value) {
+ if(sub_00535A60()) {
+ char temp[36];
+ Unit* u=sub_0050D6B0(sub_00535B50(temp));
+ if(u->sub_005747B0()) {
+ if(DAT_00831660->sub_00418F80()<=DAT_00824B90) result=true;
+ int item=id;
+ sub_00535D40()->sub_005190D0(item,60000);
+ }
+ }
+ }
+ }
+ return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00535EE0 (0x00535EE0, 44 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -398216,7 +400050,45 @@ ActionState* ActionState::vfunc_01(int a1)
     return this;
 }
 
-// [TODO] 0x0056BC00 sub_0056BC00 (438 B)
+// ============================================================================
+// [VERIFIED] sub_0056BC00 (0x0056BC00, 438 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: After timer and character checks pass, clears fields, updates the character, and branches to a keyed call, state 3, or state 2 with animation.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0056BC00.cpp --va 0x0056BC00 --bin pc --match sub_0056BC00@Self
+// bin: pc
+// what: After timer and character checks pass, clears fields, updates the character, and branches to a keyed call, state 3, or state 2 with animation.
+// va: 0x0056BC00
+// tool: floor-recovery
+// how: read
+
+extern "C" int sub_004A35B0();
+struct Timer{int sub_0052C360();};
+Timer*sub_00574750();
+struct Clock{char pad[0x2c];int tick;};
+extern "C" Clock*DAT_0080AC04;
+extern "C" int DAT_007CF5B0;
+extern "C" char DAT_0072F884[],DAT_00747608[],DAT_0073EB0C[];
+struct Class_00668440_and_005E1BB0{unsigned key;Class_00668440_and_005E1BB0(const char*);void sub_005E1BB0();~Class_00668440_and_005E1BB0(){sub_005E1BB0();}};
+typedef Class_00668440_and_005E1BB0 Key;
+struct CharacterObject{bool sub_005720D0();void sub_00575D20();void sub_0057C4B0(Timer*,int);bool sub_00572CA0();bool sub_00572CB0();bool sub_00572180(const Key&);void sub_005721B0(const Key&);void PlayAnimation(const Key&,int,int);};
+struct Self{char pad[0x30];int state;int pad34;int value;unsigned char a,b;void sub_0056BC00(int,int,CharacterObject*);};
+void Self::sub_0056BC00(int arg1,int arg2,CharacterObject*character){
+ sub_004A35B0();
+ if(character->sub_005720D0())return;
+ if(!sub_004A35B0())return;
+ Timer*p=sub_00574750();int time=DAT_0080AC04->tick;
+ if(time-p->sub_0052C360()<=500)return;
+ value=0;a=0;b=0;
+ character->sub_00575D20();character->sub_0057C4B0(p,0);
+ static Key first(DAT_0072F884);
+ if(arg1==1){character->sub_005721B0(Key(DAT_00747608));return;}
+ if(arg1==2||character->sub_00572CA0()||character->sub_00572CB0()||character->sub_00572180(first)){state=3;return;}
+ state=2;
+ static Key second(DAT_0073EB0C);
+ character->PlayAnimation(second,DAT_007CF5B0,0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0056BDC0 (0x0056BDC0, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -399959,7 +401831,40 @@ void __cdecl sub_0056E110(void)
 
 // [TODO] 0x0056E130 DanceState::vfunc_08 (320 B)
 // [TODO] 0x0056E270 sub_0056E270 (213 B)
-// [TODO] 0x0056E350 sub_0056E350 (405 B)
+// ============================================================================
+// [VERIFIED] sub_0056E350 (0x0056E350, 405 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Accumulates time for the global character while checks pass, plays an animation after a random threshold, and resets timing when checks fail.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0056E350.cpp --va 0x0056E350 --bin pc --match sub_0056E350@Ctl
+// bin: pc
+// what: Accumulates time for the global character while checks pass, plays an animation after a random threshold, and resets timing when checks fail.
+// va: 0x0056E350
+// tool: floor-recovery
+// how: read
+
+extern "C" char DAT_00732294[];
+struct Class_00668440_and_005E1BB0{int value;Class_00668440_and_005E1BB0(const char*);void sub_005E1BB0();~Class_00668440_and_005E1BB0(){sub_005E1BB0();}};typedef Class_00668440_and_005E1BB0 Str;
+struct CharacterObject{char p[0x260];int f260;char p2[5];unsigned char f269;
+bool sub_0056B9F0();int sub_00572250();bool sub_005721D0();bool sub_00572880();bool sub_00572E30();bool sub_005719D0();bool sub_005725B0();int sub_00575CE0();bool sub_00572690();void sub_00572160();void PlayAnimation(const Str&,int,int);
+};
+struct Class_006604D0{int value[2];Class_006604D0(int);unsigned sub_004012D0(unsigned,unsigned);};
+extern "C" CharacterObject*DAT_00825A78;extern "C" int DAT_007CF5B4;extern "C" unsigned DAT_007CF3D4,DAT_007CF3D8;
+struct Acc{int a0;unsigned a4;};
+struct Ctl{CharacterObject*f0;unsigned f4,f8;unsigned char fc;CharacterObject*sub_0056C6E0();void sub_0056E350(Acc*);};
+void Ctl::sub_0056E350(Acc*a){
+CharacterObject*c=f0;
+if(DAT_00825A78 && c==DAT_00825A78){
+bool b=false;if(sub_0056C6E0()->sub_0056B9F0())b=true;
+if(f0->sub_00572250()>=DAT_007CF5B4 && !f0->sub_005721D0() && !f0->sub_00572880() && !f0->sub_00572E30() && !f0->sub_005719D0() && !f0->sub_005725B0() && !f0->sub_00575CE0() && !f0->sub_00572690() && !f0->sub_00575CE0() && !c->f260 && !(c->f269&4) && !b){f4+=a->a4;}
+else{if(fc&1){f0->sub_00572160();fc&=0xfe;}f4=0;f8=0;}
+if(f4>DAT_007CF3D8){
+if(!f8){static Class_006604D0 DAT_008259B8(0);f8=DAT_008259B8.sub_004012D0(DAT_007CF3D8,DAT_007CF3D4);}
+if(f4>f8){f0->PlayAnimation(Str(DAT_00732294),DAT_007CF5B4,0);fc|=1;f4=0;f8=0;}
+}
+}
+}
+
 // ============================================================================
 // [VERIFIED] sub_0056E4F0 (0x0056E4F0, 158 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -420536,7 +422441,31 @@ void* DWStreetDealer::vfunc_00()
     return DAT_00826EF4;
 }
 
-// [TODO] 0x0057C880 sub_0057C880 (159 B)
+// ============================================================================
+// [VERIFIED] sub_0057C880 = CDT_EnableCapability (0x0057C880, 159 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets or clears the indexed bit in a configured integer property of the resolved object, doing nothing when resolution fails.
+// ============================================================================
+// bin: pc
+// va: 0x0057C880
+// what: Sets or clears the indexed bit in a configured integer property of the resolved object, doing nothing when resolution fails.
+// tool: floor-recovery
+// how: read
+
+extern "C" char DAT_00748D9C[];
+extern "C" int sub_004920B0(const char*,int) throw(...);
+struct Obj{int sub_004FA230(int);void sub_004FA210(int,int);};
+struct Arg{Obj*sub_00574010();};
+void sub_0057C880(Arg*a,int index,bool enabled){
+ Obj*o=a->sub_00574010();
+ if(o){
+  static int key=sub_004920B0(DAT_00748D9C,0);
+  int value=o->sub_004FA230(key);
+  if(enabled)value|=(1<<index);else value&=~(1<<index);
+  o->sub_004FA210(key,value);
+ }
+}
+
 // ============================================================================
 // [VERIFIED] Civilian::vfunc_73 (0x0057C920, 149 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -470291,7 +472220,169 @@ GameOverHUD::~GameOverHUD()
     }
 }
 
-// [TODO] 0x005A1CC0 GameOverHUD::vfunc_54 (780 B)
+// ============================================================================
+// [VERIFIED] GameOverHUD::vfunc_54 (0x005A1CC0, 780 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances an active sequence through camera setup, timed waits, child updates, notifications, and a final manager flag reset.
+// ============================================================================
+// bin: pc
+// va: 0x005A1CC0
+// what: Advances an active sequence through camera setup, timed waits, child updates, notifications, and a final manager flag reset.
+// tool: gpt-6.1-sol
+// how: read
+
+struct Upd { char pad[0xc]; float dt; };
+
+struct IFace {
+    virtual void v0(); virtual void v1(void*); virtual bool v2(); virtual void v3();
+    virtual void v4(void*); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(int); virtual void v18(); virtual void v19();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(int, int);
+};
+
+struct Mgr  { bool sub_00572C90(); };
+struct Mgr2 { void* sub_0055EFB0(); };
+struct Mgr3 { bool sub_00562440(); };
+struct Mgr4 { void sub_004366C0(int, int); };
+struct Mgr5 { int sub_00430580(); };
+struct Con { static void evaluate(int, int, int, int, int); };
+
+extern "C" void __stdcall sub_005A3990(void*);
+extern "C" bool sub_00492080(int, int);
+extern "C" int __stdcall sub_00430570(int, int);
+extern "C" void* DAT_00827508;
+extern float DAT_00763e28;
+extern float DAT_0072f990;
+extern void* DAT_00825a78;
+extern void* DAT_008251a8;
+extern void* DAT_0080ac04;
+extern int DAT_0074d954;
+extern int DAT_0074d920;
+extern int DAT_007396a8;
+extern int DAT_0074d938;
+
+struct Self {
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
+    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
+    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
+    virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31();
+    virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
+    virtual void s36(int, int);
+
+    char p4[0x5c];
+    unsigned char f60;
+    char p61[7];
+    int f68;
+    IFace* f6c;
+    char p70[0x20];
+    IFace* f90;
+    IFace* f94;
+    float f98;
+    char p9c[0xe];
+    unsigned char faa;
+
+    void sub_005A19E0();
+    void sub_005A1730();
+    void sub_005A1A20();
+    void sub_005A1AC0();
+    void sub_005A1B00();
+    void sub_005A1B40();
+    void sub_005A1940(int);
+    void sub_005A1CC0(Upd* u);
+};
+
+void Self::sub_005A1CC0(Upd* u)
+{
+    if (!(f60 & 1)) return;
+    sub_005A3990(u);
+    if (f90) f90->v1(u);
+    if (f94) f94->v1(u);
+    void* g = DAT_008251a8;
+    if (f68 >= 2 && g) {
+        void* o = ((Mgr2*)g)->sub_0055EFB0();
+        if (((Mgr3*)o)->sub_00562440()) {
+            ((Mgr4*)DAT_0080ac04)->sub_004366C0(1, (int)&DAT_0074d954);
+        }
+    }
+    switch (f68) {
+    case 0:
+        if (faa) { f98 = 9.0f; } else { sub_005A1730(); }
+        f68 = 1;
+        return;
+    case 1:
+        f98 = f98 + u->dt;
+        if (!(((Mgr*)DAT_00825a78)->sub_00572C90() || f98 > DAT_00763e28)) return;
+        f68 = 2;
+        f98 = 0.0f;
+        Con::evaluate((int)&DAT_007396a8, 0, 0, 0, -1);
+        Con::evaluate((int)&DAT_0074d938, 0, 0, 0, -1);
+        return;
+    case 2:
+        f6c->v17(1);
+        f68 = sub_00492080((int)&DAT_0074d920, 0) ? 9 : 3;
+        f90->v4(0);
+        f94->v4(0);
+        return;
+    case 3: {
+        int r = ((Mgr5*)sub_00430570(0x18, 0))->sub_00430580();
+        if (r != -1) { sub_005A1940(r); f68 = 4; return; }
+        else {f68 = 6; return;}
+    }
+    case 4:
+        if (f90->v2()) return;
+        if (f94->v2()) return;
+        f68 = 5;
+        return;
+    case 5:
+        f98 = f98 + u->dt;
+        if (!(f98 > DAT_0072f990)) return;
+        sub_005A19E0();
+        f68 = 6;
+        f98 = 0.0f;
+        f90->v4(0);
+        f94->v4(0);
+        return;
+    case 6:
+        sub_005A1A20();
+        f68 = 7;
+        return;
+    case 7:
+        if (f90->v2()) return;
+        if (f94->v2()) return;
+        f68 = 8;
+        return;
+    case 8:
+        f98 = f98 + u->dt;
+        if (!(f98 > DAT_0072f990)) return;
+        sub_005A1AC0();
+        f68 = 9;
+        f98 = 0.0f;
+        return;
+    case 9:
+        sub_005A1B00();
+        f68 = 10;
+        return;
+    case 10:return;
+    case 11:
+        ((unsigned char*)DAT_00827508)[0x59] &= 0x7f;
+        sub_005A1B40();
+        s36(0, 1);
+        return;
+    default:
+        return;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] GameOverHUD::vfunc_44 (0x005A1FD0, 534 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -478873,7 +480964,114 @@ void IntimidationHUD::vfunc_47()
     sub_005A3C00();
 }
 
-// [TODO] 0x005A7330 IntimidationHUD::vfunc_29 (1165 B)
+// ============================================================================
+// [VERIFIED] IntimidationHUD::vfunc_29 (0x005A7330, 1165 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Looks up HUD widgets, creates a text widget, computes a segment count, and configures widget positions, sizes, colors, and visibility.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005A7330.cpp --va 0x005A7330 --bin pc --match sub_005A7330@Self
+// bin: pc
+// what: Looks up HUD widgets, creates a text widget, computes a segment count, and configures widget positions, sizes, colors, and visibility.
+// va: 0x005A7330
+// tool: floor-recovery
+// how: read
+
+extern "C" void* OperatorNew(unsigned);
+extern "C" void OperatorDelete(void*);
+struct Widget {
+virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4(float);
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9(const char*);
+virtual void v10(int);
+virtual void v11(int,int,int);
+virtual void v12();
+virtual void v13();
+virtual void v14();
+virtual void v15();
+virtual void v16();
+virtual void v17();
+virtual void v18();
+virtual void v19();
+virtual void v20();
+virtual void v21();
+virtual void v22();
+virtual void v23();
+virtual void v24();
+virtual void v25();
+virtual void v26();
+virtual void v27();
+virtual void v28();
+virtual void v29(unsigned char);
+virtual void v30();
+virtual void v31(unsigned char,unsigned char,unsigned char);
+virtual void v32();
+virtual void v33(short,short);
+virtual void v34(short*,short*);
+virtual void v35(short,short);
+virtual void v36(short*,int*);
+ void sub_00438190(int);
+};
+struct Class_0043CE70 : Widget { static void* operator new(unsigned n){return OperatorNew(n);} static void operator delete(void*); };
+struct Class_005A2390 : public Class_0043CE70 {
+ char pad[0x20];
+ Class_005A2390();
+ 
+ 
+};
+extern "C" Widget* sub_00438F20(const char*);
+extern "C" { extern const char DAT_0074EBD4[]; extern const char DAT_0074EBBC[]; extern const char DAT_0074EBA0[]; extern const char DAT_0074EB88[]; extern const char DAT_0074EB70[]; extern const char DAT_0074EB58[]; extern const char DAT_0074EB3C[]; extern const char DAT_0074EB1C[]; extern const char DAT_0074EB04[]; extern const char DAT_0074EAE8[]; extern const char DAT_0074EACC[]; extern const char DAT_0074EAB0[]; extern const char DAT_0074EA90[]; extern const char DAT_0074EA70[]; extern const char DAT_0074EA50[]; extern const char DAT_0074EA34[]; extern const char DAT_0074EA18[]; extern const char DAT_0074EA00[]; extern const char DAT_0074E9E8[]; extern const char DAT_0074E9D0[]; extern const char DAT_0074E9B4[]; extern const char DAT_0074E9A0[]; extern const char DAT_0074E988[]; }
+struct Self {
+ char pad[0x64];
+ Widget*f64,*f68,*f6c,*f70,*f74,*f78,*f7c,*f80;
+ Class_005A2390*f84;
+ Widget*f88,*f8c,*f90,*f94,*f98,*f9c,*fa0,*fa4,*fa8;
+ Widget*extra[4];Widget*fbc;
+ unsigned char c0,c1,c2,c3,c4;char pc5[15];
+ short x,y,width,height,pdc,count;volatile short span;short leftWidth,middleWidth,rightWidth;
+ int pe8,typeL,typeM,pf4,enabled;
+ void sub_005A3870();void sub_005A7330();
+};
+void Self::sub_005A7330(){
+ short w,x0,y0;int h;
+ sub_005A3870();
+ f64=sub_00438F20(DAT_0074EBD4);f68=sub_00438F20(DAT_0074EBBC);f6c=sub_00438F20(DAT_0074EBA0);
+ f74=sub_00438F20(DAT_0074EB88);f70=sub_00438F20(DAT_0074EB70);f78=sub_00438F20(DAT_0074EB58);
+ f88=sub_00438F20(DAT_0074EB3C);f80=sub_00438F20(DAT_0074EB1C);
+ f84=new Class_005A2390;
+ f84->v9(DAT_0074EB04);
+ f8c=sub_00438F20(DAT_0074EAE8);f90=sub_00438F20(DAT_0074EACC);f94=sub_00438F20(DAT_0074EAB0);
+ Widget** p=extra;
+ *p=sub_00438F20(DAT_0074EA90);extra[1]=sub_00438F20(DAT_0074EA70);extra[2]=sub_00438F20(DAT_0074EA50);extra[3]=sub_00438F20(DAT_0074EA34);
+ f7c=sub_00438F20(DAT_0074EA18);f98=sub_00438F20(DAT_0074EA00);f9c=sub_00438F20(DAT_0074E9E8);fa0=sub_00438F20(DAT_0074E9D0);
+ fa4=sub_00438F20(DAT_0074E9B4);fa8=sub_00438F20(DAT_0074E9A0);fbc=sub_00438F20(DAT_0074E988);
+ f7c->v29(255);
+ f88->v36(&w,&h);f88->v34(&x0,&y0);f88->v29(c0);
+ x=x0;y=y0;width=w;height=(short)h;
+ f80->v35(0,(short)h);f80->v29(255);f80->v31(c2,c4,c3);
+ int right=x;right+=span;
+ f78->v36(&w,&h);f78->v29(c1);
+ int q=span/w;count=(short)q;
+ if(enabled==0)count=0;
+ else {
+  if(typeL==3)count=(short)(q+leftWidth/16);
+  if(typeM==3)count+=(short)(middleWidth/16);
+ }
+ f8c->v33((short)right,y);f8c->v35(leftWidth,height);f8c->v29(255);
+ right+=leftWidth;
+ f90->v33((short)right,y);f90->v35(middleWidth,height);f90->v29(255);
+ f94->v33((short)(right+middleWidth),y);f94->v35(rightWidth,height);f94->v29(255);
+ f84->v10(0);f84->v11(192,192,192);f84->v4((float)width);
+ for(int n=4;n;--n,++p)(*p)->v29(255);
+ extra[3]->sub_00438190(0);fa4->v29(0);fbc->v29(0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_005A77C0 = IntimidationHUD::StartWindUp (0x005A77C0, 77 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -523213,7 +525411,48 @@ HUDHealth* HUDHealth::vfunc_01(int a1)
     return this;
 }
 
-// [TODO] 0x005C8C00 sub_005C8C00 (369 B)
+// ============================================================================
+// [VERIFIED] sub_005C8C00 (0x005C8C00, 369 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns whether any actor with a script yields a queried value different from all three configured exclusion values.
+// ============================================================================
+// bin: pc
+// va: 0x005C8C00
+// what: Returns whether any actor with a script yields a queried value different from all three configured exclusion values.
+// tool: floor-recovery
+// how: read
+
+struct Script { int sub_004FA230(int); };
+struct Actor { Script* sub_00574010(); };
+struct Root { char p[0x30]; Actor** actors; int pad; short count; };
+struct Handle { int id; Root* sub_004BF5D0(int); };
+extern "C" {
+extern Handle DAT_0082FEC8;
+extern int DAT_0082FECC;
+extern char DAT_00754584[],DAT_00754568[],DAT_00754548[],DAT_00754524[];
+__declspec(dllimport) int __cdecl atoi(const char*);
+}
+const char* __cdecl sub_00491F50(const char*);
+bool sub_005C8C00() {
+static int DAT_008288E8=atoi(sub_00491F50(DAT_00754584));
+static int DAT_008288E4=atoi(sub_00491F50(DAT_00754568));
+static int DAT_008288E0=atoi(sub_00491F50(DAT_00754548));
+static int DAT_008288DC=atoi(sub_00491F50(DAT_00754524));
+Root* root=DAT_0082FEC8.sub_004BF5D0(DAT_0082FECC);
+int count=root->count;
+for(int i=0;i<count;++i) {
+Actor* a=root->actors[(short)i];
+if(a) {
+Script* script=a->sub_00574010();
+if(script) {
+int k=script->sub_004FA230(DAT_008288E8);
+if(k!=DAT_008288E4 && k!=DAT_008288E0 && k!=DAT_008288DC) return true;
+}
+}
+}
+return false;
+}
+
 // [TODO] 0x005C8D80 HUDHeatMeter::vfunc_54 (531 B)
 // ============================================================================
 // [VERIFIED] sub_005C8FA0 = MissionCompleteHUD::MissionCompleteHUD (0x005C8FA0, 238 B)
@@ -639852,7 +642091,108 @@ int Class_0061AD20::sub_0061AD20(int arg0) {
     return result;
 }
 
-// [TODO] 0x0061ADE0 WeaponTemplate::vfunc_29 (506 B)
+// ============================================================================
+// [VERIFIED] WeaponTemplate::vfunc_29 (0x0061ADE0, 506 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Allocates and initializes an object selected by the type field, passes the result to two handlers, and returns it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0061ADE0.cpp --va 0x0061ADE0 --bin pc --match sub_0061ADE0@Class_0061ADE0
+// bin: pc
+// what: Allocates and initializes an object selected by the type field, passes the result to two handlers, and returns it.
+// va: 0x0061ADE0
+// tool: floor-recovery
+// how: read
+
+class Class_0043C730
+{
+public:
+    void sub_0043C710(int);
+    void sub_0043C730();
+    Class_0043C730(int v) {sub_0043C710(v);}
+    ~Class_0043C730() {sub_0043C730();}
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29(int);
+    int sub_00606A80(int, int);
+    int sub_0060E810(int, int);
+    int sub_00607AE0(int, int);
+    int sub_00607A70(int, int);
+    int sub_00607870(int, int);
+    int sub_00607700(int, int);
+    int sub_0060F410(int, int);
+};
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_00743A70[];
+extern "C" char DAT_007B8C70[];
+extern "C" char DAT_007BBE3C[];
+extern "C" Object* __cdecl sub_0043CE20(int, int);
+extern "C" int __cdecl sub_00444540(int, int);
+extern "C" Object* __cdecl sub_007027CC(int, int, int, int, int);
+
+class Class_0061ADE0
+{
+public:
+    int sub_0061ADE0();
+    char m_pad00[0x24];
+    int m_Field24;
+    void sub_0061AAF0(int);
+};
+
+int Class_0061ADE0::sub_0061ADE0()
+{
+    Class_0043C730 g(9);
+    int r = 0;
+    switch ((unsigned int)(m_Field24-1)) {
+    case 5: case 6: case 7: case 10: case 12: case 14: case 15: case 16: case 17: case 18: case 25: {Object* t=sub_0043CE20(352,9); r=t?t->sub_0060E810((int)DAT_0072FC64,9):0; break;}
+    case 11: {Object* t=sub_0043CE20(364,9); r=t?t->sub_00607AE0((int)DAT_0072FC64,9):0; break;}
+    case 8: case 9: {Object* t=sub_0043CE20(364,9); r=t?t->sub_00607A70((int)DAT_0072FC64,9):0; break;}
+    case 0: case 1: case 2: case 3: case 4: {Object* t=sub_0043CE20(352,9); r=t?t->sub_00606A80((int)DAT_0072FC64,9):0; break;}
+    case 13: {Object* t=sub_0043CE20(360,9); r=t?t->sub_00607870((int)DAT_0072FC64,9):0; break;}
+    case 19: case 20: case 21: case 22: {Object* t=sub_0043CE20(360,9); r=t?t->sub_00607700((int)DAT_0072FC64,9):0; break;}
+    case 23: case 24: {Object* t=sub_0043CE20(392,9); r=t?t->sub_0060F410((int)DAT_0072FC64,9):0; break;}
+    }
+done:
+    this->sub_0061AAF0(r);
+    {
+        int p = sub_00444540((int)DAT_00743A70, 0);
+        Object* o = sub_007027CC(p, 0, (int)DAT_007B8C70, (int)DAT_007BBE3C, 0);
+        o->vfunc_29(r);
+    }
+    return r;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0061AFE0 (0x0061AFE0, 214 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -670212,7 +672552,42 @@ int Class_0062FF10::sub_0062FF10(int a1) {
     return result;
 }
 
-// [TODO] 0x0062FFD0 WheeledVehicleTemplate::vfunc_10 (263 B)
+// ============================================================================
+// [VERIFIED] WheeledVehicleTemplate::vfunc_10 (0x0062FFD0, 263 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Updates linked objects and cached lookups, then adds a shared returned value to three floats, with an extra 0.3 added to two.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0062FFD0.cpp --va 0x0062FFD0 --bin pc --match sub_0062FFD0@Obj
+// bin: pc
+// what: Updates linked objects and cached lookups, then adds a shared returned value to three floats, with an extra 0.3 added to two.
+// va: 0x0062FFD0
+// tool: floor-recovery
+// how: read
+
+struct Class_0043C730{int value;void sub_0043C710(int);void sub_0043C730();Class_0043C730(int n){sub_0043C710(n);}~Class_0043C730(){sub_0043C730();}};
+struct Part{void sub_004E4280(void*,void*);};
+struct Other{char pad[0x138];Part part;void sub_0062F7C0(Other*);};
+struct Obj{char pad[0x40];void** ptr;char pad44[0x50];int id94;char pad98[0x54];int ec;char padf0[12];int idfc;void sub_0062E910();void sub_0062FFD0();};
+extern "C" Other* __cdecl sub_00443A00(int);
+extern "C" float __cdecl sub_004E1200();
+extern "C" float DAT_0073050C;
+void Obj::sub_0062FFD0(){
+ sub_0062E910();
+ Class_0043C730 guard(13);
+ if(sub_00443A00(idfc)&&sub_00443A00(id94)){
+  Other* x=sub_00443A00(id94);
+  sub_00443A00(idfc)->sub_0062F7C0(x);
+ }
+ if(sub_00443A00(idfc)){
+  sub_00443A00(idfc)->part.sub_004E4280(&ptr,&ec);
+ }
+ char* p=(char*)*ptr+0x38;
+ float r=sub_004E1200();
+ *(float*)(p+8)+=r;
+ *(float*)(p+0x10)=r+*(float*)(p+0x10)+0.3f;
+ *(float*)(p+0xc)=r+*(float*)(p+0xc)+0.3f;
+}
+
 // ============================================================================
 // [VERIFIED] WheeledVehicleTemplate::vfunc_11 (0x006300E0, 33 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -671675,7 +674050,29 @@ void sub_00630CB0_Obj::sub_00630CB0(float* out) throw(...) {
     out[2] = (float)c * DAT_00763578;
 }
 
-// [TODO] 0x00630D00 sub_00630D00 (275 B)
+// ============================================================================
+// [VERIFIED] sub_00630D00 = StatePropTemplate::StatePropTemplate (0x00630D00, 275 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Initializes base and member objects, clears state fields and coordinates, sets the kind to 1, and links two members.
+// ============================================================================
+// bin: pc
+// va: 0x00630D00
+// what: Initializes base and member objects, clears state fields and coordinates, sets the kind to 1, and links two members.
+// tool: floor-recovery
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00630D00.cpp --va 0x00630D00 --bin pc --match '??0Root@@QAE@HH@Z'
+
+struct Class_00444D00_and_00619F60{Class_00444D00_and_00619F60(int,int);virtual~Class_00444D00_and_00619F60();char pad[0x1c];};
+struct Class_004AC6E0_and_004AC800{Class_004AC6E0_and_004AC800();~Class_004AC6E0_and_004AC800();int pad[0x3d];};
+struct Class_004AC110{Class_004AC110();char pad[0x14];};
+struct Class_004BF590{Class_004BF590(int);int id;};
+union Flags{unsigned value;unsigned char kind;struct{unsigned low:8,mid:23,high:1;}bits;};
+struct Small{unsigned short id;bool flag;Small():id(0xffff),flag(false){}};
+extern "C" void _ReadWriteBarrier();
+struct ZeroBarrier{int v;ZeroBarrier(int n):v(n){_ReadWriteBarrier();}};
+struct Root:Class_00444D00_and_00619F60,Small{Root(int,int);virtual~Root();Class_004AC6E0_and_004AC800 a;Class_004AC110 b;int f12c;bool f130;int f134,f138,f13c,f140;ZeroBarrier f144;int f148;Class_004BF590 h14c;int f150,f154,f158,f15c,f160,f164;Class_004BF590 h168;int f16c;Flags flags;short x,y,z;};
+Root::Root(int u,int v):Class_00444D00_and_00619F60(u,v),f12c(0),f130(false),f134(0),f138(0),f13c(0),f140(0),f144(0),f148(0),h14c(0),f150(0),f154(0),f158(0),f15c(0),f160(0),f164(0),h168(0){*(void**)((char*)&a+0x44)=&b;flags.kind=1;flags.bits.mid=0;f16c=0;x=0;y=0;z=0;flag=false;}
+
 // ============================================================================
 // [VERIFIED] StatePropTemplate::vfunc_01 (0x00630E20, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -674111,7 +676508,29 @@ void __cdecl sub_00632050(int arg0) {
     }
 }
 
-// [TODO] 0x00632090 sub_00632090 (171 B)
+// ============================================================================
+// [VERIFIED] sub_00632090 = TriggerVolumeObject::TriggerVolumeObject (0x00632090, 171 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Initializes the base, sets unit scale and default flags, clears state fields, and passes two callbacks to another routine.
+// ============================================================================
+// bin: pc
+// va: 0x00632090
+// what: Initializes the base, sets unit scale and default flags, clears state fields, and passes two callbacks to another routine.
+// tool: floor-recovery
+// how: read
+// verify: python portal/verify.py reports/to_submit/pc_00632090.cpp --va 0x00632090 --bin pc --match '??0Class_00632090@@'
+
+extern "C" char DAT_00763904[];
+extern "C" void sub_00631E20();extern "C" void sub_00631E70();
+extern "C" void sub_004BE530(void(*)(),void(*)()) throw(...);
+struct Vec{float x,y,z;Vec(float a,float b,float c):x(a),y(b),z(c){}};
+class Class_00441F90_and_00442080{public:Class_00441F90_and_00442080(int,int);virtual ~Class_00441F90_and_00442080();char pad[0x70];};
+class Class_00632090:public Class_00441F90_and_00442080{public:Class_00632090(int,int);int f74;Vec scale;int f84,f88,f8c,f90,f94,f98;bool f9c,f9d,f9e;};
+Class_00632090::Class_00632090(int a,int b):Class_00441F90_and_00442080(a,b),f74(0),scale(1,1,1){
+f84=0;f88=0;f8c=0;f90=0;f94=0;f98=0;f9c=1;f9d=0;f9e=0;
+sub_004BE530(sub_00631E20,sub_00631E70);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00632140 = LOSTriggerVolumeObject::LOSTriggerVolumeObject (0x00632140, 171 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -689048,7 +691467,74 @@ void Class_006395C0::sub_006395C0(int a1) {
 }
 
 // [TODO] 0x00639610 sub_00639610 (443 B)
-// [TODO] 0x006397D0 sub_006397D0 (186 B)
+// ============================================================================
+// [VERIFIED] sub_006397D0 = VehicleObject::VehicleObject (0x006397D0, 186 B)
+// By: dnb4ever | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Initializes the vehicle base and flags, clears three array elements, sets two fields to -1 and calls the setup helper.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006397D0.cpp --va 0x006397D0 --bin pc --match '??0VehicleObject@@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x006397D0
+// what: Initializes the vehicle base and flags, clears three array elements, sets two fields to -1 and calls the setup helper.
+// tool: Claude Opus 5.5 (swarm2 T1: census starter, zero-store runs as a loop (loop_fix.py), written as an array) | OpenAI Codex GPT-6 (review and naming)
+
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+class __declspec(novtable) Class_00443040
+{
+public:
+    Class_00443040(int a1, int a2) { sub_00442F50(a1, a2); }
+    void sub_00442F50(int, int);
+    ~Class_00443040();
+    virtual void vfunc_00();
+};
+
+class VehicleObject : public Class_00443040
+{
+public:
+    VehicleObject(int a1, int a2);
+    void sub_00441F80();
+    char m_pad04[0xA4];
+    bool m_FieldA8; // +0xA8
+    char m_padA9[0x7];
+    int m_FieldB0; // +0xB0
+    int m_FieldB4; // +0xB4
+    int m_FieldB8; // +0xB8
+    int m_FieldBC; // +0xBC
+    bool m_FieldC0; // +0xC0
+    char m_padC1[0x3];
+    int m_FieldC4; // +0xC4
+    int m_FieldC8; // +0xC8
+    int m_FieldCC; // +0xCC
+    char m_padD0[0x8];
+    int m_FieldD8[3]; // +0xD8
+    int m_FieldE4; // +0xE4
+    bool m_FieldE8; // +0xE8
+    unsigned char m_FieldE9; // +0xE9
+    unsigned char m_FieldEA; // +0xEA
+};
+
+VehicleObject::VehicleObject(int a1, int a2)
+    : Class_00443040(a1, a2)
+{
+    m_FieldC8 = -1;
+    m_FieldA8 = false;
+    m_FieldB0 = 0;
+    m_FieldB4 = 0;
+    m_FieldB8 = 0;
+    m_FieldBC = 0;
+    m_FieldC0 = false;
+    m_FieldC4 = 0;
+    m_FieldCC = 0;
+    for (int i = 0; i < 3; i++)
+        m_FieldD8[i] = 0;
+    m_FieldEA &= 254;
+    m_FieldE4 = -1;
+    m_FieldE8 = false;
+    m_FieldE9 = 32;
+    sub_00441F80();
+}
+
 // ============================================================================
 // [VERIFIED] VehicleObject::vfunc_00 (0x00639890, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
