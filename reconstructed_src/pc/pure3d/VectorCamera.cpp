@@ -1,13 +1,119 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/VectorCamera.cpp (20 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/VectorCamera.cpp (21 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 20 of 21 functions matched (95.24%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 21 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] pure3d::VectorCamera::vfunc_30 (0x00675510, 142 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Rebuilds the camera transform from two vectors when needed, copies the position and marks the cached transform current.
+// ============================================================================
+// bin: pc
+// va: 0x00675510
+// what: Rebuilds the camera transform from two vectors when needed, copies the position and marks the cached transform current.
+// tool: Portal starter and permuter, checked by OpenAI Codex GPT-6
+
+// pure3d::VectorCamera::vfunc_30 (PC 0x00675510, 142 bytes)
+// Names and types inferred from the disassembly are provisional.
+
+#include <string.h>
+
+struct Field4C
+{
+    void sub_00660F70();
+};
+
+struct Field8C
+{
+    void sub_00660D10(int, int);
+};
+
+struct FieldE8
+{
+    void sub_00660640();
+};
+
+namespace pure3d {
+
+class VectorCamera
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    char m_pad04[0x48];
+    Field4C m_Field4C; // +0x4C
+    char m_pad4D[0x3F];
+    Field8C m_Field8C; // +0x8C
+    char m_pad8D[0x2F];
+    int m_FieldBC; // +0xBC
+    int m_FieldC0; // +0xC0
+    int m_FieldC4; // +0xC4
+    char m_padC8[0x4];
+    unsigned char m_FieldCC; // +0xCC
+    char m_padCD[0xB];
+    int m_FieldD8; // +0xD8
+    int m_FieldDC; // +0xDC
+    int m_FieldE0; // +0xE0
+    int m_FieldE4; // +0xE4
+    FieldE8 m_FieldE8; // +0xE8
+    char m_padE9[0xB];
+    FieldE8 m_FieldF4; // +0xF4
+};
+
+void VectorCamera::vfunc_30()
+{
+    if (!m_FieldCC) {
+        m_FieldE8.sub_00660640();
+        m_FieldF4.sub_00660640();
+        m_Field8C.sub_00660D10((int)(&m_FieldE8), (int)(&m_FieldF4));
+        m_FieldBC = m_FieldDC;
+        int& ref1 = m_FieldC0;
+        int& ref2 = m_FieldE0;
+        ref1 = ref2;
+        m_FieldC4 = m_FieldE4;
+        memcpy(&m_Field4C, &m_Field8C, 64);
+        m_Field4C.sub_00660F70();
+        m_FieldD8 += 1;
+        m_FieldCC = 1;
+        return;
+    }
+    m_FieldCC = 1;
+}
+
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::VectorCamera::vfunc_03 (0x006755A0, 36 B)

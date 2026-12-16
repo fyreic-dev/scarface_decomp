@@ -285,6 +285,16 @@ def test_verified_task_shows_compiler_and_match_credit_without_changing_queue(S,
     assert opened["compiler_label"].startswith(S.MV.PC_G7) and "/G6" in opened["compiler_label"]
 
 
+def test_open_library_task_shows_automatic_tuning_and_ehsc_fallback(S, described, monkeypatch):
+    _, tasks = described
+    task = dict(tasks[1], id="pc_0064AC70", bin="pc", va="0x0064AC70", fva_int=0x0064AC70,
+                flags=S.MV.PC_G6, starter_cpp="void f() {}")
+    monkeypatch.setattr(S, "target_bytes", lambda t: b"\x90" * t["size"])
+    label = S.live_task(task)["compiler_label"]
+    assert label.startswith(S.MV.PC_G7) and "/G6" in label and "without /EHsc" in label
+    assert not S.live_task(dict(task, flags_asked=True)).get("compiler_label", "").startswith(S.MV.PC_G7)
+
+
 def test_what_is_one_short_line(S):
     assert S.clean_what("  Turns the\n headlights\x00 on  ") == "Turns the headlights on"
     assert len(S.clean_what("x" * 500)) == S.WHAT_MAX

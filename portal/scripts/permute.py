@@ -84,6 +84,7 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import functools
 import hashlib
 import random
 import re
@@ -3377,6 +3378,15 @@ def mutate(body: str, rng: random.Random, favoured: list = None) -> str:
 
 # ---------------------------------------------------------------- scoring through the project's own check
 
+@functools.lru_cache(maxsize=128)
+def _byte_similarity(target: bytes, mine: bytes) -> float:
+    """Distinct edits often produce the same linked bytes. Only the tie-breaker is reusable.
+    Every new source still goes through compilation, policy and address verification."""
+    if target == mine:
+        return 1.0
+    return difflib.SequenceMatcher(None, target, mine, autojunk=False).ratio()
+
+
 class Scorer:
     """Scores sources through agent.check_many: the variants of one round go through the compiler together
     (two cl.exe starts per flag set, not two per variant), and a text seen before is not compiled again."""
@@ -3443,7 +3453,7 @@ class Scorer:
             if d.get("status") == "linked" and d["idx"] < len(mine):
                 mine[d["idx"]] = self.target[d["idx"]]
         mine = bytes(mine)
-        alike = difflib.SequenceMatcher(None, self.target, mine, autojunk=False).ratio()
+        alike = _byte_similarity(bytes(self.target), mine)
         return (int(r.get("matched_bytes", 0)), round(alike, 4), -abs(len(mine) - len(self.target))), ok, ties
 
 

@@ -1380,6 +1380,8 @@ class Lifter:
         self.eh_state_slot: Optional[int] = None
         self.eh_state = -1
         self.eh_local: Dict[str, dict] = {}     # slot name (plus state when reused) -> frame object
+        self.eh_new_layout = False
+        self.eh_free_at: Dict[Tuple[int, int], Set[int]] = {}
         self.eh_slot_reuse = False
         self.eh_depth_fix = False
         self.eh_hints: Optional[Set[str]] = None  # alternative readings worth trying for this function
@@ -2206,7 +2208,7 @@ class Lifter:
                         and self.stmts[-1].lhs.name == v.name and isinstance(self.stmts[-1].rhs, Temp):
                     d = self.stmts[-1].rhs.d
                 if d is not None and isinstance(d.value, Call):
-                    d.eh_new = self.eh_new_slots[slot]   # memory from operator new, kept for the clean-up code
+                    d.eh_new = self.eh_cleanup_for(slot)   # memory from operator new, kept for the clean-up code
                     return True
                 if d is None and isinstance(v, Var):
                     # `r_eax = Alloc(n); r_esi = r_eax; [slot] = r_esi`: mark the allocation for the
@@ -2215,7 +2217,7 @@ class Lifter:
                     ast = self._eh_var_alloc_stmt(v.name)
                     if ast is not None and ((isinstance(ast, SAssign) and isinstance(ast.rhs, Call)) or
                                             (isinstance(ast, SDef) and isinstance(ast.value, Call))):
-                        ast.eh_new = self.eh_new_slots[slot]
+                        ast.eh_new = self.eh_cleanup_for(slot)
             elif slot is not None and slot == self.eh_ptr_slot and self.cdtor:
                 v = self.get_reg(ops[1])
                 if isinstance(v, This):          # `this`, kept where the clean-up code looks for it
@@ -2439,6 +2441,15 @@ class Lifter:
                 key = f"{name}#{obj['state']}"
         self.eh_local[key] = dict(obj, built=False, slot=slot, varname=name)
 
+    def eh_cleanup_for(self, slot: int) -> int:
+        """For an allocation saved before entering the constructor's state, its unwind edge
+        returns to the current state. A reused slot alone need not identify its deallocator."""
+        if self.eh_new_layout:
+            targets = self.eh_free_at.get((slot, self.eh_state))
+            if targets and len(targets) == 1:
+                return next(iter(targets))
+        return self.eh_new_slots[slot]
+
     def do_eh(self, x: Insn, tag: str) -> bool:
         """The exception frame's own instructions: three pushes that are the frame, the rest nothing."""
         if tag in ("state", "handler", "prev"):
@@ -2458,7 +2469,13 @@ class Lifter:
                     if o.get("then") == "call" and "at" in o and "member" not in o and "calls" in o:
                         # the clean-up hands the pointer kept there to a function: memory from `new`, freed
                         # when the constructor throws (the game's operator delete or a library's own)
-                        self.eh_new_slots[self.eh_state_slot + 4 + int(o["at"], 16)] = int(o["calls"], 16)
+                        slot = self.eh_state_slot + 4 + int(o["at"], 16)
+                        free = int(o["calls"], 16)
+                        if self.eh_hints is not None and slot in self.eh_new_slots and self.eh_new_slots[slot] != free:
+                            self.eh_hints.add("new_layout")
+                        if self.eh_new_layout and isinstance(o.get("back_to"), int):
+                            self.eh_free_at.setdefault((slot, o["back_to"]), set()).add(free)
+                        self.eh_new_slots[slot] = free
                     if o.get("kind") == "delete" and "at" in o and "member" not in o and "calls" in o:
                         # `x = new T(args)` whose constructor may throw: the pointer waits in this slot
                         # while the constructor runs, and the clean-up frees it with `calls` (operator
@@ -4549,7 +4566,16 @@ def eh_sizes(lf) -> None:
             lf.eh_types[o["type"]]["size"] = max(lf.eh_types[o["type"]]["size"], 4)
             continue
         above = [u for u in used if u > o["slot"]]
-        room = (min(above) if above else 0) - o["slot"]
+        end = min(above) if above else 0
+        # A saved allocation pointer can occupy a word between a local object and the
+        # next visible slot. Only try this reading as an alternative as lifetimes may overlap.
+        if lf.eh_new_layout or lf.eh_hints is not None:
+            boundary = min((s for s in lf.eh_new_slots if o["slot"] + 4 <= s <= end - 4), default=end)
+            if lf.eh_hints is not None and boundary != end:
+                lf.eh_hints.add("new_layout")
+            if lf.eh_new_layout:
+                end = boundary
+        room = end - o["slot"]
         t = lf.eh_types[o["type"]]
         t["size"] = max(t["size"], room)
 
@@ -5436,6 +5462,9 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
         for kw in stack_options:
             for flip in (False, True):
                 add_reading(flip_value=flip, **kw)
+        if "new_layout" in eh_hints:
+            for kw in ({}, {"real_ctors": True}, {"flip_value": True}):
+                add_reading(eh_new_layout=True, **kw)
     return out
 
 
@@ -5712,7 +5741,7 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
                reg_update: bool = False, loopcounter: bool = False,
                zero_arm: bool = False, int64test: bool = False,
                frame_layout: bool = False, temp_esp: bool = False,
-               _eh_hints: Optional[Set[str]] = None) -> str:
+               _eh_hints: Optional[Set[str]] = None, eh_new_layout: bool = False) -> str:
     m = re.search(r"0x([0-9A-Fa-f]+)", va_label or "")
     va = int(m.group(1), 16) if m else None
     thunk = adjustor_thunk(target, va)
@@ -5748,6 +5777,7 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
         lf.temp_esp = temp_esp
         lf.game = game
         lf.eh = eh_frame_for(lf.game, va)
+        lf.eh_new_layout = eh_new_layout
         lf.eh_slot_reuse = eh_slot_reuse
         lf.eh_depth_fix = eh_depth_fix
         lf.eh_hints = _eh_hints if lf.eh else None

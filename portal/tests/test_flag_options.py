@@ -38,13 +38,26 @@ def test_no_va_keeps_the_legacy_behaviour():
 
 @pytest.mark.parametrize("va,fast", [(None, False), (0x00400FFF, False), (0x00401000, True),
                                      (0x006433DF, True), (0x006433E0, False), (0x00649520, False)])
-def test_auto_order_changes_only_for_game_code(va, fast):
+def test_auto_order_at_game_range_boundaries(va, fast):
     legacy = MV.flag_options("pc", FLAGS, TARGET, va=va)
     assert MV.flag_options("pc", FLAGS, TARGET, va=va, automatic=True) == (legacy[::-1] if fast else legacy)
 
 
-def test_auto_order_leaves_custom_and_library_profiles_alone():
-    for b, flags, target, va in (("pc", FLAGS, TARGET, 0x0064AC70), ("pc", FLAGS, None, 0x00401000),
+@pytest.mark.parametrize("va", [0x00649570, 0x0064AC70, 0x00702E14])
+def test_auto_library_order_preserves_both_no_ehsc_fallbacks(va):
+    legacy = MV.flag_options("pc", FLAGS, TARGET, va=va)
+    assert MV.flag_options("pc", FLAGS, TARGET, va=va, automatic=True) == [
+        MV.PC_G7, MV.PC_G6, *legacy[2:]]
+    assert len(legacy) == 4
+
+
+def test_auto_order_leaves_custom_settings_frames_and_other_ranges_alone():
+    frame = bytes.fromhex("64 A1 00 00 00 00")
+    for b, flags, target, va in (("pc", FLAGS, frame, 0x0064AC70), ("pc", FLAGS, None, 0x00401000),
+                                 ("pc", FLAGS, TARGET, 0x0064956F), ("pc", FLAGS, TARGET, 0x00702E15),
+                                 ("pc", FLAGS, None, 0x0064AC70), ("pc", MV.PC_G7, TARGET, 0x0064AC70),
+                                 ("pc", FLAGS.replace(" /EHsc", ""), TARGET, 0x0064AC70),
+                                 ("pc", FLAGS + " /arch:SSE", TARGET, 0x0064AC70),
                                  ("pc", "/O2 /G6", TARGET, 0x00401000), ("pc", MV.PC_G7, TARGET, 0x00401000),
                                  ("xb", FLAGS, TARGET, 0x00401000), ("proto", FLAGS, TARGET, 0x00401000)):
         assert MV.flag_options(b, flags, target, va, automatic=True) == MV.flag_options(b, flags, target, va)

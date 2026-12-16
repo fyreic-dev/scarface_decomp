@@ -1531,6 +1531,9 @@ def ends_in_return(code: bytes) -> bool:
     return code[-1:] == b"\xC3" or (len(code) >= 3 and code[-3] == 0xC2)
 
 
+_HEX_BYTES = tuple(f"{i:02X}" for i in range(256))
+
+
 def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Optional[int] = None,
                      image=None, known_symbols: Optional[Dict[str, int]] = None,
                      known_names: Optional[Dict[str, int]] = None) -> CompareResult:
@@ -1759,9 +1762,12 @@ def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Op
         if verdict == "ok":
             checked += 1
             # Proven: the linker writes the same address the original has, so these bytes match.
+            # Index each byte once. Looking up the nearest earlier relocation at every
+            # linked byte made building the diff quadratic in the number of references.
+            link = (source_name(sym.name), f"0x{orig_target:08X}")
             for k in range(4):
                 status[off + k] = "linked"
-            linked_to[off] = (sym.name, orig_target)    # only reachable when the check above ran
+                linked_to[off + k] = link
         elif verdict == "bad":
             mismatch.append(why)
             for k in range(4):
@@ -1784,14 +1790,10 @@ def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Op
             st = "diff"
         if st in ("match", "reloc", "linked") and i < n_t:
             matched += 1
-        d = {"idx": i, "target": f"{t:02X}" if t is not None else "--",
-             "compiled": f"{c:02X}" if c is not None else "--", "status": st}
+        d = {"idx": i, "target": _HEX_BYTES[t] if t is not None else "--",
+             "compiled": _HEX_BYTES[c] if c is not None else "--", "status": st}
         if st == "linked":
-            slot = max(o for o in linked_to if o <= i)
-            name, va = linked_to[slot]
-            d["symbol"] = source_name(name)
-            if va is not None:
-                d["address"] = f"0x{va:08X}"
+            d["symbol"], d["address"] = linked_to[i]
         details.append(d)
     if n_c != n_t:
         notes.append(f"Compiled function is {n_c} bytes; the original is {n_t} bytes.")
@@ -1963,7 +1965,8 @@ def flag_options(bin_name: str, flags: str, target: Optional[bytes] = None,
     (has_eh_frame): the Xbox code was built without it. PC functions in 0x00649570..0x00702E14 were
     built without /EHsc too (issue #435 section 4's flag map) and try the set without it when their
     own bytes show no exception frame. The portal, the command-line checks and the re-verifier all
-    use this."""
+    use this. For automatic checks of ordinary PC functions in that four-profile range,
+    try /G7 first and keep both no-/EHsc fallbacks in their original order."""
     if (automatic and bin_name == "pc" and flags == PC_G6 and target
             and va is not None and 0x00401000 <= va < 0x006433E0):
         return [PC_G7, PC_G6]
@@ -1977,6 +1980,8 @@ def flag_options(bin_name: str, flags: str, target: Optional[bytes] = None,
     if bin_name == "pc" and va is not None and 0x00649570 <= va <= 0x00702E14 \
             and " /EHsc" in flags and target and not has_eh_frame(target):
         opts += [o.replace(" /EHsc", "") for o in list(opts)]
+        if automatic and flags == PC_G6:
+            opts[:2] = [PC_G7, PC_G6]
     return opts
 
 
@@ -2040,7 +2045,7 @@ def _verify_compiled(cr: CompileResult, target: bytes, match_substr: str, fn_va:
     res = compare_function(target, fn, coff, fn_va=fn_va, image=image, known_symbols=known_symbols,
                            known_names=known_names)
     out = {"ok": True, **res.as_dict(), "compiled_sym": fn.name,
-           "compiled_hex": " ".join(f"{b:02X}" for b in fn.code)}
+           "compiled_hex": fn.code.hex(" ").upper()}
     if fn_va is not None and hasattr(image, "uses_copy") and image.uses_copy(fn_va, len(target)):
         out["ref"] = "unprotected"          # bytes the official PC file does not hold (pc_reference.py)
     return out

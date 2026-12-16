@@ -113,6 +113,50 @@ def test_server_retries_after_first_tuning_cannot_select_a_function(pc):
     assert r["verified"] and r["flags_tried"] == [MV.PC_G7, MV.PC_G6]
 
 
+def test_library_auto_order_agrees_across_verifiers_and_keeps_fallbacks(pc):
+    va = 0x0064AC70
+    pc.image.put(va, TARGET)
+    pc.task.update(fva_int=va, va=f"0x{va:08X}", flags=MV.PC_G6, match_substr="sub_00401000")
+    # Move the synthetic function to another address without changing its symbol.
+    source = SOURCE.replace("// va: 0x00401000", "// va: 0x0064AC70")
+    pc.path.write_text(source, encoding="utf-8")
+    pc.args.va = pc.task["va"]
+    pc.args.match = pc.task["match_substr"]
+    options = [MV.PC_G7, MV.PC_G6, MV.PC_G6.replace(" /EHsc", ""), MV.PC_G7.replace(" /EHsc", "")]
+    for result in (server.run_verify(pc.task, source), agent.check(pc.path)[1], agent.check_many([pc.path])[0][1]):
+        assert not result["verified"] and result["flags_tried"] == options
+        assert result["flags"] == MV.PC_G6 and result["reloc_unverified"] == 1
+    pc.builds[options[-1]] = compiled("_DAT_00402000")
+    pc.builds[MV.PC_G7] = MV.CompileResult(False, error="first build unavailable")
+    for result in (server.run_verify(pc.task, source), agent.check(pc.path)[1], agent.check_many([pc.path])[0][1]):
+        assert result["verified"] and result["flags_tried"] == options
+        assert result["flags"] == options[-1] and result["reloc_checked"] == 1
+    pc.calls.clear()
+    assert verify.check(pc.args) == 0 and [fl for _, fl in pc.calls] == options
+    pc.builds[MV.PC_G7] = compiled("_DAT_00402000")
+    assert server.run_verify(pc.task, source)["flags_tried"] == [MV.PC_G7]
+    assert agent.check(pc.path)[1]["flags_tried"] == [MV.PC_G7]
+    assert agent.check_many([pc.path])[0][1]["flags_tried"] == [MV.PC_G7]
+    assert not agent.check(pc.path, flags=MV.PC_G6)[0]
+    pinned, error = server.submission_task(pc.task, {"flags": MV.PC_G6})
+    assert not error and server.flag_options(pinned) == [MV.PC_G6, MV.PC_G7, *options[2:]]
+    assert server.flag_options(dict(pc.task, status="VERIFIED")) == server.flag_options(pinned)
+
+
+@pytest.mark.parametrize("failed", [1, 2])
+def test_library_failure_in_the_middle_does_not_hide_an_exact_match(pc, failed):
+    va = 0x0064AC70
+    pc.image.put(va, TARGET)
+    pc.task.update(fva_int=va, va=f"0x{va:08X}", flags=MV.PC_G6, match_substr="sub_00401000")
+    options = server.flag_options(pc.task)
+    assert len(options) == 4
+    pc.builds[options[failed]] = MV.CompileResult(False, error="target not emitted")
+    pc.builds[options[-1]] = compiled("_DAT_00402000")
+    result = server.run_verify(pc.task, SOURCE)
+    assert result["flags_tried"] == options and result["flags"] == options[-1]
+    assert result["verified"] and result["reloc_checked"] == 1
+
+
 def test_later_flags_can_tie_the_byte_score_and_resolve_the_address(pc, capsys):
     pc.builds[G7] = compiled("_DAT_00402000")
     result = server.run_verify(pc.task, SOURCE)
