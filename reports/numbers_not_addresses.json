@@ -757,6 +757,228 @@
    "va": "0x005A36B0",
    "value": "0x00640000",
    "why": "A packed byte, not an address: `and ecx, 0xFF64FFFF; or ecx, 0x00640000` sets byte 2 of a packed word to 0x64 (100) through a variable, in GenericWeaponHUD::vfunc_54 (docs/COMPILER_NOTES.md, the research swarm section, floats R17)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x00415480",
+   "value": "0x00544F52",
+   "why": "Little-endian ROT channel tag used in a lookup or tag dispatch. PC 1.00.2, push at +0x70, push at +0x75 (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x004388F0",
+   "value": "0x00FF0000",
+   "why": "Bits 16–23 of a packed channel mask. PC 1.00.2, and at +0x1C (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x004732C0",
+   "value": "0x007FFFFF",
+   "why": "IEEE-754 single-precision mantissa mask, combined with exponent bits 0x3F800000. PC 1.00.2, and at +0x1BD (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x0047AB90",
+   "value": "0x00FFFFFF",
+   "why": "Sets the three color bytes to 255 while the separately shifted alpha occupies bits 24–31. PC 1.00.2, or at +0x8C, or at +0xAC, or at +0xB2 (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x004B7180",
+   "value": "0x00F80100",
+   "why": "Flags explicitly ORed into m_Field20 after a bitwise AND. PC 1.00.2, or at +0x27 (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x004B76E0",
+   "value": "0x00F80000",
+   "why": "Compiler-generated mask for the five-bit mode field after the 19-bit field. PC 1.00.2, and at +0x108 (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x004B7830",
+   "value": "0x00F80000",
+   "why": "Compiler-generated mask for the five-bit mode field after the 19-bit field. PC 1.00.2, and at +0x27 (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x005DE430",
+   "value": "0x005F5053",
+   "why": "Little-endian stack initializer for the four characters of char buf[64] = \"SP_\" including its NUL. PC 1.00.2, mov at +0x1C (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x0064BE30",
+   "value": "0x00500001",
+   "why": "Unsigned selector in the extension-key switch. PC 1.00.2, cmp at +0x74 (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x0064BE30",
+   "value": "0x00500004",
+   "why": "Switch lowering subtracts the first unsigned key of the 0x500004–0x500006 cluster. PC 1.00.2, sub at +0xBA (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x00656350",
+   "value": "0x00FF0000",
+   "why": "Bits 16–23 of a packed channel mask. PC 1.00.2, mov at +0x4E, cmp at +0x285 (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x0066A580",
+   "value": "0x00584554",
+   "why": "Little-endian TEX tag used as an unsigned switch key. PC 1.00.2, cmp at +0xD (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x0066A580",
+   "value": "0x00475142",
+   "why": "Little-endian BQG tag used as an unsigned switch key. PC 1.00.2, cmp at +0x16 (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x0066A580",
+   "value": "0x004D4143",
+   "why": "Little-endian CAM tag used as an unsigned switch key. PC 1.00.2, cmp at +0x1D (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x0066A580",
+   "value": "0x00505845",
+   "why": "Little-endian EXP tag used as an unsigned switch key. PC 1.00.2, cmp at +0x24 (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x0066A580",
+   "value": "0x00584645",
+   "why": "Little-endian EFX tag used as an unsigned switch key. PC 1.00.2, cmp at +0x2B (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x00673570",
+   "value": "0x00FFFFFF",
+   "why": "Sets the low 24 bits of the color field with OR and leaves the high byte intact. PC 1.00.2, or at +0x1D (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x00674D20",
+   "value": "0x00FFFFFF",
+   "why": "Low 24 bits of the packed color; the high byte holds alpha. PC 1.00.2, and at +0x36 (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x00675720",
+   "value": "0x00FFFFFF",
+   "why": "Low 24 bits of the packed color; the high byte holds alpha. PC 1.00.2, and at +0x30 (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x00675790",
+   "value": "0x00FFFFFF",
+   "why": "Low 24 bits of the packed color; the high byte holds alpha. PC 1.00.2, and at +0x14D (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x00676C70",
+   "value": "0x00FFFFFF",
+   "why": "Low 24 bits of the packed color; the high byte holds alpha. PC 1.00.2, and at +0x1A3 (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x00687470",
+   "value": "0x00FFFFFF",
+   "why": "Low 24 bits of the packed color; the high byte holds alpha. PC 1.00.2, and at +0x299 (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x0068AC40",
+   "value": "0x00FF0000",
+   "why": "Bits 16–23 of a packed channel mask. PC 1.00.2, and at +0x52 (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x0069EDF0",
+   "value": "0x00564F46",
+   "why": "Little-endian FOV channel tag paired with the FLT1 lookup key. PC 1.00.2, push at +0x1D2 (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x0069F080",
+   "value": "0x00564F46",
+   "why": "Little-endian FOV channel tag paired with the FLT1 lookup key. PC 1.00.2, push at +0x10A (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x006A1700",
+   "value": "0x00544E49",
+   "why": "Little-endian INT channel type used in the track lookup. PC 1.00.2, push at +0x5 (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x006A2810",
+   "value": "0x00544F52",
+   "why": "Little-endian ROT channel tag used in a lookup or tag dispatch. PC 1.00.2, cmp at +0x31 (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x006A2810",
+   "value": "0x00524C43",
+   "why": "Little-endian CLR channel tag used in the tag switch. PC 1.00.2, sub at +0x42 (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x006A3F00",
+   "value": "0x00FFFFFF",
+   "why": "Mask of the 24-bit signed ID, also testing the all-ones sentinel for that field. PC 1.00.2, and at +0x6E, cmp at +0x74, and at +0xC0 (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x006A85B0",
+   "value": "0x00FFFFFF",
+   "why": "Low 24 bits of the packed color; the high byte holds alpha. PC 1.00.2, and at +0xCF (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x006A8750",
+   "value": "0x00FFFFFF",
+   "why": "Low 24 bits of the packed color; the high byte holds alpha. PC 1.00.2, and at +0xBF (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x006A9A40",
+   "value": "0x00FF0000",
+   "why": "Bits 16–23 of a packed channel mask. PC 1.00.2, and at +0x54 (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x006A9B00",
+   "value": "0x00FF0000",
+   "why": "Bits 16–23 of a packed channel mask. PC 1.00.2, and at +0x8A (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x006A9BD0",
+   "value": "0x00FF0000",
+   "why": "Bits 16–23 of a packed channel mask. PC 1.00.2, and at +0xA5 (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x006A9CE0",
+   "value": "0x00FF0000",
+   "why": "Bits 16–23 of a packed channel mask. PC 1.00.2, and at +0x90 (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x006AAB20",
+   "value": "0x00FFFFFF",
+   "why": "Low 24 bits of the packed color; the high byte holds alpha. PC 1.00.2, and at +0x20 (#482)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x006AAB60",
+   "value": "0x00FFFFFF",
+   "why": "Low 24 bits of the packed color; the high byte holds alpha. PC 1.00.2, and at +0x1D (#482)."
   }
  ]
 }
