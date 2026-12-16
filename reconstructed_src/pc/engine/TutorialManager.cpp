@@ -1,13 +1,119 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/TutorialManager.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/TutorialManager.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] TutorialManager::vfunc_02 (0x004F73D0, 540 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances a timed record sequence after readiness checks, dispatches callbacks by record key, and resets on completion or a status check.
+// ============================================================================
+// bin: pc
+// va: 0x004F73D0
+// what: Advances a timed record sequence after readiness checks, dispatches callbacks by record key, and resets on completion or a status check.
+// tool: gpt-6.3-astra
+// how: read
+
+struct Arg { int pad0[3]; float f; };
+struct Rec { int a; int key; int c; };
+struct Entry { int key; void (__cdecl* fn)(Rec*); };
+struct W { char pad[0x58]; unsigned char flags; bool sub_005A5230(); bool sub_005A5190(); };
+struct Q { bool sub_004F1C80(int); };
+struct P { char pad0[0x44]; int a44; int a48; char pad4c[0x129]; unsigned char b175; unsigned char b176; unsigned char b177; };
+struct Self { int pad0[2]; int v8; Rec* cur; int state; char pad14[16]; int v24; float f28; unsigned char flag;
+  void sub_004F73D0(Arg* a1, int a2, int a3);
+  void sub_004F7320();
+  bool sub_00485040();
+};
+
+extern "C" void sub_005E1BB0(...);
+extern "C" void* __stdcall sub_00484EA0(int);
+extern "C" void __cdecl sub_0042CAF0(int);
+extern "C" bool __cdecl sub_005AC0D0(void);
+extern "C" float DAT_0072f994;
+extern "C" P* DAT_0080ac04;
+extern "C" W* DAT_00827508;
+extern "C" char DAT_00822bfc;
+extern "C" void* DAT_00822c18;
+extern "C" Rec* DAT_00823500;
+extern "C" int DAT_00823504;
+extern "C" Entry DAT_00823620[7];
+extern "C" int DAT_007c8694;
+
+void Self::sub_004F73D0(Arg* a1, int a2, int a3) {
+  sub_005E1BB0(2);
+  if (flag != 0) return;
+  if (((Self*)sub_00484EA0(0))->sub_00485040()) return;
+  if (f28 > DAT_0072f994) {
+    f28 = f28 - a1->f;
+    if (f28 <= DAT_0072f994) {
+      sub_0042CAF0(v24);
+      DAT_007c8694 = v24;
+    }
+  }
+  if (state != 0) {
+    if (DAT_00827508->sub_005A5230()) sub_004F7320();
+  }
+  switch (state) {
+  case 1:
+    if (DAT_0080ac04->a44 == 0x40 && DAT_0080ac04->a48 == 0x40 && !DAT_0080ac04->b177 && !DAT_0080ac04->b175
+        && (DAT_00827508->flags & 1) && !sub_005AC0D0() && !DAT_00827508->sub_005A5190()
+        && !DAT_00822bfc && ((Q*)DAT_00822c18)->sub_004F1C80(0)) {
+      sub_0042CAF0(0);
+      state = 2;
+      sub_005E1BB0();
+      return;
+    }
+    break;
+  case 2: {
+    Rec* end = DAT_00823500 + DAT_00823504;
+    if (cur >= end) {
+      state = 7;
+      sub_005E1BB0();
+      return;
+    }
+    v8 = cur->a;
+    state = 3;
+    sub_005E1BB0();
+    return;
+  }
+  case 3: {
+    float v = *(float*)&v8 - a1->f;
+    *(float*)&v8 = v;
+    if (!(v <= DAT_0072f994)) break;
+    state = 4;
+    sub_005E1BB0();
+    return;
+  }
+  /* @region R01A7 */
+  case 4: {
+    Rec* c = cur;
+    state = 2;
+    for (int i = 0; i < 7; i++) {
+      if (c->key == DAT_00823620[i].key) {
+        DAT_00823620[i].fn(c);
+        break;
+      }
+    }
+    cur = cur + 1;
+    sub_005E1BB0();
+    return;
+  }
+  /* @endregion */
+  case 7:
+    sub_004F7320();
+    break;
+  case 5:
+  case 6:
+  default:
+    break;
+  }
+  sub_005E1BB0();
+}
 
 // ============================================================================
 // [VERIFIED] TutorialManager::vfunc_00 (0x004F7800, 30 B)

@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AirplaneObject.cpp (40 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AirplaneObject.cpp (41 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 40 of 41 functions matched (97.56%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 41 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -1718,6 +1716,57 @@ void This::sub_006378B0() {
     if (s != (void*)DAT_00825A78) ((E*)s)->sub_00444DE0();
     else sub_005700F0(s);
   }
+}
+
+// ============================================================================
+// [VERIFIED] AirplaneObject::vfunc_66 (0x00637950, 847 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When the supplied ID matches the active ID, dispatches nonempty properties and resets them to zero, then dispatches by state and type.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00637950.cpp --va 0x00637950 --bin pc --match sub_00637950@Obj
+// bin: pc
+// what: When the supplied ID matches the active ID, dispatches nonempty properties and resets them to zero, then dispatches by state and type.
+// va: 0x00637950
+// tool: gpt-6.2-sol
+// how: read
+
+extern "C" {
+ extern char DAT_007644D0[],DAT_007644B0[],DAT_00764498[],DAT_00764490[],DAT_0076448C[],DAT_00764488[],DAT_00764480[],DAT_00764478[],DAT_0073CF34[],DAT_007644BC[],DAT_007644A0[],DAT_00764464[],DAT_00764454[],DAT_00764440[],DAT_0076442C[],DAT_00764418[],DAT_00764408[],DAT_007643F0[];
+ void sub_00491BF0(int,const char*,...);
+
+ int sub_0063ED70();
+}
+const char*sub_004C0CE0(int);
+int sub_006DC230(const char*,int);
+extern "C" void _ReadWriteBarrier();
+struct Obj {char pad[12];int type,id; int readId() const { return id; } const char*sub_00444130(int,int);void sub_00444EA0(int,int,const char*);void sub_00637950(int);};
+extern "C" Obj*DAT_00825A78;
+void Obj::sub_00637950(int idIn){
+ const int activeId = DAT_00825A78->id;
+ if(idIn==activeId){
+ _ReadWriteBarrier();
+ static int DAT_0082EB4C=sub_006DC230(DAT_007644D0,0);
+ const char*a=this->sub_00444130(DAT_0082EB4C,0);
+ if(a&&a[0]){sub_00491BF0(2,DAT_007644BC,a);sub_00444EA0(DAT_0082EB4C,0,sub_004C0CE0(0));}
+ static int DAT_0082EB48=sub_006DC230(DAT_007644B0,0);
+ const char*b=this->sub_00444130(DAT_0082EB48,0);
+ if(b&&b[0]){sub_00491BF0(2,DAT_007644A0,b);sub_00444EA0(DAT_0082EB48,0,sub_004C0CE0(0));}
+ int current=sub_0063ED70();
+ static int DAT_0082EB44=sub_006DC230(DAT_00764498,0);
+static int DAT_0082EB40=sub_006DC230(DAT_00764490,0);
+static int DAT_0082EB3C=sub_006DC230(DAT_0076448C,0);
+static int DAT_0082EB38=sub_006DC230(DAT_00764488,0);
+static int DAT_0082EB34=sub_006DC230(DAT_00764480,0);
+static int DAT_0082EB30=sub_006DC230(DAT_00764478,0);
+ if(current==DAT_0082EB44)sub_00491BF0(2,DAT_00764464,sub_004C0CE0(readId()));
+else if(current==DAT_0082EB40)sub_00491BF0(2,DAT_00764454,sub_004C0CE0(readId()));
+else if(current==DAT_0082EB3C)sub_00491BF0(2,DAT_00764440,sub_004C0CE0(readId()));
+else if(current==DAT_0082EB38)sub_00491BF0(2,DAT_0076442C,sub_004C0CE0(readId()));
+else if(current==DAT_0082EB34)sub_00491BF0(2,DAT_00764418,sub_004C0CE0(readId()));
+else if(current==DAT_0082EB30)sub_00491BF0(2,DAT_00764408,sub_004C0CE0(readId()));
+ static int DAT_0082EB2C=sub_006DC230(DAT_0073CF34,0);
+ if(type&&type!=DAT_0082EB2C)sub_00491BF0(2,DAT_007643F0,sub_004C0CE0(readId()));
+ }
 }
 
 // ============================================================================

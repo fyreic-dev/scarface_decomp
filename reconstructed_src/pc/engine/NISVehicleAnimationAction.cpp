@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/NISVehicleAnimationAction.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/NISVehicleAnimationAction.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -179,6 +177,121 @@ NISVehicleAnimationAction* NISVehicleAnimationAction::vfunc_03(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] NISVehicleAnimationAction::vfunc_07 (0x00592D50, 459 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Resolves linked objects, creates and binds an object, copies a stored block, and returns playback setup success or false for missing context.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00592D50.cpp --va 0x00592D50 --bin pc --match sub_00592D50@Class_00592D50
+// bin: pc
+// what: Resolves linked objects, creates and binds an object, copies a stored block, and returns playback setup success or false for missing context.
+// va: 0x00592D50
+// tool: floor-recovery
+// how: read
+
+extern "C" void _ReadWriteBarrier();
+extern "C" {
+extern void* DAT_0080ecf4;
+extern void* DAT_00827318;
+extern void* DAT_007d2754;
+void* __cdecl sub_006DC230(void* a, void* b);
+void* __cdecl sub_004447B0(void* a);
+void* __cdecl OperatorNew_Lib(unsigned int);
+}
+
+struct Ext {
+  void sub_0043C710(void* p);
+  void sub_0043C730();
+  void* sub_00636740();
+  void* sub_00636650();
+  void* sub_004D0880();
+  void* sub_00669460();
+  void* sub_0066D200();
+  void sub_0066DB60(void* a);
+  bool sub_00592610();
+};
+struct IF { virtual void v0(); virtual void v1(); };
+struct Class_0043C730 {
+  int previous;
+  Class_0043C730(void* p) { ((Ext*)this)->sub_0043C710(p); }
+  ~Class_0043C730() { ((Ext*)this)->sub_0043C730(); }
+};
+struct Class_006E9810 { static __forceinline void* operator new(unsigned int size) { return OperatorNew_Lib(size); } static void operator delete(void*); };
+struct Class_0066D200 : public Class_006E9810 {
+  char data[0x3c];
+  Class_0066D200();
+  
+  
+};
+struct Blk { unsigned d[16]; };
+
+struct Unk_00592D50_2 {
+    char pad_00[0xCC]; /* off 0x0 */
+    void* unkCC; /* off 0xCC */
+};
+struct Unk_00592D50_3 {
+    char pad_00[0x14]; /* off 0x0 */
+    void* unk14; /* off 0x14 */
+};
+struct Unk_00592D50_4 {
+    char pad_00[0x34]; /* off 0x0 */
+    Blk unk34; /* off 0x34 */
+};
+struct Unk_00592D50_5 {
+    char pad_00[0x1C]; /* off 0x0 */
+    void* unk1C; /* off 0x1C */
+};
+struct Unk_00592D50_6 {
+    void** vtable; /* off 0x0 */
+};
+struct Class_00592D50 {
+    bool sub_00592D50(void* arg);
+    char pad_00[8]; /* off 0x0 */
+    int unk08; /* off 0x8 */
+    Blk unk0C; /* off 0xC */
+    Unk_00592D50_3* unk4C; /* off 0x4C */
+    char pad_50[4]; /* off 0x50 */
+    Unk_00592D50_4* unk54; /* off 0x54 */
+    Class_0066D200* unk58; /* off 0x58 */
+};
+
+bool Class_00592D50::sub_00592D50(void* arg) {
+    bool result;
+    {
+        Class_0043C730 g(((Unk_00592D50_2*)DAT_0080ecf4)->unkCC);
+        void* v = unk4C->unk14;
+        if (v != DAT_00827318) {
+            v = sub_006DC230(DAT_007d2754, v);
+        }
+        void* r = sub_004447B0(v);
+        unk54 = (Unk_00592D50_4*)r;
+        if (!r) return false;
+        void* b = ((Ext*)r)->sub_00636740();
+        if (b == 0) return false;
+        Unk_00592D50_5* c = (Unk_00592D50_5*)((Ext*)unk54)->sub_00636650();
+        if (!c) return false;
+        void* e = ((Ext*)b)->sub_004D0880();
+        if (e == 0) return false;
+        Unk_00592D50_6* f = (Unk_00592D50_6*)((Ext*)e)->sub_00669460();
+        if (f == 0) return false;
+        typedef void (__fastcall *Finish)(void*);
+        reinterpret_cast<Finish>(f->vtable[0])(f);
+        Class_0066D200* obj = new Class_0066D200;
+        unk58 = obj;
+        if (obj) {
+            ((IF*)obj)->v0();
+            ((Ext*)unk58)->sub_0066DB60(f);
+            c->unk1C = &unk08;
+        }
+        unk0C = unk54->unk34;
+        result = ((Ext*)this)->sub_00592610();
+        _ReadWriteBarrier();
+        void** table = f->vtable;
+        reinterpret_cast<Finish>(table[1])(f);
+    }
+    return result;
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ScriptReader.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ScriptReader.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 11 functions matched (72.73%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -212,6 +212,111 @@ ScriptReader*self=this;
 L110:
     sub_006465A0(self, DAT_007662A4, self->m11c, arg);
     self->m118 = ScriptReader::sub_00645DF0(self->m8, &self->mC, self->m11c, 0x100);
+}
+
+// ============================================================================
+// [VERIFIED] fight::ScriptReader::vfunc_08 (0x00647150, 632 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Parses a choreography block, consumes or skips its closing tokens, and unwinds scope records and the dotted scope name.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00647150.cpp --va 0x00647150 --bin pc --match '?sub_00647150@ScriptReader@_choreo@@QAEXXZ'
+// bin: pc
+// va: 0x00647150
+// what: Parses a choreography block, consumes or skips its closing tokens, and unwinds scope records and the dotted scope name.
+// tool: gpt-6.3-astra
+// how: read
+
+namespace _choreo {
+class ScriptReader {
+public:
+    void sub_00646E20();
+    static int sub_00645DF0(int a, void* b, void* c, int d);
+    void sub_00647150();
+};
+void sub_006494F0(void* dst, int n, const char* s);
+}
+
+extern "C" char DAT_00766ba4[];
+extern "C" char DAT_00766b78[];
+extern "C" void sub_006465A0(void* self, const char* fmt, void* tok);
+extern "C" __declspec(dllimport) char* __cdecl strrchr(const char* s, int c);
+
+#define P(o) ((char*)this + (o))
+#define I(o) (*(int*)((char*)this + (o)))
+#define B(o) (*(unsigned char*)((char*)this + (o)))
+#define A(base, c, sz) (*(int*)((char*)this + (base) + (c) * (sz)))
+
+void _choreo::ScriptReader::sub_00647150()
+{
+    int edi;
+    sub_00646E20();
+    if (B(0x10)) {
+        edi = 0;
+        if (B(0x320)) {
+            edi = 1;
+            for (;;) {
+                register int t = I(0x118);
+                if (t == 5) edi++;
+                else if (t == 6) edi -= 1;
+                else if (t == 10) break;
+                I(0x118) = sub_00645DF0(I(8), P(0xc), P(0x11c), 0x100);
+                if (0 >= edi) break;
+            }
+        }
+        edi = 0;
+        for (;;) {
+            int t = I(0x118);
+            if (t == 9 && edi <= 0) break; t=I(0x118);
+            if (t == 5) edi += 1;
+            else if ((unsigned)t == 6) edi -= 1;
+            else if (t == 10) break;
+            I(0x118) = sub_00645DF0(I(8), P(0xc), P(0x11c), 0x100);
+        }
+    } else {
+        if (B(0x320)) {
+            if (I(0x118) != 6) sub_006465A0(this, DAT_00766ba4, P(0x11c));
+            I(0x118) = sub_00645DF0(I(8), P(0xc), P(0x11c), 0x100);
+        }
+        if (!B(0x10)) {
+            if (I((int)0x118) != 9) sub_006465A0(this, DAT_00766ba4, P(0x11c));
+            I(0x118) = sub_00645DF0(I(8), P(0xc), P(0x11c), 0x100);
+        }
+    }
+
+    int n = I(0x21c);
+    if(n<=0){
+        if (!B(0x10)) {
+            _choreo::sub_006494F0(P(0x11), 0x100, DAT_00766b78);
+            B(0x10)=1;I(0x114) = I(0xc);
+        }
+    return;}
+     {
+        while (I(0x324) > 0) {
+            int c = I(0x324);
+            if (A(0x220, c, 0x10c) < (int)n) break;
+            I(0x324) = c - 1;
+        }
+        while (I(0x438) > 0) {
+            register int c = I(0x438);
+            if (A(0x238, c, 0x208) < (int)n) break;
+            I(0x438) = c - 1;
+        }
+        while (I(0x648) > 0) {
+            int c = I(0x648);
+            if (A(0x540, c, 0x110) != n) break;
+            I(0x648) = c - 1;
+        }
+        while (I(0x4a50) > 0) {
+            int c = I(0x4a50);
+            if (A(0x4944, c, 0x114) != n) break;
+            I(0x4a50) = c - 1;
+        }
+        I(0x21c) = n - 1;
+        char* d = strrchr(P(0x220), '.');
+        if (!d) *P(0x220) = 0;
+        else *d=0;
+        B(0x320) = 1;
+    }
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtFramebufferEffects.cpp (14 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtFramebufferEffects.cpp (15 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 14 of 17 functions matched (82.35%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 15 of 17 functions matched (88.24%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -758,6 +758,78 @@ void Effect::sub_0064DFD0(){
  s.target->Release();
  s.depth->Release();
 }
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtFramebufferEffects::vfunc_16 (0x0064E790, 1153 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Clamps and stores parameters, normalizes RGB contributions, and builds normalized Gaussian weights with unused entries cleared.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064E790.cpp --va 0x0064E790 --bin pc --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4' --match sub_0064E790@Kern
+// bin: pc
+// what: Clamps and stores parameters, normalizes RGB contributions, and builds normalized Gaussian weights with unused entries cleared.
+// va: 0x0064E790
+// tool: gpt-6.3-astra
+// how: read
+
+extern "C" float DAT_0072F994,DAT_00763FFC,DAT_0073CA60,DAT_0072FA40,DAT_007359B0,DAT_007644EC,DAT_007652E4,DAT_007495F0,DAT_0072FA30,DAT_0073050C,DAT_00767A10,DAT_00767A0C,DAT_00767240[];
+extern "C" double exp(double);
+static __forceinline float clamp(float v,const float&lo,const float&hi){return v>=lo&&v<=hi?v:(v>hi?hi:lo);}
+struct Vec3{float x,y,z;Vec3(){}Vec3(float a,float b,float c):x(a),y(b),z(c){}Vec3&operator=(const Vec3&r){x=r.x;y=r.y;z=r.z;return*this;}void scale(float f){x*=f;y*=f;z*=f;}void set(float a,float b,float c){x=a;y=b;z=c;}};
+struct Kern {char pad[0x108];float f108,f10c,f110,f114,f118,f11c,f120,f124,f128,f12c;Vec3 color;int pad13c;int f140;float points[19],weights[20];void sub_0064E790(float,float,float,float,unsigned,float,float,float);};
+void Kern::sub_0064E790(float a1,float a2,float a3,float a4,unsigned a5,float a6,float a7,float a8){
+ /* @region R0000 */
+  f10c=clamp(a3,DAT_0072F994,DAT_00763FFC);
+ f114=clamp(a6,DAT_0073CA60,DAT_0072FA40)*DAT_007359B0;
+ f108=clamp(a1*0.5f,DAT_0072F994,DAT_00763FFC);
+ f11c=clamp(a8,DAT_0072F994,DAT_00763FFC);
+ f110=clamp(a7,DAT_0073CA60,DAT_0072FA40);
+ f12c=a2;
+ f128=clamp(a4*0.25f,DAT_0072F994,DAT_007495F0);
+ int r=(a5>>16)&255,g=(a5>>8)&255,b=a5&255;
+ color=Vec3((float)r*DAT_007359B0,(float)g*DAT_007359B0,(float)b*DAT_007359B0);
+ float sum=color.z+color.y+color.x;
+ /* @endregion */
+/* @region R021D */
+  if(sum>DAT_0072F994)color.scale(DAT_00763FFC/sum);
+ else color.set(1.f/3,1.f/3,1.f/3);
+ if(f110<DAT_0072F994)f110=*(volatile float*)&f110*DAT_0072FA30+DAT_00763FFC;
+ else f110=DAT_00767240[(int)(f110+0.5f)];
+ /* @endregion */
+/* @region R02C6 */
+  register float s=*(volatile float*)&f128*DAT_00767A10+DAT_0073050C;
+ volatile float s2=s*s;
+ double zero=exp((double)(*(volatile float*)&DAT_0072F994/s2));
+ float total=zero;
+ int n=1;
+ do {
+  float fi=(float)n;
+  float e=(float)exp((double)(-(fi*fi/s2)));
+  if(DAT_00767A0C*e<total)break;
+  total+=e+e;
+  ++n;
+ }while(n<20);
+ /* @endregion */
+/* @region R0347 */
+  f140=0;float accum=weights[0]=(float)zero;
+ for(int i=1;i<n;++i){
+  float fi=(float)i;
+  float e=(float)exp((double)(-(fi*fi/s2)));
+  weights[i]=e;points[i-1]=(float)i;
+  if(!(e>DAT_007359B0)){n=i;break;}
+  accum+=e+e;
+ }
+ /* @endregion */
+/* @region R03C4 */
+  float inv=DAT_00763FFC/accum;
+ /* @endregion */
+/* @region R03DE */
+  for(int i=0;i<n;++i)weights[i]*=inv;
+ /* @endregion */
+/* @region R0444 */
+  for(int i=n;i<20;++i)weights[i]=0;
+}
+
+/* @endregion */
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtFramebufferEffects::vfunc_13 (0x0064F4B0, 565 B)

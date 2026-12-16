@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/WorldAmbienceSpawnObject.cpp (12 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/WorldAmbienceSpawnObject.cpp (13 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12 of 13 functions matched (92.31%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 13 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -640,6 +638,139 @@ int WorldAmbienceSpawnObject::vfunc_37()
         m_FieldB3 &= ~1;
     }
     return result;
+}
+
+// ============================================================================
+// [VERIFIED] WorldAmbienceSpawnObject::vfunc_38 (0x00605B30, 489 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates timed activation and creates a configured actor when enabled, eligible, within the zone or radius, and the location is unoccupied.
+// ============================================================================
+// bin: pc
+// va: 0x00605B30
+// what: Updates timed activation and creates a configured actor when enabled, eligible, within the zone or radius, and the location is unoccupied.
+// tool: antigravity:gemini-4-neon-high
+// how: read
+
+struct Vector {
+    float x, y, z;
+    const Vector sub_004012A0(const Vector& v) const;
+    float sub_00401880() const;
+};
+
+struct TimeMgr {
+    int sub_005EC8A0();
+};
+
+struct Zone {
+    bool sub_00604900(const Vector* pos);
+};
+
+struct Player {
+    char pad00[0x64];
+    Vector m_pos;
+};
+
+struct Actor {
+    bool sub_00573300(bool a1);
+};
+
+struct SpawnMgr {
+    bool sub_004EBC50(const Vector* pos, float radius, bool flag);
+    Actor* sub_004ED390(void* a1, void* a2, const Vector* a3, void* a4, unsigned char a5, int a6, int a7, int a8);
+};
+
+extern "C" {
+    TimeMgr* __cdecl sub_005EC7B0();
+    extern Player* DAT_00825A78;
+    extern SpawnMgr* DAT_00822AF8;
+    void __cdecl sub_00604580(Actor* o, int p, unsigned char b3, unsigned char b4, unsigned char b5, float t);
+}
+
+class Class_00605B30 {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36();
+    virtual void v37(); // +0x94
+    virtual void sub_00605B30(const Vector* arg); // +0x98
+    virtual void v39(); virtual void v40(); virtual void v41();
+    virtual bool v42(); // +0xa8
+    virtual void v43();
+    virtual bool v44(); // +0xb0
+
+    char pad04[0x50];
+    char m_54[0x10];
+    Vector m_64;
+    char pad70[7];
+    unsigned char m_77_0 : 1;
+    char m_78[0x24];
+    Zone* m_9c;
+    float m_a0;
+    int m_a4;
+    float m_a8;
+    float m_ac;
+    unsigned char m_b0;
+    unsigned char m_b1;
+    unsigned char m_b2;
+    unsigned char m_b3_0 : 1;
+    unsigned char m_b3_1 : 1;
+    unsigned char m_b3_2 : 1;
+    unsigned char m_b3_3 : 1;
+    unsigned char : 0;
+    unsigned char m_b4_0 : 1;
+    unsigned char m_b4_1 : 1;
+    unsigned char m_b4_2 : 1;
+    unsigned char : 0;
+    char padb5[3];
+    int m_b8;
+
+    void sub_006059C0(const Vector* a, bool b);
+};
+
+void Class_00605B30::sub_00605B30(const Vector* arg) {
+    if (m_b1 != m_b0) {
+        int time = sub_005EC7B0()->sub_005EC8A0();
+        if (time >= 0) {
+            int start = m_b0 * 10;
+            int end = m_b1 * 10;
+            m_a0 = 0.0f;
+            if ((start < end) ? (start <= time && time <= end) : (start <= time || time <= end)) {
+                m_a0 = (float)m_b2 * 0.1f;
+            }
+        }
+    }
+
+    if (m_77_0 && !(m_a0 <= 0.0f)) {
+        sub_006059C0(arg, false);
+        if (m_b3_0 && !v42() && v44() && !m_b3_1) {
+            bool inZone;
+            if (m_9c) {
+                inZone = m_9c->sub_00604900(&DAT_00825A78->m_pos);
+            } else {
+                float r = m_a8;
+                inZone = arg->sub_004012A0(m_64).sub_00401880() < r * r;
+            }
+            if (inZone) {
+                if (!DAT_00822AF8->sub_004EBC50(&m_64, 0.1f, false)) {
+                    Actor* actor = DAT_00822AF8->sub_004ED390(this, m_78, &m_64, m_54, m_b4_2, 0, 0, 0);
+                    if (actor) {
+                        m_b3_1 = 1;
+                        sub_00604580(actor, m_b8, m_b3_2, m_b3_3, m_b4_1, m_ac);
+                        actor->sub_00573300(false);
+                    }
+                }
+            }
+        }
+    } else {
+        v37();
+    }
 }
 
 // ============================================================================

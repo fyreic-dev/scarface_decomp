@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Screen.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Screen.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -82,6 +80,49 @@ Class_006A3160* Class_006A3160::sub_006A3160(unsigned char a1)
         sub_006E9810(this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::frontend::Screen::vfunc_11 (0x006A31A0, 337 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: If its initial check passes, sets graphics and renderer state and calls a method on each flagged item whose check returns false.
+// ============================================================================
+// bin: pc
+// va: 0x006A31A0
+// what: If its initial check passes, sets graphics and renderer state and calls a method on each flagged item whose check returns false.
+// tool: gpt-6.2-sol
+// how: read
+
+extern "C" void _ReadWriteBarrier();
+struct Graphics { virtual void f0(int); virtual void f1(int); virtual void f2(int); virtual void f3(int); virtual void f4(int); virtual void f5(int); virtual void f6(int); virtual void f7(int); virtual void f8(int); virtual void f9(int); virtual void f10(int); virtual void f11(int); virtual void f12(int); virtual void f13(int); virtual void f14(int); virtual void f15(int); virtual void f16(int); virtual void f17(int); virtual void f18(int); virtual void f19(int); virtual void f20(int); virtual void f21(int); virtual void f22(int); virtual void f23(int); virtual void f24(int); virtual void f25(int); virtual void f26(int); virtual void f27(int); virtual void f28(int); virtual void f29(int); virtual void f30(float,float,float,float); virtual void f31(int); virtual void f32(int); virtual void f33(int); virtual void f34(int); virtual void f35(int); virtual void f36(int); virtual void f37(int); virtual void f38(int); virtual void f39(int); virtual void f40(int); virtual void f41(int); virtual void f42(int); virtual void f43(int); virtual void f44(int); virtual void f45(int); virtual void f46(int); virtual void f47(int); virtual void f48(int); virtual void f49(int); virtual void f50(int); virtual void f51(int); virtual void f52(int); virtual void f53(int); virtual void f54(int); virtual void f55(int); virtual void f56(int); virtual void f57(int); virtual void f58(int); virtual void f59(int); virtual void f60(int); virtual void f61(int); virtual void f62(int); virtual void f63(int); virtual void f64(int); virtual void f65(int); virtual void f66(int); virtual void f67(int); virtual void f68(int); virtual void f69(int); virtual void f70(int); virtual void f71(int); virtual void f72(int); virtual void f73(int); virtual void f74(int); virtual void f75(int); virtual void f76(int); virtual void f77(int); virtual void f78(int); virtual void f79(int); virtual void f80(int); virtual void f81(int); virtual void f82(int); virtual void f83(int); virtual void f84(int); virtual void f85(int); virtual void f86(int); virtual void f87(int); virtual void f88(int); virtual void f89(int); virtual void f90(int); virtual void f91(int); virtual void f92(int); virtual void f93(int); virtual void f94(int); virtual void f95(int); virtual void f96(int); virtual void f97(int); virtual void f98(int); virtual void f99(int); };
+struct Renderer { virtual void f0(int); virtual void f1(int); virtual void f2(int); virtual void f3(int); virtual void f4(int); virtual void f5(int); virtual void f6(int); virtual void f7(int); virtual void f8(int); virtual void f9(int); virtual void f10(int); virtual void f11(int); virtual void f12(int); virtual void f13(int); virtual void f14(int); virtual void f15(int); virtual void f16(int); virtual void f17(int); virtual void f18(int); };
+struct Manager { Renderer* renderer; void sub_00683E00(float,float,float); };
+struct Aspect { float sub_00678CD0(); };
+struct Item { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual bool f9(); virtual void f10(); virtual void f11(); char p[15]; bool flag; };
+struct Self { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11(); virtual void f12(); virtual void f13(); virtual bool f14(); char p[16]; Item** begin; Item** end; };
+extern "C" { extern Graphics* DAT_00831684; extern Manager* DAT_00831688; extern float DAT_0073C388; Aspect* __cdecl sub_00678E30();
+void __fastcall sub_006A31A0(Self* s,int) {
+if(!s->f14()) return;
+DAT_00831684->f98(1); DAT_00831684->f98(2);
+DAT_00831684->f70(0); DAT_00831684->f68(1);
+float aspect=sub_00678E30()->sub_00678CD0();
+DAT_00831684->f30(0.1f,10.0f,1.5707963705062866f,aspect);
+DAT_00831684->f26(0); DAT_00831684->f62(0);
+DAT_00831688->renderer->f17(0); DAT_00831688->renderer->f15(0);
+DAT_00831688->sub_00683E00(-0.5f,DAT_0073C388/aspect,0.5f);
+int bytes=(char*)s->end-(char*)s->begin;
+int i=0;
+if((bytes&~3)>0){
+_ReadWriteBarrier();
+do {
+Item* item=s->begin[i];
+if(!item->f9() && item->flag) item->f11();
+++i;
+}while(i<((char*)s->end-(char*)s->begin)>>2);
+}
+DAT_00831688->renderer->f18(0);
+DAT_00831684->f99(1); DAT_00831684->f99(2);
+}
 }
 
 // ============================================================================
