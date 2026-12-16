@@ -1,7 +1,9 @@
 <!--
 Use this PR for one focused code change, test, documentation update or research write-up.
-If you have a portal JSON file, attach it to a submission issue instead.
+For a portal JSON file, use a submission issue.
 https://github.com/scarface-decomp/scarface_decomp/issues/new?template=01-submit-matches.yml
+For automated PC batches, replace this template with the generated --pr-body output.
+https://github.com/scarface-decomp/scarface_decomp/blob/main/docs/CONTRIBUTING.md#automated-pc-batches
 
 For a decomp.me link, bug report, research lead or proposal, choose an issue form.
 https://github.com/scarface-decomp/scarface_decomp/issues/new/choose

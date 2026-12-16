@@ -19,6 +19,8 @@ may come from and how AI tools may be used.
   [submission form](https://github.com/scarface-decomp/scarface_decomp/issues/new?template=01-submit-matches.yml). Keep the prefilled title or use `Submission: YourHandle`.
   Attach the downloaded `.json` file to the issue body. The maintainer dashboard looks for the title prefix
   and attachment. A maintainer imports the file, recompiles the functions and credits accepted matches.
+- **Automated PC batches.** Tools can [send one submission PR per batch](#automated-pc-batches) without a browser.
+  Choose one route per batch so the same matches don't arrive twice.
 - **100% on decomp.me.** [Send the scratch link](https://github.com/scarface-decomp/scarface_decomp/issues/new?template=02-decomp-me.yml) with the PC address and your public handle.
   A maintainer will check the function in the portal.
 - **Bug reports.** [Report a bug](https://github.com/scarface-decomp/scarface_decomp/issues/new?template=03-bug.yml) with steps, expected results and what happened.
@@ -32,6 +34,60 @@ Explain how you checked the change, including skipped tests. If AI generated cod
 and confirm you reviewed its output. Follow [PROVENANCE.md](PROVENANCE.md).
 
 Keep PINs, tokens, game files, raw byte dumps, compiler files and leaked material out of issues and pull requests.
+
+## Automated PC batches
+
+Keep using the [shared claims service](../services/claims/README.md) before starting work. Once your
+matches verify, open one ready PR against `main` with a title starting with `Submission:`. Its only
+change must be adding `submissions/batch.json`. Use the version 1 portal export with PC matches and
+their inline notes. Use a submission issue for exports containing separate descriptions, names or revisions.
+
+Start a fresh branch from the project's current `main` in a clean clone of your fork. This Bash example
+uses a signed-in GitHub CLI, your fork as `origin` and the project as `upstream`. Set `bundle` to your export.
+
+```bash
+set -e
+bundle="$HOME/Downloads/your-submission.json"
+owner=$(gh api user --jq .login)
+branch="submission-$(date -u +%Y%m%d-%H%M%S)"
+git fetch upstream main
+git switch -c "$branch" FETCH_HEAD
+mkdir -p submissions
+cp "$bundle" submissions/batch.json
+python portal/scripts/import_issues.py --pr-body submissions/batch.json > .git/batch-body.md
+git add -- submissions/batch.json
+git commit -m "Submit PC batch for portal verification" -- submissions/batch.json
+git push origin "$branch"
+gh pr create --repo scarface-decomp/scarface_decomp --base main --head "$owner:$branch" \
+  --title "Submission: $owner PC batch (import only)" --body-file .git/batch-body.md
+```
+
+The description starts with a fenced `text` block containing the SHA-256 of the exact file bytes,
+the number of matches and one sorted `pc:0xXXXXXXXX` key per line. Keep that block intact. Add any
+notes or AI disclosure after a blank line. Regenerate it if the file changes. The helper checks the
+format offline. It does not verify code or upload anything.
+
+### Reviewing a batch PR
+
+The dashboard and the default issue importer still handle issue attachments only. On your trusted
+checkout of `main`, preview the PR by number. Leave the contributor's branch on GitHub.
+
+```sh
+python portal/scripts/import_issues.py --pr NUMBER
+```
+
+Review the changes, address list and digest. The preview prints the command for the reviewed file.
+With your portal running, use that command to recompile the matches under their contributors' names.
+
+```sh
+python portal/scripts/import_issues.py --pr NUMBER --sha256 DIGEST --import --comment
+```
+
+A changed digest requires a fresh review. The optional `--comment` posts results through the signed-in
+GitHub CLI and records the file hash. Only reports from repository owners, organization members or
+collaborators mark a PR batch as handled. Use `--again` to retry a reported file. Resolve any failures,
+publish accepted matches with **Submit your work**, then **close the PR without merging**.
+Only the portal records matches. Batch JSON stays out of `main`.
 
 ## The usual way: the portal
 
