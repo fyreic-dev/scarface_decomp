@@ -4,6 +4,7 @@ CREATE TABLE IF NOT EXISTS contributors (
   secret_hash TEXT NOT NULL,             -- SHA-256 of the random secret the contributor's portal made
   created_at  INTEGER NOT NULL
 );
+CREATE UNIQUE INDEX IF NOT EXISTS contributor_name_key ON contributors (lower(replace(name, ' ', '')));
 CREATE TABLE IF NOT EXISTS claims (
   id          TEXT PRIMARY KEY,          -- the portal's function id, e.g. pc_00436E80
   name        TEXT NOT NULL,

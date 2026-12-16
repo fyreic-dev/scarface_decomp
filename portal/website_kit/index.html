@@ -218,7 +218,32 @@
     .auth-form { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .auth-signed { display: none; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--muted); }
     .auth-signed strong { color: var(--text); }
-    .auth-msg { font-size: 0.8rem; color: var(--muted); }
+    .auth-msg { font-size: 0.86rem; line-height: 1.4; max-width: 32rem; color: var(--muted); }
+    .auth-msg:empty { display: none; }
+    .auth-signed { flex-wrap: wrap; }
+    .account-role { color: var(--crimson); text-transform: uppercase; letter-spacing: .09em; font-size: .74rem; font-weight: 700; }
+    .owner-head { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .owner-head[hidden] { display: none; }
+    .owner-head h2 { font: 400 1.8rem/1.2 'Marcellus', serif; margin: 0 auto 0 0; }
+    #view-dashboard.has-owner .dash-hero { display: none; }
+    #view-dashboard.has-owner #gh-strip { border-left: 3px solid var(--crimson); }
+    #view-dashboard.has-owner #gh-strip ul:empty { display: none; }
+    .auth-form .input-box { min-height: 34px; }
+    .auth-form .w-handle { width: 224px; }
+    .auth-form .w-pin { width: 104px; }
+    .auth-form button { min-height: 34px; }
+    #view-dashboard > .card { margin-bottom: 16px; }
+    #view-dashboard.has-owner .you-empty button { display: none; }
+    @media (min-width: 601px) {
+      .auth-form { flex-wrap: nowrap; }
+      .topbar-right { justify-content: flex-end; }
+      .auth-msg:not(:empty) { flex: 1 0 100%; text-align: right; }
+    }
+    @media (max-width: 600px) {
+      .topbar-right, .auth-form { width: 100%; }
+      .auth-form .w-handle { flex: 1 0 100%; }
+      .auth-form .w-pin { flex: 1; min-width: 80px; }
+    }
     .auth-msg[data-kind="err"] { color: var(--error); }
     .auth-msg[data-kind="info"] { color: var(--text-secondary); }
 
@@ -989,16 +1014,17 @@
         </div>
 
         <div class="topbar-right">
-          <span class="contrib-label" id="contrib-label" title="First time? Type any name and a PIN, and it is created for you on this computer.">Sign in or sign up</span>
+          <span class="contrib-label" id="contrib-label">Portal account</span>
           <form id="auth-form-row" class="auth-form" onsubmit="event.preventDefault(); signInContributor();">
             <label class="sr-only" for="contrib-name">Handle</label>
-            <input id="contrib-name" type="text" class="input-box w-handle" placeholder="Your name" autocomplete="username" title="New here? Pick any name; it is created when you sign in." maxlength="64" />
+            <input id="contrib-name" type="text" class="input-box w-handle" placeholder="Contributor name" autocomplete="username" title="Enter your existing name or choose an unused name." maxlength="64" required />
             <label class="sr-only" for="contrib-pin">Password or PIN</label>
-            <input id="contrib-pin" type="password" class="input-box w-pin" placeholder="PIN" autocomplete="current-password" title="New names need a PIN or password of at least 8 characters." maxlength="128" />
+            <input id="contrib-pin" type="password" class="input-box w-pin" placeholder="PIN" autocomplete="current-password" title="New names need a PIN or password of at least 8 characters." maxlength="128" required />
             <button type="submit" class="btn-sm solid-gold">Sign in</button>
           </form>
           <div id="auth-signed-in-row" class="auth-signed">
-            <span>Signed in as <strong id="auth-user-label"></strong></span>
+            <span class="account-role" id="auth-role" hidden></span>
+            <strong id="auth-user-label"></strong>
             <button type="button" class="btn-sm" onclick="signOutContributor()">Sign out</button>
           </div>
           <span id="auth-status-msg" class="auth-msg" role="status" aria-live="polite"></span>
@@ -1018,6 +1044,11 @@
         </div>
         <!-- VIEW 1: DASHBOARD -->
         <section id="view-dashboard" class="view-pane active" aria-label="Dashboard">
+          <div class="owner-head" id="owner-head" hidden>
+            <h2 id="owner-heading">Owner portal</h2>
+            <button type="button" class="btn-sm" onclick="switchView('workbench')">Open workbench</button>
+            <button type="button" class="btn-sm solid-gold" onclick="startQuickOne()">Start a quick match</button>
+          </div>
           <div class="dash-hero">
             <h2 class="dash-title">Scarface: The World Is Yours</h2>
             <p class="dash-lede">Rebuild the game's code one function at a time, as C++ that compiles back to the exact original bytes.</p>
@@ -1920,7 +1951,7 @@
   let selectedScriptName = '';
   let scriptsLoadSeq = 0;
 
-  const session = { user: '', pin: '', signedIn: false };
+  const session = { user: '', pin: '', signedIn: false, role: '' };
 
   /* ===================================================================
    * Small helpers
@@ -2295,10 +2326,11 @@
     if (s.scripts) renderScriptCheck(s.scripts);
     if (s.pending !== undefined) STATE.pending = s.pending;
     STATE.porting = Number(s.porting) || 0;
-    if (Array.isArray(s.maintainers)) STATE.maintainers = s.maintainers;
     STATE.export_available = s.export_available === true;
     STATE.my_work_available = s.my_work_available === true;
-    if (s.default_handle && !session.user && !$('contrib-name').value) $('contrib-name').value = s.default_handle;
+    if (s.default_handle && !session.user && !$('contrib-name').value) {
+      $('contrib-name').value = s.default_handle;
+    }
     watchMyWork();
     if (s.update) renderUpdate(s.update);
     updateSubmitUI();
@@ -2506,14 +2538,16 @@
    *  - handle: localStorage (convenience)
    *  - PIN: sessionStorage only (forgotten when the tab closes)
    * =================================================================== */
-  function loadSession() {
+  async function loadSession() {
     LS.del('sf_contrib_pin');           // migrate: older builds kept the PIN in localStorage
     LS.del('sf_contrib_signed_in');
     session.user = LS.get('sf_contrib_handle', '');
-    session.pin = SS.get('sf_contrib_pin', '');
-    session.signedIn = !!(session.user && session.pin && SS.get('sf_contrib_signed_in', '0') === '1');
+    const pin = SS.get('sf_contrib_pin', '');
     $('contrib-name').value = session.user;
     updateAuthUI();
+    if (session.user && pin && SS.get('sf_contrib_signed_in', '0') === '1') {
+      await signInContributor(pin);
+    }
   }
 
   function creds() { return { user: session.user, pin: session.pin }; }
@@ -2549,7 +2583,7 @@
       $('you-note').textContent = 'Four steps';
       body.innerHTML =
         '<ol class="you-steps">' +
-        '<li><strong>Sign in</strong> at the top right. Pick a name and a PIN: that is your account, made the first time you use it.</li>' +
+        '<li><strong>Sign in</strong> above. New here? Choose an unused name and a private PIN of at least 8 characters. Use them on every computer.</li>' +
         '<li><strong>Start with a quick one.</strong> A small PC function, with C++ already written from its machine code for you to fix.' +
         ' <button type="button" class="btn-sm" onclick="startQuickOne()">Start with a quick one</button></li>' +
         '<li><strong>Read how it works</strong> when you want the whole picture. <button type="button" class="btn-sm" onclick="switchView(\'how\')">How it works</button></li>' +
@@ -2596,37 +2630,41 @@
     $('auth-signed-in-row').style.display = session.signedIn ? 'flex' : 'none';
     $('contrib-label').hidden = session.signedIn;
     $('auth-user-label').textContent = session.signedIn ? session.user : '';
+    const elevated = isMaintainer();
+    const label = session.role === 'owner' ? 'Owner' : 'Maintainer';
+    $('auth-role').hidden = !elevated;
+    $('auth-role').textContent = elevated ? label : '';
+    $('owner-heading').textContent = label + ' portal';
+    $('owner-head').hidden = !elevated;
+    $('view-dashboard').classList.toggle('has-owner', elevated);
+    if (elevated) $('owner-head').after($('gh-strip'));
+    else $('my-work').after($('gh-strip'));
     updateSubmitUI();
     watchMyWork();
     renderYouCard();
   }
 
-  async function signInContributor() {
+  async function signInContributor(resumePin) {
     const user = ($('contrib-name').value || '').trim();
-    const pin = ($('contrib-pin').value || '').trim();
+    const pin = (resumePin || $('contrib-pin').value || '').trim();
+    const submit = $('auth-form-row').querySelector('button');
+    if (submit.disabled) return;
     if (!user || !pin) { setAuthMsg('Enter your name and a PIN. New names are created when you sign in.', 'err'); return; }
+    submit.disabled = true;
     setAuthMsg('Signing in…', 'info');
     try {
-      let data;
-      let serverChecked = true;
-      try {
-        data = await postJson('/api/login', { user: user, pin: pin });
-        if (data && !data.ok && data.similar) {
-          // A new name one or two letters off someone's: most likely a typo.
-          if (window.confirm('Nobody is called "' + user + '" yet, but "' + data.similar + '" is.\n\n' +
-              'OK: sign in as ' + data.similar + '\nCancel: start the new name "' + user + '"')) {
-            $('contrib-name').value = data.similar;
-            return signInContributor();
-          }
-          data = await postJson('/api/login', { user: user, pin: pin, confirm_new: true });
+      let data = await postJson('/api/login', { user, pin, resume: !!resumePin });
+      if (data && !data.ok && data.similar && !resumePin) {
+        if (window.confirm('Did you mean "' + data.similar + '"?\n\n' +
+            'OK to use that spelling. Cancel to check whether "' + user + '" is available.')) {
+          $('contrib-name').value = data.similar;
+          submit.disabled = false;
+          return await signInContributor();
         }
-      } catch (e) {
-        if (e.status !== 404) throw e;
-        // Older servers have no /api/login; they check the handle + PIN on every claim/verify/cancel instead.
-        data = { ok: true };
-        serverChecked = false;
+        data = await postJson('/api/login', { user, pin, confirm_new: true });
       }
-      if (!data.ok) { setAuthMsg(data.error || 'Sign-in failed.', 'err'); return; }
+      if (!data.ok) { signOutAfterAuthError(data.error || 'Sign-in failed.'); return; }
+      session.role = data.role || '';
       session.user = user;
       session.pin = pin;
       session.signedIn = true;
@@ -2634,21 +2672,25 @@
       SS.set('sf_contrib_pin', pin);
       SS.set('sf_contrib_signed_in', '1');
       $('contrib-pin').value = '';
-      setAuthMsg(serverChecked ? '' : 'PIN is checked when you claim.', serverChecked ? '' : 'info');
+      setAuthMsg('', '');
       if (data.message === 'Registered') {
-        toast('Welcome, ' + user + '! Your name is set up on this computer. Use the same name and PIN next time.', 'ok');
+        toast('Welcome, ' + user + '! Use the same name and PIN next time.', 'ok');
       }
       updateAuthUI();
       syncWorkflowButtons();
       renderQueueList();
+      if (!resumePin && session.role === 'owner') switchView('dashboard');
     } catch (e) {
-      setAuthMsg('Error: ' + e.message, 'err');
+      signOutAfterAuthError(e.status === 404 ? 'Restart the updated portal to sign in.' : e.message);
+    } finally {
+      submit.disabled = false;
     }
   }
 
   function signOutContributor() {
     if (isBusy || MY.running) { toast('Stop the current run before signing out.', 'warn'); return; }
     session.pin = '';
+    session.role = '';
     session.signedIn = false;
     myClaims.clear();
     SS.del('sf_contrib_pin');
@@ -2661,6 +2703,7 @@
 
   function signOutAfterAuthError(msg) {
     session.pin = '';
+    session.role = '';
     session.signedIn = false;
     myClaims.clear();
     SS.del('sf_contrib_pin');
@@ -4658,7 +4701,7 @@
   }
 
   function isMaintainer() {
-    return !!session.signedIn && Array.isArray(STATE.maintainers) && STATE.maintainers.indexOf(session.user) !== -1;
+    return session.signedIn && (session.role === 'owner' || session.role === 'maintainer');
   }
 
   function matchesText(n) { return fmtInt(n) + ' new match' + (n === 1 ? '' : 'es'); }
@@ -4715,9 +4758,13 @@
     }
     let info;
     try {
-      info = refresh ? await postJson('/api/github-refresh', creds()) : await apiFetchJson('/api/github-submissions');
+      info = await postJson(refresh ? '/api/github-refresh' : '/api/github-submissions', creds());
     } catch (e) { info = { ok: false, error: e.message }; }
     if (request !== GH.request || !isMaintainer()) return;
+    if (info && info.auth_required) {
+      signOutAfterAuthError(info.error);
+      return;
+    }
     renderGithubSubmissions(info);
     const imp = (info && info['import']) || {};
     const soon = info && info.ok && !info.off && (imp.running || info.checking || !info.checked);
@@ -7003,7 +7050,9 @@
       let st;
       for (;;) {
         await new Promise((r) => setTimeout(r, 1200));
-        st = await apiFetchJson('/api/import-status');
+        if (!isMaintainer()) return;
+        st = await postJson('/api/import-status', creds());
+        if (!isMaintainer()) return;
         const body = $('sd-body');
         if (st.running && body && $('submit-dialog').open) {
           body.firstChild.textContent = 'Checked ' + fmtInt(st.done) + ' of ' + fmtInt(st.total) + ' functions from ' + who +
@@ -7588,7 +7637,7 @@
   async function loadState() {
     bootStart();
     wireEditor();
-    loadSession();
+    await loadSession();
     loadAiSettings();
     selectedId = LS.get('sf_last_task', '') || null;
     fillLaneMenu();

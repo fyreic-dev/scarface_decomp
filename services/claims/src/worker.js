@@ -7,6 +7,7 @@
 //
 //   GET  /v1/claims                      every live claim: {now, claims: [{id, name, expires_at}]}
 //   GET  /v1/claims/<id>                 one function: {now, claim: {...} | null}
+//   POST /v1/identity {name, secret, register}     prove a name without taking a function
 //   POST /v1/claim    {id, name, secret, minutes}   take or renew a claim; 409 with the holder if taken
 //   POST /v1/release  {id, name, secret}            give it back (also when it is matched)
 //   GET  /v1/health
@@ -15,7 +16,15 @@
 // portal/private/claims_secret.json); later requests under that name must bring the same secret.
 
 const ID_RE = /^[a-z][a-z0-9]{0,15}_[0-9A-F]{8}$/;
-const NAME_RE = /^[A-Za-z0-9 ._()\-]{1,40}$/;
+const NAME_RE = /^[A-Za-z0-9][A-Za-z0-9 ._()'\-]{0,39}$/;
+// Same comparison as SQLite for the portal's ASCII handles. Historic credits and aliases
+// without a shared key stay reserved until a maintainer verifies the contributor.
+const keyFor = name => name.toLowerCase().replaceAll(" ", "");
+const reserved = new Set([
+  "RRutherrfordd", "RRutherfordd", "RRutherrford", "dnb4ever", "NoahBPeterson",
+  "xRostro", "fyreic", "lemiur",
+].map(keyFor));
+const locked = "That name is taken. Use the original spelling and PIN or choose a different name.";
 const MIN_MINUTES = 5;
 const MAX_MINUTES = 240;          // a claim lasts at most four hours unless renewed
 const MAX_PER_NAME = 60;          // live claims one name may hold at once (a batch run holds one at a time)
@@ -46,20 +55,27 @@ async function readBody(request) {
   return text ? JSON.parse(text) : {};
 }
 
-// The name and secret are checked together; a name not seen before is registered to this secret.
-async function checkName(db, name, secret) {
-  if (typeof name !== "string" || !NAME_RE.test(name)) return "A name is 1 to 40 letters, digits, spaces or . _ ( ) -.";
+async function checkName(db, name, secret, register = true) {
+  if (typeof name !== "string" || !NAME_RE.test(name) || name !== name.trim()) return "Invalid contributor name.";
   if (typeof secret !== "string" || secret.length < 24 || secret.length > 200) return "Missing or short secret.";
   const hash = await sha256(secret);
-  const row = await db.prepare("SELECT secret_hash FROM contributors WHERE name = ?1").bind(name).first();
+  const key = keyFor(name);
+  const find = () => db.prepare(
+    "SELECT name, secret_hash FROM contributors WHERE lower(replace(name, ' ', '')) = ?1"
+  ).bind(key).first();
+  let row = await find();
   if (!row) {
-    await db.prepare("INSERT OR IGNORE INTO contributors (name, secret_hash, created_at) VALUES (?1, ?2, ?3)")
-      .bind(name, hash, now()).run();
-    const again = await db.prepare("SELECT secret_hash FROM contributors WHERE name = ?1").bind(name).first();
-    return again && again.secret_hash === hash ? null : "That name is already used by someone else.";
+    if (reserved.has(key) || /\((founder|owner|maintainer|admin)\)/.test(key))
+      return "This name is reserved. Ask a maintainer to verify your previous work.";
+    if (!register) return locked;
+    // One atomic insert even on an older deployment without the expression index.
+    await db.prepare("INSERT OR IGNORE INTO contributors (name, secret_hash, created_at) " +
+      "SELECT ?1, ?2, ?3 WHERE NOT EXISTS " +
+      "(SELECT 1 FROM contributors WHERE lower(replace(name, ' ', '')) = ?4)")
+      .bind(name, hash, now(), key).run();
+    row = await find();
   }
-  return row.secret_hash === hash ? null
-    : "That name is registered from another computer. Copy portal/private/claims_secret.json from it, or pick another name.";
+  return row && row.name === name && row.secret_hash === hash ? null : locked;
 }
 
 async function claim(db, body) {
@@ -117,7 +133,12 @@ export default {
     const db = env.DB;
     try {
       if (request.method === "OPTIONS") return json({ ok: true });
-      if (request.method === "GET" && url.pathname === "/v1/health") return json({ ok: true, now: now() });
+      if (request.method === "GET" && url.pathname === "/v1/health") return json({ ok: true, now: now(), identity: 1 });
+      if (request.method === "POST" && url.pathname === "/v1/identity") {
+        const { name, secret, register } = await readBody(request);
+        const bad = await checkName(db, name, secret, register === true);
+        return bad ? json({ ok: false, error: bad }, 403) : json({ ok: true, name });
+      }
       if (request.method === "GET" && url.pathname === "/v1/claims") return await list(db);
       if (request.method === "GET" && url.pathname.startsWith("/v1/claims/")) {
         const id = decodeURIComponent(url.pathname.slice("/v1/claims/".length));

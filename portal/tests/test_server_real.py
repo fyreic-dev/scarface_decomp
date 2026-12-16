@@ -370,6 +370,8 @@ def test_new_handles_are_plain_names(portal):
     code, res = post(portal, "/api/login", {"user": "<b>x</b>", "pin": "long-enough-pin"})
     assert code == 403 and "Handles use" in res["error"]
     code, res = post(portal, "/api/login", {"user": "Tony M. (Founder)", "pin": "long-enough-pin"})
+    assert code == 403 and not res["ok"]
+    code, res = post(portal, "/api/login", {"user": "Tony M. (Tester)", "pin": "long-enough-pin"})
     assert code == 200 and res["ok"]
 
 

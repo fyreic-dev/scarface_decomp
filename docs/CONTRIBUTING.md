@@ -93,13 +93,12 @@ Only the portal records matches. Batch JSON stays out of `main`.
 
 1. Start the portal: double-click `START_PORTAL.bat` (Windows) or run `sh start_portal.sh`
    (macOS, Linux). It opens http://localhost:8085.
-2. **Sign in** with a name and a PIN of at least 8 characters. There is no separate sign-up: the first
-   time you use a name, it is created. Names are not case-sensitive. The PIN is stored only as a salted
-   hash on the machine running the portal.
-   That means a fresh download of the project doesn't know your PIN, and nobody can look it up. If the
-   portal says your name is locked with a different PIN and you can't recall it: close the portal, rename
-   `portal/private/contributor_tokens.json`, start the portal and sign in with a new PIN. Your earlier
-   matches stay yours; they are in the registry under your name.
+2. **Sign in** with your contributor name and a private PIN of at least 8 characters. New here?
+   Your first sign-in reserves an available name on the shared claim list. Capitalization and spaces
+   can't be used to take another person's name. On a new computer use the original spelling and PIN.
+   The portal sends a derived key to the service. Your PIN stays on your computer.
+   If your name is reserved or you've forgotten your PIN, ask a maintainer to check your earlier work.
+   Keep your PIN and private files to yourself. Deleting local files won't reset a shared name.
 3. **Claim** a function from the queue. The **Workbench** lists the PC game, the project's only target for now
    (the Xbox, prototype and PS2 matches are archived: [reports/archive/](../reports/archive/README.md)). New here? Choose **Good first functions** above the list: small
    ones with a head start (a look-alike already matched, matched before, or named), with the reason shown.
@@ -160,7 +159,10 @@ No compiler installed, or it's acting up? You can still do steps 1 to 4 with dec
 
 ### Publishing as a maintainer
 
-Sign in under a handle listed in `SCARFACE_MAINTAINERS`. Use a clone on `main` tracking `origin/main`
+The default portal has no maintainers. On your private computer, use the loopback address and set
+`SCARFACE_MAINTAINERS` to your already registered shared name before starting the portal.
+Sign in with the original PIN. The name displayed before sign-in is only a suggestion.
+Use a clone on `main` tracking `origin/main`
 with Git push access to the project. Choose **Submit your work → Publish to GitHub**. No issue is needed
 for your own work. This publishes all saved changes in the portal, including any imported submissions.
 The portal regenerates the website data and the source listings from the same registry before it pushes.

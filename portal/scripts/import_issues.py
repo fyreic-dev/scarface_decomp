@@ -335,7 +335,7 @@ def run_import(base: str, user: str, pin: str, bundle: dict, wait: float = 2.0, 
     last = -1
     while time.time() - t0 < give_up:
         time.sleep(wait)
-        st = call(base, "/api/import-status")
+        st = call(base, "/api/import-status", {"user": user, "pin": pin})
         if st.get("done") != last and st.get("total"):
             last = st.get("done")
             print(f"      {st.get('done')} of {st.get('total')} compiled, {st.get('added', 0)} added", end="\r", flush=True)

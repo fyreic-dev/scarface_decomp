@@ -485,13 +485,13 @@ def test_the_portal_knows_when_it_has_only_the_protected_pc_file(S, monkeypatch)
     assert 'id="pc-protected"' in page and "STATE.pc_view !== 'protected'" in page
 
 
-def test_a_wrong_pin_says_where_pins_are_kept_and_how_to_start_over(S, monkeypatch, tmp_path):
+def test_wrong_pin_never_suggests_resetting_a_shared_account_locally(S, monkeypatch, tmp_path):
     monkeypatch.setattr(S, "AUTH_JSON", tmp_path / "contributor_tokens.json")
     monkeypatch.setattr(S, "LEGACY_AUTH_JSON", tmp_path / "none.json")
     monkeypatch.setattr(S, "_FAILS", {})
     assert S.authenticate("Somebody", "first-pin-1234")[0]
     ok, why = S.authenticate("Somebody", "another-pin-99")
-    assert not ok and "different PIN" in why and "only on this computer" in why and "rename that file" in why
+    assert not ok and "different PIN" in why and "rename" not in why
     assert "first-pin" not in why and "another-pin" not in why
 
 
@@ -964,7 +964,8 @@ def test_a_name_one_letter_off_a_contributors_asks_did_you_mean(S, monkeypatch, 
     assert S.similar_contributor("Completely New") == ""
     ok, why = S.authenticate("RRutherrford (Founder)", "pin-12345678")
     assert not ok and "did you mean 'RRutherrfordd (Founder)'" in why
-    assert S.authenticate("RRutherrford (Founder)", "pin-12345678", confirm_new=True)[0]
+    assert not S.authenticate("RRutherrford (Founder)", "pin-12345678", confirm_new=True)[0]
+    assert S.authenticate("NoahBPetersen", "pin-12345678", confirm_new=True)[0]
     assert S.authenticate("Completely New", "pin-12345678")[0]
 
 

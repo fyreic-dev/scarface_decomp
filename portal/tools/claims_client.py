@@ -103,6 +103,30 @@ class Claims:
         return self.kept_secret(name) or self.secrets_for(name, pin)[0]
 
     # -- requests ----------------------------------------------------------------------------------------
+    def identify(self, name: str, pin: str, *, register: bool, local_verified: bool) -> Tuple[bool, str]:
+        """Prove the shared name before saving any local account. Never trust a cached key on its own."""
+        unavailable = "Cannot check the shared name list. Check your connection and try again."
+        candidates = [self.secret_from_pin(name, pin)]
+        if local_verified:
+            legacy = self.kept_secret(name)
+            if legacy and legacy not in candidates:
+                candidates.append(legacy)
+        for key in candidates:
+            try:
+                code, reply = self._call("POST", "/v1/identity", {
+                    "name": name, "secret": key, "register": register,
+                })
+            except (OSError, ValueError):
+                return False, unavailable
+            if not isinstance(reply, dict):
+                return False, unavailable
+            if code == 200 and reply.get("ok") is True and reply.get("name") == name:
+                self.keep_secret(name, key)
+                return True, ""
+            if code != 403:
+                return False, unavailable
+        return False, str(reply.get("error") or "That name is already in use. Check your PIN.")
+
     def _call(self, method: str, path: str, body: Optional[dict] = None) -> Tuple[int, dict]:
         data = json.dumps(body).encode() if body is not None else None
         req = urllib.request.Request(self.url() + path, data=data, method=method,
