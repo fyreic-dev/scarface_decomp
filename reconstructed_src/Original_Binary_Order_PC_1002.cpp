@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 22,220 of 23,819 functions matched (93.29%). NOT COMPLETE YET.
-// The 1,599 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 22,253 of 23,819 functions matched (93.43%). NOT COMPLETE YET.
+// The 1,566 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -78809,7 +78809,55 @@ void Class_0043C1F0::sub_0043C1F0()
     }
 }
 
-// [TODO] 0x0043C250 GameMemorySegmentCollection::vfunc_04 (91 B)
+// ============================================================================
+// [VERIFIED] GameMemorySegmentCollection::vfunc_04 (0x0043C250, 91 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns 0 when the collection has no block or the ready flag is clear; otherwise looks up a segment slot and calls sub_0043C100 with its offset.
+// ============================================================================
+// bin: pc
+// va: 0x0043C250
+// what: Returns 0 when the collection has no block or the ready flag is clear; otherwise looks up a segment slot and calls sub_0043C100 with its offset.
+// tool: DeepSeek V4.1 Flash 1214
+
+struct Object
+{
+    int sub_0043C100(int, int, int, int);
+};
+
+extern "C" int __cdecl sub_006DEBB0(int, int);
+
+class GameMemorySegmentCollection
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual int vfunc_04(int a1);
+    char m_pad04[0xC];
+    int m_Field10;
+    int m_Field14;
+    int m_Field18;
+    int m_Field1C;
+    char m_pad20[0x4];
+    int m_Field24;
+    unsigned char m_Field28;
+};
+
+int GameMemorySegmentCollection::vfunc_04(int a1)
+{
+    int base = m_Field10;
+    if (!base)
+        return 0;
+    if (!m_Field28)
+        return 0;
+    Object* seg = (Object*)((char*)base + m_Field24 * 8);
+    int f24 = m_Field24;
+    int r = sub_006DEBB0(m_Field14 * 8, m_Field1C);
+    int t1 = m_Field18 * f24 + r + base;
+    return seg->sub_0043C100(a1, t1, m_Field18, m_Field1C);
+}
+
 // ============================================================================
 // [VERIFIED] GameMemorySegmentCollection::vfunc_05 (0x0043C2B0, 150 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -88119,7 +88167,69 @@ int Class_00442500::sub_00442500(const char* a1)
     return r;
 }
 
-// [TODO] 0x00442580 sub_00442580 (122 B)
+// ============================================================================
+// [VERIFIED] sub_00442580 (0x00442580, 122 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00442600 (PC 0x00442600), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00442580
+// what: Returns the first lookup result for a nonzero key from this object or recursively searched compatible children, or zero if none is found.
+// tool: claude-haiku
+// how: read
+
+extern "C" char DAT_007BBEC4[];
+extern "C" char DAT_007B8C70[];
+extern "C" int __cdecl sub_00443A30(int a, int b);
+extern "C" int __cdecl sub_007027CC(int a, int b, int c, int d, int e);
+
+class Class_00442580
+{
+public:
+    int sub_00442580(int a1);
+    char m_pad00[0x10];
+    int m_Field10;
+    char m_pad14[0x1C];
+    int* m_Field30;
+    char m_pad34[0x4];
+    short m_Field38;
+};
+
+int Class_00442580::sub_00442580(int a1)
+{
+    int result, value, i, count;
+
+    result = 0;
+    if (a1 == 0) {
+        return result;
+    }
+    result = m_Field10;
+    result = sub_00443A30(a1, result);
+    value = result;
+    if (value == 0) {
+        result = m_Field38;
+        i = 0;
+        count = result;
+        if (result > 0) {
+            do {
+                short index = (short)i;
+                result = sub_007027CC(m_Field30[index], 0, (int)DAT_007B8C70, (int)DAT_007BBEC4, 0);
+                if (result != 0) {
+                    result = ((Class_00442580*)result)->sub_00442580(a1);
+                    value = result;
+                    if (value != 0) {
+                        break;
+                    }
+                }
+                i += 1;
+            } while (i < count);
+        }
+    }
+    result = value;
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00442600 (0x00442600, 122 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -104336,7 +104446,61 @@ void Class_0044CE50::sub_0044CE50()
     }
 }
 
-// [TODO] 0x0044CEC0 sub_0044CEC0 (105 B)
+// ============================================================================
+// [VERIFIED] sub_0044CEC0 (0x0044CEC0, 105 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Walks the entry list once when its flag is 1, handing each live entry's id to its object or clearing the entry.
+// ============================================================================
+// bin: pc
+// va: 0x0044CEC0
+// what: Walks the entry list once when its flag is 1, handing each live entry's id to its object or clearing the entry.
+// tool: GPT-6.3 Astra
+
+struct Object
+{
+    void sub_0044A940(short);
+};
+
+struct Elem
+{
+    char m_pad00[0xC];
+    Object* m_Field0C; // +0x0C
+    short m_Field10; // +0x10
+    char m_pad12[0x2];
+};
+
+extern "C" bool __cdecl sub_0044ED80(int);
+
+class Class_0044CEC0
+{
+public:
+    void sub_0044CEC0();
+    Elem* Get(short i) { return &m_Field04[i]; }
+    char m_pad00[0x4];
+    Elem* m_Field04; // +0x04
+    char m_pad08[0x4];
+    short m_Field0C; // +0x0C
+    char m_pad0E[0x7];
+    unsigned char m_Field15; // +0x15
+};
+
+void Class_0044CEC0::sub_0044CEC0()
+{
+    Class_0044CEC0* self = this;
+    if (self->m_Field15 != 1)
+        return;
+    int n = self->m_Field0C;
+    for (int i = 0; i < n; i++) {
+        if (self->Get(i)->m_Field0C) {
+            if (sub_0044ED80((int)self->Get(i)->m_Field0C))
+                self->Get(i)->m_Field0C->sub_0044A940(self->Get(i)->m_Field10);
+            else
+                self->Get(i)->m_Field0C = 0;
+        }
+    }
+    self->m_Field15 = 0;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0044CF30 (0x0044CF30, 100 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -119161,7 +119325,484 @@ void Self::sub_0045E240(int arg0) {
     }
 }
 
-// [TODO] 0x0045E680 renderer::Display_List::vfunc_09 (2697 B)
+// ============================================================================
+// [VERIFIED] renderer::Display_List::vfunc_09 (0x0045E680, 2697 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Runs one frame of the display list renderer: sets render states, submits the scene passes, and updates the smoothed frame time.
+// ============================================================================
+// bin: pc
+// va: 0x0045E680
+// what: Runs one frame of the display list renderer: sets render states, submits the scene passes, and updates the smoothed frame time.
+// tool: GPT-6.3 Astra
+
+// renderer::Display_List::vfunc_09 (PC 0x0045E680, 2697 bytes)
+
+struct Tag { int m_Value; };
+
+struct Object;
+struct Context { bool m_Flag; char m_Pad[3]; float m_Matrix[16]; };
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(Tag a1);
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09(int a1, int a2, int a3);
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12(int a1);
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62(int a1);
+    virtual void vfunc_63();
+    virtual void vfunc_64(int a1, int a2, int a3, int a4);
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70(int a1);
+    virtual void vfunc_71();
+    virtual void vfunc_72(int a1);
+    virtual void vfunc_73();
+    virtual void vfunc_74(int a1);
+    virtual void vfunc_75();
+    virtual void vfunc_76(int a1);
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82(int a1, int a2, int a3);
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86(bool a1);
+    virtual bool vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual Object* vfunc_100(int a1);
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void vfunc_106();
+    virtual void vfunc_107();
+    virtual void vfunc_108();
+    virtual void vfunc_109();
+    virtual void vfunc_110();
+    virtual void vfunc_111(int a1);
+};
+
+struct State
+{
+    char m_Pad00[0x42];
+    bool m_Field42;
+    bool sub_0046A520();
+    void sub_0046B930(int a1);
+};
+
+struct Global
+{
+    char m_Pad00[0x1c];
+    State* m_State;
+    char m_Pad20[4];
+    Object* m_Object24;
+    char m_Pad28[8];
+    Object* m_Object30;
+    Object* m_Object34;
+    Object* m_Object38;
+};
+
+struct Gate
+{
+    bool sub_0055F0B0();
+};
+
+struct Sys
+{
+    char m_Pad00[0x3c];
+    bool m_Field3C;
+};
+
+struct Holder50
+{
+    void sub_00683340();
+};
+
+struct Sub2D0
+{
+    char m_Pad00[0x50];
+    Holder50* m_Field50;
+};
+
+struct Scene
+{
+    char m_Pad00[0x54];
+    char* m_Field54;
+    char m_Pad58[8];
+    char* m_Field60;
+    char m_Pad64[0x26c];
+    Sub2D0* m_Field2D0;
+};
+
+extern "C" Object* DAT_00831684;
+extern "C" Global* DAT_008111D0;
+extern "C" Gate* DAT_008251A8;
+extern "C" Sys* DAT_0083168C;
+extern "C" char sub_00460A50[];
+
+bool __cdecl sub_00461D40(void);
+bool __cdecl sub_00461D60(void);
+int __cdecl sub_004636F0(void);
+Object* __cdecl sub_0067BA30(void);
+unsigned __int64 __cdecl sub_006DC000(void);
+void __cdecl sub_00686630(float a1);
+
+static float DAT_007BF9FC = 33.3f;
+static float DAT_007BF9F8 = 30.0f;
+static bool DAT_007BFB54 = true;
+static bool DAT_007BFB55 = true;
+static float DAT_0081088C;
+
+#define RENDER_SKIP_COND (DAT_008111D0->m_State->sub_0046A520() && (sub_00461D40() || (sub_00461D60() && DAT_008251A8->sub_0055F0B0())))
+
+namespace renderer {
+
+class Display_List
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+
+    char m_Pad04[0x2c];
+    Scene* m_Field30;
+    char m_Pad34[0x75];
+    bool m_FieldA9;
+
+    void sub_00459810(Context* a1);
+    void sub_00459910(int a1, int a2);
+    void sub_00459A00(Context* a1);
+    void sub_00459BE0(Context* a1);
+    void sub_00459C80();
+    void sub_00459F70();
+    void sub_0045A010(Context* a1);
+    void sub_0045A4C0(Context* a1);
+    void sub_0045A620();
+    void sub_0045A680(Context* a1);
+    void sub_0045A770(Context* a1);
+    void sub_0045A7F0(Context* a1);
+    void sub_0045A890(Context* a1);
+    void sub_0045A910(Context* a1);
+    void sub_0045A9B0(Context* a1);
+    void sub_0045AA50(Context* a1);
+    void sub_0045AB20(Context* a1);
+    void sub_0045AC10();
+    void sub_0045AC90();
+    void sub_0045B0C0();
+    void sub_0045B240(Context* a1);
+    void sub_0045B590();
+    void sub_0045B870();
+    void sub_0045BCE0(Context* a1);
+    void sub_0045BF30(Context* a1);
+    void sub_0045C280(Context* a1);
+    void sub_0045C3C0();
+    void sub_0045C590();
+    void sub_0045C800(Context* a1);
+    void sub_0045CAF0();
+    void sub_0045CCD0();
+    void sub_0045CE00();
+    void sub_0045CFB0();
+    void sub_0045D140(Context* a1);
+    void sub_0045D1F0();
+    void sub_0045DA30();
+    void sub_0045DB80(Context* a1);
+    void sub_0045DCF0(Context* a1);
+    void sub_0045DEB0(Context* a1);
+    void sub_0045E030(Context* a1);
+    void sub_0045E240(Context* a1);
+};
+
+void Display_List::vfunc_09()
+{
+    if (Object* p = DAT_00831684->vfunc_100(0x400002))
+        p->vfunc_03();
+
+    bool b = DAT_00831684->vfunc_87();
+    DAT_00831684->vfunc_100(0x10b);
+    DAT_00831684->vfunc_62(1);
+    Context local;
+    local.m_Flag = false;
+    DAT_00831684->vfunc_64(1, 1, 1, 0);
+    DAT_00831684->vfunc_86(0);
+    sub_00459A00(&local);
+    DAT_00831684->vfunc_86(b);
+    sub_0045D140(&local);
+    DAT_00831684->vfunc_64(1, 1, 1, 1);
+
+    if (!RENDER_SKIP_COND) {
+        DAT_00831684->vfunc_64(1, 1, 1, 0);
+        sub_0045CCD0();
+        sub_0045A680(&local);
+        sub_00459910(0x34, 0);
+        DAT_00831684->vfunc_64(0, 0, 0, 1);
+        DAT_00831684->vfunc_111(1);
+        Tag mode = { 0x1000000 };
+        DAT_00831684->vfunc_06(mode);
+        DAT_00831684->vfunc_12(1);
+        DAT_00831684->vfunc_111(0);
+        DAT_00831684->vfunc_64(1, 1, 1, 0);
+        DAT_00831684->vfunc_64(1, 1, 1, 1);
+        sub_00459910(0x35, 0);
+    }
+
+    sub_0045C800(&local);
+    sub_0045A620();
+    DAT_00831684->vfunc_100(0x103)->vfunc_18();
+    DAT_00831684->vfunc_72(1);
+    DAT_00831684->vfunc_82(0, 0, 0);
+    DAT_00831684->vfunc_74(6);
+    DAT_00831684->vfunc_64(1, 1, 1, 0);
+    DAT_00831684->vfunc_76(1);
+    DAT_00831684->vfunc_86(0);
+    sub_0045DCF0(&local);
+    DAT_00831684->vfunc_86(1);
+    DAT_00831684->vfunc_72(0);
+    DAT_00831684->vfunc_64(1, 1, 1, 1);
+    sub_0045DEB0(&local);
+    sub_0045AC10();
+
+    if (!RENDER_SKIP_COND) {
+        DAT_00831684->vfunc_64(1, 1, 1, 0);
+        DAT_00831684->vfunc_70(0);
+        sub_0045B590();
+        DAT_00831684->vfunc_70(1);
+        sub_0045CFB0();
+        DAT_00831684->vfunc_64(1, 1, 1, 1);
+        sub_0045BCE0(&local);
+    }
+
+    if (DAT_007BFB55) {
+        struct ListPair { char* m_First; char* m_Second; };
+        ListPair lists;
+        lists.m_First = m_Field30->m_Field54;
+        lists.m_Second = m_Field30->m_Field60;
+        if (lists.m_First || lists.m_Second) {
+            Object* p = DAT_00831684->vfunc_100(0x108);
+            p->vfunc_07();
+            sub_0045CAF0();
+            p->vfunc_08();
+        }
+    }
+
+    if (!RENDER_SKIP_COND) {
+        DAT_008111D0->m_State->sub_0046B930(1);
+        sub_00459910(0x31, 0);
+        sub_0045AA50(&local);
+        sub_0045A890(&local);
+        sub_0045A770(&local);
+    }
+
+    if (sub_004636F0() >= 0) {
+        sub_00459BE0(&local);
+        DAT_008111D0->m_State->sub_0046B930(1);
+        if (m_Field30->m_Field2D0)
+            m_Field30->m_Field2D0->m_Field50->sub_00683340();
+    }
+
+    DAT_00831684->vfunc_64(1, 1, 1, 0);
+    sub_0045D1F0();
+    sub_0045E030(&local);
+    DAT_00831684->vfunc_70(0);
+    sub_0045B870();
+    DAT_00831684->vfunc_70(1);
+    DAT_00831684->vfunc_64(1, 1, 1, 1);
+    {
+        State* state = DAT_008111D0->m_State;
+        if (state->m_Field42) {
+            DAT_00831684->vfunc_64(1, 1, 1, 0);
+            DAT_00831684->vfunc_70(0);
+            sub_0045DB80(&local);
+            DAT_00831684->vfunc_70(1);
+            DAT_00831684->vfunc_64(1, 1, 1, 1);
+        }
+    }
+    sub_0045A4C0(&local);
+    DAT_00831684->vfunc_64(1, 1, 1, 0);
+    sub_0045E240(&local);
+    sub_0045AC90();
+    DAT_00831684->vfunc_64(1, 1, 1, 1);
+    sub_0045C280(&local);
+    sub_0045BF30(&local);
+    {
+        State* state = DAT_008111D0->m_State;
+        if (state->m_Field42) {
+            DAT_00831684->vfunc_64(1, 1, 1, 0);
+            DAT_00831684->vfunc_70(0);
+            sub_0045DA30();
+            DAT_00831684->vfunc_70(1);
+            DAT_00831684->vfunc_64(1, 1, 1, 1);
+        }
+    }
+
+    if (!RENDER_SKIP_COND) {
+        sub_00459910(0x36, 1);
+    }
+
+    DAT_008111D0->m_State->sub_0046B930(1);
+    sub_00459910(0x33, 1);
+    DAT_00831684->vfunc_64(1, 1, 1, 0);
+    DAT_008111D0->m_Object34->vfunc_11();
+    sub_0067BA30()->vfunc_09((int)this, 0, (int)sub_00460A50);
+    DAT_00831684->vfunc_64(1, 1, 1, 1);
+
+    if (!RENDER_SKIP_COND) {
+        sub_0045AB20(&local);
+        sub_0045A7F0(&local);
+    }
+
+    sub_0045A910(&local);
+    sub_0045A010(&local);
+    sub_0045B240(&local);
+
+    if (DAT_008111D0->m_Object24 && DAT_008111D0->m_State->sub_0046A520())
+        DAT_008111D0->m_Object24->vfunc_11();
+
+    if (RENDER_SKIP_COND) {
+        sub_0045CCD0();
+        sub_0045A680(&local);
+        DAT_00831684->vfunc_64(1, 1, 1, 0);
+        DAT_00831684->vfunc_70(0);
+        sub_0045B590();
+        DAT_00831684->vfunc_64(1, 1, 1, 1);
+        DAT_00831684->vfunc_70(1);
+        sub_00459910(0x34, 0);
+        sub_00459910(0x35, 0);
+        sub_0045BCE0(&local);
+        sub_0045AA50(&local);
+        sub_0045A890(&local);
+        sub_0045A770(&local);
+        sub_0045CFB0();
+        DAT_008111D0->m_State->sub_0046B930(1);
+        sub_00459910(0x31, 0);
+        sub_00459910(0x36, 1);
+        sub_0045AB20(&local);
+        sub_0045A7F0(&local);
+    }
+
+    sub_0045CE00();
+    m_FieldA9 = true;
+    sub_0045C3C0();
+    DAT_00831684->vfunc_70(0);
+    sub_0045C590();
+    DAT_00831684->vfunc_70(1);
+    DAT_008111D0->m_Object30->vfunc_11();
+    sub_00459C80();
+    sub_0045A9B0(&local);
+    sub_00459F70();
+    DAT_00831684->vfunc_70(0);
+    DAT_008111D0->m_Object38->vfunc_11();
+    DAT_00831684->vfunc_70(1);
+    sub_00459910(0x37, 1);
+    sub_00459910(0x38, 1);
+    DAT_00831684->vfunc_86(0);
+    if (DAT_0083168C->m_Field3C)
+        sub_00459810(&local);
+    DAT_00831684->vfunc_86(b);
+    if (m_FieldA9) {
+        Object* p = DAT_00831684->vfunc_100(0x103);
+        p->vfunc_14();
+        p->vfunc_17();
+        p->vfunc_04();
+    }
+    sub_0045B0C0();
+
+    static unsigned __int64 s_LastTime = sub_006DC000() - 33333;
+    unsigned __int64 now = sub_006DC000();
+    float elapsed = (float)(now - s_LastTime) * 0.001f;
+    s_LastTime = now;
+    DAT_007BF9FC = DAT_007BF9FC * 0.9f + elapsed * 0.1f;
+    DAT_0081088C = 1.0f - 33.3f / (DAT_007BF9FC < 33.3f ? 33.3f : DAT_007BF9FC);
+    DAT_007BF9F8 = (1.0f - DAT_0081088C) * 30.0f;
+    if (!DAT_007BFB54)
+        DAT_0081088C = 0.0f;
+    sub_00686630(1.0f - DAT_0081088C * 0.5f);
+}
+
+}
+
 // [TODO] 0x0045F110 sub_0045F110 (593 B)
 // ============================================================================
 // [VERIFIED] renderer::Display_List::vfunc_03 (0x0045F370, 30 B)
@@ -137830,7 +138471,71 @@ void Obj::sub_00470650(int arg0) {
     }
 }
 
-// [TODO] 0x00470730 sub_00470730 (99 B)
+// ============================================================================
+// [VERIFIED] sub_00470730 (0x00470730, 99 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Walks the active effect list and applies the given parameters to each effect whose type check returns 2
+// ============================================================================
+// bin: pc
+// va: 0x00470730
+// what: Walks the active effect list and applies the given parameters to each effect whose type check returns 2
+// tool: GPT-6.3 Astra
+
+// sub_00470730 (PC 0x00470730, 99 bytes)
+// Names and types are guesses; rename and retype them as you work it out. Calls and
+// globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual int vfunc_25();
+    void sub_00694FF0(int, float, bool);
+};
+
+extern "C" int __stdcall sub_00473FC0(int);
+
+void __stdcall sub_00470730(int a1, float a2, bool a3)
+{
+    int r_ebx, r_edi, t3, t6;
+
+    r_edi = *(int*)(sub_00473FC0(0) + 68);
+    r_ebx = 0;
+    if ((unsigned int)((unsigned short)((*(int*)(r_edi + 40) - *(int*)(r_edi + 36)) >> 3)) > (unsigned int)0) {
+        do {
+            t3 = *(int*)(*(int*)(r_edi + 36) + (((unsigned short)((unsigned short)r_ebx)) * 8));
+            if (((Object*)*(int*)(*(int*)(r_edi + 36) + (((unsigned short)((unsigned short)r_ebx)) * 8)))->vfunc_25() == 2) {
+                ((Object*)t3)->sub_00694FF0(a1, a2, a3);
+            }
+            t6 = *(int*)(r_edi + 40) - *(int*)(r_edi + 36);
+            r_ebx += 1;
+        } while ((unsigned int)r_ebx < (unsigned int)((unsigned short)((unsigned short)(t6 >> 3))));
+    }
+}
+
 // ============================================================================
 // [VERIFIED] renderer::OceanPrimitive::vfunc_08 (0x004707A0, 13 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -167035,7 +167740,43 @@ extern "C" const void* __cdecl sub_004881F0(void)
     return (const void*)&sub_004881F0;
 }
 
-// [TODO] 0x00488200 sub_00488200 (41 B)
+// ============================================================================
+// [VERIFIED] sub_00488200 = CScript::RegisteredFunction::RegisteredFunction (0x00488200, 41 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: CScript::RegisteredFunction constructor: stores its vtable, clears +0x04 and +0x0A, clamps the argument count to 0 into +0x08 and returns this.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00488200.cpp --va 0x00488200 --bin pc --match '??0RegisteredFunction@CScript@@'
+// bin: pc
+// va: 0x00488200
+// what: CScript::RegisteredFunction constructor: stores its vtable, clears +0x04 and +0x0A, clamps the argument count to 0 into +0x08 and returns this.
+// tool: GPT-6.3 Astra
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);
+    virtual ~RegisteredFunction();
+    int m_Field04;
+    unsigned char m_Field08;
+    unsigned char m_Field09;
+    unsigned char m_Field0A;
+};
+
+inline int Max(int a, int b)
+{
+    return a > b ? a : b;
+}
+
+RegisteredFunction::RegisteredFunction(int count)
+{
+    m_Field04 = 0;
+    m_Field08 = Max(count, 0);
+    m_Field0A = 0;
+}
+}
+
 // ============================================================================
 // [VERIFIED] sub_00488230 (0x00488230, 430 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -192139,7 +192880,64 @@ void __cdecl sub_004A16A0(int arg0) {
     }
 }
 
-// [TODO] 0x004A1720 sub_004A1720 (79 B)
+// ============================================================================
+// [VERIFIED] sub_004A1720 (0x004A1720, 79 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns true if the object's lookup entry is found and its low four state bits are nonzero.
+// ============================================================================
+// bin: pc
+// va: 0x004A1720
+// what: Returns true if the object's lookup entry is found and its low four state bits are nonzero.
+// tool: GPT-6.3 Astra
+
+extern "C" void DAT_0081CC48(void);
+extern "C" int DAT_0081CC78;
+extern "C" char DAT_0081CC98[];
+extern "C" char DAT_0081CCC8[];
+
+struct Bits_004A1720
+{
+    char m_pad00[0x74];
+    unsigned int m_Field74 : 4;
+};
+
+struct Inner_004A1720
+{
+    char m_pad00[0x2C];
+    Bits_004A1720* m_Field2C;
+};
+
+class Class_004A1720
+{
+public:
+    bool sub_004A1720();
+};
+
+bool Class_004A1720::sub_004A1720()
+{
+    int index;
+    unsigned int offset;
+    int result;
+
+    if ((int)this == DAT_0081CC78) {
+        result = (int)DAT_0081CC48;
+    } else {
+        result = 0;
+        index = 0;
+        for (offset = 0; offset < 152; offset += 76) {
+            if ((int)this == *(int *)(DAT_0081CCC8 + offset)) {
+                result = (int)(DAT_0081CC98 + index * 76);
+                break;
+            }
+            index += 1;
+        }
+    }
+    if (result) {
+        return 0 != ((Inner_004A1720 *)result)->m_Field2C->m_Field74;
+    }
+    return false;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004A1770 (0x004A1770, 27 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -317033,7 +317831,71 @@ struct Queue{Item*begin,*pos,*back,*end;void sub_00518FB0(const Item&);__forcein
 struct Root{char pad[0xd0];Queue q;void sub_00519960(int,int,int);__forceinline void push(const Item&i){q.append(i,q.pos>=q.end);}};
 void Root::sub_00519960(int x,int y,int z){push(z==0?Item(x,y,true):Item(x,y,false));}
 
-// [TODO] 0x00519A10 sub_00519A10 (109 B)
+// ============================================================================
+// [VERIFIED] sub_00519A10 (0x00519A10, 109 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Appends a new item to the object's queue, advancing its ring position when full.
+// ============================================================================
+// bin: pc
+// va: 0x00519A10
+// what: Appends a new item to the object's queue, advancing its ring position when full.
+// tool: GPT-6.3 Astra
+
+struct Class_004BF590
+{
+    Class_004BF590(int);
+    int id;
+};
+
+struct Item
+{
+    int a;
+    Class_004BF590 b;
+    int c;
+    bool flag;
+    float f;
+    Item(int x, int y, bool z) : a(x), b(y), c(0), flag(z), f(-1.0f) {}
+};
+
+struct Queue
+{
+    Item* begin;
+    Item* pos;
+    Item* back;
+    Item* end;
+    void sub_00518FB0(const Item&);
+    __forceinline bool full() { return pos >= end; }
+    __forceinline void prev()
+    {
+        if (pos >= end) pos = begin;
+        if (pos == back) pos = end;
+        --pos;
+    }
+    __forceinline void append(const Item& i, bool full)
+    {
+        if (full) prev();
+        sub_00518FB0(i);
+    }
+};
+
+struct Root
+{
+    char pad[0xd0];
+    Queue q;
+    void sub_00519A10(int a1, int a2);
+    __forceinline void push(const Item& i)
+    {
+        q.append(i, q.full());
+    }
+};
+
+void Root::sub_00519A10(int a1, int a2)
+{
+    Item item(a1, 0, false);
+    item.c = a2;
+    push(item);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00519A80 (0x00519A80, 76 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -452164,7 +453026,305 @@ float Class_0057E2F0::sub_0057E2F0() {
     return (float)atan2((double)a, (double)m_Field04);
 }
 
-// [TODO] 0x0057E310 sub_0057E310 (4574 B)
+// ============================================================================
+// [VERIFIED] sub_0057E310 (0x0057E310, 4574 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Reads a character's cached action-map button states and analog controls into the character's input fields.
+// ============================================================================
+// bin: pc
+// va: 0x0057E310
+// tool: GPT-6.3 Astra
+// what: Reads a character's cached action-map button states and analog controls into the character's input fields.
+extern "C" unsigned int __cdecl sub_006DC190(const char* text, unsigned int start) throw(...);
+extern "C" float DAT_0073C564;
+extern "C" char DAT_007492CC[];
+extern "C" char DAT_007492C4[];
+extern "C" char DAT_007492B8[];
+extern "C" char DAT_007492A8[];
+extern "C" char DAT_007492A0[];
+extern "C" char DAT_00746D88[];
+extern "C" char DAT_0073C654[];
+extern "C" char DAT_0073B0F4[];
+extern "C" char DAT_00749290[];
+extern "C" char DAT_00749284[];
+extern "C" char DAT_00749278[];
+extern "C" char DAT_0074926C[];
+extern "C" char DAT_00749260[];
+extern "C" char DAT_00749258[];
+extern "C" char DAT_00749244[];
+extern "C" char DAT_00749234[];
+extern "C" char DAT_0074922C[];
+extern "C" char DAT_00749224[];
+extern "C" char DAT_0074921C[];
+extern "C" char DAT_00749214[];
+extern "C" char DAT_0074920C[];
+extern "C" char DAT_00749200[];
+extern "C" char DAT_007491F4[];
+extern "C" char DAT_007491EC[];
+extern "C" char DAT_007491E4[];
+extern "C" char DAT_007491DC[];
+extern "C" char DAT_0073C610[];
+extern "C" char DAT_0073C624[];
+extern "C" char DAT_00746DC8[];
+extern "C" char DAT_00746DB4[];
+extern "C" char DAT_00746E50[];
+extern "C" char DAT_00746E3C[];
+extern "C" char DAT_00746E28[];
+extern "C" char DAT_00746E14[];
+extern "C" char DAT_0073C5F0[];
+extern "C" char DAT_0073C600[];
+extern "C" char DAT_00746E04[];
+extern "C" char DAT_00746DF4[];
+extern "C" char DAT_00746DDC[];
+extern "C" char DAT_00746DE8[];
+extern "C" char DAT_007491D0[];
+static unsigned char DAT_007CF781;
+static unsigned char DAT_007CF780;
+static unsigned char DAT_007CF77F;
+static unsigned char DAT_007CF77E;
+static unsigned char DAT_007CF77D;
+static unsigned char DAT_007CF77C;
+static unsigned char DAT_007CF77B;
+static unsigned char DAT_007CF77A;
+static unsigned char DAT_007CF779;
+static unsigned char DAT_007CF778;
+static unsigned char DAT_007CF777;
+static unsigned char DAT_007CF776;
+static unsigned char DAT_007CF775;
+static unsigned char DAT_007CF774;
+static unsigned char DAT_007CF773;
+static unsigned char DAT_007CF772;
+static unsigned char DAT_007CF771;
+static unsigned char DAT_007CF770;
+static unsigned char DAT_007CF76F;
+static unsigned char DAT_007CF76E;
+static unsigned char DAT_007CF76D;
+static unsigned char DAT_007CF76C;
+static unsigned char DAT_007CF76B;
+static unsigned char DAT_007CF76A;
+static unsigned char DAT_007CF769;
+static unsigned char DAT_007CF768;
+static unsigned char DAT_007CF767;
+static unsigned char DAT_007CF766;
+static unsigned char DAT_007CF765;
+static unsigned char DAT_007CF764;
+static unsigned char DAT_007CF763;
+static unsigned char DAT_007CF762;
+static unsigned char DAT_007CF761;
+static unsigned char DAT_007CF760;
+static unsigned char DAT_007CF75F;
+static unsigned char DAT_007CF75E;
+static unsigned char DAT_007CF75D;
+static unsigned char DAT_007CF75C;
+static unsigned char DAT_007CF75B;
+static unsigned char DAT_007CF75A;
+static unsigned char DAT_007CF759;
+
+class ActionMap
+{
+public:
+    unsigned char sub_0042C500(unsigned int hash);
+    int sub_0042C540(unsigned char index);
+    float sub_0042C580(unsigned char index);
+};
+
+extern "C" ActionMap* DAT_00825DA8;
+
+inline float absf_0057E310(float x)
+{
+    *(unsigned int*)&x &= 0x7FFFFFFF;
+    return x;
+}
+
+inline float ReadControl_0057E310(ActionMap* map, unsigned char index)
+{
+    if (index >= 0xFF) goto zero;
+    {
+        float value = map->sub_0042C580(index);
+        if (value == DAT_0073C564) goto zero;
+        return value;
+    }
+zero:
+    return 0.0f;
+}
+
+class Class_0057E310
+{
+public:
+    void sub_0057E150();
+    void sub_0057E310(ActionMap* map);
+    float m_Field00;
+    float m_Field04;
+    float m_Field08;
+    float m_Field0C;
+    char m_pad10[0x2];
+    unsigned short m_Field12;
+    unsigned short m_Field14;
+    unsigned short m_Field16;
+    unsigned short m_Field18;
+    unsigned short m_Field1A;
+    unsigned short m_Field1C;
+    unsigned short m_Field1E;
+    unsigned short m_Field20;
+    unsigned short m_Field22;
+    unsigned short m_Field24;
+    char m_pad26[0x4];
+    unsigned short m_Field2A;
+    unsigned short m_Field2C;
+    unsigned short m_Field2E;
+    unsigned short m_Field30;
+    unsigned short m_Field32;
+    unsigned short m_Field34;
+    unsigned short m_Field36;
+    unsigned short m_Field38;
+    unsigned short m_Field3A;
+    unsigned short m_Field3C;
+    unsigned short m_Field3E;
+    unsigned short m_Field40;
+    unsigned short m_Field42;
+    unsigned short m_Field44;
+    unsigned short m_Field46;
+    unsigned short m_Field48;
+};
+
+void Class_0057E310::sub_0057E310(ActionMap* map)
+{
+    static unsigned int sHash0 = sub_006DC190(DAT_007492CC, 0);
+    static unsigned int sHash1 = sub_006DC190(DAT_007492C4, 0);
+    static unsigned int sHash2 = sub_006DC190(DAT_007492B8, 0);
+    static unsigned int sHash3 = sub_006DC190(DAT_007492A8, 0);
+    static unsigned int sHash4 = sub_006DC190(DAT_007492A0, 0);
+    static unsigned int sHash5 = sub_006DC190(DAT_00746D88, 0);
+    static unsigned int sHash6 = sub_006DC190(DAT_0073C654, 0);
+    static unsigned int sHash7 = sub_006DC190(DAT_0073B0F4, 0);
+    static unsigned int sHash8 = sub_006DC190(DAT_00749290, 0);
+    static unsigned int sHash9 = sub_006DC190(DAT_00749284, 0);
+    static unsigned int sHash10 = sub_006DC190(DAT_00749278, 0);
+    static unsigned int sHash11 = sub_006DC190(DAT_0074926C, 0);
+    static unsigned int sHash12 = sub_006DC190(DAT_00749260, 0);
+    static unsigned int sHash13 = sub_006DC190(DAT_00749258, 0);
+    static unsigned int sHash14 = sub_006DC190(DAT_00749244, 0);
+    static unsigned int sHash15 = sub_006DC190(DAT_00749234, 0);
+    static unsigned int sHash16 = sub_006DC190(DAT_0074922C, 0);
+    static unsigned int sHash17 = sub_006DC190(DAT_00749224, 0);
+    static unsigned int sHash18 = sub_006DC190(DAT_0074921C, 0);
+    static unsigned int sHash19 = sub_006DC190(DAT_00749214, 0);
+    static unsigned int sHash20 = sub_006DC190(DAT_0074920C, 0);
+    static unsigned int sHash21 = sub_006DC190(DAT_00749200, 0);
+    static unsigned int sHash22 = sub_006DC190(DAT_007491F4, 0);
+    static unsigned int sHash23 = sub_006DC190(DAT_007491EC, 0);
+    static unsigned int sHash24 = sub_006DC190(DAT_007491E4, 0);
+    static unsigned int sHash25 = sub_006DC190(DAT_007491DC, 0);
+    static unsigned int sHash26 = sub_006DC190(DAT_0073C610, 0);
+    static unsigned int sHash27 = sub_006DC190(DAT_0073C624, 0);
+    static unsigned int sHash28 = sub_006DC190(DAT_00746DC8, 0);
+    static unsigned int sHash29 = sub_006DC190(DAT_00746DB4, 0);
+    static unsigned int sHash30 = sub_006DC190(DAT_00746E50, 0);
+    static unsigned int sHash31 = sub_006DC190(DAT_00746E3C, 0);
+    static unsigned int sHash32 = sub_006DC190(DAT_00746E28, 0);
+    static unsigned int sHash33 = sub_006DC190(DAT_00746E14, 0);
+    static unsigned int sHash34 = sub_006DC190(DAT_0073C5F0, 0);
+    static unsigned int sHash35 = sub_006DC190(DAT_0073C600, 0);
+    static unsigned int sHash36 = sub_006DC190(DAT_00746E04, 0);
+    static unsigned int sHash37 = sub_006DC190(DAT_00746DF4, 0);
+    static unsigned int sHash38 = sub_006DC190(DAT_00746DDC, 0);
+    static unsigned int sHash39 = sub_006DC190(DAT_00746DE8, 0);
+    static unsigned int sHash40 = sub_006DC190(DAT_007491D0, 0);
+    if (map != 0) {
+        if (DAT_00825DA8 != map) {
+            sub_0057E150();
+            DAT_00825DA8 = map;
+            DAT_007CF781 = map->sub_0042C500(sHash0);
+            DAT_007CF780 = map->sub_0042C500(sHash1);
+            DAT_007CF77F = map->sub_0042C500(sHash2);
+            DAT_007CF77E = map->sub_0042C500(sHash3);
+            DAT_007CF77D = map->sub_0042C500(sHash4);
+            DAT_007CF77C = map->sub_0042C500(sHash5);
+            DAT_007CF77B = map->sub_0042C500(sHash6);
+            DAT_007CF77A = map->sub_0042C500(sHash7);
+            DAT_007CF779 = map->sub_0042C500(sHash8);
+            DAT_007CF778 = map->sub_0042C500(sHash9);
+            DAT_007CF777 = map->sub_0042C500(sHash10);
+            DAT_007CF776 = map->sub_0042C500(sHash11);
+            DAT_007CF775 = map->sub_0042C500(sHash12);
+            DAT_007CF774 = map->sub_0042C500(sHash13);
+            DAT_007CF773 = map->sub_0042C500(sHash14);
+            DAT_007CF772 = map->sub_0042C500(sHash15);
+            DAT_007CF771 = map->sub_0042C500(sHash16);
+            DAT_007CF770 = map->sub_0042C500(sHash17);
+            DAT_007CF76F = map->sub_0042C500(sHash18);
+            DAT_007CF76E = map->sub_0042C500(sHash19);
+            DAT_007CF76D = map->sub_0042C500(sHash20);
+            DAT_007CF76C = map->sub_0042C500(sHash21);
+            DAT_007CF76B = map->sub_0042C500(sHash22);
+            DAT_007CF76A = map->sub_0042C500(sHash23);
+            DAT_007CF769 = map->sub_0042C500(sHash24);
+            DAT_007CF768 = map->sub_0042C500(sHash25);
+            DAT_007CF767 = map->sub_0042C500(sHash26);
+            DAT_007CF766 = map->sub_0042C500(sHash27);
+            DAT_007CF765 = map->sub_0042C500(sHash28);
+            DAT_007CF764 = map->sub_0042C500(sHash29);
+            DAT_007CF763 = map->sub_0042C500(sHash30);
+            DAT_007CF762 = map->sub_0042C500(sHash31);
+            DAT_007CF761 = map->sub_0042C500(sHash32);
+            DAT_007CF760 = map->sub_0042C500(sHash33);
+            DAT_007CF75F = map->sub_0042C500(sHash34);
+            DAT_007CF75E = map->sub_0042C500(sHash35);
+            DAT_007CF75D = map->sub_0042C500(sHash36);
+            DAT_007CF75C = map->sub_0042C500(sHash37);
+            DAT_007CF75B = map->sub_0042C500(sHash38);
+            DAT_007CF75A = map->sub_0042C500(sHash39);
+            DAT_007CF759 = map->sub_0042C500(sHash40);
+            return;
+        }
+        m_Field20 = (DAT_007CF781 < 0xFF) ? map->sub_0042C540(DAT_007CF781) : 0;
+        m_Field22 = (DAT_007CF780 < 0xFF) ? map->sub_0042C540(DAT_007CF780) : 0;
+        m_Field24 = (DAT_007CF77F < 0xFF) ? map->sub_0042C540(DAT_007CF77F) : 0;
+        m_Field1A = (DAT_007CF77E < 0xFF) ? map->sub_0042C540(DAT_007CF77E) : 0;
+        m_Field12 = (DAT_007CF77D < 0xFF) ? map->sub_0042C540(DAT_007CF77D) : 0;
+        m_Field36 = (DAT_007CF77C < 0xFF) ? map->sub_0042C540(DAT_007CF77C) : 0;
+        m_Field18 = (DAT_007CF77B < 0xFF) ? map->sub_0042C540(DAT_007CF77B) : 0;
+        m_Field1C = (DAT_007CF77A < 0xFF) ? map->sub_0042C540(DAT_007CF77A) : 0;
+        m_Field1E = (DAT_007CF779 < 0xFF) ? map->sub_0042C540(DAT_007CF779) : 0;
+        m_Field30 = (DAT_007CF778 < 0xFF) ? map->sub_0042C540(DAT_007CF778) : 0;
+        m_Field2E = (DAT_007CF777 < 0xFF) ? map->sub_0042C540(DAT_007CF777) : 0;
+        m_Field2A = (DAT_007CF776 < 0xFF) ? map->sub_0042C540(DAT_007CF776) : 0;
+        m_Field2C = (DAT_007CF775 < 0xFF) ? map->sub_0042C540(DAT_007CF775) : 0;
+        m_Field14 = (DAT_007CF774 < 0xFF) ? map->sub_0042C540(DAT_007CF774) : 0;
+        m_Field16 = (DAT_007CF773 < 0xFF) ? map->sub_0042C540(DAT_007CF773) : 0;
+        m_Field38 = (DAT_007CF772 < 0xFF) ? map->sub_0042C540(DAT_007CF772) : 0;
+        m_Field3A = (DAT_007CF771 < 0xFF) ? map->sub_0042C540(DAT_007CF771) : 0;
+        m_Field32 = (DAT_007CF770 < 0xFF) ? map->sub_0042C540(DAT_007CF770) : 0;
+        m_Field34 = (DAT_007CF76F < 0xFF) ? map->sub_0042C540(DAT_007CF76F) : 0;
+        m_Field3C = (DAT_007CF76E < 0xFF) ? map->sub_0042C540(DAT_007CF76E) : 0;
+        m_Field3E = (DAT_007CF76D < 0xFF) ? map->sub_0042C540(DAT_007CF76D) : 0;
+        m_Field40 = (DAT_007CF76C < 0xFF) ? map->sub_0042C540(DAT_007CF76C) : 0;
+        m_Field42 = (DAT_007CF76B < 0xFF) ? map->sub_0042C540(DAT_007CF76B) : 0;
+        m_Field44 = (DAT_007CF76A < 0xFF) ? map->sub_0042C540(DAT_007CF76A) : 0;
+        m_Field46 = (DAT_007CF769 < 0xFF) ? map->sub_0042C540(DAT_007CF769) : 0;
+        m_Field48 = (DAT_007CF768 < 0xFF) ? map->sub_0042C540(DAT_007CF768) : 0;
+        m_Field00 = ReadControl_0057E310(map, DAT_007CF767) - ReadControl_0057E310(map, DAT_007CF766);
+        m_Field04 = ReadControl_0057E310(map, DAT_007CF765) - ReadControl_0057E310(map, DAT_007CF764);
+        m_Field08 = ReadControl_0057E310(map, DAT_007CF763) - ReadControl_0057E310(map, DAT_007CF762);
+        m_Field0C = ReadControl_0057E310(map, DAT_007CF761) - ReadControl_0057E310(map, DAT_007CF760);
+        float v34 = ReadControl_0057E310(map, DAT_007CF75F);
+        float v35 = ReadControl_0057E310(map, DAT_007CF75E);
+        float v36 = ReadControl_0057E310(map, DAT_007CF75D);
+        float v37 = ReadControl_0057E310(map, DAT_007CF75C);
+        float v38 = ReadControl_0057E310(map, DAT_007CF75A);
+        float v39 = ReadControl_0057E310(map, DAT_007CF75B);
+        if (absf_0057E310(v34) > absf_0057E310(m_Field00)) m_Field00 = v34;
+        if (absf_0057E310(v35) > absf_0057E310(m_Field04)) m_Field04 = v35;
+        if (absf_0057E310(v36) > absf_0057E310(m_Field08)) m_Field08 = v36;
+        if (absf_0057E310(v37) > absf_0057E310(m_Field0C)) m_Field0C = v37;
+        if (absf_0057E310(v38) > absf_0057E310(m_Field08)) m_Field08 = v38;
+        if (absf_0057E310(v39) > absf_0057E310(m_Field0C)) m_Field0C = v39;
+    } else {
+        sub_0057E150();
+        DAT_00825DA8 = 0;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_0057F4F0 (0x0057F4F0, 19 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -595678,7 +596838,54 @@ MissionStage* MissionStage::vfunc_01(int a1)
     return this;
 }
 
-// [TODO] 0x005DF4F0 sub_005DF4F0 (104 B)
+// ============================================================================
+// [VERIFIED] sub_005DF4F0 (0x005DF4F0, 104 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks whether a key is already in the list; if not, adds the key and passes its looked-up entry, mode 2 and two strings to a handler.
+// ============================================================================
+// bin: pc
+// va: 0x005DF4F0
+// what: Checks whether a key is already in the list; if not, adds the key and passes its looked-up entry, mode 2 and two strings to a handler.
+// tool: GPT-6.3 Astra
+
+extern "C" char DAT_00736F88[];
+extern "C" char DAT_0073A510[];
+extern "C" int __cdecl sub_00443A00(int);
+extern "C" void __cdecl sub_00492520(int, int, int, int);
+
+struct Field7C
+{
+    void sub_0047CBD0(int*, unsigned short);
+    int* m_Data; // +0x00
+    char m_pad04[0x4];
+    volatile short m_Count; // +0x08
+};
+
+class Class_005DF4F0
+{
+public:
+    void sub_005DF4F0(int key);
+    char m_pad00[0x7C];
+    Field7C m_Field7C; // +0x7C
+};
+
+void Class_005DF4F0::sub_005DF4F0(int key)
+{
+    int k = key;
+    if (!k) {
+        return;
+    }
+    int count = m_Field7C.m_Count;
+    for (int i = 0; i < count; i++) {
+        if (k == m_Field7C.m_Data[(short)i]) {
+            return;
+        }
+    }
+    Field7C& f = m_Field7C;
+    f.sub_0047CBD0(&key, f.m_Count);
+    sub_00492520(sub_00443A00(k), 2, (int)DAT_00736F88, (int)DAT_0073A510);
+}
+
 // ============================================================================
 // [VERIFIED] sub_005DF560 (0x005DF560, 154 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -614130,7 +615337,661 @@ sub_0042A180(id)->sub_004AFA00(t*t);
 }
 }
 
-// [TODO] 0x005EA010 sub_005EA010 (2407 B)
+// ============================================================================
+// [VERIFIED] sub_005EA010 (0x005EA010, 2407 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Creates and configures a state-prop template from its registered parameters, including physics, model, explosion and plugin settings, and returns the child obje
+// ============================================================================
+// bin: pc
+// va: 0x005EA010
+// what: Creates and configures a state-prop template from its registered parameters, including physics, model, explosion and plugin settings, and returns the child object.
+// tool: GPT-6.3 Astra
+
+// sub_005EA010 (PC 0x005EA010, 2407 bytes)
+
+#define _DLL
+#include <string.h>
+
+extern "C" __declspec(dllimport) void* __cdecl bsearch(const void* key, const void* base, unsigned int num, unsigned int width, int (__cdecl* compare)(const void*, const void*));
+
+extern "C" int __cdecl sub_0046A550(const void*, const void*);
+extern "C" int __cdecl sub_006DC190(const char* s, int seed);
+extern "C" float __cdecl sub_004C0880(const char* s);
+extern "C" void* __cdecl sub_0043CE20(int size, int heap);
+extern "C" void* __cdecl sub_0047E700(short id);
+extern "C" void* __cdecl sub_00465500(void* obj, int key);
+extern "C" bool __cdecl sub_005E9A90(void* obj, int a2, const char* a3, void* out);
+extern "C" void* __cdecl sub_00424390(void* obj, const char* name);
+extern "C" void* __cdecl sub_005E92A0(const char* name, int a2);
+extern "C" void* __cdecl sub_005E92D0(const char* name, int a2);
+extern "C" void* __cdecl sub_00587B30(const char* name, int a2);
+extern "C" void __cdecl sub_005E9CE0(void* child, void* obj);
+extern "C" void* __cdecl sub_00444540(const char* name, int a2);
+extern "C" void* __cdecl sub_007027CC(void* object, int offset, void* from, void* to, int isRef);
+extern "C" void __cdecl sub_005E97F0(void* child, void* obj);
+extern "C" int __cdecl sub_005E9770(void* child);
+
+extern "C" char DAT_0072F408[];
+extern "C" char DAT_0072F458[];
+extern "C" char DAT_0072F4C0[];
+extern "C" char DAT_0072F4D0[];
+extern "C" char DAT_00732F88[];
+extern "C" char DAT_0073BB58[];
+extern "C" char DAT_0073BB64[];
+extern "C" char DAT_0073BC60[];
+extern "C" float DAT_0073EADC;
+extern "C" float DAT_007644E4;
+extern "C" float DAT_00764544;
+extern "C" float DAT_00759EE0;
+extern "C" char DAT_00759F8C[];
+extern "C" char DAT_00759FB8[];
+extern "C" char DAT_00759FBC[];
+extern "C" char DAT_00759FD0[];
+extern "C" char DAT_00759FE0[];
+extern "C" char DAT_00759FEC[];
+extern "C" char DAT_00759FFC[];
+extern "C" char DAT_0075A004[];
+extern "C" char DAT_0075A014[];
+extern "C" char DAT_0075A034[];
+extern "C" char DAT_0075A054[];
+extern "C" char DAT_0075A074[];
+extern "C" char DAT_0075A080[];
+extern "C" char DAT_0075A088[];
+extern "C" char DAT_0075A0A8[];
+extern "C" char DAT_0075A0B4[];
+extern "C" char DAT_0075A0C4[];
+extern "C" char DAT_0075A0D0[];
+extern "C" char DAT_0075A0E0[];
+extern "C" char DAT_0075A0EC[];
+extern "C" char DAT_0075A0FC[];
+extern "C" char DAT_0075A10C[];
+extern "C" char DAT_0075A118[];
+extern "C" char DAT_007B8C70[];
+extern "C" int DAT_007BC3CC;
+extern "C" char DAT_007D9C20[];
+
+struct Record;
+struct Obj;
+struct Attr;
+class StatePropTemplate;
+
+struct Record
+{
+    Record(int id) : m_Field00(id), m_Field04(-1), m_Field08(0), m_Field0C(0), m_Field10(0) {}
+    int m_Field00;
+    short m_Field04;
+    StatePropTemplate* m_Field08;
+    Obj* m_Field0C;
+    float m_Field10;
+};
+
+extern "C" Record* DAT_0082AE00;
+extern "C" Record* DAT_0082AE04;
+
+class Class_005E1BB0
+{
+public:
+    Class_005E1BB0(int id) { sub_006ECD80(id); }
+    ~Class_005E1BB0();
+    void sub_006ECD80(int id);
+    int m_Field00;
+};
+
+struct Pair
+{
+    int m_Key;
+    char* m_Value;
+    bool sub_00668380(const Class_005E1BB0& id);
+};
+
+struct IntPair
+{
+    int m_Key;
+    int m_Value;
+};
+
+extern "C" IntPair DAT_0082AEB0[];
+extern "C" IntPair DAT_0082AEE0[];
+extern "C" IntPair DAT_0082AE50[12];
+extern "C" int DAT_0082AE10;
+extern "C" int DAT_0082AE14;
+extern "C" int DAT_0082AE18;
+extern "C" int DAT_0082AE20;
+extern "C" int DAT_0082AE34;
+
+struct Attr
+{
+    int m_Field00;
+    char* m_Value;
+};
+
+struct Bound
+{
+    char m_pad00[8];
+    int m_Field08;
+};
+
+struct DmgItem
+{
+    int m_Key;
+    char* m_Value;
+};
+
+struct DmgArray
+{
+    char m_pad00[0x30];
+    int m_Count;
+    DmgItem* m_Items;
+};
+
+struct DmgHandler
+{
+    DmgArray* m_Field00;
+};
+
+struct VecList
+{
+    int m_Alloc;
+    Pair* m_First;
+    Pair* m_Last;
+    Pair* m_End;
+    int size() const { return m_Last - m_First; }
+};
+
+struct Obj
+{
+    char m_pad00[0x0C];
+    Bound* m_Field0C;
+    char m_pad10[4];
+    DmgHandler* m_Field14;
+    char m_pad18[4];
+    VecList m_List;
+    Attr* sub_005E9710(const char* name);
+};
+
+struct Flags50
+{
+    unsigned char m_Bit0 : 1;
+    unsigned char m_Bit1 : 1;
+    unsigned char m_Bit2 : 1;
+    unsigned char m_Bit3 : 1;
+    unsigned char m_Bit4 : 1;
+    unsigned char m_Bit5 : 1;
+    unsigned char m_Bit6 : 1;
+    unsigned char m_Bit7 : 1;
+};
+
+struct Flags170
+{
+    unsigned int m_Field00 : 8;
+    unsigned int m_SurfaceType : 4;
+    unsigned int m_Field12 : 3;
+    unsigned int m_Bit15 : 1;
+    unsigned int m_Bit16 : 1;
+    unsigned int m_Bit17 : 1;
+    unsigned int m_Bit18 : 1;
+    unsigned int m_Bit19 : 1;
+    unsigned int m_Bit20 : 1;
+    unsigned int m_Sway : 3;
+    unsigned int m_Bit24 : 1;
+    unsigned int m_Bit25 : 1;
+    unsigned int m_Bit26 : 1;
+    unsigned int m_Bit27 : 1;
+    unsigned int m_Bit28 : 1;
+    unsigned int m_Bit29 : 1;
+    unsigned int m_Bit30 : 1;
+    unsigned int m_Bit31 : 1;
+};
+
+struct SmartPtr
+{
+    int m_Ptr;
+    void sub_004BF5B0(void* value);
+    void sub_0055F0E0(void* value);
+};
+
+struct Vec
+{
+    float x;
+    float y;
+    float z;
+    float sub_00401880();
+};
+
+struct Bounds
+{
+    char m_pad00[8];
+    void sub_0041FFC0(Vec* out);
+};
+
+struct FoundObj
+{
+    char m_pad00[8];
+    Bounds m_Bounds;
+};
+
+class StatePropTemplate
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    StatePropTemplate* sub_00630D00(const char* name, int a2);
+    char m_pad04[0x1C];
+    short m_Field20;
+    char m_pad22[0x1E];
+    float m_Field40;
+    float m_Field44;
+    char m_pad48[8];
+    Flags50 m_Flags50;
+    char m_pad51[0x0B];
+    const char* m_Field5C;
+    char m_pad60[0x0C];
+    unsigned char m_Field6C;
+    unsigned char m_Field6D;
+    char m_pad6E[0x52];
+    float m_FieldC0;
+    char m_padC4[4];
+    float m_FieldC8;
+    float m_FieldCC;
+    float m_FieldD0;
+    char m_padD4[4];
+    float m_FieldD8;
+    char m_padDC[0x1C];
+    int m_FieldF8;
+    float m_FieldFC;
+    float m_Field100;
+    float m_Field104;
+    float m_Field108;
+    char m_pad10C[4];
+    float m_Field110;
+    int m_Field114;
+    float m_Field118;
+    char m_pad11C[0x18];
+    SmartPtr m_Field134;
+    char m_pad138[4];
+    SmartPtr m_Field13C;
+    SmartPtr m_Field140;
+    SmartPtr m_Field144;
+    const char* m_Field148;
+    SmartPtr m_Field14C;
+    char m_pad150[8];
+    float m_Field158;
+    float m_Field15C;
+    char m_pad160[4];
+    int m_Field164;
+    char m_pad168[4];
+    int m_Field16C;
+    Flags170 m_Flags170;
+};
+
+struct SurfEntry
+{
+    int m_Key;
+    int m_Field04;
+    int m_Field08;
+};
+
+extern "C" SurfEntry DAT_00806B48[];
+
+StatePropTemplate* __cdecl sub_005EA010(int a1)
+{
+    Record key(a1);
+    Record* entry = (Record*)bsearch(&key, DAT_0082AE00, DAT_0082AE04 - DAT_0082AE00, 20, sub_0046A550);
+    Obj* tmpl;
+    if (!entry || entry->m_Field04 == -1 || !(tmpl = (Obj*)sub_0047E700(entry->m_Field04)))
+        return 0;
+    if (!entry->m_Field08)
+    {
+        Obj* obj = entry->m_Field0C;
+        if (obj)
+        {
+            if (obj->m_List.size() < 1)
+                return 0;
+            Pair* p = obj->m_List.m_First;
+            if (!p)
+                return 0;
+            int idhash = sub_006DC190(p->m_Value, 0);
+            if (!(p->sub_00668380(Class_005E1BB0(DAT_0082AE20)) &&
+                  obj->m_Field0C &&
+                  idhash == obj->m_Field0C->m_Field08))
+                return 0;
+            char* name = p->m_Value;
+            StatePropTemplate* child = (StatePropTemplate*)sub_0043CE20(0x17C, 9);
+            if (child)
+            {
+                child = child->sub_00630D00(name, 0);
+                if (child)
+                {
+                    child->m_Field20 = entry->m_Field04;
+        
+            Attr* e = obj->sub_005E9710(DAT_0075A118);
+            if (e)
+            {
+                switch (*e->m_Value)
+                {
+                case 'B': child->m_Field114 = 1; break;
+                case 'D': child->m_Flags170.m_Bit25 = 1; break;
+                case 'E': child->m_Flags170.m_Bit30 = 1; break;
+                }
+            }
+        
+            int life = 3;
+            e = obj->sub_005E9710(DAT_0075A10C);
+            if (e)
+            {
+                int h = sub_006DC190(e->m_Value, 0);
+                IntPair* p2 = DAT_0082AEB0;
+                do
+                {
+                    if (p2->m_Key == h)
+                    {
+                        life = p2->m_Value;
+                        break;
+                    }
+                    p2++;
+                } while (p2 < DAT_0082AEE0);
+            }
+            {
+                float lifeValue;
+                switch (life)
+                {
+                case 1: lifeValue = DAT_00764544; break;
+                case 2: lifeValue = DAT_007644E4; break;
+                default: goto skip_life;
+                }
+                child->m_Field110 = lifeValue;
+            }
+skip_life:;
+        
+            float dist = 20.0f;
+            bool hasDist = false;
+            e = obj->sub_005E9710(DAT_0075A0FC);
+            if (e)
+                hasDist = true;
+            if (child->m_Flags170.m_Bit30)
+            {
+                dist = 60.0f;
+                hasDist = true;
+            }
+            if (idhash == DAT_0082AE14 || idhash == DAT_0082AE18)
+            {
+                dist = 100.0f;
+                hasDist = true;
+            }
+            if (e)
+            {
+                switch (*e->m_Value)
+                {
+                case 'T': dist = 40.0f; break;
+                case 'S': dist = 60.0f; break;
+                case 'M': dist = 100.0f; break;
+                case 'B': dist = 200.0f; break;
+                case 'L': dist = 300.0f; break;
+                case 'H': dist = 500.0f; break;
+                }
+            }
+        
+            e = obj->sub_005E9710(DAT_0075A0EC);
+            if (e)
+                child->m_Field158 = sub_004C0880(e->m_Value);
+        
+            e = obj->sub_005E9710(DAT_0075A0E0);
+            if (e && *e->m_Value == 't')
+                child->m_Flags170.m_Bit27 = 1;
+        
+            e = obj->sub_005E9710(DAT_0075A0D0);
+            if (e && *e->m_Value == 't')
+                child->m_Flags170.m_Bit15 = 1;
+        
+            if (sub_00465500(tmpl, sub_006DC190(DAT_0073BB64, idhash)))
+                child->m_Flags170.m_Bit19 = 1;
+            if (sub_00465500(tmpl, sub_006DC190(DAT_0073BB58, idhash)))
+                child->m_Flags170.m_Bit20 = 1;
+        
+            if (!sub_005E9A90(tmpl, idhash, DAT_0075A0C4, child))
+                sub_005E9A90(tmpl, idhash, DAT_0075A0B4, child);
+        
+            int type = 1;
+            FoundObj* found = (FoundObj*)sub_00424390((Obj*)sub_0047E700(entry->m_Field04), name);
+            if (found)
+            {
+                child->m_Flags170.m_Bit18 = 1;
+                Vec vec;
+                child->m_Field5C = DAT_0072F4D0;
+                found->m_Bounds.sub_0041FFC0(&vec);
+                child->m_Field15C = vec.sub_00401880();
+                e = obj->sub_005E9710(DAT_0075A0A8);
+                if (e)
+                {
+                    bool isProp = true;
+                    switch (*e->m_Value)
+                    {
+                    case 'C':
+                        child->m_Field5C = DAT_00732F88;
+                        isProp = false;
+                        break;
+                    case 'S':
+                        isProp = false;
+                        break;
+                    case 'E':
+                        type = 3;
+                        break;
+                    case 'V':
+                        type = 7;
+                        break;
+                    case 'B':
+                        type = 15;
+                        break;
+                    case 'P':
+                        type = 47;
+                        break;
+                    }
+                    if (isProp)
+                    {
+                        child->m_Field6C = 1;
+                        child->m_Field134.sub_0055F0E0(sub_005E92A0(DAT_0075A088, 0));
+                        child->m_Field5C = DAT_0072F458;
+                        child->m_Field6D = 1;
+                        child->m_FieldFC = 5.0f;
+                        child->m_Field104 = 20.0f;
+                        child->m_Field100 = 1.0f;
+                        child->m_Field108 = 20.0f;
+                    }
+                    child->m_FieldC8 = 3.0f;
+                    child->m_FieldCC = 3.0f;
+                    child->m_FieldD0 = 15.0f;
+                    child->m_FieldD8 = 15.0f;
+                }
+                else if (child->m_Flags170.m_Bit15)
+                {
+                    child->m_Field5C = DAT_0072F408;
+                }
+            }
+            child->m_Flags170.m_Field00 = type;
+        
+            float mass;
+            e = obj->sub_005E9710(DAT_0075A080);
+            if (e)
+                mass = sub_004C0880(e->m_Value);
+            else
+                mass = DAT_00759EE0;
+            child->m_Field118 = mass;
+
+            float hp;
+            e = obj->sub_005E9710(DAT_0075A074);
+            if (e)
+                hp = sub_004C0880(e->m_Value);
+            else
+                hp = DAT_00759EE0;
+            child->m_FieldC0 = hp;
+        
+            e = obj->sub_005E9710(DAT_0073BC60);
+            if (e)
+            {
+                switch (*e->m_Value)
+                {
+                case 'L':
+                    child->m_Field144.sub_0055F0E0(sub_005E92D0(DAT_0075A014, 0));
+                    break;
+                case 'M':
+                    child->m_Field144.sub_0055F0E0(sub_005E92D0(DAT_0075A034, 0));
+                    break;
+                case 'S':
+                    child->m_Field144.sub_0055F0E0(sub_005E92D0(DAT_0075A054, 0));
+                    break;
+                }
+            }
+
+            child->m_Flags170.m_SurfaceType = 3;
+            e = obj->sub_005E9710(DAT_0075A004);
+            if (e)
+            {
+                int h = sub_006DC190(e->m_Value, 0);
+                SurfEntry* p2 = DAT_00806B48;
+                SurfEntry* end = &DAT_00806B48[DAT_007BC3CC];
+                int i = 0;
+                for (; p2 < end; p2++, i++)
+                {
+                    if (p2->m_Key == h)
+                    {
+                        child->m_Flags170.m_SurfaceType = i;
+                        break;
+                    }
+                }
+            }
+        
+            e = obj->sub_005E9710(DAT_00759FFC);
+            if (e)
+            {
+                int sway = 0;
+                switch (*e->m_Value)
+                {
+                case 'S': sway = 1; break;
+                case 'N': sway = 2; break;
+                case 'E': sway = 3; break;
+                case 'M': sway = 4; break;
+                case 'G': sway = 5; break;
+                }
+                child->m_Flags170.m_Sway = sway;
+            }
+        
+            e = obj->sub_005E9710(DAT_00759F8C);
+            if (e)
+            {
+                child->m_Field14C.sub_0055F0E0(sub_00587B30(e->m_Value, 0));
+                child->m_Field148 = e->m_Value;
+            }
+        
+            e = obj->sub_005E9710(DAT_00759FEC);
+            if (e)
+            {
+                switch (*e->m_Value)
+                {
+                case 'C': child->m_Field5C = DAT_0072F4C0; break;
+                case 'D': child->m_Flags170.m_Bit24 = 1; break;
+                case 'F': child->m_Flags170.m_Bit17 = 1; break;
+                }
+            }
+        
+            int dmg = 0x1780;
+            e = obj->sub_005E9710(DAT_00759FE0);
+            if (e)
+            {
+                int h = sub_006DC190(e->m_Value, 0);
+                for (int i = 0; i < 12; i++)
+                {
+                    if (DAT_0082AE50[i].m_Key == h)
+                    {
+                        dmg = DAT_0082AE50[i].m_Value;
+                        break;
+                    }
+                }
+            }
+            child->m_FieldF8 = dmg;
+        
+            e = obj->sub_005E9710(DAT_00759FD0);
+            if (e)
+                child->m_Field16C = sub_006DC190(e->m_Value, 0);
+        
+            sub_005E9CE0(child, obj);
+        
+            DmgArray* arr = obj->m_Field14->m_Field00;
+            if (arr)
+            {
+                int i = 0;
+                if (arr->m_Count > 0)
+                {
+                    DmgItem* item = arr->m_Items;
+                    do
+                    {
+                        if (item->m_Key == DAT_0082AE34)
+                        {
+                            child->m_Field110 = sub_004C0880(item->m_Value);
+                            break;
+                        }
+                        i++;
+                        item++;
+                    } while (i < arr->m_Count);
+                }
+            }
+        
+            e = obj->sub_005E9710(DAT_00759FBC);
+            if (e)
+            {
+                char buffer[256];
+                buffer[0] = 0;
+                strcpy(buffer, e->m_Value);
+                char* tok = strtok(buffer, DAT_00759FB8);
+                SmartPtr* slot = &child->m_Field13C;
+                for (int n = 2; n != 0; n--, slot++)
+                {
+                    slot->sub_004BF5B0(0);
+                    if (tok)
+                    {
+                        void* o = sub_00444540(tok, 0);
+                        slot->sub_004BF5B0(sub_007027CC(o, 0, DAT_007B8C70, DAT_007D9C20, 0));
+                        tok = strtok(0, DAT_00759FB8);
+                    }
+                }
+            }
+        
+            sub_005E97F0(child, obj);
+            child->vfunc_07();
+            if (entry->m_Field0C)
+                child->vfunc_10();
+        
+            float value;
+            if (hasDist)
+                value = dist;
+            else
+                value = entry->m_Field10;
+            if (a1 == DAT_0082AE10)
+            {
+                child->m_Flags170.m_Bit29 = 1;
+                value = DAT_0073EADC;
+            }
+            child->m_Field40 = value;
+            child->m_Field44 = value;
+            child->m_Flags50.m_Bit2 = !hasDist;
+            entry->m_Field10 = value;
+            entry->m_Field08 = child;
+                    child->m_Field164 = sub_005E9770(child);
+                }
+            }
+        }
+    }
+    return entry->m_Field08;
+}
+
 // ============================================================================
 // [VERIFIED] sub_005EA980 (0x005EA980, 44 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -629086,7 +630947,467 @@ bool Obj::sub_005F5020(const Vec3* src) {
   return result;
 }
 
-// [TODO] 0x005F5160 sub_005F5160 (3645 B)
+// ============================================================================
+// [VERIFIED] sub_005F5160 (0x005F5160, 3645 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Spawns the waiting roadblock type at an intersection corner: two patrol cars and cops, a spike-belt car and a cop, or a DEA van with four SWAT officers.
+// ============================================================================
+// bin: pc
+// va: 0x005F5160
+// what: Spawns the waiting roadblock type at an intersection corner: two patrol cars and cops, a spike-belt car and a cop, or a DEA van with four SWAT officers.
+// tool: GPT-6.3 Astra
+
+// sub_005F5160 (PC 0x005F5160, 3645 bytes): CopSpawnObject roadblock builder.
+
+struct Vector
+{
+    float x, y, z;
+    Vector() {}
+    Vector(float a, float b, float c) : x(a), y(b), z(c) {}
+    Vector& operator=(const Vector& o) { x = o.x; y = o.y; z = o.z; return *this; }
+    Vector& operator+=(const Vector& o) { x += o.x; y += o.y; z += o.z; return *this; }
+    Vector& operator-=(const Vector& o) { x -= o.x; y -= o.y; z -= o.z; return *this; }
+    Vector& operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
+};
+
+__forceinline Vector operator-(const Vector& a, const Vector& b)
+{
+    return Vector(a.x - b.x, a.y - b.y, a.z - b.z);
+}
+__forceinline Vector operator+(const Vector& a, const Vector& b)
+{
+    return Vector(a.x + b.x, a.y + b.y, a.z + b.z);
+}
+__forceinline Vector operator*(const Vector& a, float s)
+{
+    return Vector(a.x * s, a.y * s, a.z * s);
+}
+__forceinline Vector operator*(float s, const Vector& a)
+{
+    return Vector(a.x * s, a.y * s, a.z * s);
+}
+
+struct Matrix
+{
+    float m[4][4];
+    void sub_006608C0();
+    void sub_00660D10(const Vector& direction, const Vector& up);
+    void sub_00661260(const Vector& in, Vector& out);
+    void sub_00660C90(const Vector& pos);
+};
+
+struct CVLoadObject
+{
+    char m_Pad00[4];
+    const char* m_Name;
+};
+
+struct SpawnRecord
+{
+    void sub_00604320();
+    const char* m_Name;
+    const char* m_Type;
+    int m_Field08;
+    const char* m_TemplateName;
+    const char* m_Weapon;
+    const char* m_Team;
+    unsigned char m_Field18;
+    bool m_Field19;
+    unsigned char m_Pad1A[2];
+};
+
+struct Intersection
+{
+    char m_Pad00[0x54];
+    Vector m_Direction;
+    char m_Pad60[0x34];
+    Vector m_Corners[4];
+    const Vector& GetCorner(int index) const { return m_Corners[index]; }
+};
+
+struct AIBehavior
+{
+    void sub_004F9D10(bool allowed);
+    void sub_004FA2B0(float a1, float a2, float a3, float a4, float a5);
+};
+
+struct CharacterObject
+{
+    AIBehavior* sub_00574010();
+};
+
+struct Engine
+{
+    void sub_004D0DC0(bool on);
+};
+
+struct VehicleObject
+{
+    Engine* sub_00636740();
+};
+
+struct StatePropObject
+{
+    void sub_00444DE0();
+};
+
+struct CVManager
+{
+    bool sub_004EBB60(const Vector& pos, int big);
+    VehicleObject* sub_004EDDF0(int type, void* spawner, SpawnRecord* desc,
+                                const Vector& pos, const Vector& dir, float speed,
+                                void* a7, void* a8, int a9,
+                                int a10, int a11, int a12, int a13, int a14, int a15);
+    CharacterObject* sub_004ED390(void* spawner, SpawnRecord* desc,
+                                  const Vector& pos, const Vector& dir,
+                                  int a5, int a6, int a7, int a8);
+    bool sub_004ED160(int count, int usage);
+};
+
+extern "C" CVManager* DAT_00822AF8;
+extern "C" void __cdecl sub_004BEC90(float angle, Vector& v);
+extern "C" bool __cdecl sub_004251E0(const Vector& pos, float& height, int a3, float a4);
+extern "C" StatePropObject* __cdecl sub_004AFDB0(const char* name, const Matrix& matrix,
+                                                 int a3, int a4, int a5);
+extern "C" int __cdecl sub_004317D0(void);
+
+class CopSpawnObject
+{
+public:
+    bool sub_005F5160(Intersection* intersection, int corner);
+    int sub_005F3AF0();
+    int sub_005F3B50();
+    int sub_005F4080();
+
+    char m_Pad00[0x78];
+    bool m_TemplatesFound;
+    char m_Pad79[3];
+    CVLoadObject* m_CopTemplates[3];
+    bool m_CopAcquired[3];
+    char m_Pad8B[1];
+    CVLoadObject* m_PatrolCarTemplate;
+    bool m_PatrolCarAcquired;
+    char m_Pad91[3];
+    CVLoadObject* m_SwatVanTemplate;
+    bool m_SwatVanAcquired;
+    char m_Pad99[3];
+    CVLoadObject* m_DeaVanTemplate;
+    bool m_DeaVanAcquired;
+    char m_PadA1[3];
+    CVLoadObject* m_SwatTemplates[2];
+    bool m_SwatAcquired[2];
+    CVLoadObject* m_DeaTemplates[2];
+    bool m_DeaAcquired[2];
+    CVLoadObject* m_HelicopterTemplate;
+    bool m_HelicopterAcquired;
+    char m_PadC1[3];
+    void* m_DeaVans[2];
+    int m_CopsLoaded;
+    int m_CopsAcquired;
+    int m_SwatLoaded;
+    int m_SwatAcquiredCount;
+    int m_DeaLoaded;
+    int m_DeaAcquiredCount;
+    int m_CopsOut;
+    int m_PatrolCarsOut;
+    int m_SwatVansOut;
+    int m_DeaVansOut;
+    int m_HelicoptersOut;
+    int m_SwatOut;
+    int m_DeaOut;
+    char m_Pad100[0x40];
+    int m_RoadblockType;
+    char m_Pad144[8];
+    StatePropObject* m_SpikeBelt;
+};
+
+bool CopSpawnObject::sub_005F5160(Intersection* intersection, int corner)
+{
+    bool result = false;
+    const Vector up(0.0f, 1.0f, 0.0f);
+    const Vector& c1 = intersection->GetCorner(corner);
+    const Vector& c2 = intersection->GetCorner((corner + 1) % 4);
+    Vector position = c2 - c1, direction;
+    position *= 0.5f;
+    position += c1;
+    direction = intersection->m_Direction;
+    float angle = (float)corner * -1.5707964f;
+    if (angle < 0.0f)
+        sub_004BEC90(angle, direction);
+
+    unsigned int type = m_RoadblockType;
+    if (type == 0)
+    {
+        static const Vector carOffset1(-3.0f, 0.0f, -0.5f);
+        static const Vector carOffset2(3.0f, 0.0f, 0.5f);
+        static const Vector copOffset1(-1.0f, 0.0f, 0.5f);
+        static const Vector copOffset2(1.0f, 0.0f, 1.0f);
+        Vector dir1(0.0f, 0.0f, -1.0f);
+        Vector dir2(0.0f, 0.0f, -1.0f);
+        sub_004BEC90(-1.5707964f, dir1);
+        sub_004BEC90(1.5707964f, dir2);
+        Vector copPos1, copPos2;
+        Vector carPos1, carPos2;
+        Vector carDir1, carDir2;
+        Matrix matrix;
+        matrix.sub_006608C0();
+        matrix.sub_00660D10(direction, up);
+        matrix.sub_00661260(dir1, carDir1);
+        matrix.sub_00661260(dir2, carDir2);
+        matrix.sub_00661260(carOffset1, carPos1);
+        matrix.sub_00661260(carOffset2, carPos2);
+        carPos1 += position;
+        carPos2 += position;
+        matrix.sub_00661260(copOffset1, copPos1);
+        matrix.sub_00661260(copOffset2, copPos2);
+        copPos1 += position;
+        copPos2 += position;
+        CVManager* manager = DAT_00822AF8;
+        if (manager->sub_004EBB60(carPos1, 0) && manager->sub_004EBB60(carPos2, 0))
+        {
+            SpawnRecord car;
+            car.sub_00604320();
+            car.m_Name = "SpawnedRoadblockCar1";
+            car.m_Type = "CopTrafficCar";
+            car.m_TemplateName = m_PatrolCarTemplate->m_Name;
+            VehicleObject* vehicle = manager->sub_004EDDF0(1, this, &car, carPos1, carDir1,
+                                                            0, 0, 0, 0, 0, 0, -1, 0, 0, 0);
+            if (vehicle)
+            {
+                result = true;
+                m_PatrolCarsOut++;
+                vehicle->sub_00636740()->sub_004D0DC0(true);
+            }
+            car.m_Name = "SpawnedRoadblockCar2";
+            vehicle = manager->sub_004EDDF0(1, this, &car, carPos2, carDir2,
+                                            0, 0, 0, 0, 0, 0, -1, 0, 0, 0);
+            if (vehicle)
+            {
+                result = true;
+                m_PatrolCarsOut++;
+                vehicle->sub_00636740()->sub_004D0DC0(true);
+            }
+            if (result)
+            {
+                int index;
+                SpawnRecord cop;
+                cop.sub_00604320();
+                int difficulty = sub_005F4080();
+                if (difficulty == 2)
+                    cop.m_Name = "CopHard";
+                else if (difficulty == 1)
+                    cop.m_Name = "Cop";
+                else
+                    cop.m_Name = "CopEasy";
+                cop.m_Type = "Cop";
+                int rep = sub_004317D0();
+                cop.m_Weapon = rep >= 2 ? "WeaponTemplateShotgun" : "WeaponTemplateColt45";
+                index = sub_005F3AF0();
+                if (index >= 0)
+                    cop.m_TemplateName = m_CopTemplates[index]->m_Name;
+                CharacterObject* character = DAT_00822AF8->sub_004ED390(this, &cop, copPos1, direction,
+                                                                        1, 0, 0, 0);
+                if (character)
+                {
+                    m_CopsOut++;
+                    character->sub_00574010()->sub_004F9D10(false);
+                    character->sub_00574010()->sub_004FA2B0(0.0f, 150.0f, -1.0f, 0.0f, 150.0f);
+                }
+                index = sub_005F3AF0();
+                if (index >= 0)
+                    cop.m_TemplateName = m_CopTemplates[index]->m_Name;
+                character = DAT_00822AF8->sub_004ED390(this, &cop, copPos2, direction,
+                                                       1, 0, 0, 0);
+                if (character)
+                {
+                    m_CopsOut++;
+                    character->sub_00574010()->sub_004F9D10(false);
+                    character->sub_00574010()->sub_004FA2B0(0.0f, 150.0f, -1.0f, 0.0f, 150.0f);
+                }
+            }
+        }
+    }
+    else if (type == 1)
+    {
+        static const Vector beltOffset(0.0f, 0.0f, -1.0f);
+        static const Vector carOffset(7.0f, 0.0f, -2.0f);
+        static const Vector copOffset(7.0f, 0.0f, 0.0f);
+        Vector carDirInit(0.0f, 0.0f, -1.0f);
+        Vector beltDirInit(-1.0f, 0.0f, 0.0f);
+        sub_004BEC90(-1.9198622708f, carDirInit);
+        Vector copPos;
+        Vector carPos, carDir;
+        Vector beltPos, beltDir;
+        Matrix matrix;
+        matrix.sub_006608C0();
+        matrix.sub_00660D10(direction, up);
+        matrix.sub_00661260(carDirInit, carDir);
+        matrix.sub_00661260(carOffset, carPos);
+        carPos += position;
+        matrix.sub_00661260(beltDirInit, beltDir);
+        matrix.sub_00661260(beltOffset, beltPos);
+        beltPos.x += position.x;
+        beltPos.y = beltPos.y + position.y;
+        beltPos.z += position.z;
+        matrix.sub_00661260(copOffset, copPos);
+        copPos += position;
+        float height;
+        if (sub_004251E0(beltPos, height, 1, 3.0f))
+            beltPos.y = height;
+        CVManager* manager = DAT_00822AF8;
+        SpawnRecord car;
+        car.sub_00604320();
+        car.m_Name = "SpawnedSpikeBeltCar";
+        car.m_Type = "CopTrafficCar";
+        car.m_TemplateName = m_PatrolCarTemplate->m_Name;
+        VehicleObject* vehicle = manager->sub_004EDDF0(1, this, &car, carPos, carDir,
+                                                        0, 0, 0, 0, 0, 0, -1, 0, 0, 0);
+        if (vehicle)
+        {
+            result = true;
+            m_PatrolCarsOut++;
+            vehicle->sub_00636740()->sub_004D0DC0(true);
+        }
+        if (result)
+        {
+            Matrix matrix2;
+            matrix2.sub_006608C0();
+            matrix2.sub_00660D10(beltDir, up);
+            matrix2.sub_00660C90(beltPos);
+            if (m_SpikeBelt)
+            {
+                m_SpikeBelt->sub_00444DE0();
+                m_SpikeBelt = 0;
+            }
+            m_SpikeBelt = sub_004AFDB0("spikeBeltA", matrix2, 1, 0, 0);
+            int index;
+            SpawnRecord cop;
+            cop.sub_00604320();
+            int difficulty = sub_005F4080();
+            if (difficulty == 2)
+                cop.m_Name = "CopHard";
+            else if (difficulty == 1)
+                cop.m_Name = "Cop";
+            else
+                cop.m_Name = "CopEasy";
+            cop.m_Type = "Cop";
+            cop.m_Weapon = "WeaponTemplateShotgun";
+            index = sub_005F3AF0();
+            if (index >= 0)
+                cop.m_TemplateName = m_CopTemplates[index]->m_Name;
+            CharacterObject* character = DAT_00822AF8->sub_004ED390(this, &cop, copPos, direction,
+                                                                    1, 0, 0, 0);
+            if (character)
+            {
+                m_CopsOut++;
+                character->sub_00574010()->sub_004F9D10(false);
+                character->sub_00574010()->sub_004FA2B0(0.0f, 150.0f, -1.0f, 0.0f, 150.0f);
+            }
+        }
+    }
+    else if (type == 2)
+    {
+        static const Vector vanOffset(-3.0f, 0.0f, -0.5f);
+        static const Vector copOffset1(-1.0f, 0.0f, 0.5f);
+        static const Vector copOffset2(1.0f, 0.0f, 1.0f);
+        static const Vector copOffset3(2.0f, 0.0f, 1.0f);
+        static const Vector copOffset4(-2.0f, 0.0f, 0.5f);
+        Vector vanDirInit(0.0f, 0.0f, -1.0f);
+        sub_004BEC90(-1.5707964f, vanDirInit);
+        Vector copPos1, copPos2, copPos3, copPos4;
+        Vector vanPos;
+        Vector vanDir;
+        Matrix matrix;
+        matrix.sub_006608C0();
+        matrix.sub_00660D10(direction, up);
+        matrix.sub_00661260(vanDirInit, vanDir);
+        matrix.sub_00661260(vanOffset, vanPos);
+        vanPos += position;
+        matrix.sub_00661260(copOffset1, copPos1);
+        matrix.sub_00661260(copOffset2, copPos2);
+        matrix.sub_00661260(copOffset3, copPos3);
+        matrix.sub_00661260(copOffset4, copPos4);
+        copPos1 += position;
+        copPos2 += position;
+        copPos3 += position;
+        copPos4 += position;
+        CVManager* manager = DAT_00822AF8;
+        if (manager->sub_004EBB60(vanPos, 0) && manager->sub_004ED160(2, 0x20))
+        {
+            SpawnRecord van;
+            van.sub_00604320();
+            van.m_Name = "SpawnedRoadblockVan";
+            van.m_Type = "CopTraffic";
+            van.m_TemplateName = m_DeaVanTemplate->m_Name;
+            VehicleObject* vehicle = manager->sub_004EDDF0(1, this, &van, vanPos, vanDir,
+                                                            0, 0, 0, 0, 0, 0, -1, 0, 0, 0);
+            if (vehicle)
+            {
+                result = true;
+                m_DeaVansOut++;
+                vehicle->sub_00636740()->sub_004D0DC0(true);
+            }
+            if (result)
+            {
+                int index;
+                SpawnRecord swat;
+                swat.sub_00604320();
+                swat.m_Name = "Swat";
+                swat.m_Type = "Cop";
+                swat.m_Weapon = "WeaponTemplateM16";
+                index = sub_005F3B50();
+                if (index >= 0)
+                    swat.m_TemplateName = m_SwatTemplates[index]->m_Name;
+                CharacterObject* character = DAT_00822AF8->sub_004ED390(this, &swat, copPos1, direction,
+                                                                        1, 0, 0, 0);
+                if (character)
+                {
+                    m_SwatOut++;
+                    character->sub_00574010()->sub_004F9D10(false);
+                    character->sub_00574010()->sub_004FA2B0(0.0f, 150.0f, -1.0f, 0.0f, 150.0f);
+                }
+                swat.m_Name = "Swat";
+                index = sub_005F3B50();
+                if (index >= 0)
+                    swat.m_TemplateName = m_SwatTemplates[index]->m_Name;
+                character = DAT_00822AF8->sub_004ED390(this, &swat, copPos2, direction,
+                                                       1, 0, 0, 0);
+                if (character)
+                {
+                    m_SwatOut++;
+                    character->sub_00574010()->sub_004F9D10(false);
+                    character->sub_00574010()->sub_004FA2B0(0.0f, 150.0f, -1.0f, 0.0f, 150.0f);
+                }
+                swat.m_Name = "Swat";
+                index = sub_005F3B50();
+                if (index >= 0)
+                    swat.m_TemplateName = m_SwatTemplates[index]->m_Name;
+                character = DAT_00822AF8->sub_004ED390(this, &swat, copPos3, direction,
+                                                       1, 0, 0, 0);
+                if (character)
+                {
+                    m_SwatOut++;
+                    character->sub_00574010()->sub_004F9D10(false);
+                    character->sub_00574010()->sub_004FA2B0(0.0f, 150.0f, -1.0f, 0.0f, 150.0f);
+                }
+                swat.m_Name = "Swat";
+                index = sub_005F3B50();
+                if (index >= 0)
+                    swat.m_TemplateName = m_SwatTemplates[index]->m_Name;
+                character = DAT_00822AF8->sub_004ED390(this, &swat, copPos4, direction,
+                                                       1, 0, 0, 0);
+                if (character)
+                {
+                    m_SwatOut++;
+                    character->sub_00574010()->sub_004F9D10(false);
+                    character->sub_00574010()->sub_004FA2B0(0.0f, 150.0f, -1.0f, 0.0f, 150.0f);
+                }
+            }
+        }
+    }
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] CopSpawnObject::vfunc_39 (0x005F5FA0, 121 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -747542,7 +749863,75 @@ int Class_006451F0::sub_006451F0()
     return r_eax;
 }
 
-// [TODO] 0x00645220 sub_00645220 (92 B)
+// ============================================================================
+// [VERIFIED] sub_00645220 (0x00645220, 92 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Loops over the stored entries, calls two virtual methods on each non-null object and clears its pointer, then resets the list counters.
+// ============================================================================
+// bin: pc
+// va: 0x00645220
+// what: Loops over the stored entries, calls two virtual methods on each non-null object and clears its pointer, then resets the list counters.
+// tool: GPT-6.3 Astra
+
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+};
+
+struct Elem
+{
+    char m_pad00[8];
+    Object* volatile m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    unsigned char m_Field10; // +0x10
+    char m_pad11[3];
+};
+
+class Class_00645220
+{
+public:
+    bool sub_00645220();
+    volatile int m_Field00; // +0x00
+    char m_pad04[4];
+    Elem* m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+};
+
+bool Class_00645220::sub_00645220()
+{
+    int i = 0;
+    if (m_Field00 > 0) {
+        int offset = 0;
+        do {
+            Elem* e = (Elem*)((char*)m_Field08 + offset);
+            if (e->m_Field08) {
+                if (e->m_Field10 & 2) {
+                    e->m_Field08->vfunc_08();
+                }
+                Object* o = e->m_Field08;
+                if (o) {
+                    o->vfunc_01();
+                    e->m_Field08 = 0;
+                }
+            }
+            i += 1;
+            offset += 20;
+        } while (i < m_Field00);
+    }
+    m_Field00 = 0;
+    m_Field0C = 0;
+    return true;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00645280 (0x00645280, 164 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -766148,7 +768537,397 @@ float Class_00653550::sub_00653550()
     return m_Field214 / m_Field218;
 }
 
-// [TODO] 0x00653560 sub_00653560 (2695 B)
+// ============================================================================
+// [VERIFIED] sub_00653560 (0x00653560, 2695 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Takes a renderer object's two ID numbers and returns 1, 2 or 3, sometimes clearing a display flag.
+// ============================================================================
+// bin: pc
+// va: 0x00653560
+// what: Takes a renderer object's two ID numbers and returns 1, 2 or 3, sometimes clearing a display flag.
+// tool: GPT-6.3 Astra
+
+class Class_00653560
+{
+public:
+    int sub_00653560(int a1);
+};
+
+int Class_00653560::sub_00653560(int a1)
+{
+    switch (*(unsigned int*)(a1 + 0x428))
+    {
+    case 0x1002:
+        switch (*(unsigned int*)(a1 + 0x42c))
+        {
+        case 0x4144:
+        case 0x4145:
+        case 0x4146:
+        case 0x4149:
+        case 0x4150:
+        case 0x4151:
+        case 0x4152:
+        case 0x4164:
+        case 0x4169:
+        case 0x4170:
+        case 0x4171:
+        case 0x4172:
+        case 0x4242:
+        case 0x4336:
+        case 0x4337:
+        case 0x4437:
+        case 0x4742:
+        case 0x4744:
+        case 0x4749:
+        case 0x474c:
+        case 0x474d:
+        case 0x474e:
+        case 0x474f:
+        case 0x4750:
+        case 0x4752:
+        case 0x4754:
+        case 0x4755:
+        case 0x4756:
+        case 0x4757:
+        case 0x4759:
+        case 0x475a:
+        case 0x4966:
+        case 0x4967:
+        case 0x496e:
+        case 0x496f:
+        case 0x4c42:
+        case 0x4c45:
+        case 0x4c46:
+        case 0x4c47:
+        case 0x4c49:
+        case 0x4c4d:
+        case 0x4c50:
+        case 0x4c52:
+        case 0x4c57:
+        case 0x4c59:
+        case 0x4c5a:
+        case 0x4c66:
+        case 0x4c67:
+        case 0x4c6f:
+        case 0x4d46:
+        case 0x4d4c:
+        case 0x4e44:
+        case 0x4e45:
+        case 0x4e46:
+        case 0x4e50:
+        case 0x4e52:
+        case 0x4e64:
+        case 0x4e65:
+        case 0x4e66:
+        case 0x5041:
+        case 0x5042:
+        case 0x5043:
+        case 0x5044:
+        case 0x5045:
+        case 0x5046:
+        case 0x5047:
+        case 0x5048:
+        case 0x5049:
+        case 0x504a:
+        case 0x504b:
+        case 0x504c:
+        case 0x504d:
+        case 0x504e:
+        case 0x504f:
+        case 0x5050:
+        case 0x5051:
+        case 0x5052:
+        case 0x5053:
+        case 0x5054:
+        case 0x5055:
+        case 0x5056:
+        case 0x5057:
+        case 0x5058:
+        case 0x5144:
+        case 0x5145:
+        case 0x5146:
+        case 0x5147:
+        case 0x514c:
+        case 0x514d:
+        case 0x514e:
+        case 0x514f:
+        case 0x5157:
+        case 0x5159:
+        case 0x515a:
+        case 0x516d:
+        case 0x5245:
+        case 0x5246:
+        case 0x524b:
+        case 0x524c:
+        case 0x5345:
+        case 0x5346:
+        case 0x5347:
+        case 0x5348:
+        case 0x534b:
+        case 0x534c:
+        case 0x534d:
+        case 0x534e:
+        case 0x5446:
+        case 0x544c:
+        case 0x5452:
+        case 0x5453:
+        case 0x5454:
+        case 0x5455:
+        case 0x5656:
+        case 0x5834:
+        case 0x5835:
+        case 0x7834:
+            return 1;
+        case 0x3e50:
+        case 0x3e54:
+        case 0x3e70:
+        case 0x3e74:
+        case 0x4148:
+        case 0x4168:
+        case 0x4a4e:
+        case 0x4e48:
+        case 0x4e49:
+        case 0x4e4a:
+        case 0x4e68:
+        case 0x4e69:
+        case 0x4e6a:
+        case 0x5b60:
+        case 0x5b64:
+        case 0x5b70:
+        case 0x5b74:
+            return 2;
+        case 0x4a48:
+        case 0x4a49:
+        case 0x4a4a:
+        case 0x4a4b:
+        case 0x4a4c:
+        case 0x4a4d:
+        case 0x4a65:
+        case 0x4a66:
+        case 0x4a67:
+        case 0x4a68:
+        case 0x4a69:
+        case 0x4a6a:
+        case 0x4a6b:
+        case 0x4a6c:
+        case 0x4a6d:
+        case 0x4a70:
+        case 0x5548:
+        case 0x554a:
+        case 0x5568:
+        case 0x556a:
+        case 0x5d4d:
+        case 0x5d4f:
+        case 0x5d52:
+        case 0x5d57:
+        case 0x5d6d:
+        case 0x5d6f:
+        case 0x5d72:
+        case 0x5d77:
+            return 3;
+        case 0x5940:
+        case 0x5941:
+        case 0x5960:
+        case 0x5961:
+        case 0x5964:
+        case 0x5c61:
+        case 0x5c63:
+        case 0x5d44:
+        case 0x7835:
+            *(unsigned char*)((char*)this + 0x22c) = 0;
+            return 1;
+        default:
+            return 3;
+        }
+    case 0x10de:
+        switch (*(unsigned int*)(a1 + 0x42c))
+        {
+        case 0x20:
+        case 0x28:
+        case 0x29:
+        case 0x2c:
+        case 0x2d:
+        case 0xa0:
+        case 0x100:
+        case 0x101:
+        case 0x103:
+        case 0x110:
+        case 0x111:
+        case 0x113:
+        case 0x150:
+        case 0x151:
+        case 0x152:
+        case 0x153:
+        case 0x170:
+        case 0x171:
+        case 0x172:
+        case 0x173:
+        case 0x178:
+        case 0x17a:
+        case 0x181:
+        case 0x182:
+        case 0x183:
+        case 0x185:
+        case 0x188:
+        case 0x18a:
+        case 0x18b:
+        case 0x18c:
+        case 0x1a0:
+        case 0x1f0:
+        case 0x200:
+        case 0x201:
+        case 0x202:
+        case 0x203:
+        case 0x250:
+        case 0x251:
+        case 0x252:
+        case 0x253:
+        case 0x258:
+        case 0x259:
+        case 0x25b:
+        case 0x280:
+        case 0x281:
+        case 0x282:
+        case 0x288:
+        case 0x289:
+        case 0x301:
+        case 0x302:
+        case 0x308:
+        case 0x309:
+        case 0x311:
+        case 0x312:
+        case 0x313:
+        case 0x314:
+        case 0x320:
+        case 0x321:
+        case 0x322:
+        case 0x323:
+        case 0x326:
+        case 0x327:
+        case 0x32a:
+        case 0x32b:
+        case 0x32f:
+        case 0x330:
+        case 0x331:
+        case 0x332:
+        case 0x333:
+        case 0x334:
+        case 0x338:
+        case 0x33f:
+        case 0x341:
+        case 0x342:
+        case 0x343:
+        case 0x344:
+        case 0x345:
+        case 0x34e:
+        case 0x34f:
+            return 1;
+        case 0xc8:
+        case 0xc9:
+        case 0xcc:
+        case 0xf3:
+        case 0xfa:
+        case 0xfb:
+        case 0xfc:
+        case 0xfd:
+        case 0xfe:
+        case 0xff:
+        case 0x112:
+        case 0x144:
+        case 0x147:
+        case 0x148:
+        case 0x149:
+        case 0x14b:
+        case 0x14c:
+        case 0x14d:
+        case 0x14e:
+        case 0x14f:
+        case 0x160:
+        case 0x161:
+        case 0x162:
+        case 0x163:
+        case 0x164:
+        case 0x165:
+        case 0x167:
+        case 0x169:
+        case 0x16b:
+        case 0x16c:
+        case 0x16d:
+        case 0x16e:
+        case 0x174:
+        case 0x175:
+        case 0x176:
+        case 0x177:
+        case 0x179:
+        case 0x17c:
+        case 0x17d:
+        case 0x186:
+        case 0x187:
+        case 0x18d:
+        case 0x220:
+        case 0x221:
+        case 0x222:
+        case 0x228:
+        case 0x286:
+        case 0x28c:
+        case 0x316:
+        case 0x317:
+        case 0x31a:
+        case 0x31b:
+        case 0x31c:
+        case 0x31d:
+        case 0x31e:
+        case 0x31f:
+        case 0x324:
+        case 0x325:
+        case 0x328:
+        case 0x329:
+        case 0x32c:
+        case 0x32d:
+        case 0x347:
+        case 0x348:
+        case 0x349:
+        case 0x34b:
+        case 0x34c:
+            return 2;
+        case 0x40:
+        case 0x41:
+        case 0x42:
+        case 0x43:
+        case 0x45:
+        case 0x49:
+        case 0x4e:
+        case 0xc0:
+        case 0xc1:
+        case 0xc2:
+        case 0xcd:
+        case 0xce:
+        case 0xf0:
+        case 0xf1:
+        case 0xf2:
+        case 0xf8:
+        case 0xf9:
+        case 0x140:
+        case 0x141:
+        case 0x142:
+        case 0x143:
+        case 0x145:
+        case 0x211:
+        case 0x212:
+        case 0x215:
+            return 3;
+        default:
+            return 3;
+        }
+    case 0x102b:
+        if (*(unsigned int*)(a1 + 0x42c) == 0x525 || *(unsigned int*)(a1 + 0x42c) == 0x2527)
+            return 0;
+        return 1;
+    default:
+        return 2;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dDisplay::vfunc_31 (0x00653FF0, 138 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -771681,7 +774460,169 @@ void Class_00658D90::sub_00658D90()
     Colour c2={0xff969696};v39(buf,9,24,c2,1.0f);
 }
 
-// [TODO] 0x00658E10 pure3d::pddiBaseContext::vfunc_04 (79 B)
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_04 (0x00658E10, 79 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances the context's frame counter, stores its float value, then runs the two virtual frame methods.
+// ============================================================================
+// bin: pc
+// va: 0x00658E10
+// what: Advances the context's frame counter, stores its float value, then runs the two virtual frame methods.
+// tool: GPT-6.3 Astra
+
+namespace pure3d {
+
+class pddiBaseContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void vfunc_106();
+    virtual void vfunc_107();
+    virtual void vfunc_108();
+    virtual void vfunc_109();
+    virtual void vfunc_110();
+    virtual void vfunc_111();
+    virtual void vfunc_112();
+    virtual void vfunc_113();
+    virtual void vfunc_114();
+    virtual void vfunc_115();
+    virtual void vfunc_116();
+    virtual void vfunc_117();
+    virtual void vfunc_118();
+    virtual void vfunc_119();
+    virtual void vfunc_120();
+    virtual void vfunc_121();
+    virtual void vfunc_122();
+    virtual void vfunc_123();
+    virtual void vfunc_124();
+    virtual void vfunc_125();
+    virtual void vfunc_126();
+    virtual void vfunc_127();
+    virtual float vfunc_128();
+    char m_pad04[0x114];
+    unsigned int m_Field118; // +0x118
+    int m_Field11C; // +0x11C
+    char m_pad120[0x40];
+    float m_Field160; // +0x160
+    float m_Field164; // +0x164
+};
+
+void pddiBaseContext::vfunc_04()
+{
+    m_Field11C = 1;
+    m_Field118 += 1;
+    m_Field160 = (float)m_Field118;
+    m_Field164 = vfunc_128();
+    vfunc_127();
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::pddiBaseContext::vfunc_05 (0x00658E60, 42 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -798394,7 +801335,40 @@ int Class_00668090::sub_00668090(int a1)
     return local_10[2];
 }
 
-// [TODO] 0x006680D0 sub_006680D0 (99 B)
+// ============================================================================
+// [VERIFIED] sub_006680D0 (0x006680D0, 99 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Finds the last folder separator in the source path, copies the file name after it to dest, and returns its length
+// ============================================================================
+// bin: pc
+// va: 0x006680D0
+// what: Finds the last folder separator in the source path, copies the file name after it to dest, and returns its length
+// tool: GPT-6.3 Astra
+
+#define _DLL
+#include <string.h>
+
+static inline bool IsSep(char c)
+{
+    return c == '/' || c == '\\';
+}
+
+// sub_006680D0 (PC 0x006680D0, 99 bytes)
+
+int __cdecl sub_006680D0(char* dest, const char* src)
+{
+    int idx = (int)strlen(src);
+    while (!IsSep(src[idx]))
+        idx--;
+    unsigned int count = (unsigned int)strlen(src) - idx;
+    unsigned int i = 0;
+    while (i < count) {
+        dest[i] = src[idx + 1 + i];
+        i++;
+    }
+    return (int)i;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00668140 (0x00668140, 56 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -803068,7 +806042,88 @@ void Class_0066A7C0::sub_0066A7C0()
     sub_0043D6E0();
 }
 
-// [TODO] 0x0066A7F0 pure3d::SimpleFrameController::vfunc_26 (104 B)
+// ============================================================================
+// [VERIFIED] pure3d::SimpleFrameController::vfunc_26 (0x0066A7F0, 104 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Gives a simple frame controller a new animation: keeps it, sets its range to its frames and goes to the given frame.
+// ============================================================================
+// bin: pc
+// va: 0x0066A7F0
+// what: Gives a simple frame controller a new animation: keeps it, sets its range to its frames and goes to the given frame.
+// tool: GPT-6.3 Astra
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    char m_pad04[8];
+    float m_Field0C; // +0x0C
+};
+
+template <class T> inline void Assign(T*& slot, T* value)
+{
+    if (value)
+        value->vfunc_00();
+    if (slot)
+        slot->vfunc_01();
+    slot = value;
+}
+
+extern "C" float DAT_0072F994;
+extern "C" float DAT_00763FFC;
+
+namespace pure3d {
+
+class SimpleFrameController
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14(float);
+    virtual void vfunc_15();
+    virtual void vfunc_16(float, float);
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26(Object* a1, float a2, int a3);
+    char m_pad04[0x2C];
+    Object* m_Field30; // +0x30
+};
+
+void SimpleFrameController::vfunc_26(Object* a1, float a2, int a3)
+{
+    Assign(m_Field30, a1);
+    float v = m_Field30->m_Field0C - 1.0f;
+    float r;
+    if (v < DAT_0072F994) {
+        r = 0.0f;
+    } else {
+        r = v;
+    }
+    vfunc_16(0.0f, r);
+    vfunc_14(a2);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::SimpleFrameController::vfunc_14 (0x0066A860, 92 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -805072,7 +808127,63 @@ sub_0066BF90::sub_0066BF90() {
     m_c0.sub_006608C0();
 }
 
-// [TODO] 0x0066C030 sub_0066C030 (100 B)
+// ============================================================================
+// [VERIFIED] sub_0066C030 (0x0066C030, 100 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores a vector and its differences from three input floats in the object, then copies in a 64-byte block.
+// ============================================================================
+// bin: pc
+// va: 0x0066C030
+// what: Stores a vector and its differences from three input floats in the object, then copies in a 64-byte block.
+// tool: GPT-6.3 Astra
+
+#include <string.h>
+
+class Class_0066C030
+{
+public:
+    int sub_0066C030(float a1, float a2, float a3, int a4, int a5);
+    char m_pad00[0x28];
+    int m_Field28;
+    int m_Field2C;
+    int m_Field30;
+    int m_Field34;
+    float m_Field38;
+    int m_Field3C;
+    int m_Field40;
+    int m_Field44;
+    int m_Field48;
+    float m_Field4C;
+    float m_Field50;
+    float m_Field54;
+    int m_Field58;
+    int m_Field5C;
+    int m_Field60;
+    char m_pad64[0x5C];
+    char m_FieldC0[64];
+};
+
+int Class_0066C030::sub_0066C030(float a1, float a2, float a3, int a4, int a5)
+{
+    int* dst = &m_Field40;
+    int* src = &m_Field58;
+    dst[0] = src[0];
+    dst[1] = src[1];
+    dst[2] = src[2];
+    m_Field4C = (float)(a1 - *(float*)&m_Field40);
+    m_Field50 = (float)(a2 - *(float*)&m_Field44);
+    m_Field54 = (float)(a3 - *(float*)&m_Field48);
+    int* s = &m_Field28;
+    s[0] = 0;
+    s[2] = a4;
+    s[3] = 0;
+    *(float*)&s[4] = 1.0f;
+    s[1] = 0;
+    s[5] = 0;
+    memcpy(m_FieldC0, (void*)a5, 64);
+    return 0;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0066C0A0 (0x0066C0A0, 24 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -817173,7 +820284,55 @@ L_done:
     return (int)count;
 }
 
-// [TODO] 0x00677E60 sub_00677E60 (97 B)
+// ============================================================================
+// [VERIFIED] sub_00677E60 (0x00677E60, 97 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Looks up a value in a numbered list entry and appends it if it is not already present and the list has room.
+// ============================================================================
+// bin: pc
+// va: 0x00677E60
+// what: Looks up a value in a numbered list entry and appends it if it is not already present and the list has room.
+// tool: GPT-6.3 Astra
+
+// sub_00677E60 (PC 0x00677E60, 97 bytes)
+
+struct Bucket
+{
+    char m_pad00[0x80];
+    volatile unsigned int m_Count;
+    unsigned int* m_Items;
+    char m_pad8C[0x8];
+};
+
+extern "C" Bucket* volatile DAT_00831B00;
+extern "C" unsigned int DAT_00831B08;
+extern "C" unsigned int DAT_00831B0C;
+
+void __cdecl sub_00677E60(unsigned int a1, unsigned int a2)
+{
+    if (a1 >= DAT_00831B08) {
+        return;
+    }
+    unsigned int i = 0;
+    Bucket* base = DAT_00831B00;
+    Bucket* e = &base[a1];
+    unsigned int count = e->m_Count;
+    if (count > 0) {
+        unsigned int* p = e->m_Items;
+        do {
+            if (a2 == *p) {
+                return;
+            }
+            i++;
+            p++;
+        } while (i < e->m_Count);
+    }
+    if (count < DAT_00831B0C) {
+        e->m_Count = count + 1;
+        e->m_Items[count] = a2;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_00677ED0 (0x00677ED0, 36 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -820275,7 +823434,55 @@ bool __stdcall sub_0067BAE0(bool a1)
 }
 
 // [TODO] 0x0067BAF0 sub_0067BAF0 (638 B)
-// [TODO] 0x0067BD70 sub_0067BD70 (107 B)
+// ============================================================================
+// [VERIFIED] sub_0067BD70 (0x0067BD70, 107 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Searches the active records for one whose identifier matches and stores the value into it.
+// ============================================================================
+// bin: pc
+// va: 0x0067BD70
+// what: Searches the active records for one whose identifier matches and stores the value into it.
+// tool: GPT-6.3 Astra
+
+struct IdMode { int id; int mode; };
+
+struct Unk_0067BD70
+{
+    int m_Id;
+    char pad_04[0x80];
+    int m_Active;
+    char pad_88[0x4];
+    int m_Value;
+    char pad_90[0x34];
+};
+
+class Class_0067BD70
+{
+public:
+    bool sub_0067BD70(IdMode a1, int a3);
+    char m_pad00[0xC];
+    int m_Field0C; // +0x0C
+    Unk_0067BD70* m_Field10; // +0x10
+};
+
+bool Class_0067BD70::sub_0067BD70(IdMode a1, int a3)
+{
+    int n = m_Field0C;
+    bool found = false;
+    int i = 0;
+    if (n > 0) {
+        while (i < n) {
+            if (a1.mode >= 0 && m_Field10[i].m_Active && m_Field10[i].m_Id == a1.id) {
+                m_Field10[i].m_Value = a3;
+                found = true;
+                break;
+            }
+            i += 1;
+        }
+    }
+    return found;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0067BDE0 (0x0067BDE0, 81 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -881552,7 +884759,44 @@ Class_006C7620* Class_006C7620::sub_006C7620(Class_006C7620* a1)
     return this;
 }
 
-// [TODO] 0x006C76A0 sub_006C76A0 (125 B)
+// ============================================================================
+// [VERIFIED] sub_006C76A0 (0x006C76A0, 125 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Converts three float values to clamped signed 16-bit results and writes them backwards into the output array.
+// ============================================================================
+// bin: pc
+// va: 0x006C76A0
+// what: Converts three float values to clamped signed 16-bit results and writes them backwards into the output array.
+// tool: GPT-6.3 Astra
+
+extern "C" float DAT_0072F994;
+extern "C" float DAT_007373AC;
+
+class Class_006C76A0
+{
+public:
+    void sub_006C76A0(short* a1, float* a2);
+    char m_pad00[0x1C];
+    float* m_Field1C; // +0x1C
+};
+
+void Class_006C76A0::sub_006C76A0(short* a1, float* a2)
+{
+    int i = 3;
+    short* out = a1 + 3;
+    do {
+        --i;
+        float v = (a2[i] - m_Field1C[i + 7]) * m_Field1C[i + 13];
+        if (v <= DAT_0072F994) {
+            *--out = 0;
+        } else if (v > DAT_007373AC) {
+            *--out = -1;
+        } else {
+            *--out = (short)v;
+        }
+    } while (i != 0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_006C7720 (0x006C7720, 48 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -885791,7 +889035,73 @@ extern "C" bool sub_006D0EE0(Ent*arg0,Holder*obj,Buffer*out,void*arg3){
  return false;
 }
 
-// [TODO] 0x006D1060 sub_006D1060 (376 B)
+// ============================================================================
+// [VERIFIED] sub_006D1060 (0x006D1060, 376 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_006D0EE0 (PC 0x006D0EE0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_006D1060.cpp --va 0x006D1060 --bin pc --match sub_006D1060
+// bin: pc
+// what: Generates contacts for selected elements and transforms new contacts to world space when the holder's flag is set.
+// va: 0x006D1060
+// tool: gpt-6.2-sol
+// how: read
+
+extern "C" void _ReadWriteBarrier();
+struct Mat{float m[16];void sub_00661260(void*,void*);};
+struct Vec{float x,y,z;void sub_006606D0(Mat*);};
+struct Ent{char data[0x54];void sub_006C6890(Mat*);};
+struct Contact{int x;Ent* source;int x8;Vec first;char pad18[12];Vec second;int pad30;Vec normal;char pad40[8];};
+struct Buffer{Contact* begin;Contact* end;};
+struct Holder;
+struct Elem{void sub_006DB8D0(Ent*,Holder*,unsigned,Buffer*);};
+struct Table{char p[0x10];char*base;int p14;unsigned char flag;__forceinline Elem* get(unsigned short w){return(Elem*)(flag?base+w*16:base+w*8);}};
+struct Holder{char p[0x1c];Table*t;Mat world,local;unsigned char flag;};
+struct Tmp{int a,b;unsigned short*begin,*end;void sub_004E4360();};
+struct Glob{void sub_006D0D80(void*,Holder*,Tmp*);};
+extern "C" Glob DAT_00859DC8;
+extern "C" bool sub_006D1060(Ent*arg0,Holder*obj,Buffer*out,void*arg3){
+ Tmp t;t.sub_004E4360();
+ DAT_00859DC8.sub_006D0D80(arg3,obj,&t);
+ Holder*h=obj;
+ if(!h->flag){
+  register Contact* old=out->end;
+  unsigned short* end=t.end;
+  for(unsigned short*p=t.begin;p!=end;++p){
+   unsigned short w=*p;
+   h->t->get(w)->sub_006DB8D0(arg0,h,*p,out);
+  }
+  return old==out->end;
+ }
+ if (!(((int)t.end-(int)t.begin)&~1)) { _ReadWriteBarrier(); return false; }
+ {
+  obj=(Holder*)out->end;
+  Ent c=*arg0;
+  c.sub_006C6890(&h->local);
+  register unsigned short* end=t.end;
+  for(unsigned short*p=t.begin;p!=end;++p){
+   unsigned short w=*p;
+   h->t->get(w)->sub_006DB8D0(&c,h,*p,out);
+  }
+  if((Contact*)obj==out->end)return false;
+  Contact* p=(Contact*)obj;
+  do{
+   p->first.sub_006606D0(&h->world);
+   p->second.sub_006606D0(&h->world);
+   h->world.sub_00661260(&p->normal,&p->normal);
+   p->source=arg0;
+   Contact* next = (Contact*)(Holder* volatile&)obj + 1;
+   ++p;
+   bool more = next != out->end;
+   (Holder* volatile&)obj = (Holder*)next;
+   if (!more) break;
+  }while(true);
+  return true;
+ }
+ return false;
+}
+
 // [TODO] 0x006D11E0 sub_006D11E0 (407 B)
 // [TODO] 0x006D1380 sub_006D1380 (376 B)
 // ============================================================================
@@ -887088,7 +890398,44 @@ int __cdecl sub_006D7D60(void) {
     return (int)result;
 }
 
-// [TODO] 0x006D7D80 sub_006D7D80 (100 B)
+// ============================================================================
+// [VERIFIED] sub_006D7D80 (0x006D7D80, 100 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Updates the global object with values from two source records and returns the global object.
+// ============================================================================
+// bin: pc
+// va: 0x006D7D80
+// what: Updates the global object with values from two source records and returns the global object.
+// tool: GPT-6.3 Astra
+
+struct Block4 { int v[4]; };
+struct Global_00859E08
+{
+    char m_pad00[8];
+    int m_Field08[6];
+    char m_pad20[4];
+    int** m_Field24;
+    char m_pad28[0x18];
+    Block4 m_Block;
+};
+
+extern "C" Global_00859E08* DAT_00859E08;
+
+int* sub_006D7D80(int* a1, Block4* a2)
+{
+    *DAT_00859E08->m_Field24 = a1;
+    int* p = (int*)DAT_00859E08 + 2;
+    int* r = p + 2;
+    p[0] = a1[1];
+    p[1] = a1[2];
+    r[0] = a1[3];
+    r[1] = a1[4];
+    r[2] = a1[5];
+    r[3] = a1[6];
+    DAT_00859E08->m_Block = *a2;
+    return (int*)DAT_00859E08;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006D7DF0 (0x006D7DF0, 115 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -922079,7 +925426,85 @@ void Obj::sub_006EAB60() {
     sub_006EA970(arr[idx2]);
 }
 
-// [TODO] 0x006EABA0 sub_006EABA0 (109 B)
+// ============================================================================
+// [VERIFIED] sub_006EABA0 (0x006EABA0, 109 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Queries the device, allocates the stream's buffer in the selected mode, and starts the transfer.
+// ============================================================================
+// bin: pc
+// va: 0x006EABA0
+// what: Queries the device, allocates the stream's buffer in the selected mode, and starts the transfer.
+// tool: GPT-6.3 Astra
+
+struct Field08
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual int vfunc_16();
+    virtual int vfunc_17();
+};
+
+extern "C" int __cdecl sub_006DC3E0(int, int, int);
+extern "C" int __cdecl sub_006DEBB0(int, int);
+
+class Class_006EABA0
+{
+public:
+    void sub_006EABA0();
+    int sub_006EA970(int);
+    void sub_006EA9E0();
+    char m_pad00[0x8];
+    Field08* m_Field08; // +0x08
+    char m_pad0C[0x2];
+    unsigned char m_Field0E; // +0x0E
+    char m_pad0F[0x5];
+    int m_Field14; // +0x14
+    char m_pad18[0x8];
+    int m_Field20; // +0x20
+    int m_Field24; // +0x24
+    int m_Field28; // +0x28
+    char m_pad2C[0x8];
+    int m_Field34; // +0x34
+    char m_pad38[0x4];
+    int m_Field3C; // +0x3C
+};
+
+void Class_006EABA0::sub_006EABA0()
+{
+    int r_eax;
+
+    r_eax = m_Field08->vfunc_16();
+    m_Field14 = r_eax;
+    if (!m_Field0E) {
+        m_Field24 = 0;
+        m_Field20 = 0;
+        m_Field3C = 0;
+        m_Field34 = r_eax;
+        return;
+    }
+    m_Field3C = r_eax;
+    int& ref = m_Field24;
+    m_Field24 = sub_006DC3E0(1, sub_006DEBB0(m_Field3C, m_Field08->vfunc_17()), 0x80);
+    m_Field28 = 0;
+    m_Field20 = 1;
+    r_eax = sub_006EA970(ref);
+    sub_006EA9E0();
+}
+
 // ============================================================================
 // [VERIFIED] sub_006EAC10 (0x006EAC10, 76 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: Dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -923300,7 +926725,52 @@ LoadRequest* LoadRequest::vfunc_03(int arg0)
 
 }
 
-// [TODO] 0x006EB5D0 sub_006EB5D0 (71 B)
+// ============================================================================
+// [VERIFIED] sub_006EB5D0 (0x006EB5D0, 71 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Records a new time value for state 2 or 3, releases the stored object in state 3, and saves the state value.
+// ============================================================================
+// bin: pc
+// va: 0x006EB5D0
+// what: Records a new time value for state 2 or 3, releases the stored object in state 3, and saves the state value.
+// tool: GPT-6.3 Astra
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual int vfunc_01();
+};
+
+extern "C" int __cdecl sub_006DC040(void);
+
+class Class_006EB5D0
+{
+public:
+    void sub_006EB5D0(int a1);
+    char m_pad00[0xC];
+    int m_Field0C;
+    int m_Field10;
+    int m_Field14;
+    char m_pad18[0x4];
+    int m_Field1C;
+};
+
+void Class_006EB5D0::sub_006EB5D0(int a1)
+{
+    switch (a1) {
+    case 2:
+        m_Field0C = sub_006DC040();
+        break;
+    case 3:
+        m_Field10 = sub_006DC040();
+        if (m_Field1C)
+            ((Object*)m_Field1C)->vfunc_01();
+        m_Field1C = 0;
+        break;
+    }
+    m_Field14 = a1;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006EB620 (0x006EB620, 5 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -928708,9 +932178,155 @@ void Class_006EE570::sub_006EE570()
 
 // [TODO] 0x006EE580 sub_006EE580 (118 B)
 // [TODO] 0x006EE600 sub_006EE600 (114 B)
-// [TODO] 0x006EE680 sub_006EE680 (99 B)
+// ============================================================================
+// [VERIFIED] sub_006EE680 (0x006EE680, 99 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Iterates the linked list at m_Field2C and notifies each entry when the name lookup succeeds
+// ============================================================================
+// bin: pc
+// va: 0x006EE680
+// what: Iterates the linked list at m_Field2C and notifies each entry when the name lookup succeeds
+// tool: GPT-6.3 Astra
+
+struct NodeObj
+{
+    int sub_006F2450();
+    int sub_006F2470(int);
+};
+
+struct CallObj
+{
+    void sub_006EE580(int, int);
+};
+
+extern "C" char DAT_007F6824[];
+extern "C" int __cdecl sub_006EE870(int);
+extern "C" void _ReadWriteBarrier();
+
+class Class_006EE680
+{
+public:
+    void sub_006EE680();
+    char m_pad00[0x2C];
+    int m_Field2C; // +0x2C
+};
+
+void Class_006EE680::sub_006EE680()
+{
+    int base = m_Field2C;
+    int* p = (int*)((NodeObj*)(base + 56))->sub_006F2450();
+    int* esi = p ? p - 1 : 0;
+    _ReadWriteBarrier();
+    while (esi) {
+        int r = sub_006EE870((int)DAT_007F6824);
+        if (r) {
+            ((CallObj*)r)->sub_006EE580((int)this, (int)esi);
+        }
+        int rawBase = m_Field2C;
+        int* arg = esi ? esi + 1 : 0;
+        _ReadWriteBarrier();
+        int* next = (int*)((NodeObj*)(rawBase + 56))->sub_006F2470((int)arg);
+        esi = next ? next - 1 : 0;
+        _ReadWriteBarrier();
+    }
+}
+
 // [TODO] 0x006EE6F0 sub_006EE6F0 (150 B)
-// [TODO] 0x006EE790 sub_006EE790 (99 B)
+// ============================================================================
+// [VERIFIED] sub_006EE790 = audio::MixerMix::~MixerMix (0x006EE790, 99 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Tears down the mixer object: drains its list, detaches its sub-objects, releases its helper and resets the vtable
+// ============================================================================
+// bin: pc
+// va: 0x006EE790
+// what: Tears down the mixer object: drains its list, detaches its sub-objects, releases its helper and resets the vtable
+// tool: GPT-6.3 Astra
+
+// sub_006EE790 (PC 0x006EE790, 99 bytes)
+
+struct Field2C
+{
+    virtual void vfunc_00();
+    virtual int vfunc_01();
+    void sub_006F5F80(int);
+};
+
+struct Object
+{
+    void sub_006EE600();
+    void sub_006F2A40(int);
+    void sub_006F2C40(int);
+};
+
+extern "C" char DAT_0073523C[];
+extern "C" char DAT_007726C8[];
+extern "C" char DAT_007F6824[];
+extern "C" void __cdecl sub_006EE890(int, int);
+extern "C" void _ReadWriteBarrier();
+
+static inline bool NonZero(int v)
+{
+    if (v != 0)
+        return true;
+    return false;
+}
+
+class Class_006EE790
+{
+public:
+    int sub_006EE790();
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    char m_pad08[0x14];
+    int m_Field1C; // +0x1C
+    char m_pad20[0x4];
+    int m_Field24; // +0x24
+    char m_pad28[0x4];
+    Field2C* m_Field2C; // +0x2C
+    int m_Field30; // +0x30
+};
+
+static inline int* Get04(Class_006EE790* c)
+{
+    return &c->m_Field04;
+}
+
+static inline int* Get1C(Class_006EE790* c)
+{
+    if (c != 0) {
+        return &c->m_Field1C;
+    }
+    return 0;
+}
+
+typedef int (__fastcall *FFn)(void*);
+
+static inline void** GetVtbl(Class_006EE790* c)
+{
+    if (c != 0) {
+        return *(void***)c->m_Field2C;
+    }
+    return 0;
+}
+
+int Class_006EE790::sub_006EE790()
+{
+    *(int*)&m_Field00 = (int)DAT_007726C8;
+    _ReadWriteBarrier();
+    while (NonZero(m_Field24)) {
+        Object* obj = (Object*)m_Field24;
+        obj->sub_006EE600();
+        sub_006EE890((int)DAT_007F6824, (int)obj);
+    }
+    Object* obj30 = (Object*)m_Field30;
+    ((Object*)((char*)obj30 + 20))->sub_006F2A40((int)Get04(this));
+    ((Object*)((char*)obj30 + 48))->sub_006F2C40((int)Get1C(this));
+    m_Field2C->sub_006F5F80((int)this);
+    int result = ((FFn)GetVtbl(this)[1])(m_Field2C);
+    *(volatile int*)&m_Field00 = (int)DAT_0073523C;
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] audio::MixerMix::vfunc_03 (0x006EE800, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -932549,7 +936165,37 @@ Class_006F1340* Class_006F1340::sub_006F1340()
     return this;
 }
 
-// [TODO] 0x006F1350 sub_006F1350 (51 B)
+// ============================================================================
+// [VERIFIED] sub_006F1350 (0x006F1350, 51 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Searches the global 8-entry table for an entry whose key matches the given value and returns its value, or 9 if none matches.
+// ============================================================================
+// bin: pc
+// va: 0x006F1350
+// what: Searches the global 8-entry table for an entry whose key matches the given value and returns its value, or 9 if none matches.
+// tool: GPT-6.3 Astra
+
+struct Ent1350 {
+    int m_Field00;
+    int m_Pad04;
+    int* m_Key;
+    char m_Pad0C[0xC];
+};
+
+extern "C" Ent1350 DAT_007F6BC0[8];
+
+int __cdecl sub_006F1350(volatile int* a1)
+{
+    Ent1350* p = DAT_007F6BC0;
+    do {
+        if (*a1 == *p->m_Key) {
+            return p->m_Field00;
+        }
+        p++;
+    } while ((unsigned int)((char*)p - (char*)DAT_007F6BC0) < 0xC0);
+    return 9;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006F1390 (0x006F1390, 15 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -933605,7 +937251,57 @@ extern "C" void sub_006F21F0(Unk_006F21F0 *arg0) {
     sub_006EE890((int)DAT_007f6c90, (int)arg0);
 }
 
-// [TODO] 0x006F2270 sub_006F2270 (90 B)
+// ============================================================================
+// [VERIFIED] sub_006F2270 (0x006F2270, 90 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Waits for an object's state to leave states 4 or 5 after entering them, calling its update routine each pass.
+// ============================================================================
+// bin: pc
+// va: 0x006F2270
+// what: Waits for an object's state to leave states 4 or 5 after entering them, calling its update routine each pass.
+// tool: GPT-6.3 Astra
+
+class Class_006F2270
+{
+public:
+    char m_pad00[0xC4];
+    int m_FieldC4; // +0xC4
+    int m_FieldC8; // +0xC8
+};
+extern void unspecified_side_effect(Class_006F2270*);
+static void __declspec(noinline) sub_006F1EF0(Class_006F2270* p)
+{
+    unspecified_side_effect(p);
+}
+
+static bool sub_006F2270(Class_006F2270* obj)
+{
+    int state = obj->m_FieldC4;
+    int other = obj->m_FieldC8;
+    bool flag = false;
+
+    for (;;) {
+        if (state == 4 || state == 5) {
+            flag = true;
+        }
+        if (flag && !(state == 4 || state == 5)) {
+            return true;
+        }
+        sub_006F1EF0(obj);
+        int newState = obj->m_FieldC4;
+        int newOther = obj->m_FieldC8;
+        if (newState == state && newOther == other) {
+            return false;
+        }
+        state = newState;
+        other = newOther;
+    }
+}
+bool Caller_006F2270(Class_006F2270* obj)
+{
+    return sub_006F2270(obj);
+}
+
 // ============================================================================
 // [VERIFIED] sub_006F22D0 (0x006F22D0, 58 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -937152,7 +940848,39 @@ extern "C" unsigned __cdecl sub_006F4E80(char*dst,unsigned size,unsigned count,R
  return items;
 }
 
-// [TODO] 0x006F4ED0 sub_006F4ED0 (58 B)
+// ============================================================================
+// [VERIFIED] sub_006F4ED0 (0x006F4ED0, 58 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Adds the value to a field, copies another field into it, or overwrites it depending on the mode code.
+// ============================================================================
+// bin: pc
+// va: 0x006F4ED0
+// what: Adds the value to a field, copies another field into it, or overwrites it depending on the mode code.
+// tool: GPT-6.3 Astra
+
+struct ObjF4ED0
+{
+    char m_pad00[0x10];
+    volatile int m_Field10;
+    volatile int m_Field14;
+};
+
+int __cdecl sub_006F4ED0(ObjF4ED0* obj, int value, int unused, int mode)
+{
+    if (mode == 1) {
+        int v = obj->m_Field10 + value;
+        obj->m_Field10 = v;
+        return 0;
+    }
+    if (mode == 2) {
+        int v = obj->m_Field14;
+        obj->m_Field10 = v;
+        return 0;
+    }
+    obj->m_Field10 = value;
+    return 0;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006F4F10 = audio::OggVorbisStream::OggVorbisStream (0x006F4F10, 73 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -949993,7 +953721,40 @@ void __cdecl sub_006FBC20(void)
     first.sub_006EBBD0();
 }
 
-// [TODO] 0x006FBCA0 audio::SeqEventClip::vfunc_00 (104 B)
+// ============================================================================
+// [VERIFIED] audio::SeqEventClip::vfunc_00 (0x006FBCA0, 104 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Checks three conditions on the argument and, if all pass, passes one of its fields or null to a sub-object's method.
+// ============================================================================
+// bin: pc
+// va: 0x006FBCA0
+// what: Checks three conditions on the argument and, if all pass, passes one of its fields or null to a sub-object's method.
+// tool: GPT-6.3 Astra
+struct Field10 { bool sub_006EC4F0(void*); };
+struct Call58 { void sub_006F15D0(int*); };
+struct Inner { char pad[0x58]; Call58 f58; };
+struct Arg { char pad[0xc]; Inner* f0c; };
+extern "C" bool __cdecl sub_006F3300(void*, void*);
+namespace audio {
+class SeqEventClip {
+public:
+    virtual bool vfunc_00(Arg* a1);
+    bool sub_006F5740(Arg* a1);
+    char pad[4];
+    int m_Field08;
+    int m_Field0C;
+    Field10 m_Field10;
+};
+bool SeqEventClip::vfunc_00(Arg* a1) {
+    bool r = sub_006F5740(a1) && sub_006F3300(a1, &m_Field0C) && m_Field10.sub_006EC4F0(a1);
+    if (r) {
+        Inner* inner = a1->f0c;
+        inner->f58.sub_006F15D0(this ? &m_Field08 : 0);
+    }
+    return r;
+}
+}
+
 // ============================================================================
 // [VERIFIED] audio::SeqEventClip::vfunc_02 (0x006FBD10, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -955891,8 +959652,63 @@ void __cdecl sub_00702748(int a1)
     }
 }
 
-// [TODO] 0x0070276E sub_0070276E (18 B)
-// [TODO] 0x00702780 type_info::vfunc_00 (75 B)
+// ============================================================================
+// [VERIFIED] sub_0070276E = atexit (0x0070276E, 18 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Registers a function to run at exit, returning 0 on success and -1 on failure.
+// ============================================================================
+// bin: pc
+// va: 0x0070276E
+// what: Registers a function to run at exit, returning 0 on success and -1 on failure.
+// tool: GPT-6.3 Astra
+
+// The C run-time's atexit: _onexit returns non-null on success.
+// With /Ot off (pragma "t" off) MSVC pushes the stack argument directly and
+// cleans up with pop ecx, matching the size-optimized CRT build.
+typedef void (__cdecl *_PVFV)(void);
+typedef int (__cdecl *_onexit_t)(void);
+
+extern "C" _onexit_t __cdecl sub_00702748(_PVFV func);
+
+#pragma optimize("t", off)
+int __cdecl sub_0070276E(_PVFV func)
+{
+    return (sub_00702748(func) == 0) ? -1 : 0;
+}
+
+// ============================================================================
+// [VERIFIED] type_info::vfunc_00 (0x00702780, 75 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Destroys one object or an array of 12-byte objects, optionally freeing the memory, and returns the allocation pointer.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00702780.cpp --va 0x00702780 --bin pc --match '??_EClass_00702E0C@@'
+// bin: pc
+// va: 0x00702780
+// what: Destroys one object or an array of 12-byte objects, optionally freeing the memory, and returns the allocation pointer.
+// tool: GPT-6.3 Astra
+#pragma optimize("s", on)
+
+class Class_00702E0C
+{
+public:
+    virtual ~Class_00702E0C();
+    void* m_Data;
+    char m_Name[4];
+    Class_00702E0C();
+};
+
+Class_00702E0C::Class_00702E0C()
+{
+    m_Data = 0;
+    *(int*)m_Name = 0;
+}
+
+void force_new_array()
+{
+    Class_00702E0C* p = new Class_00702E0C[2];
+    delete[] p;
+}
+
 // ============================================================================
 // [VERIFIED] sub_007027CC (0x007027CC, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4

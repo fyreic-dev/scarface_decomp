@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/SimpleFrameController.cpp (14 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/SimpleFrameController.cpp (15 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 14 of 15 functions matched (93.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 15 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -528,6 +526,88 @@ int SimpleFrameController::vfunc_24()
         return 1;
     }
     return 0;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::SimpleFrameController::vfunc_26 (0x0066A7F0, 104 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Gives a simple frame controller a new animation: keeps it, sets its range to its frames and goes to the given frame.
+// ============================================================================
+// bin: pc
+// va: 0x0066A7F0
+// what: Gives a simple frame controller a new animation: keeps it, sets its range to its frames and goes to the given frame.
+// tool: GPT-6.3 Astra
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    char m_pad04[8];
+    float m_Field0C; // +0x0C
+};
+
+template <class T> inline void Assign(T*& slot, T* value)
+{
+    if (value)
+        value->vfunc_00();
+    if (slot)
+        slot->vfunc_01();
+    slot = value;
+}
+
+extern "C" float DAT_0072F994;
+extern "C" float DAT_00763FFC;
+
+namespace pure3d {
+
+class SimpleFrameController
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14(float);
+    virtual void vfunc_15();
+    virtual void vfunc_16(float, float);
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26(Object* a1, float a2, int a3);
+    char m_pad04[0x2C];
+    Object* m_Field30; // +0x30
+};
+
+void SimpleFrameController::vfunc_26(Object* a1, float a2, int a3)
+{
+    Assign(m_Field30, a1);
+    float v = m_Field30->m_Field0C - 1.0f;
+    float r;
+    if (v < DAT_0072F994) {
+        r = 0.0f;
+    } else {
+        r = v;
+    }
+    vfunc_16(0.0f, r);
+    vfunc_14(a2);
 }
 
 }

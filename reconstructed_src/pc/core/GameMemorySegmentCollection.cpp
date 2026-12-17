@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/GameMemorySegmentCollection.cpp (14 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/GameMemorySegmentCollection.cpp (15 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 14 of 15 functions matched (93.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 15 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -146,6 +144,55 @@ public:
 int GameMemorySegmentCollection::vfunc_12()
 {
     return m_Field18 * m_Field14;
+}
+
+// ============================================================================
+// [VERIFIED] GameMemorySegmentCollection::vfunc_04 (0x0043C250, 91 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns 0 when the collection has no block or the ready flag is clear; otherwise looks up a segment slot and calls sub_0043C100 with its offset.
+// ============================================================================
+// bin: pc
+// va: 0x0043C250
+// what: Returns 0 when the collection has no block or the ready flag is clear; otherwise looks up a segment slot and calls sub_0043C100 with its offset.
+// tool: DeepSeek V4.1 Flash 1214
+
+struct Object
+{
+    int sub_0043C100(int, int, int, int);
+};
+
+extern "C" int __cdecl sub_006DEBB0(int, int);
+
+class GameMemorySegmentCollection
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual int vfunc_04(int a1);
+    char m_pad04[0xC];
+    int m_Field10;
+    int m_Field14;
+    int m_Field18;
+    int m_Field1C;
+    char m_pad20[0x4];
+    int m_Field24;
+    unsigned char m_Field28;
+};
+
+int GameMemorySegmentCollection::vfunc_04(int a1)
+{
+    int base = m_Field10;
+    if (!base)
+        return 0;
+    if (!m_Field28)
+        return 0;
+    Object* seg = (Object*)((char*)base + m_Field24 * 8);
+    int f24 = m_Field24;
+    int r = sub_006DEBB0(m_Field14 * 8, m_Field1C);
+    int t1 = m_Field18 * f24 + r + base;
+    return seg->sub_0043C100(a1, t1, m_Field18, m_Field1C);
 }
 
 // ============================================================================

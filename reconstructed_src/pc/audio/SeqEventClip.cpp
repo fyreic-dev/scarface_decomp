@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqEventClip.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqEventClip.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -103,6 +101,40 @@ SeqEventClip* SeqEventClip::vfunc_04(int a1)
     return this;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] audio::SeqEventClip::vfunc_00 (0x006FBCA0, 104 B)
+// By: fyreic | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Checks three conditions on the argument and, if all pass, passes one of its fields or null to a sub-object's method.
+// ============================================================================
+// bin: pc
+// va: 0x006FBCA0
+// what: Checks three conditions on the argument and, if all pass, passes one of its fields or null to a sub-object's method.
+// tool: GPT-6.3 Astra
+struct Field10 { bool sub_006EC4F0(void*); };
+struct Call58 { void sub_006F15D0(int*); };
+struct Inner { char pad[0x58]; Call58 f58; };
+struct Arg { char pad[0xc]; Inner* f0c; };
+extern "C" bool __cdecl sub_006F3300(void*, void*);
+namespace audio {
+class SeqEventClip {
+public:
+    virtual bool vfunc_00(Arg* a1);
+    bool sub_006F5740(Arg* a1);
+    char pad[4];
+    int m_Field08;
+    int m_Field0C;
+    Field10 m_Field10;
+};
+bool SeqEventClip::vfunc_00(Arg* a1) {
+    bool r = sub_006F5740(a1) && sub_006F3300(a1, &m_Field0C) && m_Field10.sub_006EC4F0(a1);
+    if (r) {
+        Inner* inner = a1->f0c;
+        inner->f58.sub_006F15D0(this ? &m_Field08 : 0);
+    }
+    return r;
+}
 }
 
 // ============================================================================
